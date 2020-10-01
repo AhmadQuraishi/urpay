@@ -1,11 +1,7 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
 import Carousel from "../../components/Carousel";
-import {AppHeader} from "../../components/AppHeader";
 import {AppStyles} from "../../App.style";
-import RoundButton from "../../components/buttons/RoundButton";
-import StandardButton from "../../components/buttons/Button";
 
 type Props = {};
 export const Tour = (props: Props) => {
@@ -24,7 +20,7 @@ export const Tour = (props: Props) => {
                     title: "No Hassle Payment"
                 }]}
                 height={'100%'} indicatorColor={AppStyles.color_1}/>
-                <StandardButton label={'Get Started'} action={getStarted} color={"primary"} shape={"round"}/>
+                {/*<StandardButton label={'Get Started'} action={getStarted} color={"primary"} shape={"round"}/>*/}
         </>
     );
 };

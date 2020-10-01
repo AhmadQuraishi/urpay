@@ -3,6 +3,7 @@ import * as React from 'react';
 import {View, Animated, ScrollView, Image, Dimensions, StyleSheet} from 'react-native';
 import {Text} from "../Text";
 import {AppStyles} from "../../App.style";
+import Icon from "../Icons";
 
 type Props = {
     height: string | number,
@@ -104,7 +105,13 @@ class Carousel extends React.Component<Props, State> {
                                 return (
                                     <View style={{flexDirection: 'column'}}
                                           key={index}>
-                                        <View style={{width: this._deviceWidth,flex:1}}>
+                                        <View style={{
+                                            width: this._deviceWidth,
+                                            flex: 1,
+                                            justifyContent: 'center',
+                                            alignItems: 'center',
+                                            overflow: 'hidden'
+                                        }}>
                                             {/*<View style={{*/}
                                             {/*    position: 'absolute',*/}
                                             {/*    top: 0,*/}
@@ -115,8 +122,21 @@ class Carousel extends React.Component<Props, State> {
                                             {/*    opacity: this.props.overlayOpacity,*/}
                                             {/*    zIndex: 1,*/}
                                             {/*}}/>*/}
-                                            <Image key={index} source={{uri: dt.img}}
-                                                   style={{height: '100%', width: '100%'}}/>
+
+                                            <Image source={require('../../assets/img/sliderBG.png')}
+                                                   resizeMode={'cover'}
+                                                   style={[{
+                                                       width: this._deviceWidth + 100,
+                                                       position: 'absolute',
+                                                       top: 30,
+                                                   }, index % 2 === 0 ? {left: -100} : {
+                                                       right: -100,
+                                                       transform: [{rotate: '300deg'}]
+                                                   }]}/>
+                                            <Image source={dt.img}
+                                                   style={{height: 250, width: 250, left: 10, alignSelf: 'center'}}
+                                                   resizeMode={'contain'}/>
+
                                         </View>
                                         <View style={style.textContainer}>
                                             <Text weight={'regular'} style={style.title}>No Hassle Payment</Text>
@@ -134,16 +154,17 @@ class Carousel extends React.Component<Props, State> {
                         this.props.data.map((x, index) => {
                             return (
                                 <Animated.View key={index} style={{
-                                width: this.animationEffect(index),
-                                height: 5,
-                                borderRadius: 4,
-                                backgroundColor: this.props.indicatorColor,
-                                opacity: this.animationEffectColor(index),
-                                marginLeft: 3,
-                            }}/>);
+                                    width: this.animationEffect(index),
+                                    height: 5,
+                                    borderRadius: 6,
+                                    backgroundColor: this.props.indicatorColor,
+                                    opacity: this.animationEffectColor(index),
+                                    marginLeft: 3,
+                                }}/>);
                         })
                     }
                 </View>
+                <Icon name={'side-menu'} width={100} height={100} fill={'blue'}/>
             </View>
         );
     };
@@ -176,6 +197,7 @@ const style = StyleSheet.create({
     subTitle: {
         fontSize: 15,
         color: AppStyles.font_dark,
+        fontWeight: "500",
         textAlign: 'center'
     },
     indicatorContainer: {

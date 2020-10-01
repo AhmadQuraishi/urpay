@@ -1,25 +1,26 @@
 // @flow
 import React from 'react';
-import SvgIcon from 'react-native-svg-icon';
-import svgs from '../../assets/icons/collection';
+import Side from '../../assets/icons/8-menuicon-01.svg';
 
 
- type props={
-    defaultViewBox?: string,
-    fill: string,
-    fillRule?: string,
-    height: number|string,
+type Props = {
     name: string,
-    stroke?: string,
-    strokeWidth?: number| string,
-    style?: array| object,
-    svgs: object,
-    width: number|string,
-    viewBox?: string,
- }
+    width: number,
+    height: number,
+    fill: string,
+    style: Object
+}
 
 
-const Icon = (props) => <SvgIcon {...props} svgs={svgs} />;
+function Icon(props: Props) {
+    const {width, height, fill, style} = props;
+    switch (props.name) {
+        case 'side-menu':
+            return (<Side width={width} height={height} fill={fill}/>)
+        default:
+            return null;
+    }
+}
 
- 
+
 export default Icon;

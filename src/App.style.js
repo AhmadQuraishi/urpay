@@ -1,0 +1,86 @@
+// @flow
+
+import * as React from 'react';
+import {StyleSheet} from 'react-native';
+import {color} from "react-native-reanimated";
+
+
+class AppStyles {
+    //=============== colors ===============
+    color_primary: string;
+    color_secondary: string;
+    color_1: string = '#444444';
+    color_2: string;
+    color_3: string;
+    color_4: string;
+    color_5: string;
+    color_6: string;
+    color_7: string;
+    color_8: string;
+    color_9: string;
+    color_10: string;
+
+    bg_color_1: string;
+    bg_color_2: string;
+
+    border_light: string;
+    border_dark: string;
+
+    header_bg_color_1: string = '#1838B6';
+    header_bg_color_2: string = '#ffffff';
+
+    icon_color_1: string = '#fff';
+    icon_color_2: string = '#000';
+
+    //============= fonts ================
+
+    font_light: string = '#6d7691';
+    font_dark: string = '#444444';
+    font_colored: string = '#1838B6';
+    font_white: string = '#fff';
+
+    //=========== buttons ===============
+    button_primary: string = '#1838B6';
+    button_secondary: string = '#3cccf1';
+
+    //============= general ==============
+    disabled_opacity: number = 0.5;
+    header_height = 70;
+
+    constructor(colors: Object) {
+
+    }
+
+    setColors(colors: Object) {
+        this.color_primary = colors['color_primary'];
+        this.color_secondary = colors['color_secondary'];
+        this.color_1 = colors['color_1'];
+        this.color_2 = colors['color_2'];
+        this.color_3 = colors['color_3'];
+        this.color_4 = colors['color_4'];
+        this.color_5 = colors['color_5'];
+        this.color_6 = colors['color_6'];
+        this.color_7 = colors['color_7'];
+        this.color_8 = colors['color_8'];
+        this.color_9 = colors['color_9'];
+        this.color_10 = colors['color_10'];
+
+        this.bg_color_1 = color['bg_color_1'];
+        this.bg_color_2 = color['bg_color_2'];
+
+        this.border_dark = colors['border_dark'];
+        this.border_light = colors['border_light'];
+
+        this.font_dark = colors['font_dark'];
+        this.font_light = colors['font_light'];
+
+        this.header_bg_color_1 = colors['header_bg_color_1'];
+        this.header_bg_color_2 = colors['header_bg_color_2'];
+
+        this.icon_color_1 = colors['icon_color_1'];
+        this.icon_color_2 = colors['icon_color_2'];
+    }
+}
+
+module.exports.AppStyles = new AppStyles();
+

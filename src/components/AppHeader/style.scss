@@ -1,0 +1,42 @@
+@import "../../App";
+
+$headerFontSize: 1.2rem;
+
+
+.mainContainer {
+  width: 100%;
+  flex-direction: row;
+  align-items: center;
+}
+
+.mainContainerNoChildren {
+  width: 100%;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-bottom: 10px;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.headerTextPrimary {
+  color: $gray_1;
+  font-weight: 600;
+  font-size: $headerFontSize;
+}
+
+.headerTextWhite {
+  color: $white;
+  font-weight: 600;
+  font-size: $headerFontSize
+}
+
+.whiteBg {
+  background-color: $white;
+}
+
+.greenBg {
+  background-color: $primary;
+}
+
+

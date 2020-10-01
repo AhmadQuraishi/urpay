@@ -1,0 +1,84 @@
+@import '../../../App';
+
+.container{
+  margin-Top:35px;
+  padding:1px;
+  width: 100%;
+  //border: 3px solid pink;
+}
+ .DropDown{
+        border-bottom-width:1px;
+        font-Size:14px;
+        //width:100%;
+    }
+    .label{
+        font-Size: 14px;
+        //font-Weight: bold;
+        line-Height: 21px;
+        text-Align: left;
+        //color: $inputFieldColor;
+    }
+    .dropDownInput{
+        font-size: 16px;
+        margin-bottom: 5px;
+    }
+    .icon{
+      position:absolute;
+      right: 15px;
+      top:-5px;
+      flex-Direction:row;
+      justify-Content:space-between;
+    }
+    .errorMessage{
+        text-Align:left;
+        color: $warning;
+        //border: 3px solid pink;
+      }
+
+    .transparentView{
+        flex:1;
+        border-Width:0;
+        justify-content: flex-end;
+    }
+    .Modalcontainer{
+        //border-radius: 20px 20px 0 0;
+        background-Color:$white;
+        padding:30px 20px 0 20px;
+
+    }
+    .modalHeader{
+        flex-direction: row;
+        text-Align:center;
+       justify-content: space-between;
+       margin-bottom: 10px;
+    }
+    .modalHeaderText{
+        font-Size:25;
+        line-Height:28;
+        text-Align:center;
+    }
+    .optionBtn{
+        border-radius: 15px;
+        height: 20px;
+        width: 20px;
+        border: 1px solid black;
+        //border: 4px solid $primary;
+
+    }
+    .optionContainer{
+        flex-direction: row;
+        text-Align:center;
+       justify-content: space-between;
+       align-items: flex-end;
+       padding: 0 5px 10px 5px;
+       border-bottom-color: $lightGray;
+       border-bottom-width: 1px;
+       margin-bottom: 5px;
+       height: 50px;
+    }
+.optionText{
+  font-Family:'Gibson';
+  font-Size: 16;
+  font-Weight: bold;
+  color:$grayishBlue
+}

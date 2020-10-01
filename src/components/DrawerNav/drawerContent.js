@@ -1,179 +1,146 @@
-import React from 'react'
-import {View, Text, Image, TouchableOpacity, StyleSheet} from 'react-native'
-import {DrawerContentScrollView, DrawerItem} from '@react-navigation/drawer'
-import Icon from '../Icons'
-import {drawerFunction} from './DrawerNavConfig'
+import React from 'react';
+import {
+  View,
+  Text,
+  Image,
+  TouchableOpacity,
+  StyleSheet,
+  TouchableHighlight,
+} from 'react-native';
+import {DrawerContentScrollView, DrawerItem} from '@react-navigation/drawer';
+import Icon from '../Icons';
+import {drawerFunction, botttomDrawerFunction} from './DrawerNavConfig';
+import {AppStyles} from '../../App.style';
+import App from '../../../App';
 
 export const DrawerContent = (props) => {
-    const {navigation} = props
-    const [state, setDrawer] = React.useState({Beneficiary: false, Accounts: false})
-    const setState = (name) => {
-        setDrawer({...state, [name]: !state[name]})
-    }
-    return (
-        <View style={{flex: 1}}>
-            <View style={style.userInfoSection}>
-                <View style={{flexDirection: 'row', marginTop: 15}}>
-                    <Image
-                        style={style.profileImg}
-                        source={{uri: 'https://iconlibrary.com/images/anonymousavataricon/anonymousavataricon25.jpg'}}
-                    />
-                    <View style={{marginLeft: 15, flexDirection: 'column'}}>
-                        <Text style={style.title}>Ali Bashiti</Text>
-                        <Text style={style.caption}>View profile</Text>
-                    </View>
-                </View>
-            </View>
-
-            <DrawerContentScrollView contentContainerStyle={{flex: 1}} {...props}>
-                <View style={style.drawerContent}>
-                    {drawerFunction(state, setState, navigation).map((item, index) => {
-                        return (
-                            <View key={index} style={style.DrawerSection}>
-                                <TouchableOpacity onPress={item.setFunction} style={style.mainTitleWrapper1}>
-                                    <View style={style.iconAndLabel}>
-                                        <Icon fill={'#000'} width={25} height={25} name={item.iconName}/>
-                                        <Text style={{color: '#000', marginLeft: 30}}>{item.label}</Text>
-                                    </View>
-                                    {item.rightArrow &&
-                                    <Icon fill={'gray'} width={15} height={15} style={style.arrowIcon}
-                                          name={item.state ? 'down_arrow' : 'next'}/>}
-                                </TouchableOpacity>
-                                {item.sub ?
-                                    item.state && <View style={style.collapse}>
-                                        {
-                                            item.sub.map((item, index) => {
-                                                return <DrawerItem
-                                                    key={index}
-                                                    style={style.innerContent}
-                                                    labelStyle={{color: '#000'}}
-                                                    label={item.sublabel}
-                                                    onPress={() => {
-                                                        props.navigation.navigate(item.subNav)
-                                                    }}
-                                                />
-                                            })}
-
-                                    </View>
-                                    : null
-                                }
-                            </View>
-                        )
-
-                    })}
-                    <View style={style.bottomDrawerSection}>
-                        <View style={style.lang}>
-                            <DrawerItem
-                                icon={() => <Icon fill={'#000'} width={25} height={25} name={'language'}/>}
-                                label="Language"
-                                style={style.singleItem}
-                                labelStyle={{color: '#000'}}
-                                onPress={() => {
-                                    console.log('lang')
-                                }}
-                            />
-                            <Text>English</Text>
-                        </View>
-
-                        <DrawerItem
-                            icon={() => <Icon fill={'#000'} width={25} height={25} name={'signout'}/>}
-                            label="Sign Out"
-                            style={style.singleItem}
-                            labelStyle={{color: '#000'}}
-                            onPress={() => {
-                                navigation.navigate('SignOut')
-                            }}
-                        />
-                    </View>
-                </View>
-            </DrawerContentScrollView>
-        </View>
-    )
-}
+  const {navigation} = props;
+  const [state, setDrawer] = React.useState({
+    Beneficiary: false,
+    Accounts: false,
+  });
+  const setState = (name) => {
+    setDrawer({...state, [name]: !state[name]});
+  };
+  return (
+    <View style={{flex: 1}}>
+      <View style={style.userInfoSection}>
+        <Image
+          style={style.profileImg}
+          source={{
+            uri:
+              'https://images.unsplash.com/photo-1601393961815-17bad25fb4ea?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1101&q=80',
+          }}
+        />
+      </View>
+      <View style={{paddingBottom: 1}}>
+        {drawerFunction(navigation).map((item, index) => {
+          return (
+            // <View key={index} style={style.DrawerSection}>
+            //                                  <TouchableHighlight underlayColor={AppStyles.button_primary} onPress={item.setFunction} style={style.mainTitleWrapper1}>
+            //                                     <View style={style.iconAndLabel}>
+            //                                     <Icon name={'Profile'} width={20} height={20} fill={'red'}/>
+            //                                     <Text style={{color: '#000', marginLeft: 30}}>{item.label}</Text>
+            //                                     </View>
+            //                                  </TouchableHighlight>
+            //                              </View>
+            <DrawerItem
+              icon={() => (
+                <Icon
+                  fill={'#1838B6'}
+                  width={20}
+                  height={20}
+                  name={'Profile'}
+                />
+              )}
+              label={item.label}
+              onPress={item.setFunction}
+              activeBackgroundColor={AppStyles.button_primary}
+              inactiveBackgroundColor={'#fff'}
+              activeTintColor={'#fff'}
+              inactiveTintColor={'#000'}
+              style={{
+                height: 35,
+                justifyContent: 'center',
+              }}
+              labelStyle={{fontSize: 16}}
+            />
+          );
+        })}
+      </View>
+      <View style={style.bottomDrawerSection}>
+        {botttomDrawerFunction(navigation).map((item, index) => {
+          return (
+            <TouchableOpacity
+              onPress={item.setFunction}
+              style={style.mainTitleWrapper}>
+              <View style={style.iconAndLabel}>
+                <Icon
+                  name={'Profile'}
+                  width={20}
+                  height={20}
+                  fill={'#1838B6'}
+                />
+                <Text style={{color: '#000', marginLeft: 30, fontSize: 16}}>
+                  {item.label}
+                </Text>
+              </View>
+              <Text
+                style={{
+                  color: AppStyles.font_colored,
+                  marginRight: 30,
+                  fontSize: 16,
+                }}>
+                {item.leftText ? 'English' : ''}
+              </Text>
+            </TouchableOpacity>
+          );
+        })}
+      </View>
+    </View>
+  );
+};
 
 const style = StyleSheet.create({
-    mainTitleWrapper1: {
-        height: 50,
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingLeft: 20,
-    },
-    iconAndLabel: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        flex: 1,
-        justifyContent: 'flex-start',
-    },
-    collapse: {
-        backgroundColor: 'gray',
-    },
-    profile: {
-        marginLeft: 15,
-        flexDirection: 'column',
-    },
-    singleItem: {
-        height: 40,
-        justifyContent: 'center',
-    },
+  drawerContent: {
+    flex: 1,
+  },
+  userInfoSection: {
+    backgroundColor: AppStyles.header_bg_color_1,
+    height: 80,
+    justifyContent: 'center',
+  },
+  profileImg: {
+    width: '100%',
+    height: 80,
+  },
 
-    innerContent: {
-        height: 30,
-        marginLeft: '28%',
-        justifyContent: 'center',
-    },
-
-    drawerContent: {
-        flex: 1,
-    },
-    userInfoSection: {
-        paddingLeft: '15%',
-        backgroundColor: 'blue',
-        height: 100,
-        justifyContent: 'center',
-    },
-    title: {
-        color: '#fff',
-    },
-    caption: {
-        color: '#fff',
-    },
-
-    DrawerSection: {
-        borderBottomColor: '#f4f4f4',
-        borderBottomWidth: 1,
-        backgroundColor: '#fff',
-        justifyContent: 'center',
-
-    },
-    bottomDrawerSection: {
-        paddingTop: 10,
-        borderBottomColor: '#f4f4f4',
-        borderBottomWidth: 1,
-        backgroundColor: 'gray',
-        flex: 1,
-    },
-    arrowIcon: {
-        marginRight: 15,
-    },
-    mainTitleWrapper: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-    },
-    profileImg: {
-        borderRadius: 20,
-        width: 40,
-        height: 40,
-    },
-    lang: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        marginRight: '10%',
-        height: 40,
-
-    }
-
-})
-
+  DrawerSection: {
+    backgroundColor: '#fff',
+    justifyContent: 'center',
+  },
+  bottomDrawerSection: {
+    paddingTop: 5,
+    backgroundColor: '#f4f4f4',
+    flex: 1,
+  },
+  //   mainTitleWrapper1: {
+  //     flexDirection: 'row',
+  //     alignItems: 'center',
+  //     justifyContent: 'space-between',
+  //   },
+  mainTitleWrapper: {
+    height: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingLeft: 20,
+    // borderColor:'red',borderWidth:3
+  },
+  iconAndLabel: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    justifyContent: 'flex-start',
+  },
+});

@@ -7,13 +7,12 @@
  */
 import 'react-native-gesture-handler';
 import React from 'react';
-import {Platform, View} from 'react-native';
+import { Platform, View,Text} from 'react-native';
 import {createStackNavigator} from '@react-navigation/stack';
 import {NavigationContainer} from '@react-navigation/native';
 import AppStyles from './src/App.style';
 import PublicNavigation from './src/variables/routes.public';
 import PrivateNavigation from './src/variables/routes.private';
-
 const Stack = createStackNavigator();
 
 type AppStates = {
@@ -42,11 +41,12 @@ class App extends React.Component {
     }
   };
 
+
   render() {
     const {isLoggedIn} = this.state;
     return (
       <>
-        <NavigationContainer>
+ <NavigationContainer>
           {isLoggedIn ? (
             this.navigationType('dynamic')
           ) : (

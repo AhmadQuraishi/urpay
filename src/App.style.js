@@ -10,8 +10,8 @@ class AppStyles {
     color_primary: string;
     color_secondary: string;
     color_1: string = '#939CBD';//used in tour indecator
-    color_2: string;
-    color_3: string;
+    color_2: string = '#465fb9'; //used in the dashboard (loyalty container)
+    color_3: string = '#939CBD'; //used in progressbar backgound
     color_4: string;
     color_5: string;
     color_6: string;
@@ -20,21 +20,24 @@ class AppStyles {
     color_9: string;
     color_10: string;
 
-    bg_color_1: string;
+    bg_color_1: string = '#f3f7fd';
     bg_color_2: string;
 
-    border_light: string;
+    border_light: string = '#ffffff';
     border_dark: string;
 
-    header_bg_color_1: string = '#1838B6';
+    header_bg_color_1: string = '#2d4396';
     header_bg_color_2: string = '#ffffff';
 
     icon_color_1: string = '#fff';
-    icon_color_2: string = '#000';
+    icon_color_2: string = '#2d4396';
+
+    card_bg_color:string= '#fff';
 
     //============= fonts ================
 
     font_light: string = '#6d7691';
+    font_lighter: string = '#8cd6ef';
     font_dark: string = '#444444';
     font_colored: string = '#1838B6';
     font_white: string = '#fff';
@@ -42,13 +45,15 @@ class AppStyles {
     //=========== buttons ===============
     button_primary: string = '#1838B6';
     button_secondary: string = '#3cccf1';
-    button_dark:string = '#000';
-    button_disabled:string = '#e9e9e9';
-    button_success:string = '#00b894';
-    button_warning:string = '#fe5f5f';
+    button_dark: string = '#000';
+    button_disabled: string = '#e9e9e9';
+    button_success: string = '#00b894';
+    button_warning: string = '#fe5f5f';
     //============= general ==============
     disabled_opacity: number = 0.5;
-    header_height = 70;
+    header_height = 60;
+    page_padding = 15;
+    card_border_radius= 10;
 
     constructor(colors: Object) {
 

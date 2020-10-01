@@ -10,6 +10,8 @@ target 'DWP' do
 
   pod 'RNSVG', :path => '../node_modules/react-native-svg'
 
+  pod 'BVLinearGradient', :path => '../node_modules/react-native-linear-gradient'
+
   target 'DWPTests' do
     inherit! :complete
     # Pods for testing
@@ -33,3 +35,4 @@ target 'DWP-tvOS' do
     # Pods for testing
   end
 end
+

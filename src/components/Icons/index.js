@@ -11,6 +11,7 @@ import LevelLine from '../../assets/icons/7-Level-line-01.svg';
 import RightSide from '../../assets/icons/9-right-slide-01.svg';
 import Configuration from '../../assets/icons/9-Configurations.svg';
 import Back from '../../assets/icons/back.svg';
+import Dashboard from '../../assets/icons/dashboard.svg';
 
 
 type Props = {
@@ -37,6 +38,8 @@ function Icon(props: Props) {
             return (<Loyalty width={width} height={height} fill={fill}/>);
         case 'Star':
             return (<Star width={width} height={height} fill={fill}/>);
+        case 'Dashboard':
+            return(<Dashboard width={width} height={height} fill={fill}/>)
         case 'Savings':
             return (<Savings width={width} height={height} fill={fill}/>);
         case 'LevelLine':

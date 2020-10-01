@@ -53,7 +53,7 @@ class App extends React.Component {
             <>
                 <NavigationContainer>
                     {
-                        isLoggedIn ? this.navigationType('dynamic') :
+                        isLoggedIn ? this.navigationType('drawer') :
                             <PublicNavigation initialRouteName={'Tour'}/>
                     }
                 </NavigationContainer>

@@ -1,8 +1,8 @@
 // @flow
 import * as React from 'react';
-import {View, Animated, ScrollView, Image, Dimensions, StyleSheet} from 'react-native';
+import {Animated, Dimensions, Image, ScrollView, View} from 'react-native';
+import style from './style';
 import {Text} from "../Text";
-import {AppStyles} from "../../App.style";
 
 type Props = {
     height: string | number,
@@ -104,7 +104,13 @@ class Carousel extends React.Component<Props, State> {
                                 return (
                                     <View style={{flexDirection: 'column'}}
                                           key={index}>
-                                        <View style={{width: this._deviceWidth,flex:1}}>
+                                        <View style={{
+                                            width: this._deviceWidth,
+                                            flex: 1,
+                                            justifyContent: 'center',
+                                            alignItems: 'center',
+                                            overflow: 'hidden'
+                                        }}>
                                             {/*<View style={{*/}
                                             {/*    position: 'absolute',*/}
                                             {/*    top: 0,*/}
@@ -115,8 +121,21 @@ class Carousel extends React.Component<Props, State> {
                                             {/*    opacity: this.props.overlayOpacity,*/}
                                             {/*    zIndex: 1,*/}
                                             {/*}}/>*/}
-                                            <Image key={index} source={{uri: dt.img}}
-                                                   style={{height: '100%', width: '100%'}}/>
+
+                                            <Image source={require('../../assets/img/sliderBG.png')}
+                                                   resizeMode={'cover'}
+                                                   style={[{
+                                                       width: this._deviceWidth + 100,
+                                                       position: 'absolute',
+                                                       top: 30,
+                                                   }, index % 2 === 0 ? {left: -100} : {
+                                                       right: -100,
+                                                       transform: [{rotate: '300deg'}]
+                                                   }]}/>
+                                            <Image source={dt.img}
+                                                   style={{height: 250, width: 250, left: 10, alignSelf: 'center'}}
+                                                   resizeMode={'contain'}/>
+
                                         </View>
                                         <View style={style.textContainer}>
                                             <Text weight={'regular'} style={style.title}>No Hassle Payment</Text>
@@ -134,13 +153,13 @@ class Carousel extends React.Component<Props, State> {
                         this.props.data.map((x, index) => {
                             return (
                                 <Animated.View key={index} style={{
-                                width: this.animationEffect(index),
-                                height: 5,
-                                borderRadius: 4,
-                                backgroundColor: this.props.indicatorColor,
-                                opacity: this.animationEffectColor(index),
-                                marginLeft: 3,
-                            }}/>);
+                                    width: this.animationEffect(index),
+                                    height: 5,
+                                    borderRadius: 6,
+                                    backgroundColor: this.props.indicatorColor,
+                                    opacity: this.animationEffectColor(index),
+                                    marginLeft: 3,
+                                }}/>);
                         })
                     }
                 </View>
@@ -150,41 +169,6 @@ class Carousel extends React.Component<Props, State> {
 };
 
 
-const style = StyleSheet.create({
-    mainPageContainer: {
-        width: '100%',
-        height: '100%',
-        alignItems: 'center',
-        backgroundColor: '#fff',
-    },
-    scrollViewContainer: {},
-    textContainer: {
-        flexDirection: 'column',
-        justifyContent: 'center',
-        alignItems: 'center',
-        alignSelf: 'center',
-        marginTop: 20,
-        width: "80%",
-    },
-    title: {
-        fontSize: 18,
-        color: AppStyles.font_colored,
-        fontWeight: "700",
-        marginBottom: 10,
-        textAlign: 'center'
-    },
-    subTitle: {
-        fontSize: 15,
-        color: AppStyles.font_dark,
-        textAlign: 'center'
-    },
-    indicatorContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginTop: 50,
-        zIndex: 2,
-    }
-})
+
 
 export default Carousel;

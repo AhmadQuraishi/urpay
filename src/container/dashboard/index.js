@@ -1,17 +1,21 @@
 // @flow
 import * as React from 'react';
-import {View} from "react-native";
+import {View, Text} from "react-native";
 import RText from "../../components/Typogrphy/RText";
 import Icon from "../../components/Icons";
+import {AppHeader} from "../../components/AppHeader";
 
-type Props = {
-
-};
+type Props = {};
 export const Dashboard = (props: Props) => {
+
+    /**
+     * Will be used on android only
+     * @type {unknown}
+     */
+    const menuToggle = React.useCallback(() => {
+
+    }, []);
     return (
-        <View>
-            <RText text='text'/>
-            <Icon name='back' fill={'black'} height={20} width={20}/>
-        </View>
+        <AppHeader headerText={'khaled'} leftIcon={{icon: 'Profile', action: menuToggle}}/>
     );
 };

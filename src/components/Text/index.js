@@ -7,7 +7,7 @@ type Props = {
     weight: 'bold' | 'light' | 'regular'
 };
 
-export class Text extends Component<Props> {
+class Text extends Component<Props> {
 
     fontWeight = ()=>{
         switch (this.props.weight){
@@ -31,6 +31,8 @@ export class Text extends Component<Props> {
         );
     }
 }
+
+export default Text
 
 
 

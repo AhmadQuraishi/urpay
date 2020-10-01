@@ -9,7 +9,7 @@ class AppStyles {
     //=============== colors ===============
     color_primary: string;
     color_secondary: string;
-    color_1: string = '#444444';
+    color_1: string = '#939CBD';//used in tour indecator
     color_2: string;
     color_3: string;
     color_4: string;

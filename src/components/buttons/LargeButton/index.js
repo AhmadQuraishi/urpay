@@ -69,7 +69,7 @@ const styles = StyleSheet.create({
     backgroundColor: AppStyles.button_primary,
   },
   secondary: {
-    backgroundColor: AppStyles.button_secondary,
+    backgroundColor: '#fff',
   },
   Btn: {
     justifyContent: 'center',

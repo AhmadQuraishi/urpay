@@ -38,7 +38,12 @@ class AppStyles {
     font_dark: string = '#444444';
     font_colored: string = '#1838B6';
     font_white: string = '#fff';
+    //============= inputField ================
 
+    inputField_color_1: string = '#9f9f9f';
+    inputField_color_2 : stirng = '#1838B6'
+    inputField_success: string = '#00b894';
+    inputField_warning: string = '#fe5f5f';
     //=========== buttons ===============
     button_primary: string = '#1838B6';
     button_secondary: string = '#3cccf1';

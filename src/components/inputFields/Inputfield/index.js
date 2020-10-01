@@ -1,8 +1,8 @@
 import React, { useState,useEffect} from 'react'
 import {TouchableOpacity,StyleSheet,Text,View,TextInput,Animated,TouchableWithoutFeedback} from 'react-native'
-import style from './style.scss'
+import {AppStyles} from '../../../App.style';
 import Icon from '../../Icons'
-import Sass from '../../../App.scss'
+
 
  type InputFieldProps = {
   label: string,
@@ -60,10 +60,6 @@ const InputField = (props:InputFieldProps) => {
             inputRange: [0, 1],
             outputRange: [14, -10],
           }),
-        color:_labelAnitmation.interpolate({
-            inputRange: [0, 1],
-            outputRange: [Sass.inputFieldColor, Sass.inputFieldColor],
-          }),
       }
 
       const HandleValidation = (name,value) =>{
@@ -90,37 +86,37 @@ const ValidValue = validationType()
 
 
    return(
-    <View style={style.container}>
+    <View style={styles().container}>
     {validation ?
     <View>
-    <Animated.Text style={[labelStyle,style.label]}>{label}</Animated.Text>
-    <View style={style.icon}>
+    <Animated.Text style={[labelStyle,styles().label]}>{label}</Animated.Text>
+    <View style={styles().icon}>
     <Icon name={ValidValue===true ? 'circleCheck' : ValidValue===false? 'alert' : ''} width={20} height={20}
-    fill={ValidValue===true ? Sass.success : Sass.warning}/>
+    fill={ValidValue===true ? AppStyles.inputField_success : AppStyles.inputField_warning}/>
     <TouchableOpacity activeOpacity={1.0} onPress={()=>console.log('click')} >
     <View>
-    <Icon name={icon} width={20} height={20}
-    fill={Sass.inputFieldColor} style={style.iconMargin}/>
+    <Icon name={icon?icon:''} width={20} height={20}
+    fill={AppStyles.inputField_color_1} style={styles().iconMargin}/>
     </View>
     </TouchableOpacity>
     </View>
        <TextInput
        onChangeText={text => HandleValidation(name,text)} ref={inputRef}
-       style={[styles(ValidValue).borderColor,style.InputField]} onFocus={()=>handleFocus(true)}
+       style={[styles(ValidValue).borderColor,styles().InputField]} onFocus={()=>handleFocus(true)}
        onBlur={()=>handleFocus(false)} secureTextEntry={type==='password'? iconToggle : false}
        defaultValue={initialValue} editable={editable} keyboardType={keyboardType}
        maxLength={maxLength} returnKeyType={returnKeyType} ></TextInput>
-       {ValidValue===false && <Text style={[style.errorMessage,{lineHeight:30}]}>{isValid.errorMessage}</Text>}
+       <Text style={[styles().errorMessage]}>{ValidValue===false? isValid.errorMessage:''}</Text>
        </View>
 :
 <View>
-    <Animated.Text style={[labelStyle,style.label]}>{label}</Animated.Text>
+    <Animated.Text style={[labelStyle,styles().label]}>{label}</Animated.Text>
     <TouchableWithoutFeedback onPress={toggleIcon}><View>
-        <Icon  name={icon} width={20} height={20} fill={Sass.inputFieldColor} style={style.icon}/></View>
+        <Icon  name={icon?icon:''} width={20} height={20} fill={AppStyles.inputField_color_1} style={styles().icon}/></View>
         </TouchableWithoutFeedback >
        <TextInput
        onChangeText={text => HandleText(name,text)} ref={inputRef}
-       style={[style.InputField,styles().borderColor]} onFocus={()=>handleFocus(true)}
+       style={[styles().InputField,styles().borderColor]} onFocus={()=>handleFocus(true)}
        onBlur={()=>handleFocus(false)} secureTextEntry={type==='password'? iconToggle : false}
        defaultValue={initialValue} editable={editable} keyboardType={keyboardType}
        maxLength={maxLength} returnKeyType={returnKeyType}></TextInput>
@@ -144,9 +140,36 @@ InputField.defaultProps = {
 
 const styles  = (isValid) => StyleSheet.create({
 borderColor:{
-    borderBottomColor: isValid ? Sass.success : isValid==false ? Sass.warning : Sass.inputFieldColor
+    borderBottomColor: isValid ? AppStyles.inputField_success : isValid==false ? AppStyles.inputField_warning :  AppStyles.inputField_color_1
 },
-
+InputField:{
+  borderBottomWidth:1,
+  fontSize:14,
+},
+label:{
+  fontSize: 14,
+  textAlign: 'left',
+  color:AppStyles.inputField_color_1,
+},
+icon:{
+position:'absolute',
+right: 10,
+top:18,
+flexDirection:'row',
+justifyContent:'space-between'
+},
+iconMargin:{
+marginLeft:20
+},
+errorMessage:{
+  textAlign:'left',
+  color:AppStyles.inputField_warning
+},
+container:{
+  marginTop:18,
+  padding:1,
+  width: '100%',
+}
 })
 
 export default InputField

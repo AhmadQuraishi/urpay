@@ -42,7 +42,10 @@ class AppStyles {
     //=========== buttons ===============
     button_primary: string = '#1838B6';
     button_secondary: string = '#3cccf1';
-
+    button_dark:string = '#000';
+    button_disabled:string = '#e9e9e9';
+    button_success:string = '#00b894';
+    button_warning:string = '#fe5f5f';
     //============= general ==============
     disabled_opacity: number = 0.5;
     header_height = 70;
@@ -74,11 +77,14 @@ class AppStyles {
         this.font_dark = colors['font_dark'];
         this.font_light = colors['font_light'];
 
+
         this.header_bg_color_1 = colors['header_bg_color_1'];
         this.header_bg_color_2 = colors['header_bg_color_2'];
 
         this.icon_color_1 = colors['icon_color_1'];
         this.icon_color_2 = colors['icon_color_2'];
+
+
     }
 }
 

@@ -66,8 +66,8 @@ const styles = (shape) => StyleSheet.create({
         borderColor: AppStyles.button_primary,
     },
     secondary: {
-        backgroundColor: AppStyles.button_secondary,
-        borderColor: AppStyles.button_secondary,
+        backgroundColor:AppStyles.button_secondary,
+        borderColor:AppStyles.button_secondary,
     },
     tertiary: {
         backgroundColor: AppStyles.button_dark,
@@ -78,7 +78,7 @@ const styles = (shape) => StyleSheet.create({
         color: AppStyles.font_white,
     },
     secondaryTxt: {
-        color: AppStyles.font_white,
+        color:AppStyles.font_white,
     },
     tertiaryTxt: {
         color: AppStyles.font_white,

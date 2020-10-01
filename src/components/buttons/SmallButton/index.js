@@ -1,6 +1,6 @@
 import React from 'react'
 import {TouchableOpacity,StyleSheet,Text} from 'react-native'
-import style from './style.scss'
+import {AppStyles} from '../../../App.style';
 
  type SmallButtonProps = {
     label: string,
@@ -17,24 +17,24 @@ const SmallButton = (props:SmallButtonProps) => {
     const buttonMood = (color,shape) => {
         switch(color+" && "+shape) {
             case 'primary && square':
-              return [style.primary,style.squareButton]
+              return [styles.primary,styles.squareButton]
             case 'primary && round':
-               return [style.primary,style.rrBtn]
+               return [styles.primary,styles.rrBtn]
               case 'secondary && round':
-                return [style.secondary,style.rrBtn]
+                return [styles.secondary,styles.rrBtn]
             case 'white && round':
-                return [style.white,style.rrBtn]
+                return [styles.white,styles.rrBtn]
             case 'white && square':
-                    return [style.white,style.squareButton]
+                    return [styles.white,styles.squareButton]
             default:
-                return [style.white,style.squareButton]
+                return [styles.white,styles.squareButton]
           }
     }
  
    return(
-   <TouchableOpacity style = {[disabled === true ? style.disableBtnOpacity : '',buttonMood(color,shape),styles.shadow]}
+   <TouchableOpacity style = {[disabled === true ? styles.disableBtnOpacity : '',buttonMood(color,shape),styles.shadow]}
    onPress={action} disabled={disabled}>
-    <Text style={[style.Txt ,color ==='primary'? style.primaryTxt : color ==='secondary'&& shape==='round'? style.secondaryTxt : style.tertiaryTxt]}>{label}
+    <Text style={[styles.Txt ,color ==='primary'? styles.primaryTxt : color ==='secondary'&& shape==='round'? styles.secondaryTxt : styles.tertiaryTxt]}>{label}
     </Text></TouchableOpacity>
    )
 
@@ -54,6 +54,49 @@ shadow:{
     shadowRadius: 6,
     elevation: 5, 
 },
+Txt:{
+    fontSize: 16,
+    fontWeight:'bold',
+    textAlign:'center',
+},
+primaryTxt:{
+    color:AppStyles.font_white,
+},
+secondaryTxt:{
+    color:AppStyles.font_white,
+},
+tertiaryTxt:{
+    color: '#000',
+},
+disableBtnOpacity:{
+    opacity:AppStyles.disabled_opacity,
+},
+rrBtn:{
+    justifyContent:'center',
+    borderWidth:2,
+    height:30,
+    width:73,
+    borderRadius: 23,
+},
+primary:{
+    backgroundColor:AppStyles.button_primary,
+    borderColor:AppStyles.button_primary,
+},
+secondary:{
+    backgroundColor:AppStyles.button_secondary,
+    borderColor:AppStyles.button_secondary,
+},
+white:{
+    backgroundColor:'#fff',
+    borderColor:'#fff',
+},
+squareButton:{
+    justifyContent:'center',
+    height:27,
+    width:61,
+    borderRadius: 5,
+}
+
 })
 
 export default SmallButton

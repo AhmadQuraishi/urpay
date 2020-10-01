@@ -1,7 +1,6 @@
 import React from 'react'
 import {TouchableOpacity,StyleSheet,Text} from 'react-native'
-import style from './style.scss'
-import Sass from '../../../App.scss';
+import {AppStyles} from "../../../App.style";
 
 type ButtonProps = {
     label: string,
@@ -13,54 +12,108 @@ type ButtonProps = {
 
 const StandardButton = (props:ButtonProps) => {
   const   {label,color,action,shape,disabled} = props
+
     const buttonMood = (color,shape) => {
         switch(color+" && "+shape) {
             case 'primary && square':
-              return [style.primary,style.squareButton]
+              return [styles().primary,styles().squareButton]
             case 'primary && round':
-               return [style.primary,style.rrBtn]
+               return [styles().primary,styles().rrBtn]
             case 'secondary && round':
-                return [style.secondary,style.rrBtn]
+                return [styles().secondary,styles().rrBtn]
             case 'secondary && square':
-                    return [style.secondary,style.squareButton]
+                    return [styles().secondary,styles().squareButton]
             case 'dark && square':
-                return [style.tertiary,style.squareButton]
+                return [styles().tertiary,styles().squareButton]
             case 'dark && round':
-                return [style.gray,style.rrBtn]
+                return [styles().gray,styles().rrBtn]
             default:
-                return [style.primary,style.rrBtn]
+                return [styles().primary,styles().rrBtn]
           }
     }
 
     const buttonTxtMood = (color) => {
         switch(color) {
             case 'primary':
-              return style.primaryTxt
+              return styles().primaryTxt
             case 'secondary':
-                return style.secondaryTxt
+                return styles().secondaryTxt
           }
     }
 
    return(
-   <TouchableOpacity style = {[disabled === true ? style.disableBtnOpacity : '',buttonMood(color,shape),props.style] }
+   <TouchableOpacity style = {[disabled === true ? styles().disableBtnOpacity : '',buttonMood(color,shape),props.style] }
    onPress={action} disabled={disabled}>
     <Text style={[styles(shape).Txt ,buttonTxtMood(color) ]}>{label}
     </Text></TouchableOpacity>
    )
 
 }
+const styles = (shape) => StyleSheet.create({
+    Txt:{
+        fontSize: shape ==='square' ? 14 : 18,
+        color:shape ==='square' ? AppStyles.font_white : '#000',
+        fontWeight:'bold',
+        textAlign:"center"
+    },
+    primary:{
+        backgroundColor:AppStyles.button_primary,
+        borderColor:AppStyles.button_primary,
+        },
+    secondary:{
+        backgroundColor:AppStyles.button_secondary,
+        borderColor:AppStyles.button_secondary,
+        },
+    tertiary:{
+        backgroundColor:AppStyles.button_dark,
+        borderColor:AppStyles.button_dark,
+        },
+    
+    primaryTxt:{
+        color:AppStyles.font_white,
+        },
+    secondaryTxt:{
+        color:AppStyles.font_white,
+        },
+    tertiaryTxt:{
+        color:AppStyles.font_white,
+        },
+    disableBtnTxt:{
+        color:'#000',
+        fontSize:18,
+    },
+    disableBtnOpacity:{
+        opacity:AppStyles.disabled_opacity,
+    },
+    rrBtn:{
+        justifyContent:'center',
+        alignItems:'center',
+        borderWidth:2,
+        height:45,
+        width:113,
+        borderRadius: 23,
+        borderWidth:2,
+    },
+    gray:{
+        backgroundColor:AppStyles.button_disabled,
+        borderColor:AppStyles.button_disabled,
+    },
+    squareButton:{
+        justifyContent:'center',
+        alignItems:'center',
+        borderWidth:2,
+        height:33,
+        width:90,
+        borderRadius: 5,
+        borderWidth:2,
+    }
+})
+
 StandardButton.defaultProps = {
     color: 'primary',
     shape:'round' ,
     disabled: false,
   }
-const styles = (shape) => StyleSheet.create({
-    Txt:{
-        fontSize: shape ==='square' ? 14 : 18,
-        color:shape ==='square' ? Sass.white : Sass.black,
-        fontWeight:'bold',
-        textAlign:"center"
-    },
-})
+
 
 export default StandardButton

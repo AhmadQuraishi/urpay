@@ -1,3 +1,4 @@
+import * as React from 'react';
 import {Dashboard} from "../container/dashboard";
 import {createStackNavigator} from "@react-navigation/stack";
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
@@ -10,6 +11,19 @@ const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
 const Drawer = createDrawerNavigator();
 
+
+
+
+
+const DashboardRoutes = () => {
+    return (
+        <StackNavigation.Navigator headerMode={'none'}>
+            <StackNavigation.Screen name={'dashboard'} component={Dashboard}/>
+        </StackNavigation.Navigator>
+    );
+};
+
+
 const PrivateRoutes = [
     {
         name: 'Dashboard',
@@ -19,7 +33,10 @@ const PrivateRoutes = [
         visible: true
     }
 ]
+
+//===================== RENDER NAVIGATION COMPONENT ========================
 const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
+    const {type} = props;
     if (type === 'tab') {
         return (
             <Tabs.Navigator tabBar={props => <TabNavigationContent {...props}/>}>
@@ -48,13 +65,6 @@ const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
 }
 
 
-const DashboardRoutes = () => {
-    return (
-        <StackNavigation.Navigator headerMode={'none'}>
-            <StackNavigation.Screen name={'categoriesList'} component={Dashboard}/>
-        </StackNavigation.Navigator>
-    );
-};
 
 
 export default PrivateNavigation

@@ -5,7 +5,7 @@ import {hasNotch} from 'react-native-device-info';
 import style from './style.scss';
 import {Image} from 'react-native-svg';
 import Icon from '../Icons';
-import Text from '../Typogrphy/LText';
+import Text from '../Text';
 import {AppStyles} from "../../App.style";
 
 type Props = {
@@ -17,6 +17,7 @@ type Props = {
     rightIcon: Array<{ icon: string, action: ()=>void, fill: string }>
 };
 export const AppHeader = (props: Props) => {
+
     const headerColorSelection = () => {
         switch (props.bgColor) {
             case 'color_1':
@@ -53,7 +54,7 @@ export const AppHeader = (props: Props) => {
                 {
                     typeof props.leftIcon !== 'undefined' ?
                         <TouchableOpacity onPress={props.leftIcon.action}>
-                            <Icon name={props.leftIcon.icon} width={20} height={20}/>
+                            <Icon name={props.leftIcon.icon} width={20} height={20} fill={AppStyles.icon_color_1}/>
                         </TouchableOpacity>
                         : <View/>
                 }

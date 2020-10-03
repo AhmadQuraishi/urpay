@@ -135,7 +135,7 @@ const styles = (isValid, isFocused, keyboardType) =>
             },
             shadowOpacity: 0.25,
             shadowRadius: 6,
-            elevation: 2,
+            elevation: 1,
         },
         InputField: {
             borderColor: isFocused
@@ -145,10 +145,10 @@ const styles = (isValid, isFocused, keyboardType) =>
             shadowOffset: {width: 0, height: 0},
             shadowOpacity: isFocused ? 0.2 : 0,
             shadowRadius: 5,
-            color:AppStyles.inputField_selected_border,
+            color: AppStyles.inputField_selected_border,
             elevation: 5,
             borderWidth: 1,
-            paddingLeft: keyboardType === 'phone-pad'? 30:5,
+            paddingLeft: keyboardType === 'phone-pad' ? 30 : 5,
             height: 40,
             backgroundColor: "#fff",
             fontSize: 14,

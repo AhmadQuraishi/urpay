@@ -16,13 +16,7 @@ import {Util} from "../../util";
 
 export const DrawerContent = (props) => {
     const {navigation} = props;
-    const [state, setDrawer] = React.useState({
-        Beneficiary: false,
-        Accounts: false,
-    });
-    const setState = (name) => {
-        setDrawer({...state, [name]: !state[name]});
-    };
+
     return (
         <View style={{flex: 1}}>
             <View style={style.userInfoSection}>

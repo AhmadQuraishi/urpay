@@ -55,6 +55,7 @@ class AppStyles {
     button_primary: string = '#2d4396';
     button_secondary: string = '#3cccf1';
     button_dark: string = '#000';
+    button_white: string = "#fff"
     button_disabled: string = '#e9e9e9';
     button_success: string = '#00b894';
     button_warning: string = '#fe5f5f';

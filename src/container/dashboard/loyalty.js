@@ -19,7 +19,7 @@ export const Loyalty = (props: Props) => {
                 <Text style={style.loyaltyLabel}>Loyalty Point</Text>
             </View>
             <View style={style.loyaltyPointsContainer}>
-                <Icon name={'Loyalty'} width={15} height={15} fill={AppStyles.font_white}/>
+                <Icon name={'Loyalty'} width={18} height={18} fill={AppStyles.font_white}/>
                 <Text style={style.loyaltyPointsText}>1,800</Text>
             </View>
         </View>

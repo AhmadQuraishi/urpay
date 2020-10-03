@@ -16,13 +16,13 @@ export const Balance = (props: Props) => {
         {
             transform: [{
                 translateX: props.animationValue.interpolate({
-                    inputRange: [0, 5, 10],
+                    inputRange: [0, 50, 100],
                     outputRange: [0, 0, 30],
                     extrapolate: 'clamp'
                 })
             }, {
                 translateY: props.animationValue.interpolate({
-                    inputRange: [0, 10],
+                    inputRange: [0, 100],
                     outputRange: [0, -70],
                     extrapolate: 'clamp'
                 })
@@ -32,8 +32,8 @@ export const Balance = (props: Props) => {
 
     const totalBalanceLabelAnimation = React.useRef({
         opacity: props.animationValue.interpolate({
-            inputRange: [5, 5, 10],
-            outputRange: [1, 1, 0]
+            inputRange: [50, 100],
+            outputRange: [1,  0]
         })
     }).current;
 
@@ -41,7 +41,7 @@ export const Balance = (props: Props) => {
         {
             transform: [{
                 translateY: props.animationValue.interpolate({
-                    inputRange: [0, 10],
+                    inputRange: [0, 100],
                     outputRange: [0, -70],
                     extrapolate: 'clamp'
                 })

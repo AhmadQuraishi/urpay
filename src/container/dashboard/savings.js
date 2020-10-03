@@ -16,7 +16,7 @@ export const Savings = (props: Props) => {
                 <Text style={style.savingSubTitle}>You are completely on track, keep it up!</Text>
             </View>
             <View style={style.savingsIcon}>
-                <Icon name={'Savings'} width={90} height={45} fill={null}/>
+                <Icon name={'Savings'} width={100} height={55} fill={null}/>
             </View>
         </View>
     );

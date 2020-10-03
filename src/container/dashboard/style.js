@@ -6,8 +6,12 @@ import {Util} from "../../util";
 const borderRadius = 15;
 const style = StyleSheet.create({
     mainContainer: {
+        position: 'absolute',
+        top: 0,
         width: '100%',
-        backgroundColor: AppStyles.header_bg_color_1,
+        height:20,
+        zIndex:10,
+        // backgroundColor: AppStyles.header_bg_color_1,
     },
     userName: {
         color: AppStyles.font_white,
@@ -27,6 +31,9 @@ const style = StyleSheet.create({
         borderTopRightRadius: borderRadius,
         marginTop: -20,
         paddingTop: 20,
+        paddingBottom:50,
+    },
+    pagePadding:{
         paddingLeft: AppStyles.page_padding,
         paddingRight: AppStyles.page_padding,
     },
@@ -35,7 +42,7 @@ const style = StyleSheet.create({
 
     amountContainer: {
         flexDirection: 'row',
-        backgroundColor: AppStyles.header_bg_color_1,
+        // backgroundColor: AppStyles.header_bg_color_1,
         justifyContent: 'space-between',
         alignItems: 'flex-start',
         paddingLeft: AppStyles.page_padding,
@@ -73,15 +80,16 @@ const style = StyleSheet.create({
         borderTopRightRadius: borderRadius,
     },
     loyaltyLabel: {
-        fontSize: Util.FontSize(10),
-        fontWeight: '500',
+        fontSize: Util.FontSize(11),
+        fontWeight: '600',
         color: AppStyles.font_white,
     },
     loyaltyPointsContainer: {
         flexDirection: 'row',
+        alignItems:'center'
     },
     loyaltyPointsText: {
-        fontSize: Util.FontSize(10),
+        fontSize: Util.FontSize(11),
         marginLeft: 5,
         color: AppStyles.font_white
     },
@@ -93,7 +101,7 @@ const style = StyleSheet.create({
         alignItems:'center',
         overflow:'hidden',
         width: '100%',
-        padding: 10,
+        padding: 15,
         backgroundColor: AppStyles.card_bg_color,
         borderRadius:AppStyles.card_border_radius,
         marginTop: 10

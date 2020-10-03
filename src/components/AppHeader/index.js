@@ -68,7 +68,7 @@ export const AppHeader = (props: Props) => {
                 <Animated.View style={{
                     flexDirection: 'row',
                     opacity: props.animateValue ? props.animateValue.interpolate({
-                        inputRange: [5, 10],
+                        inputRange: [50, 100],
                         outputRange: [0.8, 0]
                     }) : 1
                 }}>

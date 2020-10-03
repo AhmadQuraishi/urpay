@@ -5,7 +5,7 @@ import {AppStyles} from '../../../App.style';
 type LargeButtonProps = {
   label: string,
   action: () => void,
-  color: 'primary' | 'secondary',
+  color: 'primary' | 'secondary' | 'white',
   disabled: boolean,
 };
 
@@ -16,7 +16,7 @@ const LargeButton = (props: LargeButtonProps) => {
     <TouchableOpacity
       style={[
         disabled === true ? styles.disableBtnOpacity : '',
-        color === 'primary' ? styles.primary : styles.secondary,
+        color === 'primary' ? styles.primary : color === 'secondary' ? styles.secondary: styles.white,
         styles.Btn,
         styles.shadow,
       ]}
@@ -29,7 +29,7 @@ const LargeButton = (props: LargeButtonProps) => {
             ? styles.primaryTxt
             : color === 'secondary'
             ? styles.secondaryTxt
-            : '',
+            : styles.whiteBtntxt,
         ]}>
         {label}
       </Text>
@@ -69,8 +69,15 @@ const styles = StyleSheet.create({
     backgroundColor: AppStyles.button_primary,
   },
   secondary: {
-    backgroundColor: '#fff',
+    backgroundColor:AppStyles.button_secondary,
   },
+  whiteBtntxt: {
+    color: AppStyles.font_colored,
+},
+white:{
+    backgroundColor: AppStyles.button_white,
+    borderColor: AppStyles.button_white,
+},
   Btn: {
     justifyContent: 'center',
     alignItems: 'center',

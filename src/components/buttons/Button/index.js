@@ -5,7 +5,7 @@ import {AppStyles} from "../../../App.style";
 type ButtonProps = {
     label: string,
     action: () => void,
-    color: 'primary' | 'secondary' | 'dark',
+    color: 'primary' | 'secondary' | 'dark'| 'white',
     shape: 'square' | 'round',
     disabled: boolean,
     style: Object,
@@ -29,6 +29,10 @@ const StandardButton = (props: ButtonProps) => {
                 return [styles().tertiary, styles().squareButton]
             case 'dark && round':
                 return [styles().gray, styles().rrBtn]
+            case 'white && round':
+                return [styles().white, styles().rrBtn]
+            case 'white && square':
+                 return [styles().white, styles().squareButton]
             default:
                 return [styles().primary, styles().rrBtn]
         }
@@ -39,7 +43,9 @@ const StandardButton = (props: ButtonProps) => {
             case 'primary':
                 return styles().primaryTxt
             case 'secondary':
-                return styles().secondaryTxt
+                    return styles().secondaryTxt
+            case 'white':
+                return styles().whiteBtnTxt
         }
     }
 
@@ -83,6 +89,14 @@ const styles = (shape) => StyleSheet.create({
     tertiaryTxt: {
         color: AppStyles.font_white,
     },
+    whiteBtnTxt: {
+        color: AppStyles.font_colored,
+    },
+    white:{
+        backgroundColor: AppStyles.button_white,
+        borderColor: AppStyles.button_primary,
+        borderWidth:2,
+    },
     disableBtnTxt: {
         color: '#000',
         fontSize: 18,
@@ -93,7 +107,6 @@ const styles = (shape) => StyleSheet.create({
     rrBtn: {
         justifyContent: 'center',
         alignItems: 'center',
-        borderWidth: 2,
         height: 45,
         width: 113,
         borderRadius: 23,
@@ -108,7 +121,7 @@ const styles = (shape) => StyleSheet.create({
         height: 33,
         width: 90,
         borderRadius: 5,
-        borderWidth: 2,
+
     }
 })
 

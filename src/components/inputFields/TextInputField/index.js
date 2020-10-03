@@ -118,14 +118,14 @@ const styles = (isValid, isFocused) =>
         : AppStyles.inputField_color_1,
     },
     shadow: {
-      shadowColor: AppStyles.inputField_color_2,
+      shadowColor: '#000',
       shadowOffset: {
         width: 0,
         height: 2,
       },
       shadowOpacity: 0.25,
       shadowRadius: 6,
-      elevation: 2,
+      elevation: 1,
     },
     InputField: {
       borderColor: isFocused
@@ -136,6 +136,7 @@ const styles = (isValid, isFocused) =>
       borderRadius: 4,
       paddingHorizontal: 15,
       marginBottom: 10,
+      height:40,
     },
     label: {
       fontSize: 14,

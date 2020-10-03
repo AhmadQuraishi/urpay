@@ -7,24 +7,22 @@ import {
   FlatList,
   Modal,
 } from 'react-native';
+import { onChange } from 'react-native-reanimated';
 import {AppStyles} from '../../../App.style';
 import RoundButton from '../../buttons/RoundButton';
-import Title from '../../Typogrphy/Title'
+import Icon from '../../Icons'
 const Dropdown = (props) => {
-  const {title, items, multiSelect = false, fullpage = false,HeaderText='',includeIcon=false,Width} = props;
+  const {label, options,onChange, fullpage = false,HeaderText='',includeIcon=true,Width} = props;
   const [open, setOpen] = useState(false);
   const [selection, setSelection] = useState([{value: 'Select'}]);
   const toggle = () => setOpen(!open);
 
   function handleOnClick(item) {
     if (!selection.some((current) => current.id === item.id)) {
-      if (!multiSelect) {
         setSelection([item]);
+        onChange('name',item.value)
         setTimeout(()=>toggle(), 1000);
-      } else if (multiSelect) {
-        setSelection([...selection, item]);
-        setTimeout(()=>toggle(), 1000);
-      }
+        
     } else {
       let selectionAfterRemoval = selection;
       selectionAfterRemoval = selectionAfterRemoval.filter(
@@ -40,17 +38,15 @@ const Dropdown = (props) => {
     }
     return false;
   }
-  console.log(selection);
+
   return (
     <View>
-      <Text>{title}</Text>
+      <Text style={styles.labeltxt}>{label}</Text>
       <TouchableOpacity style={[styles.Dropdown,Width&&{width:Width}]} onPress={() => toggle(!open)}>
-        <Text style={{color: AppStyles.font_light, fontSize: 14}}>
+        <Text style={styles.labeltxt}>
           {selection[0].value}
         </Text>
-        {includeIcon&&<Text style={{color: AppStyles.font_light, fontSize: 14}}>
-          V
-        </Text>}
+        {includeIcon&&<Icon name='Profile' widht={15} height={15} fill={'#000'} />}
       </TouchableOpacity>
       {open && (
         <Modal
@@ -83,7 +79,7 @@ const Dropdown = (props) => {
                 </View>
                 </View>
                 <FlatList
-                  data={items}
+                  data={options}
                   renderItem={({item}) => (
                     <TouchableOpacity
                       onPress={() => handleOnClick(item)}
@@ -116,7 +112,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     fontSize: 14,
     borderRadius: 4,
-    padding: 15,
+    padding: 10,
     marginBottom: 10,
     flexDirection:'row',
     justifyContent:'space-between'
@@ -164,6 +160,9 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: AppStyles.font_dark,
   },
+  labeltxt:{
+    color: AppStyles.font_light, 
+    fontSize: 14},
 });
 
 export default Dropdown;

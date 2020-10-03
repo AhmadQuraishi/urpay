@@ -1,0 +1,72 @@
+// @flow
+import * as React from 'react';
+import {View, Animated} from 'react-native'
+import style from './style';
+import {Amount} from "../../components/Amount";
+import Text from "../../components/Text";
+import StandardButton from "../../components/buttons/Button";
+import {AppStyles} from "../../App.style";
+
+type Props = {
+    animationValue: number,
+};
+export const Balance = (props: Props) => {
+
+    const mainViewAnimation = React.useRef(
+        {
+            transform: [{
+                translateX: props.animationValue.interpolate({
+                    inputRange: [0, 50, 100],
+                    outputRange: [0, 0, 30],
+                    extrapolate: 'clamp'
+                })
+            }, {
+                translateY: props.animationValue.interpolate({
+                    inputRange: [0, 100],
+                    outputRange: [0, -70],
+                    extrapolate: 'clamp'
+                })
+            }]
+        }
+    ).current
+
+    const totalBalanceLabelAnimation = React.useRef({
+        opacity: props.animationValue.interpolate({
+            inputRange: [50, 100],
+            outputRange: [1,  0]
+        })
+    }).current;
+
+    const topUpButtAnimation = React.useRef(
+        {
+            transform: [{
+                translateY: props.animationValue.interpolate({
+                    inputRange: [0, 100],
+                    outputRange: [0, -70],
+                    extrapolate: 'clamp'
+                })
+            }]
+        }
+    ).current;
+
+    const TopUp = React.useCallback(() => {
+
+    }, []);
+    return (
+        <Animated.View style={[style.amountContainer]}>
+            <Animated.View style={[mainViewAnimation]}>
+                <Amount amount={214.63} amountStyle={style.amountStyle}/>
+                <Animated.Text style={[style.balanceLabel, totalBalanceLabelAnimation]}>Total Balance</Animated.Text>
+            </Animated.View>
+            <Animated.View style={[{
+                width: 100,
+                backgroundColor: AppStyles.header_bg_color_1,
+                alignItems: 'flex-end'
+            }, topUpButtAnimation]}>
+                <StandardButton label={'Top Up'} shape={'square'} color={"secondary"} action={TopUp}
+                                style={style.topUpButt}
+                                fontStyle={style.topUpButtFont}/>
+            </Animated.View>
+        </Animated.View>
+    );
+};

@@ -1,12 +1,13 @@
 // @flow
 import * as React from 'react';
-import {View, TouchableOpacity, StatusBar} from 'react-native';
+import {View, TouchableOpacity, StatusBar, Animated} from 'react-native';
 import {hasNotch} from 'react-native-device-info';
 import style from './style.scss';
 import {Image} from 'react-native-svg';
 import Icon from '../Icons';
 import Text from '../Text';
 import {AppStyles} from "../../App.style";
+import {Util} from "../../util";
 
 type Props = {
     height: number,
@@ -14,7 +15,8 @@ type Props = {
     headerText: string,
     headerTextColor: 'color_1' | 'color_2' | string,
     leftIcon: { icon: string, action: ()=>void, fill: string },
-    rightIcon: Array<{ icon: string, action: ()=>void, fill: string }>
+    rightIcon: Array<{ icon: string, action: ()=>void, fill: string }>,
+    animateValue: number,//used to hide the right icons on scroll
 };
 export const AppHeader = (props: Props) => {
 
@@ -32,7 +34,7 @@ export const AppHeader = (props: Props) => {
     const headerTextColorSelection = () => {
         switch (props.headerTextColor) {
             case 'color_1':
-                return ({color: AppStyles.font_light});
+                return ({color: AppStyles.font_white});
             case 'color_2':
                 return ({color: AppStyles.font_dark});
             default:
@@ -50,7 +52,10 @@ export const AppHeader = (props: Props) => {
     } else {
         return (
             <View
-                style={[style.mainContainerNoChildren, headerColorSelection(), {height: hasNotch() ? props.height + 30 : props.height}]}>
+                style={[style.mainContainerNoChildren, {
+                    paddingLeft: AppStyles.page_padding,
+                    paddingRight: AppStyles.page_padding
+                }, headerColorSelection(), {height: hasNotch() ? props.height + 30 : props.height}]}>
                 {
                     typeof props.leftIcon !== 'undefined' ?
                         <TouchableOpacity onPress={props.leftIcon.action}>
@@ -59,19 +64,27 @@ export const AppHeader = (props: Props) => {
                         : <View/>
                 }
                 <Text
-                    style={headerTextColorSelection()}>{props.headerText}</Text>
-                {
-                    typeof props.rightIcon !== 'undefined' ?
-                        props.rightIcon.map((icon, index) => {
-                            return (
-                                <TouchableOpacity onPress={icon.action} key={index}>
-                                    <Icon name={icon.icon} width={20} height={20}
-                                          fill={icon.fill ? icon.fill : AppStyles.icon_color_1}/>
-                                </TouchableOpacity>
-                            )
-                        })
-                        : <View/>
-                }
+                    style={[headerTextColorSelection(), {fontSize: Util.FontSize(14)}]}>{props.headerText}</Text>
+                <Animated.View style={{
+                    flexDirection: 'row',
+                    opacity: props.animateValue ? props.animateValue.interpolate({
+                        inputRange: [50, 100],
+                        outputRange: [0.8, 0]
+                    }) : 1
+                }}>
+                    {
+                        typeof props.rightIcon !== 'undefined' ?
+                            props.rightIcon.map((icon, index) => {
+                                return (
+                                    <TouchableOpacity onPress={icon.action} key={index} style={{marginLeft: 10}}>
+                                        <Icon name={icon.icon} width={20} height={20}
+                                              fill={icon.fill ? icon.fill : AppStyles.icon_color_1}/>
+                                    </TouchableOpacity>
+                                )
+                            })
+                            : <View/>
+                    }
+                </Animated.View>
             </View>
         );
     }

@@ -1,12 +1,14 @@
 import React from 'react'
 import {TouchableOpacity, StyleSheet, Text} from 'react-native'
 import {AppStyles} from "../../../App.style";
+import {Util} from "../../../util";
 
 type ButtonProps = {
     label: string,
     action: () => void,
     color: 'primary' | 'secondary' | 'dark',
     shape: 'square' | 'round',
+    withShadow?: boolean,
     disabled: boolean,
     style: Object,
     fontStyle: Object,
@@ -45,7 +47,7 @@ const StandardButton = (props: ButtonProps) => {
 
     return (
         <TouchableOpacity
-            style={[disabled === true ? styles().disableBtnOpacity : '', buttonMood(color, shape), props.style]}
+            style={[disabled === true ? styles().disableBtnOpacity : '', buttonMood(color, shape), props.withShadow ? styles().shadow : null, props.style]}
             onPress={action} disabled={disabled}>
             <Text style={[styles(shape).Txt, buttonTxtMood(color), props.fontStyle]}>
                 {label}
@@ -56,9 +58,9 @@ const StandardButton = (props: ButtonProps) => {
 }
 const styles = (shape) => StyleSheet.create({
     Txt: {
-        fontSize: shape === 'square' ? 14 : 18,
+        fontSize: shape === 'square' ? Util.FontSize(11) : Util.FontSize(11),
         color: shape === 'square' ? AppStyles.font_white : '#000',
-        fontWeight: 'bold',
+        fontWeight:"600",
         textAlign: "center"
     },
     primary: {
@@ -66,8 +68,8 @@ const styles = (shape) => StyleSheet.create({
         borderColor: AppStyles.button_primary,
     },
     secondary: {
-        backgroundColor:AppStyles.button_secondary,
-        borderColor:AppStyles.button_secondary,
+        backgroundColor: AppStyles.button_secondary,
+        borderColor: AppStyles.button_secondary,
     },
     tertiary: {
         backgroundColor: AppStyles.button_dark,
@@ -78,14 +80,21 @@ const styles = (shape) => StyleSheet.create({
         color: AppStyles.font_white,
     },
     secondaryTxt: {
-        color:AppStyles.font_white,
+        color: AppStyles.font_white,
     },
     tertiaryTxt: {
         color: AppStyles.font_white,
     },
     disableBtnTxt: {
         color: '#000',
-        fontSize: 18,
+        fontSize: Util.FontSize(13),
+    },
+    shadow: {
+        shadowColor: AppStyles.shadow_color_2,
+        shadowOffset: {width: 2, height: 2},
+        shadowOpacity: 0.3,
+        shadowRadius: 5,
+        elevation: 5
     },
     disableBtnOpacity: {
         opacity: AppStyles.disabled_opacity,
@@ -94,7 +103,7 @@ const styles = (shape) => StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         borderWidth: 2,
-        height: 45,
+        height: 40,
         width: 113,
         borderRadius: 23,
     },

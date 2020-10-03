@@ -1,0 +1,139 @@
+// @flow
+import * as React from 'react';
+import {Animated, Dimensions, View} from 'react-native';
+import {connect} from "react-redux";
+import {useRoute, useNavigation} from '@react-navigation/native';
+import styles from './style';
+import style from './index.scss';
+import Text from "../../components/Text";
+import {OTPInputField} from "./OTPInputField";
+import {bindActionCreators} from "redux";
+import {SetToast} from "../../redux.actions/setToast";
+import type {ReducerTypes} from "../../redux.reducers";
+import {AppStyles} from "../../App.style";
+import {Util} from "../../util";
+
+type Props = {
+    animationStart: 'bottom' | 'right',
+    mobileNumber: string,
+    walletNum: string,
+    otpRef: string,
+    close: ()=>void,
+};
+type State = {
+    showOTPFields: boolean,
+};
+
+
+class OTP_Container extends React.Component<Props, State> {
+    static defaultProps = {
+        animationStart: 'right'
+    };
+    _screenWidth = Dimensions.get('window').width;
+    _screenHeight = Dimensions.get('window').height;
+    _animationValue = new Animated.Value(0);
+    _animationTime = 500;
+
+    otpFieldsRef = React.createRef();
+
+    constructor(props) {
+        super(props);
+        this.state = {
+            showOTPFields: false,
+        }
+    }
+
+    componentDidMount(): * {
+        this._animationValue.setValue(0);
+        Animated.timing(this._animationValue, {
+            toValue: 1,
+            duration: this._animationTime,
+            useNativeDriver: true
+        }).start(() => {
+            this.setState({showOTPFields: true});
+        });
+    }
+
+    close = () => {
+        this.setState({showOTPFields: false});
+        Animated.timing(this._animationValue, {
+            toValue: 0,
+            duration: this._animationTime,
+            useNativeDriver: true
+        }).start(() => {
+            this.props.close();
+        });
+    };
+
+    translateFun = () => {
+        const {animationStart} = this.props;
+        if (animationStart === 'bottom') {
+            return ({
+                translateY: this._animationValue.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [this._screenHeight, 0]
+                })
+            })
+        } else if (animationStart === 'right') {
+            return ({
+                translateX: this._animationValue.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [this._screenWidth, 0]
+                })
+            })
+
+        }
+    };
+
+    onSubmit = async (value: string) => {
+        const {navigation} = this.props;
+        try {
+            // await ValidateOTP(this.props.mobileNumber, this.props.walletNum, value, this.props.otpRef);
+            console.log('2222',value);
+            navigation.navigate('Passcode');
+        } catch (e) {
+            console.log(e);
+            this.otpFieldsRef.current.clearFields();
+            this.props.SetToast(ErrorMessage(e).en, 'danger');
+        }
+
+    };
+
+    render() {
+        const {mobileNumber} = this.props.route.params;
+        return (
+            <View style={[style.mainContainer, {backgroundColor: AppStyles.bg_color_2}]}
+                  keyboardShouldPersistTaps={'always'}>
+                {/*<StandardButton style={style.backIcon} action={this.close} color={'white'} width={20}*/}
+                {/*            icon={'back'}/>*/}
+                <View style={style.textContainer}>
+                    <Text style={styles.header}>Verification Code</Text>
+                    <Text
+                        style={[styles.message]}>
+                        {`Please enter the 4 digit code sent to mobile number: ${mobileNumber.substring(0, 2)}xxxxx${mobileNumber.substring(mobileNumber.length - 2, mobileNumber.length)}`}
+                    </Text>
+                </View>
+                {this.state.showOTPFields && <OTPInputField submit={this.onSubmit} ref={this.otpFieldsRef}/>}
+            </View>
+        );
+    };
+};
+
+
+const mapActionToProps = (dispatch) => {
+    return bindActionCreators({SetToast}, dispatch);
+};
+const mapStateToProps = ({UserDetails}: ReducerTypes) => {
+    return ({UserDetails})
+};
+
+OTP_Container = connect(mapStateToProps, mapActionToProps)(OTP_Container)
+
+
+const OTP =(props)=>{
+    const route = useRoute();
+    const navigation = useNavigation()
+    return(<OTP_Container {...props} route={route} navigation={navigation} />)
+}
+
+export default OTP

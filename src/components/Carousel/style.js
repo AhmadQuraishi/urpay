@@ -1,5 +1,7 @@
+import * as React from 'react';
 import {StyleSheet} from "react-native";
 import {AppStyles} from "../../App.style";
+import {Util} from "../../util";
 
 const style = StyleSheet.create({
     mainPageContainer: {
@@ -36,6 +38,13 @@ const style = StyleSheet.create({
         justifyContent: 'center',
         marginTop: 50,
         zIndex: 2,
+    },
+    getStartedButt: {
+        width: "80%",
+        marginTop:50
+    },
+    getStartedFont:{
+        fontSize:Util.FontSize(11)
     }
 })
 

@@ -10,21 +10,23 @@ import React from 'react';
 import { Platform, View,Text} from 'react-native';
 import {createStackNavigator} from '@react-navigation/stack';
 import {NavigationContainer} from '@react-navigation/native';
+import {Provider, useSelector} from 'react-redux';
+import {createStore} from 'redux';
+import axios from 'axios';
+import Reducers from './src/redux.reducers';
 import AppStyles from './src/App.style';
 import PublicNavigation from "./src/variables/routes.public";
 import PrivateNavigation from "./src/variables/routes.private";
 
-const Stack = createStackNavigator();
 
-type AppStates = {
-  isLoggedIn: boolean,
-};
+
+const RootReducer = createStore(Reducers);
 
 class App extends React.Component {
     constructor(props) {
         super(props);
         this.state = {
-            isLoggedIn: true
+            isLoggedIn: false
         }
 
     }
@@ -50,14 +52,14 @@ class App extends React.Component {
     render() {
         const {isLoggedIn} = this.state;
         return (
-            <>
+            <Provider store={RootReducer}>
                 <NavigationContainer>
                     {
                         isLoggedIn ? this.navigationType('drawer') :
                             <PublicNavigation initialRouteName={'Tour'}/>
                     }
                 </NavigationContainer>
-            </>
+            </Provider>
         )
     }
 };

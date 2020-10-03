@@ -4,16 +4,19 @@ import {Text} from 'react-native';
 import Carousel from "../../components/Carousel";
 import {AppStyles} from "../../App.style";
 import Icon from "../../components/Icons";
+import StandardButton from "../../components/buttons/Button";
 
 type Props = {};
 export const Tour = (props: Props) => {
 
     const getStarted = React.useCallback(()=>{
-
+        props.navigation.push('Registration');
     },[]);
+
     return (
         <>
             <Carousel
+                action={getStarted}
                 data={[{
                     img: require('../../assets/img/make_money.png'),
                     title: "No Hassle Payment"
@@ -22,7 +25,6 @@ export const Tour = (props: Props) => {
                     title: "No Hassle Payment"
                 }]}
                 indicatorColor={AppStyles.color_1}/>
-                {/*<StandardButton label={'Get Started'} action={getStarted} color={"primary"} shape={"round"}/>*/}
 
         </>
     );

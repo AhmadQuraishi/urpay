@@ -21,7 +21,7 @@ class AppStyles {
     color_10: string;
 
     bg_color_1: string = '#f3f7fd';
-    bg_color_2: string;
+    bg_color_2: string = '#2d4396';
 
     border_light: string = '#ffffff';
     border_dark: string;
@@ -34,6 +34,9 @@ class AppStyles {
 
     card_bg_color:string= '#fff';
 
+    shadow_color_1:string='#000';
+    shadow_color_2:string='#2d4396';
+
     //============= fonts ================
 
     font_light: string = '#6d7691';
@@ -44,11 +47,12 @@ class AppStyles {
     //============= inputField ================
 
     inputField_color_1: string = '#9f9f9f';
-    inputField_color_2 : stirng = '#1838B6'
+    inputField_color_2 : string = '#1838B6'
     inputField_success: string = '#00b894';
     inputField_warning: string = '#fe5f5f';
+    inputField_selected_border:string = '#1838B6';
     //=========== buttons ===============
-    button_primary: string = '#1838B6';
+    button_primary: string = '#2d4396';
     button_secondary: string = '#3cccf1';
     button_dark: string = '#000';
     button_disabled: string = '#e9e9e9';

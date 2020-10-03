@@ -12,7 +12,7 @@ const style = StyleSheet.create({
         width: _cardWidth,
         height: _cardWidth - 10,
         borderRadius: 8,
-        shadowColor: "#000",
+        shadowColor: AppStyles.shadow_color_1,
         shadowOffset: {width: 2, height: 2 },
         shadowOpacity:0.1,
         shadowRadius:5,

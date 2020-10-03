@@ -2,7 +2,8 @@
 import * as React from 'react';
 import {Animated, Dimensions, Image, ScrollView, View} from 'react-native';
 import style from './style';
-import {Text} from "../Text";
+import Text from "../Text";
+import StandardButton from "../buttons/Button";
 
 type Props = {
     height: string | number,
@@ -11,6 +12,7 @@ type Props = {
     indicatorColor: string,
     max_indicator_width: number,
     overlayOpacity: number,
+    action: ()=>void,
 };
 type State = {
     currentIndex: number,
@@ -163,12 +165,13 @@ class Carousel extends React.Component<Props, State> {
                         })
                     }
                 </View>
+                <StandardButton label={'Get Started'} action={this.props.action} style={style.getStartedButt}
+                                withShadow={true}
+                                fontStyle={style.getStartedFont} color={"primary"} shape={"round"}/>
             </View>
         );
     };
 };
-
-
 
 
 export default Carousel;

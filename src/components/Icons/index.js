@@ -46,6 +46,8 @@ function Icon(props: Props) {
             return (<LevelLine width={width} height={height} fill={fill}/>);
         case 'RightSide':
             return (<RightSide width={width} height={height} fill={fill}/>);
+        case 'Back':
+            return (<Back width={width} height={height} fill={fill}/>);
         default:
             return null;
     }

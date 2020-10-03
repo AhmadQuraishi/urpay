@@ -63,7 +63,7 @@ export const DrawerContent = (props) => {
                 height: 35,
                 justifyContent: 'center',
               }}
-              labelStyle={{fontSize: 16}}
+              labelStyle={{fontSize:14}}
             />
           );
         })}
@@ -81,7 +81,7 @@ export const DrawerContent = (props) => {
                   height={20}
                   fill={'#1838B6'}
                 />
-                <Text style={{color: '#000', marginLeft: 30, fontSize: 16}}>
+                <Text style={{color: '#000', marginLeft: 30, fontSize:14}}>
                   {item.label}
                 </Text>
               </View>
@@ -89,7 +89,7 @@ export const DrawerContent = (props) => {
                 style={{
                   color: AppStyles.font_colored,
                   marginRight: 30,
-                  fontSize: 16,
+                  fontSize:14,
                 }}>
                 {item.leftText ? 'English' : ''}
               </Text>

@@ -4,7 +4,7 @@ import {Text as ReactText} from 'react-native';
 import customStyle from './style.scss';
 
 type Props = {
-    weight: 'bold' | 'light' | 'regular'
+    weight?: 'bold' | 'light' | 'regular'
 };
 
 class Text extends Component<Props> {

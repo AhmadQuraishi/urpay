@@ -1,3 +1,4 @@
+// @flow
 import {Dimensions, Platform, PixelRatio} from 'react-native';
 
 function FontSize(size: number) {
@@ -45,8 +46,18 @@ function MoneyFormat(amount: number, decimalCount: number = 2, decimal: string =
     }
 };
 
+
+function GetIDType(ID: string): "iqama" | "saudi" {
+    if (ID.substring(0) === 2) {
+        return 'iqama';
+    } else {
+        return 'saudi'
+    }
+}
+
 module.exports.Util = {
     FontSize,
     HexToRgb,
-    MoneyFormat
+    MoneyFormat,
+    GetIDType
 }

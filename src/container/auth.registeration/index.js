@@ -8,7 +8,10 @@ import StandardButton from "../../components/buttons/Button";
 import Text from "../../components/Text";
 
 
-type Props = {};
+type Props = {
+    navigation:any,
+    route:any,
+};
 export const Registration = (props: Props) => {
     const formData = React.useRef({email: null, id: null});
 
@@ -28,13 +31,23 @@ export const Registration = (props: Props) => {
         }
     }, [formData]);
 
-    const onSubmit = React.useCallback(() => {
-        console.log(formData.current);
-        props.navigation.push("Otp",{mobileNumber:"0505234424"});
+    const onSubmit = React.useCallback(async() => {
+        try{
+            console.log(formData.current);
+            props.navigation.push("Otp",{mo:"0505234424"});
+            // check if the usr is available.
+
+            // send OTP if the user is not available
+
+            // navigate to otp page
+        }catch (e){
+            console.log(e);
+        }
+
     }, [formData]);
     return (
         <>
-            <AppHeader headerText={"Get Started"} rightIcon={[{icon: 'Cancel', type: 'text', action: goBack}]}/>
+            <AppHeader headerText={"Get Started"} bgColor={'color_1'} rightIcon={[{icon: 'Cancel', type: 'text', action: goBack}]}/>
             <View style={style.mainContainer}>
                 <InputField type={"text"} keyboardType={"phone-pad"} label={"Mobile"} name={"mobile"}
                             placeholder={"XXXX XXXX"} OnChange={onInputChange}/>

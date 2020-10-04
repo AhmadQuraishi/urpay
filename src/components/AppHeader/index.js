@@ -14,11 +14,12 @@ type Props = {
     bgColor: 'color_1' | 'color_2' | string,
     headerText: string,
     headerTextColor: 'color_1' | 'color_2' | string,
-    leftIcon: { icon: string, action: ()=>void, fill: string },
-    rightIcon: Array<{ icon: string, action: ()=>void, fill: string, type?: 'text' }>,
-    animateValue?: number,//used to hide the right icons on scroll
+    leftIcon: { icon: string, action: ()=>void, fill?: string },
+    rightIcon: Array<{ icon: string, action: ()=>void, fill?: string, type?: 'text' }>,
+    animateValue?: any,//used to hide the right icons on scroll,
+    children?: any,
 };
-export const AppHeader = (props: Props) => {
+export const AppHeader = (props: Props): any => {
 
     const headerColorSelection = () => {
         switch (props.bgColor) {
@@ -73,7 +74,7 @@ export const AppHeader = (props: Props) => {
                         outputRange: [0.8, 0]
                     }) : 1
                 }}>
-                    <View style={{flex:1, justifyContent:'flex-end', flexDirection:'row'}}>
+                    <View style={{flex: 1, justifyContent: 'flex-end', flexDirection: 'row'}}>
                         {
                             typeof props.rightIcon !== 'undefined' ?
                                 props.rightIcon.map((icon, index) => {

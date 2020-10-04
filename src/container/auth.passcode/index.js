@@ -62,7 +62,6 @@ class PasscodeContainer extends React.Component<Props, State> {
     }
 
 
-
     close = () => {
         this.setState({showOTPFields: false});
         Animated.timing(this._animationValue, {
@@ -111,7 +110,10 @@ class PasscodeContainer extends React.Component<Props, State> {
             // await ValidateOTP(this.props.mobileNumber, this.props.walletNum, value, this.props.otpRef);
             console.log('2222', value);
             if (isConfirmPage) {
-
+                const originalPasscode = route.params.passcode;
+                if (originalPasscode !== value) {
+                    this.otpFieldsRef.current.clearFields();
+                }
             } else {
                 navigation.push('PasscodeConfirm', {passcode: value});
                 this.otpFieldsRef.current.clearFields(false);

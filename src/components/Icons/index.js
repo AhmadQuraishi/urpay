@@ -18,8 +18,8 @@ type Props = {
     name: string,
     width: number,
     height: number,
-    fill: string,
-    style: Object
+    fill?: string,
+    style?: Object
 }
 
 

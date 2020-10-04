@@ -15,7 +15,7 @@ export const DashboardActionCard = (props: Props) => {
 
     return (
         <View style={style.mainContainer}>
-            <Icon name={props.icon} width={_deviceWidth * 0.08} height={_deviceWidth * 0.08}
+            <Icon name={props.icon} width={_deviceWidth * 0.1} height={_deviceWidth * 0.1}
                   fill={AppStyles.icon_color_2}/>
             <Text style={style.label}>{props.label}</Text>
         </View>

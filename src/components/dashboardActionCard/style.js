@@ -22,6 +22,7 @@ const style = StyleSheet.create({
         fontSize: Util.FontSize(10),
         color: AppStyles.font_light,
         marginTop: 10,
+        textAlign:'center'
     }
 
 })

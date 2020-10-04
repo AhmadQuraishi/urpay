@@ -10,14 +10,14 @@ const styles = StyleSheet.create({
         textAlign:'center',
         fontWeight:"500",
         marginBottom:20,
-        letterSpacing: 1
+        letterSpacing: 0
     },
     message:{
         color: AppStyles.font_white,
         fontSize: Util.FontSize(10),
         textAlign:'center',
         fontWeight:"400",
-        letterSpacing:1,
+        letterSpacing:0,
         lineHeight:20,
         marginBottom: 20
     }

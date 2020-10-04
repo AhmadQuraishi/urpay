@@ -12,6 +12,12 @@ import RightSide from '../../assets/icons/9-right-slide-01.svg';
 import Configuration from '../../assets/icons/9-Configurations.svg';
 import Back from '../../assets/icons/back.svg';
 import Dashboard from '../../assets/icons/dashboard.svg';
+import Cards from '../../assets/icons/13-cards-01.svg';
+import SendMoney from '../../assets/icons/14-sendmoney-01.svg';
+import RequestMoney from '../../assets/icons/15-RequestMoney-01.svg';
+import BillPayment from '../../assets/icons/16-BillPayments-01.svg';
+import GovPayments from '../../assets/icons/17-GovtPayments-01.svg';
+import MarketPlace from '../../assets/icons/18-MarketPlace-01.svg';
 
 
 type Props = {
@@ -48,6 +54,20 @@ function Icon(props: Props) {
             return (<RightSide width={width} height={height} fill={fill}/>);
         case 'Back':
             return (<Back width={width} height={height} fill={fill}/>);
+        case 'Cards':
+            return (<Cards width={width} height={height} fill={fill}/>);
+        case 'SendMoney':
+            return (<SendMoney width={width} height={height} fill={fill}/>);
+        case 'RequestMoney':
+            return (<RequestMoney width={width} height={height} fill={fill}/>);
+        case 'BillPayment':
+            return (<BillPayment width={width} height={height} fill={fill}/>);
+        case 'GovPayments':
+            return (<GovPayments width={width} height={height} fill={fill}/>);
+        case 'MarketPlace':
+            return (<MarketPlace width={width} height={height} fill={fill}/>);
+
+
         default:
             return null;
     }

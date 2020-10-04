@@ -188,14 +188,14 @@ export const Dashboard = (props: Props) => {
                     <View style={style.lastContainer}>
                         <View style={style.pagePadding}>
                             <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-                                <DashboardActionCard icon={'Profile'} label={'Send Money'}/>
-                                <DashboardActionCard icon={'Dashboard'} label={'Send Money'}/>
-                                <DashboardActionCard icon={'Dashboard'} label={'Send Money'}/>
+                                <DashboardActionCard icon={'SendMoney'} label={'Send Money'}/>
+                                <DashboardActionCard icon={'RequestMoney'} label={'Request Money'}/>
+                                <DashboardActionCard icon={'Cards'} label={'Cards'}/>
                             </View>
                             <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 5}}>
-                                <DashboardActionCard icon={'Profile'} label={'Send Money'}/>
-                                <DashboardActionCard icon={'Dashboard'} label={'Send Money'}/>
-                                <DashboardActionCard icon={'Dashboard'} label={'Send Money'}/>
+                                <DashboardActionCard icon={'BillPayment'} label={'Bill Payments'}/>
+                                <DashboardActionCard icon={'GovPayments'} label={'Government Payments'}/>
+                                <DashboardActionCard icon={'MarketPlace'} label={'Market Place'}/>
                             </View>
                         </View>
                         <View style={style.pagePadding}>

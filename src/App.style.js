@@ -10,7 +10,7 @@ class AppStyles {
     color_primary: string;
     color_secondary: string;
     color_1: string = '#939CBD';//used in tour indecator
-    color_2: string = '#465fb9'; //used in the dashboard (loyalty container)
+    color_2: string = '#3652bc'; //used in the dashboard (loyalty container)
     color_3: string = '#939CBD'; //used in progressbar backgound
     color_4: string;
     color_5: string;

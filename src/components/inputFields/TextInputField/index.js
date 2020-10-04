@@ -143,7 +143,7 @@ const styles = (isValid, isFocused, keyboardType) =>
                 : "transparent",
             shadowColor: AppStyles.inputField_selected_border,
             shadowOffset: {width: 0, height: 0},
-            shadowOpacity: isFocused ? 0.2 : 0,
+            shadowOpacity: isFocused ? 0.5 : 0,
             shadowRadius: 5,
             color: AppStyles.inputField_selected_border,
             elevation: 5,

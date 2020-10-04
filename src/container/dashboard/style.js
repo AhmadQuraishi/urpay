@@ -91,6 +91,7 @@ const style = StyleSheet.create({
     loyaltyPointsText: {
         fontSize: Util.FontSize(11),
         marginLeft: 5,
+        fontWeight:"600",
         color: AppStyles.font_white
     },
 

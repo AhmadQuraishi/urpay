@@ -34,7 +34,7 @@ export const Registration = (props: Props) => {
     const onSubmit = React.useCallback(async() => {
         try{
             console.log(formData.current);
-            props.navigation.push("Otp",{mo:"0505234424"});
+            props.navigation.push("Otp",{mobileNumber:"0505234424"});
             // check if the usr is available.
 
             // send OTP if the user is not available

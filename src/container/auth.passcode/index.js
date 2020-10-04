@@ -130,11 +130,7 @@ class PasscodeContainer extends React.Component<Props, State> {
         const isConfirmPage = this.isConfirmPage();
         return (
             <>
-                {
-                    isConfirmPage ?
-                        <AppHeader leftIcon={{icon: 'Back', action: this.goBack}}/>
-                        : null
-                }
+                <AppHeader leftIcon={{icon: isConfirmPage ?'Back':null, action: this.goBack}}/>
                 <View style={[style.mainContainer, {backgroundColor: AppStyles.bg_color_2}]}
                       keyboardShouldPersistTaps={'always'}>
                     {/*<StandardButton style={style.backIcon} action={this.close} color={'white'} width={20}*/}

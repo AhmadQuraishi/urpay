@@ -8,35 +8,35 @@ export const drawerFunction = (navigation) => {
             
         },
         {
-            iconName: 'SendMoney',
+            iconName: 'SendMoney2',
             label: "Send Money",
             setFunction: () => navigation.navigate(''),
             name:'SendMoney'
             
         },
         {
-            iconName: 'RequestMoney',
+            iconName: 'RequestMoney2',
             label: "Request Money",
             setFunction: () => navigation.navigate(''),
             name:'RequestMoney'
             
         },
         {
-            iconName: 'BillPayment',
+            iconName: 'BillPayment2',
             label: "Bill Payment",
             setFunction: () => navigation.navigate(''),
             name:'BillPayment'
             
         },
         {
-            iconName: 'GovPayment',
+            iconName: 'GovPayment2',
             label: "Goverment Payment",
             setFunction: () => navigation.navigate(''),
             name:'GovPayment'
             
         },
         {
-            iconName: 'Cards',
+            iconName: 'Cards2',
             label: "Cards",
             setFunction: () => navigation.navigate(''),
             name:'Cards'
@@ -62,7 +62,7 @@ export const drawerFunction = (navigation) => {
 export const botttomDrawerFunction = (navigation) => {
     return ([
         {
-            iconName: 'Profile',
+            iconName: 'Profile2',
             label: "Profile",
             setFunction: () => navigation.navigate('Dashboard'),
 

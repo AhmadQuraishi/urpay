@@ -26,7 +26,7 @@ const Profile = (props) => {
     },
     {
       label: 'My Pefrences',
-      icon: 'Profile',
+      icon: 'Preferences',
       action: () => console.log('clicked'),
     },
   ];
@@ -34,13 +34,13 @@ const Profile = (props) => {
   const configPrivacy = [
     {
       label: 'Location',
-      icon: 'Profile',
+      icon: 'Location',
       action:(value) => setLocation(value),
       value:location,
     },
     {
       label: 'Notification',
-      icon: 'Profile',
+      icon: 'Notification2',
       action:(value) => setNotification(value),
       value:notifications,
     },
@@ -50,19 +50,19 @@ const Profile = (props) => {
     {
       label: 'Fingerprint Authentication',
       subText: null,
-      icon: 'Profile',
+      icon: 'Fingerprints',
       action: () => console.log('clicked'),
     },
     {
       label: 'QR Payment',
       subText: 'Enable before login',
-      icon: 'Profile',
+      icon: 'QRPayment',
       action: () => console.log('clicked'),
     },
     {
       label: 'NFC Payments',
       subText: 'Enable before login',
-      icon: 'Profile',
+      icon: 'NFC',
       action: () => console.log('clicked'),
     },
   ];
@@ -105,8 +105,8 @@ const Profile = (props) => {
         />
         <View style={{position:'absolute',right:22,top:88}}>
        <Icon
-          name="Profile"
-          fill={AppStyles.icon_color_1}
+          name="MyQR"
+          fill={'#fff'}
           height={30}
           width={30}
           ></Icon>
@@ -182,7 +182,7 @@ const Profile = (props) => {
                 <View style={style.txtContianer}>
                   <View style={{marginBottom:10}}>
                     <Text>{data.label}</Text>
-                    {data.subText&&<Text style={{fontSize: 12, color:AppStyles.icon_color_3}}>
+                    {data.subText&&<Text style={{fontSize: 12, color:AppStyles.font_light}}>
                       {data.subText}
                     </Text>}
                   </View>

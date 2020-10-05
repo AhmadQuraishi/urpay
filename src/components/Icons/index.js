@@ -1,6 +1,10 @@
 // @flow
 import React from 'react';
+<<<<<<< HEAD
 import {Platform} from 'react-native';
+=======
+import LottieView from 'lottie-react-native';
+>>>>>>> origin/master
 import Side from '../../assets/icons/8-menuicon-01.svg';
 
 import Profile from '../../assets/icons/1-profile-01.svg';
@@ -19,6 +23,7 @@ import RightSide from '../../assets/icons/9-right-slide-01.svg';
 import Configuration from '../../assets/icons/9-Configurations.svg';
 import Back from '../../assets/icons/back.svg';
 import Dashboard from '../../assets/icons/dashboard.svg';
+<<<<<<< HEAD
 
 import SendMoney from '../../assets/icons/14-sendmoney-01.svg';
 import SendMoneyIOS from '../../assets/icons/_iOS-Icons/14-sendmoney-01.svg';
@@ -62,6 +67,16 @@ import MarketPlaceIOS from '../../assets/icons/_iOS-Icons/18-MarketPlace-01.svg'
 import YMarketPlace from '../../assets/icons/43-k-Market-01.svg';
 import YMarketPlaceIOS from '../../assets/icons/_iOS-Icons/43-k-Market-01.svg';
 
+=======
+import Cards from '../../assets/icons/13-cards-01.svg';
+import SendMoney from '../../assets/icons/14-sendmoney-01.svg';
+import RequestMoney from '../../assets/icons/15-RequestMoney-01.svg';
+import BillPayment from '../../assets/icons/16-BillPayments-01.svg';
+import GovPayments from '../../assets/icons/17-GovtPayments-01.svg';
+import MarketPlace from '../../assets/icons/18-MarketPlace-01.svg';
+import Profile2 from '../../assets/icons/27-Profile-01.svg';
+import Home from '../../assets/icons/28-Home-01.svg';
+>>>>>>> origin/master
 import Accounts from '../../assets/icons/34-Accounts.svg';
 import AccountsIOS from '../../assets/icons/_iOS-Icons/34-Accounts.svg';
 import CardsWithdraw from '../../assets/icons/35-Cards-Withdrawl-01.svg';
@@ -81,16 +96,20 @@ import Location from '../../assets/icons/21-Location-01.svg';
 import Fingerprints from '../../assets/icons/23-Fingerprints-01.svg';
 import QRPayment from '../../assets/icons/24-QRPayment-01.svg';
 import NFC from '../../assets/icons/25-NFC-01.svg';
-import MyQR from '../../assets/icons/26-My QR-01.svg';
+import MyQR2 from '../../assets/icons/26-My QR-01.svg';
+import Scanning from '../../assets/icons/12-scanning-01.svg';
+import MyQR from '../../assets/icons/10-myQR.svg';
+import ScanQR from '../../assets/icons/11-ScanQR-01.svg';
+
 
 type Props = {
-  name: string,
-  width: number,
-  height: number,
-  fill?: string,
-  style?: Object,
-  isYouth: Boolean,
-};
+    name: string,
+    width: number,
+    height: number,
+    fill?: string,
+    style?: Object
+}
+
 
 function Icon(props: Props) {
   const {width, height, fill, style, isYouth} = props;
@@ -301,16 +320,31 @@ function Icon(props: Props) {
       ) : (
         <NFC width={width} height={height} fill={fill} />
       );
-    case 'MyQR':
+    case 'MyQR2':
       return Platform.OS === 'ios' ? (
         <MyQR width={width} height={height} fill={fill} />
       ) : (
         <MyQR width={width} height={height} fill={fill} />
       );
-
-    default:
-      return null;
-  }
+      case 'Scanning':
+        return <Scanning width={width} height={height} fill={fill} style={style}/>;
+    case 'MyQR':
+        return <MyQR width={width} height={height} fill={fill} style={style}/>;
+    case 'ScanQR':
+        return <ScanQR width={width} height={height} fill={fill} style={style}/>;
+    case 'Animation_Loading':
+        return (
+            <LottieView source={require('../../assets/icons/197-glow-loading.json')} autoPlay loop style={style}/>)
+    case 'Animation_Fingerprint':
+        return (
+            <LottieView source={require('../../assets/icons/2596-fingerprint-success.json')} speed={0.5} autoPlay loop style={style}/>)
+    case 'Animation_Notifications':
+        return (
+            <LottieView source={require('../../assets/icons/18960-notification.json')} speed={0.5} autoPlay loop style={style}/>)
+        default:
+            return null;
+    }
 }
+
 
 export default Icon;

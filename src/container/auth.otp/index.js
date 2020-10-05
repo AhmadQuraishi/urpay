@@ -8,10 +8,11 @@ import style from './index.scss';
 import Text from "../../components/Text";
 import {OTPInputField} from "./OTPInputField";
 import {bindActionCreators} from "redux";
-import {SetToast} from "../../redux.actions/setToast";
+import {ClearToast, SetToast} from "../../redux.actions/setToast";
 import type {ReducerTypes} from "../../redux.reducers";
 import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
+import {AppHeader} from "../../components/AppHeader";
 
 type Props = {
     animationStart: 'bottom' | 'right',
@@ -22,6 +23,7 @@ type Props = {
 };
 type State = {
     showOTPFields: boolean,
+    submitting: boolean,
 };
 
 
@@ -40,8 +42,10 @@ class OTP_Container extends React.Component<Props, State> {
         super(props);
         this.state = {
             showOTPFields: false,
+            submitting: false,
         }
     }
+
 
     componentDidMount(): * {
         this._animationValue.setValue(0);
@@ -54,6 +58,7 @@ class OTP_Container extends React.Component<Props, State> {
         });
     }
 
+
     close = () => {
         this.setState({showOTPFields: false});
         Animated.timing(this._animationValue, {
@@ -61,7 +66,7 @@ class OTP_Container extends React.Component<Props, State> {
             duration: this._animationTime,
             useNativeDriver: true
         }).start(() => {
-            this.props.close();
+            this.props.navigation.goBack();
         });
     };
 
@@ -86,42 +91,56 @@ class OTP_Container extends React.Component<Props, State> {
     };
 
     onSubmit = async (value: string) => {
-        const {navigation} = this.props;
+        const {navigation, route} = this.props;
+        this.setState({submitting: true});
         try {
             // await ValidateOTP(this.props.mobileNumber, this.props.walletNum, value, this.props.otpRef);
-            console.log('2222',value);
-            navigation.navigate('Passcode');
+            if (value !== "1234") {
+                this.otpFieldsRef.current.clearFields();
+                this.props.SetToast("Wrong OTP", 'warning');
+                this.setState({submitting: false});
+            } else {
+                setTimeout(()=>{
+                    this.props.ClearToast();
+                    navigation.navigate('Passcode', route.params);
+                    this.setState({submitting: false});
+                },2000);
+            }
         } catch (e) {
             console.log(e);
             this.otpFieldsRef.current.clearFields();
             this.props.SetToast(ErrorMessage(e).en, 'danger');
+            this.setState({submitting: false});
         }
 
     };
 
     render() {
-        const {mobileNumber} = this.props.route.params;
+        const {mobile} = this.props.route.params;
         return (
-            <View style={[style.mainContainer, {backgroundColor: AppStyles.bg_color_2}]}
-                  keyboardShouldPersistTaps={'always'}>
-                {/*<StandardButton style={style.backIcon} action={this.close} color={'white'} width={20}*/}
-                {/*            icon={'back'}/>*/}
-                <View style={style.textContainer}>
-                    <Text style={styles.header}>Verification Code</Text>
-                    <Text
-                        style={[styles.message]}>
-                        {`Please enter the 4 digit code sent to mobile number: ${mobileNumber.substring(0, 2)}xxxxx${mobileNumber.substring(mobileNumber.length - 2, mobileNumber.length)}`}
-                    </Text>
+            <>
+                <AppHeader headerText={""} leftIcon={{icon: "Back", action: this.close}}/>
+                <View style={[style.mainContainer, {backgroundColor: AppStyles.bg_color_2}]}
+                      keyboardShouldPersistTaps={'always'}>
+                    {/*<StandardButton style={style.backIcon} action={this.close} color={'white'} width={20}*/}
+                    {/*            icon={'back'}/>*/}
+                    <View style={style.textContainer}>
+                        <Text style={styles.header}>VERIFICATION CODE</Text>
+                        <Text
+                            style={[styles.message]}>
+                            {`Please enter the 4 digit code sent to mobile number: ${mobile.substring(0, 2)}xxxxx${mobile.substring(mobile.length - 2, mobile.length)}`}
+                        </Text>
+                    </View>
+                    {this.state.showOTPFields && <OTPInputField submit={this.onSubmit} ref={this.otpFieldsRef}/>}
                 </View>
-                {this.state.showOTPFields && <OTPInputField submit={this.onSubmit} ref={this.otpFieldsRef}/>}
-            </View>
+            </>
         );
     };
 };
 
 
 const mapActionToProps = (dispatch) => {
-    return bindActionCreators({SetToast}, dispatch);
+    return bindActionCreators({SetToast, ClearToast}, dispatch);
 };
 const mapStateToProps = ({UserDetails}: ReducerTypes) => {
     return ({UserDetails})
@@ -130,10 +149,10 @@ const mapStateToProps = ({UserDetails}: ReducerTypes) => {
 OTP_Container = connect(mapStateToProps, mapActionToProps)(OTP_Container)
 
 
-const OTP =(props)=>{
+const OTP = (props) => {
     const route = useRoute();
     const navigation = useNavigation()
-    return(<OTP_Container {...props} route={route} navigation={navigation} />)
+    return (<OTP_Container {...props} route={route} navigation={navigation}/>)
 }
 
 export default OTP

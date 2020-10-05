@@ -5,6 +5,7 @@ import {connect} from "react-redux";
 import {useNavigation, useRoute} from '@react-navigation/native';
 import styles from './style';
 import style from './index.scss';
+import API from '../../API';
 import Text from "../../components/Text";
 import {OTPInputField} from "./OTPInputField";
 import {bindActionCreators} from "redux";
@@ -13,6 +14,7 @@ import type {ReducerTypes} from "../../redux.reducers";
 import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 import {AppHeader} from "../../components/AppHeader";
+import {Loader} from "../../components/Loader";
 
 type Props = {
     animationStart: 'bottom' | 'right',
@@ -23,6 +25,7 @@ type Props = {
 };
 type State = {
     showOTPFields: boolean,
+    submitting: boolean,
 };
 
 
@@ -41,6 +44,7 @@ class PasscodeContainer extends React.Component<Props, State> {
         super(props);
         this.state = {
             showOTPFields: false,
+            submitting: false,
         }
 
         console.log(this.props.route);
@@ -108,17 +112,27 @@ class PasscodeContainer extends React.Component<Props, State> {
         const isConfirmPage = this.isConfirmPage();
         try {
             // await ValidateOTP(this.props.mobileNumber, this.props.walletNum, value, this.props.otpRef);
-            console.log('2222', value);
             if (isConfirmPage) {
-                const originalPasscode = route.params.passcode;
-                if (originalPasscode !== value) {
+                const {passcode, mobile, id} = route.params;
+                if (passcode !== value) {
                     this.otpFieldsRef.current.clearFields();
+                    this.props.SetToast('Passcodes are not matching', "warning");
+                } else {
+                    this.setState({submitting: true});
+                    //initiate mode
+                    const response = await API.API_Calls.WalletManage(mobile, passcode, id, 'EN', "", 'init');
+                    //confirm mode
+                    await API.API_Calls.WalletManage(mobile, passcode, id, 'EN', response.walletNumber, 'confirm');
+
+                    navigation.navigate('',{});
+                    this.setState({submitting: false});
                 }
             } else {
-                navigation.push('PasscodeConfirm', {passcode: value});
+                navigation.push('PasscodeConfirm', {passcode: value, ...route.params});
                 this.otpFieldsRef.current.clearFields(false);
             }
         } catch (e) {
+            console.log(e);
             this.otpFieldsRef.current.clearFields();
             this.props.SetToast(ErrorMessage(e).en, 'danger');
         }
@@ -130,7 +144,7 @@ class PasscodeContainer extends React.Component<Props, State> {
         const isConfirmPage = this.isConfirmPage();
         return (
             <>
-                <AppHeader leftIcon={{icon: isConfirmPage ?'Back':null, action: this.goBack}}/>
+                <AppHeader leftIcon={{icon: isConfirmPage ? 'Back' : null, action: this.goBack}}/>
                 <View style={[style.mainContainer, {backgroundColor: AppStyles.bg_color_2}]}
                       keyboardShouldPersistTaps={'always'}>
                     {/*<StandardButton style={style.backIcon} action={this.close} color={'white'} width={20}*/}
@@ -147,6 +161,7 @@ class PasscodeContainer extends React.Component<Props, State> {
                     </View>
                     {this.state.showOTPFields && <OTPInputField submit={this.onSubmit} ref={this.otpFieldsRef}/>}
                 </View>
+                <Loader visible={this.state.submitting}/>
             </>
         );
     };

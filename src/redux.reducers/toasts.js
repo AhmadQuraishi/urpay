@@ -1,14 +1,16 @@
-import {SET_TOAST_ACTION} from '../redux.actions/setToast';
+import {CLEAR_TOAST_ACTION, SET_TOAST_ACTION} from "../redux.actions/setToast";
 
-const Toasts = (state = null, action) => {
+export type ToastType = {
+    message: string,
+    status: 'success' | 'danger' | 'warning'
+}
+const Toast: ToastType = (state = null, action) => {
     if (action.type === SET_TOAST_ACTION) {
-        //clear state
-        if (action.payload.type === null) {
-            return null;
-        }
-        return (action.payload);
+        return action.payload;
+    } else if (action.type === CLEAR_TOAST_ACTION) {
+        return null;
     }
-    return state;
-};
+    return state
+}
 
-export default Toasts;
+export default Toast;

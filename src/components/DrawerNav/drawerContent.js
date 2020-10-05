@@ -19,7 +19,7 @@ export const DrawerContent = (props) => {
     const getActiveRouteState = function (routes, index, name) {
         return routes[index].name.toLowerCase().indexOf(name.toLowerCase()) >= 0;
       };
-console.log(props)
+
     return (
         <View style={{flex: 1}}>
             <View style={style.userInfoSection}>
@@ -42,7 +42,7 @@ console.log(props)
                             activeTintColor={AppStyles.font_white}
                             inactiveTintColor={AppStyles.font_dark}
                             key={index}
-                            icon={({focused,color}) => (
+                            icon={({focused}) => (
                                 <Icon
                                     fill={focused?AppStyles.icon_color_1:AppStyles.icon_color_2}
                                     width={25}

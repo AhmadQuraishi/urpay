@@ -1,10 +1,7 @@
 // @flow
 import React from 'react';
-<<<<<<< HEAD
 import {Platform} from 'react-native';
-=======
 import LottieView from 'lottie-react-native';
->>>>>>> origin/master
 import Side from '../../assets/icons/8-menuicon-01.svg';
 
 import Profile from '../../assets/icons/1-profile-01.svg';
@@ -23,7 +20,6 @@ import RightSide from '../../assets/icons/9-right-slide-01.svg';
 import Configuration from '../../assets/icons/9-Configurations.svg';
 import Back from '../../assets/icons/back.svg';
 import Dashboard from '../../assets/icons/dashboard.svg';
-<<<<<<< HEAD
 
 import SendMoney from '../../assets/icons/14-sendmoney-01.svg';
 import SendMoneyIOS from '../../assets/icons/_iOS-Icons/14-sendmoney-01.svg';
@@ -67,16 +63,6 @@ import MarketPlaceIOS from '../../assets/icons/_iOS-Icons/18-MarketPlace-01.svg'
 import YMarketPlace from '../../assets/icons/43-k-Market-01.svg';
 import YMarketPlaceIOS from '../../assets/icons/_iOS-Icons/43-k-Market-01.svg';
 
-=======
-import Cards from '../../assets/icons/13-cards-01.svg';
-import SendMoney from '../../assets/icons/14-sendmoney-01.svg';
-import RequestMoney from '../../assets/icons/15-RequestMoney-01.svg';
-import BillPayment from '../../assets/icons/16-BillPayments-01.svg';
-import GovPayments from '../../assets/icons/17-GovtPayments-01.svg';
-import MarketPlace from '../../assets/icons/18-MarketPlace-01.svg';
-import Profile2 from '../../assets/icons/27-Profile-01.svg';
-import Home from '../../assets/icons/28-Home-01.svg';
->>>>>>> origin/master
 import Accounts from '../../assets/icons/34-Accounts.svg';
 import AccountsIOS from '../../assets/icons/_iOS-Icons/34-Accounts.svg';
 import CardsWithdraw from '../../assets/icons/35-Cards-Withdrawl-01.svg';
@@ -322,9 +308,9 @@ function Icon(props: Props) {
       );
     case 'MyQR2':
       return Platform.OS === 'ios' ? (
-        <MyQR width={width} height={height} fill={fill} />
+        <MyQR2 width={width} height={height} fill={fill} />
       ) : (
-        <MyQR width={width} height={height} fill={fill} />
+        <MyQR2 width={width} height={height} fill={fill} />
       );
       case 'Scanning':
         return <Scanning width={width} height={height} fill={fill} style={style}/>;

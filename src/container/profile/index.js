@@ -105,7 +105,7 @@ const Profile = (props) => {
         />
         <View style={{position:'absolute',right:22,top:88}}>
        <Icon
-          name="MyQR"
+          name="MyQR2"
           fill={'#fff'}
           height={30}
           width={30}

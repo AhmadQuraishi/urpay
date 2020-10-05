@@ -31,6 +31,7 @@ class AppStyles {
 
     icon_color_1: string = '#fff';
     icon_color_2: string = '#2d4396';
+    icon_color_3: string = '#6d7691'
 
     card_bg_color:string= '#fff';
 

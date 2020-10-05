@@ -7,7 +7,7 @@ import {
     StyleSheet,
     TouchableHighlight,
 } from 'react-native';
-import {DrawerContentScrollView, DrawerItem} from '@react-navigation/drawer';
+import {DrawerContentScrollView, DrawerItem, DrawerItemList} from '@react-navigation/drawer';
 import Icon from '../Icons';
 import {drawerFunction, botttomDrawerFunction} from './DrawerNavConfig';
 import {AppStyles} from '../../App.style';
@@ -16,52 +16,50 @@ import {Util} from "../../util";
 
 export const DrawerContent = (props) => {
     const {navigation} = props;
-
+    const getActiveRouteState = function (routes, index, name) {
+        return routes[index].name.toLowerCase().indexOf(name.toLowerCase()) >= 0;
+      };
+console.log(props)
     return (
         <View style={{flex: 1}}>
             <View style={style.userInfoSection}>
                 <Image
                     style={style.profileImg}
-                    source={{
-                        uri:
-                            'https://images.unsplash.com/photo-1601393961815-17bad25fb4ea?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=1101&q=80',
-                    }}
+                    source={require('../../assets/img/logo.png')}
                 />
             </View>
             <View style={{paddingBottom: 1}}>
-                {
+                 {
                     drawerFunction(navigation).map((item, index) => {
-                    return (
-                        // <View key={index} style={style.DrawerSection}>
-                        //                                  <TouchableHighlight underlayColor={AppStyles.button_primary} onPress={item.setFunction} style={style.mainTitleWrapper1}>
-                        //                                     <View style={style.iconAndLabel}>
-                        //                                     <Icon name={'Profile'} width={20} height={20} fill={'red'}/>
-                        //                                     <Text style={{color: '#000', marginLeft: 30}}>{item.label}</Text>
-                        //                                     </View>
-                        //                                  </TouchableHighlight>
-                        //                              </View>
+                    return (                    
                         <DrawerItem
-                            icon={() => (
+                            focused={getActiveRouteState(
+                                props.state.routes,
+                                props.state.index,
+                                item.name
+                              )}
+                            activeBackgroundColor={AppStyles.header_bg_color_1}
+                            activeTintColor={AppStyles.font_white}
+                            inactiveTintColor={AppStyles.font_dark}
+                            key={index}
+                            icon={({focused,color}) => (
                                 <Icon
-                                    fill={'#1838B6'}
-                                    width={20}
+                                    fill={focused?AppStyles.icon_color_1:AppStyles.icon_color_2}
+                                    width={25}
                                     height={20}
-                                    name={'Profile'}
+                                    name={item.iconName}
+                                    
                                 />
                             )}
                             label={item.label}
                             onPress={item.setFunction}
-                            activeBackgroundColor={AppStyles.button_primary}
-                            inactiveBackgroundColor={'#fff'}
-                            activeTintColor={'#fff'}
-                            inactiveTintColor={'#000'}
-                            style={{
-                                justifyContent: 'center',
-                            }}
-                            labelStyle={{fontSize: Util.FontSize(10),fontWeight:"300"}}
+                            labelStyle={{fontSize: Util.FontSize(10),fontWeight:"300",marginLeft:-20}}
+                            {...props}
                         />
                     );
-                })}
+                })} 
+
+
             </View>
             <View style={style.bottomDrawerSection}>
                 {botttomDrawerFunction(navigation).map((item, index) => {
@@ -71,12 +69,12 @@ export const DrawerContent = (props) => {
                             style={style.mainTitleWrapper}>
                             <View style={style.iconAndLabel}>
                                 <Icon
-                                    name={'Profile'}
-                                    width={20}
+                                    name={item.iconName}
+                                    width={25}
                                     height={20}
-                                    fill={'#1838B6'}
+                                    fill={AppStyles.icon_color_2}
                                 />
-                                <Text style={{color: '#000', marginLeft: 30, fontSize: Util.FontSize(10)}}>
+                                <Text style={{color: '#000', marginLeft:15, fontSize: Util.FontSize(10)}}>
                                     {item.label}
                                 </Text>
                             </View>
@@ -101,13 +99,15 @@ const style = StyleSheet.create({
         flex: 1,
     },
     userInfoSection: {
-        backgroundColor: AppStyles.header_bg_color_1,
+        backgroundColor: AppStyles.header_bg_color_2,
         height: 80,
         justifyContent: 'center',
     },
     profileImg: {
-        width: '100%',
-        height: 80,
+        width: 150,
+        height: 60,
+        backgroundColor:'#fff',
+        alignSelf:'center'
     },
 
     DrawerSection: {
@@ -139,3 +139,14 @@ const style = StyleSheet.create({
         justifyContent: 'flex-start',
     },
 });
+
+
+                        // <View key={index} style={style.DrawerSection}>
+                        //                                  <TouchableHighlight underlayColor={AppStyles.button_primary} onPress={item.setFunction} style={style.mainTitleWrapper1}>
+                        //                                     <View style={style.iconAndLabel}>
+                        //                                     <Icon name={'Profile'} width={20} height={20} fill={'red'}/>
+                        //                                     <Text style={{color: '#000', marginLeft: 30}}>{item.label}</Text>
+                        //                                     </View>
+                        //                                  </TouchableHighlight>
+                        //                              </View>
+                  

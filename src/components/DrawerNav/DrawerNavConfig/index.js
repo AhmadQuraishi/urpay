@@ -4,48 +4,56 @@ export const drawerFunction = (navigation) => {
             iconName: 'Home',
             label: "Home",
             setFunction: () => navigation.navigate('Dashboard'),
+            name:'Dashboard'
             
         },
         {
             iconName: 'SendMoney',
             label: "Send Money",
             setFunction: () => navigation.navigate(''),
+            name:'SendMoney'
             
         },
         {
-            iconName: 'Request',
+            iconName: 'RequestMoney',
             label: "Request Money",
             setFunction: () => navigation.navigate(''),
+            name:'RequestMoney'
             
         },
         {
             iconName: 'BillPayment',
             label: "Bill Payment",
             setFunction: () => navigation.navigate(''),
+            name:'BillPayment'
             
         },
         {
             iconName: 'GovPayment',
             label: "Goverment Payment",
             setFunction: () => navigation.navigate(''),
+            name:'GovPayment'
             
         },
         {
             iconName: 'Cards',
             label: "Cards",
             setFunction: () => navigation.navigate(''),
+            name:'Cards'
             
         },
         {
             iconName: 'Accounts',
             label: "Accounts",
             setFunction: () => navigation.navigate(''),
+            name:'Accounts'
             
         },
         {
-            iconName: 'signout',
+            iconName: 'CardsWithdraw',
             label: "Cash Withdrawal",
             setFunction: () => navigation.navigate(''),
+            name:'CardsWithdraw'
             
         },
     ])
@@ -60,7 +68,7 @@ export const botttomDrawerFunction = (navigation) => {
 
         },
         {
-            iconName: 'Location',
+            iconName: 'Locator',
             label: "Locator",
             setFunction: () => navigation.navigate(''),
         
@@ -78,7 +86,7 @@ export const botttomDrawerFunction = (navigation) => {
             
         },
         {
-            iconName: 'signout',
+            iconName: 'Logout',
             label: "Logout",
             setFunction: () => navigation.navigate(''),
             

@@ -1,8 +1,15 @@
 // @flow
 import React from 'react';
+import {Platform} from 'react-native';
 import Side from '../../assets/icons/8-menuicon-01.svg';
+
 import Profile from '../../assets/icons/1-profile-01.svg';
+import Profile2IOS from '../../assets/icons/_iOS-Icons/27-Profile-01.svg';
+import Profile2 from '../../assets/icons/27-Profile-01.svg';
+
 import Notifications from '../../assets/icons/2-notification-01.svg';
+import Notification2 from '../../assets/icons/22-Notifications-01.svg';
+
 import Chat from '../../assets/icons/3-chat-01.svg';
 import Loyalty from '../../assets/icons/4-Loyalty points-01.svg';
 import Star from '../../assets/icons/5-star-01.svg';
@@ -12,24 +19,70 @@ import RightSide from '../../assets/icons/9-right-slide-01.svg';
 import Configuration from '../../assets/icons/9-Configurations.svg';
 import Back from '../../assets/icons/back.svg';
 import Dashboard from '../../assets/icons/dashboard.svg';
-import Profile2 from '../../assets/icons/27-Profile-01.svg';
-import SendMoney from '../../assets/icons/29-SendMoney-01.svg';
-import Home from '../../assets/icons/28-Home-01.svg';
-import RequestMoney from '../../assets/icons/30-RequestMoney-01.svg';
-import BillPayment from '../../assets/icons/31-BillPayment-01.svg';
-import GovPayment from '../../assets/icons/32-GovtPayment-01.svg';
-import Cards from '../../assets/icons/33-Cards-01.svg';
-import Accounts from '../../assets/icons/34-Accounts.svg';
-import CardsWithdraw from '../../assets/icons/35-Cards-Withdrawl-01.svg';
-import Help from '../../assets/icons/37-Help-01.svg';
-import Locator from '../../assets/icons/38-Locator-01.svg';
-import Language from '../../assets/icons/36-Language-01.svg';
-import Logout from '../../assets/icons/39-Logout.svg';
-import MarketPlace from '../../assets/icons/18-MarketPlace-01.svg';
+
+import SendMoney from '../../assets/icons/14-sendmoney-01.svg';
+import SendMoneyIOS from '../../assets/icons/_iOS-Icons/14-sendmoney-01.svg';
 import YSendMoney from '../../assets/icons/40-k-sendMoney.svg';
+import YSendMoneyIOS from '../../assets/icons/_iOS-Icons/40-k-sendMoney.svg';
+
+import SendMoney2 from '../../assets/icons/29-SendMoney-01.svg';
+import SendMoney2IOS from '../../assets/icons/_iOS-Icons/29-SendMoney-01.svg';
+
+import RequestMoney from '../../assets/icons/15-RequestMoney-01.svg';
 import YRequestMoney from '../../assets/icons/41-K-Request-01.svg';
+import RequestMoney1IOS from '../../assets/icons/_iOS-Icons/15-RequestMoney-01.svg';
+import YRequestMoneyIOS from '../../assets/icons/_iOS-Icons/41-K-Request-01.svg';
+
+import RequestMoney2 from '../../assets/icons/30-RequestMoney-01.svg';
+import RequestMoney2IOS from '../../assets/icons/_iOS-Icons/30-Request Money-01.svg';
+
+import BillPayment from '../../assets/icons/16-BillPayments-01.svg';
+import BillPayment2 from '../../assets/icons/31-BillPayment-01.svg';
+import BillPayment1IOS from '../../assets/icons/_iOS-Icons/16-BillPayments-01.svg';
+import BillPayment2IOS from '../../assets/icons/_iOS-Icons/31-BillPayment-01.svg';
+
+import GovPayment from '../../assets/icons/17-GovtPayments-01.svg';
+import GovPayment2 from '../../assets/icons/32-GovtPayment-01.svg';
+import GovPayment1IOS from '../../assets/icons/_iOS-Icons/17-GovtPayments-01.svg';
+import GovPayment2IOS from '../../assets/icons/_iOS-Icons/32-GovtPayment-01.svg';
+
+import Cards from '../../assets/icons/13-cards-01.svg';
+import CardsIOS from '../../assets/icons/_iOS-Icons/13-cards-01.svg';
 import YCards from '../../assets/icons/42-k-Cards-01.svg';
+import YCardsIOS from '../../assets/icons/_iOS-Icons/42-k-Cards-01.svg';
+
+import Cards2 from '../../assets/icons/33-Cards-01.svg';
+import Cards2IOS from '../../assets/icons/_iOS-Icons/33-Cards-01.svg';
+
+import Home from '../../assets/icons/28-Home-01.svg';
+import HomeIOS from '../../assets/icons/_iOS-Icons/28-Home-01.svg';
+
+import MarketPlace from '../../assets/icons/18-MarketPlace-01.svg';
+import MarketPlaceIOS from '../../assets/icons/_iOS-Icons/18-MarketPlace-01.svg';
 import YMarketPlace from '../../assets/icons/43-k-Market-01.svg';
+import YMarketPlaceIOS from '../../assets/icons/_iOS-Icons/43-k-Market-01.svg';
+
+import Accounts from '../../assets/icons/34-Accounts.svg';
+import AccountsIOS from '../../assets/icons/_iOS-Icons/34-Accounts.svg';
+import CardsWithdraw from '../../assets/icons/35-Cards-Withdrawl-01.svg';
+import CardsWithdrawIOS from '../../assets/icons/_iOS-Icons/35-Cards-Withdrawl-01.svg';
+import Help from '../../assets/icons/37-Help-01.svg';
+import HelpIOS from '../../assets/icons/_iOS-Icons/37-Help-01.svg';
+import Locator from '../../assets/icons/38-Locator-01.svg';
+import LocatorIOS from '../../assets/icons/_iOS-Icons/38-Locator-01.svg';
+import Language from '../../assets/icons/36-Language-01.svg';
+import LanguageIOS from '../../assets/icons/_iOS-Icons/36-Language-01.svg';
+import Logout from '../../assets/icons/39-Logout.svg';
+import LogoutIOS from '../../assets/icons/_iOS-Icons/39-Logout.svg';
+
+import PersonalInfo from '../../assets/icons/19-PersonalInfo-01.svg';
+import Preferences from '../../assets/icons/20-Preferences-01.svg';
+import Location from '../../assets/icons/21-Location-01.svg';
+import Fingerprints from '../../assets/icons/23-Fingerprints-01.svg';
+import QRPayment from '../../assets/icons/24-QRPayment-01.svg';
+import NFC from '../../assets/icons/25-NFC-01.svg';
+import MyQR from '../../assets/icons/26-My QR-01.svg';
+
 type Props = {
   name: string,
   width: number,
@@ -43,113 +96,217 @@ function Icon(props: Props) {
   const {width, height, fill, style, isYouth} = props;
   switch (props.name) {
     case 'side-menu':
-      if (isYouth) {
-        return <Side width={width} height={height} fill={fill} />;
-      } else return <Side width={width} height={height} fill={fill} />;
+      return <Side width={width} height={height} fill={fill} />;
     case 'Profile':
-      if (isYouth) {
-        return <Profile width={width} height={height} fill={fill} />;
-      } else return <Profile width={width} height={height} fill={fill} />;
+      return <Profile width={width} height={height} fill={fill} />;
     case 'Notifications':
-      if (isYouth) {
-        return <Notifications width={width} height={height} fill={fill} />;
-      } else return <Notifications width={width} height={height} fill={fill} />;
+      return <Notifications width={width} height={height} fill={fill} />;
     case 'Chat':
-      if (isYouth) {
-        return <Chat width={width} height={height} fill={fill} />;
-      } else return <Chat width={width} height={height} fill={fill} />;
+      return <Chat width={width} height={height} fill={fill} />;
     case 'Loyalty':
-      if (isYouth) {
-        return <Loyalty width={width} height={height} fill={fill} />;
-      } else return <Loyalty width={width} height={height} fill={fill} />;
+      return <Loyalty width={width} height={height} fill={fill} />;
     case 'Star':
-      if (isYouth) {
-        return <Star width={width} height={height} fill={fill} />;
-      } else return <Star width={width} height={height} fill={fill} />;
+      return <Star width={width} height={height} fill={fill} />;
     case 'Dashboard':
-      if (isYouth) {
-        return <Dashboard width={width} height={height} fill={fill} />;
-      } else return <Dashboard width={width} height={height} fill={fill} />;
+      return <Dashboard width={width} height={height} fill={fill} />;
     case 'Savings':
-      if (isYouth) {
-        return <Savings width={width} height={height} fill={fill} />;
-      } else return <Savings width={width} height={height} fill={fill} />;
+      return <Savings width={width} height={height} fill={fill} />;
     case 'LevelLine':
-      if (isYouth) {
-        return <LevelLine width={width} height={height} fill={fill} />;
-      } else return <LevelLine width={width} height={height} fill={fill} />;
+      return <LevelLine width={width} height={height} fill={fill} />;
     case 'RightSide':
-      if (isYouth) {
-        return <RightSide width={width} height={height} fill={fill} />;
-      } else return <RightSide width={width} height={height} fill={fill} />;
+      return <RightSide width={width} height={height} fill={fill} />;
     case 'Back':
-      if (isYouth) {
-        return <Back width={width} height={height} fill={fill} />;
-      } else return <Back width={width} height={height} fill={fill} />;
+      return <Back width={width} height={height} fill={fill} />;
     case 'Configuration':
-      if (isYouth) {
-        return <Configuration width={width} height={height} fill={fill} />;
-      } else return <Configuration width={width} height={height} fill={fill} />;
+      return <Configuration width={width} height={height} fill={fill} />;
     case 'Profile2':
-      if (isYouth) {
-        return <Profile2 width={width} height={height} fill={fill} />;
-      } else return <Profile2 width={width} height={height} fill={fill} />;
+      return Platform.OS === 'ios' ? (
+        <Profile2IOS width={width} height={height} fill={fill} />
+      ) : (
+        <Profile2 width={width} height={height} fill={fill} />
+      );
     case 'SendMoney':
       if (isYouth) {
-        return <YSendMoney width={width} height={height} fill={fill} />;
-      } else return <SendMoney width={width} height={height} fill={fill} />;
+        return Platform.OS === 'ios' ? (
+          <YSendMoneyIOS width={width} height={height} fill={fill} />
+        ) : (
+          <YSendMoney width={width} height={height} fill={fill} />
+        );
+      } else
+        return Platform.OS === 'ios' ? (
+          <SendMoneyIOS width={width} height={height} fill={fill} />
+        ) : (
+          <SendMoney width={width} height={height} fill={fill} />
+        );
+    case 'SendMoney2':
+      return Platform.OS === 'ios' ? (
+        <SendMoney2IOS width={width} height={height} fill={fill} />
+      ) : (
+        <SendMoney2 width={width} height={height} fill={fill} />
+      );
     case 'Home':
-      if (isYouth) {
-        return <Home width={width} height={height} fill={fill} />;
-      } else return <Home width={width} height={height} fill={fill} />;
+      return Platform.OS === 'ios' ? (
+        <HomeIOS width={width} height={height} fill={fill} />
+      ) : (
+        <Home width={width} height={height} fill={fill} />
+      );
     case 'RequestMoney':
       if (isYouth) {
-        return <YRequestMoney width={width} height={height} fill={fill} />;
-      } else return <RequestMoney width={width} height={height} fill={fill} />;
+        return Platform.OS === 'ios' ? (
+          <YRequestMoneyIOS width={width} height={height} fill={fill} />
+        ) : (
+          <YRequestMoney width={width} height={height} fill={fill} />
+        );
+      } else
+        return Platform.OS === 'ios' ? (
+          <RequestMoney1IOS width={width} height={height} fill={fill} />
+        ) : (
+          <RequestMoney width={width} height={height} fill={fill} />
+        );
+    case 'RequestMoney2':
+      return Platform.OS === 'ios' ? (
+        <RequestMoney2IOS width={width} height={height} fill={fill} />
+      ) : (
+        <RequestMoney2 width={width} height={height} fill={fill} />
+      );
     case 'BillPayment':
-      if (isYouth) {
-        return <BillPayment width={width} height={height} fill={fill} />;
-      } else return <BillPayment width={width} height={height} fill={fill} />;
+      return Platform.OS === 'ios' ? (
+        <BillPayment1IOS width={width} height={height} fill={fill} />
+      ) : (
+        <BillPayment width={width} height={height} fill={fill} />
+      );
+    case 'BillPayment2':
+      return Platform.OS === 'ios' ? (
+        <BillPayment2IOS width={width} height={height} fill={fill} />
+      ) : (
+        <BillPayment2 width={width} height={height} fill={fill} />
+      );
     case 'GovPayment':
-      if (isYouth) {
-        return <GovPayment width={width} height={height} fill={fill} />;
-      } else return <GovPayment width={width} height={height} fill={fill} />;
+      return Platform.OS === 'ios' ? (
+        <GovPayment1IOS width={width} height={height} fill={fill} />
+      ) : (
+        <GovPayment width={width} height={height} fill={fill} />
+      );
+    case 'GovPayment2':
+      return Platform.OS === 'ios' ? (
+        <GovPayment2IOS width={width} height={height} fill={fill} />
+      ) : (
+        <GovPayment2 width={width} height={height} fill={fill} />
+      );
     case 'Cards':
       if (isYouth) {
-        return <YCards width={width} height={height} fill={fill} />;
-      } else return <Cards width={width} height={height} fill={fill} />;
+        return Platform.OS === 'ios' ? (
+          <YCardsIOS width={width} height={height} fill={fill} />
+        ) : (
+          <YCards width={width} height={height} fill={fill} />
+        );
+      } else
+        return Platform.OS === 'ios' ? (
+          <CardsIOS width={width} height={height} fill={fill} />
+        ) : (
+          <Cards width={width} height={height} fill={fill} />
+        );
+    case 'Cards2':
+      return Platform.OS === 'ios' ? (
+        <Cards2IOS width={width} height={height} fill={fill} />
+      ) : (
+        <Cards2 width={width} height={height} fill={fill} />
+      );
+
     case 'Accounts':
-      if (isYouth) {
-        return <Accounts width={width} height={height} fill={fill} />;
-      } else return <Accounts width={width} height={height} fill={fill} />;
+      return Platform.OS === 'ios' ? (
+        <AccountsIOS width={width} height={height} fill={fill} />
+      ) : (
+        <Accounts width={width} height={height} fill={fill} />
+      );
     case 'CardsWithdraw':
-      if (isYouth) {
-        return <CardsWithdraw width={width} height={height} fill={fill} />;
-      } else return <CardsWithdraw width={width} height={height} fill={fill} />;
-    case 'Cards':
-      if (isYouth) {
-        return <Cards width={width} height={height} fill={fill} />;
-      } else return <Cards width={width} height={height} fill={fill} />;
+      return Platform.OS === 'ios' ? (
+        <CardsWithdrawIOS width={width} height={height} fill={fill} />
+      ) : (
+        <CardsWithdraw width={width} height={height} fill={fill} />
+      );
     case 'Help':
-      if (isYouth) {
-        return <Help width={width} height={height} fill={fill} />;
-      } else return <Help width={width} height={height} fill={fill} />;
+      return Platform.OS === 'ios' ? (
+        <HelpIOS width={width} height={height} fill={fill} />
+      ) : (
+        <Help width={width} height={height} fill={fill} />
+      );
     case 'Locator':
-      if (isYouth) {
-        return <Locator width={width} height={height} fill={fill} />;
-      } else return <Locator width={width} height={height} fill={fill} />;
+      return Platform.OS === 'ios' ? (
+        <LocatorIOS width={width} height={height} fill={fill} />
+      ) : (
+        <Locator width={width} height={height} fill={fill} />
+      );
     case 'Language':
-      if (isYouth) {
-        return <Language width={width} height={height} fill={fill} />;
-      } else return <Language width={width} height={height} fill={fill} />;
+      return Platform.OS === 'ios' ? (
+        <LanguageIOS width={width} height={height} fill={fill} />
+      ) : (
+        <Language width={width} height={height} fill={fill} />
+      );
     case 'Logout':
-      if (isYouth) {
-        return <Logout width={width} height={height} fill={fill} />;
-      } else return <Logout width={width} height={height} fill={fill} />;
+      return Platform.OS === 'ios' ? (
+        <LogoutIOS width={width} height={height} fill={fill} />
+      ) : (
+        <Logout width={width} height={height} fill={fill} />
+      );
     case 'MarketPlace':
       if (isYouth) {
-        return <YMarketPlace width={width} height={height} fill={fill} />;
-      } else return <MarketPlace width={width} height={height} fill={fill} />;
+        return Platform.OS === 'ios' ? (
+          <YMarketPlaceIOS width={width} height={height} fill={fill} />
+        ) : (
+          <YMarketPlace width={width} height={height} fill={fill} />
+        );
+      } else
+        return Platform.OS === 'ios' ? (
+          <MarketPlaceIOS width={width} height={height} fill={fill} />
+        ) : (
+          <MarketPlace width={width} height={height} fill={fill} />
+        );
+
+    case 'PersonalInfo':
+      return <PersonalInfo width={width} height={height} fill={fill} />;
+    case 'Preferences':
+      return Platform.OS === 'ios' ? (
+        <Preferences width={width} height={height} fill={fill} />
+      ) : (
+        <Preferences width={width} height={height} fill={fill} />
+      );
+    case 'Location':
+      return Platform.OS === 'ios' ? (
+        <Location width={width} height={height} fill={fill} />
+      ) : (
+        <Location width={width} height={height} fill={fill} />
+      );
+    case 'Notification2':
+      return Platform.OS === 'ios' ? (
+        <Notification2 width={width} height={height} fill={fill} />
+      ) : (
+        <Notification2 width={width} height={height} fill={fill} />
+      );
+    case 'Fingerprints':
+      return Platform.OS === 'ios' ? (
+        <Fingerprints width={width} height={height} fill={fill} />
+      ) : (
+        <Fingerprints width={width} height={height} fill={fill} />
+      );
+    case 'QRPayment':
+      return Platform.OS === 'ios' ? (
+        <QRPayment width={width} height={height} fill={fill} />
+      ) : (
+        <QRPayment width={width} height={height} fill={fill} />
+      );
+    case 'NFC':
+      return Platform.OS === 'ios' ? (
+        <NFC width={width} height={height} fill={fill} />
+      ) : (
+        <NFC width={width} height={height} fill={fill} />
+      );
+    case 'MyQR':
+      return Platform.OS === 'ios' ? (
+        <MyQR width={width} height={height} fill={fill} />
+      ) : (
+        <MyQR width={width} height={height} fill={fill} />
+      );
 
     default:
       return null;

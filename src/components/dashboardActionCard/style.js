@@ -7,7 +7,7 @@ const _cardWidth = (_deviceWidth / 3) - 20;
 const style = StyleSheet.create({
     mainContainer: {
         backgroundColor: '#fff',
-        justifyContent: 'center',
+        justifyContent: 'flex-end',
         alignItems: 'center',
         width: _cardWidth,
         height: _cardWidth - 10,
@@ -21,7 +21,6 @@ const style = StyleSheet.create({
     label: {
         fontSize: Util.FontSize(10),
         color: AppStyles.font_light,
-        marginTop: 10,
         textAlign:'center'
     }
 

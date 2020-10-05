@@ -5,6 +5,9 @@ import {Tour} from "../container/tour";
 import {Registration} from "../container/auth.registeration";
 import OTP from "../container/auth.otp";
 import Passcode from "../container/auth.passcode";
+import {EnableBiometrics} from "../container/enableBiometrics";
+import {EnableNotifications} from "../container/enableNotifications";
+import {Login_WithCamera} from "../container/auth.login.withCamera";
 
 
 const StackNavigation = createStackNavigator();
@@ -39,7 +42,20 @@ const PublicRoutes = [
     {
         name:'PasscodeConfirm',
         component:Passcode
+    },
+    {
+        name:'EnableBio',
+        component:EnableBiometrics
+    },
+    {
+        name:'EnableNotification',
+        component:EnableNotifications
+    },
+    {
+        name:'LoginWithCamera',
+        component:Login_WithCamera
     }
+
 ]
 
 type PublicNavigationType = {
@@ -48,7 +64,7 @@ type PublicNavigationType = {
 const PublicNavigation = (props:PublicNavigationType) => {
     console.log('Inside');
     return (
-        <StackNavigation.Navigator headerMode={'none'} initialRouteName={props.initialRouteName}>
+        <StackNavigation.Navigator headerMode={'none'} initialRouteName={'LoginWithCamera'}>
             {
                 PublicRoutes.map((route, index) => {
                     return (

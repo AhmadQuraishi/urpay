@@ -47,11 +47,11 @@ function MoneyFormat(amount: number, decimalCount: number = 2, decimal: string =
 };
 
 
-function GetIDType(ID: string): "iqama" | "saudi" {
-    if (ID.substring(0) === 2) {
-        return 'iqama';
+function GetIDType(ID: string): "1" | "2" {
+    if (ID.substring(0,1) === "2") {
+        return '2';
     } else {
-        return 'saudi'
+        return '1'
     }
 }
 

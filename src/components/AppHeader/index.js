@@ -52,54 +52,57 @@ export const AppHeader = (props: Props): any => {
         );
     } else {
         return (
-            <View
-                style={[style.mainContainerNoChildren, {
-                    paddingLeft: AppStyles.page_padding,
-                    paddingRight: AppStyles.page_padding
-                }, headerColorSelection(), {height: hasNotch() ? props.height + 30 : props.height}]}>
-                {
-                    typeof props.leftIcon !== 'undefined' ?
-                        <TouchableOpacity onPress={props.leftIcon.action}>
-                            <Icon name={props.leftIcon.icon} width={20} height={20} fill={AppStyles.icon_color_1}/>
-                        </TouchableOpacity>
-                        : <View style={{flex: 1}}/>
-                }
-                <Text
-                    style={[headerTextColorSelection(), {fontSize: Util.FontSize(14)}]}>{props.headerText}</Text>
-                <Animated.View style={{
-                    flex: 1,
-                    flexDirection: 'row',
-                    opacity: props.animateValue ? props.animateValue.interpolate({
-                        inputRange: [50, 100],
-                        outputRange: [0.8, 0]
-                    }) : 1
-                }}>
-                    <View style={{flex: 1, justifyContent: 'flex-end', flexDirection: 'row'}}>
-                        {
-                            typeof props.rightIcon !== 'undefined' ?
-                                props.rightIcon.map((icon, index) => {
-                                    if (icon.type === 'text') {
-                                        return (
-                                            <TouchableOpacity onPress={icon.action} key={index}
-                                                              style={{marginLeft: 10}}>
-                                                <Text style={styles.rightIconText}>{icon.icon}</Text>
-                                            </TouchableOpacity>
-                                        )
-                                    } else {
-                                        return (
-                                            <TouchableOpacity onPress={icon.action} key={index}
-                                                              style={{marginLeft: 10}}>
-                                                <Icon name={icon.icon} width={20} height={20}
-                                                      fill={icon.fill ? icon.fill : AppStyles.icon_color_1}/>
-                                            </TouchableOpacity>
-                                        )
-                                    }
-                                })
-                                : null
-                        }
-                    </View>
-                </Animated.View>
-            </View>
+            <>
+                <StatusBar barStyle={'light-content'}/>
+                <View
+                    style={[style.mainContainerNoChildren, {
+                        paddingLeft: AppStyles.page_padding,
+                        paddingRight: AppStyles.page_padding
+                    }, headerColorSelection(), {height: hasNotch() ? props.height + 30 : props.height}]}>
+                    {
+                        typeof props.leftIcon !== 'undefined' ?
+                            <TouchableOpacity onPress={[props.leftIcon.action, {padding: 5}]}>
+                                <Icon name={props.leftIcon.icon} width={20} height={20} fill={AppStyles.icon_color_1}/>
+                            </TouchableOpacity>
+                            : <View style={{flex: 1}}/>
+                    }
+                    <Text
+                        style={[headerTextColorSelection(), {fontSize: Util.FontSize(14)}]}>{props.headerText}</Text>
+                    <Animated.View style={{
+                        flex: 1,
+                        flexDirection: 'row',
+                        opacity: props.animateValue ? props.animateValue.interpolate({
+                            inputRange: [50, 100],
+                            outputRange: [0.8, 0]
+                        }) : 1
+                    }}>
+                        <View style={{flex: 1, justifyContent: 'flex-end', flexDirection: 'row'}}>
+                            {
+                                typeof props.rightIcon !== 'undefined' ?
+                                    props.rightIcon.map((icon, index) => {
+                                        if (icon.type === 'text') {
+                                            return (
+                                                <TouchableOpacity onPress={icon.action} key={index}
+                                                                  style={{marginLeft: 5, padding: 5}}>
+                                                    <Text style={styles.rightIconText}>{icon.icon}</Text>
+                                                </TouchableOpacity>
+                                            )
+                                        } else {
+                                            return (
+                                                <TouchableOpacity onPress={icon.action} key={index}
+                                                                  style={{marginLeft: 5, padding: 5}}>
+                                                    <Icon name={icon.icon} width={20} height={20}
+                                                          fill={icon.fill ? icon.fill : AppStyles.icon_color_1}/>
+                                                </TouchableOpacity>
+                                            )
+                                        }
+                                    })
+                                    : null
+                            }
+                        </View>
+                    </Animated.View>
+                </View>
+            </>
         );
     }
 };

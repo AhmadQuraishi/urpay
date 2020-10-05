@@ -1,12 +1,13 @@
 import React from 'react'
-import {TouchableOpacity, StyleSheet, Text} from 'react-native'
+import {TouchableOpacity, StyleSheet, Text, ActivityIndicator} from 'react-native'
 import {AppStyles} from "../../../App.style";
 import {Util} from "../../../util";
 
 type ButtonProps = {
     label: string,
+    loading: boolean,
     action: () => void,
-    color: 'primary' | 'secondary' | 'dark'| 'white',
+    color: 'primary' | 'secondary' | 'dark' | 'white',
     shape: 'square' | 'round',
     withShadow?: boolean,
     disabled: boolean,
@@ -34,7 +35,7 @@ const StandardButton = (props: ButtonProps) => {
             case 'white && round':
                 return [styles().white, styles().rrBtn]
             case 'white && square':
-                 return [styles().white, styles().squareButton]
+                return [styles().white, styles().squareButton]
             default:
                 return [styles().primary, styles().rrBtn]
         }
@@ -45,9 +46,20 @@ const StandardButton = (props: ButtonProps) => {
             case 'primary':
                 return styles().primaryTxt
             case 'secondary':
-                    return styles().secondaryTxt
+                return styles().secondaryTxt
             case 'white':
                 return styles().whiteBtnTxt
+        }
+    }
+
+    const spinnerColor = (color) => {
+        switch (color) {
+            case 'primary':
+                return AppStyles.font_white;
+            case 'secondary':
+                return AppStyles.font_white;
+            case 'white':
+                return AppStyles.font_white;
         }
     }
 
@@ -55,9 +67,13 @@ const StandardButton = (props: ButtonProps) => {
         <TouchableOpacity
             style={[disabled === true ? styles().disableBtnOpacity : '', buttonMood(color, shape), props.withShadow ? styles().shadow : null, props.style]}
             onPress={action} disabled={disabled}>
-            <Text style={[styles(shape).Txt, buttonTxtMood(color), props.fontStyle]}>
-                {label}
-            </Text>
+            {
+                props.loading ? <ActivityIndicator color={spinnerColor(color)}/>
+                    :
+                    <Text style={[styles(shape).Txt, buttonTxtMood(color), props.fontStyle]}>
+                        {label}
+                    </Text>
+            }
         </TouchableOpacity>
     )
 
@@ -66,7 +82,7 @@ const styles = (shape) => StyleSheet.create({
     Txt: {
         fontSize: shape === 'square' ? Util.FontSize(11) : Util.FontSize(11),
         color: shape === 'square' ? AppStyles.font_white : '#000',
-        fontWeight:"600",
+        fontWeight: "600",
         textAlign: "center"
     },
     primary: {
@@ -94,10 +110,10 @@ const styles = (shape) => StyleSheet.create({
     whiteBtnTxt: {
         color: AppStyles.font_colored,
     },
-    white:{
+    white: {
         backgroundColor: AppStyles.button_white,
         borderColor: AppStyles.button_primary,
-        borderWidth:2,
+        borderWidth: 2,
     },
     disableBtnTxt: {
         color: '#000',

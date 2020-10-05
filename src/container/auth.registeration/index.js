@@ -26,6 +26,10 @@ export const Registration = (props: Props) => {
         props.navigation.goBack();
     }, []);
 
+    const navigateToLogin = React.useCallback(()=>{
+        props.navigation.push("Login");
+    },[]);
+
 
     const validateFormField = React.useCallback((name: string) => {
         if (name === 'mobile') {
@@ -108,7 +112,7 @@ export const Registration = (props: Props) => {
                 <StandardButton label={'NEXT'} action={onSubmit} loading={submitting} shape={'round'} color={'primary'}
                                 style={{width: '100%', marginTop: 50}}
                                 disabled={isFormValid.mobile === false || isFormValid.id === false || submitting}/>
-                <Text style={style.haveAccountText}>
+                <Text style={style.haveAccountText} onPress={navigateToLogin}>
                     Already have an account? <Text style={style.loginText}>SIGN IN</Text>
                 </Text>
             </ScrollView>

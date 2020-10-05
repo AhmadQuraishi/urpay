@@ -1,5 +1,7 @@
 // @flow
 import {Dimensions, Platform, PixelRatio} from 'react-native';
+import API from "../API";
+import AsyncStorage from "@react-native-community/async-storage";
 
 function FontSize(size: number) {
     const {
@@ -48,16 +50,37 @@ function MoneyFormat(amount: number, decimalCount: number = 2, decimal: string =
 
 
 function GetIDType(ID: string): "1" | "2" {
-    if (ID.substring(0,1) === "2") {
+    if (ID.substring(0, 1) === "2") {
         return '2';
     } else {
         return '1'
     }
 }
 
+function LoginProcess(mobile, passcode) {
+    return new Promise(async (resolve, reject) => {
+        try {
+            const response = await API.API_Calls.Login(mobile, passcode);
+            const walletDts = await API.API_Calls.GetWalletDts(mobile, null, 'full');
+
+            const userName = walletDts.firstName ? walletDts.firstName : "Hello There!";
+            const img = walletDts.profImage ? walletDts.profImage : "";
+            await Promise.all([
+                AsyncStorage.setItem('mobile', mobile),
+                AsyncStorage.setItem('name', userName),
+                AsyncStorage.setItem('img', img),
+            ])
+            resolve(walletDts);
+        } catch (e) {
+            reject(e);
+        }
+    })
+}
+
 module.exports.Util = {
     FontSize,
     HexToRgb,
     MoneyFormat,
-    GetIDType
+    GetIDType,
+    LoginProcess
 }

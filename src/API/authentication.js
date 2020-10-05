@@ -26,13 +26,13 @@ export const Login_API = async (mobile: string, password: string) => {
     const requestData = {
         APWalletAuthentRq: {
             Body: {
-                UsrCredentials: {LoginName: mobile, LoginPswd: HashedPass}
+                UsrCredentials: {LoginName: mobile, LoginPswd: password}
             },
             MsgRqHdr: API._GenerateAPIHeader({functionID: '79000100'})
         }
     };
 
-    const request = axios.post(`${API.API_URL_SIT}${FUNCTION_URL}`, requestData);
+    const request = axios.post(`${API.API_URL_AUTH_SIT}${FUNCTION_URL}`, requestData);
 
     return request.then(({data: {APWalletAuthentRs}, headers: {authorization}}) => {
         const validationResult = API._ValidateResponse(APWalletAuthentRs);

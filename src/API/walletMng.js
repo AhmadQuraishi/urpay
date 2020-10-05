@@ -24,7 +24,7 @@ export type GetWalletDtsType = {
     poiInfo: { POI: { POINum: string, POIType: string }, POIExpDt: string, POIExpDtHjr: string },
     balance: string,
 }
-export const GetWalletDts = (mobile: string, userId: string): Promise<GetWalletDtsType> => {
+export const GetWalletDts = (mobile: string, userId: string, type: 'full' | 'summary' = 'summary'): Promise<GetWalletDtsType> => {
     const FUNCTION_URL = '/APWalletDtlsInq';
 
     const reqData = {};
@@ -42,7 +42,7 @@ export const GetWalletDts = (mobile: string, userId: string): Promise<GetWalletD
             Body: {
                 ...reqData
             },
-            MsgRqHdr: API._GenerateAPIHeader({functionID: '79000600'})
+            MsgRqHdr: API._GenerateAPIHeader({functionID: type === 'full' ? '79000500' : '79000600'})
         }
     };
 
@@ -64,7 +64,9 @@ export const GetWalletDts = (mobile: string, userId: string): Promise<GetWalletD
             fullName: APWalletDtlsInqRs.Body.WalletDtls.UsrNameDtls.FullName,
             profImage: APWalletDtlsInqRs.Body.WalletDtls.ProfImage,
             poiInfo: APWalletDtlsInqRs.Body.WalletDtls.POIInfo,
-            balance: APWalletDtlsInqRs.Body.WalletDtls.CurrBal
+            balance: APWalletDtlsInqRs.Body.WalletDtls.CurrBal,
+            biometricEnabled: APWalletDtlsInqRs.Body.BioRecognition,
+            walletTier : APWalletDtlsInqRs.Body.WalletDtls.WalletTier,
         };
         return Promise.resolve(responseData);
     }, (e) => {

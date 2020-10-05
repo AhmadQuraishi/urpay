@@ -13,6 +13,7 @@ import type {ReducerTypes} from "../../redux.reducers";
 import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 import {AppHeader} from "../../components/AppHeader";
+import {Loader} from "../../components/Loader";
 
 type Props = {
     animationStart: 'bottom' | 'right',
@@ -133,6 +134,7 @@ class OTP_Container extends React.Component<Props, State> {
                     </View>
                     {this.state.showOTPFields && <OTPInputField submit={this.onSubmit} ref={this.otpFieldsRef}/>}
                 </View>
+                <Loader visible={this.state.submitting}/>
             </>
         );
     };

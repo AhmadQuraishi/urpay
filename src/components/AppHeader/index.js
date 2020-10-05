@@ -12,6 +12,7 @@ import {Util} from "../../util";
 type Props = {
     height: number,
     bgColor: 'color_1' | 'color_2' | string,
+    statusBarColor: string | 'transparent',
     headerText: string,
     headerTextColor: 'color_1' | 'color_2' | string,
     leftIcon: { icon: string, action: ()=>void, fill?: string },
@@ -61,13 +62,14 @@ export const AppHeader = (props: Props): any => {
                     }, headerColorSelection(), {height: hasNotch() ? props.height + 30 : props.height}]}>
                     {
                         typeof props.leftIcon !== 'undefined' ?
-                            <TouchableOpacity onPress={[props.leftIcon.action, {padding: 5}]}>
+                            <TouchableOpacity style={[{flex: 1}]} onPress={props.leftIcon.action}>
                                 <Icon name={props.leftIcon.icon} width={20} height={20} fill={AppStyles.icon_color_1}/>
                             </TouchableOpacity>
                             : <View style={{flex: 1}}/>
                     }
-                    <Text
-                        style={[headerTextColorSelection(), {fontSize: Util.FontSize(14)}]}>{props.headerText}</Text>
+                    <Text style={[headerTextColorSelection(), {fontSize: Util.FontSize(14), flex: 1, textAlign:'center'}]}>
+                        {props.headerText}
+                    </Text>
                     <Animated.View style={{
                         flex: 1,
                         flexDirection: 'row',

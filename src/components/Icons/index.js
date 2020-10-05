@@ -30,6 +30,7 @@ import Logout from '../../assets/icons/39-Logout.svg';
 import Scanning from '../../assets/icons/12-scanning-01.svg';
 import MyQR from '../../assets/icons/10-myQR.svg';
 import ScanQR from '../../assets/icons/11-ScanQR-01.svg';
+import ArrowUp from '../../assets/icons/arrowUp.svg';
 
 
 type Props = {
@@ -102,15 +103,19 @@ function Icon(props: Props) {
             return <MyQR width={width} height={height} fill={fill} style={style}/>;
         case 'ScanQR':
             return <ScanQR width={width} height={height} fill={fill} style={style}/>;
+        case 'ArrowUp':
+            return <ArrowUp width={width} height={height} fill={fill} style={style}/>;
         case 'Animation_Loading':
             return (
                 <LottieView source={require('../../assets/icons/197-glow-loading.json')} autoPlay loop style={style}/>)
         case 'Animation_Fingerprint':
             return (
-                <LottieView source={require('../../assets/icons/2596-fingerprint-success.json')} speed={0.5} autoPlay loop style={style}/>)
+                <LottieView source={require('../../assets/icons/2596-fingerprint-success.json')} speed={0.5} autoPlay
+                            loop style={style}/>)
         case 'Animation_Notifications':
             return (
-                <LottieView source={require('../../assets/icons/18960-notification.json')} speed={0.5} autoPlay loop style={style}/>)
+                <LottieView source={require('../../assets/icons/18960-notification.json')} speed={0.5} autoPlay loop
+                            style={style}/>)
 
 
         default:

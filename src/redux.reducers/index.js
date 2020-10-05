@@ -3,6 +3,7 @@ import {CLEAR_REDUCER} from '../redux.actions/clearRedcuers';
 import Toast from './toasts';
 import UserDetails from "./userDetails";
 import type {UserDetailsType} from "./userDetails";
+import LoginStatus from "./loginStatus";
 
 
 export type ReducerTypes = {
@@ -13,6 +14,7 @@ export type ReducerTypes = {
 const appReducer = combineReducers({
     Toast: Toast,
     UserDetails: UserDetails,
+    LoginStatus: LoginStatus
 });
 
 const RootReducer = (state, action) => {

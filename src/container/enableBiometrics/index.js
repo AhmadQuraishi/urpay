@@ -16,11 +16,14 @@ export const EnableBiometrics = (props: Props) => {
         props.navigation.push('EnableNotification');
     }, []);
 
-    const enableBio = React.useCallback(async() => {
-            //enable bio
-       const userName = '';
-       const password = '';
-       await Keychain.setGenericPassword(userName, password);
+    const enableBio = React.useCallback(async () => {
+        //enable bio
+        const userName = '0508017385';
+        const password = '12345';
+        await Keychain.setGenericPassword(userName, password, {
+            accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
+            accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY
+        });
     }, []);
     return (
         <>
@@ -30,7 +33,7 @@ export const EnableBiometrics = (props: Props) => {
                     <View style={style.animationContainer}>
                         <Icon name={'Animation_Fingerprint'}/>
                     </View>
-                    <View style={{width:'80%', alignItems:'center'}}>
+                    <View style={{width: '80%', alignItems: 'center'}}>
                         <Text style={style.bigText}>
                             Enable Biometrics{"\n"}
                             <Text>(Face ID / Fingerprint)</Text>

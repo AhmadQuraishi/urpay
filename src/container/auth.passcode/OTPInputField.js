@@ -54,6 +54,7 @@ export const OTPInputField = React.forwardRef((props: Props, ref) => {
     };
 
     const onInputChange = async (type, value) => {
+        console.log('---->', type, value);
         switch (type) {
             case 1:
                 otp1.current = value;
@@ -74,6 +75,9 @@ export const OTPInputField = React.forwardRef((props: Props, ref) => {
                 props.submit(`${otp1.current}${otp2.current}${otp3.current}${otp4.current}`);
                 //call the API
                 break;
+            default:
+                otp1.current = value;
+                setFieldEditable(2);
         }
     };
 

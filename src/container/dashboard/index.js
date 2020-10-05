@@ -12,9 +12,11 @@ import {UserLevel} from "../../components/UserLevel_Tier";
 import {Savings} from "./savings";
 import {Promotions} from "../../components/Promotions";
 import Icon from "../../components/Icons";
+import {useSelector} from "react-redux";
 
 type Props = {};
 export const Dashboard = (props: Props) => {
+    const {UserDetails} = useSelector(state => state);
     const yAnimatedValue = React.useRef(new Animated.Value(0)).current;
     const _deviceHeight = React.useRef(Dimensions.get('window').width).current;
     /**
@@ -70,96 +72,18 @@ export const Dashboard = (props: Props) => {
 
     const scrollViewAnimation = React.useRef({}).current;
 
-
-    const panResponder =
-        PanResponder.create({
-            onMoveShouldSetPanResponder: (evt, state) => {
-                return true
-            },
-            onPanResponderGrant: (evt, state) => {
-                if (yAnimatedValue._value > 10) {
-                    yAnimatedValue.setOffset(10);
-                    return;
-                }
-                if (yAnimatedValue._value < 0) {
-                    yAnimatedValue.setOffset(0);
-                    return;
-                }
-                yAnimatedValue.setOffset(yAnimatedValue._value);
-            },
-            onPanResponderMove: (evt, state) => {
-                const offset = yAnimatedValue._offset;
-                yAnimatedValue.setValue(-state.dy);
-            },
-
-            onPanResponderRelease: (evt, state) => {
-                //This is very important line
-                const offset = yAnimatedValue._offset;
-                yAnimatedValue.flattenOffset();
-
-
-                const yDistance = -state.dy;
-                console.log(offset);
-                switch (Math.abs(Math.round(offset))) {
-                    case 0:
-                        if (yDistance < 0) {
-                            //scroll down - nothing
-                            yAnimatedValue.setValue(0);
-                        } else {
-                            if (yDistance > 5) {
-                                // yAnimatedValue.setValue(10);
-                                Animated.spring(yAnimatedValue, {
-                                    toValue: 10,
-                                    tension: 1
-                                }).start();
-                            } else {
-                                // yAnimatedValue.setValue(5);
-                                Animated.spring(yAnimatedValue, {
-                                    toValue: 5,
-                                    tension: 1
-                                }).start();
-                            }
-                        }
-                        break;
-                    case 5:
-                        if (yDistance > 0) {
-                            // yAnimatedValue.setValue(5);
-                            Animated.spring(yAnimatedValue, {
-                                toValue: 10,
-                                tension: 1
-                            }).start();
-                        } else {
-                            // yAnimatedValue.setValue(-5);
-                            Animated.spring(yAnimatedValue, {
-                                toValue: 0,
-                                tension: 1
-                            }).start();
-                        }
-                        break;
-                    case 10:
-                        if (yDistance > 0) {
-                            yAnimatedValue.setValue(10);
-                        } else {
-                            if (yDistance < -5) {
-                                // yAnimatedValue.setValue(-10);
-                                Animated.spring(yAnimatedValue, {
-                                    toValue: 0,
-                                    tension: 1
-                                }).start();
-                            } else {
-                                // yAnimatedValue.setValue(-5);
-                                Animated.spring(yAnimatedValue, {
-                                    toValue: 5,
-                                    tension: 1
-                                }).start();
-                            }
-                        }
-                        break;
-                }
-
-
-            }
-        })
+    const walletTier = (tier: "B" | "G" | "P") => {
+        switch (tier) {
+            case "B":
+                return 1;
+            case "G":
+                return 2;
+            case "P":
+                return 2;
+            default:
+                return 0
+        }
+    }
 
     return (
         <>
@@ -176,8 +100,8 @@ export const Dashboard = (props: Props) => {
                 <Animated.View style={[style.lineSeparator, lineSeparatorAnimation]}/>
                 <Balance animationValue={yAnimatedValue}/>
             </Animated.View>
-            <View style={{position:'absolute',right:-55,top:200,zIndex:10}}>
-                <Icon name={'RightSide'} width={100} height={_deviceHeight+100}/>
+            <View style={{position: 'absolute', right: -55, top: 200, zIndex: 10}}>
+                <Icon name={'RightSide'} width={100} height={_deviceHeight + 100}/>
             </View>
             <View style={{height: "100%"}}>
                 <ScrollView scrollEnabled={true} showsVerticalScrollIndicator={false}
@@ -199,7 +123,7 @@ export const Dashboard = (props: Props) => {
                             </View>
                         </View>
                         <View style={style.pagePadding}>
-                            <UserLevel level={2}/>
+                            <UserLevel level={walletTier(UserDetails.walletTier)}/>
                         </View>
                         <Promotions promotions={[{
                             img: 'https://miro.medium.com/max/1836/1*NzLGpAE4V7LJCfibfgIlHA@2x.png',

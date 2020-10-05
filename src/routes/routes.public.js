@@ -8,6 +8,7 @@ import Passcode from "../container/auth.passcode";
 import {EnableBiometrics} from "../container/enableBiometrics";
 import {EnableNotifications} from "../container/enableNotifications";
 import {Login_WithCamera} from "../container/auth.login.withCamera";
+import {Login} from "../container/auth.login";
 
 
 const StackNavigation = createStackNavigator();
@@ -26,45 +27,50 @@ const PublicRoutes = [
         visible: false
     },
     {
-        name:'Registration',
-        component:Registration,
+        name: 'Registration',
+        component: Registration,
         visible: false
     },
     {
-        name:'Otp',
-        component:OTP,
+        name: 'Login',
+        component: Login
+    },
+    {
+        name: 'Otp',
+        component: OTP,
         visible: false
     },
     {
-        name:'Passcode',
-        component:Passcode
+        name: 'Passcode',
+        component: Passcode
     },
     {
-        name:'PasscodeConfirm',
-        component:Passcode
+        name: 'PasscodeConfirm',
+        component: Passcode
     },
     {
-        name:'EnableBio',
-        component:EnableBiometrics
+        name: 'EnableBio',
+        component: EnableBiometrics
     },
     {
-        name:'EnableNotification',
-        component:EnableNotifications
+        name: 'EnableNotification',
+        component: EnableNotifications
     },
     {
-        name:'LoginWithCamera',
-        component:Login_WithCamera
-    }
+        name: 'LoginWithCamera',
+        component: Login_WithCamera
+    },
+
 
 ]
 
 type PublicNavigationType = {
     initialRouteName?: string,
 }
-const PublicNavigation = (props:PublicNavigationType) => {
+const PublicNavigation = (props: PublicNavigationType) => {
     console.log('Inside');
     return (
-        <StackNavigation.Navigator headerMode={'none'} initialRouteName={'LoginWithCamera'}>
+        <StackNavigation.Navigator headerMode={'none'} initialRouteName={props.initialRouteName}>
             {
                 PublicRoutes.map((route, index) => {
                     return (

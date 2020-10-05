@@ -3,6 +3,8 @@ import * as React from 'react';
 import {Animated, Dimensions, View} from 'react-native';
 import {connect} from "react-redux";
 import {useNavigation, useRoute} from '@react-navigation/native';
+import AsyncStorage from '@react-native-community/async-storage';
+import * as Keychain from 'react-native-keychain';
 import styles from './style';
 import style from './index.scss';
 import API from '../../API';
@@ -15,6 +17,8 @@ import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 import {AppHeader} from "../../components/AppHeader";
 import {Loader} from "../../components/Loader";
+import SetUserDetails from "../../redux.actions/setUserDetails";
+import {LOGIN_STATUS, SetLoginStatus} from "../../redux.actions/setLoginStatus";
 
 type Props = {
     animationStart: 'bottom' | 'right',
@@ -111,8 +115,39 @@ class PasscodeContainer extends React.Component<Props, State> {
         const {navigation, route} = this.props;
         const isConfirmPage = this.isConfirmPage();
         try {
-            // await ValidateOTP(this.props.mobileNumber, this.props.walletNum, value, this.props.otpRef);
-            if (isConfirmPage) {
+            //check if the user is trying to login not register
+            if (route.name === 'LoginWithCamera' || (route.params && route.params.type === 'login')) {
+                //modal open from login page.
+                try {
+                    let mobile;
+                    if (route.name === 'LoginWithCamera') {
+                        mobile = await AsyncStorage.getItem('mobile');
+                    } else {
+                        mobile = route.params.mobile;
+                    }
+                    this.setState({submitting: true});
+                    const walletDts = await Util.LoginProcess(mobile, value);
+                    this.props.SetUserDetails(walletDts);
+                    if(walletDts.biometricEnabled === 'Y') {
+                        await Keychain.setGenericPassword(mobile, value, {
+                            accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
+                            accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY
+                        });
+                    }else{
+                        await Keychain.setGenericPassword(mobile, value);
+                    }
+                    this.setState({submitting: false});
+                    this.props.SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN);
+                } catch (e) {
+                    this.otpFieldsRef.current.clearFields(false);
+                    console.log('xxx-----', e);
+                    this.props.SetToast(API.HandleErrorMessages(e), "warning");
+                    this.setState({submitting: false});
+
+                }
+
+            } else if (isConfirmPage) {
+                //in case of registration
                 const {passcode, mobile, id} = route.params;
                 if (passcode !== value) {
                     this.otpFieldsRef.current.clearFields();
@@ -124,7 +159,7 @@ class PasscodeContainer extends React.Component<Props, State> {
                     //confirm mode
                     await API.API_Calls.WalletManage(mobile, passcode, id, 'EN', response.walletNumber, 'confirm');
 
-                    navigation.navigate('',{});
+                    navigation.navigate('', {});
                     this.setState({submitting: false});
                 }
             } else {
@@ -134,7 +169,7 @@ class PasscodeContainer extends React.Component<Props, State> {
         } catch (e) {
             console.log(e);
             this.otpFieldsRef.current.clearFields();
-            this.props.SetToast(ErrorMessage(e).en, 'danger');
+            this.props.SetToast(ErrorMessage(e), 'danger');
         }
 
     };
@@ -169,7 +204,7 @@ class PasscodeContainer extends React.Component<Props, State> {
 
 
 const mapActionToProps = (dispatch) => {
-    return bindActionCreators({SetToast}, dispatch);
+    return bindActionCreators({SetToast, SetUserDetails, SetLoginStatus}, dispatch);
 };
 const mapStateToProps = ({UserDetails}: ReducerTypes) => {
     return ({UserDetails})

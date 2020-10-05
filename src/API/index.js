@@ -2,10 +2,12 @@ import axios from 'axios';
 import {sha256} from 'react-native-sha256';
 import {GetWalletDts, WalletManage} from "./walletMng";
 import {Login_API} from "./authentication";
+import ErrorMessage from "./_errorsMessages";
 
 
 class API {
     API_URL_SIT = 'http://34.246.12.93:15002';
+    API_URL_AUTH_SIT = 'http://34.246.12.93:15001';
     OTP_API_URL_SIT = 'http://192.168.202.2:7000';
 
     _GenerateAPIHeader = (data: { functionID: string, RqUID: string, SCId: string, UserId: string, WalletNum: string }) => {
@@ -46,6 +48,7 @@ class API {
         });
     };
 
+    HandleErrorMessages = ErrorMessage
 
     API_Calls = {
         GetWalletDts: GetWalletDts,

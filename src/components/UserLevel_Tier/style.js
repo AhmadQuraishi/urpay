@@ -11,6 +11,7 @@ const style = StyleSheet.create({
         backgroundColor: AppStyles.card_bg_color,
         borderRadius:AppStyles.card_border_radius,
         marginTop:20,
+        overflow:'hidden',
     },
     headerContainer:{
         flexDirection:'row',

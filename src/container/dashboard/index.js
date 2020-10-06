@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, ScrollView, Animated, PanResponder, Dimensions} from "react-native";
+import {View, ScrollView, Animated, PanResponder, Dimensions, Modal} from "react-native";
 import style from './style';
 import {AppHeader} from "../../components/AppHeader";
 import Text from "../../components/Text";
@@ -13,12 +13,14 @@ import {Savings} from "./savings";
 import {Promotions} from "../../components/Promotions";
 import Icon from "../../components/Icons";
 import {useSelector} from "react-redux";
+import {UpgradeMessage} from "../upgrade.message";
 
 type Props = {};
 export const Dashboard = (props: Props) => {
     const {UserDetails} = useSelector(state => state);
     const yAnimatedValue = React.useRef(new Animated.Value(0)).current;
     const _deviceHeight = React.useRef(Dimensions.get('window').width).current;
+    const [showUpgrade, setShowUpgrade] = React.useState(false);
     /**
      * Will be used on android only
      * @type {unknown}
@@ -27,9 +29,16 @@ export const Dashboard = (props: Props) => {
         props.navigation.toggleDrawer();
     }, []);
 
-    const onScroll = React.useCallback(({nativeEvent}) => {
-        console.log(nativeEvent);
-    }, []);
+
+    const upgradeToggle = React.useCallback((upgrade:boolean) => {
+        if(upgrade === true){
+            setShowUpgrade(false);
+            props.navigation.push('IsRajhiCustomer');
+
+        }else {
+            setShowUpgrade(!showUpgrade);
+        }
+    }, [showUpgrade]);
 
     const mainHeaderAnimation = React.useRef({
         height: yAnimatedValue.interpolate({
@@ -72,10 +81,14 @@ export const Dashboard = (props: Props) => {
 
     const scrollViewAnimation = React.useRef({}).current;
 
+    const openProfile =React.useCallback(()=>{
+        props.navigation.push("Profile");
+    },[]);
+
     const walletTier = (tier: "B" | "G" | "P") => {
         switch (tier) {
             case "B":
-                return 1;
+                return 0;
             case "G":
                 return 2;
             case "P":
@@ -93,12 +106,14 @@ export const Dashboard = (props: Props) => {
                            rightIcon={[{icon: 'Chat', action: menuToggle}, {
                                icon: 'Notifications',
                                action: menuToggle
-                           }, {icon: 'Profile', action: menuToggle}]}/>
+                           }, {icon: 'Profile', action: openProfile}]}/>
                 <Animated.Text style={[style.userName, userNameAnimation]}>
-                    Good Morning Ali
+                    {
+                        UserDetails.firstName?`Good Morning ${UserDetails.firstName}`:"Hello there!"
+                    }
                 </Animated.Text>
                 <Animated.View style={[style.lineSeparator, lineSeparatorAnimation]}/>
-                <Balance animationValue={yAnimatedValue}/>
+                <Balance animationValue={yAnimatedValue} topUpPress={upgradeToggle}/>
             </Animated.View>
             <View style={{position: 'absolute', right: -55, top: 200, zIndex: 10}}>
                 <Icon name={'RightSide'} width={100} height={_deviceHeight + 100}/>
@@ -145,6 +160,9 @@ export const Dashboard = (props: Props) => {
                     </View>
                 </ScrollView>
             </View>
+            <Modal visible={showUpgrade} animationType={'slide'}>
+                <UpgradeMessage close={upgradeToggle}/>
+            </Modal>
         </>
 
     );

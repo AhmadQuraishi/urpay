@@ -1,0 +1,51 @@
+import {Util} from "../util";
+import API from "./index";
+import axios from "axios";
+import {GENERAL_ISSUE_CUSTOM, INTERNET_CONNECTION_FAILED} from "./_errorCodes";
+import type {GetWalletDtsType} from "./walletMng";
+
+
+export const CheckIfUserAvailable = (userId: string): Promise<GetWalletDtsType> => {
+    const FUNCTION_URL = `/customers/1.0.1/${userId}?referenceType=IDNumber&filter=basicDetails&IDTypeCategory=I&customerStatus=0&maximumRecords=10&offset=10`;
+
+    const idType = Util.GetIDType(userId);
+
+    const request = axios.get(`${API.AlRajhi_URL}${FUNCTION_URL}`, {
+        params: {
+            referenceType: "IDNumber",
+            filter: "basicDetails",
+            IDTypeCategory: "I",
+            customerStatus: "0",
+            maximumRecords: "10",
+            offset: "10",
+        },
+        headers: {
+            "Content-Type": 'application/json',
+            'X-IBM-Client-Id': '54129ffb868c345112072fa5276ca5fe',
+            'X-IBM-Client-Secret': '13bd768d60292de80da84a73557fa11e',
+            'sessionLanguage': 'EN',
+            'CIC': '0000000003059281',
+            'IDType': idType,
+            "IDNumber": userId,
+
+        }
+    });
+    return request.then(({data}) => {
+        const {matchedRecords, customerInformationList} = data.body;
+        const {statusCode, statusDescription} = data.header;
+
+
+        if (statusCode !== "I000000") {
+            return Promise.reject(statusDescription);
+        }
+
+        if (matchedRecords > 0) {
+            return Promise.resolve({found: true, data: customerInformationList[0]});
+        } else {
+            return Promise.resolve({found: false});
+        }
+    }, (e) => {
+        console.log(e);
+        return Promise.reject(e);
+    })
+}

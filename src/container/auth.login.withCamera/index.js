@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, Image, Modal} from 'react-native';
+import {View, Image, Modal, TouchableOpacity} from 'react-native';
 import {RNCamera} from 'react-native-camera';
 import * as Keychain from 'react-native-keychain';
 import AsyncStorage from "@react-native-community/async-storage";
@@ -27,10 +27,35 @@ export const Login_WithCamera = (props: Props): * => {
     const dispatch = useDispatch();
     const [isPasscodeVisible, setIsPasscodeVisible] = React.useState(false);
     const [submitting, setSubmitting] = React.useState(false);
+    const [userDisplayName, setUserDisplayName] = React.useState(null);
 
+
+    React.useEffect(()=>{
+        AsyncStorage.getItem('name')
+            .then(name=>{
+                if(name){
+                    setUserDisplayName(name);
+                }else{
+                    setUserDisplayName("Hello there!")
+                }
+            })
+    },[]);
+
+    const onMenuPress = React.useCallback(async () => {
+        await AsyncStorage.clear();
+        await Keychain.resetGenericPassword();
+        dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
+        props.navigation.navigate('Registration');
+    }, []);
 
     const onLogin = React.useCallback(async () => {
         const type = await Keychain.getSupportedBiometryType();
+        const isBioEnabled = await AsyncStorage.getItem("bio");
+        if(isBioEnabled !== "enabled"){
+            setIsPasscodeVisible(true);
+            return;
+        }
+
         let credentials;
         try {
             credentials = await Keychain.getGenericPassword({
@@ -93,15 +118,15 @@ export const Login_WithCamera = (props: Props): * => {
                         fontWeight: "300",
                     }}>Scan QR Code</Text>
                 </View>
-                <View style={style.sideNavIconContainer}>
+                <TouchableOpacity style={style.sideNavIconContainer} onPress={onMenuPress}>
                     <Icon name={'side-menu'} width={30} height={30} fill={'#fff'}/>
-                </View>
+                </TouchableOpacity>
                 <View style={style.profileImgContainer}>
                     <Image
                         source={{uri: "https://media-exp1.licdn.com/dms/image/C4D03AQFqa0RIuMgq1w/profile-displayphoto-shrink_200_200/0?e=1602115200&v=beta&t=E_l9o9mqF0mPm6DxwFicEeUA9c4k0z4qK2ijsJvSBRk"}}
                         style={style.profileImg}/>
                     <Text style={style.userName}>
-                        Khaled Jabari
+                        {userDisplayName === null ? "---" : userDisplayName}
                     </Text>
                 </View>
                 <View style={style.footerContainer}>

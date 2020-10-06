@@ -5,6 +5,9 @@ import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {createDrawerNavigator} from "@react-navigation/drawer";
 import {DrawerContent} from "../components/DrawerNav/drawerContent";
 import TabNavigationContent from "../components/tabNav/tabNav";
+import {IsRajhiCustomer} from "../container/upgrade.isRajhiCustomer";
+import OTP from "../container/auth.otp";
+import Profile from "../container/profile";
 
 
 const Tabs = createBottomTabNavigator();
@@ -19,6 +22,9 @@ const DashboardRoutes = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'dashboard'} component={Dashboard}/>
+            <StackNavigation.Screen name={'IsRajhiCustomer'} component={IsRajhiCustomer}/>
+            <StackNavigation.Screen name={'UpgradeOTP'} component={OTP}/>
+            <StackNavigation.Screen name={'Profile'} component={Profile}/>
         </StackNavigation.Navigator>
     );
 };
@@ -31,7 +37,7 @@ const PrivateRoutes = [
         iconName: 'dashboard2',
         label: 'Dashboard',
         visible: true
-    }
+    },
 ]
 
 //===================== RENDER NAVIGATION COMPONENT ========================

@@ -23,7 +23,7 @@ class AppStyles {
     bg_color_1: string = '#f3f7fd';
     bg_color_2: string = '#2d4396';
 
-    border_light: string = '#ffffff';
+    border_light: string = '#6d7691';
     border_dark: string;
 
     header_bg_color_1: string = '#2d4396';

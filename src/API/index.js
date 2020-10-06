@@ -1,14 +1,16 @@
 import axios from 'axios';
 import {sha256} from 'react-native-sha256';
-import {GetWalletDts, WalletManage} from "./walletMng";
+import {GetWalletDts, TierManage, WalletManage} from "./walletMng";
 import {Login_API} from "./authentication";
 import ErrorMessage from "./_errorsMessages";
+import {CheckIfUserAvailable} from "./alRajhi";
 
 
 class API {
     API_URL_SIT = 'http://34.246.12.93:15002';
     API_URL_AUTH_SIT = 'http://34.246.12.93:15001';
     OTP_API_URL_SIT = 'http://192.168.202.2:7000';
+    AlRajhi_URL = 'https://gwt.alrajhibank.com.sa:9443/api-factory/dev';
 
     _GenerateAPIHeader = (data: { functionID: string, RqUID: string, SCId: string, UserId: string, WalletNum: string }) => {
         return ({
@@ -53,7 +55,11 @@ class API {
     API_Calls = {
         GetWalletDts: GetWalletDts,
         WalletManage: WalletManage,
-        Login: Login_API
+        Login: Login_API,
+        TierManage: TierManage,
+        AlRajhi:{
+            CheckIfUserAvailable: CheckIfUserAvailable
+        }
     }
 }
 

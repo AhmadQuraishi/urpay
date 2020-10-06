@@ -1,29 +1,50 @@
 // @flow
 import * as React from 'react';
-import {View, ScrollView} from 'react-native';
+import {ScrollView, View} from 'react-native';
 import * as Keychain from 'react-native-keychain';
+import AsyncStorage from "@react-native-community/async-storage";
 import style from './style';
 import API from '../../API';
 import {AppHeader} from "../../components/AppHeader";
 import Icon from "../../components/Icons";
 import Text from "../../components/Text";
 import StandardButton from "../../components/buttons/Button";
+import {useDispatch, useSelector} from "react-redux";
+import {SetToast} from "../../redux.actions/setToast";
+import SetUserDetails from "../../redux.actions/setUserDetails";
 
 
 type Props = {};
 export const EnableBiometrics = (props: Props) => {
-    const skip = React.useCallback(() => {
-        props.navigation.push('EnableNotification');
+    const dispatch = useDispatch();
+    const {UserDetails} = useSelector(state => state);
+    const skip = React.useCallback(async () => {
+        try {
+            props.navigation.push('EnableNotification');
+        } catch (e) {
+            console.log(e);
+        }
     }, []);
 
     const enableBio = React.useCallback(async () => {
         //enable bio
-        const userName = '0508017385';
-        const password = '12345';
-        await Keychain.setGenericPassword(userName, password, {
-            accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
-            accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY
-        });
+        try {
+            const cred = await Keychain.getGenericPassword();
+            if (cred) {
+                await Keychain.setGenericPassword(cred.userName, cred.password, {
+                    accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
+                    accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY
+                });
+                await AsyncStorage.setItem("bio", "enabled");
+                const userDts = await API.API_Calls.WalletManage(cred.username, cred.password, UserDetails.poiNumber, "EN", UserDetails.walletNumber, {bioEnabled: "Y"}, "update");
+                dispatch(SetUserDetails(userDts));
+                props.navigation.push('EnableNotification');
+            } else {
+                dispatch(SetToast('We are not able to read your credentials from keychain', 'danger'));
+            }
+        } catch (e) {
+
+        }
     }, []);
     return (
         <>

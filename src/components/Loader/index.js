@@ -11,7 +11,7 @@ type Props = {
 };
 export const Loader = (props: Props) => {
     return (
-        <Modal visible={props.visible} animationType={'slide'} transparent={true}>
+        <Modal visible={props.visible} animationType={'fade'} transparent={true} hardwareAccelerated={false}>
             <View style={style.mainContainer}>
                 <View style={style.insideContainer}>
                     <Icon name={'Animation_Loading'}/>

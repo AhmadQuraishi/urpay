@@ -20,6 +20,7 @@ import RightSide from '../../assets/icons/9-right-slide-01.svg';
 import Configuration from '../../assets/icons/9-Configurations.svg';
 import Back from '../../assets/icons/back.svg';
 import Dashboard from '../../assets/icons/dashboard.svg';
+import GovPayments from '../../assets/icons/17-GovtPayments-01.svg';
 
 import SendMoney from '../../assets/icons/14-sendmoney-01.svg';
 import SendMoneyIOS from '../../assets/icons/_iOS-Icons/14-sendmoney-01.svg';
@@ -98,235 +99,247 @@ type Props = {
 
 
 function Icon(props: Props) {
-  const {width, height, fill, style, isYouth} = props;
-  switch (props.name) {
-    case 'side-menu':
-      return <Side width={width} height={height} fill={fill} />;
-    case 'Profile':
-      return <Profile width={width} height={height} fill={fill} />;
-    case 'Notifications':
-      return <Notifications width={width} height={height} fill={fill} />;
-    case 'Chat':
-      return <Chat width={width} height={height} fill={fill} />;
-    case 'Loyalty':
-      return <Loyalty width={width} height={height} fill={fill} />;
-    case 'Star':
-      return <Star width={width} height={height} fill={fill} />;
-    case 'Dashboard':
-      return <Dashboard width={width} height={height} fill={fill} />;
-    case 'Savings':
-      return <Savings width={width} height={height} fill={fill} />;
-    case 'LevelLine':
-      return <LevelLine width={width} height={height} fill={fill} />;
-    case 'RightSide':
-      return <RightSide width={width} height={height} fill={fill} />;
-    case 'Back':
-      return <Back width={width} height={height} fill={fill} />;
-    case 'Configuration':
-      return <Configuration width={width} height={height} fill={fill} />;
-    case 'Profile2':
-      return Platform.OS === 'ios' ? (
-        <Profile2IOS width={width} height={height} fill={fill} />
-      ) : (
-        <Profile2 width={width} height={height} fill={fill} />
-      );
-    case 'SendMoney':
-      if (isYouth) {
-        return Platform.OS === 'ios' ? (
-          <YSendMoneyIOS width={width} height={height} fill={fill} />
-        ) : (
-          <YSendMoney width={width} height={height} fill={fill} />
-        );
-      } else
-        return Platform.OS === 'ios' ? (
-          <SendMoneyIOS width={width} height={height} fill={fill} />
-        ) : (
-          <SendMoney width={width} height={height} fill={fill} />
-        );
-    case 'SendMoney2':
-      return Platform.OS === 'ios' ? (
-        <SendMoney2IOS width={width} height={height} fill={fill} />
-      ) : (
-        <SendMoney2 width={width} height={height} fill={fill} />
-      );
-    case 'Home':
-      return Platform.OS === 'ios' ? (
-        <HomeIOS width={width} height={height} fill={fill} />
-      ) : (
-        <Home width={width} height={height} fill={fill} />
-      );
-    case 'RequestMoney':
-      if (isYouth) {
-        return Platform.OS === 'ios' ? (
-          <YRequestMoneyIOS width={width} height={height} fill={fill} />
-        ) : (
-          <YRequestMoney width={width} height={height} fill={fill} />
-        );
-      } else
-        return Platform.OS === 'ios' ? (
-          <RequestMoney1IOS width={width} height={height} fill={fill} />
-        ) : (
-          <RequestMoney width={width} height={height} fill={fill} />
-        );
-    case 'RequestMoney2':
-      return Platform.OS === 'ios' ? (
-        <RequestMoney2IOS width={width} height={height} fill={fill} />
-      ) : (
-        <RequestMoney2 width={width} height={height} fill={fill} />
-      );
-    case 'BillPayment':
-      return Platform.OS === 'ios' ? (
-        <BillPayment1IOS width={width} height={height} fill={fill} />
-      ) : (
-        <BillPayment width={width} height={height} fill={fill} />
-      );
-    case 'BillPayment2':
-      return Platform.OS === 'ios' ? (
-        <BillPayment2IOS width={width} height={height} fill={fill} />
-      ) : (
-        <BillPayment2 width={width} height={height} fill={fill} />
-      );
-    case 'GovPayment':
-      return Platform.OS === 'ios' ? (
-        <GovPayment1IOS width={width} height={height} fill={fill} />
-      ) : (
-        <GovPayment width={width} height={height} fill={fill} />
-      );
-    case 'GovPayment2':
-      return Platform.OS === 'ios' ? (
-        <GovPayment2IOS width={width} height={height} fill={fill} />
-      ) : (
-        <GovPayment2 width={width} height={height} fill={fill} />
-      );
-    case 'Cards':
-      if (isYouth) {
-        return Platform.OS === 'ios' ? (
-          <YCardsIOS width={width} height={height} fill={fill} />
-        ) : (
-          <YCards width={width} height={height} fill={fill} />
-        );
-      } else
-        return Platform.OS === 'ios' ? (
-          <CardsIOS width={width} height={height} fill={fill} />
-        ) : (
-          <Cards width={width} height={height} fill={fill} />
-        );
-    case 'Cards2':
-      return Platform.OS === 'ios' ? (
-        <Cards2IOS width={width} height={height} fill={fill} />
-      ) : (
-        <Cards2 width={width} height={height} fill={fill} />
-      );
+    const {width, height, fill, style, isYouth} = props;
+    switch (props.name) {
+        case 'side-menu':
+            return <Side width={width} height={height} fill={fill}/>;
+        case 'Profile':
+            return <Profile width={width} height={height} fill={fill}/>;
+        case 'Notifications':
+            return <Notifications width={width} height={height} fill={fill}/>;
+        case 'Chat':
+            return <Chat width={width} height={height} fill={fill}/>;
+        case 'Loyalty':
+            return <Loyalty width={width} height={height} fill={fill}/>;
+        case 'Star':
+            return <Star width={width} height={height} fill={fill}/>;
+        case 'Dashboard':
+            return <Dashboard width={width} height={height} fill={fill}/>;
+        case 'Savings':
+            return <Savings width={width} height={height} fill={fill}/>;
+        case 'LevelLine':
+            return <LevelLine width={width} height={height} fill={fill}/>;
+        case 'RightSide':
+            return <RightSide width={width} height={height} fill={fill}/>;
+        case 'Back':
+            return <Back width={width} height={height} fill={fill}/>;
+        case 'Configuration':
+            return <Configuration width={width} height={height} fill={fill}/>;
+        case 'Profile2':
+            return Platform.OS === 'ios' ? (
+                <Profile2IOS width={width} height={height} fill={fill}/>
+            ) : (
+                <Profile2 width={width} height={height} fill={fill}/>
+            );
+        case 'SendMoney':
+            if (isYouth) {
+                return Platform.OS === 'ios' ? (
+                    <YSendMoneyIOS width={width} height={height} fill={fill}/>
+                ) : (
+                    <YSendMoney width={width} height={height} fill={fill}/>
+                );
+            } else
+                return Platform.OS === 'ios' ? (
+                    <SendMoneyIOS width={width} height={height} fill={fill}/>
+                ) : (
+                    <SendMoney width={width} height={height} fill={fill}/>
+                );
+        case 'SendMoney2':
+            return Platform.OS === 'ios' ? (
+                <SendMoney2IOS width={width} height={height} fill={fill}/>
+            ) : (
+                <SendMoney2 width={width} height={height} fill={fill}/>
+            );
+        case 'Home':
+            return Platform.OS === 'ios' ? (
+                <HomeIOS width={width} height={height} fill={fill}/>
+            ) : (
+                <Home width={width} height={height} fill={fill}/>
+            );
+        case 'RequestMoney':
+            if (isYouth) {
+                return Platform.OS === 'ios' ? (
+                    <YRequestMoneyIOS width={width} height={height} fill={fill}/>
+                ) : (
+                    <YRequestMoney width={width} height={height} fill={fill}/>
+                );
+            } else
+                return Platform.OS === 'ios' ? (
+                    <RequestMoney1IOS width={width} height={height} fill={fill}/>
+                ) : (
+                    <RequestMoney width={width} height={height} fill={fill}/>
+                );
+        case 'RequestMoney2':
+            return Platform.OS === 'ios' ? (
+                <RequestMoney2IOS width={width} height={height} fill={fill}/>
+            ) : (
+                <RequestMoney2 width={width} height={height} fill={fill}/>
+            );
+        case 'BillPayment':
+            return Platform.OS === 'ios' ? (
+                <BillPayment1IOS width={width} height={height} fill={fill}/>
+            ) : (
+                <BillPayment width={width} height={height} fill={fill}/>
+            );
+        case 'BillPayment2':
+            return Platform.OS === 'ios' ? (
+                <BillPayment2IOS width={width} height={height} fill={fill}/>
+            ) : (
+                <BillPayment2 width={width} height={height} fill={fill}/>
+            );
+        case 'GovPayment':
+            return Platform.OS === 'ios' ? (
+                <GovPayment1IOS width={width} height={height} fill={fill}/>
+            ) : (
+                <GovPayment width={width} height={height} fill={fill}/>
+            );
+        case 'GovPayment2':
+            return Platform.OS === 'ios' ? (
+                <GovPayment2IOS width={width} height={height} fill={fill}/>
+            ) : (
+                <GovPayment2 width={width} height={height} fill={fill}/>
+            );
+        case 'Cards':
+            if (isYouth) {
+                return Platform.OS === 'ios' ? (
+                    <YCardsIOS width={width} height={height} fill={fill}/>
+                ) : (
+                    <YCards width={width} height={height} fill={fill}/>
+                );
+            } else
+                return Platform.OS === 'ios' ? (
+                    <CardsIOS width={width} height={height} fill={fill}/>
+                ) : (
+                    <Cards width={width} height={height} fill={fill}/>
+                );
+        case 'Cards2':
+            return Platform.OS === 'ios' ? (
+                <Cards2IOS width={width} height={height} fill={fill}/>
+            ) : (
+                <Cards2 width={width} height={height} fill={fill}/>
+            );
 
-    case 'Accounts':
-      return Platform.OS === 'ios' ? (
-        <AccountsIOS width={width} height={height} fill={fill} />
-      ) : (
-        <Accounts width={width} height={height} fill={fill} />
-      );
-    case 'CardsWithdraw':
-      return Platform.OS === 'ios' ? (
-        <CardsWithdrawIOS width={width} height={height} fill={fill} />
-      ) : (
-        <CardsWithdraw width={width} height={height} fill={fill} />
-      );
-    case 'Help':
-      return Platform.OS === 'ios' ? (
-        <HelpIOS width={width} height={height} fill={fill} />
-      ) : (
-        <Help width={width} height={height} fill={fill} />
-      );
-    case 'Locator':
-      return Platform.OS === 'ios' ? (
-        <LocatorIOS width={width} height={height} fill={fill} />
-      ) : (
-        <Locator width={width} height={height} fill={fill} />
-      );
-    case 'Language':
-      return Platform.OS === 'ios' ? (
-        <LanguageIOS width={width} height={height} fill={fill} />
-      ) : (
-        <Language width={width} height={height} fill={fill} />
-      );
-    case 'Logout':
-      return Platform.OS === 'ios' ? (
-        <LogoutIOS width={width} height={height} fill={fill} />
-      ) : (
-        <Logout width={width} height={height} fill={fill} />
-      );
-    case 'MarketPlace':
-      if (isYouth) {
-        return Platform.OS === 'ios' ? (
-          <YMarketPlaceIOS width={width} height={height} fill={fill} />
-        ) : (
-          <YMarketPlace width={width} height={height} fill={fill} />
-        );
-      } else
-        return Platform.OS === 'ios' ? (
-          <MarketPlaceIOS width={width} height={height} fill={fill} />
-        ) : (
-          <MarketPlace width={width} height={height} fill={fill} />
-        );
+        case 'Accounts':
+            return Platform.OS === 'ios' ? (
+                <AccountsIOS width={width} height={height} fill={fill}/>
+            ) : (
+                <Accounts width={width} height={height} fill={fill}/>
+            );
+        case 'CardsWithdraw':
+            return Platform.OS === 'ios' ? (
+                <CardsWithdrawIOS width={width} height={height} fill={fill}/>
+            ) : (
+                <CardsWithdraw width={width} height={height} fill={fill}/>
+            );
+        case 'Help':
+            return Platform.OS === 'ios' ? (
+                <HelpIOS width={width} height={height} fill={fill}/>
+            ) : (
+                <Help width={width} height={height} fill={fill}/>
+            );
+        case 'Locator':
+            return Platform.OS === 'ios' ? (
+                <LocatorIOS width={width} height={height} fill={fill}/>
+            ) : (
+                <Locator width={width} height={height} fill={fill}/>
+            );
+        case 'Language':
+            return Platform.OS === 'ios' ? (
+                <LanguageIOS width={width} height={height} fill={fill}/>
+            ) : (
+                <Language width={width} height={height} fill={fill}/>
+            );
+        case 'Logout':
+            return Platform.OS === 'ios' ? (
+                <LogoutIOS width={width} height={height} fill={fill}/>
+            ) : (
+                <Logout width={width} height={height} fill={fill}/>
+            );
+        case 'MarketPlace':
+            if (isYouth) {
+                return Platform.OS === 'ios' ? (
+                    <YMarketPlaceIOS width={width} height={height} fill={fill}/>
+                ) : (
+                    <YMarketPlace width={width} height={height} fill={fill}/>
+                );
+            } else
+                return Platform.OS === 'ios' ? (
+                    <MarketPlaceIOS width={width} height={height} fill={fill}/>
+                ) : (
+                    <MarketPlace width={width} height={height} fill={fill}/>
+                );
 
-    case 'PersonalInfo':
-      return <PersonalInfo width={width} height={height} fill={fill} />;
-    case 'Preferences':
-      return Platform.OS === 'ios' ? (
-        <Preferences width={width} height={height} fill={fill} />
-      ) : (
-        <Preferences width={width} height={height} fill={fill} />
-      );
-    case 'Location':
-      return Platform.OS === 'ios' ? (
-        <Location width={width} height={height} fill={fill} />
-      ) : (
-        <Location width={width} height={height} fill={fill} />
-      );
-    case 'Notification2':
-      return Platform.OS === 'ios' ? (
-        <Notification2 width={width} height={height} fill={fill} />
-      ) : (
-        <Notification2 width={width} height={height} fill={fill} />
-      );
-    case 'Fingerprints':
-      return Platform.OS === 'ios' ? (
-        <Fingerprints width={width} height={height} fill={fill} />
-      ) : (
-        <Fingerprints width={width} height={height} fill={fill} />
-      );
-    case 'QRPayment':
-      return Platform.OS === 'ios' ? (
-        <QRPayment width={width} height={height} fill={fill} />
-      ) : (
-        <QRPayment width={width} height={height} fill={fill} />
-      );
-    case 'NFC':
-      return Platform.OS === 'ios' ? (
-        <NFC width={width} height={height} fill={fill} />
-      ) : (
-        <NFC width={width} height={height} fill={fill} />
-      );
-    case 'MyQR2':
-      return Platform.OS === 'ios' ? (
-        <MyQR2 width={width} height={height} fill={fill} />
-      ) : (
-        <MyQR2 width={width} height={height} fill={fill} />
-      );
-      case 'Scanning':
-        return <Scanning width={width} height={height} fill={fill} style={style}/>;
-    case 'MyQR':
-        return <MyQR width={width} height={height} fill={fill} style={style}/>;
-    case 'ScanQR':
-        return <ScanQR width={width} height={height} fill={fill} style={style}/>;
-    case 'Animation_Loading':
-        return (
-            <LottieView source={require('../../assets/icons/197-glow-loading.json')} autoPlay loop style={style}/>)
-    case 'Animation_Fingerprint':
-        return (
-            <LottieView source={require('../../assets/icons/2596-fingerprint-success.json')} speed={0.5} autoPlay loop style={style}/>)
-    case 'Animation_Notifications':
-        return (
-            <LottieView source={require('../../assets/icons/18960-notification.json')} speed={0.5} autoPlay loop style={style}/>)
+        case 'PersonalInfo':
+            return <PersonalInfo width={width} height={height} fill={fill}/>;
+        case 'Preferences':
+            return Platform.OS === 'ios' ? (
+                <Preferences width={width} height={height} fill={fill}/>
+            ) : (
+                <Preferences width={width} height={height} fill={fill}/>
+            );
+        case 'GovPayments':
+            return (<GovPayments width={width} height={height} fill={fill} style={style}/>);
+        case 'Location':
+            return Platform.OS === 'ios' ? (
+                <Location width={width} height={height} fill={fill}/>
+            ) : (
+                <Location width={width} height={height} fill={fill}/>
+            );
+        case 'Notification2':
+            return Platform.OS === 'ios' ? (
+                <Notification2 width={width} height={height} fill={fill}/>
+            ) : (
+                <Notification2 width={width} height={height} fill={fill}/>
+            );
+        case 'Fingerprints':
+            return Platform.OS === 'ios' ? (
+                <Fingerprints width={width} height={height} fill={fill}/>
+            ) : (
+                <Fingerprints width={width} height={height} fill={fill}/>
+            );
+        case 'QRPayment':
+            return Platform.OS === 'ios' ? (
+                <QRPayment width={width} height={height} fill={fill}/>
+            ) : (
+                <QRPayment width={width} height={height} fill={fill}/>
+            );
+        case 'NFC':
+            return Platform.OS === 'ios' ? (
+                <NFC width={width} height={height} fill={fill}/>
+            ) : (
+                <NFC width={width} height={height} fill={fill}/>
+            );
+        case 'MyQR2':
+            return Platform.OS === 'ios' ? (
+                <MyQR2 width={width} height={height} fill={fill}/>
+            ) : (
+                <MyQR2 width={width} height={height} fill={fill}/>
+            );
+        case 'Scanning':
+            return <Scanning width={width} height={height} fill={fill} style={style}/>;
+        case 'MyQR':
+            return <MyQR width={width} height={height} fill={fill} style={style}/>;
+        case 'ScanQR':
+            return <ScanQR width={width} height={height} fill={fill} style={style}/>;
+        case 'Animation_Rocket':
+            return (
+                <LottieView source={require('../../assets/icons/18889-rocket-qualibrate.json')} speed={0.5} autoPlay
+                            loop style={style}/>)
+        case 'Animation_Profile_Searching':
+            return (
+                <LottieView source={require('../../assets/icons/27506-search-for-employee.json')} speed={0.5} autoPlay
+                            loop style={style}/>)
+        case 'Animation_Loading':
+            return (
+                <LottieView source={require('../../assets/icons/197-glow-loading.json')} autoPlay loop style={style}/>)
+        case 'Animation_Fingerprint':
+            return (
+                <LottieView source={require('../../assets/icons/2596-fingerprint-success.json')} speed={0.5} autoPlay
+                            loop style={style}/>)
+        case 'Animation_Notifications':
+            return (
+                <LottieView source={require('../../assets/icons/18960-notification.json')} speed={0.5} autoPlay loop
+                            style={style}/>)
         default:
             return null;
     }

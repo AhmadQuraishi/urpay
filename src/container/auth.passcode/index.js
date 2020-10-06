@@ -19,6 +19,7 @@ import {AppHeader} from "../../components/AppHeader";
 import {Loader} from "../../components/Loader";
 import SetUserDetails from "../../redux.actions/setUserDetails";
 import {LOGIN_STATUS, SetLoginStatus} from "../../redux.actions/setLoginStatus";
+import {_OnSubmit_EnableBio, _OnSubmit_Login, _OnSubmit_Registration} from "./_onSubmit";
 
 type Props = {
     animationStart: 'bottom' | 'right',
@@ -117,50 +118,47 @@ class PasscodeContainer extends React.Component<Props, State> {
         try {
             //check if the user is trying to login not register
             if (route.name === 'LoginWithCamera' || (route.params && route.params.type === 'login')) {
+                this.setState({submitting: true});
                 //modal open from login page.
                 try {
-                    let mobile;
-                    if (route.name === 'LoginWithCamera') {
-                        mobile = await AsyncStorage.getItem('mobile');
-                    } else {
-                        mobile = route.params.mobile;
-                    }
-                    this.setState({submitting: true});
-                    const walletDts = await Util.LoginProcess(mobile, value);
-                    this.props.SetUserDetails(walletDts);
-                    if(walletDts.biometricEnabled === 'Y') {
-                        await Keychain.setGenericPassword(mobile, value, {
-                            accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
-                            accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY
-                        });
-                    }else{
-                        await Keychain.setGenericPassword(mobile, value);
-                    }
-                    this.setState({submitting: false});
+                    const walletDetails = await _OnSubmit_Login(route, value);
+                    this.props.SetUserDetails(walletDetails);
                     this.props.SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN);
-                } catch (e) {
-                    this.otpFieldsRef.current.clearFields(false);
-                    console.log('xxx-----', e);
+                }catch (e){
                     this.props.SetToast(API.HandleErrorMessages(e), "warning");
+                    this.otpFieldsRef.current.clearFields(false);
                     this.setState({submitting: false});
+                }
+            }else if(route.name === "Profile"){
+                try {
+                    this.setState({submitting: true});
+                    const mobile = this.props.UserDetails.mobile;
+                    const walletDts = await _OnSubmit_EnableBio(mobile, value,this.props.UserDetails);
+                    this.props.SetUserDetails(walletDts);
+                    this.setState({submitting: false});
+                    if(typeof this.props.close === 'function'){
+                        this.props.close();
+                    }
+                }catch (e){
+                    this.otpFieldsRef.current.clearFields(false);
+                    setTimeout(()=>{
+                        this.setState({submitting: false});
+                        // this.props.SetToast(API.HandleErrorMessages(e), "warning");
+                    },5000);
 
                 }
-
             } else if (isConfirmPage) {
+                this.setState({submitting: true});
                 //in case of registration
-                const {passcode, mobile, id} = route.params;
-                if (passcode !== value) {
-                    this.otpFieldsRef.current.clearFields();
-                    this.props.SetToast('Passcodes are not matching', "warning");
-                } else {
-                    this.setState({submitting: true});
-                    //initiate mode
-                    const response = await API.API_Calls.WalletManage(mobile, passcode, id, 'EN', "", 'init');
-                    //confirm mode
-                    await API.API_Calls.WalletManage(mobile, passcode, id, 'EN', response.walletNumber, 'confirm');
-
-                    navigation.navigate('', {});
+                const {matched, walletDts} = await _OnSubmit_Registration(route,value);
+                if(matched === false){
                     this.setState({submitting: false});
+                    this.otpFieldsRef.current.clearFields(false);
+                    this.props.SetToast('Passcodes are not matching', "warning");
+                }else{
+                    this.props.SetUserDetails(walletDts);
+                    this.setState({submitting: false});
+                    navigation.navigate('EnableBio');
                 }
             } else {
                 navigation.push('PasscodeConfirm', {passcode: value, ...route.params});
@@ -206,7 +204,7 @@ class PasscodeContainer extends React.Component<Props, State> {
 const mapActionToProps = (dispatch) => {
     return bindActionCreators({SetToast, SetUserDetails, SetLoginStatus}, dispatch);
 };
-const mapStateToProps = ({UserDetails}: ReducerTypes) => {
+const mapStateToProps = ({UserDetails}):* => {
     return ({UserDetails})
 };
 

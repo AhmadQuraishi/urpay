@@ -2,6 +2,7 @@
 import {Dimensions, Platform, PixelRatio} from 'react-native';
 import API from "../API";
 import AsyncStorage from "@react-native-community/async-storage";
+import Keychain from "react-native-keychain";
 
 function FontSize(size: number) {
     const {
@@ -57,7 +58,7 @@ function GetIDType(ID: string): "1" | "2" {
     }
 }
 
-function LoginProcess(mobile, passcode) {
+function LoginProcess(mobile: string, passcode: string): * {
     return new Promise(async (resolve, reject) => {
         try {
             const response = await API.API_Calls.Login(mobile, passcode);
@@ -77,10 +78,25 @@ function LoginProcess(mobile, passcode) {
     })
 }
 
+async function EnabledBio(username, password) {
+    await Keychain.setGenericPassword(username, password, {
+        accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
+        accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY
+    });
+    return Promise.resolve();
+}
+
+async function ResetBio() {
+    await Keychain.resetGenericPassword();
+    return Promise.resolve()
+}
+
 module.exports.Util = {
     FontSize,
     HexToRgb,
     MoneyFormat,
     GetIDType,
-    LoginProcess
+    LoginProcess,
+    EnabledBio,
+    ResetBio
 }

@@ -40,12 +40,9 @@ const CustomToast = (props: Props) => {
 
             });
         }
-
-        console.log('dddd');
     }, [props.Toast]);
 
     const close = () => {
-        console.log('kkkkk');
         clearTimeout(_timeOutVar.current);
         Animated.timing(_animationValue, {
             toValue: 0,

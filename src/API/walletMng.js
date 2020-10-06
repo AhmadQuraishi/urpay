@@ -52,6 +52,7 @@ export const GetWalletDts = (mobile: string, userId: string, type: 'full' | 'sum
         const validationResult = API._ValidateResponse(APWalletDtlsInqRs);
         if (validationResult !== null) return Promise.reject(validationResult);
         const responseData = {
+            mobile: APWalletDtlsInqRs.Body.WalletDtls.UsrContactInfo.MobileNum,
             authToken: authorization,
             walletNumber: APWalletDtlsInqRs.Body.WalletDtls.WalletNum,
             walletType: APWalletDtlsInqRs.Body.WalletDtls.WalletType,
@@ -64,9 +65,10 @@ export const GetWalletDts = (mobile: string, userId: string, type: 'full' | 'sum
             fullName: APWalletDtlsInqRs.Body.WalletDtls.UsrNameDtls.FullName,
             profImage: APWalletDtlsInqRs.Body.WalletDtls.ProfImage,
             poiInfo: APWalletDtlsInqRs.Body.WalletDtls.POIInfo,
+            poiNumber: APWalletDtlsInqRs.Body.WalletDtls.POIInfo.POI.POINum,
             balance: APWalletDtlsInqRs.Body.WalletDtls.CurrBal,
-            biometricEnabled: APWalletDtlsInqRs.Body.BioRecognition,
-            walletTier : APWalletDtlsInqRs.Body.WalletDtls.WalletTier,
+            biometricEnabled: APWalletDtlsInqRs.Body.BioRecognition === "Y",
+            walletTier: APWalletDtlsInqRs.Body.WalletDtls.WalletTier,
         };
         return Promise.resolve(responseData);
     }, (e) => {
@@ -79,7 +81,7 @@ export const GetWalletDts = (mobile: string, userId: string, type: 'full' | 'sum
     })
 }
 
-export const WalletManage = (mobile: string, password: string, userId: string, preferLang: string = "EN", walletNum, type: 'init' | 'confirm'): * => {
+export const WalletManage = (mobile: string, password: string, userId: string, preferLang: string = "EN", walletNum, userDetails: { bioEnabled: boolean } = {}, type: 'init' | 'confirm' | 'update'): * => {
     const FUNCTION_URL = '/APWalletMng';
 
 
@@ -87,6 +89,7 @@ export const WalletManage = (mobile: string, password: string, userId: string, p
         APWalletMngRq: {
             Body: {
                 OTP: "1234",
+                BioRecognition: userDetails.bioEnabled || "",
                 WalletRqDtls: {
                     WalletType: "C",
                     WalletNum: walletNum,
@@ -112,7 +115,7 @@ export const WalletManage = (mobile: string, password: string, userId: string, p
                     }
                 }
             },
-            MsgRqHdr: API._GenerateAPIHeader({functionID: type === 'init' ? '80000100' : '80000101'})
+            MsgRqHdr: API._GenerateAPIHeader({functionID: type === 'init' ? '80000100' : type === 'confirm' ? '80000101' : '80000200'})
         }
     };
 
@@ -138,4 +141,48 @@ export const WalletManage = (mobile: string, password: string, userId: string, p
             return Promise.reject(GENERAL_ISSUE_CUSTOM);
         }
     })
-}
+};
+
+
+export const TierManage = (userId: string, POINum, expiryDate, walletNum): * => {
+    const FUNCTION_URL = '/APWalletTierMng';
+
+
+    const requestData = {
+        APWalletTierMngRq: {
+            Body: {
+                WalletDtls: {
+                    WalletNum: walletNum,
+                    POIInfo: {
+                        POI: {
+                            POINum: POINum,
+                            POIType: Util.GetIDType(POINum),
+                        },
+                        POIExpDt: expiryDate
+                    },
+                    UsrNameDtls: {},
+                    UsrNameDtlsAr: {},
+                    WalletTier: "G"
+                }
+            },
+            MsgRqHdr: API._GenerateAPIHeader({functionID: '80010600'})
+        }
+    };
+
+
+    const request = axios.post(`${API.API_URL_SIT}${FUNCTION_URL}`, requestData);
+    return request.then(({data: {APWalletTierMngRs}, headers: {authorization}}) => {
+        const validationResult = API._ValidateResponse(APWalletTierMngRs);
+        if (validationResult !== null) return Promise.reject(validationResult);
+        return Promise.resolve(APWalletTierMngRs);
+    }, (e) => {
+        console.log(e);
+        if (e.response && e.response.status === 500) {
+            return Promise.reject(INTERNET_CONNECTION_FAILED)
+        } else {
+            return Promise.reject(GENERAL_ISSUE_CUSTOM);
+        }
+    })
+};
+
+

@@ -5,6 +5,7 @@ import {connect} from "react-redux";
 import {useRoute, useNavigation} from '@react-navigation/native';
 import styles from './style';
 import style from './index.scss';
+import API from '../../API';
 import Text from "../../components/Text";
 import {OTPInputField} from "./OTPInputField";
 import {bindActionCreators} from "redux";
@@ -14,6 +15,7 @@ import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 import {AppHeader} from "../../components/AppHeader";
 import {Loader} from "../../components/Loader";
+import ErrorMessage from "../../API/_errorsMessages";
 
 type Props = {
     animationStart: 'bottom' | 'right',
@@ -101,16 +103,27 @@ class OTP_Container extends React.Component<Props, State> {
                 this.props.SetToast("Wrong OTP", 'warning');
                 this.setState({submitting: false});
             } else {
-                setTimeout(()=>{
+                const {params} = route
+                if (params.found === false) {
+                    this.otpFieldsRef.current.clearFields();
+                    this.props.SetToast("Wrong OTP", 'warning');
+                    this.setState({submitting: false});
+                    return;
+                }
+                if (params.found === true) {
+                    const response = await API.API_Calls.TierManage(null, this.props.UserDetails.poiNumber, params.expiry, this.props.UserDetails.walletNumber);
+                    console.log(response);
+                }
+                setTimeout(() => {
                     this.props.ClearToast();
                     navigation.navigate('Passcode', route.params);
                     this.setState({submitting: false});
-                },2000);
+                }, 2000);
             }
         } catch (e) {
             console.log(e);
             this.otpFieldsRef.current.clearFields();
-            this.props.SetToast(ErrorMessage(e).en, 'danger');
+            this.props.SetToast(ErrorMessage(e), 'danger');
             this.setState({submitting: false});
         }
 

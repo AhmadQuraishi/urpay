@@ -11,9 +11,10 @@ import {Util} from "../../util";
 
 type Props = {
     animationValue: number,
+    topUpPress: ()=>void,
 };
 export const Balance = (props: Props) => {
-    const {UserDetails}= useSelector(state=>state);
+    const {UserDetails} = useSelector(state => state);
     const mainViewAnimation = React.useRef(
         {
             transform: [{
@@ -35,7 +36,7 @@ export const Balance = (props: Props) => {
     const totalBalanceLabelAnimation = React.useRef({
         opacity: props.animationValue.interpolate({
             inputRange: [50, 100],
-            outputRange: [1,  0]
+            outputRange: [1, 0]
         })
     }).current;
 
@@ -51,9 +52,7 @@ export const Balance = (props: Props) => {
         }
     ).current;
 
-    const TopUp = React.useCallback(() => {
 
-    }, []);
     return (
         <Animated.View style={[style.amountContainer]}>
             <Animated.View style={[mainViewAnimation]}>
@@ -65,7 +64,7 @@ export const Balance = (props: Props) => {
                 backgroundColor: AppStyles.header_bg_color_1,
                 alignItems: 'flex-end'
             }, topUpButtAnimation]}>
-                <StandardButton label={'Top Up'} shape={'square'} color={"secondary"} action={TopUp}
+                <StandardButton label={'Top Up'} shape={'square'} color={"secondary"} action={props.topUpPress}
                                 style={style.topUpButt}
                                 fontStyle={style.topUpButtFont}/>
             </Animated.View>

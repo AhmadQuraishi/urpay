@@ -3,6 +3,7 @@ import axios from "axios";
 import {GENERAL_ISSUE_CUSTOM, INTERNET_CONNECTION_FAILED} from "./_errorCodes";
 import type {Login_API_Type} from "./authentication";
 import {Util} from "../util";
+import * as AsyncStorage from "react-native/Libraries/Storage/AsyncStorage";
 
 const WalletMng = (): void => {
 
@@ -147,7 +148,6 @@ export const WalletManage = (mobile: string, password: string, userId: string, p
 export const TierManage = (userId: string, POINum, expiryDate, walletNum, userDetails): * => {
     const FUNCTION_URL = '/APWalletTierMng';
 
-
     const requestData = {
         APWalletTierMngRq: {
             Body: {
@@ -196,6 +196,8 @@ export const TierManage = (userId: string, POINum, expiryDate, walletNum, userDe
     return request.then(({data: {APWalletTierMngRs}, headers: {authorization}}) => {
         const validationResult = API._ValidateResponse(APWalletTierMngRs);
         if (validationResult !== null) return Promise.reject(validationResult);
+        AsyncStorage.setItem('name',userDetails.firstEnglishName);
+        AsyncStorage.setItem('name_ar',userDetails.firstArabicName);
         return Promise.resolve(APWalletTierMngRs);
     }, (e) => {
         console.log(e);

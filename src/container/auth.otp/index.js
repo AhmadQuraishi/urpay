@@ -112,9 +112,11 @@ class OTP_Container extends React.Component<Props, State> {
                     return;
                 }
                 if (params.found === true) {
-                    const response = await API.API_Calls.TierManage(null, this.props.UserDetails.poiNumber, params.expiry, this.props.UserDetails.walletNumber);
-                    const walletDts = await API.API_Calls.GetWalletDts(this.props.UserDetails.mobile,null,  'full');
+                    const response = await API.API_Calls.TierManage(null, this.props.UserDetails.poiNumber, params.expiry, this.props.UserDetails.walletNumber, params.userData);
+                    const walletDts = await API.API_Calls.GetWalletDts(this.props.UserDetails.mobile, null, 'full');
                     this.props.SetUserDetails(walletDts);
+                    this.props.navigation.navigate('Dashboard');
+                    return;
                 }
                 setTimeout(() => {
                     this.props.ClearToast();
@@ -157,7 +159,7 @@ class OTP_Container extends React.Component<Props, State> {
 
 
 const mapActionToProps = (dispatch) => {
-    return bindActionCreators({SetToast, ClearToast,SetUserDetails}, dispatch);
+    return bindActionCreators({SetToast, ClearToast, SetUserDetails}, dispatch);
 };
 const mapStateToProps = ({UserDetails}: ReducerTypes) => {
     return ({UserDetails})

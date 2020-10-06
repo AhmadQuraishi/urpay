@@ -40,7 +40,7 @@ const style = StyleSheet.create({
         width:60,
         height:60,
         borderRadius:30,
-        backgroundColor:'#fff'
+        backgroundColor:'rgba(255,255,255,0.5)'
     },
     userName:{
         color:'#fff',
@@ -75,7 +75,7 @@ const style = StyleSheet.create({
     },
     showQRCodeIcon:{
         position:'absolute',
-        left:10
+        left:20
     }
 });
 

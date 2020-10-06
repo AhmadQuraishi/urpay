@@ -180,8 +180,11 @@ class PasscodeContainer extends React.Component<Props, State> {
         if(route.name === "Profile"){
             return ({icon:'Back',action:this.props.close})
         }
-        if (route.name === 'LoginWithCamera' || (route.params && route.params.type === 'login')){
+        if (route.name === 'LoginWithCamera'){
             return ({icon:'Back',action:this.props.close})
+        }
+        if(route.params && route.params.type === 'login'){
+            return ({icon:'Back',action:()=>{this.props.navigation.navigate('Login')}})
         }
         return ({icon:null,action:this.goBack})
     }

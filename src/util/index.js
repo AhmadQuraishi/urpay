@@ -1,8 +1,11 @@
 // @flow
 import {Dimensions, Platform, PixelRatio} from 'react-native';
+import CryptoJS from "react-native-crypto-js";
 import API from "../API";
 import AsyncStorage from "@react-native-community/async-storage";
 import Keychain from "react-native-keychain";
+import Variables from "../variables";
+
 
 function FontSize(size: number) {
     const {
@@ -91,6 +94,31 @@ async function ResetBio() {
     return Promise.resolve()
 }
 
+function GeneratePaymentPayload(amt, trackId, responseURL, errorURL) {
+    const payload = JSON.stringify([{
+        "amt": MoneyFormat(amt).toString(),
+        "action": "1",
+        "password": Variables.PAYMENT_GW_PASS,
+        "id": Variables.PAYMENT_GW_TRNS_ID,
+        "currencyCode": "682",
+        "trackId": trackId.toString(),
+        "udf1": "udf1text",
+        "udf2": "udf2text",
+        "udf3": "udf3text",
+        "udf4": "udf4text",
+        "udf5": "udf5text",
+        "responseURL": "http://34.254.168.73:17080/PGW/Success",
+        "errorURL": "http://34.254.168.73:17080/PGW/Fail"
+    }]);
+    const key = CryptoJS.enc.Utf8.parse(Variables.PAYMENT_GW_KEY);
+    const iv = CryptoJS.enc.Utf8.parse(Variables.PAYMENT_GW_IV);
+    let encrypted = CryptoJS.AES.encrypt(payload, key, {iv: iv});
+    // console.log(encrypted);
+    encrypted = CryptoJS.enc.Hex.stringify(encrypted.ciphertext);
+    console.log(encrypted);
+    return encrypted;
+}
+
 module.exports.Util = {
     FontSize,
     HexToRgb,
@@ -98,5 +126,6 @@ module.exports.Util = {
     GetIDType,
     LoginProcess,
     EnabledBio,
-    ResetBio
+    ResetBio,
+    GeneratePaymentPayload
 }

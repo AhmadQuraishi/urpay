@@ -24,6 +24,7 @@
     "react": "16.13.1",
     "react-native": "0.63.2",
     "react-native-camera": "^3.40.0",
+    "react-native-crypto-js": "^1.0.0",
     "react-native-device-info": "^6.0.4",
     "react-native-gesture-handler": "^1.8.0",
     "react-native-keychain": "^6.2.0",
@@ -38,6 +39,7 @@
     "react-native-svg": "^12.1.0",
     "react-native-svg-icon": "^0.8.1",
     "react-native-svg-transformer": "^0.14.3",
+    "react-native-webview": "^10.9.2",
     "react-redux": "^7.2.1",
     "redux": "^4.0.5"
   },

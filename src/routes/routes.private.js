@@ -8,6 +8,8 @@ import TabNavigationContent from "../components/tabNav/tabNav";
 import {IsRajhiCustomer} from "../container/upgrade.isRajhiCustomer";
 import OTP from "../container/auth.otp";
 import Profile from "../container/profile";
+import {TopupList} from "../container/topup.list";
+import {CreditCard} from "../container/topup.creditcard";
 
 
 const Tabs = createBottomTabNavigator();
@@ -25,6 +27,8 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'IsRajhiCustomer'} component={IsRajhiCustomer}/>
             <StackNavigation.Screen name={'UpgradeOTP'} component={OTP}/>
             <StackNavigation.Screen name={'Profile'} component={Profile}/>
+            <StackNavigation.Screen name={'TopupList'} component={TopupList}/>
+            <StackNavigation.Screen name={'Creditcard'} component={CreditCard}/>
         </StackNavigation.Navigator>
     );
 };

@@ -30,15 +30,23 @@ export const Dashboard = (props: Props) => {
     }, []);
 
 
-    const upgradeToggle = React.useCallback((upgrade: boolean) => {
+    const closeUpgrade = React.useCallback((upgrade: boolean) => {
         if (upgrade === true) {
             setShowUpgrade(false);
             props.navigation.push('IsRajhiCustomer');
-
         } else {
-            setShowUpgrade(!showUpgrade);
+            setShowUpgrade(false);
         }
-    }, [showUpgrade]);
+    }, []);
+
+    const topupPressed = React.useCallback((upgrade: boolean) => {
+        console.log('Us: ', UserDetails);
+        if (UserDetails.walletTier === 'B') {
+                props.navigation.push('TopupList');
+        }else{
+            setShowUpgrade(true);
+        }
+    }, [UserDetails]);
 
     const mainHeaderAnimation = React.useRef({
         height: yAnimatedValue.interpolate({
@@ -113,7 +121,7 @@ export const Dashboard = (props: Props) => {
                     }
                 </Animated.Text>
                 <Animated.View style={[style.lineSeparator, lineSeparatorAnimation]}/>
-                <Balance animationValue={yAnimatedValue} topUpPress={upgradeToggle}/>
+                <Balance animationValue={yAnimatedValue} topUpPress={topupPressed}/>
             </Animated.View>
             <View style={{position: 'absolute', right: -55, top: 200, zIndex: 10}}>
                 <Icon name={'RightSide'} width={100} height={_deviceHeight + 100}/>
@@ -164,7 +172,7 @@ export const Dashboard = (props: Props) => {
                 </ScrollView>
             </View>
             <Modal visible={showUpgrade} animationType={'slide'}>
-                <UpgradeMessage close={upgradeToggle}/>
+                <UpgradeMessage close={closeUpgrade}/>
             </Modal>
         </>
 

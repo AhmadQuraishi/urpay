@@ -23,12 +23,12 @@ export const Registration = (props: Props) => {
 
 
     const goBack = React.useCallback(() => {
-        props.navigation.goBack();
+        props.navigation.navigate('Tour');
     }, []);
 
-    const navigateToLogin = React.useCallback(()=>{
+    const navigateToLogin = React.useCallback(() => {
         props.navigation.push("Login");
-    },[]);
+    }, []);
 
 
     const validateFormField = React.useCallback((name: string) => {
@@ -43,7 +43,10 @@ export const Registration = (props: Props) => {
         } else if (name === 'id') {
             //todo checksum for the id
             const startChar = formData.current.id.substring(0, 1);
-            if ((startChar !== "1" || startChar !== "2") && formData.current.id.length !== 10) {
+            if (startChar !== "1" && startChar !== "2") {
+                setIsFormValid({...isFormValid, id: false});
+                return ('Please enter a valid ID');
+            } else if ((startChar !== "1" || startChar !== "2") && formData.current.id.length !== 10) {
                 setIsFormValid({...isFormValid, id: false});
                 return ('Please enter a valid ID');
             } else {

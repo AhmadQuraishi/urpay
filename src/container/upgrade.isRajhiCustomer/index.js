@@ -15,7 +15,7 @@ type Props = {
     close: (upgrade: boolean)=>void,
 };
 export const IsRajhiCustomer = (props: Props) => {
-    const {poiNumber, mobile} = useSelector(state=>state.UserDetails);
+    const {poiNumber, mobile} = useSelector(state => state.UserDetails);
     const [submitting, setSubmitting] = React.useState(false);
 
     const submit = React.useCallback(async () => {
@@ -23,10 +23,10 @@ export const IsRajhiCustomer = (props: Props) => {
         try {
             setSubmitting(true);
             const {found, data} = await API.API_Calls.AlRajhi.CheckIfUserAvailable(poiNumber);
-            if(found){
-                props.navigation.push("UpgradeOTP",{found:true,CIC:data.CICNumber,expiry:data.IDExpiryDate, mobile:mobile})
-            }else{
-                props.navigation.push("UpgradeOTP",{found:true, mobile:mobile})
+            if (found) {
+                props.navigation.push("UpgradeOTP", {found: true, userData: data, mobile: mobile})
+            } else {
+                props.navigation.push("UpgradeOTP", {found: false, mobile: mobile})
             }
             setSubmitting(false);
         } catch (e) {
@@ -55,7 +55,8 @@ export const IsRajhiCustomer = (props: Props) => {
                     </Text>
                 </View>
                 <View>
-                    <StandardButton label={'Use my Alrajhi info'} loading={submitting} action={submit} style={[style.butt]} disabled={submitting}/>
+                    <StandardButton label={'Use my Alrajhi info'} loading={submitting} action={submit}
+                                    style={[style.butt]} disabled={submitting}/>
                     <StandardButton label={'No'} loading={false} action={props.close} style={[style.buttSecondary]}
                                     fontStyle={style.buttSecondaryFont} disabled={submitting}/>
                 </View>

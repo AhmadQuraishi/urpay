@@ -13,6 +13,7 @@ import {drawerFunction, botttomDrawerFunction} from './DrawerNavConfig';
 import {AppStyles} from '../../App.style';
 import App from '../../../App';
 import {Util} from "../../util";
+import {hasNotch} from "react-native-device-info";
 
 export const DrawerContent = (props) => {
     const {navigation} = props;
@@ -31,7 +32,7 @@ export const DrawerContent = (props) => {
             <View style={{paddingBottom: 1}}>
                  {
                     drawerFunction(navigation).map((item, index) => {
-                    return (                    
+                    return (
                         <DrawerItem
                             focused={getActiveRouteState(
                                 props.state.routes,
@@ -48,7 +49,7 @@ export const DrawerContent = (props) => {
                                     width={25}
                                     height={20}
                                     name={item.iconName}
-                                    
+
                                 />
                             )}
                             label={item.label}
@@ -57,7 +58,7 @@ export const DrawerContent = (props) => {
                             {...props}
                         />
                     );
-                })} 
+                })}
 
 
             </View>
@@ -100,6 +101,7 @@ const style = StyleSheet.create({
     },
     userInfoSection: {
         backgroundColor: AppStyles.header_bg_color_2,
+        marginTop: hasNotch()? 30:0,
         height: 80,
         justifyContent: 'center',
     },
@@ -149,4 +151,4 @@ const style = StyleSheet.create({
                         //                                     </View>
                         //                                  </TouchableHighlight>
                         //                              </View>
-                  
+

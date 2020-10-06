@@ -16,6 +16,7 @@ import {Util} from "../../util";
 import {AppHeader} from "../../components/AppHeader";
 import {Loader} from "../../components/Loader";
 import ErrorMessage from "../../API/_errorsMessages";
+import SetUserDetails from "../../redux.actions/setUserDetails";
 
 type Props = {
     animationStart: 'bottom' | 'right',
@@ -112,7 +113,8 @@ class OTP_Container extends React.Component<Props, State> {
                 }
                 if (params.found === true) {
                     const response = await API.API_Calls.TierManage(null, this.props.UserDetails.poiNumber, params.expiry, this.props.UserDetails.walletNumber);
-                    console.log(response);
+                    const walletDts = await API.API_Calls.GetWalletDts(this.props.UserDetails.mobile,null,  'full');
+                    this.props.SetUserDetails(walletDts);
                 }
                 setTimeout(() => {
                     this.props.ClearToast();
@@ -155,7 +157,7 @@ class OTP_Container extends React.Component<Props, State> {
 
 
 const mapActionToProps = (dispatch) => {
-    return bindActionCreators({SetToast, ClearToast}, dispatch);
+    return bindActionCreators({SetToast, ClearToast,SetUserDetails}, dispatch);
 };
 const mapStateToProps = ({UserDetails}: ReducerTypes) => {
     return ({UserDetails})

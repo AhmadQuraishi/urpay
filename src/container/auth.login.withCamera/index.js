@@ -30,16 +30,16 @@ export const Login_WithCamera = (props: Props): * => {
     const [userDisplayName, setUserDisplayName] = React.useState(null);
 
 
-    React.useEffect(()=>{
+    React.useEffect(() => {
         AsyncStorage.getItem('name')
-            .then(name=>{
-                if(name){
+            .then(name => {
+                if (name) {
                     setUserDisplayName(name);
-                }else{
+                } else {
                     setUserDisplayName("Hello there!")
                 }
             })
-    },[]);
+    }, []);
 
     const onMenuPress = React.useCallback(async () => {
         await AsyncStorage.clear();
@@ -51,7 +51,7 @@ export const Login_WithCamera = (props: Props): * => {
     const onLogin = React.useCallback(async () => {
         const type = await Keychain.getSupportedBiometryType();
         const isBioEnabled = await AsyncStorage.getItem("bio");
-        if(isBioEnabled !== "enabled"){
+        if (isBioEnabled !== "enabled") {
             setIsPasscodeVisible(true);
             return;
         }
@@ -122,9 +122,12 @@ export const Login_WithCamera = (props: Props): * => {
                     <Icon name={'side-menu'} width={30} height={30} fill={'#fff'}/>
                 </TouchableOpacity>
                 <View style={style.profileImgContainer}>
-                    <Image
-                        source={{uri: "https://media-exp1.licdn.com/dms/image/C4D03AQFqa0RIuMgq1w/profile-displayphoto-shrink_200_200/0?e=1602115200&v=beta&t=E_l9o9mqF0mPm6DxwFicEeUA9c4k0z4qK2ijsJvSBRk"}}
-                        style={style.profileImg}/>
+                    {/*<Image*/}
+                    {/*    source={{uri: "https://media-exp1.licdn.com/dms/image/C4D03AQFqa0RIuMgq1w/profile-displayphoto-shrink_200_200/0?e=1602115200&v=beta&t=E_l9o9mqF0mPm6DxwFicEeUA9c4k0z4qK2ijsJvSBRk"}}*/}
+                    {/*    style={style.profileImg}/>*/}
+                    <View style={style.profileImg}>
+                        <Icon name={'Animation_Profile'}/>
+                    </View>
                     <Text style={style.userName}>
                         {userDisplayName === null ? "---" : userDisplayName}
                     </Text>
@@ -143,7 +146,9 @@ export const Login_WithCamera = (props: Props): * => {
             <Loader visible={submitting}/>
             <Modal visible={isPasscodeVisible} animationType={'slide'}>
                 <CustomToast>
-                    <Passcode isLogin={true}/>
+                    <Passcode close={() => {
+                        setIsPasscodeVisible(false)
+                    }} isLogin={true}/>
                 </CustomToast>
             </Modal>
         </>

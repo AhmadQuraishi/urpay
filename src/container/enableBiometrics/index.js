@@ -31,12 +31,13 @@ export const EnableBiometrics = (props: Props) => {
         try {
             const cred = await Keychain.getGenericPassword();
             if (cred) {
-                await Keychain.setGenericPassword(cred.userName, cred.password, {
+                await Keychain.setGenericPassword(cred.username, cred.password, {
                     accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
                     accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY
                 });
                 await AsyncStorage.setItem("bio", "enabled");
-                const userDts = await API.API_Calls.WalletManage(cred.username, cred.password, UserDetails.poiNumber, "EN", UserDetails.walletNumber, {bioEnabled: "Y"}, "update");
+                await API.API_Calls.WalletManage(cred.username, cred.password, UserDetails.poiNumber, "EN", UserDetails.walletNumber, {bioEnabled: "Y"}, "update");
+                const userDts = await API.API_Calls.GetWalletDts(cred.username, null, 'full');
                 dispatch(SetUserDetails(userDts));
                 props.navigation.push('EnableNotification');
             } else {

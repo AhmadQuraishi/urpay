@@ -30,12 +30,12 @@ export const Dashboard = (props: Props) => {
     }, []);
 
 
-    const upgradeToggle = React.useCallback((upgrade:boolean) => {
-        if(upgrade === true){
+    const upgradeToggle = React.useCallback((upgrade: boolean) => {
+        if (upgrade === true) {
             setShowUpgrade(false);
             props.navigation.push('IsRajhiCustomer');
 
-        }else {
+        } else {
             setShowUpgrade(!showUpgrade);
         }
     }, [showUpgrade]);
@@ -81,9 +81,9 @@ export const Dashboard = (props: Props) => {
 
     const scrollViewAnimation = React.useRef({}).current;
 
-    const openProfile =React.useCallback(()=>{
+    const openProfile = React.useCallback(() => {
         props.navigation.push("Profile");
-    },[]);
+    }, []);
 
     const walletTier = (tier: "B" | "G" | "P") => {
         switch (tier) {
@@ -109,7 +109,7 @@ export const Dashboard = (props: Props) => {
                            }, {icon: 'Profile', action: openProfile}]}/>
                 <Animated.Text style={[style.userName, userNameAnimation]}>
                     {
-                        UserDetails.firstName?`Good Morning ${UserDetails.firstName}`:"Hello there!"
+                        UserDetails.firstName ? `Good Morning ${UserDetails.firstName}` : "Hello there!"
                     }
                 </Animated.Text>
                 <Animated.View style={[style.lineSeparator, lineSeparatorAnimation]}/>
@@ -137,9 +137,12 @@ export const Dashboard = (props: Props) => {
                                 <DashboardActionCard icon={'MarketPlace'} label={'Market Place'}/>
                             </View>
                         </View>
-                        <View style={style.pagePadding}>
-                            <UserLevel level={walletTier(UserDetails.walletTier)}/>
-                        </View>
+                        {
+                            UserDetails.walletTier !== "G" &&
+                            <View style={style.pagePadding}>
+                                <UserLevel level={walletTier(UserDetails.walletTier)}/>
+                            </View>
+                        }
                         <Promotions promotions={[{
                             img: 'https://miro.medium.com/max/1836/1*NzLGpAE4V7LJCfibfgIlHA@2x.png',
                             text_1: 'Top Up now and get 2% cashback',

@@ -19,6 +19,7 @@ export const IsRajhiCustomer = (props: Props) => {
     const [submitting, setSubmitting] = React.useState(false);
 
     const submit = React.useCallback(async () => {
+        console.log(poiNumber);
         try {
             setSubmitting(true);
             const {found, data} = await API.API_Calls.AlRajhi.CheckIfUserAvailable(poiNumber);

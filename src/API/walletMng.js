@@ -144,7 +144,7 @@ export const WalletManage = (mobile: string, password: string, userId: string, p
 };
 
 
-export const TierManage = (userId: string, POINum, expiryDate, walletNum): * => {
+export const TierManage = (userId: string, POINum, expiryDate, walletNum, userDetails): * => {
     const FUNCTION_URL = '/APWalletTierMng';
 
 
@@ -152,17 +152,39 @@ export const TierManage = (userId: string, POINum, expiryDate, walletNum): * => 
         APWalletTierMngRq: {
             Body: {
                 WalletDtls: {
+                    AlinmaId: userDetails.CICNumber,
                     WalletNum: walletNum,
+                    WalletTier: "G",
+                    BirthDt: "1994-09-25",
+                    BirthDtHjr: "1938-05-05",
+                    Gender: "M",
+                    IAMVerifiedDt: "2020-10-10",
+                    IAMVerifiedFlg: "Y",
+                    Nationality: "Saudi Arabia",
+                    NationalityCode: "SA",
+
                     POIInfo: {
                         POI: {
                             POINum: POINum,
                             POIType: Util.GetIDType(POINum),
                         },
-                        POIExpDt: expiryDate
+                        POIExpDt: expiryDate || '2022-10-10',
+                        POIExpDtHjr: "2022-10-10",
                     },
-                    UsrNameDtls: {},
-                    UsrNameDtlsAr: {},
-                    WalletTier: "G"
+                    UsrNameDtls: {
+                        FamilyName: userDetails.lastEnglishName || "",
+                        FatherName: userDetails.secondEnglishName || "",
+                        FirstName: userDetails.firstEnglishName || "",
+                        GrandFatherName: userDetails.thirdEnglishName || "",
+                        FullName: `${userDetails.firstEnglishName} ${userDetails.secondEnglishName} ${userDetails.lastEnglishName}` || "",
+                    },
+                    UsrNameDtlsAr: {
+                        FamilyName: userDetails.lastArabicName || "",
+                        FatherName: userDetails.secondArabicName || "",
+                        FirstName: userDetails.firstArabicName || "",
+                        GrandFatherName: userDetails.thirdArabicName || "",
+                        FullName: `${userDetails.firstArabicName} ${userDetails.secondArabicName} ${userDetails.lastArabicName}` || "",
+                    },
                 }
             },
             MsgRqHdr: API._GenerateAPIHeader({functionID: '80010600'})

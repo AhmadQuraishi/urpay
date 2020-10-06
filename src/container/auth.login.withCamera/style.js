@@ -39,7 +39,8 @@ const style = StyleSheet.create({
     profileImg:{
         width:60,
         height:60,
-        borderRadius:30
+        borderRadius:30,
+        backgroundColor:'#fff'
     },
     userName:{
         color:'#fff',

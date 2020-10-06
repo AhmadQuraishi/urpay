@@ -10,6 +10,7 @@ import OTP from "../container/auth.otp";
 import Profile from "../container/profile";
 import {TopupList} from "../container/topup.list";
 import {CreditCard} from "../container/topup.creditcard";
+import {MoreTabNav} from '../container/moreNav/index'
 
 
 const Tabs = createBottomTabNavigator();
@@ -38,10 +39,31 @@ const PrivateRoutes = [
     {
         name: 'Dashboard',
         component: DashboardRoutes,
-        iconName: 'dashboard2',
-        label: 'Dashboard',
+        iconName: 'Home',
+        label: 'Home',
         visible: true
     },
+    {
+        name: 'SendMoney',
+        component: DashboardRoutes,
+        iconName: 'SendMoney2',
+        label: 'Send Money',
+        visible: true
+    },
+    {
+        name: 'RequestMoney',
+        component: DashboardRoutes,
+        iconName: 'RequestMoney2',
+        label: 'Request Money',
+        visible: true
+    },
+    {
+        name: 'BillPayment',
+        component: DashboardRoutes,
+        iconName: 'BillPayment2',
+        label: 'Bill Payment',
+        visible: true
+    }
 ]
 
 //===================== RENDER NAVIGATION COMPONENT ========================
@@ -50,13 +72,15 @@ const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
     if (type === 'tab') {
         return (
             <Tabs.Navigator tabBar={props => <TabNavigationContent {...props}/>}>
+
                 {
                     PrivateRoutes.map((route, index) => {
                         return (
-                            <Tabs.Screen key={route.name} name={route.name} component={route.component}/>
+                            <Tabs.Screen key={route.name} name={route.name}  options={{tabBarIcon:route.iconName,tabBarLabel:route.label}} component={route.component}/>
                         )
                     })
                 }
+                      <Tabs.Screen key={'More'} name={'More'}  options={{tabBarIcon:'More',tabBarLabel:'More'}} component={MoreTabNav}/>
             </Tabs.Navigator>
         )
     } else {

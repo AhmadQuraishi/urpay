@@ -1,11 +1,11 @@
 import * as React from 'react';
-import {View, Text, TouchableOpacity} from 'react-native';
+import {View, StyleSheet, TouchableOpacity} from 'react-native';
 import _ from 'lodash';
-import Sass from '../../App.scss'
+import {AppStyles} from '../../App.style'
 import style from './style.scss'
 import Icon from '../Icons'
 import RText from '../Typogrphy/RText'
-
+import {Util} from '../../util'
 const TabNavigationContent = ({state, descriptors, navigation,...props}) => {
 
     const onMorePressed = React.useCallback(() => {
@@ -15,7 +15,7 @@ const TabNavigationContent = ({state, descriptors, navigation,...props}) => {
     const showingNav = _.filter(state.routes, x => (x.visible === true));
     console.log('show: ', showingNav, state.routes, props);
     return (
-        <View style={style.tabContainer}>
+        <View style={[style.tabContainer,styles.shadow]}>
             {state.routes.map((route, index) => {
                 const {options} = descriptors[route.key];
                 const label =
@@ -53,31 +53,26 @@ const TabNavigationContent = ({state, descriptors, navigation,...props}) => {
                         testID={options.tabBarTestID}
                         onPress={onPress}
                         onLongPress={onLongPress}
-                        style={{flex: 1}}
+                        style={{flex: 1,alignItems:'center'}}
                     >
-                        <Icon name={iconName} fill={isFocused ? Sass.primary : Sass.gray}
-                              width={iconName === 'more' ? 23 : 30} height={30} style={{alignSelf: 'center'}}/>
+                        <Icon name={iconName} fill={isFocused ? AppStyles.icon_color_2 : AppStyles.icon_color_3}
+                              width={iconName === 'More' ? 24 : 30} height={30}/>
                         <RText text={label}
-                               style={[{color: isFocused ? Sass.primary : Sass.gray}, {textAlign: 'center'}]}>
+                               style={[{color: isFocused ? AppStyles.font_colored : AppStyles.font_light,textAlign: 'center',fontSize:Util.FontSize(8)}]}>
                         </RText>
                     </TouchableOpacity>
                 );
             })}
-
-            {/*<TouchableOpacity*/}
-            {/*    accessibilityRole="button"*/}
-            {/*    accessibilityStates={[]}*/}
-            {/*    onPress={onMorePressed}*/}
-            {/*    style={{flex: 1}}*/}
-            {/*>*/}
-            {/*    <Icon name={'more'} fill={Sass.gray}*/}
-            {/*          width={30} height={30} style={{alignSelf: 'center'}}/>*/}
-            {/*    <RText text={"More"}*/}
-            {/*           style={[{color: Sass.gray}, {textAlign: 'center'}]}>*/}
-            {/*    </RText>*/}
-            {/*</TouchableOpacity>*/}
         </View>
     );
 }
-
+const styles = StyleSheet.create({
+    shadow: {
+        shadowColor: AppStyles.shadow_color_2,
+        shadowOffset: {width: 2, height: 2},
+        shadowOpacity: 0.3,
+        shadowRadius: 5,
+        elevation:9,
+    },
+})
 export default TabNavigationContent

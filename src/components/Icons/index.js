@@ -87,8 +87,10 @@ import MyQR2 from '../../assets/icons/26-My QR-01.svg';
 import Scanning from '../../assets/icons/12-scanning-01.svg';
 import MyQR from '../../assets/icons/10-myQR.svg';
 import ScanQR from '../../assets/icons/11-ScanQR-01.svg';
-
-
+import Next from '../../assets/icons/next.svg'
+import More from '../../assets/icons/more.svg'
+import Cancel from '../../assets/icons/cancel.svg'
+import DownArrow from '../../assets/icons/down-arrow'
 type Props = {
     name: string,
     width: number,
@@ -344,6 +346,14 @@ function Icon(props: Props) {
             return (
                 <LottieView source={require('../../assets/icons/24841-bell-notification.json')} speed={0.5} autoPlay loop
                             style={style}/>)
+        case 'Cancel':
+            return <Cancel width={width} height={height} fill={fill} style={style}/>;
+        case 'DownArrow':
+            return <DownArrow width={width} height={height} fill={fill} style={style}/>;
+        case 'Next':
+            return <Next width={width} height={height} fill={fill} style={style}/>;
+        case 'More':
+            return <More width={width} height={height} fill={fill} style={style}/>;
         default:
             return null;
     }

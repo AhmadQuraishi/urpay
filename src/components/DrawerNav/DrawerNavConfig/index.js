@@ -64,7 +64,7 @@ export const botttomDrawerFunction = (navigation) => {
         {
             iconName: 'Profile2',
             label: "Profile",
-            setFunction: () => navigation.navigate('Dashboard'),
+            setFunction: () => navigation.navigate('Profile'),
 
         },
         {

@@ -75,7 +75,9 @@ const Dropdown = (props) => {
         <Text style={styles().selectiontxt}>{selection[0].value}
         </Text>
         {includeIcon && (
-          <Icon name="Profile2" widht={20} height={20} fill={'#000'}/>
+          <View style={{position:'absolute',right:4,width:30,top:12}}>
+          <Icon name="DownArrow" widht={20} height={15} fill={AppStyles.icon_color_3}/>
+          </View>
         )}
       </TouchableOpacity>
       {

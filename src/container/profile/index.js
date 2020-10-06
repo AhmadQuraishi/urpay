@@ -134,9 +134,9 @@ const Profile = (props) => {
                                         style={[style.txtContianer]}
                                         onPress={data.action}>
                                         <Text style={[style.label, {marginBottom: 10}]}>{data.label}</Text>
-                                        <View style={{marginRight: 35}}>
+                                        <View style={{marginRight: 25}}>
                                             <Icon
-                                                name={'Back'}
+                                                name={'Next'}
                                                 width={15}
                                                 height={15}
                                                 fill={AppStyles.icon_color_3}

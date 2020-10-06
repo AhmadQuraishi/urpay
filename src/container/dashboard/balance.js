@@ -64,7 +64,7 @@ export const Balance = (props: Props) => {
                 backgroundColor: AppStyles.header_bg_color_1,
                 alignItems: 'flex-end'
             }, topUpButtAnimation]}>
-                <StandardButton label={'Top Up'} shape={'square'} color={"secondary"} action={props.topUpPress}
+                <StandardButton label={'Add Money'} shape={'square'} color={"secondary"} action={props.topUpPress}
                                 style={style.topUpButt}
                                 fontStyle={style.topUpButtFont}/>
             </Animated.View>

@@ -321,6 +321,10 @@ function Icon(props: Props) {
             return <MyQR width={width} height={height} fill={fill} style={style}/>;
         case 'ScanQR':
             return <ScanQR width={width} height={height} fill={fill} style={style}/>;
+        case 'Animation_Profile':
+            return (
+                <LottieView source={require('../../assets/icons/9993-name-proile-icon-animation-stroke.json')}  autoPlay
+                            loop style={style}/>)
         case 'Animation_Rocket':
             return (
                 <LottieView source={require('../../assets/icons/18889-rocket-qualibrate.json')} speed={0.5} autoPlay

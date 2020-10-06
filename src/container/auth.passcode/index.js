@@ -20,6 +20,7 @@ import {Loader} from "../../components/Loader";
 import SetUserDetails from "../../redux.actions/setUserDetails";
 import {LOGIN_STATUS, SetLoginStatus} from "../../redux.actions/setLoginStatus";
 import {_OnSubmit_EnableBio, _OnSubmit_Login, _OnSubmit_Registration} from "./_onSubmit";
+import AnimationsFields from "../../components/AnimationFields";
 
 type Props = {
     animationStart: 'bottom' | 'right',
@@ -124,41 +125,40 @@ class PasscodeContainer extends React.Component<Props, State> {
                     const walletDetails = await _OnSubmit_Login(route, value);
                     this.props.SetUserDetails(walletDetails);
                     this.props.SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN);
-                }catch (e){
+                } catch (e) {
                     this.props.SetToast(API.HandleErrorMessages(e), "warning");
-                    this.otpFieldsRef.current.clearFields(false);
+                    this.otpFieldsRef.current.clearFields(true);
                     this.setState({submitting: false});
                 }
-            }else if(route.name === "Profile"){
+            } else if (route.name === "Profile") {
                 try {
                     this.setState({submitting: true});
                     const mobile = this.props.UserDetails.mobile;
-                    const walletDts = await _OnSubmit_EnableBio(mobile, value,this.props.UserDetails);
+                    const walletDts = await _OnSubmit_EnableBio(mobile, value, this.props.UserDetails);
                     this.props.SetUserDetails(walletDts);
                     this.setState({submitting: false});
-                    if(typeof this.props.close === 'function'){
+                    if (typeof this.props.close === 'function') {
                         this.props.close();
                     }
-                }catch (e){
-                    this.otpFieldsRef.current.clearFields(false);
-                    setTimeout(()=>{
-                        this.setState({submitting: false});
-                        // this.props.SetToast(API.HandleErrorMessages(e), "warning");
-                    },5000);
+                } catch (e) {
+                    this.otpFieldsRef.current.clearFields(true);
+                    this.setState({submitting: false});
+                    this.props.SetToast(API.HandleErrorMessages(e), "warning");
+
 
                 }
             } else if (isConfirmPage) {
                 this.setState({submitting: true});
                 //in case of registration
-                const {matched, walletDts} = await _OnSubmit_Registration(route,value);
-                if(matched === false){
+                const {matched, walletDts} = await _OnSubmit_Registration(route, value);
+                if (matched === false) {
                     this.setState({submitting: false});
                     this.otpFieldsRef.current.clearFields(false);
                     this.props.SetToast('Passcodes are not matching', "warning");
-                }else{
+                } else {
                     this.props.SetUserDetails(walletDts);
                     this.setState({submitting: false});
-                    navigation.navigate('EnableBio');
+                    navigation.navigate('EnableBio', {password: value});
                 }
             } else {
                 navigation.push('PasscodeConfirm', {passcode: value, ...route.params});
@@ -172,12 +172,27 @@ class PasscodeContainer extends React.Component<Props, State> {
 
     };
 
+    showBackButt = () => {
+        const {route} = this.props;
+        if(this.isConfirmPage()){
+            return ({icon:'Back',action:this.goBack})
+        }
+        if(route.name === "Profile"){
+            return ({icon:'Back',action:this.props.close})
+        }
+        if (route.name === 'LoginWithCamera' || (route.params && route.params.type === 'login')){
+            return ({icon:'Back',action:this.props.close})
+        }
+        return ({icon:null,action:this.goBack})
+    }
+
     render() {
         const {route} = this.props;
         const isConfirmPage = this.isConfirmPage();
+
         return (
             <>
-                <AppHeader leftIcon={{icon: isConfirmPage ? 'Back' : null, action: this.goBack}}/>
+                <AppHeader leftIcon={this.showBackButt()}/>
                 <View style={[style.mainContainer, {backgroundColor: AppStyles.bg_color_2}]}
                       keyboardShouldPersistTaps={'always'}>
                     {/*<StandardButton style={style.backIcon} action={this.close} color={'white'} width={20}*/}
@@ -192,7 +207,8 @@ class PasscodeContainer extends React.Component<Props, State> {
                             Please enter your passcode
                         </Text>
                     </View>
-                    {this.state.showOTPFields && <OTPInputField submit={this.onSubmit} ref={this.otpFieldsRef}/>}
+                    {this.state.showOTPFields &&
+                    <AnimationsFields count={4} onSubmit={this.onSubmit} ref={this.otpFieldsRef}/>}
                 </View>
                 <Loader visible={this.state.submitting}/>
             </>
@@ -204,7 +220,7 @@ class PasscodeContainer extends React.Component<Props, State> {
 const mapActionToProps = (dispatch) => {
     return bindActionCreators({SetToast, SetUserDetails, SetLoginStatus}, dispatch);
 };
-const mapStateToProps = ({UserDetails}):* => {
+const mapStateToProps = ({UserDetails}): * => {
     return ({UserDetails})
 };
 

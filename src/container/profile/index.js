@@ -44,8 +44,8 @@ const Profile = (props) => {
             action: () => console.log('clicked'),
         },
         {
-            label: 'My Pefrences',
-            icon: 'Preferences',
+            label: 'My Preferences',
+        icon: 'Preferences',
             action: () => console.log('clicked'),
         },
     ];

@@ -7,6 +7,7 @@ import style from './index.scss';
 import Text from "../Text";
 import {ClearToast, SetToast} from "../../redux.actions/setToast";
 import type {ToastType} from "../../redux.reducers/toasts";
+import {hasNotch} from "react-native-device-info";
 
 type Props = {
     Toast: ToastType
@@ -16,7 +17,7 @@ const CustomToast = (props: Props) => {
     const _screenHeight = Dimensions.get('window').height;
     const _animationValue = useRef(new Animated.Value(0)).current;
     const _timeOutVar = useRef(null);
-    const viewHeight = 150;
+    const viewHeight = hasNotch()? 100:80;
 
     useEffect(() => {
         if (props.Toast !== null) {
@@ -52,19 +53,26 @@ const CustomToast = (props: Props) => {
         }).start()
     };
 
+    const getLayout = React.useCallback(({nativeEvent}) => {
+        console.log('-----',nativeEvent);
+    }, []);
+
     return (
         <View style={{flex: 1}}>
             {props.children}
             <TouchableWithoutFeedback onPress={close}>
-                <Animated.View
-                    style={[{backgroundColor: props.Toast && (props.Toast.status === 'danger' ? '#F64C54' : props.Toast.status === 'success' ? '#C0CE00' : '#F69E4C')}, style.mainContainer, {
-                        height: viewHeight,
-                        top: 0,
-                        opacity: _animationValue,
-                        transform: [{
-                            translateY: _animationValue.interpolate({inputRange: [0, 1], outputRange: [-viewHeight, 0]})
-                        }]
-                    }]}>
+                <Animated.View onLayout={getLayout}
+                               style={[{backgroundColor: props.Toast && (props.Toast.status === 'danger' ? '#F64C54' : props.Toast.status === 'success' ? '#C0CE00' : '#F69E4C')}, style.mainContainer, {
+                                   height: viewHeight,
+                                   top: 0,
+                                   opacity: _animationValue,
+                                   transform: [{
+                                       translateY: _animationValue.interpolate({
+                                           inputRange: [0, 1],
+                                           outputRange: [-viewHeight, 0]
+                                       })
+                                   }]
+                               }]}>
                     <Text style={style.text}>{props.Toast ? props.Toast.message : ''} </Text>
                 </Animated.View>
             </TouchableWithoutFeedback>

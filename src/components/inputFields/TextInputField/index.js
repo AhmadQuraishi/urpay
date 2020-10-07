@@ -4,7 +4,7 @@ import {
     StyleSheet,
     View,
     TextInput,
-    Animated,
+    Platform,
     TouchableWithoutFeedback,
 } from 'react-native';
 import {AppStyles} from '../../../App.style';
@@ -85,11 +85,7 @@ const InputField = (props: InputFieldProps) => {
             <Text style={styles().label}>
                 {props.label}
             </Text>
-            <View style={{justifyContent: 'center'}}>
-                {
-                    keyboardType === 'phone-pad' &&
-                    <Text style={styles().mobileStartCodeText}>05</Text>
-                }
+            <View style={{justifyContent: 'center'}} onLayout={() => { }}>
                 <TextInput
                     onChangeText={(text) => HandleText(name, text)}
                     placeholder={placeholder}
@@ -105,12 +101,17 @@ const InputField = (props: InputFieldProps) => {
                     returnKeyType={returnKeyType}/>
             </View>
             {
+                    keyboardType === 'phone-pad' &&
+                    <Text style={Platform.OS==='ios'?styles().mobileStartCodeText:styles().mobileStartCodeTextAndroid}>05</Text>
+                }
+            {
                 validationMessage ?
                     <Text style={[styles().errorMessage]}>
                         {validationMessage}
                     </Text>
                     : null
             }
+
         </View>
     );
 };
@@ -174,6 +175,13 @@ const styles = (isValid, isFocused, keyboardType, disabled) =>
         mobileStartCodeText: {
             position: 'absolute',
             marginLeft: 10,
+            zIndex: 2,
+            color: AppStyles.font_light
+        },
+        mobileStartCodeTextAndroid: {
+            position: 'absolute',
+            marginLeft: 10,
+            top:42,
             zIndex: 2,
             color: AppStyles.font_light
         },

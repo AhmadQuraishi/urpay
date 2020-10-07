@@ -177,17 +177,10 @@ export const Dashboard = (props: Props) => {
                             <Savings/>
                         </View>
                         <View style={[style.pagePadding, {marginTop: 10, marginBottom: 100}]}>
-                            <TransListCard firstRow={{leftValue: 'issue new card', rightValue: '2020-10-06'}} secRow={{
-                                leftLabel: 'Transactions',
-                                leftValue: 'Destination',
-                                rightValue: '-800 SAR'
-                            }}/>
-                            <TransListCard firstRow={{leftValue: 'WU transfer', rightValue: '2020-10-05'}} secRow={{
-                                leftLabel: 'Transactions',
-                                leftValue: 'Destination',
-                                rightValue: '-300 SAR'
-                            }}/>
-                        </View>
+                            <Text style={{marginLeft:10,paddingVertical:5}}>Transaction History</Text>
+                        <TransListCard firstRow={{leftValue:'issue new card',rightValue:'2020-10-06'}} secRow={{leftLabel:'Transactions',leftValue:'Destination',rightValue:'-800 SAR'}}/>
+                        <TransListCard firstRow={{leftValue:'WU transfer',rightValue:'2020-10-05'}} secRow={{leftLabel:'Transactions',leftValue:'Destination',rightValue:'-300 SAR'}}/>
+                            </View>
                     </View>
                 </ScrollView>
             </View>

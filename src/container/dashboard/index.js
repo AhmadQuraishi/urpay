@@ -40,7 +40,6 @@ export const Dashboard = (props: Props) => {
     }, []);
 
     const topupPressed = React.useCallback((upgrade: boolean) => {
-        console.log('Us: ', UserDetails);
         if (UserDetails.walletTier === 'G') {
             props.navigation.push('TopupList');
         } else {
@@ -178,6 +177,9 @@ export const Dashboard = (props: Props) => {
             <Modal visible={showUpgrade} animationType={'slide'}>
                 <UpgradeMessage close={closeUpgrade}/>
             </Modal>
+            {/*<View style={{position:'absolute', top:0,width:300, height:300}}>*/}
+            {/*    <Icon name={'Animation_Success'}/>*/}
+            {/*</View>*/}
         </>
 
     );

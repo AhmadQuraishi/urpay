@@ -13,17 +13,9 @@ type Props = {
 export const MicroSite = (props: Props) => {
 
     const timeoutVar = React.useRef();
-    React.useEffect(()=>{
-        return(()=>{
-            clearTimeout(timeoutVar.current);
-        })
-    },[]);
 
     const _onLoad = React.useCallback((state) => {
         console.log(state.url);
-        timeoutVar.current = setTimeout(() => {
-            props.finished('timeout');
-        }, 1 * 60 * 1000);
 
         if (state && state.url && state.url === "http://34.254.168.73:17080/PGW/Success") {
             clearTimeout(timeoutVar.current);
@@ -39,8 +31,10 @@ export const MicroSite = (props: Props) => {
             <>
                 <AppHeader headerText={'Payment'}
                            leftIcon={{icon: "Back", action: props.close}}/>
-                <WebView
-                    source={{uri: props.url}} onNavigationStateChange={_onLoad}/>
+                {
+                    props.url !== null && <WebView
+                        source={{uri: props.url}} onNavigationStateChange={_onLoad}/>
+                }
             </>
         </Modal>
     );

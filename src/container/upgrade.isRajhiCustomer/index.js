@@ -44,7 +44,7 @@ export const IsRajhiCustomer = (props: Props) => {
             <ScrollView alwaysBounceVertical={false} style={style.mainContainer}
                         contentContainerStyle={style.containerStyle}>
                 <View style={{width: 300, height: 300}}>
-                    <Icon name={'Animation_Profile_Searching'}/>
+                    <Icon name={'Animation_Rajhi_Search'}/>
                 </View>
                 <View style={style.textContainer}>
                     <Text style={style.header}>

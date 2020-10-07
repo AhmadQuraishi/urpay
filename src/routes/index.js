@@ -7,6 +7,7 @@ import {useDispatch, useSelector} from "react-redux";
 import {LOGIN_STATUS, SetLoginStatus} from "../redux.actions/setLoginStatus";
 import PrivateNavigation from "./routes.private";
 import {log} from "react-native-reanimated";
+import {Splashscreen} from "../components/Splashscreen";
 
 const MainRoutes = (props) => {
     const {LoginStatus} = useSelector(state => state);
@@ -14,20 +15,22 @@ const MainRoutes = (props) => {
 
     React.useEffect(() => {
 
-        //that mean the user is logged in before
-        AsyncStorage.getItem('mobile')
-            .then(mobile => {
-                console.log('yyyyyy', mobile);
-                if (mobile) {
-                    dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
-                } else {
-                    dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
-                }
+        setTimeout(()=>{
+            AsyncStorage.getItem('mobile')
+                .then(mobile => {
+                    if (mobile) {
+                        dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+                    } else {
+                        dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
+                    }
 
-            })
-            .catch(e => {
-                console.log(e);
-            })
+                })
+                .catch(e => {
+                    console.log(e);
+                })
+        },3000);
+        //that mean the user is logged in before
+
     }, []);
 
     /**
@@ -58,7 +61,7 @@ const MainRoutes = (props) => {
     }
 
     if (LoginStatus === null) {
-        return (<ActivityIndicator/>)
+        return (<Splashscreen/>)
     } else {
         return (
             <NavigationContainer>

@@ -19,7 +19,7 @@ const style = StyleSheet.create({
         elevation:5
     },
     label: {
-        fontSize: Util.FontSize(10),
+        fontSize: Util.FontSize(9),
         color: AppStyles.font_light,
         textAlign:'center'
     }

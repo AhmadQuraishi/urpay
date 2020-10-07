@@ -1,0 +1,48 @@
+@import '../../App.scss';
+
+
+.Cell{
+    padding: 10px;
+    min-height: 47px;
+    justify-content: center;
+}
+.row{
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+.boraderLine{
+    background-color: #6d7177;
+    height: 10px;
+    width: 100%;
+}
+
+.leftMargin{
+    margin-right: 10px;
+}
+
+.blue{
+    color: $primary
+}
+
+.GrayColor{
+    color: $gray
+}
+
+.MainContainer{
+    background-color: $white;
+    border-radius: 10px;
+    width:95%;
+   
+}
+.border{
+    background: rgba(0, 0, 0, 0.2);
+    width: 100%;
+    height: 2px;
+}
+
+.icon{
+    color:$gray;
+    font-weight:bold
+}

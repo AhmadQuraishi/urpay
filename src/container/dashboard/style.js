@@ -59,12 +59,12 @@ const style = StyleSheet.create({
         color: AppStyles.font_lighter
     },
     topUpButt: {
-        width: 80,
-        height: 30
+        width: 100,
+        height: 40
     },
     topUpButtFont: {
-        fontSize: Util.FontSize(9),
-        fontWeight: "600"
+        fontSize: Util.FontSize(10),
+        fontWeight: "700"
     },
     //=========== Loyalty ============
     loyaltyContainer: {
@@ -89,9 +89,9 @@ const style = StyleSheet.create({
         alignItems:'center'
     },
     loyaltyPointsText: {
-        fontSize: Util.FontSize(11),
+        fontSize: Util.FontSize(12),
         marginLeft: 5,
-        fontWeight:"600",
+        fontWeight:"700",
         color: AppStyles.font_white
     },
 

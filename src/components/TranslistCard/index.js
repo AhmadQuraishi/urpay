@@ -1,5 +1,5 @@
 import React from 'react'
-import {View} from 'react-native'
+import {View,StyleSheet} from 'react-native'
 import Card from '../Card/index'
 import Icon from '../Icons' 
 import Title from '../Typogrphy/Title'
@@ -13,14 +13,14 @@ type props={
 
 const BasicCard2=(props)=>{
     const {firstRow,secRow}=props
-    const currency = secRow.rightValue.slice(secRow.rightValue.length - 3);
-    const amount = secRow.rightValue.slice(0, -3);
+    ///const currency = secRow.rightValue.slice(secRow.rightValue.length - 3);
+    //const amount = secRow.rightValue.slice(0, -3);
 
     return(
     <Card style={styles.basicCard}>
         <View style={styles.border}>
         <View style={styles.sameLine}>
-        <LText style={styles.blacktxt} text={firstRow.leftValue}/>
+        <LText style={{color:AppStyles.font_colored,fontWieght:'bold'}} text={firstRow.leftValue}/>
         <RText text={firstRow.rightValue}/>
         </View>
         </View>
@@ -37,7 +37,7 @@ const BasicCard2=(props)=>{
 
 const styles= StyleSheet.create({
     basicCard:{
-        width:'95%',
+        width:'100%',
         alignSelf: 'center',
         paddingLeft:20,
         paddingTop:12,
@@ -59,7 +59,7 @@ const styles= StyleSheet.create({
         alignItems:'center',
     },
     border:{
-        borderBottomWidth: 1,
+        borderBottomWidth: 0.5,
         borderBottomColor:'gray',
     },
     sameLineNoSpace:{

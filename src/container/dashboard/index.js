@@ -129,7 +129,7 @@ export const Dashboard = (props: Props) => {
             <View style={{height: "100%"}}>
                 <ScrollView scrollEnabled={true} showsVerticalScrollIndicator={false}
                             onScroll={Animated.event([{nativeEvent: {contentOffset: {y: yAnimatedValue}}}], {listener: ({nativeEvent}) => console.log(nativeEvent)})}
-                            scrollEventThrottle={1}
+                            scrollEventThrottle={16} contentContainerStyle={{paddingBottom:100}}
                             style={{marginTop: -20, paddingTop: 210, backgroundColor: AppStyles.header_bg_color_1}}>
                     <Loyalty/>
                     <View style={style.lastContainer}>
@@ -139,7 +139,7 @@ export const Dashboard = (props: Props) => {
                                 <DashboardActionCard icon={'RequestMoney'} label={'Request Money'}/>
                                 <DashboardActionCard icon={'Cards'} label={'Cards'}/>
                             </View>
-                            <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 5}}>
+                            <View style={{flexDirection: 'row', justifyContent: 'space-between', marginTop: 10}}>
                                 <DashboardActionCard icon={'BillPayment'} label={'Bill Payments'}/>
                                 <DashboardActionCard icon={'GovPayments'} label={'Government Payments'}/>
                                 <DashboardActionCard icon={'MarketPlace'} label={'Market Place'}/>
@@ -160,16 +160,12 @@ export const Dashboard = (props: Props) => {
                             text_1: 'Discover',
                             text_2: 'Get More'
                         }]}/>
-                        <View style={style.pagePadding}>
-                        <TransListCard  firstRow={{leftValue:'leena',rightValue:'nahabi'}} secRow={{leftLabel:'Transactions',leftValue:'123',rightValue:'-200 SAR'}}/>
-                         
-                            <Savings/>
-                            <Savings/>
-                            {/* <Savings/>
-                            <Savings/>
-                            <Savings/> */}
-                         {/* <TransListCard/>
-                            <TransListCard/> */}
+                                                    <View style={[style.pagePadding]}>
+                        <Savings/>
+                            </View>
+                        <View style={[style.pagePadding,{marginTop:10,marginBottom:100}]}>
+                        <TransListCard firstRow={{leftValue:'issue new card',rightValue:'2020-10-06'}} secRow={{leftLabel:'Transactions',leftValue:'Destination',rightValue:'-800 SAR'}}/>
+                        <TransListCard firstRow={{leftValue:'WU transfer',rightValue:'2020-10-05'}} secRow={{leftLabel:'Transactions',leftValue:'Destination',rightValue:'-300 SAR'}}/>
                             </View>
                     </View>
                 </ScrollView>
@@ -177,9 +173,9 @@ export const Dashboard = (props: Props) => {
             <Modal visible={showUpgrade} animationType={'slide'}>
                 <UpgradeMessage close={closeUpgrade}/>
             </Modal>
-            {/*<View style={{position:'absolute', top:0,width:300, height:300}}>*/}
-            {/*    <Icon name={'Animation_Success'}/>*/}
-            {/*</View>*/}
+            {/* <View style={{position:'absolute', top:0,width:_deviceHeight, height:500,zIndex:100}}>
+               <Icon name={'Animation_Success'}/>
+            </View> */}
         </>
 
     );

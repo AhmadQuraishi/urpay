@@ -26,7 +26,7 @@ export const Balance = (props: Props) => {
             }, {
                 translateY: props.animationValue.interpolate({
                     inputRange: [0, 100],
-                    outputRange: [0, -70],
+                    outputRange: [0, -90],
                     extrapolate: 'clamp'
                 })
             }]
@@ -45,7 +45,7 @@ export const Balance = (props: Props) => {
             transform: [{
                 translateY: props.animationValue.interpolate({
                     inputRange: [0, 100],
-                    outputRange: [0, -70],
+                    outputRange: [0, -95],
                     extrapolate: 'clamp'
                 })
             }]

@@ -30,7 +30,7 @@ const style = StyleSheet.create({
         fontWeight:"700"
     },
     lightText:{
-        fontSize:Util.FontSize(8),
+        fontSize:Util.FontSize(9),
         color:AppStyles.font_light,
         marginBottom: 3
     }

@@ -25,7 +25,7 @@ export const UserLevel = (props: Props) => {
             <View style={style.headerContainer}>
                 <View style={{flexDirection: 'row'}}>
                     <Icon name={'Star'} width={20} height={20} fill={null}/>
-                    <Text style={style.headerText}>You are almost there!</Text>
+                    <Text style={style.headerText}>Please complete customer information</Text>
                 </View>
                 <Text style={style.levelText}>
                     Level {props.level + 1}
@@ -33,8 +33,7 @@ export const UserLevel = (props: Props) => {
             </View>
             <ProgressBar percentage={getUserLevel()}/>
             <View style={{marginTop: 10}}>
-                <Text style={style.lightText}>Your profile is almost completed.</Text>
-                <Text style={style.lightText}>Verify your ID and you are done</Text>
+                <Text style={style.lightText}>Kindly complete customer information to use the wallet.</Text>
             </View>
         </View>
     );

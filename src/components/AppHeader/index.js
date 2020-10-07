@@ -118,7 +118,7 @@ AppHeader.defaultProps = {
 
 const styles = StyleSheet.create({
     rightIconText: {
-        fontSize: Util.FontSize(9),
+        fontSize: Util.FontSize(10),
         color: AppStyles.font_white
     }
 });

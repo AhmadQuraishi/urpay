@@ -378,7 +378,7 @@ function Icon(props: Props) {
                             style={style}/>)
         case 'Animation_Success':
             return (
-                <LottieView source={require('../../assets/icons/30112-level-complete-confetti-effect.json')} autoPlay loop={true}
+                <LottieView source={require('../../assets/icons/30112-level-complete-confetti-effect.json')} autoPlay loop={false}
                             style={style}/>)
 
         default:

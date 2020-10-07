@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, Animated} from 'react-native'
+import {View, Animated, Platform} from 'react-native'
 import style from './style';
 import {Amount} from "../../components/Amount";
 import Text from "../../components/Text";
@@ -20,7 +20,7 @@ export const Balance = (props: Props) => {
             transform: [{
                 translateX: props.animationValue.interpolate({
                     inputRange: [0, 50, 100],
-                    outputRange: [0, 0, 30],
+                    outputRange: [0, 0, Platform.OS === 'ios' ? 0 : 30],
                     extrapolate: 'clamp'
                 })
             }, {

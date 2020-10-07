@@ -26,6 +26,10 @@ export const CreditCard = (props: Props) => {
     const [submitting, setSubmitting] = React.useState(false);
     const txnNumber = React.useRef();
 
+    React.useEffect(()=>{
+        console.log('Updaet');
+    },[]);
+
     const goBack = React.useCallback(() => {
         props.navigation.goBack()
     }, []);
@@ -40,22 +44,21 @@ export const CreditCard = (props: Props) => {
         console.log(value);
         if (value) {
             setAmt(parseFloat(value));
-        } else {
-            setAmt(0);
         }
     }, []);
 
 
-    const finishedAction = React.useCallback(async (status: 'success' | 'failed' | 'timeout') => {
+    const finishedAction = async (status: 'success' | 'failed' | 'timeout', amount) => {
         console.log('Caled; ', status);
         try {
             switch (status) {
                 case 'success':
+                    console.log('AMOUNT 22222: ', amount, amt);
                     setWebURL(null);
                     const res = await API.API_Calls.Payments.CheckPaymentStatus(UserDetails.walletNumber, txnNumber.current);
                     const walletDts = await API.API_Calls.GetWalletDts(UserDetails.mobile, null, 'full');
                     dispatch(SetUserDetails(walletDts));
-                    props.navigation.navigate('CreditcardSuccess',{amount:amt});
+                    props.navigation.navigate('CreditcardSuccess',{amount:amount});
                     break;
                 case 'failed':
                     break;
@@ -70,7 +73,7 @@ export const CreditCard = (props: Props) => {
             setWebURL(null);
             dispatch(SetToast(ErrorMessage(e), 'danger'));
         }
-    }, []);
+    }
 
     const onSubmit = React.useCallback(async () => {
         try {
@@ -121,7 +124,7 @@ export const CreditCard = (props: Props) => {
                     </View>
                 </ScrollView>
             </View>
-            <MicroSite url={webURL} close={cancelPayment} finished={finishedAction}/>
+            <MicroSite url={webURL} close={cancelPayment} amt={amt} finished={finishedAction}/>
         </>
     );
 };

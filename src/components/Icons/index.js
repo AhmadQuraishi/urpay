@@ -92,9 +92,11 @@ import More from '../../assets/icons/more.svg'
 import Cancel from '../../assets/icons/cancel.svg'
 import DownArrow from '../../assets/icons/down-arrow'
 
+import Mastercard from '../../assets/icons/mastercard.svg';
+import Visa from '../../assets/icons/visa.svg';
+
 import Alrjahi from '../../assets/icons/Scroll Group 2.svg';
 import ApplePay from '../../assets/icons/Apple-Pay-01.svg';
-
 
 
 type Props = {
@@ -325,6 +327,10 @@ function Icon(props: Props) {
             );
         case 'Scanning':
             return <Scanning width={width} height={height} fill={fill} style={style}/>;
+        case 'Visa':
+            return <Visa width={width} height={height} fill={fill} style={style}/>;
+        case 'Mastercard':
+            return <Mastercard width={width} height={height} fill={fill} style={style}/>;
         case 'MyQR':
             return <MyQR width={width} height={height} fill={fill} style={style}/>;
         case 'ScanQR':
@@ -343,7 +349,7 @@ function Icon(props: Props) {
             return <More width={width} height={height} fill={fill} style={style}/>;
         case 'Animation_Profile':
             return (
-                <LottieView source={require('../../assets/icons/9993-name-proile-icon-animation-stroke.json')}  autoPlay
+                <LottieView source={require('../../assets/icons/9993-name-proile-icon-animation-stroke.json')} autoPlay
                             loop style={style}/>)
         case 'Animation_Rocket':
             return (
@@ -362,7 +368,8 @@ function Icon(props: Props) {
                             loop style={style}/>)
         case 'Animation_Notifications':
             return (
-                <LottieView source={require('../../assets/icons/24841-bell-notification.json')} speed={0.5} autoPlay loop
+                <LottieView source={require('../../assets/icons/24841-bell-notification.json')} speed={0.5} autoPlay
+                            loop
                             style={style}/>)
         case 'Animation_Payment_Success':
             return (
@@ -370,7 +377,8 @@ function Icon(props: Props) {
                             style={style}/>)
         case 'Animation_Splashscreen':
             return (
-                <LottieView source={require('../../assets/icons/434-gradient-animated-background.json')} autoPlay loop={true}
+                <LottieView source={require('../../assets/icons/434-gradient-animated-background.json')} autoPlay
+                            loop={true}
                             style={style}/>)
         case 'Animation_Rajhi_Search':
             return (
@@ -378,7 +386,7 @@ function Icon(props: Props) {
                             style={style}/>)
         case 'Animation_Success':
             return (
-                <LottieView source={require('../../assets/icons/30112-level-complete-confetti-effect.json')} autoPlay loop={false}
+                <LottieView source={require('../../assets/icons/34524-confetti.json')} speed={0.8} autoPlay loop={false}
                             style={style}/>)
 
         default:

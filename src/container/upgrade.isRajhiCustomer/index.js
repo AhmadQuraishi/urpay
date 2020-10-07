@@ -1,22 +1,31 @@
 // @flow
 import * as React from 'react';
-import {View, ScrollView} from 'react-native';
+import {View, ScrollView, Modal} from 'react-native';
 import style from './style';
 import API from '../../API';
 import Icon from "../../components/Icons";
 import {AppHeader} from "../../components/AppHeader";
 import Text from "../../components/Text";
 import StandardButton from "../../components/buttons/Button";
-import {useSelector} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 import {sub} from "react-native-reanimated";
+import {Nafath} from "./nafath";
+import {SetToast} from "../../redux.actions/setToast";
+import {AppStyles} from "../../App.style";
+import SetUserDetails from "../../redux.actions/setUserDetails";
 
 
 type Props = {
     close: (upgrade: boolean)=>void,
 };
 export const IsRajhiCustomer = (props: Props) => {
+    const dispatch = useDispatch();
+    const {UserDetails} = useSelector(state => state);
     const {poiNumber, mobile} = useSelector(state => state.UserDetails);
     const [submitting, setSubmitting] = React.useState(false);
+    const [showNafath, setShowNafath] = React.useState(false);
+    const [gettingNafathLink, setGetNafathLink] = React.useState(false);
+    const [nafathLink, setNafathLink] = React.useState(null);
 
     const submit = React.useCallback(async () => {
         console.log(poiNumber);
@@ -38,6 +47,35 @@ export const IsRajhiCustomer = (props: Props) => {
     const close = React.useCallback(() => {
         props.navigation.navigate("dashboard");
     }, []);
+
+
+    const getNafathLink = React.useCallback(async () => {
+        setGetNafathLink(true);
+        try {
+            const link = await API.API_Calls.AlRajhi.GetNafathLink();
+            setNafathLink(link);
+            setGetNafathLink(false);
+        } catch (e) {
+            console.log(e);
+            setGetNafathLink(false);
+            dispatch(SetToast('Not able to get nafath link', 'danger'));
+        }
+
+    }, []);
+
+    const closeNafathLink = async(success:boolean, data) => {
+        console.log('data', data);
+        if (success === true) {
+            await API.API_Calls.TierManage(null, UserDetails.poiNumber, null, UserDetails.walletNumber, data)
+            const walletDts = await API.API_Calls.GetWalletDts(null, UserDetails.poiNumber, 'full');
+            dispatch(SetUserDetails(walletDts));
+            props.navigation.navigate("KYC");
+            setNafathLink(null);
+        } else {
+            setNafathLink(null);
+        }
+    }
+
     return (
         <>
             <AppHeader headerText={""} rightIcon={[{icon: "Cancel", action: close, type: 'text'}]}/>
@@ -57,10 +95,14 @@ export const IsRajhiCustomer = (props: Props) => {
                 <View>
                     <StandardButton label={'Use my Alrajhi info'} loading={submitting} action={submit}
                                     style={[style.butt]} disabled={submitting}/>
-                    <StandardButton label={'No'} loading={false} action={props.close} style={[style.buttSecondary]}
+                    <StandardButton label={'No'} loading={gettingNafathLink} action={getNafathLink}
+                                    style={[style.buttSecondary]} spinnerColor={AppStyles.button_primary}
                                     fontStyle={style.buttSecondaryFont} disabled={submitting}/>
                 </View>
             </ScrollView>
+            <Modal visible={nafathLink !== null} animationType={'slide'}>
+                <Nafath close={closeNafathLink} url={nafathLink}/>
+            </Modal>
         </>
     );
 };

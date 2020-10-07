@@ -36,7 +36,7 @@ const Dropdown = (props) => {
             setSelection([item]);
             OnChange(name, item.value);
             setValidationMessage(null);
-            setTimeout(() => toggle(), 1000);
+            setTimeout(() => toggle(), 200);
         } else {
             let selectionAfterRemoval = selection;
             selectionAfterRemoval = selectionAfterRemoval.filter(
@@ -68,7 +68,7 @@ const Dropdown = (props) => {
     }
 
     return (
-        <View>
+        <View style={{marginBottom: 10}}>
             <Text style={styles().labeltxt}>{label}</Text>
             <TouchableOpacity
                 disabled={disabled}
@@ -111,13 +111,16 @@ const Dropdown = (props) => {
                                 {height: fullpage ? `100%` : `60%`},
                             ]}>
                             <View style={styles().modalHeader}>
-                                <View>
-                                    <RoundButton
-                                        icon="Cancel"
-                                        action={Cancel}
-                                        color="dark"
-                                        size={25}/>
-                                </View>
+                                <TouchableOpacity onPress={Cancel} style={{
+                                    width: 25,
+                                    height: 25,
+                                    borderRadius: 25/2,
+                                    backgroundColor: AppStyles.button_primary,
+                                    justifyContent: 'center',
+                                    alignItems: 'center'
+                                }}>
+                                    <Icon name={'Cancel'} width={10} height={10} fill={'#fff'}/>
+                                </TouchableOpacity>
                             </View>
                             <FlatList
                                 data={options}
@@ -209,14 +212,15 @@ const styles = (isValid, disabled) =>
         },
         optionText: {
             // fontFamily: 'Gibson',
-            fontSize: 16,
-            fontWeight: 'bold',
+            fontSize: Util.FontSize(12),
+            fontWeight: "400",
             color: AppStyles.font_dark,
         },
         labeltxt: {
             color: AppStyles.font_light,
             fontSize: Util.FontSize(13),
-            marginTop: 10
+            marginTop: 10,
+            marginBottom: 5
         },
         selectiontxt: {
             fontSize: Util.FontSize(12),

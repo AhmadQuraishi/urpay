@@ -6,6 +6,7 @@ import {Util} from "../../../util";
 type ButtonProps = {
     label: string,
     loading: boolean,
+    spinnerColor:string,
     action: () => void,
     color: 'primary' | 'secondary' | 'dark' | 'white',
     shape: 'square' | 'round',
@@ -53,13 +54,17 @@ const StandardButton = (props: ButtonProps) => {
     }
 
     const spinnerColor = (color) => {
-        switch (color) {
-            case 'primary':
-                return AppStyles.font_white;
-            case 'secondary':
-                return AppStyles.font_white;
-            case 'white':
-                return AppStyles.font_white;
+        if(props.spinnerColor){
+            return props.spinnerColor
+        }else {
+            switch (color) {
+                case 'primary':
+                    return AppStyles.font_white;
+                case 'secondary':
+                    return AppStyles.font_white;
+                case 'white':
+                    return AppStyles.font_white;
+            }
         }
     }
 

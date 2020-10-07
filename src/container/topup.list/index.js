@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, ScrollView, TouchableOpacity} from 'react-native';
+import {View, ScrollView, TouchableOpacity, Image} from 'react-native';
 import style from './style';
 import {AppHeader} from "../../components/AppHeader";
 import Icon from "../../components/Icons";
@@ -22,12 +22,12 @@ const config = [
     {
         header: 'Debit / Credit Card',
         description: 'No fee, quick and easy steps!',
-        icons: ['Back']
+        icons: ['Visa', 'Mastercard']
     },
     {
         header: 'Bank Transfer',
         description: 'Transfer money from your Bank account to your wallet',
-        icons: ['Back']
+        icons: ['']
     }
 ]
 export const TopupList: * = (props: Props): * => {
@@ -53,10 +53,17 @@ export const TopupList: * = (props: Props): * => {
                                     <View style={style.iconContainer}>
                                         {
                                             card.icons.map((icon, index) => {
-                                                return (
-                                                    <Icon key={index} name={icon} width={30} height={30}
-                                                          fill={'black'}/>
-                                                )
+                                                if (icon === 'Alrajhi') {
+                                                    return (
+                                                        <Image source={require('../../assets/img/blue_logo.png')} style={{width:20, height:20}} resizeMode={'contain'}/>
+                                                    )
+                                                } else {
+                                                    return (
+                                                        <Icon key={index} name={icon} width={30} height={30}
+                                                              fill={'black'} style={{marginLeft:10}}/>
+                                                    )
+                                                }
+
                                             })
                                         }
                                     </View>

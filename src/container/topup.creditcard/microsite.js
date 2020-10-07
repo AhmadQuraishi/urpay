@@ -7,6 +7,7 @@ import {WebView} from "react-native-webview";
 
 type Props = {
     url?: string | null,
+    amt:number,
     finished: (status: 'success' | 'failed' | 'timeout')=>void,
     close: ()=>void,
 };
@@ -19,7 +20,7 @@ export const MicroSite = (props: Props) => {
 
         if (state && state.url && state.url === "http://34.254.168.73:17080/PGW/Success") {
             clearTimeout(timeoutVar.current);
-            props.finished('success');
+            props.finished('success', props.amt);
         } else if (state && state.url && state.url === "http://34.254.168.73:17080/PGW/Fail") {
             clearTimeout(timeoutVar.current);
             props.finished('failed');

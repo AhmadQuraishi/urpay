@@ -3,7 +3,7 @@ import {sha256} from 'react-native-sha256';
 import {CheckPaymentStatus, CreatePayment, GetWalletDts, TierManage, WalletManage} from "./walletMng";
 import {Login_API} from "./authentication";
 import ErrorMessage from "./_errorsMessages";
-import {CheckIfUserAvailable, GetPaymentLink} from "./alRajhi";
+import {CheckIfUserAvailable, GetNafathLink, GetPaymentLink, ProcessNafathLink} from "./alRajhi";
 
 
 class API {
@@ -64,7 +64,9 @@ class API {
         },
         AlRajhi: {
             CheckIfUserAvailable: CheckIfUserAvailable,
-            GetPaymentLink:GetPaymentLink
+            GetPaymentLink:GetPaymentLink,
+            GetNafathLink:GetNafathLink,
+            ProcessNafathLink:ProcessNafathLink
         }
     }
 }

@@ -15,12 +15,25 @@ import Icon from "../../components/Icons";
 import {useSelector} from "react-redux";
 import {UpgradeMessage} from "../upgrade.message";
 import TransListCard from '../../components/TranslistCard'
+
 type Props = {};
 export const Dashboard = (props: Props) => {
     const {UserDetails} = useSelector(state => state);
     const yAnimatedValue = React.useRef(new Animated.Value(0)).current;
     const _deviceHeight = React.useRef(Dimensions.get('window').width).current;
     const [showUpgrade, setShowUpgrade] = React.useState(false);
+    const [showSuccessAnimation, setShowSuccessAnimation] = React.useState(false);
+
+
+    React.useEffect(() => {
+        console.log('props.route', props.route);
+        if (props.route.params && props.route.params.isUpdateTier === true) {
+            setShowSuccessAnimation(true);
+            setTimeout(() => {
+                setShowSuccessAnimation(false);
+            }, 2000);
+        }
+    }, [props.route]);
     /**
      * Will be used on android only
      * @type {unknown}
@@ -63,7 +76,7 @@ export const Dashboard = (props: Props) => {
         transform: [{
             translateX: yAnimatedValue.interpolate({
                 inputRange: [0, 50],
-                outputRange: [0, 30],
+                outputRange: [0, Platform.OS === 'ios' ? 0 : 30],
                 extrapolate: 'clamp'
             })
         }, {
@@ -109,7 +122,7 @@ export const Dashboard = (props: Props) => {
         <>
             <Animated.View style={[style.mainContainer, mainHeaderAnimation]}>
                 <AppHeader headerText={''}
-                           leftIcon={{icon: Platform.OS === 'ios'? null: 'side-menu', action: menuToggle}}
+                           leftIcon={{icon: Platform.OS === 'ios' ? null : 'side-menu', action: menuToggle}}
                            animateValue={yAnimatedValue}
                            rightIcon={[{icon: 'Chat', action: menuToggle}, {
                                icon: 'Notifications',
@@ -128,8 +141,8 @@ export const Dashboard = (props: Props) => {
             </View>
             <View style={{height: "100%"}}>
                 <ScrollView scrollEnabled={true} showsVerticalScrollIndicator={false}
-                            onScroll={Animated.event([{nativeEvent: {contentOffset: {y: yAnimatedValue}}}], {listener: ({nativeEvent}) => console.log(nativeEvent)})}
-                            scrollEventThrottle={16} contentContainerStyle={{paddingBottom:100}}
+                            onScroll={Animated.event([{nativeEvent: {contentOffset: {y: yAnimatedValue}}}])}
+                            scrollEventThrottle={16} contentContainerStyle={{paddingBottom: 100}}
                             style={{marginTop: -20, paddingTop: 210, backgroundColor: AppStyles.header_bg_color_1}}>
                     <Loyalty/>
                     <View style={style.lastContainer}>
@@ -160,22 +173,33 @@ export const Dashboard = (props: Props) => {
                             text_1: 'Discover',
                             text_2: 'Get More'
                         }]}/>
-                                                    <View style={[style.pagePadding]}>
-                        <Savings/>
-                            </View>
-                        <View style={[style.pagePadding,{marginTop:10,marginBottom:100}]}>
-                        <TransListCard firstRow={{leftValue:'issue new card',rightValue:'2020-10-06'}} secRow={{leftLabel:'Transactions',leftValue:'Destination',rightValue:'-800 SAR'}}/>
-                        <TransListCard firstRow={{leftValue:'WU transfer',rightValue:'2020-10-05'}} secRow={{leftLabel:'Transactions',leftValue:'Destination',rightValue:'-300 SAR'}}/>
-                            </View>
+                        <View style={[style.pagePadding]}>
+                            <Savings/>
+                        </View>
+                        <View style={[style.pagePadding, {marginTop: 10, marginBottom: 100}]}>
+                            <TransListCard firstRow={{leftValue: 'issue new card', rightValue: '2020-10-06'}} secRow={{
+                                leftLabel: 'Transactions',
+                                leftValue: 'Destination',
+                                rightValue: '-800 SAR'
+                            }}/>
+                            <TransListCard firstRow={{leftValue: 'WU transfer', rightValue: '2020-10-05'}} secRow={{
+                                leftLabel: 'Transactions',
+                                leftValue: 'Destination',
+                                rightValue: '-300 SAR'
+                            }}/>
+                        </View>
                     </View>
                 </ScrollView>
             </View>
             <Modal visible={showUpgrade} animationType={'slide'}>
                 <UpgradeMessage close={closeUpgrade}/>
             </Modal>
-            {/* <View style={{position:'absolute', top:0,width:_deviceHeight, height:500,zIndex:100}}>
-               <Icon name={'Animation_Success'}/>
-            </View> */}
+            {
+                showSuccessAnimation &&
+                <View style={{position: 'absolute', top: 0, width: _deviceHeight, height: 200, zIndex: 100}}>
+                    <Icon name={'Animation_Success'}/>
+                </View>
+            }
         </>
 
     );

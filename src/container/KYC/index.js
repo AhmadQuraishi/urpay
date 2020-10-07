@@ -27,6 +27,11 @@ const KYC = (props) => {
         profession: false,
     });
 
+    React.useEffect(() => {
+        const {params} = props.route;
+        console.log(params);
+    }, []);
+
     const handleChange = React.useCallback(
         (type: string, value) => {
             switch (type) {
@@ -52,13 +57,14 @@ const KYC = (props) => {
     //         setForm({...Form,[name]:value})
     //  }
 
-    const onSubmit = (val) => {
+    const onSubmit = React.useCallback((val) => {
         setSubmitting(true);
+        props.navigation.navigate('dashboard',{isUpdateTier:true});
         setTimeout(() => {
             console.log(val);
-        }, 1000);
+        }, 3000);
         setSubmitting(false);
-    };
+    }, []);
 
     const validateFormField = React.useCallback(
         (name: string) => {
@@ -78,7 +84,11 @@ const KYC = (props) => {
             <AppHeader
                 headerText={'KYC'}
                 rightIcon={[
-                    {icon: 'Cancel', type: 'text', action: () => {props.navigation.navigate('dashboard')}},
+                    {
+                        icon: 'Cancel', type: 'text', action: () => {
+                            props.navigation.navigate('dashboard')
+                        }
+                    },
                 ]}
             />
             <ScrollView
@@ -123,10 +133,10 @@ const KYC = (props) => {
                 <DropDown
                     options={[
                         {id: 1, value: 'Salary'},
-            {id: 2, value: 'Savings'},
-            {id: 3, value: 'Government payments'},
-            {id: 4, value: 'Inheritance'},
-            {id: 5, value: 'Other'},
+                        {id: 2, value: 'Savings'},
+                        {id: 3, value: 'Government payments'},
+                        {id: 4, value: 'Inheritance'},
+                        {id: 5, value: 'Other'},
                     ]}
                     name={'sourceOfIncome'}
                     label={'Source of Income'}

@@ -115,14 +115,16 @@ class OTP_Container extends React.Component<Props, State> {
                     const response = await API.API_Calls.TierManage(null, this.props.UserDetails.poiNumber, params.expiry, this.props.UserDetails.walletNumber, params.userData);
                     const walletDts = await API.API_Calls.GetWalletDts(this.props.UserDetails.mobile, null, 'full');
                     this.props.SetUserDetails(walletDts);
-                    this.props.navigation.navigate('Dashboard');
-                    return;
-                }
-                setTimeout(() => {
-                    this.props.ClearToast();
-                    navigation.navigate('Passcode', route.params);
                     this.setState({submitting: false});
-                }, 2000);
+                    this.props.navigation.navigate('KYC');
+                    return;
+                }else {
+                    setTimeout(() => {
+                        this.props.ClearToast();
+                        navigation.navigate('Passcode', route.params);
+                        this.setState({submitting: false});
+                    }, 2000);
+                }
             }
         } catch (e) {
             console.log(e);

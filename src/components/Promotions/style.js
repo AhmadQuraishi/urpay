@@ -27,7 +27,7 @@ const style = StyleSheet.create({
         height: '100%',
         padding:20,
         justifyContent:'center',
-        alignItems:'center'
+        //alignItems:'center'
     },
     text_1: {
         color: AppStyles.font_white,
@@ -36,9 +36,10 @@ const style = StyleSheet.create({
     },
     text_2: {
         color: AppStyles.font_white,
-        fontSize: Util.FontSize(13),
+        fontSize: Util.FontSize(10),
         fontWeight:"700",
-        marginTop: 5
+        marginTop: 5,
+        width:200,
     }
 });
 

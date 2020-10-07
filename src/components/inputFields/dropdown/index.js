@@ -162,7 +162,8 @@ const DropDown = (props: DropDownProps) => {
                   icon="cancel"
                   action={() => setModalToggle(false)}
                   color="dark"
-                  size={25}></RoundButton>
+                  size={25}
+                  iconSize={10}></RoundButton>
               </View>
               <Title text={optionHeaderText} style={style.modalHeaderText} />
               <View></View>

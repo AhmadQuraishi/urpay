@@ -123,10 +123,10 @@ const KYC = (props) => {
                 <DropDown
                     options={[
                         {id: 1, value: 'Salary'},
-                        {id: 2, value: 'a'},
-                        {id: 3, value: 'b'},
-                        {id: 4, value: 'c'},
-                        {id: 5, value: 'd'},
+            {id: 2, value: 'Savings'},
+            {id: 3, value: 'Government payments'},
+            {id: 4, value: 'Inheritance'},
+            {id: 5, value: 'Other'},
                     ]}
                     name={'sourceOfIncome'}
                     label={'Source of Income'}

@@ -9,7 +9,7 @@ import {Util} from '../../util'
 import KYC from '../KYC'
 import {AppHeader} from "../../components/AppHeader";
 import {useDispatch} from "react-redux";
-
+import Profile from '../profile'
 
 export const MoreNav = (props) => {
     const {navigation} = props

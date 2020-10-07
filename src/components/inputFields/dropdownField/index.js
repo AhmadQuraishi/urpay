@@ -116,7 +116,8 @@ const Dropdown = (props) => {
                                         icon="Cancel"
                                         action={Cancel}
                                         color="dark"
-                                        size={25}/>
+                                        size={25}
+                                        iconSize={10}/>
                                 </View>
                             </View>
                             <FlatList

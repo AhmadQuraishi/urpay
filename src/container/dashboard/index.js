@@ -1,9 +1,8 @@
 // @flow
 import * as React from 'react';
-import {View, ScrollView, Animated, PanResponder, Dimensions, Modal, Platform} from "react-native";
+import {View, ScrollView, Animated, Text, Dimensions, Modal, Platform} from "react-native";
 import style from './style';
 import {AppHeader} from "../../components/AppHeader";
-import Text from "../../components/Text";
 import {Balance} from "./balance";
 import {Loyalty} from "./loyalty";
 import {DashboardActionCard} from "../../components/dashboardActionCard";
@@ -164,6 +163,7 @@ export const Dashboard = (props: Props) => {
                         <Savings/>
                             </View>
                         <View style={[style.pagePadding,{marginTop:10,marginBottom:100}]}>
+                            <Text style={{marginLeft:10,paddingVertical:5}}>Transaction History</Text>
                         <TransListCard firstRow={{leftValue:'issue new card',rightValue:'2020-10-06'}} secRow={{leftLabel:'Transactions',leftValue:'Destination',rightValue:'-800 SAR'}}/>
                         <TransListCard firstRow={{leftValue:'WU transfer',rightValue:'2020-10-05'}} secRow={{leftLabel:'Transactions',leftValue:'Destination',rightValue:'-300 SAR'}}/>
                             </View>

@@ -41,7 +41,7 @@ const Profile = (props) => {
         {
             label: 'Personal Information',
             icon: 'Profile',
-            action: () => console.log('clicked'),
+            action: ()=>navigation.navigate('KYC'),
         },
         {
             label: 'My Preferences',

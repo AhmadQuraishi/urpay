@@ -14,7 +14,7 @@ import {Promotions} from "../../components/Promotions";
 import Icon from "../../components/Icons";
 import {useSelector} from "react-redux";
 import {UpgradeMessage} from "../upgrade.message";
-
+import TransListCard from '../../components/TranslistCard'
 type Props = {};
 export const Dashboard = (props: Props) => {
     const {UserDetails} = useSelector(state => state);
@@ -162,13 +162,16 @@ export const Dashboard = (props: Props) => {
                             text_2: 'Get More'
                         }]}/>
                         <View style={style.pagePadding}>
+                        <TransListCard  firstRow={{leftValue:'leena',rightValue:'nahabi'}} secRow={{leftLabel:'Transactions',leftValue:'123',rightValue:'-200 SAR'}}/>
+                         
                             <Savings/>
                             <Savings/>
+                            {/* <Savings/>
                             <Savings/>
-                            <Savings/>
-                            <Savings/>
-                        </View>
-
+                            <Savings/> */}
+                         {/* <TransListCard/>
+                            <TransListCard/> */}
+                            </View>
                     </View>
                 </ScrollView>
             </View>

@@ -49,3 +49,27 @@ export const CheckIfUserAvailable = (userId: string): Promise<GetWalletDtsType> 
         return Promise.reject(e);
     })
 }
+
+
+export const GetPaymentLink = (encryptedData: string): Promise<GetWalletDtsType> => {
+
+    const data = [{
+        "id": "QZtIfHtn233I17a",
+        "trandata": encryptedData,
+        "responseURL": "http://34.254.168.73:17080/PGW/Success",
+        "errorURL": "http://34.254.168.73:17080/PGW/Fail"
+    }]
+    const request = axios.post(`${API.AlRajhi_PAYMENT_URL}`, data);
+    return request.then(({data}) => {
+        const response = data[0];
+        if(response.status === "1"){
+            const [paymentId,...url] = response.result.split(":");
+            return Promise.resolve(`${url.join(":")}?PaymentID=${paymentId}`);
+        }else{
+            return Promise.reject('error');
+        }
+    }, (e) => {
+        console.log(e);
+        return Promise.reject(e);
+    })
+}

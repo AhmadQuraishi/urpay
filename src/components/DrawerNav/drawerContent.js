@@ -14,8 +14,10 @@ import {AppStyles} from '../../App.style';
 import App from '../../../App';
 import {Util} from "../../util";
 import {hasNotch} from "react-native-device-info";
+import {useDispatch} from "react-redux";
 
 export const DrawerContent = (props) => {
+    const dispatch = useDispatch();
     const {navigation} = props;
     const getActiveRouteState = function (routes, index, name) {
         return routes[index].name.toLowerCase().indexOf(name.toLowerCase()) >= 0;
@@ -66,7 +68,7 @@ export const DrawerContent = (props) => {
                 {botttomDrawerFunction(navigation).map((item, index) => {
                     return (
                         <TouchableOpacity
-                            onPress={item.setFunction}
+                            onPress={item.setFunction.bind(this,dispatch)}
                             style={style.mainTitleWrapper}>
                             <View style={style.iconAndLabel}>
                                 <Icon

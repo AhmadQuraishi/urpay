@@ -91,6 +91,12 @@ import Next from '../../assets/icons/next.svg'
 import More from '../../assets/icons/more.svg'
 import Cancel from '../../assets/icons/cancel.svg'
 import DownArrow from '../../assets/icons/down-arrow'
+
+import Alrjahi from '../../assets/icons/Scroll Group 2.svg';
+import ApplePay from '../../assets/icons/Apple-Pay-01.svg';
+
+
+
 type Props = {
     name: string,
     width: number,
@@ -323,6 +329,18 @@ function Icon(props: Props) {
             return <MyQR width={width} height={height} fill={fill} style={style}/>;
         case 'ScanQR':
             return <ScanQR width={width} height={height} fill={fill} style={style}/>;
+        case 'Alrajhi':
+            return <Alrjahi width={width} height={height} fill={fill} style={style}/>;
+        case 'ApplePay':
+            return <ApplePay width={width} height={height} fill={fill} style={style}/>;
+        case 'Cancel':
+            return <Cancel width={width} height={height} fill={fill} style={style}/>;
+        case 'DownArrow':
+            return <DownArrow width={width} height={height} fill={fill} style={style}/>;
+        case 'Next':
+            return <Next width={width} height={height} fill={fill} style={style}/>;
+        case 'More':
+            return <More width={width} height={height} fill={fill} style={style}/>;
         case 'Animation_Profile':
             return (
                 <LottieView source={require('../../assets/icons/9993-name-proile-icon-animation-stroke.json')}  autoPlay
@@ -346,14 +364,11 @@ function Icon(props: Props) {
             return (
                 <LottieView source={require('../../assets/icons/24841-bell-notification.json')} speed={0.5} autoPlay loop
                             style={style}/>)
-        case 'Cancel':
-            return <Cancel width={width} height={height} fill={fill} style={style}/>;
-        case 'DownArrow':
-            return <DownArrow width={width} height={height} fill={fill} style={style}/>;
-        case 'Next':
-            return <Next width={width} height={height} fill={fill} style={style}/>;
-        case 'More':
-            return <More width={width} height={height} fill={fill} style={style}/>;
+        case 'Animation_Payment_Success':
+            return (
+                <LottieView source={require('../../assets/icons/18923-payment-success.json')} autoPlay loop={false}
+                            style={style}/>)
+
         default:
             return null;
     }

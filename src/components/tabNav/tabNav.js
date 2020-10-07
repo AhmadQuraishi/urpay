@@ -6,6 +6,7 @@ import style from './style.scss'
 import Icon from '../Icons'
 import RText from '../Typogrphy/RText'
 import {Util} from '../../util'
+import {hasNotch} from "react-native-device-info";
 const TabNavigationContent = ({state, descriptors, navigation,...props}) => {
 
     const onMorePressed = React.useCallback(() => {
@@ -13,9 +14,8 @@ const TabNavigationContent = ({state, descriptors, navigation,...props}) => {
     }, []);
 
     const showingNav = _.filter(state.routes, x => (x.visible === true));
-    console.log('show: ', showingNav, state.routes, props);
     return (
-        <View style={[style.tabContainer,styles.shadow]}>
+        <View style={[style.tabContainer,styles.shadow,{height:hasNotch()?80:60}]}>
             {state.routes.map((route, index) => {
                 const {options} = descriptors[route.key];
                 const label =

@@ -12,12 +12,12 @@ const config = [
     {
         header: 'My Alrajhi Account',
         description: 'Add Money to your wallet via your Alrajhi Account',
-        icons: ['Back']
+        icons: ['Alrajhi']
     },
     {
         header: 'Apple Pay',
         description: 'Add Money to your wallet via Apple Pay',
-        icons: ['Back']
+        icons: ['ApplePay']
     },
     {
         header: 'Debit / Credit Card',
@@ -54,7 +54,7 @@ export const TopupList: * = (props: Props): * => {
                                         {
                                             card.icons.map((icon, index) => {
                                                 return (
-                                                    <Icon key={index} name={icon} width={15} height={15}
+                                                    <Icon key={index} name={icon} width={30} height={30}
                                                           fill={'black'}/>
                                                 )
                                             })

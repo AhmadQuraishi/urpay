@@ -63,7 +63,7 @@ const MainRoutes = (props) => {
         return (
             <NavigationContainer>
                 {
-                    LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? navigationType('drawer') :
+                    LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? navigationType('dynamic') :
                         <PublicNavigation initialRouteName={initialRoute(LoginStatus)}/>
                 }
             </NavigationContainer>

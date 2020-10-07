@@ -196,9 +196,81 @@ export const TierManage = (userId: string, POINum, expiryDate, walletNum, userDe
     return request.then(({data: {APWalletTierMngRs}, headers: {authorization}}) => {
         const validationResult = API._ValidateResponse(APWalletTierMngRs);
         if (validationResult !== null) return Promise.reject(validationResult);
-        AsyncStorage.setItem('name',userDetails.firstEnglishName);
-        AsyncStorage.setItem('name_ar',userDetails.firstArabicName);
+        AsyncStorage.setItem('name', userDetails.firstEnglishName);
+        AsyncStorage.setItem('name_ar', userDetails.firstArabicName);
         return Promise.resolve(APWalletTierMngRs);
+    }, (e) => {
+        console.log(e);
+        if (e.response && e.response.status === 500) {
+            return Promise.reject(INTERNET_CONNECTION_FAILED)
+        } else {
+            return Promise.reject(GENERAL_ISSUE_CUSTOM);
+        }
+    })
+};
+
+
+export const CreatePayment = (amount: string, walletNum: string): * => {
+    const FUNCTION_URL = '/APCardPmt';
+
+
+    const requestData = {
+        APCardPmtRq: {
+            Body: {
+                WalletNum: walletNum.toString(),
+                TrnAmt: amount.toString(),
+                FeeAmt: "",
+                VATAmt: "",
+            },
+            MsgRqHdr: API._GenerateAPIHeader({functionID: "79500900"})
+        }
+    };
+
+
+    const request = axios.post(`${API.API_URL_SIT}${FUNCTION_URL}`, requestData);
+    return request.then(({data: {APCardPmtRs}, headers: {authorization}}) => {
+        const validationResult = API._ValidateResponse(APCardPmtRs);
+        if (validationResult !== null) return Promise.reject(validationResult);
+        const responseData = {
+            txnNum: APCardPmtRs.Body.MADATrnRefNum,
+        };
+        return Promise.resolve(responseData);
+    }, (e) => {
+        console.log(e);
+        if (e.response && e.response.status === 500) {
+            return Promise.reject(INTERNET_CONNECTION_FAILED)
+        } else {
+            return Promise.reject(GENERAL_ISSUE_CUSTOM);
+        }
+    })
+};
+
+export const CheckPaymentStatus = (walletNum: string, txn: string): * => {
+    const FUNCTION_URL = '/APCardPmtStatus';
+
+
+    const requestData = {
+        APCardPmtStatusRq: {
+            Body: {
+                WalletNum: walletNum.toString(),
+                MADATrnRefNum: txn.toString()
+            },
+            MsgRqHdr: API._GenerateAPIHeader({functionID: "79010500",WalletNum:walletNum})
+        }
+    };
+
+
+    const request = axios.post(`${API.API_URL_SIT}${FUNCTION_URL}`, requestData);
+    return request.then(({data: {APCardPmtStatusRs}, headers: {authorization}}) => {
+        console.log(APCardPmtStatusRs);
+        const validationResult = API._ValidateResponse(APCardPmtStatusRs);
+        if (validationResult !== null) return Promise.reject(validationResult);
+        const responseData = {
+            txnNum: APCardPmtStatusRs.Body.TrnId,
+            amt: APCardPmtStatusRs.Body.TotalTrnAmt,
+            statusDesc: APCardPmtStatusRs.Body.TrnStatusDesc,
+        };
+        return Promise.resolve(responseData);
     }, (e) => {
         console.log(e);
         if (e.response && e.response.status === 500) {

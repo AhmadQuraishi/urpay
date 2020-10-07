@@ -43,6 +43,25 @@ const style = StyleSheet.create({
         padding:20,
         width:'100%',
         height:'100%',
+    },
+    limitMessage:{
+        marginTop:10,
+        color:AppStyles.font_light,
+        textAlign:'center',
+        fontSize:Util.FontSize(9),
+        fontWeight:"300",
+        marginBottom:5
+    },
+    limitAmount:{
+        textAlign: 'center',
+        color:AppStyles.font_dark,
+        fontWeight:"500",
+        fontSize: Util.FontSize(10)
+    },
+    submitButt:{
+        marginTop:50,
+        alignSelf:'center',
+        width:'100%',
     }
 });
 export default style;

@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, ScrollView, Animated, PanResponder, Dimensions, Modal} from "react-native";
+import {View, ScrollView, Animated, PanResponder, Dimensions, Modal, Platform} from "react-native";
 import style from './style';
 import {AppHeader} from "../../components/AppHeader";
 import Text from "../../components/Text";
@@ -41,9 +41,9 @@ export const Dashboard = (props: Props) => {
 
     const topupPressed = React.useCallback((upgrade: boolean) => {
         console.log('Us: ', UserDetails);
-        if (UserDetails.walletTier === 'B') {
-                props.navigation.push('TopupList');
-        }else{
+        if (UserDetails.walletTier === 'G') {
+            props.navigation.push('TopupList');
+        } else {
             setShowUpgrade(true);
         }
     }, [UserDetails]);
@@ -109,7 +109,8 @@ export const Dashboard = (props: Props) => {
     return (
         <>
             <Animated.View style={[style.mainContainer, mainHeaderAnimation]}>
-                <AppHeader headerText={''} leftIcon={{icon: 'side-menu', action: menuToggle}}
+                <AppHeader headerText={''}
+                           leftIcon={{icon: Platform.OS === 'ios'? null: 'side-menu', action: menuToggle}}
                            animateValue={yAnimatedValue}
                            rightIcon={[{icon: 'Chat', action: menuToggle}, {
                                icon: 'Notifications',

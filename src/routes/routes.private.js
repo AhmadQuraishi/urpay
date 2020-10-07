@@ -11,6 +11,7 @@ import Profile from "../container/profile";
 import {TopupList} from "../container/topup.list";
 import {CreditCard} from "../container/topup.creditcard";
 import {MoreTabNav} from '../container/moreNav/index'
+import {TopupSuccess} from "../container/topup.success";
 
 
 const Tabs = createBottomTabNavigator();
@@ -30,6 +31,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'Profile'} component={Profile}/>
             <StackNavigation.Screen name={'TopupList'} component={TopupList}/>
             <StackNavigation.Screen name={'Creditcard'} component={CreditCard}/>
+            <StackNavigation.Screen name={'CreditcardSuccess'} component={TopupSuccess}/>
         </StackNavigation.Navigator>
     );
 };

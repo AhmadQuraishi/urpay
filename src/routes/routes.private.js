@@ -12,6 +12,7 @@ import {TopupList} from "../container/topup.list";
 import {CreditCard} from "../container/topup.creditcard";
 import {MoreTabNav} from '../container/moreNav/index'
 import {TopupSuccess} from "../container/topup.success";
+import KYC from "../container/KYC";
 
 
 const Tabs = createBottomTabNavigator();
@@ -32,6 +33,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'TopupList'} component={TopupList}/>
             <StackNavigation.Screen name={'Creditcard'} component={CreditCard}/>
             <StackNavigation.Screen name={'CreditcardSuccess'} component={TopupSuccess}/>
+            <StackNavigation.Screen name={'KYC'} component={KYC}/>
         </StackNavigation.Navigator>
     );
 };

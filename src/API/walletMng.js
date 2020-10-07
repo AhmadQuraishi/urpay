@@ -3,7 +3,7 @@ import axios from "axios";
 import {GENERAL_ISSUE_CUSTOM, INTERNET_CONNECTION_FAILED} from "./_errorCodes";
 import type {Login_API_Type} from "./authentication";
 import {Util} from "../util";
-import * as AsyncStorage from "react-native/Libraries/Storage/AsyncStorage";
+import AsyncStorage from "@react-native-community/async-storage";
 
 const WalletMng = (): void => {
 
@@ -246,11 +246,11 @@ export const CreatePayment = (amount: string, walletNum: string): * => {
 };
 
 export const CheckPaymentStatus = (walletNum: string, txn: string): * => {
-    const FUNCTION_URL = '/APCardPmtStatus';
+    const FUNCTION_URL = '/APCardPmtStatusInq';
 
 
     const requestData = {
-        APCardPmtStatusRq: {
+        APCardPmtStatusInqRq: {
             Body: {
                 WalletNum: walletNum.toString(),
                 MADATrnRefNum: txn.toString()
@@ -261,14 +261,14 @@ export const CheckPaymentStatus = (walletNum: string, txn: string): * => {
 
 
     const request = axios.post(`${API.API_URL_SIT}${FUNCTION_URL}`, requestData);
-    return request.then(({data: {APCardPmtStatusRs}, headers: {authorization}}) => {
-        console.log(APCardPmtStatusRs);
-        const validationResult = API._ValidateResponse(APCardPmtStatusRs);
+    return request.then(({data: {APCardPmtStatusInqRs}, headers: {authorization}}) => {
+        console.log(APCardPmtStatusInqRs);
+        const validationResult = API._ValidateResponse(APCardPmtStatusInqRs);
         if (validationResult !== null) return Promise.reject(validationResult);
         const responseData = {
-            txnNum: APCardPmtStatusRs.Body.TrnId,
-            amt: APCardPmtStatusRs.Body.TotalTrnAmt,
-            statusDesc: APCardPmtStatusRs.Body.TrnStatusDesc,
+            txnNum: APCardPmtStatusInqRs.Body.TrnId,
+            amt: APCardPmtStatusInqRs.Body.TotalTrnAmt,
+            statusDesc: APCardPmtStatusInqRs.Body.TrnStatusDesc,
         };
         return Promise.resolve(responseData);
     }, (e) => {

@@ -368,6 +368,18 @@ function Icon(props: Props) {
             return (
                 <LottieView source={require('../../assets/icons/18923-payment-success.json')} autoPlay loop={false}
                             style={style}/>)
+        case 'Animation_Splashscreen':
+            return (
+                <LottieView source={require('../../assets/icons/434-gradient-animated-background.json')} autoPlay loop={true}
+                            style={style}/>)
+        case 'Animation_Rajhi_Search':
+            return (
+                <LottieView source={require('../../assets/icons/search-file-updated-colors.json')} autoPlay loop={true}
+                            style={style}/>)
+        case 'Animation_Success':
+            return (
+                <LottieView source={require('../../assets/icons/30112-level-complete-confetti-effect.json')} autoPlay loop={true}
+                            style={style}/>)
 
         default:
             return null;

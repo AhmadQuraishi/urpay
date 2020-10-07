@@ -14,6 +14,7 @@ import StandardButton from "../../components/buttons/Button";
 import {MicroSite} from "./microsite";
 import {SetToast} from "../../redux.actions/setToast";
 import ErrorMessage from "../../API/_errorsMessages";
+import SetUserDetails from "../../redux.actions/setUserDetails";
 
 
 type Props = {};
@@ -33,6 +34,8 @@ export const CreditCard = (props: Props) => {
     const cancelPayment = React.useCallback(() => {
         setWebURL(null);
     }, []);
+
+
     const onInputChange = React.useCallback((name, value) => {
         console.log(value);
         if (value) {
@@ -44,18 +47,20 @@ export const CreditCard = (props: Props) => {
 
 
     const finishedAction = React.useCallback(async (status: 'success' | 'failed' | 'timeout') => {
-        console.log('Caled; ',status);
+        console.log('Caled; ', status);
         try {
-            switch (status){
+            switch (status) {
                 case 'success':
-                    // const status = await API.API_Calls.Payments.CheckPaymentStatus(UserDetails.walletNumber, txnNumber.current);
                     setWebURL(null);
-                    props.navigation.navigate('CreditcardSuccess');
+                    const res = await API.API_Calls.Payments.CheckPaymentStatus(UserDetails.walletNumber, txnNumber.current);
+                    const walletDts = await API.API_Calls.GetWalletDts(UserDetails.mobile, null, 'full');
+                    dispatch(SetUserDetails(walletDts));
+                    props.navigation.navigate('CreditcardSuccess',{amount:amt});
                     break;
                 case 'failed':
                     break;
                 case "timeout":
-                    dispatch(SetToast("Session timeout",'warning'));
+                    dispatch(SetToast("Session timeout", 'warning'));
                     break;
                 default:
                     console.log('Error');
@@ -63,7 +68,7 @@ export const CreditCard = (props: Props) => {
         } catch (e) {
             console.log(e);
             setWebURL(null);
-            dispatch(SetToast(ErrorMessage(e),'danger'));
+            dispatch(SetToast(ErrorMessage(e), 'danger'));
         }
     }, []);
 
@@ -84,7 +89,7 @@ export const CreditCard = (props: Props) => {
             setSubmitting(false);
             console.log(e);
         }
-    }, []);
+    }, [amt]);
     return (
         <>
             <AppHeader headerText={'Credit Card'} leftIcon={{

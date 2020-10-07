@@ -1,0 +1,17 @@
+// @flow
+import * as React from 'react';
+import {View, Dimensions, Image} from 'react-native';
+import Icon from "../Icons";
+
+
+type Props = {};
+export const Splashscreen = (props: Props) => {
+    const {height, width} = Dimensions.get('window');
+    return (
+        <View style={{justifyContent: 'center', height: height, width: width}}>
+            <Icon name={'Animation_Splashscreen'} style={{height: height, width: width}}/>
+            <Image source={require('../../assets/img/logo.png')}
+                   style={{width: 200, height: 200, alignSelf: 'center', position: 'absolute'}} resizeMode={'contain'}/>
+        </View>
+    );
+};

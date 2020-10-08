@@ -386,7 +386,7 @@ function Icon(props: Props) {
                             style={style}/>)
         case 'Animation_Success':
             return (
-                <LottieView source={require('../../assets/icons/34524-confetti.json')} speed={0.8} autoPlay loop={false}
+                <LottieView source={require('../../assets/icons/last_success.json')} speed={0.8} autoPlay loop={false}
                             style={style}/>)
 
         default:

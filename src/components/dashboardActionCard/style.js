@@ -2,26 +2,22 @@ import {StyleSheet, Dimensions} from 'react-native';
 import {Util} from "../../util";
 import {AppStyles} from "../../App.style";
 
-const _deviceWidth = Dimensions.get('window').width;
-const _cardWidth = (_deviceWidth / 3) - 20;
 const style = StyleSheet.create({
     mainContainer: {
-        backgroundColor: '#fff',
         justifyContent: 'flex-end',
         alignItems: 'center',
-        width: _cardWidth,
-        height: _cardWidth - 10,
         borderRadius: 8,
         shadowColor: AppStyles.shadow_color_1,
-        shadowOffset: {width: 2, height: 2 },
-        shadowOpacity:0.1,
-        shadowRadius:5,
-        elevation:5
+        shadowOffset: {width: 2, height: 2},
+        shadowOpacity: 0.1,
+        shadowRadius: 5,
+        elevation: 5
     },
     label: {
-        fontSize: Util.FontSize(9),
+        fontSize: AppStyles.isYouth ? Util.FontSize(12) : Util.FontSize(9),
+        fontWeight:AppStyles.isYouth?"600":"400",
         color: AppStyles.font_light,
-        textAlign:'center'
+        textAlign: 'center'
     }
 
 })

@@ -54,7 +54,7 @@ export const AppHeader = (props: Props): any => {
     } else {
         return (
             <>
-                <StatusBar barStyle={'light-content'}/>
+                <StatusBar barStyle={'light-content'} backgroundColor={`rgba(${Util.HexToRgb(AppStyles.header_bg_color_1)},0.8)`}/>
                 <View
                     style={[style.mainContainerNoChildren, {
                         paddingLeft: AppStyles.page_padding,

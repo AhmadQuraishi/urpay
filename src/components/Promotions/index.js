@@ -11,12 +11,12 @@ export const Promotions = (props: Props) => {
 
     return (
         <View style={style.mainContainer}>
-            <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}>
+            <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} nestedScrollEnabled={true}>
                 {
-                    props.promotions.map((prom, index) => {
+                    props.promotions.reverse().map((prom, index) => {
                         return (
                             <View style={style.insideContainer} key={index}>
-                                <Image source={{uri: prom.img}} style={style.img}/>
+                                <Image source={{uri: prom.img}} style={style.img} resizeMode={"cover"}/>
                                 <View style={style.textContainer}>
                                     <Text style={style.text_1} numberOfLines={1}>{prom.text_1}</Text>
                                     <Text style={style.text_2} >{prom.text_2}</Text>

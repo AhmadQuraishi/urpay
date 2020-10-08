@@ -6,6 +6,7 @@ import {color} from "react-native-reanimated";
 
 
 class AppStyles {
+    isYouth: boolean = false;
     //=============== colors ===============
     color_primary: string;
     color_secondary: string;
@@ -22,6 +23,7 @@ class AppStyles {
 
     bg_color_1: string = '#f3f7fd';
     bg_color_2: string = '#2d4396';
+    youth_bg_color:string = '#d6fffb';
 
     border_light: string = '#6d7691';
     border_dark: string;
@@ -33,10 +35,10 @@ class AppStyles {
     icon_color_2: string = '#2d4396';
     icon_color_3: string = '#6d7691'
 
-    card_bg_color:string= '#fff';
+    card_bg_color: string = '#fff';
 
-    shadow_color_1:string='#000';
-    shadow_color_2:string='#2d4396';
+    shadow_color_1: string = '#000';
+    shadow_color_2: string = '#2d4396';
 
     //============= fonts ================
 
@@ -48,10 +50,10 @@ class AppStyles {
     //============= inputField ================
 
     inputField_color_1: string = '#9f9f9f';
-    inputField_color_2 : string = '#1838B6'
+    inputField_color_2: string = '#1838B6'
     inputField_success: string = '#00b894';
     inputField_warning: string = '#fe5f5f';
-    inputField_selected_border:string = '#1838B6';
+    inputField_selected_border: string = '#1838B6';
     //=========== buttons ===============
     button_primary: string = '#2d4396';
     button_secondary: string = '#3cccf1';
@@ -64,7 +66,7 @@ class AppStyles {
     disabled_opacity: number = 0.5;
     header_height = 60;
     page_padding = 15;
-    card_border_radius= 10;
+    card_border_radius = 10;
 
     constructor(colors: Object) {
 
@@ -84,8 +86,9 @@ class AppStyles {
         this.color_9 = colors['color_9'];
         this.color_10 = colors['color_10'];
 
-        this.bg_color_1 = color['bg_color_1'];
-        this.bg_color_2 = color['bg_color_2'];
+
+        this.bg_color_1 = colors['bg_color_1'];
+        this.bg_color_2 = colors['bg_color_2'];
 
         this.border_dark = colors['border_dark'];
         this.border_light = colors['border_light'];
@@ -100,6 +103,31 @@ class AppStyles {
         this.icon_color_1 = colors['icon_color_1'];
         this.icon_color_2 = colors['icon_color_2'];
 
+        //============= fonts ================
+
+        this.font_light = colors['font_light'];
+        this.font_dark = colors['font_dark'];
+        this.font_colored = colors['font_colored'];
+        this.font_white = colors['font_white'];
+
+        //============= inputField ================
+
+        this.inputField_color_1 = colors['inputField_color_1'];
+        this.inputField_color_2 = colors['inputField_color_2'];
+        this.inputField_success = colors['inputField_success'];
+        this.inputField_warning = colors['inputField_warning'];
+        this.inputField_selected_border = colors['inputField_selected_border'];
+
+        // //=========== buttons ===============
+        this.button_primary = colors['button_primary'];
+        this.button_secondary = colors['button_secondary'];
+        this.button_dark = colors['button_dark'];
+        this.button_white = colors['button_white'];
+        this.button_disabled = colors['button_disabled'];
+        this.button_success = colors['button_success'];
+        this.button_warning = colors['button_warning'];
+
+        this.isYouth = colors['color_9'] !== '#000'
 
     }
 }

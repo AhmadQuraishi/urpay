@@ -46,8 +46,10 @@ class Carousel extends React.Component<Props, State> {
     }
 
     onScrollEnd = (event) => {
-        const currentPosition = parseInt(event.nativeEvent.targetContentOffset.x) / parseInt(this._deviceWidth);
-        this.setState({currentIndex: currentPosition});
+        if(event && event.nativeEvent && event.nativeEvent.targetContentOffset) {
+            const currentPosition = parseInt(event.nativeEvent.targetContentOffset.x) / parseInt(this._deviceWidth);
+            this.setState({currentIndex: currentPosition});
+        }
 
     };
 

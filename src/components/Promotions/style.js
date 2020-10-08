@@ -16,6 +16,7 @@ const style = StyleSheet.create({
         height: "100%",
         width: _width - 30,
         overflow: 'hidden',
+        backgroundColor:AppStyles.card_bg_color,
     },
     img: {
         position: 'absolute',

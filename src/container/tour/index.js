@@ -12,9 +12,9 @@ import {Loader} from "../../components/Loader";
 type Props = {};
 export const Tour = (props: Props) => {
 
-    const getStarted = React.useCallback(()=>{
+    const getStarted = React.useCallback(() => {
         props.navigation.push('Registration');
-    },[]);
+    }, []);
 
     return (
         <>
@@ -22,11 +22,21 @@ export const Tour = (props: Props) => {
                 action={getStarted}
                 data={[{
                     img: require('../../assets/img/make_money.png'),
-                    title: "No Hassle Payment"
-                }, {
-                    img: require('../../assets/img/make_money.png'),
-                    title: "No Hassle Payment"
-                }]}
+                    title: "No Hassle Payment",
+                    subTitle: 'Conveniently make payment for product and services'
+                },
+                    {
+                        img: require('../../assets/img/TourB.png'),
+                        title: "Send money fast",
+                        subTitle: "Transfer money as simple as pulling up your contacts"
+                    },
+                    {
+                        img: require('../../assets/img/TourC.png'),
+                        title: "Best of both worlds",
+                        subTitle: "No compromise on your preferred payment method"
+                    },
+
+                ]}
                 indicatorColor={AppStyles.color_1}/>
         </>
     );

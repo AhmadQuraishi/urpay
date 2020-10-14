@@ -142,9 +142,8 @@ class Carousel extends React.Component<Props, State> {
 
                                         </View>
                                         <View style={style.textContainer}>
-                                            <Text weight={'regular'} style={style.title}>No Hassle Payment</Text>
-                                            <Text style={style.subTitle}>Conveniently make payment for product and
-                                                services</Text>
+                                            <Text weight={'regular'} style={style.title}>{dt.title}</Text>
+                                            <Text style={style.subTitle}>{dt.subTitle}</Text>
                                         </View>
                                     </View>
                                 );

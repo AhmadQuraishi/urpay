@@ -86,10 +86,6 @@ const InputField = (props: InputFieldProps) => {
                 {props.label}
             </Text>
             <View style={{justifyContent: 'center'}} onLayout={() => { }}>
-                {
-                    keyboardType === 'phone-pad' && Platform.OS === 'ios'&&
-                    <Text style={styles().mobileStartCodeText}>05</Text>
-                }
                 <TextInput
                     onChangeText={(text) => HandleText(name, text)}
                     placeholder={placeholder}
@@ -104,10 +100,10 @@ const InputField = (props: InputFieldProps) => {
                     maxLength={maxLength}
                     returnKeyType={returnKeyType}/>
             </View>
-            {/*{*/}
-            {/*        keyboardType === 'phone-pad' && Platform.OS !== 'ios' &&*/}
-            {/*        <Text style={Platform.OS==='ios'?styles().mobileStartCodeText:styles().mobileStartCodeTextAndroid}>05</Text>*/}
-            {/*    }*/}
+            {
+                    keyboardType === 'phone-pad' &&
+                    <Text style={Platform.OS==='ios'?styles().mobileStartCodeText:styles().mobileStartCodeTextAndroid}>05</Text>
+                }
             {
                 validationMessage ?
                     <Text style={[styles().errorMessage]}>

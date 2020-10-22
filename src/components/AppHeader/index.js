@@ -54,7 +54,7 @@ export const AppHeader = (props: Props): any => {
     } else {
         return (
             <>
-                <StatusBar barStyle={'light-content'} backgroundColor={`rgba(${Util.HexToRgb(AppStyles.header_bg_color_1)},0.8)`}/>
+                <StatusBar barStyle={'light-content'} backgroundColor={`rgba(${Util.Functions.HexToRgb(AppStyles.header_bg_color_1)},0.8)`}/>
                 <View
                     style={[style.mainContainerNoChildren, {
                         paddingLeft: AppStyles.page_padding,
@@ -67,7 +67,7 @@ export const AppHeader = (props: Props): any => {
                             </TouchableOpacity>
                             : <View style={{flex: 1}}/>
                     }
-                    <Text style={[headerTextColorSelection(), {fontSize: Util.FontSize(14), flex: 1, textAlign:'center'}]}>
+                    <Text style={[headerTextColorSelection(), {fontSize: Util.Functions.FontSize(14), flex: 1, textAlign:'center'}]}>
                         {props.headerText}
                     </Text>
                     <Animated.View style={{
@@ -118,7 +118,7 @@ AppHeader.defaultProps = {
 
 const styles = StyleSheet.create({
     rightIconText: {
-        fontSize: Util.FontSize(10),
+        fontSize: Util.Functions.FontSize(10),
         color: AppStyles.font_white
     }
 });

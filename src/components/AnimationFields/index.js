@@ -1,25 +1,23 @@
 // @flow
 import * as React from 'react';
-import {Animated, StyleSheet, TextInput} from 'react-native';
+import {Animated, StyleSheet, TextInput, TouchableWithoutFeedback} from 'react-native';
 import {useRef} from "react";
 import style from './style.scss';
+import type {PasscodeInputFieldsType} from "../../util/types";
 
-type Props = {
-    count: number,
-    onSubmit: (values: string)=>void,
-};
+
+
 type State = {
     animationVariables: any,
-    focusedId: number,
-    refs: Array<any>,
-    data: Array<any>,
-
+    passcode: string
 };
-
-class AnimationsFields extends React.Component<Props, State> {
+class AnimationsFields extends React.Component<PasscodeInputFieldsType, State> {
     static defaultProps = {
-        count: 4
+        count: 4,
+        animateOnClear:true
     }
+
+    inputRef = React.createRef();
     animationVariables: Array<Object> = [];
     wrongAnimation = new Animated.Value(0);
     mountAnimation = new Animated.Value(0);
@@ -27,24 +25,21 @@ class AnimationsFields extends React.Component<Props, State> {
     constructor(props) {
         super(props);
         this.state = {
-            focusedId: 0,
-            refs: [],
             animationVariables: [],
-            data: new Array(this.props.count).fill(null)
+            passcode: "",
         }
     }
 
     componentDidMount(): * {
+        //create animations fields variables
         const animationsList = [];
-        const refsList = [];
         for (let x = 0; x < this.props.count; x++) {
             animationsList[x] = new Animated.Value(x === 0 ? 1 : 0);
-            refsList[x] = React.createRef();
         }
 
+        //set animation fields in the state and start mount animation.
         this.setState({
             animationVariables: animationsList,
-            refs: refsList
         }, () => {
             Animated.timing(this.mountAnimation, {toValue: 1, duration: 500, useNativeDriver: false}).start();
         })
@@ -52,60 +47,57 @@ class AnimationsFields extends React.Component<Props, State> {
     }
 
 
-    onInputChange: * = async (index, value): * => {
-        const newData = [...this.state.data];
-        newData[index] = value;
-        if (index + 1 === this.props.count) {
-            this.onSubmit(newData);
-        } else {
-            this.setState({data: newData, focusedId: index + 1}, () => {
-                this.state.refs[index + 1].current.focus();
-            });
-        }
-    };
-
-    onFocus: * = (index: number): * => {
+    /**
+     * called when the user start typing. when the user will type we have to animation all the fields
+     * we will make the current input view bigger and the rest will be smaller
+     * @param value
+     * @returns {Promise<void>}
+     */
+    onInputChange: * = async (value): * => {
         const animationList = []
+        // loop over all fields views and create animation for each one based on the field status(active or not)
         for (let x = 0; x < this.props.count; x++) {
             animationList.push(
                 Animated.timing(this.state.animationVariables[x], {
-                    toValue: x === index ? 1 : 0,
+                    toValue: x === value.length ? 1 : 0,
                     duration: 250,
                     useNativeDriver: true
                 })
             )
         }
-        Animated.parallel(animationList).start();
-    }
-
-    checkDelete: * = (index: number, {nativeEvent}): * => {
-        if (nativeEvent.key === 'Backspace' && index > 0) {
-            const newData = [...this.state.data];
-            newData[index] = null;
-            this.setState({data: newData, focusedId: index - 1}, () => {
-                this.state.refs[index - 1].current.clear();
-                this.state.refs[index - 1].current.focus();
-            });
-        }
-    }
-
-
-    onSubmit = (data) => {
-        this.props.onSubmit(data.join(''));
-    }
-
-    clearFields: * = (withAnimation: boolean) => {
-        for (let x = 0; x < 4; x++) {
-            this.state.refs[x].current.setNativeProps({text: null})
-        }
-        this.setState({
-            data: new Array(this.props.count).fill(null),
-            focusedId: 0
-        }, () => {
-            this.state.refs[0].current.focus();
+        //start the animation in parallel
+        Animated.parallel(animationList).start(() => {
+            this.setState({passcode: value});
+            if (value.length === this.props.count) {
+                this.onSubmit(value);
+            }
         });
+    };
 
-        if (withAnimation) {
+    inputPressed = () => {
+        this.inputRef.current.focus();
+    }
+
+    onSubmit = async (data) => {
+        try {
+            await this.props.onSubmit(data);
+        }catch (e){
+            // will reject the promise in case we need to clear the fields.
+            this.clearFields(true);
+        }
+    }
+
+    clearFields: * = () => {
+        this.setState({passcode: ""});
+        //make first input view active
+        Animated.timing(this.state.animationVariables[0], {
+            toValue: 1,
+            duration: 250,
+            useNativeDriver: true
+        }).start();
+
+        //check if we have to do clear animation (shake animation)
+        if (this.props.animateOnClear === true) {
             Animated.loop(Animated.timing(this.wrongAnimation, {
                 toValue: 1,
                 duration: 250,
@@ -116,40 +108,39 @@ class AnimationsFields extends React.Component<Props, State> {
 
     render() {
         return (
-            <Animated.View style={[style.mainContainer, {
-                opacity: this.mountAnimation,
-                transform: [{
-                    translateX: this.wrongAnimation.interpolate({
-                        inputRange: [0, 0.33, 0.66, 1],
-                        outputRange: [0, -20, 20, 0]
-                    })
-                }]
-            }]}>
-                {
-                    this.state.animationVariables.map((animation, index) => {
-                        return (
-                            <Animated.View key={index} style={[styles.passcodeStyle, {
-                                opacity: this.state.focusedId > index ? 1 : 0.5,
-                                transform: [{
-                                    scale: animation.interpolate({
-                                        inputRange: [0, 1],
-                                        outputRange: [1, 2]
-                                    })
-                                }]
-                            }]}>
-                                <TextInput ref={this.state.refs[index]} caretHidden={true} maxLength={1}
-                                           editable={this.state.focusedId === index}
-                                           onKeyPress={this.checkDelete.bind(this, index)}
-                                           onFocus={this.onFocus.bind(this, index)}
-                                           onChangeText={this.onInputChange.bind(this, index)} style={style.inputField}
-                                           blurOnSubmit={false}
-                                           autoFocus={true} keyboardType={'numeric'}/>
-                            </Animated.View>
-                        )
-                    })
-                }
+            <TouchableWithoutFeedback onPress={this.inputPressed}>
+                <Animated.View style={[style.mainContainer, {
+                    opacity: this.mountAnimation,
+                    transform: [{
+                        translateX: this.wrongAnimation.interpolate({
+                            inputRange: [0, 0.33, 0.66, 1],
+                            outputRange: [0, -20, 20, 0]
+                        })
+                    }]
+                }]}>
 
-            </Animated.View>
+                    {
+                        this.state.animationVariables.map((animation, index) => {
+                            return (
+                                <Animated.View key={index} style={[styles.passcodeStyle, {
+                                    opacity: this.state.passcode.length - 1 >= index ? 1 : 0.5,
+                                    transform: [{
+                                        scale: animation.interpolate({
+                                            inputRange: [0, 1],
+                                            outputRange: [1, 2]
+                                        })
+                                    }]
+                                }]}/>
+                            )
+                        })
+                    }
+                    <TextInput ref={this.inputRef} caretHidden={true} maxLength={this.props.count}
+                               editable={true} value={this.state.passcode}
+                               onChangeText={this.onInputChange} style={style.inputField}
+                               blurOnSubmit={false}
+                               autoFocus={true} keyboardType={'numeric'}/>
+                </Animated.View>
+            </TouchableWithoutFeedback>
         );
     };
 };

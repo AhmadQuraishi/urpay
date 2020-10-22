@@ -46,7 +46,7 @@ export const MoreTabNav = (props) => {
                                 height={25}
                                 fill={AppStyles.icon_color_2}
                             />
-                            <Text style={{color: '#000', marginLeft: 15, fontSize: Util.FontSize(12)}}>
+                            <Text style={{color: '#000', marginLeft: 15, fontSize: Util.Functions.FontSize(12)}}>
                                 {item.label}
                             </Text>
                         </View>
@@ -54,7 +54,7 @@ export const MoreTabNav = (props) => {
                             style={{
                                 color: AppStyles.font_colored,
                                 marginRight: 30,
-                                fontSize: Util.FontSize(12),
+                                fontSize: Util.Functions.FontSize(12),
                             }}>
                             {item.leftText ? 'English' : ''}
                         </Text>
@@ -94,7 +94,7 @@ const style = StyleSheet.create({
     },
     headerTxt: {
         textAlign: 'center',
-        fontSize: Util.FontSize(18),
+        fontSize: Util.Functions.FontSize(18),
         color: AppStyles.font_white
     }
 

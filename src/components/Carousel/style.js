@@ -44,7 +44,7 @@ const style = StyleSheet.create({
         marginTop:50
     },
     getStartedFont:{
-        fontSize:Util.FontSize(11)
+        fontSize:Util.Functions.FontSize(11)
     }
 })
 

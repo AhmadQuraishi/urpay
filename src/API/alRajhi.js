@@ -8,7 +8,7 @@ import type {GetWalletDtsType} from "./walletMng";
 export const CheckIfUserAvailable = (userId: string): Promise<GetWalletDtsType> => {
     const FUNCTION_URL = `/customers/1.0.1/${userId}?referenceType=IDNumber&filter=basicDetails&IDTypeCategory=I&customerStatus=0&maximumRecords=10&offset=10`;
 
-    const idType = Util.GetIDType(userId);
+    const idType = Util.Functions.GetIDType(userId);
 
     const request = axios.get(`${API.AlRajhi_URL}${FUNCTION_URL}`, {
         params: {

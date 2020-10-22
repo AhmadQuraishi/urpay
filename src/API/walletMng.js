@@ -34,7 +34,7 @@ export const GetWalletDts = (mobile: string, userId: string, type: 'full' | 'sum
     } else {
         reqData.POI = {
             POINum: userId,
-            POIType: Util.GetIDType(userId)
+            POIType: Util.Functions.GetIDType(userId)
         }
     }
 
@@ -107,7 +107,7 @@ export const WalletManage = (mobile: string, password: string, userId: string, p
                     POIInfo: {
                         POI: {
                             POINum: userId,
-                            POIType: Util.GetIDType(userId)
+                            POIType: Util.Functions.GetIDType(userId)
                         }
                     },
                     UsrCredentials: {
@@ -166,7 +166,7 @@ export const TierManage = (userId: string, POINum, expiryDate, walletNum, userDe
                     POIInfo: {
                         POI: {
                             POINum: POINum,
-                            POIType: Util.GetIDType(POINum),
+                            POIType: Util.Functions.GetIDType(POINum),
                         },
                         POIExpDt: expiryDate || '2022-10-10',
                         POIExpDtHjr: "2022-10-10",

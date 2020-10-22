@@ -85,7 +85,8 @@ const InputField = (props: InputFieldProps) => {
             <Text style={styles().label}>
                 {props.label}
             </Text>
-            <View style={{justifyContent: 'center'}} onLayout={() => { }}>
+            <View style={{justifyContent: 'center'}} onLayout={() => {
+            }}>
                 <TextInput
                     onChangeText={(text) => HandleText(name, text)}
                     placeholder={placeholder}
@@ -101,9 +102,10 @@ const InputField = (props: InputFieldProps) => {
                     returnKeyType={returnKeyType}/>
             </View>
             {
-                    keyboardType === 'phone-pad' &&
-                    <Text style={Platform.OS==='ios'?styles().mobileStartCodeText:styles().mobileStartCodeTextAndroid}>05</Text>
-                }
+                keyboardType === 'phone-pad' &&
+                <Text
+                    style={Platform.OS === 'ios' ? styles().mobileStartCodeText : styles().mobileStartCodeTextAndroid}>05</Text>
+            }
             {
                 validationMessage ?
                     <Text style={[styles().errorMessage]}>
@@ -165,7 +167,7 @@ const styles = (isValid, isFocused, keyboardType, disabled) =>
             paddingHorizontal: 15,
         },
         label: {
-            fontSize: Util.FontSize(13),
+            fontSize: Util.Functions.FontSize(13),
             textAlign: 'left',
             fontWeight: "400",
             color: AppStyles.font_light,
@@ -181,7 +183,7 @@ const styles = (isValid, isFocused, keyboardType, disabled) =>
         mobileStartCodeTextAndroid: {
             position: 'absolute',
             marginLeft: 10,
-            top:42,
+            top: 42,
             zIndex: 2,
             color: AppStyles.font_light
         },
@@ -200,7 +202,7 @@ const styles = (isValid, isFocused, keyboardType, disabled) =>
             marginLeft: 3,
             textAlign: 'left',
             fontWeight: "300",
-            fontSize: Util.FontSize(9),
+            fontSize: Util.Functions.FontSize(9),
             color: AppStyles.inputField_warning
         },
         // container:{

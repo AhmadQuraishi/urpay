@@ -11,7 +11,6 @@ const ErrorMessage:{en:string,ar:string} = (errorCode) => {
             return 'Something wrong. Please try again later.'
         case WRONG_OTP:
             return 'Wrong OTP. Please make sure to enter the correct OTP'
-
         case WALLET_NOT_FOUND:
             return('Mobile number is not registered');
         default:

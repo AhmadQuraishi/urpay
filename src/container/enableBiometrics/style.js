@@ -13,7 +13,7 @@ const style = StyleSheet.create({
         maxWidth: 400
     },
     bigText: {
-        fontSize: Util.FontSize(15),
+        fontSize: Util.Functions.FontSize(15),
         color: AppStyles.font_light,
         fontWeight: "600",
         marginBottom: 10,
@@ -21,7 +21,7 @@ const style = StyleSheet.create({
         lineHeight:23,
     },
     smallText:{
-        fontSize: Util.FontSize(10),
+        fontSize: Util.Functions.FontSize(10),
         color: AppStyles.font_light,
         fontWeight: "400",
         marginTop:20,

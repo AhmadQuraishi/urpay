@@ -10,7 +10,7 @@ const style = StyleSheet.create({
     topText: {
         marginTop: 10,
         marginBottom: 20,
-        fontSize: Util.FontSize(12),
+        fontSize: Util.Functions.FontSize(12),
         color: AppStyles.font_dark,
         fontWeight: "500"
     },
@@ -32,12 +32,12 @@ const style = StyleSheet.create({
         elevation: 1,
     },
     header:{
-        fontSize: Util.FontSize(11),
+        fontSize: Util.Functions.FontSize(11),
         color: AppStyles.font_colored,
         fontWeight: "500"
     },
     description:{
-        fontSize: Util.FontSize(9.5),
+        fontSize: Util.Functions.FontSize(9.5),
         color: AppStyles.font_light,
         marginTop: 5
     },

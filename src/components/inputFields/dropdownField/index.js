@@ -212,18 +212,18 @@ const styles = (isValid, disabled) =>
         },
         optionText: {
             // fontFamily: 'Gibson',
-            fontSize: Util.FontSize(12),
+            fontSize: Util.Functions.FontSize(12),
             fontWeight: "400",
             color: AppStyles.font_dark,
         },
         labeltxt: {
             color: AppStyles.font_light,
-            fontSize: Util.FontSize(13),
+            fontSize: Util.Functions.FontSize(13),
             marginTop: 10,
             marginBottom: 5
         },
         selectiontxt: {
-            fontSize: Util.FontSize(12),
+            fontSize: Util.Functions.FontSize(12),
             alignSelf: 'center',
             color: AppStyles.font_colored
         },
@@ -232,7 +232,7 @@ const styles = (isValid, disabled) =>
             marginLeft: 3,
             textAlign: 'left',
             fontWeight: "300",
-            fontSize: Util.FontSize(9),
+            fontSize: Util.Functions.FontSize(9),
             color: AppStyles.inputField_warning
         },
     });

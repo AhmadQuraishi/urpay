@@ -56,7 +56,7 @@ export const DrawerContent = (props) => {
                             )}
                             label={item.label}
                             onPress={item.setFunction}
-                            labelStyle={{fontSize: Util.FontSize(10),fontWeight:"300",marginLeft:-20}}
+                            labelStyle={{fontSize: Util.Functions.FontSize(10),fontWeight:"300",marginLeft:-20}}
                             {...props}
                         />
                     );
@@ -77,7 +77,7 @@ export const DrawerContent = (props) => {
                                     height={20}
                                     fill={AppStyles.icon_color_2}
                                 />
-                                <Text style={{color: '#000', marginLeft:15, fontSize: Util.FontSize(10)}}>
+                                <Text style={{color: '#000', marginLeft:15, fontSize: Util.Functions.FontSize(10)}}>
                                     {item.label}
                                 </Text>
                             </View>
@@ -85,7 +85,7 @@ export const DrawerContent = (props) => {
                                 style={{
                                     color: AppStyles.font_colored,
                                     marginRight: 30,
-                                    fontSize: Util.FontSize(10),
+                                    fontSize: Util.Functions.FontSize(10),
                                 }}>
                                 {item.leftText ? 'English' : ''}
                             </Text>

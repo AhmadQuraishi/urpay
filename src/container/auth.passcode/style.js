@@ -6,7 +6,7 @@ import {Util} from "../../util";
 const styles = StyleSheet.create({
     header: {
         color: AppStyles.font_white,
-        fontSize: Util.FontSize(18),
+        fontSize: Util.Functions.FontSize(18),
         textAlign:'center',
         fontWeight:"500",
         marginBottom:20,
@@ -14,7 +14,7 @@ const styles = StyleSheet.create({
     },
     message:{
         color: AppStyles.font_white,
-        fontSize: Util.FontSize(10),
+        fontSize: Util.Functions.FontSize(10),
         textAlign:'center',
         fontWeight:"400",
         letterSpacing:1,

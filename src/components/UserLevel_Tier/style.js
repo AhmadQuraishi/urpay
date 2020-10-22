@@ -21,16 +21,16 @@ const style = StyleSheet.create({
     },
     headerText:{
         marginLeft:5,
-        fontSize:Util.FontSize(10),
+        fontSize:Util.Functions.FontSize(10),
         color:AppStyles.font_dark,
     },
     levelText:{
-        fontSize:Util.FontSize(8),
+        fontSize:Util.Functions.FontSize(8),
         color:AppStyles.font_colored,
         fontWeight:"700"
     },
     lightText:{
-        fontSize:Util.FontSize(9),
+        fontSize:Util.Functions.FontSize(9),
         color:AppStyles.font_light,
         marginBottom: 3
     }

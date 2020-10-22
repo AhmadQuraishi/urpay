@@ -81,7 +81,7 @@ export const Dashboard_Camera = (props: Props): * => {
         try {
             if (credentials) {
                 setSubmitting(true);
-                const walletDts = await Util.LoginProcess(credentials.username, credentials.password);
+                const walletDts = await Util.Functions.LoginProcess(credentials.username, credentials.password);
                 dispatch(SetUserDetails(walletDts));
                 setSubmitting(false);
                 dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
@@ -114,7 +114,7 @@ export const Dashboard_Camera = (props: Props): * => {
                         marginTop: 3,
                         textAlign: 'center',
                         color: '#fff',
-                        fontSize: Util.FontSize(8),
+                        fontSize: Util.Functions.FontSize(8),
                         fontWeight: "300",
                     }}>Scan QR Code</Text>
                 </View>

@@ -14,7 +14,7 @@ const style = StyleSheet.create({
         elevation: 5
     },
     label: {
-        fontSize: AppStyles.isYouth ? Util.FontSize(12) : Util.FontSize(9),
+        fontSize: AppStyles.isYouth ? Util.Functions.FontSize(12) : Util.Functions.FontSize(9),
         fontWeight:AppStyles.isYouth?"600":"400",
         color: AppStyles.font_light,
         textAlign: 'center'

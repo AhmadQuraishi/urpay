@@ -82,7 +82,7 @@ export const CreditCard = (props: Props) => {
             //store it to use it after the success microsite
             txnNumber.current = txnNum;
             // const status = await API.API_Calls.Payments.CheckPaymentStatus(UserDetails.walletNumber, txnNum);
-            const encrypt = Util.GeneratePaymentPayload(amt, txnNum);
+            const encrypt = Util.Functions.GeneratePaymentPayload(amt, txnNum);
             const x = await API.API_Calls.AlRajhi.GetPaymentLink(encrypt);
             setWebURL(x);
             setSubmitting(false);
@@ -103,12 +103,12 @@ export const CreditCard = (props: Props) => {
                     <View style={style.cardOne}>
                         <View style={{alignItems: 'flex-start'}}>
                             <Text style={style.smallText}>Balance</Text>
-                            <Amount amount={Util.MoneyFormat(UserDetails.balance)} currencyStyle={style.currencyText}
+                            <Amount amount={Util.Functions.MoneyFormat(UserDetails.balance)} currencyStyle={style.currencyText}
                                     amountStyle={style.bigText} currency={'SAR'}/>
                         </View>
                         <View style={{alignItems: 'flex-end'}}>
                             <Text style={style.smallText}>Remaining Monthly Limit</Text>
-                            <Amount amount={Util.MoneyFormat("400")} currencyStyle={style.currencyText}
+                            <Amount amount={Util.Functions.MoneyFormat("400")} currencyStyle={style.currencyText}
                                     amountStyle={style.bigText} currency={'SAR'}/>
                         </View>
                     </View>

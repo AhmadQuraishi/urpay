@@ -237,7 +237,7 @@ const style = StyleSheet.create({
     },
     headers: {
         color: AppStyles.font_light,
-        fontSize: Util.FontSize(12),
+        fontSize: Util.Functions.FontSize(12),
         fontWeight: "500"
     },
     label: {

@@ -21,7 +21,7 @@ const style = StyleSheet.create({
     bigText: {
         textAlign: 'center',
         fontWeight: "600",
-        fontSize: Util.FontSize(15),
+        fontSize: Util.Functions.FontSize(15),
         color: AppStyles.font_colored,
     },
     animationIcon: {

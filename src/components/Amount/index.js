@@ -27,11 +27,11 @@ const style = StyleSheet.create({
     amount: {
         color: AppStyles.font_white,
         marginRight:5,
-        fontSize: Util.FontSize(13)
+        fontSize: Util.Functions.FontSize(13)
     },
     currency: {
         color: AppStyles.font_white,
-        fontSize: Util.FontSize(8)
+        fontSize: Util.Functions.FontSize(8)
     }
 })
 

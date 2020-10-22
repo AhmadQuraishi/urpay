@@ -14,6 +14,8 @@ import {createStore} from 'redux';
 import Reducers from './src/redux.reducers';
 import CustomToast from "./src/components/customToast";
 import MainRoutes from "./src/routes";
+import OTP from "./src/components/OTP";
+import Passcode from "./src/components/Passcode";
 
 
 const RootReducer = createStore(Reducers);
@@ -49,6 +51,9 @@ class App extends React.Component<{}, StatesTypes> {
 
     render() {
         const {isLoggedIn} = this.state;
+        return(
+            <Passcode mobileNumber={'050505505'} close={()=>null} navigation={{}} route={{}} />
+        )
         return (
             <Provider store={RootReducer}>
                 <CustomToast>

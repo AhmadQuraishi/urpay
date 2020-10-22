@@ -32,12 +32,12 @@ const style = StyleSheet.create({
     },
     text_1: {
         color: AppStyles.font_white,
-        fontSize: Util.FontSize(15),
+        fontSize: Util.Functions.FontSize(15),
         fontWeight:"700",
     },
     text_2: {
         color: AppStyles.font_white,
-        fontSize: Util.FontSize(10),
+        fontSize: Util.Functions.FontSize(10),
         fontWeight:"700",
         marginTop: 5,
         width:200,

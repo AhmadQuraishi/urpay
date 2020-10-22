@@ -11,14 +11,14 @@ const style = StyleSheet.create({
         height:Dimensions.get('window').height,
     },
     smallText:{
-        fontSize:Util.FontSize(9),
+        fontSize:Util.Functions.FontSize(9),
         fontWeight:"300",
         marginBottom:5
     },
     bigText:{
         color:AppStyles.font_colored,
         fontWeight:"700",
-        fontSize: Util.FontSize(15)
+        fontSize: Util.Functions.FontSize(15)
     },
     currencyText:{
         color:AppStyles.font_light,
@@ -48,7 +48,7 @@ const style = StyleSheet.create({
         marginTop:10,
         color:AppStyles.font_light,
         textAlign:'center',
-        fontSize:Util.FontSize(9),
+        fontSize:Util.Functions.FontSize(9),
         fontWeight:"300",
         marginBottom:5
     },
@@ -56,7 +56,7 @@ const style = StyleSheet.create({
         textAlign: 'center',
         color:AppStyles.font_dark,
         fontWeight:"500",
-        fontSize: Util.FontSize(10)
+        fontSize: Util.Functions.FontSize(10)
     },
     submitButt:{
         marginTop:50,

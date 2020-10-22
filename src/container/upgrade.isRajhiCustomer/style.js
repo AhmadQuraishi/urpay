@@ -16,14 +16,14 @@ const style = StyleSheet.create({
         minWidth: 250
     },
     header: {
-        fontSize: Util.FontSize(16),
+        fontSize: Util.Functions.FontSize(16),
         textAlign: 'center',
         fontWeight: "700",
         color: AppStyles.font_light,
         marginBottom: 50
     },
     paragraph: {
-        fontSize: Util.FontSize(11),
+        fontSize: Util.Functions.FontSize(11),
         textAlign: 'center',
         fontWeight: "400",
         color: AppStyles.font_light,

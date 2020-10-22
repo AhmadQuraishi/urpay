@@ -15,7 +15,7 @@ export async function _OnSubmit_Login(route, passcode) {
             mobile = route.params.mobile;
         }
 
-        const walletDts = await Util.LoginProcess(mobile, passcode);
+        const walletDts = await Util.Functions.LoginProcess(mobile, passcode);
         if (walletDts.biometricEnabled === true) {
             await Keychain.setGenericPassword(mobile, passcode, {
                 accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
@@ -38,11 +38,11 @@ export async function _OnSubmit_EnableBio(mobile, passcode, userDetails) {
         let bioNewStatus;
         if (userDetails.biometricEnabled === true) {
             bioNewStatus = "N";
-            await Util.ResetBio();
+            await Util.Functions.ResetBio();
             await AsyncStorage.setItem('bio', 'disabled');
         } else {
             bioNewStatus = "Y"
-            await Util.EnabledBio(mobile, passcode);
+            await Util.Functions.EnabledBio(mobile, passcode);
             await AsyncStorage.setItem('bio', 'enabled');
         }
         await API.API_Calls.WalletManage(mobile, passcode, userDetails.poiNumber, "EN", userDetails.walletNumber, {bioEnabled: bioNewStatus}, "update");
@@ -66,7 +66,7 @@ export async function _OnSubmit_Registration(route, confirmPasscode): Promise<{ 
             //confirm mode
             await API.API_Calls.WalletManage(mobile, passcode, id, 'EN', response.walletNumber, {}, 'confirm');
 
-            const walletDts = await Util.LoginProcess(mobile, passcode);
+            const walletDts = await Util.Functions.LoginProcess(mobile, passcode);
             await Keychain.setGenericPassword(mobile, passcode);
             await AsyncStorage.setItem("bio", "disabled");
             return Promise.resolve({matched: true, walletDts: walletDts});

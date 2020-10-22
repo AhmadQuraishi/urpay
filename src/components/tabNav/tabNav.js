@@ -58,7 +58,7 @@ const TabNavigationContent = ({state, descriptors, navigation,...props}) => {
                         <Icon name={iconName} fill={isFocused ? AppStyles.icon_color_2 : AppStyles.icon_color_3}
                               width={iconName === 'More' ? 24 : 30} height={30}/>
                         <RText text={label}
-                               style={[{color: isFocused ? AppStyles.font_colored : AppStyles.font_light,textAlign: 'center',fontSize:Util.FontSize(8)}]}>
+                               style={[{color: isFocused ? AppStyles.font_colored : AppStyles.font_light,textAlign: 'center',fontSize:Util.Functions.FontSize(8)}]}>
                         </RText>
                     </TouchableOpacity>
                 );

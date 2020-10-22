@@ -15,7 +15,7 @@ const style = StyleSheet.create({
     },
     userName: {
         color: AppStyles.font_white,
-        fontSize: Util.FontSize(12),
+        fontSize: Util.Functions.FontSize(12),
         paddingLeft: AppStyles.page_padding,
         marginBottom: 10,
     },
@@ -51,11 +51,11 @@ const style = StyleSheet.create({
         paddingBottom: 40,
     },
     amountStyle: {
-        fontSize: Util.FontSize(20),
+        fontSize: Util.Functions.FontSize(20),
         fontWeight: "700"
     },
     balanceLabel: {
-        fontSize: Util.FontSize(8),
+        fontSize: Util.Functions.FontSize(8),
         color: AppStyles.font_lighter
     },
     topUpButt: {
@@ -63,13 +63,13 @@ const style = StyleSheet.create({
         height: 40
     },
     topUpButtFont: {
-        fontSize: Util.FontSize(10),
+        fontSize: Util.Functions.FontSize(10),
         fontWeight: "700"
     },
     //=========== Loyalty ============
     loyaltyContainer: {
         flexDirection: 'row',
-        backgroundColor: `rgba(${Util.HexToRgb(AppStyles.color_2)},1)`,
+        backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.color_2)},1)`,
         justifyContent: 'space-between',
         alignItems: 'center',
         paddingLeft: AppStyles.page_padding,
@@ -80,7 +80,7 @@ const style = StyleSheet.create({
         borderTopRightRadius: borderRadius,
     },
     loyaltyLabel: {
-        fontSize: Util.FontSize(11),
+        fontSize: Util.Functions.FontSize(11),
         fontWeight: '600',
         color: AppStyles.font_white,
     },
@@ -89,7 +89,7 @@ const style = StyleSheet.create({
         alignItems:'center'
     },
     loyaltyPointsText: {
-        fontSize: Util.FontSize(12),
+        fontSize: Util.Functions.FontSize(12),
         marginLeft: 5,
         fontWeight:"700",
         color: AppStyles.font_white
@@ -108,13 +108,13 @@ const style = StyleSheet.create({
         marginTop: 10
     },
     savingTitle:{
-        fontSize: Util.FontSize(11.5),
+        fontSize: Util.Functions.FontSize(11.5),
         color: AppStyles.font_dark,
         fontWeight:"500",
         marginBottom: 5
     },
     savingSubTitle:{
-        fontSize: Util.FontSize(8),
+        fontSize: Util.Functions.FontSize(8),
         color: AppStyles.font_light
     },
     savingsIcon:{

@@ -17,11 +17,11 @@ const style = StyleSheet.create({
         marginTop: 20,
         textAlign: 'center',
         color: AppStyles.font_light,
-        fontSize: Util.FontSize(10)
+        fontSize: Util.Functions.FontSize(10)
     },
     loginText: {
         color: AppStyles.font_colored,
-        fontSize: Util.FontSize(11),
+        fontSize: Util.Functions.FontSize(11),
         fontWeight: "600"
     }
 });

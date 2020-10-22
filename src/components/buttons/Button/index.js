@@ -85,7 +85,7 @@ const StandardButton = (props: ButtonProps) => {
 }
 const styles = (shape) => StyleSheet.create({
     Txt: {
-        fontSize: shape === 'square' ? Util.FontSize(11) : Util.FontSize(11),
+        fontSize: shape === 'square' ? Util.Functions.FontSize(11) : Util.Functions.FontSize(11),
         color: shape === 'square' ? AppStyles.font_white : '#000',
         fontWeight: "600",
         textAlign: "center"
@@ -122,7 +122,7 @@ const styles = (shape) => StyleSheet.create({
     },
     disableBtnTxt: {
         color: '#000',
-        fontSize: Util.FontSize(13),
+        fontSize: Util.Functions.FontSize(13),
     },
     shadow: {
         shadowColor: AppStyles.shadow_color_2,

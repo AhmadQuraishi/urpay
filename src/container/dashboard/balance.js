@@ -56,7 +56,7 @@ export const Balance = (props: Props) => {
     return (
         <Animated.View style={[style.amountContainer]}>
             <Animated.View style={[mainViewAnimation]}>
-                <Amount amount={Util.MoneyFormat(UserDetails.balance)} amountStyle={style.amountStyle}/>
+                <Amount amount={Util.Functions.MoneyFormat(UserDetails.balance)} amountStyle={style.amountStyle}/>
                 <Animated.Text style={[style.balanceLabel, totalBalanceLabelAnimation]}>Total Balance</Animated.Text>
             </Animated.View>
             <Animated.View style={[{

@@ -20,7 +20,7 @@ type _setUserDetailsType = {
 function SetUserDetails(userDetails: _setUserDetailsType): { type: string, payload: any } {
     const newUserDetails = {...userDetails};
     if (newUserDetails.id) {
-        newUserDetails.idType = Util.GetIDType(userDetails.id);
+        newUserDetails.idType = Util.Functions.GetIDType(userDetails.id);
     }
     return ({type: SET_USER_DETAILS, payload: newUserDetails});
 }

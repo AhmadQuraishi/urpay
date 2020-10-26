@@ -12,7 +12,7 @@ const style = StyleSheet.create({
         marginTop: '10%',
         justifyContent: 'center',
         paddingLeft: '10%',
-        paddingRight: '10%'
+        paddingRight: '10%',
     },
     header: {
         color: AppStyles.font_white,

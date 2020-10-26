@@ -49,11 +49,9 @@ class App extends React.Component<{}, StatesTypes> {
 
 
 
+
     render() {
         const {isLoggedIn} = this.state;
-        return(
-            <Passcode mobileNumber={'050505505'} close={()=>null} navigation={{}} route={{}} />
-        )
         return (
             <Provider store={RootReducer}>
                 <CustomToast>

@@ -6,7 +6,7 @@ import Text from "../Text";
 import {AppHeader} from "../AppHeader";
 import {Loader} from "../Loader";
 import type {PasscodeType} from "../../util/types";
-import AnimationsFields from "../AnimationFields";
+import PasscodeAnimationsFields from "../Passcode.AnimationField";
 
 
 type State = {
@@ -16,7 +16,7 @@ type State = {
 
 
 class Passcode extends React.Component<PasscodeType, State> {
-    static defaultProps = {
+    static defaultProps:* = {
         animationStart: 'right'
     };
     _screenWidth = Dimensions.get('window').width;
@@ -26,7 +26,7 @@ class Passcode extends React.Component<PasscodeType, State> {
 
     _inputField = React.createRef();
 
-    constructor(props) {
+    constructor(props:PasscodeType) {
         super(props);
         this.state = {
             showOTPFields: false,
@@ -47,7 +47,7 @@ class Passcode extends React.Component<PasscodeType, State> {
     }
 
 
-    close = () => {
+    close:* = () => {
         this.setState({showOTPFields: false});
         Animated.timing(this._animationValue, {
             toValue: 0,
@@ -72,7 +72,7 @@ class Passcode extends React.Component<PasscodeType, State> {
                             {this.props.message}
                         </Text>
                     </View>
-                    {this.state.showOTPFields && <AnimationsFields ref={this._inputField} onSubmit={this.props.onSubmit}/>}
+                    {this.state.showOTPFields && <PasscodeAnimationsFields ref={this._inputField}  onSubmit={this.props.onSubmit}/>}
                 </View>
                 <Loader visible={this.state.submitting}/>
             </>

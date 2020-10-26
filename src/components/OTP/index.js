@@ -74,7 +74,7 @@ class OTP extends React.Component<OTPComponentType, State> {
                             }
                         </Text>
                     </View>
-                    {this.state.showOTPFields && <OTPInputField submit={this.props.onSubmit} ref={this.otpFieldsRef}/>}
+                    {this.state.showOTPFields && <OTPInputField onSubmit={this.props.onSubmit} ref={this.otpFieldsRef}/>}
                 </View>
                 <Loader visible={this.props.submitting}/>
             </>

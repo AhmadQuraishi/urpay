@@ -1,248 +1,150 @@
 // @flow
-import React, {useState, useEffect, useRef, useImperativeHandle} from 'react';
-import {View, TextInput, Animated} from 'react-native';
+import React, {Component, useState, useEffect, useRef, useImperativeHandle} from 'react';
+import {View, TextInput, Animated, TouchableWithoutFeedback} from 'react-native';
 import style from './style';
+import type {PasscodeInputFieldsType} from "../../util/types";
+import Text from "../Text";
 
 type Props = {
     submit: (otpNumber: number)=>void,
 };
-export const OTPInputField = React.forwardRef((props: Props, ref) => {
-    const _otp1Ref = useRef();
-    const _otp2Ref = useRef();
-    const _otp3Ref = useRef();
-    const _otp4Ref = useRef();
 
-    const _animationValue1 = useRef(new Animated.Value(1)).current;
-    const _animationValue2 = useRef(new Animated.Value(0)).current;
-    const _animationValue3 = useRef(new Animated.Value(0)).current;
-    const _animationValue4 = useRef(new Animated.Value(0)).current;
-    const _wrongAnimation = useRef(new Animated.Value(0)).current;
-    const _mountAnimation = useRef(new Animated.Value(0)).current;
+type States = {}
 
-    const otp1 = useRef(null);
-    const otp2 = useRef(null);
-    const otp3 = useRef(null);
-    const otp4 = useRef(null);
+export class OTPInputField extends Component<PasscodeInputFieldsType, States> {
+    static defaultProps: * = {
+        count: 4,
+        animateOnClear: true
+    }
 
-    const [fieldEditable, setFieldEditable] = useState('otp1');
-    const [prevFieldEditable, setPrevFieldEditable] = useState('otp1');
+    inputRef: * = React.createRef();
+    animationVariables: Array<Object> = [];
+    wrongAnimation: * = new Animated.Value(0);
+    mountAnimation: * = new Animated.Value(0);
 
-    const clearInputs = () => {
-        console.log('Inside clear');
-        _otp1Ref.current.clear();
-        _otp2Ref.current.clear();
-        _otp3Ref.current.clear();
-        _otp4Ref.current.clear();
-
-        _animationValue4.setValue(0);
-    };
-
-    const errorAnimation = () => {
-        return new Promise((resolve) => {
-            Animated.loop(Animated.timing(_wrongAnimation, {
-                toValue: 1,
-                duration: 250,
-                useNativeDriver: false
-            }), {iterations: 2}).start(() => {
-                clearInputs();
-                return resolve();
-            });
-
-        })
-
-
-    };
-
-    const onInputChange = async (type, value) => {
-        switch (type) {
-            case 'otp1':
-                otp1.current = value;
-                setFieldEditable('otp2');
-                break;
-            case 'otp2':
-                otp2.current = value;
-                setPrevFieldEditable('otp2');
-                setFieldEditable('otp3');
-                break;
-            case 'otp3':
-                otp3.current = value;
-                setPrevFieldEditable('otp3');
-                setFieldEditable('otp4');
-                break;
-            case 'otp4':
-                otp4.current = value;
-                props.submit(`${otp1.current}${otp2.current}${otp3.current}${otp4.current}`);
-                //call the API
-                break;
-        }
-    };
-
-    useEffect(() => {
-        switch (fieldEditable) {
-            case 'otp1':
-                _otp1Ref.current.focus();
-                break;
-            case 'otp2':
-                _otp2Ref.current.focus();
-                break;
-            case 'otp3':
-                _otp3Ref.current.focus();
-                break;
-            case 'otp4':
-                _otp4Ref.current.focus();
-                break;
-        }
-    }, [fieldEditable]);
-
-    //mount animation
-    useEffect(() => {
-        Animated.timing(_mountAnimation, {toValue: 1, duration: 500, useNativeDriver: false}).start();
-    }, []);
-
-    const onFocus = (type) => {
-        switch (type) {
-            case 'otp1':
-                Animated.parallel([
-                    Animated.timing(_animationValue2, {toValue: 0, duration: 250, useNativeDriver: true}),
-                    Animated.timing(_animationValue3, {toValue: 0, duration: 250, useNativeDriver: true}),
-                    Animated.timing(_animationValue4, {toValue: 0, duration: 250, useNativeDriver: true}),
-                    Animated.timing(_animationValue1, {toValue: 1, duration: 250, useNativeDriver: true})
-
-                ]).start();
-                break;
-            case 'otp2':
-                Animated.parallel([
-                    Animated.timing(_animationValue1, {toValue: 0, duration: 250, useNativeDriver: true}),
-                    Animated.timing(_animationValue3, {toValue: 0, duration: 250, useNativeDriver: true}),
-                    Animated.timing(_animationValue4, {toValue: 0, duration: 250, useNativeDriver: true}),
-                    Animated.timing(_animationValue2, {toValue: 1, duration: 250, useNativeDriver: true})
-
-                ]).start();
-                break;
-            case 'otp3':
-                Animated.parallel([
-                    Animated.timing(_animationValue1, {toValue: 0, duration: 250, useNativeDriver: true}),
-                    Animated.timing(_animationValue2, {toValue: 0, duration: 250, useNativeDriver: true}),
-                    Animated.timing(_animationValue4, {toValue: 0, duration: 250, useNativeDriver: true}),
-                    Animated.timing(_animationValue3, {toValue: 1, duration: 250, useNativeDriver: true})
-
-                ]).start();
-                break;
-            case 'otp4':
-                Animated.parallel([
-                    Animated.timing(_animationValue1, {toValue: 0, duration: 250, useNativeDriver: true}),
-                    Animated.timing(_animationValue2, {toValue: 0, duration: 250, useNativeDriver: true}),
-                    Animated.timing(_animationValue3, {toValue: 0, duration: 250, useNativeDriver: true}),
-                    Animated.timing(_animationValue4, {toValue: 1, duration: 250, useNativeDriver: true})
-                ]).start();
-                break;
-        }
-
-    };
-
-    const checkDelete = (type: string, {nativeEvent}) => {
-        if (nativeEvent.key === 'Backspace') {
-            switch (type) {
-                case 'otp2':
-                    _otp1Ref.current.clear();
-                    setPrevFieldEditable('otp2');
-                    setFieldEditable('otp1');
-                    break;
-                case 'otp3':
-                    _otp2Ref.current.clear();
-                    setPrevFieldEditable('otp3');
-                    setFieldEditable('otp2');
-                    break;
-                case 'otp4':
-                    _otp3Ref.current.clear();
-                    setPrevFieldEditable('otp4');
-                    setFieldEditable('otp3');
-                    break;
-            }
+    constructor(props: PasscodeInputFieldsType) {
+        super(props);
+        this.state = {
+            animationVariables: [],
+            passcode: "",
         }
     }
 
-    const clearFields = async () => {
-        setPrevFieldEditable('otp4');
-        setFieldEditable('otp1');
-        await errorAnimation();
-        setPrevFieldEditable('otp4');
-        setFieldEditable('otp1');
-    };
-
-    useImperativeHandle(ref, () => (
-        {
-            clearFields: clearFields
+    componentDidMount(): * {
+        //create animations fields variables
+        const animationsList = [];
+        for (let x = 0; x < this.props.count; x++) {
+            animationsList[x] = new Animated.Value(x === 0 ? 1 : 0);
         }
 
-    ));
+        //set animation fields in the state and start mount animation.
+        this.setState({
+            animationVariables: animationsList,
+        }, () => {
+            Animated.timing(this.mountAnimation, {toValue: 1, duration: 500, useNativeDriver: false}).start();
+        })
 
-    return (
-        <Animated.View style={[style.inputFieldsMainContainer, {
-            opacity: _mountAnimation,
-            transform: [{
-                translateX: _wrongAnimation.interpolate({
-                    inputRange: [0, 0.33, 0.66, 1],
-                    outputRange: [0, -20, 20, 0]
+    }
+
+
+    /**
+     * called when the user start typing. when the user will type we have to animation all the fields
+     * we will make the current input view bigger and the rest will be smaller
+     * @param value
+     * @returns {Promise<void>}
+     */
+    onInputChange: * = async (value): * => {
+        const animationList = []
+        // loop over all fields views and create animation for each one based on the field status(active or not)
+        for (let x = 0; x < this.props.count; x++) {
+            animationList.push(
+                Animated.timing(this.state.animationVariables[x], {
+                    toValue: x === value.length ? 1 : 0,
+                    duration: 250,
+                    useNativeDriver: true
                 })
-            }]
-        }]}>
-            <Animated.View style={{
-                transform: [{
-                    scale: _animationValue1.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [1, 1.2]
-                    })
-                }]
-            }}>
-                <TextInput ref={_otp1Ref} caretHidden={true} maxLength={1}
-                           editable={fieldEditable === 'otp1' || prevFieldEditable === 'otp1'}
-                           onFocus={onFocus.bind(this, 'otp1')}
-                           onChangeText={onInputChange.bind(this, 'otp1')} style={style.inputField} blurOnSubmit={false}
-                           autoFocus={true} keyboardType={'numeric'}/>
-            </Animated.View>
-            <Animated.View style={{
-                transform: [{
-                    scale: _animationValue2.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [1, 1.2]
-                    })
-                }]
-            }}>
-                <TextInput ref={_otp2Ref} caretHidden={true} onKeyPress={checkDelete.bind(this, 'otp2')}
-                           editable={fieldEditable === 'otp2' || prevFieldEditable === 'otp2'} maxLength={1}
-                           onFocus={onFocus.bind(this, 'otp2')}
-                           onChangeText={onInputChange.bind(this, 'otp2')} style={style.inputField} blurOnSubmit={false}
-                           keyboardType={'numeric'}/>
-            </Animated.View>
-            <Animated.View style={{
-                transform: [{
-                    scale: _animationValue3.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [1, 1.2]
-                    })
-                }]
-            }}>
-                <TextInput ref={_otp3Ref} caretHidden={true} maxLength={1} onKeyPress={checkDelete.bind(this, 'otp3')}
-                           editable={fieldEditable === 'otp3' || prevFieldEditable === 'otp3'}
-                           onFocus={onFocus.bind(this, 'otp3')}
-                           onChangeText={onInputChange.bind(this, 'otp3')} style={style.inputField} blurOnSubmit={false}
-                           keyboardType={'numeric'}/>
-            </Animated.View>
-            <Animated.View style={{
-                transform: [{
-                    scale: _animationValue4.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [1, 1.2]
-                    })
-                }]
-            }}>
-                <TextInput ref={_otp4Ref} caretHidden={true} maxLength={1} onKeyPress={checkDelete.bind(this, 'otp4')}
-                           editable={fieldEditable === 'otp4' || prevFieldEditable === 'otp4'}
-                           onFocus={onFocus.bind(this, 'otp4')}
-                           onChangeText={onInputChange.bind(this, 'otp4')} style={style.inputField} blurOnSubmit={false}
-                           keyboardType={'numeric'}/>
-            </Animated.View>
-        </Animated.View>
-    );
-});
+            )
+        }
+        //start the animation in parallel
+        Animated.parallel(animationList).start(() => {
+            this.setState({passcode: value});
+            if (value.length === this.props.count) {
+                this.onSubmit(value);
+            }
+        });
+    };
+
+    inputPressed: * = () => {
+        this.inputRef.current.focus();
+    }
+
+    onSubmit: * = async (data) => {
+        try {
+            await this.props.onSubmit(data);
+        } catch (e) {
+            // will reject the promise in case we need to clear the fields.
+            console.log(e);
+            this.clearFields(true);
+        }
+    }
+
+    clearFields: * = () => {
+        this.setState({passcode: ""});
+        //make first input view active
+        Animated.timing(this.state.animationVariables[0], {
+            toValue: 1,
+            duration: 250,
+            useNativeDriver: true
+        }).start();
+
+        //check if we have to do clear animation (shake animation)
+        if (this.props.animateOnClear === true) {
+            Animated.loop(Animated.timing(this.wrongAnimation, {
+                toValue: 1,
+                duration: 250,
+                useNativeDriver: false
+            }), {iterations: 2}).start();
+        }
+    }
+
+    render() {
+        return (
+            <TouchableWithoutFeedback onPress={this.inputPressed}>
+                <Animated.View style={[style.inputFieldsMainContainer, {
+                    opacity: this.mountAnimation,
+                    transform: [{
+                        translateX: this.wrongAnimation.interpolate({
+                            inputRange: [0, 0.33, 0.66, 1],
+                            outputRange: [0, -20, 20, 0]
+                        })
+                    }]
+                }]}>
+                    {
+                        this.state.animationVariables.map((animation, index) => {
+                            return (
+                                <Animated.View key={index} style={[style.otpFields,{
+                                    transform: [{
+                                        scale: animation.interpolate({
+                                            inputRange: [0, 1],
+                                            outputRange: [1, 1.2]
+                                        })
+                                    }]
+                                }]}>
+                                    <Text style={style.otpText}>
+                                        {this.state.passcode[index]}
+                                    </Text>
+                                </Animated.View>
+                            )
+                        })
+                    }
+
+                    <TextInput ref={this.inputRef} caretHidden={true} maxLength={this.props.count}
+                               editable={true} value={this.state.passcode}
+                               onChangeText={this.onInputChange} style={style.inputField}
+                               blurOnSubmit={false}
+                               autoFocus={true} keyboardType={'numeric'}/>
+                </Animated.View>
+            </TouchableWithoutFeedback>
+        )
+    }
+}

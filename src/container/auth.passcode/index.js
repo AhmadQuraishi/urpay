@@ -15,7 +15,7 @@ import {Loader} from "../../components/Loader";
 import SetUserDetails from "../../redux.actions/setUserDetails";
 import {LOGIN_STATUS, SetLoginStatus} from "../../redux.actions/setLoginStatus";
 import {_OnSubmit_EnableBio, _OnSubmit_Login, _OnSubmit_Registration} from "./_onSubmit";
-import AnimationsFields from "../../components/AnimationFields";
+import AnimationsFields from "../../components/Passcode";
 
 type Props = {
     animationStart: 'bottom' | 'right',

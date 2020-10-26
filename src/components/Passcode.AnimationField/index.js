@@ -1,28 +1,29 @@
 // @flow
 import * as React from 'react';
-import {Animated, StyleSheet, TextInput, TouchableWithoutFeedback} from 'react-native';
-import {useRef} from "react";
-import style from './style.scss';
+import {Animated, TextInput, TouchableWithoutFeedback} from 'react-native';
+import style from './style';
 import type {PasscodeInputFieldsType} from "../../util/types";
-
 
 
 type State = {
     animationVariables: any,
     passcode: string
 };
-class AnimationsFields extends React.Component<PasscodeInputFieldsType, State> {
-    static defaultProps = {
+
+
+
+class PasscodeAnimationsFields extends React.Component<PasscodeInputFieldsType, State> {
+    static defaultProps:* = {
         count: 4,
-        animateOnClear:true
+        animateOnClear: true
     }
 
-    inputRef = React.createRef();
+    inputRef:* = React.createRef();
     animationVariables: Array<Object> = [];
-    wrongAnimation = new Animated.Value(0);
-    mountAnimation = new Animated.Value(0);
+    wrongAnimation:* = new Animated.Value(0);
+    mountAnimation:* = new Animated.Value(0);
 
-    constructor(props) {
+    constructor(props:PasscodeInputFieldsType) {
         super(props);
         this.state = {
             animationVariables: [],
@@ -74,14 +75,14 @@ class AnimationsFields extends React.Component<PasscodeInputFieldsType, State> {
         });
     };
 
-    inputPressed = () => {
+    inputPressed:* = () => {
         this.inputRef.current.focus();
     }
 
-    onSubmit = async (data) => {
+    onSubmit:* = async (data) => {
         try {
             await this.props.onSubmit(data);
-        }catch (e){
+        } catch (e) {
             // will reject the promise in case we need to clear the fields.
             this.clearFields(true);
         }
@@ -106,10 +107,10 @@ class AnimationsFields extends React.Component<PasscodeInputFieldsType, State> {
         }
     }
 
-    render() {
+    render():* {
         return (
             <TouchableWithoutFeedback onPress={this.inputPressed}>
-                <Animated.View style={[style.mainContainer, {
+                <Animated.View style={[style.inputFieldMainContainer, {
                     opacity: this.mountAnimation,
                     transform: [{
                         translateX: this.wrongAnimation.interpolate({
@@ -122,7 +123,7 @@ class AnimationsFields extends React.Component<PasscodeInputFieldsType, State> {
                     {
                         this.state.animationVariables.map((animation, index) => {
                             return (
-                                <Animated.View key={index} style={[styles.passcodeStyle, {
+                                <Animated.View key={index} style={[style.passcode, {
                                     opacity: this.state.passcode.length - 1 >= index ? 1 : 0.5,
                                     transform: [{
                                         scale: animation.interpolate({
@@ -145,15 +146,7 @@ class AnimationsFields extends React.Component<PasscodeInputFieldsType, State> {
     };
 };
 
-const styles = StyleSheet.create({
-    passcodeStyle: {
-        backgroundColor: "#fff",
-        width: 10,
-        height: 10,
-        borderRadius: 10 / 2,
-    }
-})
 
 
-export default AnimationsFields
+export default PasscodeAnimationsFields
 

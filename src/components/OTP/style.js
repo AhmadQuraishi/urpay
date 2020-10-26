@@ -40,13 +40,20 @@ const style = StyleSheet.create({
         width: '70%'
     },
     inputField: {
+        display: 'none',
+    },
+    otpFields: {
         backgroundColor: 'rgba(255,255,255,0.08)',
+        alignItems: 'center',
+        justifyContent:'center',
         width: 60,
         height: 75,
-        fontWeight: "700",
         borderRadius: 5,
-        textAlign: 'center',
+    },
+    otpText: {
         fontSize: Util.Functions.FontSize(30),
+        fontWeight:"700",
+        textAlign: 'center',
         color: '#fff'
     }
 })

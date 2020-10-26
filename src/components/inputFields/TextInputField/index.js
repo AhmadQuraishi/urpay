@@ -1,16 +1,6 @@
-import React, {useState, useEffect} from 'react';
-import {
-    TouchableOpacity,
-    StyleSheet,
-    View,
-    TextInput,
-    Platform,
-    TouchableWithoutFeedback,
-} from 'react-native';
-import {AppStyles} from '../../../App.style';
-import Icon from '../../Icons';
-import RText from '../../Typogrphy/RText';
-import {Util} from "../../../util";
+import React, {useState} from 'react';
+import {Platform, StyleSheet, TextInput, View,} from 'react-native';
+import style from './style';
 import Text from "../../Text";
 
 type InputFieldProps = {
@@ -37,9 +27,6 @@ const InputField = (props: InputFieldProps) => {
         label,
         name,
         type,
-        icon,
-        validationMethod,
-        validation,
         OnChange,
         initialValue,
         editable,
@@ -78,11 +65,27 @@ const InputField = (props: InputFieldProps) => {
         OnChange(name, value);
     };
 
+    const textStyle = () => {
+        const result = [style.InputField];
+        if (isFocused) {
+            result.push(style.focusedInput);
+        }
+
+        if (props.disabled) {
+            result.push(style.disabledInput);
+        }
+
+        if (props.keyboardType === 'phone-pad') {
+            result.push(style.phoneInput);
+        }
+
+        return result;
+    }
+
     const ValidValue = validationType();
-//10 digits
     return (
-        <View style={[styles().container, props.style]}>
-            <Text style={styles().label}>
+        <View style={[props.style]}>
+            <Text style={style.label}>
                 {props.label}
             </Text>
             <View style={{justifyContent: 'center'}} onLayout={() => {
@@ -90,7 +93,7 @@ const InputField = (props: InputFieldProps) => {
                 <TextInput
                     onChangeText={(text) => HandleText(name, text)}
                     placeholder={placeholder}
-                    style={[styles(validationMessage === null, isFocused, keyboardType, props.disabled).InputField]}
+                    style={textStyle()}
                     onFocus={() => handleFocus(true)}
                     onBlur={onBlur}
                     disabled={props.disabled === true}
@@ -100,15 +103,16 @@ const InputField = (props: InputFieldProps) => {
                     keyboardType={keyboardType}
                     maxLength={maxLength}
                     returnKeyType={returnKeyType}/>
+                {
+                    keyboardType === 'phone-pad' &&
+                    <Text
+                        style={Platform.OS === 'ios' ? style.mobileStartCodeText : style.mobileStartCodeTextAndroid}>05</Text>
+                }
             </View>
-            {
-                keyboardType === 'phone-pad' &&
-                <Text
-                    style={Platform.OS === 'ios' ? styles().mobileStartCodeText : styles().mobileStartCodeTextAndroid}>05</Text>
-            }
+
             {
                 validationMessage ?
-                    <Text style={[styles().errorMessage]}>
+                    <Text style={[style.errorMessage]}>
                         {validationMessage}
                     </Text>
                     : null
@@ -129,87 +133,6 @@ InputField.defaultProps = {
 };
 
 const styles = (isValid, isFocused, keyboardType, disabled) =>
-    StyleSheet.create({
-        borderColor: {
-            borderColor: isValid
-                ? AppStyles.inputField_success
-                : isValid == false
-                    ? AppStyles.inputField_warning
-                    : AppStyles.inputField_color_1,
-        },
-        shadow: {
-            shadowColor: AppStyles.inputField_color_2,
-            shadowOffset: {
-                width: 0,
-                height: 2,
-            },
-            shadowOpacity: 0.25,
-            shadowRadius: 6,
-            elevation: 1,
-        },
-        InputField: {
-            borderColor: isValid === false ? AppStyles.inputField_warning : isFocused
-                ? AppStyles.inputField_selected_border
-                : "transparent",
-            shadowColor: isValid === false ? AppStyles.inputField_warning : AppStyles.inputField_selected_border,
-            shadowOffset: {width: 0, height: 0},
-            shadowOpacity: isFocused || isValid === false ? 0.5 : 0,
-            shadowRadius: 5,
-            color: AppStyles.inputField_selected_border,
-            opacity: disabled === true ? 0.5 : 1,
-            elevation: 5,
-            borderWidth: 1,
-            paddingLeft: keyboardType === 'phone-pad' ? 30 : 5,
-            height: 40,
-            backgroundColor: "#fff",
-            fontSize: 14,
-            borderRadius: 4,
-            paddingHorizontal: 15,
-        },
-        label: {
-            fontSize: Util.Functions.FontSize(13),
-            textAlign: 'left',
-            fontWeight: "400",
-            color: AppStyles.font_light,
-            marginBottom: 8,
-            marginLeft: 2
-        },
-        mobileStartCodeText: {
-            position: 'absolute',
-            marginLeft: 10,
-            zIndex: 2,
-            color: AppStyles.font_light
-        },
-        mobileStartCodeTextAndroid: {
-            position: 'absolute',
-            marginLeft: 10,
-            top: 42,
-            zIndex: 2,
-            color: AppStyles.font_light
-        },
-        // icon:{
-        // position:'absolute',
-        // right: 10,
-        // top:18,
-        // flexDirection:'row',
-        // justifyContent:'space-between'
-        // },
-        // iconMargin:{
-        // marginLeft:20
-        // },
-        errorMessage: {
-            marginTop: 5,
-            marginLeft: 3,
-            textAlign: 'left',
-            fontWeight: "300",
-            fontSize: Util.Functions.FontSize(9),
-            color: AppStyles.inputField_warning
-        },
-        // container:{
-        //   marginTop:18,
-        //   padding:1,
-        //   width: '100%',
-        // }
-    });
+    StyleSheet.create({});
 
 export default InputField;

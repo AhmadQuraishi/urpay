@@ -1,3 +1,5 @@
+// @flow
+
 export type OTPComponentType = {
     title: string,
     message: string,
@@ -12,7 +14,7 @@ export type OTPComponentType = {
 export type PasscodeInputFieldsType = {
     count: number,
     animateOnClear: boolean,
-    onSubmit: (value)=>Promise
+    onSubmit: (value:string)=>Promise<*>
 }
 
 export type PasscodeType = {

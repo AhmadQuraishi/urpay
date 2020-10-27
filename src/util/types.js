@@ -14,7 +14,7 @@ export type OTPComponentType = {
 export type PasscodeInputFieldsType = {
     count: number,
     animateOnClear: boolean,
-    onSubmit: (value:string)=>Promise<*>
+    onSubmit: (value: string)=>Promise<*>
 }
 
 export type PasscodeType = {
@@ -26,4 +26,9 @@ export type PasscodeType = {
     navigation: any,
     otpRef: any,
     close: ()=>void,
+}
+
+export type PageContainerType = {
+    style?: *,
+    children: *,
 }

@@ -1,0 +1,13 @@
+import {StyleSheet} from 'react-native';
+import {AppStyles} from "../../App.style";
+
+
+const style = StyleSheet.create({
+   container:{
+       flex: 1,
+       backgroundColor: AppStyles.bg_color_1,
+       flexDirection: 'column',
+   }
+})
+
+export default style

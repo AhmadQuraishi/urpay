@@ -14,7 +14,8 @@ const style = StyleSheet.create({
         borderColor: AppStyles.inputField_color_1
     },
     shadowInvalid: {
-        shadowColor: AppStyles.inputField_warning
+        shadowColor: AppStyles.inputField_warning,
+        shadowOpacity: 0.5,
     },
     focusedInput:{
         shadowOpacity: 0.5,

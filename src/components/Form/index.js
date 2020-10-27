@@ -1,21 +1,19 @@
 // @flow
 import * as React from 'react';
+import {KeyboardAvoidingView, Platform} from "react-native";
 import {Formik} from 'formik';
 
 
 type Props = {
     initialValues: any,
-    onSubmit: ()=>void,
-    validate: ()=>void,
+    onSubmit: *,
     validateSchema: ()=>void,
 };
 
 export const Form = (props: Props) => {
     return (
-        <Formik initialValues={props.initialValues} onSubmit={props.onSubmit} validate={props.validate}
-                validationSchema={props.validateSchema}>
-
-            {props.children}
+        <Formik initialValues={props.initialValues} onSubmit={props.onSubmit} validationSchema={props.validateSchema}>
+                {props.children}
         </Formik>
     );
 };

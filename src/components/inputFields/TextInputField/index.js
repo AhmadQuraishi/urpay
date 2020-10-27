@@ -6,72 +6,72 @@ import Text from "../../Text";
 type InputFieldProps = {
     label: string,
     name: string,
+    value?: string,
     placeholder: String,
-    OnChange?: (value: string) => void,
-    validation?: Boolean,
+    onChange?: (value: string) => void,
+    onFocusOut: (name: string)=>void,
+    onFocus: ()=>void,
     type: 'text' | 'password' | 'number',
-    icon?: String,
+    validationMessage:string,
     disabled?: boolean,
-    validationMethod?: Boolean | ((value: string) => Boolean | { value: Boolean, errorMessage?: string }),
     initialValue?: string,
-    editable?: Boolean,
     keyboardType: 'default' | 'numeric' | 'email-address' | 'phone-pad',
     maxLength?: Number,
     returnKeyType?: 'done' | 'go' | 'next' | 'search' | 'send' | string,
     style?: any,
-    onFocusOut: (name: string)=>void,
 };
 
 const InputField = (props: InputFieldProps) => {
-    const {
-        label,
-        name,
-        type,
-        OnChange,
-        initialValue,
-        editable,
-        keyboardType,
-        maxLength,
-        returnKeyType,
-        placeholder,
-    } = props;
 
-    const [validationMessage, setValidationMessage] = React.useState(null);
-
-    const [FieldValue, setFieldValue] = useState(
-        initialValue ? initialValue : '',
-    );
-    const [isValid, setValid] = React.useState('');
     const [isFocused, handleFocus] = useState(false);
 
-    const validationType = () => {
-        if (typeof isValid === 'boolean') {
-            return isValid;
+    const onBlur = React.useCallback((e) => {
+        if (props.form) {
+            props.form.handleBlur(props.field.name)(e);
         }
-        return isValid.value;
-    };
+        if (props.onFocusOut) {
+            props.onFocusOut()
+        }
 
-    const onBlur = () => {
         handleFocus(false);
-        if (typeof props.onFocusOut === 'function') {
-            const validation = props.onFocusOut(props.name);
-            setValidationMessage(validation);
+
+    }, []);
+
+    const onFocus = React.useCallback(() => {
+        if (props.onFocus) {
+            props.onFocus();
         }
-    }
+        handleFocus(true);
+    }, [])
 
-    const HandleText = (name, value) => {
-        //setFieldValue(value)
-        setValidationMessage(null);
-        OnChange(name, value);
-    };
+    const handleText = React.useCallback((newValue) => {
+        if (props.form) {
+            props.form.handleChange(props.field.name)(newValue);
+        } else {
+            props.onChange(newValue);
+        }
+    }, []);
 
+    const isFieldDisabled = React.useCallback(() => {
+        if (props.form) {
+            return props.form.isSubmitting === true;
+        } else {
+            return props.disabled;
+        }
+    }, []);
+
+
+    /**
+     * Style input field
+     * @returns {[*]}
+     */
     const textStyle = () => {
         const result = [style.InputField];
         if (isFocused) {
             result.push(style.focusedInput);
         }
 
-        if (props.disabled) {
+        if (props.disabled === true) {
             result.push(style.disabledInput);
         }
 
@@ -79,41 +79,50 @@ const InputField = (props: InputFieldProps) => {
             result.push(style.phoneInput);
         }
 
+        if(props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true){
+            result.push(style.borderColorInValid,style.shadowInvalid);
+        }
+
         return result;
     }
 
-    const ValidValue = validationType();
     return (
         <View style={[props.style]}>
-            <Text style={style.label}>
-                {props.label}
-            </Text>
-            <View style={{justifyContent: 'center'}} onLayout={() => {
-            }}>
+            {
+                props.label &&
+                <Text style={style.label}>
+                    {props.label}
+                </Text>
+            }
+            <View style={{justifyContent: 'center'}}>
                 <TextInput
-                    onChangeText={(text) => HandleText(name, text)}
-                    placeholder={placeholder}
+                    value={props.field ? props.field.value : props.value}
+                    onChangeText={handleText}
+                    placeholder={props.placeholder}
                     style={textStyle()}
-                    onFocus={() => handleFocus(true)}
+                    onFocus={onFocus}
                     onBlur={onBlur}
-                    disabled={props.disabled === true}
-                    secureTextEntry={type === 'password' ? iconToggle : false}
-                    defaultValue={initialValue}
-                    editable={editable}
-                    keyboardType={keyboardType}
-                    maxLength={maxLength}
-                    returnKeyType={returnKeyType}/>
+                    secureTextEntry={props.type === 'password'}
+                    defaultValue={props.initialValue}
+                    editable={!isFieldDisabled()}
+                    keyboardType={props.keyboardType}
+                    maxLength={props.maxLength}
+                    returnKeyType={props.returnKeyType}/>
                 {
-                    keyboardType === 'phone-pad' &&
+                    props.keyboardType === 'phone-pad' &&
                     <Text
                         style={Platform.OS === 'ios' ? style.mobileStartCodeText : style.mobileStartCodeTextAndroid}>05</Text>
                 }
             </View>
 
             {
-                validationMessage ?
+                props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true ?
                     <Text style={[style.errorMessage]}>
-                        {validationMessage}
+                        {props.form.errors[props.field.name]}
+                    </Text>
+                    : props.validationMessage ?
+                    <Text style={[style.errorMessage]}>
+                        {props.validationMessage}
                     </Text>
                     : null
             }
@@ -123,16 +132,12 @@ const InputField = (props: InputFieldProps) => {
 };
 
 InputField.defaultProps = {
-    label: '',
-    name: '',
     type: 'text',
     editable: true,
     keyboardType: 'default',
     initialValue: '',
-    validation: false,
+    returnKeyType: 'done',
 };
 
-const styles = (isValid, isFocused, keyboardType, disabled) =>
-    StyleSheet.create({});
 
 export default InputField;

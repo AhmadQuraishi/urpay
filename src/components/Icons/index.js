@@ -98,6 +98,10 @@ import Visa from '../../assets/icons/visa.svg';
 import Alrjahi from '../../assets/icons/Scroll Group 2.svg';
 import ApplePay from '../../assets/icons/Apple-Pay-01.svg';
 
+import Badge from '../../assets/icons/Badgestar.svg';
+import BadgeBenefit from '../../assets/icons/45-Benefit-stars-01.svg';
+import BadgeLessBenefit from '../../assets/icons/46-LessBenefit-stars-01.svg';
+
 
 type Props = {
     name: string,
@@ -347,6 +351,14 @@ function Icon(props: Props) {
             return <Next width={width} height={height} fill={fill} style={style}/>;
         case 'More':
             return <More width={width} height={height} fill={fill} style={style}/>;
+        case 'Badge':
+            return <Badge width={width} height={height} fill={fill || '#F6B6B6'} style={style}/>;
+        case 'BadgeLessBenefit':
+            return <BadgeLessBenefit width={width} height={height} fill={fill} style={style}/>;
+        case 'BadgeBenefit':
+            return <BadgeBenefit width={width} height={height} fill={fill} style={style}/>;
+
+
         case 'Animation_Profile':
             return (
                 <LottieView source={require('../../assets/icons/9993-name-proile-icon-animation-stroke.json')} autoPlay
@@ -388,6 +400,7 @@ function Icon(props: Props) {
             return (
                 <LottieView source={require('../../assets/icons/last_success.json')} speed={0.8} autoPlay loop={false}
                             style={style}/>)
+
 
         default:
             return null;

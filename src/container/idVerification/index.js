@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, Animated} from 'react-native';
+import {View, Animated, Easing} from 'react-native';
 import style from './style';
 import {AppHeader} from "../../components/AppHeader";
 import Text from "../../components/Text";
@@ -14,7 +14,7 @@ type Props = {
 type State = {};
 
 export class IDVerification extends React.Component<Props, State> {
-    animationValue = new Animated.Value(0);
+    animationValue = new Animated.Value(1);
 
     constructor(props) {
         super(props);
@@ -25,20 +25,40 @@ export class IDVerification extends React.Component<Props, State> {
 
     getAnimationStyle(itemIndex: number) {
         if (itemIndex === this.state.activeCardIndex) {
-            return this.animationValue.interpolate({
-                inputRange: [0, 1],
-                outputRange: [0, 1],
-            });
+            return ({
+                transform: [{
+                    scale: this.animationValue.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [0.9, 1],
+                    })
+                }]
+            })
         } else {
-            return this.animationValue.interpolate({
-                inputRange: [0, 1],
-                outputRange: [1, 0.9],
-            });
+            return ({
+                transform: [{
+                    scale: this.animationValue.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [1, 0.9],
+                    })
+                }]
+            })
         }
     }
 
+    /**
+     * set active card and change do the animation.
+     * @param cardIndex
+     */
     onCardPress(cardIndex: number) {
+        if (this.state.activeCardIndex === cardIndex) return;
+
         this.setState({activeCardIndex: cardIndex});
+        this.animationValue.setValue(0);
+        Animated.timing(this.animationValue, {
+            toValue: 1,
+            duration: 300,
+            useNativeDriver: true
+        }).start();
     }
 
     render() {
@@ -51,10 +71,16 @@ export class IDVerification extends React.Component<Props, State> {
                 </View>
                 <PageContainer>
                     <OptionCard onPress={this.onCardPress.bind(this, 0)}
-                                style={{marginTop: -50, marginBottom: 20}}
-                                subTitle={{text: 'Option 1', color: '#000'}}
-                                header={{text: 'Al Rajhi Customer Verification'}}
-                                subHeader={{text: 'Verify your account by Al Rajhi to get full'}}
+                                icon={{}}
+                                style={{
+                                    zIndex: this.state.activeCardIndex === 0 ? 10 : 1,
+                                    marginTop: -50,
+                                    marginBottom: 0,
+                                    ...this.getAnimationStyle(0)
+                                }}
+                                subTitle={{text: 'Option 1', color: '#fff'}}
+                                header={{text: 'Al Rajhi Customer Verification', color: '#fff'}}
+                                subHeader={{text: 'Verify your account by Al Rajhi to get full', color: '#fff'}}
                                 primaryAction={{
                                     label: 'Verify Now', action: () => {
                                     }
@@ -63,21 +89,43 @@ export class IDVerification extends React.Component<Props, State> {
                                     label: 'No', action: () => {
                                     }
                                 }}
-                                bgColor={['#1b51cd', '#3db3f4']}/>
-                    <OptionCard style={{transform: [{scale: this.getAnimationStyle(1)}]}}
-                                onPress={this.onCardPress.bind(this, 0)}
-                                subTitle={{text: 'Option 1', color: '#000'}}
-                                header={{text: 'Al Rajhi Customer Verification'}}
-                                subHeader={{text: 'Verify your account by Al Rajhi to get full'}}
-                                primaryAction={{
-                                    label: 'Verify Now', action: () => {
-                                    }
-                                }}
-                                secondaryAction={{
-                                    label: 'No', action: () => {
-                                    }
-                                }}
-                                bgColor={['#1b51cd', '#3db3f4']}/>
+                                bgColor={['#1b51cd', '#1b51cd', '#3db3f4']}/>
+                    <OptionCard
+                        style={{
+                            zIndex: this.state.activeCardIndex === 0 ? 1 : 10,
+                            ...this.getAnimationStyle(1)
+                        }}
+                        onPress={this.onCardPress.bind(this, 1)}
+                        subTitle={{text: 'Option 2', color: '#000'}}
+                        header={{text: 'Al Rajhi Customer Verification', color: '#1b51cd'}}
+                        subHeader={{text: 'Verify your account by Al Rajhi to get full'}}
+                        primaryAction={{
+                            label: 'Verify Now', action: () => {
+                            }
+                        }}
+                        secondaryAction={{
+                            label: 'No', action: () => {
+                            }
+                        }}
+                        bgColor={['#E6EBF1', '#E6EBF1']}/>
+                    <OptionCard
+                        style={{
+                            zIndex: this.state.activeCardIndex === 2 ? 1 : 10,
+                            ...this.getAnimationStyle(2)
+                        }}
+                        onPress={this.onCardPress.bind(this, 2)}
+                        subTitle={{text: 'Option 3', color: '#000'}}
+                        header={{text: 'Al Rajhi Customer Verification', color: '#1b51cd'}}
+                        subHeader={{text: 'Verify your account by Al Rajhi to get full'}}
+                        primaryAction={{
+                            label: 'Verify Now', action: () => {
+                            }
+                        }}
+                        secondaryAction={{
+                            label: 'No', action: () => {
+                            }
+                        }}
+                        bgColor={['#E6EBF1', '#E6EBF1']}/>
                 </PageContainer>
 
             </View>

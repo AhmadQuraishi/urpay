@@ -1,13 +1,14 @@
 // @flow
 import * as React from 'react';
 import {View, StyleSheet} from 'react-native';
+import style from './style';
 import Text from "../Text";
 import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 
 type Props = {
     amount: number,
-    currency: string,
+    currency?: string,
     amountStyle: Object,
     currencyStyle: Object
 };
@@ -19,21 +20,6 @@ export const Amount = (props: Props) => {
         </View>
     );
 };
-
-const style = StyleSheet.create({
-    mainContainer: {
-        flexDirection: 'row'
-    },
-    amount: {
-        color: AppStyles.font_white,
-        marginRight:5,
-        fontSize: Util.Functions.FontSize(13)
-    },
-    currency: {
-        color: AppStyles.font_white,
-        fontSize: Util.Functions.FontSize(8)
-    }
-})
 
 Amount.defaultProps = {
     currency: 'SAR'

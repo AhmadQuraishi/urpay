@@ -6,7 +6,7 @@ import style from './style';
 import API from '../../API';
 import {AppHeader} from "../../components/AppHeader";
 import InputField from "../../components/inputFields/TextInputField";
-import StandardButton from "../../components/buttons/Button";
+import StandardButton from "../../components/Button";
 import Text from "../../components/Text";
 import {SetToast} from "../../redux.actions/setToast";
 

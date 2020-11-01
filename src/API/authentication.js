@@ -1,7 +1,11 @@
 // @flow
 import axios from 'axios';
 import API from './index';
-import {GENERAL_ISSUE_CUSTOM, INTERNET_CONNECTION_FAILED} from "./_errorCodes";
+import {GENERAL_ISSUE_CUSTOM, INTERNET_CONNECTION_FAILED} from "./_APIErrorCodes";
+import {Util} from "../util";
+import AuthenticationMapping from "./authentication.mapping";
+import {call} from "react-native-reanimated";
+import type {APIHeaderType} from "../util/types";
 
 
 export type Login_API_Type = {
@@ -19,125 +23,70 @@ export type Login_API_Type = {
     poiInfo: { POI: { POINum: string, POIType: string }, POIExpDt: string, POIExpDtHjr: string },
     balance: string,
 }
-export const Login_API = async (mobile: string, password: string) => {
-    const FUNCTION_URL = '/APWalletAuthent';
-    const HashedPass = await API._HashPassword(password);
 
-    const requestData = {
-        APWalletAuthentRq: {
-            Body: {
-                UsrCredentials: {LoginName: mobile, LoginPswd: password}
-            },
-            MsgRqHdr: API._GenerateAPIHeader({functionID: '79000100'})
-        }
-    };
 
-    const request = axios.post(`${API.API_URL_AUTH_SIT}${FUNCTION_URL}`, requestData);
+class Authentication extends AuthenticationMapping {
 
-    return request.then(({data: {APWalletAuthentRs}, headers: {authorization}}) => {
-        const validationResult = API._ValidateResponse(APWalletAuthentRs);
-        if (validationResult !== null) return Promise.reject(validationResult);
-        const responseData = {
-            authToken: authorization,
-            walletNumber: APWalletAuthentRs.Body.WalletDtls.WalletNum,
-            walletType: APWalletAuthentRs.Body.WalletDtls.WalletType,
-            iban: APWalletAuthentRs.Body.WalletDtls.VIBAN,
-            firstName: APWalletAuthentRs.Body.WalletDtls.UsrNameDtls.FirstName,
-            fatherName: APWalletAuthentRs.Body.WalletDtls.UsrNameDtls.FatherName,
-            grandFatherName: APWalletAuthentRs.Body.WalletDtls.UsrNameDtls.GrandFatherName,
-            nickname: APWalletAuthentRs.Body.WalletDtls.UsrNameDtls.NickName,
-            familyName: APWalletAuthentRs.Body.WalletDtls.UsrNameDtls.FamilyName,
-            fullName: APWalletAuthentRs.Body.WalletDtls.UsrNameDtls.FullName,
-            profImage: APWalletAuthentRs.Body.WalletDtls.ProfImage,
-            poiInfo: APWalletAuthentRs.Body.WalletDtls.POIInfo,
-            balance: APWalletAuthentRs.Body.WalletDtls.CurrBal
-        };
-        return Promise.resolve<Login_API_Type>(responseData);
-    }, (e) => {
-        console.log(e);
-        if (e.response && e.response.status === 500) {
-            return Promise.reject(INTERNET_CONNECTION_FAILED)
-        } else {
-            return Promise.reject(GENERAL_ISSUE_CUSTOM);
-        }
-    })
-};
+    CallAPI;
 
-/**
- * Generate OTP Code
- * @param mobileNumber
- * @param walletNum
- * @returns {Promise<R>}
- * @constructor
- */
-export const GenerateOTP = (mobileNumber, walletNum) => {
-    return new Promise(async (resolve, reject) => {
-        const FUNCTION_URL = '/APOTPMng';
+    constructor(validationFunction, callAPI) {
+        super(validationFunction);
+        this.CallAPI = callAPI;
+    }
+
+    async login(mobile: string, password: string) {
+        const FUNCTION_URL = 'APWalletAuthent';
+        const apiReqObjectContainer = 'APWalletAuthentRq';
+        const apiResObjectContainer = 'APWalletAuthentRs';
+        const functionCode = '79000100';
+
+        const requestData = this.loginMappingReq({mobile, password});
+        const msgRqHdr: APIHeaderType = {functionID: functionCode}
+
         try {
-            const requestData = {
-                APOTPMngRq: {
-                    Body: {
-                        MobileNum: mobileNumber,
-                        EventCode: '591',
-                        WalletNum: walletNum
-                    },
-                    MsgRqHdr: API._GenerateAPIHeader({functionID: '80010800', WalletNum: walletNum})
-                }
-            };
-            const {data} = await axios.post(`${API.OTP_API_URL_SIT}${FUNCTION_URL}`, requestData);
-            console.log(data);
-            const validationResult = API._ValidateResponse(data.APOTPMngRs);
-            if (validationResult !== null) return Promise.reject(validationResult);
-            resolve(data.APOTPMngRs);
+            const response = await this.CallAPI('post', FUNCTION_URL, apiReqObjectContainer, requestData, msgRqHdr);
+            return Promise.resolve(this.loginMappingRes(response, apiResObjectContainer));
         } catch (e) {
-            console.log(e);
-            if (e.response && e.response.status === 500) {
-                return reject(INTERNET_CONNECTION_FAILED)
-            } else {
-                return reject(GENERAL_ISSUE_CUSTOM);
-            }
+            return Promise.reject(e);
         }
 
-    })
-};
+    }
 
-/**
- * Validate customer entered OTP
- * @param mobileNumber
- * @param walletNum
- * @param otp
- * @param otpRef
- * @returns {Promise<R>}
- * @constructor
- */
-export const ValidateOTP = (mobileNumber: string, walletNum: string, otp: string, otpRef: any): Promise<any> => {
-    return new Promise(async (resolve, reject) => {
-        const FUNCTION_URL = '/APOTPMng';
+
+    async generateOTP(mobileNum: string, walletNum: string) {
+        const FUNCTION_URL = 'APOTPMng';
+        const apiReqObjectContainer = 'APOTPMngRq';
+        const apiResObjectContainer = 'APOTPMngRs';
+        const functionCode = '80010800';
+
+        const requestData = this.OTPMappingReq({mobile, walletNum});
+        const msgRqHdr: APIHeaderType = {functionID: functionCode, WalletNum: walletNum}
+
         try {
-            const requestData = {
-                APOTPMngRq: {
-                    Body: {
-                        MobileNum: mobileNumber,
-                        WalletNum: walletNum,
-                        OTPInfo: {
-                            OTP: otp,
-                            OTPRef: otpRef
-                        }
-                    },
-                    MsgRqHdr: API._GenerateAPIHeader({functionID: '80010900', WalletNum: walletNum})
-                }
-            };
-            const {data} = await axios.post(`${API.OTP_API_URL_SIT}${FUNCTION_URL}`, requestData);
-            const validationResult = API._ValidateResponse(data.APOTPMngRs);
-            if (validationResult !== null) return reject(validationResult);
-            resolve();
+            const response = await this.CallAPI('post', FUNCTION_URL, apiReqObjectContainer, requestData, msgRqHdr);
+            return Promise.resolve(this.loginMappingRes(response, apiResObjectContainer));
         } catch (e) {
-            if (e.response && e.response.status === 500) {
-                return reject(INTERNET_CONNECTION_FAILED)
-            } else {
-                return reject(GENERAL_ISSUE_CUSTOM);
-            }
+            return Promise.reject(e);
         }
+    }
 
-    })
-};
+    async validateOTP(mobile:string, walletNum:string, otp:string, otpRef:string){
+        const FUNCTION_URL = 'APOTPMng';
+        const apiReqObjectContainer = 'APOTPMngRq';
+        const apiResObjectContainer = 'APOTPMngRs';
+        const functionCode = '80010900';
+
+        const requestData = this.validateOTPMappingReq({mobile, walletNum});
+        const msgRqHdr: APIHeaderType = {functionID: functionCode, WalletNum: walletNum}
+
+        try {
+            const response = await this.CallAPI('post', FUNCTION_URL, apiReqObjectContainer, requestData, msgRqHdr);
+            return Promise.resolve(this.validateOTPMappingRes(response, apiResObjectContainer));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+}
+
+export default Authentication
+

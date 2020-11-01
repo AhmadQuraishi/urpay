@@ -10,7 +10,7 @@ import Text from "../../components/Text";
 import API from '../../API';
 import {Util} from "../../util";
 import {AppHeader} from "../../components/AppHeader";
-import StandardButton from "../../components/buttons/Button";
+import StandardButton from "../../components/Button";
 import Passcode from "../auth.passcode";
 import Toast from "../../redux.reducers/toasts";
 import CustomToast from "../../components/customToast";

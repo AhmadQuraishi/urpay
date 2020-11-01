@@ -3,6 +3,8 @@
 import {Dimensions, PixelRatio, Platform} from "react-native";
 import Keychain from "react-native-keychain";
 import CryptoJS from "react-native-crypto-js";
+import {sha256} from "react-native-sha256";
+import API from "../API";
 
 class Functions {
     FontSize(size: number) {
@@ -113,6 +115,18 @@ class Functions {
                 console.log(text);
         }
     }
+
+
+    HashPassword = (password) => {
+        return new Promise((resolve, reject) => {
+            sha256(password).then(hash => {
+                resolve(hash.toUpperCase());
+            }).catch((e) => {
+                reject(e);
+            })
+        });
+    };
+
 
 }
 

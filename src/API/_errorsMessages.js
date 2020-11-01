@@ -1,4 +1,4 @@
-import {GENERAL_ISSUE_CUSTOM, INTERNET_CONNECTION_FAILED, USER_NOT_FOUND, WRONG_OTP, WALLET_NOT_FOUND} from "./_errorCodes";
+import {GENERAL_ISSUE_CUSTOM, INTERNET_CONNECTION_FAILED, USER_NOT_FOUND, WRONG_OTP, WALLET_NOT_FOUND} from "./_APIErrorCodes";
 
 const ErrorMessage:{en:string,ar:string} = (errorCode) => {
     console.log(errorCode);

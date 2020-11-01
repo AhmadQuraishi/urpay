@@ -1,148 +1,73 @@
 import API from "./index";
 import axios from "axios";
-import {GENERAL_ISSUE_CUSTOM, INTERNET_CONNECTION_FAILED} from "./_errorCodes";
-import type {Login_API_Type} from "./authentication";
 import {Util} from "../util";
 import AsyncStorage from "@react-native-community/async-storage";
-
-const WalletMng = (): void => {
-
-}
+import type {APIHeaderType, GetWalletDetailsResType, ManageTierReqType, ManageWalletReqType} from "../util/types";
+import WalletMngMapping from "./walletMng.mapping";
 
 
-export type GetWalletDtsType = {
-    authToken: string,
-    walletNumber: string,
-    walletType: string,
-    iban: number,
-    firstName: string,
-    fatherName: string,
-    grandFatherName: string,
-    nickname: string,
-    familyName: string,
-    fullName: string,
-    profImage: string,
-    poiInfo: { POI: { POINum: string, POIType: string }, POIExpDt: string, POIExpDtHjr: string },
-    balance: string,
-}
-export const GetWalletDts = (mobile: string, userId: string, type: 'full' | 'summary' = 'summary'): Promise<GetWalletDtsType> => {
-    const FUNCTION_URL = '/APWalletDtlsInq';
+class WalletManage extends WalletMngMapping {
 
-    const reqData = {};
-    if (mobile) {
-        reqData.MobileNum = mobile;
-    } else {
-        reqData.POI = {
-            POINum: userId,
-            POIType: Util.Functions.GetIDType(userId)
+    validate: (req: Object)=>*;
+
+    constructor(validationFunction, callAPI) {
+        super(validationFunction);
+        this.CallAPI = callAPI;
+    }
+
+    async getWalletDts(mobile: string, userId: string, type: 'full' | 'summary' = 'summary'): Promise<GetWalletDetailsResType> {
+        const FUNCTION_URL = 'APWalletDtlsInq';
+        const apiReqObjectContainer = 'APWalletDtlsInqRq';
+        const apiResObjectContainer = 'APWalletDtlsInqRs';
+        const functionCode = type === 'full' ? '79000500' : '79000600';
+
+        const requestData = this.getWalletDtsReq({mobile, userId, type});
+        const msgRqHdr: APIHeaderType = {functionID: functionCode}
+
+        try {
+            const response = await this.CallAPI('post', FUNCTION_URL, apiReqObjectContainer, requestData, msgRqHdr);
+            return Promise.resolve(this.getWalletDtsRes(response, apiResObjectContainer));
+        } catch (e) {
+            return Promise.reject(e);
         }
     }
 
-    const requestData = {
-        APWalletDtlsInqRq: {
-            Body: {
-                ...reqData
-            },
-            MsgRqHdr: API._GenerateAPIHeader({functionID: type === 'full' ? '79000500' : '79000600'})
+    async manageWallet(args:ManageWalletReqType){
+        const FUNCTION_URL = 'APWalletMng';
+        const apiReqObjectContainer = 'APWalletMngRq';
+        const apiResObjectContainer = 'APWalletMngRs';
+        const functionCode = type === 'init' ? '80000100' : type === 'confirm' ? '80000101' : '80000200';
+    
+        const requestData = this.walletManageReq(args);
+        const msgRqHdr: APIHeaderType = {functionID: functionCode}
+    
+        try {
+            const response = await this.CallAPI('post', FUNCTION_URL, apiReqObjectContainer, requestData, msgRqHdr);
+            return Promise.resolve(this.walletManageRes(response, apiResObjectContainer));
+        } catch (e) {
+            return Promise.reject(e);
         }
-    };
+    }
 
-
-    const request = axios.post(`${API.API_URL_SIT}${FUNCTION_URL}`, requestData);
-    return request.then(({data: {APWalletDtlsInqRs}, headers: {authorization}}) => {
-        const validationResult = API._ValidateResponse(APWalletDtlsInqRs);
-        if (validationResult !== null) return Promise.reject(validationResult);
-        const responseData = {
-            mobile: APWalletDtlsInqRs.Body.WalletDtls.UsrContactInfo.MobileNum,
-            authToken: authorization,
-            walletNumber: APWalletDtlsInqRs.Body.WalletDtls.WalletNum,
-            walletType: APWalletDtlsInqRs.Body.WalletDtls.WalletType,
-            iban: APWalletDtlsInqRs.Body.WalletDtls.VIBAN,
-            firstName: APWalletDtlsInqRs.Body.WalletDtls.UsrNameDtls.FirstName,
-            fatherName: APWalletDtlsInqRs.Body.WalletDtls.UsrNameDtls.FatherName,
-            grandFatherName: APWalletDtlsInqRs.Body.WalletDtls.UsrNameDtls.GrandFatherName,
-            nickname: APWalletDtlsInqRs.Body.WalletDtls.UsrNameDtls.NickName,
-            familyName: APWalletDtlsInqRs.Body.WalletDtls.UsrNameDtls.FamilyName,
-            fullName: APWalletDtlsInqRs.Body.WalletDtls.UsrNameDtls.FullName,
-            profImage: APWalletDtlsInqRs.Body.WalletDtls.ProfImage,
-            poiInfo: APWalletDtlsInqRs.Body.WalletDtls.POIInfo,
-            poiNumber: APWalletDtlsInqRs.Body.WalletDtls.POIInfo.POI.POINum,
-            balance: APWalletDtlsInqRs.Body.WalletDtls.CurrBal,
-            biometricEnabled: APWalletDtlsInqRs.Body.BioRecognition === "Y",
-            walletTier: APWalletDtlsInqRs.Body.WalletDtls.WalletTier,
-        };
-        return Promise.resolve(responseData);
-    }, (e) => {
-        console.log(e);
-        if (e.response && e.response.status === 500) {
-            return Promise.reject(INTERNET_CONNECTION_FAILED)
-        } else {
-            return Promise.reject(GENERAL_ISSUE_CUSTOM);
+    async manageTier(args:ManageTierReqType){
+        const FUNCTION_URL = 'APWalletTierMng';
+        const apiReqObjectContainer = 'APWalletTierMngRq';
+        const apiResObjectContainer = 'APWalletTierMngRs';
+        const functionCode = '80010600';
+    
+        const requestData = this.tierManageReq(args);
+        const msgRqHdr: APIHeaderType = {functionID: functionCode}
+    
+        try {
+            const response = await this.CallAPI('post', FUNCTION_URL, apiReqObjectContainer, requestData, msgRqHdr);
+            return Promise.resolve(this.tierManageRes(response, apiResObjectContainer));
+        } catch (e) {
+            return Promise.reject(e);
         }
-    })
+    }
 }
 
-export const WalletManage = (mobile: string, password: string, userId: string, preferLang: string = "EN", walletNum, userDetails: { bioEnabled: boolean } = {}, type: 'init' | 'confirm' | 'update'): * => {
-    const FUNCTION_URL = '/APWalletMng';
 
-
-    const requestData = {
-        APWalletMngRq: {
-            Body: {
-                OTP: "1234",
-                BioRecognition: userDetails.bioEnabled || "",
-                WalletRqDtls: {
-                    WalletType: "C",
-                    WalletNum: walletNum,
-                    UsrNameDtls: {
-                        FullName: ""
-                    },
-                    UsrContactInfo: {
-                        PreferLang: preferLang,
-                        Addr: "",
-                        PostalCode: "",
-                        City: "",
-                        MobileNum: mobile
-                    },
-                    POIInfo: {
-                        POI: {
-                            POINum: userId,
-                            POIType: Util.Functions.GetIDType(userId)
-                        }
-                    },
-                    UsrCredentials: {
-                        LoginName: mobile,
-                        LoginPswd: password
-                    }
-                }
-            },
-            MsgRqHdr: API._GenerateAPIHeader({functionID: type === 'init' ? '80000100' : type === 'confirm' ? '80000101' : '80000200'})
-        }
-    };
-
-
-    const request = axios.post(`${API.API_URL_SIT}${FUNCTION_URL}`, requestData);
-    return request.then(({data: {APWalletMngRs}, headers: {authorization}}) => {
-        const validationResult = API._ValidateResponse(APWalletMngRs);
-        if (validationResult !== null) return Promise.reject(validationResult);
-        const responseData = {
-            authToken: authorization,
-            walletNumber: APWalletMngRs.Body.WalletDtls.WalletNum,
-            walletType: APWalletMngRs.Body.WalletDtls.WalletType,
-            mobile: APWalletMngRs.Body.WalletDtls.UsrContactInfo.MobileNum,
-            POINum: APWalletMngRs.Body.WalletDtls.POIInfo.POI.POINum,
-            POIType: APWalletMngRs.Body.WalletDtls.POIInfo.POI.POIType,
-        };
-        return Promise.resolve(responseData);
-    }, (e) => {
-        console.log(e);
-        if (e.response && e.response.status === 500) {
-            return Promise.reject(INTERNET_CONNECTION_FAILED)
-        } else {
-            return Promise.reject(GENERAL_ISSUE_CUSTOM);
-        }
-    })
-};
 
 
 export const TierManage = (userId: string, POINum, expiryDate, walletNum, userDetails): * => {
@@ -179,7 +104,7 @@ export const TierManage = (userId: string, POINum, expiryDate, walletNum, userDe
                         FullName: userDetails.englishName || `${userDetails.firstEnglishName} ${userDetails.secondEnglishName} ${userDetails.lastEnglishName}` || "",
                     },
                     UsrNameDtlsAr: {
-                        FamilyName: userDetails.lastArabicName || userDetails.arabicFamilyName ||  "",
+                        FamilyName: userDetails.lastArabicName || userDetails.arabicFamilyName || "",
                         FatherName: userDetails.secondArabicName || userDetails.arabicFamilyName || "",
                         FirstName: userDetails.firstArabicName || userDetails.arabicFamilyName || "",
                         GrandFatherName: userDetails.thirdArabicName || userDetails.arabicFamilyName || "",
@@ -255,7 +180,7 @@ export const CheckPaymentStatus = (walletNum: string, txn: string): * => {
                 WalletNum: walletNum.toString(),
                 MADATrnRefNum: txn.toString()
             },
-            MsgRqHdr: API._GenerateAPIHeader({functionID: "79010500",WalletNum:walletNum})
+            MsgRqHdr: API._GenerateAPIHeader({functionID: "79010500", WalletNum: walletNum})
         }
     };
 

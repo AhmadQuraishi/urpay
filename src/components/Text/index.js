@@ -1,7 +1,7 @@
 // @flow
 import React, {Component} from 'react';
 import {Text as ReactText} from 'react-native';
-import customStyle from './style.scss';
+import style from './style';
 
 type Props = {
     weight?: 'bold' | 'light' | 'regular'
@@ -12,13 +12,13 @@ class Text extends Component<Props> {
     fontWeight = ()=>{
         switch (this.props.weight){
             case 'bold':
-                return customStyle.fontBold;
+                return style.bold;
             case 'light':
-                return customStyle.fontLight;
+                return style.light;
             case 'regular':
-                return customStyle.fontRegular;
+                return style.regular;
             default:
-                return customStyle.fontRegular;
+                return style.regular;
         }
     }
 

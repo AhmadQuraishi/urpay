@@ -3,7 +3,7 @@ import * as React from 'react';
 import {Animated, Dimensions, Image, ScrollView, View} from 'react-native';
 import style from './style';
 import Text from "../Text";
-import StandardButton from "../buttons/Button";
+import Button from "../Button";
 
 type Props = {
     height: string | number,
@@ -166,9 +166,7 @@ class Carousel extends React.Component<Props, State> {
                         })
                     }
                 </View>
-                <StandardButton label={'Get Started'} action={this.props.action} style={style.getStartedButt}
-                                withShadow={true}
-                                fontStyle={style.getStartedFont} color={"primary"} shape={"round"}/>
+                <Button label={'Get Started'} action={this.props.action} style={style.getStartedButt} type={"primary"}/>
             </View>
         );
     };

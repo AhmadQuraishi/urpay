@@ -4,7 +4,7 @@ import {View} from 'react-native'
 import style from './style';
 import {Amount} from "../../components/Amount";
 import Text from "../../components/Text";
-import StandardButton from "../../components/buttons/Button";
+import StandardButton from "../../components/Button";
 import Icon from "../../components/Icons";
 import {AppStyles} from "../../App.style";
 

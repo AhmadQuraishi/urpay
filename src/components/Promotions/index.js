@@ -20,7 +20,7 @@ export const Promotions = (props: Props) => {
                                 <Image source={{uri: prom.img}} style={style.img} resizeMode={"cover"}/>
                                 <View style={style.textContainer}>
                                     <Text style={style.text_1} numberOfLines={1}>{prom.text_1}</Text>
-                                    <Text style={style.text_2} >{prom.text_2}</Text>
+                                    <Text style={style.text_2}>{prom.text_2}</Text>
                                 </View>
                             </View>
                         )

@@ -7,7 +7,7 @@ import style from './style';
 import API from '../../API';
 import {AppHeader} from "../../components/AppHeader";
 import InputField from "../../components/inputFields/TextInputField";
-import StandardButton from "../../components/buttons/Button";
+import StandardButton from "../../components/Button";
 import Text from "../../components/Text";
 import {SetToast} from "../../redux.actions/setToast";
 import SetUserDetails from "../../redux.actions/setUserDetails";
@@ -39,10 +39,11 @@ export const Login = (props: Props) => {
     const onSubmit: * = async (values, actions) => {
         try {
             const mobile = "05" + formData.current.mobile;
+            props.navigation.push('Login_OTP', {mobile: mobile})
+            return;
             const response = await API.API_Calls.GetWalletDts(mobile, null);
-            console.log(response);
             dispatch(SetUserDetails(response));
-            props.navigation.push('Otp', {type: 'login', mobile: mobile})
+            props.navigation.push('Login_OTP', {mobile: mobile})
             setSubmitting(false);
         } catch (e) {
             dispatch(SetToast(API.HandleErrorMessages(e), "warning"));
@@ -62,8 +63,8 @@ export const Login = (props: Props) => {
                         <FormBody>
                             <Field name={'mobile'} component={InputField} keyboardType={'phone-pad'}
                                    label={'Mobile'} placeholder={'XXXXXXXX'} style={{marginBottom: 20}}/>
-                            <Field name={'password'} component={InputField} keyboardType={'default'}
-                                   label={'Mobile'} placeholder={'Please enter'}/>
+                            <Field name={'password'} component={InputField} type={'password'} keyboardType={'default'}
+                                   label={'Password'} placeholder={'Please enter'} />
 
                             <StandardButton label={'NEXT'} action={handleSubmit} loading={isSubmitting}
                                             shape={'round'}

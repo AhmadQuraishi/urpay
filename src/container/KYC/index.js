@@ -1,12 +1,11 @@
 // @flow
 import * as React from 'react';
-import {View, SafeAreaView, ScrollView, StyleSheet} from 'react-native';
+import {ScrollView, StyleSheet} from 'react-native';
 import {AppHeader} from '../../components/AppHeader';
 import {AppStyles} from '../../App.style';
 import {Util} from '../../util';
 import InputField from '../../components/inputFields/TextInputField';
-import DropDown from '../../components/inputFields/dropdownField';
-import StandardButton from '../../components/buttons/Button';
+import StandardButton from '../../components/Button';
 
 const KYC = (props) => {
     const Form = React.useRef({
@@ -103,24 +102,24 @@ const KYC = (props) => {
                     disabled={submitting}
                     OnChange={handleChange}
                 />
-                <DropDown
-                    options={[
-                        {id: 1, value: 'Goverment Sector'},
-                        {id: 2, value: 'Home Maker'},
-                        {id: 3, value: 'Military'},
-                        {id: 4, value: 'Private Sector'},
-                        {id: 5, value: 'Retired'},
-                        {id: 6, value: 'Self Employed'},
-                        {id: 7, value: 'Student'},
-                        {id: 8, value: 'Unemployment'},
-                        {id: 9, value: 'Employed'},
-                    ]}
-                    validationMetheod={validateFormField}
-                    name={'employmentStatus'}
-                    label={'Employment Status'}
-                    OnChange={handleChange}
-                    disabled={submitting}
-                />
+                {/*<DropDown*/}
+                {/*    options={[*/}
+                {/*        {id: 1, value: 'Goverment Sector'},*/}
+                {/*        {id: 2, value: 'Home Maker'},*/}
+                {/*        {id: 3, value: 'Military'},*/}
+                {/*        {id: 4, value: 'Private Sector'},*/}
+                {/*        {id: 5, value: 'Retired'},*/}
+                {/*        {id: 6, value: 'Self Employed'},*/}
+                {/*        {id: 7, value: 'Student'},*/}
+                {/*        {id: 8, value: 'Unemployment'},*/}
+                {/*        {id: 9, value: 'Employed'},*/}
+                {/*    ]}*/}
+                {/*    validationMetheod={validateFormField}*/}
+                {/*    name={'employmentStatus'}*/}
+                {/*    label={'Employment Status'}*/}
+                {/*    OnChange={handleChange}*/}
+                {/*    disabled={submitting}*/}
+                {/*/>*/}
                 <InputField
                     type={'text'}
                     keyboardType={'default'}
@@ -130,50 +129,50 @@ const KYC = (props) => {
                     onFocusOut={validateFormField}
                     OnChange={handleChange}
                 />
-                <DropDown
-                    options={[
-                        {id: 1, value: 'Salary'},
-                        {id: 2, value: 'Savings'},
-                        {id: 3, value: 'Government payments'},
-                        {id: 4, value: 'Inheritance'},
-                        {id: 5, value: 'Other'},
-                    ]}
-                    name={'sourceOfIncome'}
-                    label={'Source of Income'}
-                    validationMetheod={validateFormField}
-                    OnChange={handleChange}
-                    disabled={submitting}
-                />
-                <DropDown
-                    options={[
-                        {id: 1, value: 'SAR 2,000 and below'},
-                        {id: 2, value: 'SAR 2,000 to 5,000'},
-                        {id: 3, value: 'SAR 5,000 to 10,000'},
-                        {id: 4, value: 'SAR 10,000 to 20,000'},
-                        {id: 5, value: 'SAR 20,000 and above'},
-                    ]}
-                    name={'incomeRange'}
-                    label={'Income Range'}
-                    validationMetheod={validateFormField}
-                    OnChange={handleChange}
-                    disabled={submitting}
-                />
-                <DropDown
-                    options={[
-                        {id: 1, value: 'Advisor'},
-                        {id: 2, value: 'Announcer of the prayer'},
-                        {id: 3, value: 'Announcer'},
-                        {id: 4, value: 'Artist'},
-                        {id: 5, value: 'Attorney at law'},
-                        {id: 6, value: 'Accountant'},
-                        {id: 7, value: 'Administration'},
-                    ]}
-                    name={'profession'}
-                    label={'Profession'}
-                    validationMetheod={validateFormField}
-                    OnChange={handleChange}
-                    disabled={submitting}
-                />
+                {/*<DropDown*/}
+                {/*    options={[*/}
+                {/*        {id: 1, value: 'Salary'},*/}
+                {/*        {id: 2, value: 'Savings'},*/}
+                {/*        {id: 3, value: 'Government payments'},*/}
+                {/*        {id: 4, value: 'Inheritance'},*/}
+                {/*        {id: 5, value: 'Other'},*/}
+                {/*    ]}*/}
+                {/*    name={'sourceOfIncome'}*/}
+                {/*    label={'Source of Income'}*/}
+                {/*    validationMetheod={validateFormField}*/}
+                {/*    OnChange={handleChange}*/}
+                {/*    disabled={submitting}*/}
+                {/*/>*/}
+                {/*<DropDown*/}
+                {/*    options={[*/}
+                {/*        {id: 1, value: 'SAR 2,000 and below'},*/}
+                {/*        {id: 2, value: 'SAR 2,000 to 5,000'},*/}
+                {/*        {id: 3, value: 'SAR 5,000 to 10,000'},*/}
+                {/*        {id: 4, value: 'SAR 10,000 to 20,000'},*/}
+                {/*        {id: 5, value: 'SAR 20,000 and above'},*/}
+                {/*    ]}*/}
+                {/*    name={'incomeRange'}*/}
+                {/*    label={'Income Range'}*/}
+                {/*    validationMetheod={validateFormField}*/}
+                {/*    OnChange={handleChange}*/}
+                {/*    disabled={submitting}*/}
+                {/*/>*/}
+                {/*<DropDown*/}
+                {/*    options={[*/}
+                {/*        {id: 1, value: 'Advisor'},*/}
+                {/*        {id: 2, value: 'Announcer of the prayer'},*/}
+                {/*        {id: 3, value: 'Announcer'},*/}
+                {/*        {id: 4, value: 'Artist'},*/}
+                {/*        {id: 5, value: 'Attorney at law'},*/}
+                {/*        {id: 6, value: 'Accountant'},*/}
+                {/*        {id: 7, value: 'Administration'},*/}
+                {/*    ]}*/}
+                {/*    name={'profession'}*/}
+                {/*    label={'Profession'}*/}
+                {/*    validationMetheod={validateFormField}*/}
+                {/*    OnChange={handleChange}*/}
+                {/*    disabled={submitting}*/}
+                {/*/>*/}
                 <StandardButton
                     label={'Submit'}
                     action={onSubmit}

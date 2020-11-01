@@ -16,11 +16,12 @@ import CustomToast from "./src/components/customToast";
 import MainRoutes from "./src/routes";
 import OTP from "./src/components/OTP";
 import Passcode from "./src/components/Passcode";
+import {IDVerification} from "./src/container/idVerification";
 
 
 const RootReducer = createStore(Reducers);
 
-type StatesTypes={
+type StatesTypes = {
     isLoggedIn: null | boolean,
 }
 
@@ -48,10 +49,12 @@ class App extends React.Component<{}, StatesTypes> {
     }
 
 
-
-
     render() {
         const {isLoggedIn} = this.state;
+        return (
+            <IDVerification close={() => {
+            }} pageHeaderText={'Please verify your ID using one of below options'}/>
+        )
         return (
             <Provider store={RootReducer}>
                 <CustomToast>

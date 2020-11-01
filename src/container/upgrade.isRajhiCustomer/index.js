@@ -6,7 +6,7 @@ import API from '../../API';
 import Icon from "../../components/Icons";
 import {AppHeader} from "../../components/AppHeader";
 import Text from "../../components/Text";
-import StandardButton from "../../components/buttons/Button";
+import StandardButton from "../../components/Button";
 import {useDispatch, useSelector} from "react-redux";
 import {sub} from "react-native-reanimated";
 import {Nafath} from "./nafath";

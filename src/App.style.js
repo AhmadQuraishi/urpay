@@ -6,6 +6,80 @@ import {color} from "react-native-reanimated";
 
 
 class AppStyles {
+
+    header_bg_color = '#2d4396';
+    header_txt_color = '#fff';
+    header_icon_color = '#fff';
+
+
+    primary_heading_color = '#2d4396';
+    primary_description_color = '#2d4396';
+
+
+
+
+
+    otp_bg_color = '#2d4396';
+    otp_heading_color = '#2d4396';
+    otp_description_color = '#2d4396';
+
+    dashboard_header_bg_color = '#2d4396';
+    dashboard_header_txt_color = '#2d4396';
+    dashboard_header_icon_color = '#2d4396';
+    dashboard_header_cta_color = '#2d4396';
+    dashboard_curve_card_color = '#2d4396';
+    dashboard_curve_card_text_color = '#2d4396';
+    dashboard_icon_color = '#2d4396';
+    dashboard_card_bg_color = '#2d4396';
+    dashboard_card_shadow_color = '#2d4396';
+    dashboard_card_txt_color = '#2d4396';
+    dashboard_card_icon_color = '#2d4396';
+
+    cta_primary_color_bg = '#2d4396';
+    cta_primary_color_border = '#2d4396';
+    cta_primary_color_text = '#fff';
+    cta_primary_color_shadow = '#2d4396';
+
+    cta_secondary_color_bg = '#00b894';
+    cta_secondary_color_border = '#00b894';
+    cta_secondary_color_text = '#fff';
+    cta_secondary_color_shadow = '#00b894';
+
+    cta_tertiary_color_bg = '#2d4396';
+    cta_tertiary_color_border = '#2d4396';
+    cta_tertiary_color_text = '#2d4396';
+    cta_tertiary_color_shadow = '#2d4396';
+
+
+    promotion_heading_color = '#2d4396';
+    promotion_description_color = '#2d4396';
+
+    bg_color_default = '#2d4396';
+    // bg_color_2= '#2d4396';
+    bg_color_3 = '#2d4396';
+
+    form_bg_color = '#2d4396';
+    form_field_border_color = '#2d4396';
+    form_field_text_color = '#2d4396';
+    form_field_label_color = '#2d4396';
+    form_description_text_color = '#2d4396';
+
+    nav_bg_color = '#2d4396';
+    nav_text_color = '#2d4396';
+    nav_icon_color = '#2d4396';
+
+
+    card_bg_color = '#2d4396';
+    card_heading_color = '#2d4396';
+    card_description_color = '#2d4396';
+    card_icon_color = '#2d4396';
+
+    //============= general ==============
+    disabled_opacity: number = 0.5;
+    header_height = 60;
+    page_padding = 15;
+    card_border_radius = 10;
+
     isYouth: boolean = false;
     //=============== colors ===============
     color_primary: string;
@@ -23,7 +97,7 @@ class AppStyles {
 
     bg_color_1: string = '#f3f7fd';
     bg_color_2: string = '#2d4396';
-    youth_bg_color:string = '#d6fffb';
+    youth_bg_color: string = '#d6fffb';
 
     border_light: string = '#6d7691';
     border_dark: string;
@@ -62,11 +136,7 @@ class AppStyles {
     button_disabled: string = '#e9e9e9';
     button_success: string = '#00b894';
     button_warning: string = '#fe5f5f';
-    //============= general ==============
-    disabled_opacity: number = 0.5;
-    header_height = 60;
-    page_padding = 15;
-    card_border_radius = 10;
+
 
     constructor(colors: Object) {
 

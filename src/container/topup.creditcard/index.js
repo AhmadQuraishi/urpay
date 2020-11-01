@@ -10,7 +10,7 @@ import {useDispatch, useSelector} from "react-redux";
 import {Util} from "../../util";
 import {Amount} from "../../components/Amount";
 import InputField from "../../components/inputFields/TextInputField";
-import StandardButton from "../../components/buttons/Button";
+import StandardButton from "../../components/Button";
 import {MicroSite} from "./microsite";
 import {SetToast} from "../../redux.actions/setToast";
 import ErrorMessage from "../../API/_errorsMessages";
@@ -26,9 +26,9 @@ export const CreditCard = (props: Props) => {
     const [submitting, setSubmitting] = React.useState(false);
     const txnNumber = React.useRef();
 
-    React.useEffect(()=>{
+    React.useEffect(() => {
         console.log('Updaet');
-    },[]);
+    }, []);
 
     const goBack = React.useCallback(() => {
         props.navigation.goBack()
@@ -58,7 +58,7 @@ export const CreditCard = (props: Props) => {
                     const res = await API.API_Calls.Payments.CheckPaymentStatus(UserDetails.walletNumber, txnNumber.current);
                     const walletDts = await API.API_Calls.GetWalletDts(UserDetails.mobile, null, 'full');
                     dispatch(SetUserDetails(walletDts));
-                    props.navigation.navigate('CreditcardSuccess',{amount:amount});
+                    props.navigation.navigate('CreditcardSuccess', {amount: amount});
                     break;
                 case 'failed':
                     break;
@@ -103,7 +103,8 @@ export const CreditCard = (props: Props) => {
                     <View style={style.cardOne}>
                         <View style={{alignItems: 'flex-start'}}>
                             <Text style={style.smallText}>Balance</Text>
-                            <Amount amount={Util.Functions.MoneyFormat(UserDetails.balance)} currencyStyle={style.currencyText}
+                            <Amount amount={Util.Functions.MoneyFormat(UserDetails.balance)}
+                                    currencyStyle={style.currencyText}
                                     amountStyle={style.bigText} currency={'SAR'}/>
                         </View>
                         <View style={{alignItems: 'flex-end'}}>

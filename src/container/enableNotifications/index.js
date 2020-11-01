@@ -5,7 +5,7 @@ import style from './style';
 import {AppHeader} from "../../components/AppHeader";
 import Icon from "../../components/Icons";
 import Text from "../../components/Text";
-import StandardButton from "../../components/buttons/Button";
+import StandardButton from "../../components/Button";
 import {useDispatch} from "react-redux";
 import {LOGIN_STATUS, SetLoginStatus} from "../../redux.actions/setLoginStatus";
 

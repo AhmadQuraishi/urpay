@@ -5,7 +5,7 @@ import style from './style';
 import Icon from "../../components/Icons";
 import {AppHeader} from "../../components/AppHeader";
 import Text from "../../components/Text";
-import StandardButton from "../../components/buttons/Button";
+import StandardButton from "../../components/Button";
 
 
 type Props = {

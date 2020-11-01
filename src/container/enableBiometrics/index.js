@@ -8,7 +8,7 @@ import API from '../../API';
 import {AppHeader} from "../../components/AppHeader";
 import Icon from "../../components/Icons";
 import Text from "../../components/Text";
-import StandardButton from "../../components/buttons/Button";
+import StandardButton from "../../components/Button";
 import {useDispatch, useSelector} from "react-redux";
 import {SetToast} from "../../redux.actions/setToast";
 import SetUserDetails from "../../redux.actions/setUserDetails";

@@ -3,7 +3,7 @@ import {Dashboard} from "../container/dashboard";
 import {createStackNavigator} from "@react-navigation/stack";
 import {Tour} from "../container/tour";
 import {Registration} from "../container/auth.registeration";
-import OTP from "../container/auth.otp";
+import OTP, {Login_OTP} from "../container/auth.otp";
 import Passcode from "../container/auth.passcode";
 import {EnableBiometrics} from "../container/enableBiometrics";
 import {EnableNotifications} from "../container/enableNotifications";
@@ -36,8 +36,8 @@ const PublicRoutes = [
         component: Login
     },
     {
-        name: 'Otp',
-        component: OTP,
+        name: 'Login_OTP',
+        component: Login_OTP,
         visible: false
     },
     {

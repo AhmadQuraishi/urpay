@@ -4,7 +4,7 @@ import {Text} from 'react-native';
 import Carousel from "../../components/Carousel";
 import {AppStyles} from "../../App.style";
 import Icon from "../../components/Icons";
-import StandardButton from "../../components/buttons/Button";
+import StandardButton from "../../components/Button";
 import {useDispatch} from "react-redux";
 import {SetToast} from "../../redux.actions/setToast";
 import {Loader} from "../../components/Loader";

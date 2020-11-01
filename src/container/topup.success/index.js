@@ -6,7 +6,7 @@ import {AppHeader} from "../../components/AppHeader";
 import {AppStyles} from "../../App.style";
 import Text from "../../components/Text";
 import Icon from "../../components/Icons";
-import StandardButton from "../../components/buttons/Button";
+import StandardButton from "../../components/Button";
 import {Util} from "../../util";
 
 

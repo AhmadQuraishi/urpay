@@ -1,7 +1,7 @@
 import {Util} from "../util";
 import API from "./index";
 import axios from "axios";
-import {GENERAL_ISSUE_CUSTOM, INTERNET_CONNECTION_FAILED} from "./_errorCodes";
+import {GENERAL_ISSUE_CUSTOM, INTERNET_CONNECTION_FAILED} from "./_APIErrorCodes";
 import type {GetWalletDtsType} from "./walletMng";
 
 

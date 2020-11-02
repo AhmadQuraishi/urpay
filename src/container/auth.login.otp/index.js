@@ -1,4 +1,4 @@
-// @flow 
+// @flow
 import * as React from 'react';
 import {View} from 'react-native';
 import OTP from "../../components/OTP";
@@ -12,7 +12,8 @@ export const Login_OTP = (props: Props) => {
         return new Promise((resolve, reject) => {
             try {
                 //call OTP API
-                reject('dd');
+                resolve();
+                props.navigation.navigate('Login_Passcode');
             } catch (e) {
                 Util.Functions.Logging(e);
                 reject('error');
@@ -26,7 +27,9 @@ export const Login_OTP = (props: Props) => {
 
     return (
         <View style={{flex: 1}}>
-            <OTP navigation={props.navigation} close={goBack} onSubmit={onSubmit} route={props.route}/>
+            <OTP navigation={props.navigation} title={'VERIFICATION CODE'}
+                 message={'Please enter the code you received on your mobile'} close={goBack} onSubmit={onSubmit}
+                 route={props.route}/>
             <Loader visible={submitting}/>
         </View>
     );

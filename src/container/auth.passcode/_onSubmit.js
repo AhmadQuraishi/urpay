@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-community/async-storage";
 import {Util} from "../../util";
 import Keychain from "react-native-keychain";
 import {LOGIN_STATUS} from "../../redux.actions/setLoginStatus";
-import API from "../../API";
+import API from "../../api";
 import SetUserDetails from "../../redux.actions/setUserDetails";
 
 export async function _OnSubmit_Login(route, passcode) {

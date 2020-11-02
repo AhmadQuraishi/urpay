@@ -8,7 +8,7 @@ import {
     TouchableOpacity,
     ScrollView, Modal
 } from 'react-native';
-import API from '../../API';
+import API from '../../api';
 import Title from '../../components/Typogrphy/Title';
 import Icon from '../../components/Icons';
 import Switcher from '../../components/Switcher';

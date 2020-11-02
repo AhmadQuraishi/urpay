@@ -1,14 +1,20 @@
 // @flow
 import * as React from 'react';
-import {View, SafeAreaView, ScrollView} from 'react-native';
+import {ScrollView, View} from 'react-native';
 import {useDispatch} from "react-redux";
+import {Field} from "formik";
 import style from './style';
-import API from '../../API';
+import i18n from '../../i18next/i18n';
+import API from '../../api';
 import {AppHeader} from "../../components/AppHeader";
 import InputField from "../../components/inputFields/TextInputField";
-import StandardButton from "../../components/Button";
+import Button from "../../components/Button";
 import Text from "../../components/Text";
 import {SetToast} from "../../redux.actions/setToast";
+import {Form} from "../../components/Form";
+import FormBody from "../../components/FormBody";
+import {Util} from "../../util";
+
 
 
 type Props = {
@@ -30,44 +36,6 @@ export const Registration = (props: Props) => {
         props.navigation.push("Login");
     }, []);
 
-
-    const validateFormField = React.useCallback((name: string) => {
-        if (name === 'mobile') {
-            if (formData.current.mobile.length !== 8) {
-                setIsFormValid({...isFormValid, mobile: false});
-                return ('Please enter a valid mobile number');
-            } else {
-                setIsFormValid({...isFormValid, mobile: true});
-                return null
-            }
-        } else if (name === 'id') {
-            //todo checksum for the id
-            const startChar = formData.current.id.substring(0, 1);
-            if (startChar !== "1" && startChar !== "2") {
-                setIsFormValid({...isFormValid, id: false});
-                return ('Please enter a valid ID');
-            } else if ((startChar !== "1" || startChar !== "2") && formData.current.id.length !== 10) {
-                setIsFormValid({...isFormValid, id: false});
-                return ('Please enter a valid ID');
-            } else {
-                setIsFormValid({...isFormValid, id: true});
-                return null
-            }
-        } else {
-            return null
-        }
-
-    }, [formData, isFormValid]);
-
-    const onInputChange = React.useCallback((type: string, value) => {
-        switch (type) {
-            case 'mobile':
-                formData.current.mobile = value;
-                break;
-            case 'id':
-                formData.current.id = value;
-        }
-    }, [formData]);
 
     const onSubmit = React.useCallback(async () => {
         setSubmitting(true);
@@ -101,24 +69,32 @@ export const Registration = (props: Props) => {
     }, [formData]);
 
     return (
-        <>
+        <View style={{flex: 1}}>
             <AppHeader headerText={"Get Started"} bgColor={'color_1'}
                        rightIcon={[{icon: 'Cancel', type: 'text', action: goBack}]}/>
-            <ScrollView style={style.mainContainer} keyboardShouldPersistTaps='handled'>
-                <InputField type={"text"} keyboardType={"phone-pad"} label={"Mobile"} name={"mobile"}
-                            onFocusOut={validateFormField} disabled={submitting}
-                            placeholder={"XXXX XXXX"} OnChange={onInputChange}/>
+            <>
+                <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}
+                      validateSchema={Util.FormValidations.registration}>
+                    {
+                        ({handleSubmit, isSubmitting}) => (
+                            <FormBody>
+                                <Field name={'mobile'} component={InputField} keyboardType={'phone-pad'}
+                                       label={i18n.t('authentication.mobile')} placeholder={'XXXXXXXX'} style={{marginBottom: 20}}/>
+                                <Field name={'id'} component={InputField} keyboardType={'numeric'}
+                                       label={i18n.t('authentication.id')} placeholder={i18n.t('general.messages.1')} style={{marginBottom: 20}}/>
+                                <Button label={i18n.t('authentication.next')} action={handleSubmit} loading={isSubmitting} shape={'round'}
+                                        type={'primary'}
+                                        style={{width: '100%', marginTop: 50}}
+                                        disabled={isSubmitting}/>
+                                <Text style={style.haveAccountText} onPress={navigateToLogin}>
+                                    Already have an account? <Text style={style.loginText}>SIGN IN</Text>
+                                </Text>
+                            </FormBody>
+                        )
+                    }
+                </Form>
+            </>
 
-                <InputField type={"text"} keyboardType={"numeric"} label={"National ID/Iqama ID"} name={"id"}
-                            placeholder={"Enter 10 digits"} style={{marginTop: 20}} disabled={submitting}
-                            OnChange={onInputChange} onFocusOut={validateFormField}/>
-                <StandardButton label={'NEXT'} action={onSubmit} loading={submitting} shape={'round'} color={'primary'}
-                                style={{width: '100%', marginTop: 50}}
-                                disabled={isFormValid.mobile === false || isFormValid.id === false || submitting}/>
-                <Text style={style.haveAccountText} onPress={navigateToLogin}>
-                    Already have an account? <Text style={style.loginText}>SIGN IN</Text>
-                </Text>
-            </ScrollView>
-        </>
+        </View>
     );
 };

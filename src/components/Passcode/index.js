@@ -54,7 +54,7 @@ class Passcode extends React.Component<PasscodeType, State> {
             duration: this._animationTime,
             useNativeDriver: true
         }).start(() => {
-            this.props.navigation.goBack();
+            this.props.close();
         });
     };
 
@@ -67,8 +67,8 @@ class Passcode extends React.Component<PasscodeType, State> {
                 <View style={[style.mainContainer]}
                       keyboardShouldPersistTaps={'always'}>
                     <View style={style.textContainer}>
-                        <Text style={style.header}>VERIFICATION CODE</Text>
-                        <Text style={[style.message]}>
+                        <Text type={'h2-r'} style={style.header}>VERIFICATION CODE</Text>
+                        <Text type={'normal'} style={[style.message]}>
                             {this.props.message}
                         </Text>
                     </View>

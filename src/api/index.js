@@ -17,25 +17,22 @@ class API extends _APIErrorCodes {
 
     generateAPIHeader(data: APIHeaderType) {
         return ({
-            BuildVersion: "1.2",
-            ClientDt: "2020-03-30T12:00:00",
-            CustLangPref: "EN",
-            DevInfo: {
-                DevIP: '',
-                DevId: '00000000-0000-0000-7199-b51e5b4ff8dd',
-                DevOS: 'IOS',
-                DevOSVersion: '12'
-            },
-            RqMode: "1",
-            FuncId: data.functionID || '',
-            RqUID: data.RqUID || `PAYC${new Date().getTime()}`,
-            SCId: data.SCId || 'PAYC',
-            UserId: data.UserId || '',
-            WalletNum: data.WalletNum || ''
+            "X-Content-Type": "application/json;charset=UTF-8",
+            "X-Request-Id": "",
+            "X-Session-Id": "",
+            "X-Device-Token": data.deviceToken || "",
+            "X-Session-Language": data.lang || "",
+            "X-Device-Platform": data.devPlatform || "",
+            "X-App-Version": data.appVersion || "",
+            "X-Latitude": data.lat || "",
+            "X-Longitude": data.long || "",
+            "X-Client-Id": "",
+            "X-Client-Secret ": '',
+            "X-Security-Token ": data.jwt || ""
         });
     };
 
-    validateResponse({MsgRsHdr: {Status: {StatusCode, StatusDesc}}}) {
+    validateResponse({header: {status: {code, description}}}) {
         if (StatusCode.substring(0, 1) !== 'I') {
             return StatusCode
         } else {
@@ -50,31 +47,33 @@ class API extends _APIErrorCodes {
             case 'post':
                 request = axios.post(`${this.WALLET_CORE_API}/${apiURL}`,
                     {
-                        [apiContainerTag]: {
-                            Body: {...body},
-                            MsgRqHdr: this.generateAPIHeader(...header)
-                        }
+                        [apiContainerTag]: body
                     },
                     {
-                        params: {...param}, ...config
+                        headers: {...this.generateAPIHeader(...header)},
+                        params: {...param},
+                        ...config
                     }
                 );
                 break;
             case 'put':
                 request = axios.put(`${this.WALLET_CORE_API}/${apiURL}`,
                     {
-                        Body: {...body},
-                        MsgRqHdr: this.generateAPIHeader(...header)
+                        [apiContainerTag]: body
                     },
                     {
-                        params: {...param}, ...config
+                        headers: {...this.generateAPIHeader(...header)},
+                        params: {...param},
+                        ...config
                     }
                 );
                 break;
             case 'get':
                 request = axios.get(`${this.WALLET_CORE_API}/${apiURL}`,
                     {
-                        params: {...param}, ...config
+                        headers: {...this.generateAPIHeader(...header)},
+                        params: {...param},
+                        ...config
                     }
                 );
                 break;

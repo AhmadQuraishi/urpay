@@ -4,7 +4,7 @@ import {View} from 'react-native';
 import {useDispatch} from "react-redux";
 import {Field} from 'formik';
 import style from './style';
-import API from '../../API';
+import API from '../../api';
 import {AppHeader} from "../../components/AppHeader";
 import InputField from "../../components/inputFields/TextInputField";
 import StandardButton from "../../components/Button";
@@ -38,10 +38,10 @@ export const Login = (props: Props) => {
 
     const onSubmit: * = async (values, actions) => {
         try {
-            const mobile = "05" + formData.current.mobile;
-            props.navigation.push('Login_OTP', {mobile: mobile})
+            const mobile = "05" + values.mobile;
+            props.navigation.push('Login_OTP', {mobile: mobile, id: values.id})
             return;
-            const response = await API.API_Calls.GetWalletDts(mobile, null);
+            const response = await API.API_Calls.Authentication.login(mobile, null);
             dispatch(SetUserDetails(response));
             props.navigation.push('Login_OTP', {mobile: mobile})
             setSubmitting(false);
@@ -56,19 +56,19 @@ export const Login = (props: Props) => {
     return (
         <>
             <AppHeader headerText={"LOGIN"} bgColor={'color_1'} leftIcon={{icon: 'Back', action: goBack}}/>
-            <Form initialValues={{mobile: '', password: ''}} onSubmit={onSubmit}
+            <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}
                   validateSchema={Util.FormValidations.login}>
                 {
                     ({handleSubmit, isSubmitting}) => (
                         <FormBody>
                             <Field name={'mobile'} component={InputField} keyboardType={'phone-pad'}
                                    label={'Mobile'} placeholder={'XXXXXXXX'} style={{marginBottom: 20}}/>
-                            <Field name={'password'} component={InputField} type={'password'} keyboardType={'default'}
-                                   label={'Password'} placeholder={'Please enter'} />
+                            <Field name={'id'} component={InputField} type={'password'} keyboardType={'default'}
+                                   label={'ID'} placeholder={'Please enter'}/>
 
                             <StandardButton label={'NEXT'} action={handleSubmit} loading={isSubmitting}
                                             shape={'round'}
-                                            color={'primary'}
+                                            type={'primary'}
                                             style={{width: '100%', marginTop: 50}}
                                             disabled={isSubmitting}/>
                             <Text style={style.haveAccountText} onPress={navigateToSignup}>

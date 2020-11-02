@@ -1,6 +1,6 @@
 // @flow
 
-import API from "../API";
+import API from "../api";
 import AsyncStorage from "@react-native-community/async-storage";
 
 class SharedProcess {

@@ -4,7 +4,7 @@ import {ScrollView, View} from 'react-native';
 import * as Keychain from 'react-native-keychain';
 import AsyncStorage from "@react-native-community/async-storage";
 import style from './style';
-import API from '../../API';
+import API from '../../api';
 import {AppHeader} from "../../components/AppHeader";
 import Icon from "../../components/Icons";
 import Text from "../../components/Text";

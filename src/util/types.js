@@ -29,20 +29,18 @@ export type PasscodeType = {
     close: ()=>void,
 }
 
-export type PageContainerType = {
-    style?: *,
-    children: *,
-}
 
 //===================================================
 
 //===================  API ==========================
 export type APIHeaderType = {
-    functionID: string,
-    RqUID?: string,
-    SCId?: string,
-    UserId?: string,
-    WalletNum?: string
+    deviceToken: string,
+    lang: "EN" | "AR",
+    devPlatform: "Android" | "IOS",
+    appVersion: number,
+    lat: number,
+    long: number,
+    jwt: string,
 }
 
 export type APIResponseType = {

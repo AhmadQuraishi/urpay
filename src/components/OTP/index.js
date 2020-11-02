@@ -7,6 +7,8 @@ import {OTPInputField} from "./OTPInputField";
 import {AppHeader} from "../AppHeader";
 import {Loader} from "../Loader";
 import type {OTPComponentType} from "../../util/types.js";
+import PageContainer from "../PageContainer";
+import {AppStyles} from "../../App.style";
 
 
 type State = {
@@ -63,19 +65,18 @@ class OTP extends React.Component<OTPComponentType, State> {
         return (
             <>
                 <AppHeader headerText={""} leftIcon={{icon: "Back", action: this.close}}/>
-                <View style={[style.mainContainer]}
-                      keyboardShouldPersistTaps={'always'}>
+                <PageContainer bgColor={AppStyles.body_bg_color_3}>
                     <View style={style.textContainer}>
-                        <Text style={style.header}>VERIFICATION CODE</Text>
-                        <Text
+                        <Text type={'h2-r'} style={style.header}>VERIFICATION CODE</Text>
+                        <Text type={'normal '}
                             style={[style.message]}>
                             {
                                 this.props.message
                             }
                         </Text>
                     </View>
-                    {this.state.showOTPFields && <OTPInputField onSubmit={this.props.onSubmit} ref={this.otpFieldsRef}/>}
-                </View>
+                    {this.state.showOTPFields && <OTPInputField onSubmit={this.props.onSubmit} count={4} ref={this.otpFieldsRef}/>}
+                </PageContainer>
                 <Loader visible={this.props.submitting}/>
             </>
         );

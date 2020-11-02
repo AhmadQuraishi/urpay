@@ -15,20 +15,16 @@ const style = StyleSheet.create({
         paddingRight: '10%'
     },
     header: {
-        color: AppStyles.font_white,
-        fontSize: Util.Functions.FontSize(18),
+        color: AppStyles.content_heading_color_2,
         textAlign: 'center',
         fontWeight: "500",
         marginBottom: 20,
         letterSpacing: 0
     },
     message: {
-        color: AppStyles.font_white,
-        fontSize: Util.Functions.FontSize(10),
+        color: AppStyles.content_text_color_2,
         textAlign: 'center',
-        fontWeight: "400",
         letterSpacing: 0,
-        lineHeight: 20,
         marginBottom: 20
     },
     inputFieldsMainContainer: {
@@ -43,7 +39,8 @@ const style = StyleSheet.create({
         display: 'none',
     },
     otpFields: {
-        backgroundColor: 'rgba(255,255,255,0.08)',
+        backgroundColor: AppStyles.input_bg_color_2,
+        marginRight:10,
         alignItems: 'center',
         justifyContent:'center',
         width: 60,
@@ -51,9 +48,6 @@ const style = StyleSheet.create({
         borderRadius: 5,
     },
     otpText: {
-        fontSize: Util.Functions.FontSize(30),
-        fontWeight:"700",
-        textAlign: 'center',
         color: '#fff'
     }
 })

@@ -7,7 +7,7 @@ import AsyncStorage from "@react-native-community/async-storage";
 import style from './cameraStyle';
 import Icon from "../../components/Icons";
 import Text from "../../components/Text";
-import API from '../../API';
+import API from '../../api';
 import {Util} from "../../util";
 import {AppHeader} from "../../components/AppHeader";
 import StandardButton from "../../components/Button";

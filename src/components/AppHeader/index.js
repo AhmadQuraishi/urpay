@@ -29,13 +29,13 @@ export const AppHeader = (props: Props): any => {
         return (
             <>
                 <StatusBar barStyle={'light-content'}
-                           backgroundColor={`rgba(${Util.Functions.HexToRgb(AppStyles.header_bg_color_1)},0.8)`}/>
+                           backgroundColor={`rgba(${Util.Functions.HexToRgb(AppStyles.header_txt_color_1)},0.8)`}/>
                 <View
                     style={[style.mainContainerNoChildren]}>
                     {
                         typeof props.leftIcon !== 'undefined' ?
                             <TouchableOpacity style={[{flex: 1}]} onPress={props.leftIcon.action}>
-                                <Icon name={props.leftIcon.icon} width={20} height={20} fill={AppStyles.header_icon_color}/>
+                                <Icon name={props.leftIcon.icon} width={20} height={20} fill={AppStyles.icon_color_1}/>
                             </TouchableOpacity>
                             : <View style={{flex: 1}}/>
                     }
@@ -64,7 +64,7 @@ export const AppHeader = (props: Props): any => {
                                                 <TouchableOpacity onPress={icon.action} key={index}
                                                                   style={style.sub_icons_action}>
                                                     <Icon name={icon.icon} width={20} height={20}
-                                                          fill={icon.fill ? icon.fill : AppStyles.header_icon_color}/>
+                                                          fill={icon.fill ? icon.fill : AppStyles.icon_color_1}/>
                                                 </TouchableOpacity>
                                             )
                                         }

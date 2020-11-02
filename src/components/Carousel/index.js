@@ -30,7 +30,7 @@ class Carousel extends React.Component<Props, State> {
     _deviceHeight = Dimensions.get('window').height;
     _animatedValue = new Animated.Value(0);
 
-    constructor(props) {
+    constructor(props: *) {
         super(props);
         this.state = {
             currentIndex: 0,
@@ -45,15 +45,15 @@ class Carousel extends React.Component<Props, State> {
         return false;
     }
 
-    onScrollEnd = (event) => {
-        if(event && event.nativeEvent && event.nativeEvent.targetContentOffset) {
+    onScrollEnd: * = (event) => {
+        if (event && event.nativeEvent && event.nativeEvent.targetContentOffset) {
             const currentPosition = parseInt(event.nativeEvent.targetContentOffset.x) / parseInt(this._deviceWidth);
             this.setState({currentIndex: currentPosition});
         }
 
     };
 
-    onScroll = (event) => {
+    onScroll: * = (event) => {
         const offset = event.nativeEvent.contentOffset.x;
         if (offset > this._deviceWidth * this.state.currentIndex) {
             this.setState({effectedStep: this.state.currentIndex + 1});
@@ -63,7 +63,7 @@ class Carousel extends React.Component<Props, State> {
         this._animatedValue.setValue(Math.abs(offset - (this._deviceWidth * this.state.currentIndex)));
     };
 
-    animationEffect = (index) => {
+    animationEffect: * = (index) => {
         if (index === this.state.currentIndex) {
             return this._animatedValue.interpolate({
                 inputRange: [0, this._deviceWidth],
@@ -79,7 +79,7 @@ class Carousel extends React.Component<Props, State> {
         }
     };
 
-    animationEffectColor = (index) => {
+    animationEffectColor: * = (index) => {
         if (index === this.state.currentIndex) {
             return this._animatedValue.interpolate({
                 inputRange: [0, this._deviceWidth],
@@ -115,16 +115,6 @@ class Carousel extends React.Component<Props, State> {
                                             alignItems: 'center',
                                             overflow: 'hidden'
                                         }}>
-                                            {/*<View style={{*/}
-                                            {/*    position: 'absolute',*/}
-                                            {/*    top: 0,*/}
-                                            {/*    left: 0,*/}
-                                            {/*    width: '100%',*/}
-                                            {/*    height: '100%',*/}
-                                            {/*    backgroundColor: '#000',*/}
-                                            {/*    opacity: this.props.overlayOpacity,*/}
-                                            {/*    zIndex: 1,*/}
-                                            {/*}}/>*/}
 
                                             <Image source={require('../../assets/img/sliderBG.png')}
                                                    resizeMode={'cover'}
@@ -142,8 +132,8 @@ class Carousel extends React.Component<Props, State> {
 
                                         </View>
                                         <View style={style.textContainer}>
-                                            <Text weight={'regular'} style={style.title}>{dt.title}</Text>
-                                            <Text style={style.subTitle}>{dt.subTitle}</Text>
+                                            <Text type={'h2-r'} style={style.title}>{dt.title}</Text>
+                                            <Text type={'normal'} style={style.subTitle}>{dt.subTitle}</Text>
                                         </View>
                                     </View>
                                 );

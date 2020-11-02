@@ -1,8 +1,7 @@
 // @flow
 import * as React from 'react';
-import {ScrollView, View, Modal} from 'react-native';
-import {WebView} from 'react-native-webview';
-import API from '../../API';
+import {ScrollView, View} from 'react-native';
+import API from '../../api';
 import {AppHeader} from "../../components/AppHeader";
 import style from "./style"
 import Text from "../../components/Text";
@@ -13,7 +12,6 @@ import InputField from "../../components/inputFields/TextInputField";
 import StandardButton from "../../components/Button";
 import {MicroSite} from "./microsite";
 import {SetToast} from "../../redux.actions/setToast";
-import ErrorMessage from "../../API/_errorsMessages";
 import SetUserDetails from "../../redux.actions/setUserDetails";
 
 
@@ -71,7 +69,6 @@ export const CreditCard = (props: Props) => {
         } catch (e) {
             console.log(e);
             setWebURL(null);
-            dispatch(SetToast(ErrorMessage(e), 'danger'));
         }
     }
 

@@ -12,7 +12,7 @@
     "build:ios": "react-native bundle --minify --entry-file index.js --platform ios --dev false --bundle-output ./ios/DWP/main.jsbundle --assets-dest ./ios/DWP"
   },
   "dependencies": {
-    "@react-native-community/async-storage": "^1.12.0",
+    "@react-native-community/async-storage": "^1.12.1",
     "@react-native-community/masked-view": "^0.1.10",
     "@react-navigation/bottom-tabs": "^5.9.1",
     "@react-navigation/drawer": "^5.9.2",
@@ -20,11 +20,13 @@
     "@react-navigation/stack": "^5.9.2",
     "axios": "^0.20.0",
     "formik": "^2.2.0",
+    "i18next": "^19.8.3",
     "jwt-decode": "^3.0.0",
     "lodash": "^4.17.20",
     "lottie-react-native": "^3.5.0",
     "node-sass": "^4.14.1",
     "react": "16.13.1",
+    "react-i18next": "^11.7.3",
     "react-native": "0.63.2",
     "react-native-camera": "^3.40.0",
     "react-native-crypto-js": "^1.0.0",

@@ -3,12 +3,14 @@ import {Dashboard} from "../container/dashboard";
 import {createStackNavigator} from "@react-navigation/stack";
 import {Tour} from "../container/tour";
 import {Registration} from "../container/auth.registeration";
-import OTP, {Login_OTP} from "../container/auth.otp";
+import {Login_OTP} from "../container/auth.login.otp";
 import Passcode from "../container/auth.passcode";
 import {EnableBiometrics} from "../container/enableBiometrics";
 import {EnableNotifications} from "../container/enableNotifications";
 import {Login_WithCamera} from "../container/auth.login.withCamera";
 import {Login} from "../container/auth.login";
+import {Login_Passcode} from "../container/auth.login.passcode";
+import {Login_ConfirmPasscode} from "../container/auth.login.confirmPasscode";
 
 
 const StackNavigation = createStackNavigator();
@@ -38,6 +40,21 @@ const PublicRoutes = [
     {
         name: 'Login_OTP',
         component: Login_OTP,
+        visible: false
+    },
+    {
+        name: 'Login_Passcode',
+        component: Login_Passcode,
+        visible: false
+    },
+    {
+        name: 'Login_ConfirmPasscode',
+        component: Login_ConfirmPasscode,
+        visible: false
+    },
+    {
+        name: 'Login_SelectVerificationType',
+        component: Login_ConfirmPasscode,
         visible: false
     },
     {

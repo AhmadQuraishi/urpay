@@ -20,16 +20,12 @@ const style = StyleSheet.create({
         width: "80%",
     },
     title: {
-        fontSize: 18,
-        color: AppStyles.font_colored,
-        fontWeight: "700",
+        color: AppStyles.content_heading_color_1,
         marginBottom: 10,
         textAlign: 'center'
     },
     subTitle: {
-        fontSize: 15,
-        color: AppStyles.font_dark,
-        fontWeight: "500",
+        color: AppStyles.content_text_color_1,
         textAlign: 'center'
     },
     indicatorContainer: {

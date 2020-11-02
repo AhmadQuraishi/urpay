@@ -6,8 +6,13 @@ class FormsValidations {
 
     login = Yup.object().shape({
         mobile: Yup.string().required('Please enter'),
-        password: Yup.string().required('Please enter')
+        id: Yup.string().required('Please enter')
     });
+
+    registration = Yup.object().shape({
+        id: Yup.string().required('Please enter'),
+        mobile: Yup.string().required('Please enter')
+    })
 
 }
 

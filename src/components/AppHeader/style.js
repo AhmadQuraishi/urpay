@@ -20,13 +20,13 @@ const style = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'flex-end',
         paddingBottom: 10,
-        backgroundColor: AppStyles.header_bg_color,
+        backgroundColor: AppStyles.header_bg_color_1,
         paddingLeft: AppStyles.page_padding,
         paddingRight: AppStyles.page_padding,
         height: hasNotch() ? header_height + 30 : header_height,
     },
     headerText: {
-        color: AppStyles.header_txt_color,
+        color: AppStyles.header_txt_color_1,
         fontSize: Util.Functions.FontSize(14),
         flex: 1,
         textAlign: 'center'
@@ -47,7 +47,7 @@ const style = StyleSheet.create({
     },
     header_subText: {
         fontSize: Util.Functions.FontSize(10),
-        color: AppStyles.font_white
+        color: AppStyles.header_txt_color_1
     }
 
 });

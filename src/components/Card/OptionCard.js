@@ -1,4 +1,4 @@
-// @flow 
+// @flow
 import * as React from 'react';
 import {View, TouchableOpacity, TouchableWithoutFeedback, Animated} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
@@ -7,7 +7,7 @@ import Text from "../Text";
 import Button from "../Button";
 import Icon from "../Icons";
 
-type Props = {
+export type OptionCardProps = {
     onPress: ()=>void,
     icon?: { name: string, color: string, label: string, labelColor: string },
     bgColor: Array<string, string>,
@@ -18,7 +18,7 @@ type Props = {
     secondaryAction: { label: string, action: ()=>void, style: string },
     style?: *,
 };
-export const OptionCard = (props: Props) => {
+export const OptionCard = (props: OptionCardProps) => {
     return (
         <Animated.View style={props.style}>
             <TouchableWithoutFeedback onPress={props.onPress}>

@@ -2,7 +2,7 @@
 import * as React from 'react';
 import {View, ScrollView, Modal} from 'react-native';
 import style from './style';
-import API from '../../API';
+import API from '../../api';
 import Icon from "../../components/Icons";
 import {AppHeader} from "../../components/AppHeader";
 import Text from "../../components/Text";

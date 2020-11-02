@@ -6,46 +6,41 @@ import {AppHeader} from "../../components/AppHeader";
 import Text from "../../components/Text";
 import {OptionCard} from "../../components/Card/OptionCard";
 import PageContainer from "../../components/PageContainer";
+import {AppStyles} from "../../App.style";
 
 type Props = {
     close: ()=>void,
     pageHeaderText: string,
 };
-type State = {};
+type State = {
+    activeCardIndex: number,
+};
 
 export class IDVerification extends React.Component<Props, State> {
-    animationValues = new Array(3).fill(0).map((x, index) => (new Animated.Value(index)));
+    animationValues: Array<*> = new Array(3).fill(null).map((x, index) => (new Animated.Value(0)));
 
-    constructor(props) {
+    constructor(props: *) {
         super(props);
         this.state = {
             activeCardIndex: 0,
         }
     }
 
-    getAnimationStyle(itemIndex: number) {
-        for (let x = 0; x < 3; x++) {
-            if (itemIndex === this.state.activeCardIndex) {
-                return ({
-                    transform: [{
-                        scale: this.animationValue.interpolate({
-                            inputRange: [0, 1],
-                            outputRange: [0.9, 1],
-                        })
-                    }]
-                })
-            } else {
-                return ({
-                    transform: [{
-                        scale: this.animationValue.interpolate({
-                            inputRange: [0, 1],
-                            outputRange: [1, 0.9],
-                        })
-                    }]
-                })
-            }
-        }
+    componentDidMount(): * {
+        //make first card as active
+        this.animationValues[0].setValue(1);
+    }
 
+    //get animation style
+    getAnimationStyle(itemIndex: number): * {
+        return ({
+            transform: [{
+                scale: this.animationValues[itemIndex].interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [0.9, 1],
+                })
+            }]
+        })
     }
 
     /**
@@ -53,20 +48,35 @@ export class IDVerification extends React.Component<Props, State> {
      * @param cardIndex
      */
     onCardPress(cardIndex: number) {
+        //if same card do not do anything.
         if (this.state.activeCardIndex === cardIndex) return;
 
-        this.setState({activeCardIndex: cardIndex});
-        this.animationValue.setValue(0);
-        Animated.timing(this.animationValue, {
-            toValue: 1,
-            duration: 300,
-            useNativeDriver: true
-        }).start();
+        const animationList = [];
+        for (let x = 0; x < 3; x++) {
+            if (cardIndex === x) {
+                animationList.push(Animated.timing(this.animationValues[x], {
+                        toValue: 1,
+                        duration: 300,
+                        useNativeDriver: true
+                    })
+                )
+            } else {
+                animationList.push(Animated.timing(this.animationValues[x], {
+                        toValue: 0,
+                        duration: 300,
+                        useNativeDriver: true
+                    })
+                )
+            }
+        }
+        Animated.parallel(animationList).start(() => {
+            this.setState({activeCardIndex: cardIndex});
+        });
     }
 
     render() {
         return (
-            <View style={{flex: 1, backgroundColor: 'red'}}>
+            <View style={{flex: 1}}>
                 <AppHeader headerText={'ID Verifications'} leftIcon={{icon: 'back', action: this.props.close}}/>
                 <View style={style.subHeaderContainer}>
                     <Text style={style.subHeaderText} numberOfLines={1}
@@ -92,7 +102,7 @@ export class IDVerification extends React.Component<Props, State> {
                                     label: 'No', action: () => {
                                     }
                                 }}
-                                bgColor={['#1b51cd', '#1b51cd', '#3db3f4']}/>
+                                bgColor={AppStyles.gradient_color_1}/>
                     <OptionCard
                         style={{
                             zIndex: this.state.activeCardIndex === 0 ? 1 : 10,
@@ -110,7 +120,7 @@ export class IDVerification extends React.Component<Props, State> {
                             label: 'No', action: () => {
                             }
                         }}
-                        bgColor={['#E6EBF1', '#E6EBF1']}/>
+                        bgColor={[AppStyles.card_bg_color_2, AppStyles.card_bg_color_2]}/>
                     <OptionCard
                         style={{
                             zIndex: this.state.activeCardIndex === 2 ? 1 : 10,
@@ -128,7 +138,7 @@ export class IDVerification extends React.Component<Props, State> {
                             label: 'No', action: () => {
                             }
                         }}
-                        bgColor={['#E6EBF1', '#E6EBF1']}/>
+                        bgColor={[AppStyles.card_bg_color_2, AppStyles.card_bg_color_2]}/>
                 </PageContainer>
 
             </View>

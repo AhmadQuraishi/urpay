@@ -8,19 +8,17 @@ class AuthenticationMapping {
         this.validate = validateFun;
     }
 
-    loginMappingReq(req: { mobile: string, password: string }) {
-        const reqData = {};
-        if (mobile) {
-            reqData.MobileNum = mobile;
-        } else {
-            reqData.POI = {
-                POINum: userId,
-                POIType: Util.Functions.GetIDType(userId)
-            }
-        }
+    loginMappingReq(req: { mobile: string, id: string, passcode: string }) {
+        const reqData = {
+            "poi": {
+                "poiNumber": req.id,
+                "poiType": Util.Functions.GetIDType(req.id)
+            },
+            "mobileNumber": req.mobile,
+            "passCode": req.passcode
+        };
 
-
-        return requestData
+        return reqData
     }
 
     loginMappingRes(res, resContainerTag): APIResponseType {
@@ -41,35 +39,34 @@ class AuthenticationMapping {
         return ({
             withError: false,
             body: {
-                authToken: headers.authorization,
-                walletNumber: body.WalletDtls.WalletNum,
-                walletType: body.WalletDtls.WalletType,
-                iban: body.WalletDtls.VIBAN,
-                firstName: body.WalletDtls.UsrNameDtls.FirstName,
-                fatherName: body.WalletDtls.UsrNameDtls.FatherName,
-                grandFatherName: body.WalletDtls.UsrNameDtls.GrandFatherName,
-                nickname: body.WalletDtls.UsrNameDtls.NickName,
-                familyName: body.WalletDtls.UsrNameDtls.FamilyName,
-                fullName: body.WalletDtls.UsrNameDtls.FullName,
-                profImage: body.WalletDtls.ProfImage,
-                poiInfo: body.WalletDtls.POIInfo,
-                balance: body.WalletDtls.CurrBal
+                consumerId: body.consumerId,
+                consumerName: body.consumerName,
+                consumerStatus: body.consumerStatus,
+                mobileNumber: body.mobileNumber,
+                walletNumber: body.walletNumber,
+                walletType: body.walletType,
+                walletTier: body.walletTier,
+                kycStatus: body.kycStatus,
+                kycDate: body.kycDate,
+                validIdStatus: body.IdValidationStatus === 'Valid',
+                validIdExpiry: body.IdExpiryStatus === 'Valid',
+
             }
         })
 
     }
 
 
-    OTPMappingReq(req:{mobile:string, walletNum:string}){
+    OTPMappingReq(req: { mobile: string, walletNum: string }) {
         const requestData = {
-            MobileNum:req.mobile,
-            EventCode:'591',
-            WalletNum:req.walletNum
+            MobileNum: req.mobile,
+            EventCode: '591',
+            WalletNum: req.walletNum
         }
         return requestData
     }
 
-    OTPMappingRes(res, resContainerTag):APIResponseType{
+    OTPMappingRes(res, resContainerTag): APIResponseType {
         const data = res.data[resContainerTag];
         const body = data.Body;
         const headers = res.headers;
@@ -84,13 +81,13 @@ class AuthenticationMapping {
             })
         }
 
-        return({
-            withError:false,
-            body:body
+        return ({
+            withError: false,
+            body: body
         })
     }
 
-    validateOTPMappingReq(req:{mobile:string, walletNum:string, otp:string, otpRef:string}){
+    validateOTPMappingReq(req: { mobile: string, walletNum: string, otp: string, otpRef: string }) {
         const requestData = {
             MobileNum: req.mobile,
             WalletNum: req.walletNum,
@@ -102,7 +99,7 @@ class AuthenticationMapping {
         return requestData
     }
 
-    validateOTPMappingRes(res, resContainerTag):APIResponseType{
+    validateOTPMappingRes(res, resContainerTag): APIResponseType {
         const data = res.data[resContainerTag];
         const body = data.Body;
         const headers = res.headers;
@@ -117,11 +114,9 @@ class AuthenticationMapping {
             })
         }
 
-        return({
-            withError:false,
-            body: {
-
-            }
+        return ({
+            withError: false,
+            body: {}
         })
     }
 

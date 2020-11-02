@@ -69,7 +69,7 @@ const style = StyleSheet.create({
     //=========== Loyalty ============
     loyaltyContainer: {
         flexDirection: 'row',
-        backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.color_2)},1)`,
+        backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.body_bg_color_1)},1)`,
         justifyContent: 'space-between',
         alignItems: 'center',
         paddingLeft: AppStyles.page_padding,

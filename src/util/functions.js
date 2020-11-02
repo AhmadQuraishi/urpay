@@ -1,10 +1,10 @@
 // @flow
 
-import {Dimensions, PixelRatio, Platform} from "react-native";
+import {Dimensions, PixelRatio, Platform, Alert as ReactAlert} from "react-native";
 import Keychain from "react-native-keychain";
 import CryptoJS from "react-native-crypto-js";
 import {sha256} from "react-native-sha256";
-import API from "../API";
+import API from "../api";
 
 class Functions {
     FontSize(size: number) {
@@ -125,6 +125,14 @@ class Functions {
                 reject(e);
             })
         });
+    };
+
+
+    Alert(header: string, message: string, id: string | number, successButtText: string, failureButtText: string, action: (id, isSuccess) => void) {
+        ReactAlert.alert(header, message, [
+            {text: successButtText, onPress: action.bind(this, id, true)},
+            {text: failureButtText, onPress: action.bind(this, id, false)}
+        ], {cancelable: false})
     };
 
 

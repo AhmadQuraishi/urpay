@@ -8,23 +8,6 @@ import {call} from "react-native-reanimated";
 import type {APIHeaderType} from "../util/types";
 
 
-export type Login_API_Type = {
-    authToken: string,
-    walletNumber: string,
-    walletType: string,
-    iban: number,
-    firstName: string,
-    fatherName: string,
-    grandFatherName: string,
-    nickname: string,
-    familyName: string,
-    fullName: string,
-    profImage: string,
-    poiInfo: { POI: { POINum: string, POIType: string }, POIExpDt: string, POIExpDtHjr: string },
-    balance: string,
-}
-
-
 class Authentication extends AuthenticationMapping {
 
     CallAPI;
@@ -34,13 +17,13 @@ class Authentication extends AuthenticationMapping {
         this.CallAPI = callAPI;
     }
 
-    async login(mobile: string, password: string) {
-        const FUNCTION_URL = 'APWalletAuthent';
-        const apiReqObjectContainer = 'APWalletAuthentRq';
-        const apiResObjectContainer = 'APWalletAuthentRs';
+    async login(req: { mobile: string, id: string, passcode: string }) {
+        const FUNCTION_URL = 'login';
+        const apiReqObjectContainer = 'consumerLoginRq';
+        const apiResObjectContainer = 'consumerLoginRs';
         const functionCode = '79000100';
 
-        const requestData = this.loginMappingReq({mobile, password});
+        const requestData = this.loginMappingReq(req);
         const msgRqHdr: APIHeaderType = {functionID: functionCode}
 
         try {
@@ -70,7 +53,7 @@ class Authentication extends AuthenticationMapping {
         }
     }
 
-    async validateOTP(mobile:string, walletNum:string, otp:string, otpRef:string){
+    async validateOTP(mobile: string, walletNum: string, otp: string, otpRef: string) {
         const FUNCTION_URL = 'APOTPMng';
         const apiReqObjectContainer = 'APOTPMngRq';
         const apiResObjectContainer = 'APOTPMngRs';

@@ -5,7 +5,7 @@ import {connect} from "react-redux";
 import {useNavigation, useRoute} from '@react-navigation/native';
 import styles from './style';
 import style from './index.scss';
-import API from '../../API';
+import API from '../../api';
 import Text from "../../components/Text";
 import {bindActionCreators} from "redux";
 import {SetToast} from "../../redux.actions/setToast";

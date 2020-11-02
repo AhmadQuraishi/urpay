@@ -2,12 +2,17 @@
 import * as React from 'react';
 import {View} from 'react-native';
 import style from './style';
-import type {PageContainerType} from "../../util/types";
+import {AppStyles} from "../../App.style";
 
 
+type PageContainerType = {
+    bgColor: string,
+    style?: *,
+    children: *,
+}
 const PageContainer = (props: PageContainerType): * => {
     return (
-        <View style={[style.container, props.style]}>
+        <View style={[style.container, {backgroundColor: props.bgColor}, props.style]}>
             {
                 props.children
             }

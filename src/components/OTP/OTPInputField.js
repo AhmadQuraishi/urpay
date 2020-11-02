@@ -130,7 +130,7 @@ export class OTPInputField extends Component<PasscodeInputFieldsType, States> {
                                         })
                                     }]
                                 }]}>
-                                    <Text style={style.otpText}>
+                                    <Text type={'h1-b'} style={style.otpText}>
                                         {this.state.passcode[index]}
                                     </Text>
                                 </Animated.View>

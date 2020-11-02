@@ -11,25 +11,27 @@ import React from 'react';
 import axios from 'axios';
 import {Provider} from 'react-redux';
 import {createStore} from 'redux';
+import AsyncStorage from '@react-native-community/async-storage';
 import Reducers from './src/redux.reducers';
 import CustomToast from "./src/components/customToast";
 import MainRoutes from "./src/routes";
-import OTP from "./src/components/OTP";
-import Passcode from "./src/components/Passcode";
-import {IDVerification} from "./src/container/idVerification";
+import {initializeLang} from "./src/i18next/i18n";
+import {ActivityIndicator} from "./src/components/ActivityIndicator";
 
 
 const RootReducer = createStore(Reducers);
 
 type StatesTypes = {
     isLoggedIn: null | boolean,
+    loadedLang: boolean,
 }
 
 class App extends React.Component<{}, StatesTypes> {
     constructor(props) {
         super(props);
         this.state = {
-            isLoggedIn: null
+            isLoggedIn: null,
+            loadedLang: false,
         }
 
         axios.interceptors.request.use(request => {
@@ -44,17 +46,23 @@ class App extends React.Component<{}, StatesTypes> {
 
     }
 
+
     async componentDidMount(): * {
+        AsyncStorage.getItem('lng')
+            .then(lang => {
+                initializeLang(lang || 'en', () => {
+                    this.setState({loadedLang: true});
+                });
+            })
 
     }
 
 
     render() {
         const {isLoggedIn} = this.state;
-        return (
-            <IDVerification close={() => {
-            }} pageHeaderText={'Please verify your ID using one of below options'}/>
-        )
+        if (this.state.loadedLang === false) {
+            return <ActivityIndicator/>
+        }
         return (
             <Provider store={RootReducer}>
                 <CustomToast>

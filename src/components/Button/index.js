@@ -30,11 +30,11 @@ const Button = (props: ButtonProps) => {
     const setTextColor = () => {
         switch (props.type) {
             case 'primary':
-                return AppStyles.cta_primary_color_text;
+                return AppStyles.btn_text_color_1;
             case 'secondary':
-                return AppStyles.cta_secondary_color_text;
+                return AppStyles.btn_text_color_2;
             case 'tertiary':
-                return AppStyles.cta_tertiary_color_text;
+                return AppStyles.btn_text_color_3;
         }
     }
 

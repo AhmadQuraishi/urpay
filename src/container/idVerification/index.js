@@ -14,7 +14,7 @@ type Props = {
 type State = {};
 
 export class IDVerification extends React.Component<Props, State> {
-    animationValue = new Animated.Value(1);
+    animationValues = new Array(3).fill(0).map((x, index) => (new Animated.Value(index)));
 
     constructor(props) {
         super(props);
@@ -24,25 +24,28 @@ export class IDVerification extends React.Component<Props, State> {
     }
 
     getAnimationStyle(itemIndex: number) {
-        if (itemIndex === this.state.activeCardIndex) {
-            return ({
-                transform: [{
-                    scale: this.animationValue.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [0.9, 1],
-                    })
-                }]
-            })
-        } else {
-            return ({
-                transform: [{
-                    scale: this.animationValue.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [1, 0.9],
-                    })
-                }]
-            })
+        for (let x = 0; x < 3; x++) {
+            if (itemIndex === this.state.activeCardIndex) {
+                return ({
+                    transform: [{
+                        scale: this.animationValue.interpolate({
+                            inputRange: [0, 1],
+                            outputRange: [0.9, 1],
+                        })
+                    }]
+                })
+            } else {
+                return ({
+                    transform: [{
+                        scale: this.animationValue.interpolate({
+                            inputRange: [0, 1],
+                            outputRange: [1, 0.9],
+                        })
+                    }]
+                })
+            }
         }
+
     }
 
     /**

@@ -11,6 +11,7 @@ import {Login_WithCamera} from "../container/auth.login.withCamera";
 import {Login} from "../container/auth.login";
 import {Login_Passcode} from "../container/auth.login.passcode";
 import {Login_ConfirmPasscode} from "../container/auth.login.confirmPasscode";
+import Login_IDVerification from "../container/auth.login.idVerification";
 
 
 const StackNavigation = createStackNavigator();
@@ -54,7 +55,7 @@ const PublicRoutes = [
     },
     {
         name: 'Login_SelectVerificationType',
-        component: Login_ConfirmPasscode,
+        component: Login_IDVerification,
         visible: false
     },
     {

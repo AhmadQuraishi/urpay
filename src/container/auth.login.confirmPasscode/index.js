@@ -16,7 +16,7 @@ export const Login_ConfirmPasscode = (props: Props) => {
                     reject();
                     return;
                 }
-                props.navigation.push('Login_ConfirmPasscode', {...props.route.params, passcode: passcode})
+                props.navigation.push('Login_SelectVerificationType', {...props.route.params, passcode: passcode})
                 setSubmitting(false);
             } catch (e) {
                 console.log(e)

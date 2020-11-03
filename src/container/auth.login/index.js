@@ -63,7 +63,7 @@ export const Login = (props: Props) => {
                         <FormBody>
                             <Field name={'mobile'} component={InputField} keyboardType={'phone-pad'}
                                    label={'Mobile'} placeholder={'XXXXXXXX'} style={{marginBottom: 20}}/>
-                            <Field name={'id'} component={InputField} type={'password'} keyboardType={'default'}
+                            <Field name={'id'} component={InputField}keyboardType={'default'}
                                    label={'ID'} placeholder={'Please enter'}/>
 
                             <StandardButton label={'NEXT'} action={handleSubmit} loading={isSubmitting}

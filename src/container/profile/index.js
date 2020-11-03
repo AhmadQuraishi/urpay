@@ -1,14 +1,5 @@
 import React, {useState} from 'react';
-import {
-    Text,
-    View,
-    Image,
-    StatusBar,
-    StyleSheet,
-    TouchableOpacity,
-    ScrollView, Modal
-} from 'react-native';
-import API from '../../api';
+import {Image, Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
 import Title from '../../components/Typogrphy/Title';
 import Icon from '../../components/Icons';
 import Switcher from '../../components/Switcher';
@@ -16,8 +7,8 @@ import {AppStyles} from '../../App.style';
 import {AppHeader} from "../../components/AppHeader";
 import {Util} from "../../util";
 import {useSelector} from "react-redux";
-import Passcode from "../auth.passcode";
 import CustomToast from "../../components/customToast";
+import {Profile_ChangeBiometricStatus_Passcode} from "../profile.changeBiometricStatus.passcode";
 
 const Profile = (props) => {
     const {navigation} = props;
@@ -41,11 +32,11 @@ const Profile = (props) => {
         {
             label: 'Personal Information',
             icon: 'Profile',
-            action: ()=>navigation.navigate('KYC'),
+            action: () => navigation.navigate('KYC'),
         },
         {
             label: 'My Preferences',
-        icon: 'Preferences',
+            icon: 'Preferences',
             action: () => console.log('clicked'),
         },
     ];
@@ -204,7 +195,7 @@ const Profile = (props) => {
             </View>
             <Modal visible={showAuth} animationType={'slide'}>
                 <CustomToast>
-                    <Passcode close={toggleBio}/>
+                    <Profile_ChangeBiometricStatus_Passcode/>
                 </CustomToast>
             </Modal>
         </>

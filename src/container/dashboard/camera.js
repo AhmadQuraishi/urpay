@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, Image, Modal, TouchableOpacity} from 'react-native';
+import {View} from 'react-native';
 import {RNCamera} from 'react-native-camera';
 import * as Keychain from 'react-native-keychain';
 import AsyncStorage from "@react-native-community/async-storage";
@@ -9,17 +9,10 @@ import Icon from "../../components/Icons";
 import Text from "../../components/Text";
 import API from '../../api';
 import {Util} from "../../util";
-import {AppHeader} from "../../components/AppHeader";
-import StandardButton from "../../components/Button";
-import Passcode from "../auth.passcode";
-import Toast from "../../redux.reducers/toasts";
-import CustomToast from "../../components/customToast";
 import {LOGIN_STATUS, SetLoginStatus} from "../../redux.actions/setLoginStatus";
 import {useDispatch} from "react-redux";
 import SetUserDetails from "../../redux.actions/setUserDetails";
-import {Loader} from "../../components/Loader";
 import {SetToast} from "../../redux.actions/setToast";
-import {useRoute, useNavigation} from "@react-navigation/native";
 
 
 type Props = {};

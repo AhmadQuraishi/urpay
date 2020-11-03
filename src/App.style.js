@@ -9,79 +9,85 @@ import {Util} from "./util";
 class AppStyles {
 
     //=========== COLORS ============
-    header_bg_color_1 = '#2d4396';
+    header_bg_color_1 = '#142e8c';
     header_txt_color_1 = '#fff';
 
-    content_heading_color_1 = '#2d4396';
-    content_heading_color_2 = '#ccc';
+    content_heading_color_1 = '#1445b9';
+    content_text_color_1 = '#444444';
+
+    content_heading_color_2 = '#fff';
+    content_text_color_2 = '#fff';
+
     content_heading_color_3 = '#ccc';
-    content_text_color_1 = '#ccc';
-    content_text_color_2 = '#ccc';
-    content_text_color_3 = '#ccc';
-    content_text_color_4 = '#ccc';
+    content_text_color_3 = '#444';
+
+    content_text_color_4 = '#222';
 
     body_bg_color_1 = '#f3f7fd';
     body_bg_color_2 = '#fff';
-    body_bg_color_3 = '#2d4396';
+    body_bg_color_3 = '#142e8c';
+    body_bg_color_4 = '#1445b9'
 
-    icon_color_1 = '#fff';//header icons
-    icon_color_2 = '#ccc';
-    icon_color_3 = '#ccc';
+    icon_color_1 = '#1445b9';//header icons
+    icon_color_2 = '#fff';
+    icon_color_3 = '#babfca';
 
 
-    btn_bg_color_1 = '#2d4396';
-    btn_bg_color_2 = '#ccc';
-    btn_bg_color_3 = '#ccc';
-
+    btn_bg_color_1 = '#1445b9';
     btn_border_color_1 = null;
-    btn_border_color_2 = '#ccc';
-    btn_border_color_3 = '#ccc';
-
     btn_text_color_1 = '#fff';
-    btn_text_color_2 = '#ccc';
-    btn_text_color_3 = '#ccc';
+    btn_shadow_color_1 = '#5ba5f8';
 
-    btn_shadow_color_1 = '#2d4396';
-    btn_shadow_color_2 = '#ccc';
-    btn_shadow_color_3 = '#ccc';
 
-    card_bg_color_1 = '#ccc';
-    card_bg_color_2 = '#ccc';
+    btn_bg_color_2 = '#f3f7fd';
+    btn_text_color_2 = '#1445b9';
+    btn_shadow_color_2 = null;
+    btn_border_color_2 = "#1445b0";
 
-    card_shadow_color_1 = '#ccc';
-    card_shadow_color_2 = '#ccc';
+
+    btn_bg_color_3 = '#3cccf1';
+    btn_border_color_3 = null;
+    btn_text_color_3 = '#fff';
+    btn_shadow_color_3 = '#0e53a0';
+
+    card_bg_color_1 = '#fff';
+    card_shadow_color_1 = '#8e979f';
+
+    card_bg_color_2 = '#1445b9';
+    card_shadow_color_2 = '#8e979f';
 
 
     input_bg_color_1 = '#fff';
-    input_bg_color_2 = 'rgba(255,255,255,0.08)';
-    input_bg_color_3 = '#ccc';
-
-    input_shadow_color_1 = '#1b51cd';
-    input_shadow_color_2 = '#ccc';
-    input_shadow_color_3 = '#ccc';
-
+    input_shadow_color_1 = '#0013ad';
     input_border_color_1 = null;
-    input_border_color_2 = '#ccc';
-    input_border_color_3 = '#ccc';
-
-    input_text_color_1 = '#ccc';
-    input_text_color_2 = '#ccc';
-    input_text_color_3 = '#ccc';
-
+    input_text_color_1 = '#444444';
     input_label_color_1 = '#000';
+
+    input_bg_color_2 = '#314eb3';
+    input_shadow_color_2 = null;
+    input_border_color_2 = "#314eb3";
+    input_text_color_2 = '#fff';
     input_label_color_2 = '#ccc';
+
+    input_bg_color_3 = '#ccc';
+    input_shadow_color_3 = '#ccc';
+    input_border_color_3 = '#ccc';
+    input_text_color_3 = '#ccc';
     input_label_color_3 = '#ccc';
 
-    nav_link_color_1 = '#ccc';
-    nav_link_color_2 = '#ccc';
-    nav_link_color_3 = '#ccc';
-    nav_bg_1 = '#ccc';
+
+
+
+    nav_link_color_1 = '#babfca';
+    nav_link_color_2 = '#1445b9';
+    nav_link_color_3 = '#fff';
+    nav_bg_1 = '#fff';
 
     gradient_color_1 = ['#1b51cd', '#1b51cd', '#3db3f4'];
     gradient_color_2 = ['', ''];
     gradient_color_3 = ['', ''];
 
-    danger_color='#fe5f5f';
+    danger_color = '#fe5f5f';
 
     //===========================================
 
@@ -99,8 +105,6 @@ class AppStyles {
     text_sub_text = 13;
     text_label = 13;
     text_desc = 13;
-
-
 
 
     //=========================================

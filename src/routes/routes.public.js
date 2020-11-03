@@ -4,13 +4,12 @@ import {createStackNavigator} from "@react-navigation/stack";
 import {Tour} from "../container/tour";
 import {Registration} from "../container/auth.registeration";
 import {Login_OTP} from "../container/auth.login.otp";
-import Passcode from "../container/auth.passcode";
 import {EnableBiometrics} from "../container/enableBiometrics";
 import {EnableNotifications} from "../container/enableNotifications";
 import {Login_WithCamera} from "../container/auth.login.withCamera";
 import {Login} from "../container/auth.login";
 import {Login_Passcode} from "../container/auth.login.passcode";
-import {Login_ConfirmPasscode} from "../container/auth.login.confirmPasscode";
+import {Login_ConfirmPasscode} from "../container/auth.login.passcode.confirm";
 import Login_IDVerification from "../container/auth.login.idVerification";
 
 
@@ -57,14 +56,6 @@ const PublicRoutes = [
         name: 'Login_SelectVerificationType',
         component: Login_IDVerification,
         visible: false
-    },
-    {
-        name: 'Passcode',
-        component: Passcode
-    },
-    {
-        name: 'PasscodeConfirm',
-        component: Passcode
     },
     {
         name: 'EnableBio',

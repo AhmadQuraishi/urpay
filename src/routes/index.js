@@ -61,7 +61,7 @@ const MainRoutes = (props) => {
 
     const initialRoute = (loginStat) => {
         if (loginStat === LOGIN_STATUS.DEVICE_NOT_REGISTERED) {
-            return 'Tour';
+            return 'Dashboard';
         }
         if (loginStat === LOGIN_STATUS.DEVICE_LOGGED_IN) {
             return 'LoginWithCamera';

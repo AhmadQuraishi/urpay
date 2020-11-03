@@ -3,7 +3,7 @@ import {ActivityIndicator, Text, TouchableOpacity} from 'react-native'
 import style from './style';
 import {AppStyles} from "../../App.style";
 
-type ButtonProps = {
+export type ButtonProps = {
     type: 'primary' | 'secondary' | 'tertiary',
     label: string,
     style: *,

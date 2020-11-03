@@ -36,7 +36,6 @@ export const Dashboard = (props: Props) => {
     const [showSuccessAnimation, setShowSuccessAnimation] = React.useState(false);
 
     React.useEffect(() => {
-        console.log('props.route', props.route);
         if (props.route.params && props.route.params.isUpdateTier === true) {
             setShowSuccessAnimation(true);
             setTimeout(() => {
@@ -217,7 +216,7 @@ export const Dashboard = (props: Props) => {
                         }}>
                         <Loyalty/>
                         <View
-                            style={[style.lastContainer, {backgroundColor: AppStyles.isYouth ? AppStyles.youth_bg_color : AppStyles.bg_color_1}]}>
+                            style={[style.lastContainer, {backgroundColor: AppStyles.isYouth ? AppStyles.body_bg_color_1 : AppStyles.body_bg_color_1}]}>
                             <View style={style.pagePadding}>
                                 <View
                                     style={{flexDirection: 'row', justifyContent: 'space-between'}}>

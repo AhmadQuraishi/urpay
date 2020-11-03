@@ -17,6 +17,7 @@ import CustomToast from "./src/components/customToast";
 import MainRoutes from "./src/routes";
 import {initializeLang} from "./src/i18next/i18n";
 import {ActivityIndicator} from "./src/components/ActivityIndicator";
+import {Dashboard} from "./src/container/dashboard";
 
 
 const RootReducer = createStore(Reducers);

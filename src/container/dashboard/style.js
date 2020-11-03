@@ -9,12 +9,11 @@ const style = StyleSheet.create({
         position: 'absolute',
         top: 0,
         width: '100%',
-        height:20,
-        zIndex:10,
-        // backgroundColor: AppStyles.header_bg_color_1,
+        height: 20,
+        zIndex: 10,
     },
     userName: {
-        color: AppStyles.font_white,
+        color: AppStyles.content_text_color_2,
         fontSize: Util.Functions.FontSize(12),
         paddingLeft: AppStyles.page_padding,
         marginBottom: 10,
@@ -26,14 +25,13 @@ const style = StyleSheet.create({
     },
     lastContainer: {
         height: '100%',
-        backgroundColor: AppStyles.bg_color_1,
         borderTopLeftRadius: borderRadius,
         borderTopRightRadius: borderRadius,
         marginTop: -20,
         paddingTop: 20,
         paddingBottom:50,
     },
-    pagePadding:{
+    pagePadding: {
         paddingLeft: AppStyles.page_padding,
         paddingRight: AppStyles.page_padding,
     },
@@ -69,7 +67,7 @@ const style = StyleSheet.create({
     //=========== Loyalty ============
     loyaltyContainer: {
         flexDirection: 'row',
-        backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.body_bg_color_1)},1)`,
+        backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.body_bg_color_4)},1)`,
         justifyContent: 'space-between',
         alignItems: 'center',
         paddingLeft: AppStyles.page_padding,
@@ -86,39 +84,39 @@ const style = StyleSheet.create({
     },
     loyaltyPointsContainer: {
         flexDirection: 'row',
-        alignItems:'center'
+        alignItems: 'center'
     },
     loyaltyPointsText: {
         fontSize: Util.Functions.FontSize(12),
         marginLeft: 5,
-        fontWeight:"700",
+        fontWeight: "700",
         color: AppStyles.font_white
     },
 
     //======== Savings ==============
     savingsContainer: {
-        flexDirection:'row',
-        justifyContent:'space-between',
-        alignItems:'center',
-        overflow:'hidden',
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        overflow: 'hidden',
         width: '100%',
         padding: 15,
         backgroundColor: AppStyles.card_bg_color,
-        borderRadius:AppStyles.card_border_radius,
+        borderRadius: AppStyles.card_border_radius,
         marginTop: 10
     },
-    savingTitle:{
+    savingTitle: {
         fontSize: Util.Functions.FontSize(11.5),
         color: AppStyles.font_dark,
-        fontWeight:"500",
+        fontWeight: "500",
         marginBottom: 5
     },
-    savingSubTitle:{
+    savingSubTitle: {
         fontSize: Util.Functions.FontSize(8),
         color: AppStyles.font_light
     },
-    savingsIcon:{
-        position:'absolute', right:5,bottom:0
+    savingsIcon: {
+        position: 'absolute', right: 5, bottom: 0
     }
 
 

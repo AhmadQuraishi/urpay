@@ -34,10 +34,6 @@ const style = StyleSheet.create({
         width: _deviceWidth * 0.8,
     },
     buttSecondary: {
-        marginTop: 10,
-        backgroundColor: 'transparent',
-        borderColor: AppStyles.button_primary,
-        borderWidth: 1.5,
         width: _deviceWidth * 0.8,
     },
     buttSecondaryFont: {

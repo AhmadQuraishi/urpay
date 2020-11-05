@@ -5,13 +5,12 @@ import {Util} from "../../util";
 const style = StyleSheet.create({
     mainContainer: {
         flex: 1,
-        backgroundColor: AppStyles.bg_color_1,
+        backgroundColor: AppStyles.body_bg_color_1,
     },
     topText: {
         marginTop: 10,
         marginBottom: 20,
-        fontSize: Util.Functions.FontSize(12),
-        color: AppStyles.font_dark,
+        color: AppStyles.content_text_color_1,
         fontWeight: "500"
     },
     cardContainer: {
@@ -20,9 +19,9 @@ const style = StyleSheet.create({
         padding:20,
         marginBottom: 10,
         justifyContent:'center',
-        backgroundColor: AppStyles.card_bg_color,
+        backgroundColor: AppStyles.card_bg_color_1,
         borderRadius: AppStyles.card_border_radius,
-        shadowColor: "#000",
+        shadowColor: AppStyles.card_shadow_color_1,
         shadowOffset: {
             width: 0,
             height: 0,
@@ -32,13 +31,11 @@ const style = StyleSheet.create({
         elevation: 1,
     },
     header:{
-        fontSize: Util.Functions.FontSize(11),
-        color: AppStyles.font_colored,
+        color: AppStyles.content_heading_color_1,
         fontWeight: "500"
     },
     description:{
-        fontSize: Util.Functions.FontSize(9.5),
-        color: AppStyles.font_light,
+        color: AppStyles.content_text_color_1,
         marginTop: 5
     },
     iconContainer:{

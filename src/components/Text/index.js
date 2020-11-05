@@ -3,6 +3,7 @@ import React, {Component} from 'react';
 import {Text as ReactText} from 'react-native';
 import style from './style';
 import {AppStyles} from "../../App.style";
+import {Util} from "../../util";
 
 export type textTypes =
     'header-title'
@@ -38,47 +39,49 @@ class Text extends Component<Props> {
     fontStyle(): Array<*> {
         switch (this.props.type) {
             case 'button':
-                return ([{fontSize: AppStyles.text_button}]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_button)}, style.bold]);
             case 'des':
-                return ([{fontSize: AppStyles.text_desc}]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_desc)}]);
             case 'header-cta':
-                return ([{fontSize: AppStyles.text_header_cta}]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_header_cta)}]);
+            case 'nav-text':
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_nav)}]);
             case 'subtext':
-                return ([{fontSize: AppStyles.text_sub_text}]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_sub_text)}]);
             case 'subtitle':
-                return ([{fontSize: AppStyles.text_sub_title}]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_sub_title)}]);
             case 'header-title':
-                return ([{fontSize: AppStyles.text_header_title}]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_header_title)}]);
             case 'label':
-                return ([{fontSize: AppStyles.text_label}]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_label)}]);
             case 'normal':
-                return ([{fontSize: AppStyles.text_normal}]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_normal)}]);
             case 'h1-b':
-                return ([{fontSize: AppStyles.text_h1}, style.bold]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_h1)}, style.bold]);
             case 'h1-r':
-                return ([{fontSize: AppStyles.text_h1}, style.regular]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_h1)}, style.regular]);
             case 'h1-t':
-                return ([{fontSize: AppStyles.text_h1}, style.light]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_h1)}, style.light]);
             case 'h2-b':
-                return ([{fontSize: AppStyles.text_h2}, style.bold]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_h2)}, style.bold]);
             case 'h2-r':
-                return ([{fontSize: AppStyles.text_h2}, style.regular]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_h2)}, style.regular]);
             case 'h2-t':
-                return ([{fontSize: AppStyles.text_h2}, style.light]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_h2)}, style.light]);
             case 'h3-b':
-                return ([{fontSize: AppStyles.text_h3}, style.bold]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_h3)}, style.bold]);
             case 'h3-r':
-                return ([{fontSize: AppStyles.text_h3}, style.regular]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_h3)}, style.regular]);
             case 'h3-t':
-                return ([{fontSize: AppStyles.text_h3}, style.light]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_h3)}, style.light]);
             case 'h4-b':
-                return ([{fontSize: AppStyles.text_h4}, style.bold]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_h4)}, style.bold]);
             case 'h4-r':
-                return ([{fontSize: AppStyles.text_h4}, style.regular]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_h4)}, style.regular]);
             case 'h4-t':
-                return ([{fontSize: AppStyles.text_h4}, style.light]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_h4)}, style.light]);
             default:
-                return ([{fontSize: AppStyles.text_normal}]);
+                return ([{fontSize: Util.Functions.FontSize(AppStyles.text_normal)}]);
         }
     }
 

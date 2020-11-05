@@ -1,5 +1,4 @@
 import {StyleSheet} from 'react-native';
-import style from './style';
 import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 
@@ -16,7 +15,7 @@ const style = StyleSheet.create({
     },
     bigText: {
         fontSize: Util.Functions.FontSize(15),
-        color: AppStyles.font_light,
+        color: AppStyles.content_heading_color_1,
         fontWeight: "600",
         marginBottom: 10,
         textAlign: 'center',
@@ -24,7 +23,7 @@ const style = StyleSheet.create({
     },
     smallText: {
         fontSize: Util.Functions.FontSize(10),
-        color: AppStyles.font_light,
+        color: AppStyles.content_text_color_1,
         fontWeight: "400",
         marginTop: 20,
         marginBottom: 10,
@@ -33,7 +32,7 @@ const style = StyleSheet.create({
 
     enableButt: {
         width: '100%',
-        marginTop: 50
+        marginBottom:10
     }
 })
 

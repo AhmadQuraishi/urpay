@@ -2,7 +2,7 @@
 import * as React from 'react';
 import {bindActionCreators} from "redux";
 import {connect} from "react-redux";
-import type {OptionCardProps} from "../../components/Card/OptionCard";
+import type {OptionCardProps} from "../../components/Cards.OptionCard";
 import {Pages_IDVerification} from "../../components/Pages.IdVerificationOptions";
 import {LOGIN_STATUS, SetLoginStatus} from "../../redux.actions/setLoginStatus";
 
@@ -52,7 +52,7 @@ class Login_IDVerification extends React.Component<Props, State> {
     render() {
         return (
             <Pages_IDVerification activeOption={this.state.activeOptionIndex} close={() => {
-            }} pageHeaderText={'Testing'} options={this.setupCard}/>
+            }} pageHeaderText={'Please verify your ID using one of below options'} options={this.setupCard}/>
         )
     }
 };

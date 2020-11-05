@@ -1,4 +1,5 @@
 import {StyleSheet} from 'react-native';
+import {AppStyles} from "../../App.style";
 
 
 const style = StyleSheet.create({
@@ -8,11 +9,7 @@ const style = StyleSheet.create({
         borderBottomColor: '#ededed',
     },
     inputLabel: {
-        position: 'absolute',
-        bottom: 20,
-        marginLeft: 5,
-        color: '#575756',
-        fontSize: 18,
+        color: AppStyles.text_label,
     },
     inputLabelActive: {
         position: 'absolute',
@@ -22,10 +19,8 @@ const style = StyleSheet.create({
         fontSize: 13,
     },
     inputValue: {
-        position: 'absolute',
-        bottom: 10,
-        marginLeft: 5,
-        fontSize: 15,
+        backgroundColor:AppStyles.input_bg_color_1,
+        height:40
     },
     validationMessage: {
         marginTop: 5,

@@ -7,13 +7,13 @@ const style = StyleSheet.create({
         flexDirection: 'row'
     },
     amount: {
-        color: AppStyles.font_white,
+        fontSize: Util.Functions.FontSize(20),
+        fontWeight:'600',
+        color: AppStyles.content_text_color_2,
         marginRight: 5,
-        fontSize: Util.Functions.FontSize(13)
     },
     currency: {
-        color: AppStyles.font_white,
-        fontSize: Util.Functions.FontSize(8)
+        color: AppStyles.content_text_color_2,
     }
 });
 

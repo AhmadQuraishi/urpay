@@ -11,6 +11,7 @@ import {Login} from "../container/auth.login";
 import {Login_Passcode} from "../container/auth.login.passcode";
 import {Login_ConfirmPasscode} from "../container/auth.login.passcode.confirm";
 import Login_IDVerification from "../container/auth.login.idVerification";
+import {Topup_CardManagement} from "../container/topup.cardManagement";
 
 
 const StackNavigation = createStackNavigator();
@@ -68,6 +69,10 @@ const PublicRoutes = [
     {
         name: 'LoginWithCamera',
         component: Login_WithCamera
+    },
+    {
+        name: 'TopupCardManage',
+        component: Topup_CardManagement
     },
 
 

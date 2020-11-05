@@ -11,21 +11,17 @@ const style = StyleSheet.create({
         height:Dimensions.get('window').height,
     },
     smallText:{
-        fontSize:Util.Functions.FontSize(9),
-        fontWeight:"300",
         marginBottom:5
     },
     bigText:{
-        color:AppStyles.font_colored,
-        fontWeight:"700",
-        fontSize: Util.Functions.FontSize(15)
+        color:AppStyles.content_text_color_1,
     },
     currencyText:{
         color:AppStyles.font_light,
     },
     cardOne: {
         marginTop:20,
-        backgroundColor: AppStyles.card_bg_color,
+        backgroundColor: AppStyles.body_bg_color_2,
         borderTopRightRadius: 15,
         borderTopLeftRadius: 15,
         padding:20,
@@ -37,7 +33,7 @@ const style = StyleSheet.create({
     },
     cardTwo:{
         marginTop:-30,
-        backgroundColor: AppStyles.bg_color_1,
+        backgroundColor: AppStyles.body_bg_color_1,
         borderTopRightRadius: 15,
         borderTopLeftRadius: 15,
         padding:20,
@@ -46,17 +42,14 @@ const style = StyleSheet.create({
     },
     limitMessage:{
         marginTop:10,
-        color:AppStyles.font_light,
+        color:AppStyles.content_text_color_3,
         textAlign:'center',
-        fontSize:Util.Functions.FontSize(9),
         fontWeight:"300",
         marginBottom:5
     },
     limitAmount:{
         textAlign: 'center',
-        color:AppStyles.font_dark,
-        fontWeight:"500",
-        fontSize: Util.Functions.FontSize(10)
+        color:AppStyles.content_text_color_4,
     },
     submitButt:{
         marginTop:50,

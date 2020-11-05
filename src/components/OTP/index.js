@@ -65,7 +65,7 @@ class OTP extends React.Component<OTPComponentType, State> {
         return (
             <>
                 <AppHeader headerText={""} leftIcon={{icon: "Back", action: this.close}}/>
-                <PageContainer bgColor={AppStyles.body_bg_color_3}>
+                <PageContainer bgColor={AppStyles.header_bg_color_1}>
                     <View style={style.textContainer}>
                         <Text type={'h2-r'} style={style.header}>VERIFICATION CODE</Text>
                         <Text type={'normal '}

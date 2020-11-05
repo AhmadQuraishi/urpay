@@ -2,7 +2,7 @@
 import * as React from 'react';
 import {View, TouchableWithoutFeedback} from 'react-native';
 import style from './style';
-import {Text} from '../Text';
+import Text from '../Text';
 
 
 type Props = {
@@ -14,7 +14,7 @@ export const _InputField = (props: Props) => {
     return (
         <TouchableWithoutFeedback onPress={props.onPress}>
             <View style={style.inputContainer}>
-                <Text style={[style.inputLabel, props.value ? style.inputLabelActive : []]}>
+                <Text type={'label'} style={[style.inputLabel, props.value ? style.inputLabelActive : []]}>
                     {props.label || 'Select'}
                 </Text>
                 {props.value && <Text style={style.inputValue}>{props.value}</Text>}

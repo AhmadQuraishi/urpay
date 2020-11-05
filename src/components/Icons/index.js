@@ -4,6 +4,8 @@ import {Platform} from 'react-native';
 import LottieView from 'lottie-react-native';
 import Side from '../../assets/icons/8-menuicon-01.svg';
 
+import Plus from '../../assets/icons/add.svg';
+
 import Profile from '../../assets/icons/1-profile-01.svg';
 import Profile2IOS from '../../assets/icons/_iOS-Icons/27-Profile-01.svg';
 import Profile2 from '../../assets/icons/27-Profile-01.svg';
@@ -101,6 +103,11 @@ import ApplePay from '../../assets/icons/Apple-Pay-01.svg';
 import Badge from '../../assets/icons/Badgestar.svg';
 import BadgeBenefit from '../../assets/icons/45-Benefit-stars-01.svg';
 import BadgeLessBenefit from '../../assets/icons/46-LessBenefit-stars-01.svg';
+
+import CardBubbleLG from '../../assets/icons/9.1-card-bubble-large.svg';
+import CardBubbleSM from '../../assets/icons/9.2-card-bubble-small.svg';
+import SIM from '../../assets/icons/8-sim.svg';
+import LOGO from '../../assets/icons/10-URPay-logo-01.svg';
 
 
 type Props = {
@@ -357,6 +364,16 @@ function Icon(props: Props) {
             return <BadgeLessBenefit width={width} height={height} fill={fill} style={style}/>;
         case 'BadgeBenefit':
             return <BadgeBenefit width={width} height={height} fill={fill} style={style}/>;
+        case 'Plus':
+            return <Plus width={width} height={height} fill={fill} style={style}/>;
+        case 'CardBubbleLG':
+            return <CardBubbleLG width={width} height={height} fill={fill} style={style}/>;
+        case 'CardBubbleSM':
+            return <CardBubbleSM width={width} height={height} fill={fill} style={style}/>;
+        case 'SIM':
+            return <SIM width={width} height={height} fill={fill} style={style}/>;
+        case 'LOGO':
+            return <LOGO width={width} height={height} fill={fill} style={style}/>;
 
 
         case 'Animation_Profile':

@@ -89,7 +89,7 @@ export const Dashboard = (props: Props) => {
 
     const topupPressed = React.useCallback(
         (upgrade: boolean) => {
-            if (UserDetails.walletTier === 'G') {
+            if (true) {
                 props.navigation.push('TopupList');
             } else {
                 setShowUpgrade(true);
@@ -151,6 +151,7 @@ export const Dashboard = (props: Props) => {
     const scrollViewAnimation = React.useRef({}).current;
 
     const openProfile = React.useCallback(() => {
+        return;
         props.navigation.push('Profile');
     }, []);
 
@@ -167,28 +168,34 @@ export const Dashboard = (props: Props) => {
         }
     };
 
+    const onScroll = React.useCallback(() => {
+        return (Animated.event([
+            {nativeEvent: {contentOffset: {y: yAnimatedValue}}},
+        ], {useNativeDriver: false}))
+    })
+
     return (
         <ScrollView horizontal={true} scrollEnabled={Platform.OS === 'ios'} pagingEnabled={true}
                     alwaysBounceHorizontal={false} bounces={false}
                     showsHorizontalScrollIndicator={false}>
             <View style={{width: _deviceHeight, overflow: 'hidden'}}>
                 <Animated.View style={[style.mainContainer, mainHeaderAnimation]}>
-                    <AppHeader
-                        headerText={''}
-                        leftIcon={{
-                            icon: Platform.OS === 'ios' ? null : 'side-menu',
-                            action: menuToggle,
-                        }}
-                        animateValue={yAnimatedValue}
-                        rightIcon={[
-                            {icon: 'Chat', action: menuToggle},
-                            {
-                                icon: 'Notifications',
-                                action: menuToggle,
-                            },
-                            {icon: 'Profile', action: openProfile},
-                        ]}
+                    <AppHeader headerText={''}
+                               leftIcon={{
+                                   icon: Platform.OS === 'ios' ? null : 'side-menu',
+                                   action: menuToggle,
+                               }}
+                               animateValue={yAnimatedValue}
+                               rightIcon={[
+                                   {icon: 'Chat', action: menuToggle},
+                                   {
+                                       icon: 'Notifications',
+                                       action: menuToggle,
+                                   },
+                                   {icon: 'Profile', action: openProfile},
+                               ]}
                     />
+
                     <Animated.Text style={[style.userName, userNameAnimation]}>
                         {UserDetails.firstName
                             ? `Good Morning ${UserDetails.firstName}`
@@ -197,80 +204,67 @@ export const Dashboard = (props: Props) => {
                     <Animated.View style={[style.lineSeparator, lineSeparatorAnimation]}/>
                     <Balance animationValue={yAnimatedValue} topUpPress={topupPressed}/>
                 </Animated.View>
-                <View style={{position: 'absolute', right: -55, top: 200, zIndex: 10}}>
-                    <Icon name={'RightSide'} width={100} height={_deviceHeight + 100}/>
+
+                <View style={style.cameraDragIcon}>
+                    <Icon name={'RightSide'} width={100} height={_deviceHeight + 100} fill={AppStyles.body_bg_color_3}/>
                 </View>
+
                 <View style={{height: '100%'}}>
-                    <ScrollView
-                        scrollEnabled={true}
-                        showsVerticalScrollIndicator={false}
-                        onScroll={Animated.event([
-                            {nativeEvent: {contentOffset: {y: yAnimatedValue}}},
-                        ])}
-                        scrollEventThrottle={16}
-                        contentContainerStyle={{paddingBottom: 100}}
-                        style={{
-                            marginTop: -20,
-                            paddingTop: 210,
-                            backgroundColor: AppStyles.header_bg_color_1,
-                        }}>
+                    <ScrollView scrollEnabled={true} showsVerticalScrollIndicator={false}
+                                onScroll={onScroll()} scrollEventThrottle={16}
+                                contentContainerStyle={{paddingBottom: 100}}
+                                style={{
+                                    marginTop: -20,
+                                    paddingTop: 210,
+                                    backgroundColor: AppStyles.header_bg_color_1,
+                                }}>
                         <Loyalty/>
                         <View
-                            style={[style.lastContainer, {backgroundColor: AppStyles.isYouth ? AppStyles.body_bg_color_1 : AppStyles.body_bg_color_1}]}>
+                            style={[style.lastContainer]}>
                             <View style={style.pagePadding}>
                                 <View
-                                    style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+                                    style={style.cardContainer}>
                                     <DashboardActionCard icon={'SendMoney'} label={'Send Money'}
                                                          isYouth={AppStyles.isYouth}/>
+                                    <DashboardActionCard icon={'RequestMoney'} label={'Request Money'}
+                                                         isYouth={AppStyles.isYouth}/>
                                     <DashboardActionCard
-                                        icon={'RequestMoney'}
-                                        label={'Request Money'}
+                                        icon={'BillPayment'}
+                                        label={'Bill Payments'}
                                         isYouth={AppStyles.isYouth}
                                     />
-                                    {
-                                        AppStyles.isYouth !== true &&
-                                        <DashboardActionCard
-                                            icon={'BillPayment'}
-                                            label={'Bill Payments'}
-                                            isYouth={AppStyles.isYouth}
-                                        />
-                                    }
-
-                                </View>
-                                <View
-                                    style={{
-                                        flexDirection: 'row',
-                                        justifyContent: 'space-between',
-                                        marginTop: 10,
-                                    }}>
-                                    <DashboardActionCard icon={'Cards'} label={'Cards'} isYouth={AppStyles.isYouth}/>
-                                    {
-                                        AppStyles.isYouth !== true &&
-                                        <DashboardActionCard
-                                            icon={'GovPayments'}
-                                            label={'Government Payments'}
-                                            isYouth={AppStyles.isYouth}
-                                        />
-                                    }
                                     <DashboardActionCard
                                         icon={'MarketPlace'}
                                         label={'Market Place'}
                                         isYouth={AppStyles.isYouth}
                                     />
+                                    <DashboardActionCard icon={'Cards'} label={'Cards'} isYouth={AppStyles.isYouth}/>
+                                    <DashboardActionCard
+                                        icon={'GovPayments'}
+                                        label={'Government Payments'}
+                                        isYouth={AppStyles.isYouth}
+                                    />
+                                    {/*<DashboardActionCard*/}
+                                    {/*    icon={'MarketPlace'}*/}
+                                    {/*    label={'Market Place'}*/}
+                                    {/*    isYouth={AppStyles.isYouth}*/}
+                                    {/*/>*/}
                                 </View>
                             </View>
-                            {UserDetails.walletTier !== 'G' && (
-                                <View style={style.pagePadding}>
-                                    <UserLevel level={walletTier(UserDetails.walletTier)}/>
-                                </View>
-                            )}
-                            <Promotions promotions={promotions}/>
+                            {
+                                UserDetails.walletTier !== 'G' && (
+                                    <View style={style.pagePadding}>
+                                        <UserLevel level={walletTier(UserDetails.walletTier)}/>
+                                    </View>
+                                )
+                            }
+                            {/*<Promotions promotions={promotions}/>*/}
                             <View style={[style.pagePadding]}>
                                 <Savings/>
                             </View>
                             <View
                                 style={[style.pagePadding, {marginTop: 10, marginBottom: 100}]}>
-                                <Text style={{marginLeft: 10, paddingVertical: 5}}>
+                                <Text type={'h1-'} style={{marginLeft: 10, paddingVertical: 5}}>
                                     Transaction History
                                 </Text>
                                 <TransListCard

@@ -27,8 +27,7 @@ const style = StyleSheet.create({
     },
     headerText: {
         color: AppStyles.header_txt_color_1,
-        fontSize: Util.Functions.FontSize(14),
-        flex: 1,
+        flex: 2,
         textAlign: 'center'
     },
 

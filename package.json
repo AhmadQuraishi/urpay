@@ -14,6 +14,7 @@
   "dependencies": {
     "@react-native-community/async-storage": "^1.12.1",
     "@react-native-community/masked-view": "^0.1.10",
+    "@react-native-community/picker": "^1.8.1",
     "@react-navigation/bottom-tabs": "^5.9.1",
     "@react-navigation/drawer": "^5.9.2",
     "@react-navigation/native": "^5.7.5",
@@ -34,6 +35,7 @@
     "react-native-gesture-handler": "^1.8.0",
     "react-native-keychain": "^6.2.0",
     "react-native-linear-gradient": "^2.5.6",
+    "react-native-modalize": "^2.0.6",
     "react-native-permissions": "^2.2.2",
     "react-native-qrcode-scanner": "^1.4.1",
     "react-native-reanimated": "^1.13.1",

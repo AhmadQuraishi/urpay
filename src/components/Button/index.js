@@ -1,7 +1,8 @@
 import React from 'react'
-import {ActivityIndicator, Text, TouchableOpacity} from 'react-native'
+import {ActivityIndicator, TouchableOpacity} from 'react-native'
 import style from './style';
 import {AppStyles} from "../../App.style";
+import Text from "../Text";
 
 export type ButtonProps = {
     type: 'primary' | 'secondary' | 'tertiary',
@@ -44,7 +45,7 @@ const Button = (props: ButtonProps) => {
             {
                 props.loading ? <ActivityIndicator color={setTextColor()}/>
                     :
-                    <Text style={[{color: setTextColor()}]}>
+                    <Text type={'button'}  style={[{color: setTextColor()}]}>
                         {props.label}
                     </Text>
             }

@@ -1,10 +1,9 @@
 // @flow
 import * as React from 'react';
-import {View, Animated, Platform} from 'react-native'
+import {Animated, Platform} from 'react-native'
 import style from './style';
 import {Amount} from "../../components/Amount";
-import Text from "../../components/Text";
-import StandardButton from "../../components/Button";
+import Button from "../../components/Button";
 import {AppStyles} from "../../App.style";
 import {useSelector} from "react-redux";
 import {Util} from "../../util";
@@ -26,7 +25,7 @@ export const Balance = (props: Props) => {
             }, {
                 translateY: props.animationValue.interpolate({
                     inputRange: [0, 100],
-                    outputRange: [0, -90],
+                    outputRange: [0, -80],
                     extrapolate: 'clamp'
                 })
             }]
@@ -45,7 +44,7 @@ export const Balance = (props: Props) => {
             transform: [{
                 translateY: props.animationValue.interpolate({
                     inputRange: [0, 100],
-                    outputRange: [0, -95],
+                    outputRange: [0, -90],
                     extrapolate: 'clamp'
                 })
             }]
@@ -56,7 +55,8 @@ export const Balance = (props: Props) => {
     return (
         <Animated.View style={[style.amountContainer]}>
             <Animated.View style={[mainViewAnimation]}>
-                <Amount amount={Util.Functions.MoneyFormat(UserDetails.balance)} amountStyle={style.amountStyle}/>
+                <Amount amount={Util.Functions.MoneyFormat(UserDetails.balance)} amountStyle={style.amountStyle}
+                        currencyStyle={style.amountStyle}/>
                 <Animated.Text style={[style.balanceLabel, totalBalanceLabelAnimation]}>Total Balance</Animated.Text>
             </Animated.View>
             <Animated.View style={[{
@@ -64,9 +64,9 @@ export const Balance = (props: Props) => {
                 backgroundColor: AppStyles.header_bg_color_1,
                 alignItems: 'flex-end'
             }, topUpButtAnimation]}>
-                <StandardButton label={'Add Money'} shape={'square'} color={"secondary"} action={props.topUpPress}
-                                style={style.topUpButt}
-                                fontStyle={style.topUpButtFont}/>
+                <Button label={'Add Money'} type={"tertiary"} action={props.topUpPress}
+                        style={style.topUpButt}
+                        fontStyle={style.topUpButtFont}/>
             </Animated.View>
         </Animated.View>
     );

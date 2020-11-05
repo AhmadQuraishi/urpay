@@ -14,6 +14,7 @@ import {SetToast} from "../../redux.actions/setToast";
 import {Form} from "../../components/Form";
 import FormBody from "../../components/FormBody";
 import {Util} from "../../util";
+import {AppStyles} from "../../App.style";
 
 
 
@@ -69,7 +70,7 @@ export const Registration = (props: Props) => {
     }, [formData]);
 
     return (
-        <View style={{flex: 1}}>
+        <View style={{flex: 1, backgroundColor:AppStyles.body_bg_color_1}}>
             <AppHeader headerText={"Get Started"} bgColor={'color_1'}
                        rightIcon={[{icon: 'Cancel', type: 'text', action: goBack}]}/>
             <>

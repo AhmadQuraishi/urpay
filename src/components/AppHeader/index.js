@@ -39,7 +39,7 @@ export const AppHeader = (props: Props): any => {
                             </TouchableOpacity>
                             : <View style={{flex: 1}}/>
                     }
-                    <Text style={style.headerText}>
+                    <Text type={'header-title'} style={style.headerText}>
                         {props.headerText}
                     </Text>
                     <Animated.View style={[style.right_section, {

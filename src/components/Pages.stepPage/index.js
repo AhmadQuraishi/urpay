@@ -12,6 +12,7 @@ import type {ButtonProps} from "../Button";
 type Props = {
     icon: string,
     withSkip: boolean,
+    skipText: string,
     close: ()=>void,
     title: string,
     description: string,
@@ -20,7 +21,8 @@ type Props = {
 export const Pages_StepPage = (props: Props) => {
     return (
         <View style={{flex: 1}}>
-            <AppHeader rightIcon={[props.withSkip ? {icon: 'Skip', action: skip, type: 'text'} : []]} headerText={""}/>
+            <AppHeader rightIcon={[props.withSkip ? {icon: props.skipText, action: props.close, type: 'text'} : []]}
+                       headerText={""}/>
             <View style={style.mainContainer}>
                 <ScrollView alwaysBounceVertical={false} contentContainerStyle={{alignItems: 'center'}}>
                     <View style={style.animationContainer}>
@@ -28,19 +30,22 @@ export const Pages_StepPage = (props: Props) => {
                     </View>
                     <View style={{width: '80%', alignItems: 'center'}}>
                         <Text style={style.bigText}>
-                            Enable Biometrics{"\n"}
-                            <Text>(Face ID / Fingerprint)</Text>
+                            {
+                                props.children && props.children[0] ? props.children[0] : props.title
+                            }
                         </Text>
                         <Text style={style.smallText}>
-                            Set your biometrics for easier future login
+                            {
+                                props.children && props.children[1] ? props.children[1] : props.description
+                            }
                         </Text>
 
                         {
                             props.actions.map((butt, index) => {
-                                const {butStyle, ...buttProps} = butt;
+                                const {style: {buttStyle}, ...buttProps} = butt;
                                 return (
                                     <Button key={index} {...buttProps}
-                                            style={[butStyle, style.enableButt]}/>
+                                            style={[style.enableButt, {marginTop: index === 0 ? 50 : 0}, buttStyle]}/>
                                 )
                             })
                         }

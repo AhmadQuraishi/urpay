@@ -1,6 +1,5 @@
 import React, {useState} from 'react';
-import {Image, Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View} from 'react-native';
-import Title from '../../components/Typogrphy/Title';
+import {Image, Modal, ScrollView, StyleSheet, TouchableOpacity, View} from 'react-native';
 import Icon from '../../components/Icons';
 import Switcher from '../../components/Switcher';
 import {AppStyles} from '../../App.style';
@@ -9,6 +8,7 @@ import {Util} from "../../util";
 import {useSelector} from "react-redux";
 import CustomToast from "../../components/customToast";
 import {Profile_ChangeBiometricStatus_Passcode} from "../profile.changeBiometricStatus.passcode";
+import Text from "../../components/Text";
 
 const Profile = (props) => {
     const {navigation} = props;
@@ -96,10 +96,7 @@ const Profile = (props) => {
                         }}
                         style={[style.imgstyle]}
                     />
-                    <Title
-                        style={{color: AppStyles.font_white, marginTop: 10}}
-                        text={'Ali Bashiti'}
-                    />
+                    <Text type={'h2-r'} style={{marginTop: 10}}>Ali Bashiti</Text>
                     <View style={{position: 'absolute', right: 22, top: 88}}>
                         <Icon
                             name="MyQR2"
@@ -110,7 +107,7 @@ const Profile = (props) => {
                 </View>
                 <ScrollView style={style.main}>
                     <View style={{marginTop: 20}}>
-                        <Text style={style.headers}>PROFILE</Text>
+                        <Text type={'h2-t'}>PROFILE</Text>
                         {ConfigProfile.map((data, index) => {
                             return (
                                 <View key={index} style={style.row}>
@@ -140,7 +137,7 @@ const Profile = (props) => {
                     </View>
 
                     <View style={{marginVertical: 10}}>
-                        <Text style={style.headers}>PRIVACY</Text>
+                        <Text type={'h2-t'}>PRIVACY</Text>
                         {configPrivacy.map((data, index) => {
                             return (
                                 <View key={index} style={style.row}>
@@ -164,7 +161,7 @@ const Profile = (props) => {
                     </View>
 
                     <View style={{marginVertical: 10}}>
-                        <Text style={style.headers}>SECURITY</Text>
+                        <Text type={'h2-t'}>SECURITY</Text>
                         {configSecurity.map((data, index) => {
                             return (
                                 <View key={index} style={style.row}>

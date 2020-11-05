@@ -4,10 +4,10 @@ import {View, Animated, Easing} from 'react-native';
 import style from './style';
 import {AppHeader} from "../AppHeader";
 import Text from "../../components/Text";
-import {OptionCard} from "../Card/OptionCard";
+import {Cards_OptionCard} from "../Cards.OptionCard";
 import PageContainer from "../../components/PageContainer";
 import {AppStyles} from "../../App.style";
-import type {OptionCardProps} from "../Card/OptionCard";
+import type {OptionCardProps} from "../Cards.OptionCard";
 
 type Props = {
     close: ()=>void,
@@ -107,29 +107,29 @@ export class Pages_IDVerification extends React.Component<Props, State> {
                     {
                         this.props.options.map((option: OptionCardProps, index) => {
                             return (
-                                <OptionCard onPress={this.onCardPress.bind(this, index)}
-                                            icon={{}}
-                                            style={{
+                                <Cards_OptionCard onPress={this.onCardPress.bind(this, index)}
+                                       icon={{}}
+                                       style={{
                                                 marginTop: index === 0 ? 20 : 0,
                                                 marginBottom: 10,
                                                 ...this.getAnimationStyle(index)
                                             }}
-                                            subTitle={{text: option.subTitle.text, color: '#fff'}}
-                                            header={{text: option.header.text, color: '#fff'}}
-                                            subHeader={{
+                                       subTitle={{text: option.subTitle.text, color: '#fff'}}
+                                       header={{text: option.header.text, color: '#fff'}}
+                                       subHeader={{
                                                 text: option.subHeader.text,
                                                 color: '#fff'
                                             }}
-                                            primaryAction={{
+                                       primaryAction={{
                                                 label: option.primaryAction.label,
                                                 action: option.primaryAction.action,
                                                 type: 'tertiary'
                                             }}
-                                            secondaryAction={ {
+                                       secondaryAction={ {
                                                 label: option.secondaryAction.label,
                                                 action: option.secondaryAction.action
                                             }}
-                                            bgColor={AppStyles.gradient_color_1}/>
+                                       bgColor={AppStyles.gradient_color_1}/>
                             )
                         })
                     }

@@ -44,7 +44,7 @@ export const MoreTabNav = (props) => {
                                 name={item.iconName}
                                 width={25}
                                 height={25}
-                                fill={AppStyles.icon_color_2}
+                                fill={AppStyles.icon_color_1}
                             />
                             <Text style={{color: '#000', marginLeft: 15, fontSize: Util.Functions.FontSize(12)}}>
                                 {item.label}

@@ -14,6 +14,7 @@ import SetUserDetails from "../../redux.actions/setUserDetails";
 import {Form} from "../../components/Form";
 import {Util} from "../../util";
 import FormBody from "../../components/FormBody";
+import {AppStyles} from "../../App.style";
 
 
 type Props = {
@@ -54,8 +55,8 @@ export const Login = (props: Props) => {
     }
 
     return (
-        <>
-            <AppHeader headerText={"LOGIN"} bgColor={'color_1'} leftIcon={{icon: 'Back', action: goBack}}/>
+        <View style={{flex: 1, backgroundColor:AppStyles.body_bg_color_1}}>
+            <AppHeader headerText={"Login"} bgColor={'color_1'} leftIcon={{icon: 'Back', action: goBack}}/>
             <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}
                   validateSchema={Util.FormValidations.login}>
                 {
@@ -66,7 +67,7 @@ export const Login = (props: Props) => {
                             <Field name={'id'} component={InputField}keyboardType={'default'}
                                    label={'ID'} placeholder={'Please enter'}/>
 
-                            <StandardButton label={'NEXT'} action={handleSubmit} loading={isSubmitting}
+                            <StandardButton label={'Next'} action={handleSubmit} loading={isSubmitting}
                                             shape={'round'}
                                             type={'primary'}
                                             style={{width: '100%', marginTop: 50}}
@@ -79,6 +80,6 @@ export const Login = (props: Props) => {
                 }
 
             </Form>
-        </>
+        </View>
     );
 };

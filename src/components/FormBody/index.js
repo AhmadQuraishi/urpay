@@ -6,16 +6,27 @@ import PageContainer from "../PageContainer";
 import {AppStyles} from "../../App.style";
 
 
-const FormBody = (props: { children: * }): * => {
-    return (
-        <KeyboardAvoidingView>
-            <PageContainer>
-                <ScrollView style={{padding:AppStyles.page_padding}} keyboardShouldPersistTaps='handled'>
+const FormBody = (props: { children: *, handleKeyboard: boolea }): * => {
+
+    if (props.handleKeyboard === true) {
+        return (
+            <KeyboardAvoidingView>
+                <ScrollView style={{padding: AppStyles.page_padding}} keyboardShouldPersistTaps='handled'>
                     {props.children}
                 </ScrollView>
-            </PageContainer>
-        </KeyboardAvoidingView>
-    );
+            </KeyboardAvoidingView>
+        )
+    } else {
+        return (
+            <ScrollView style={{padding: AppStyles.page_padding}} keyboardShouldPersistTaps='handled'>
+                {props.children}
+            </ScrollView>
+        )
+    }
 };
+
+FormBody.defaultProps = {
+    handleKeyboard: true,
+}
 
 export default FormBody

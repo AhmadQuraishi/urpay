@@ -39,16 +39,17 @@ const style = StyleSheet.create({
         display: 'none',
     },
     otpFields: {
-        backgroundColor: AppStyles.input_bg_color_2,
-        marginRight:10,
+        backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.input_bg_color_3)},0.1)`,
+        marginRight: 10,
         alignItems: 'center',
-        justifyContent:'center',
+        justifyContent: 'center',
         width: 60,
-        height: 75,
-        borderRadius: 5,
+        height: 60,
+        borderRadius: 10,
     },
     otpText: {
-        color: '#fff'
+        color: '#fff',
+        fontSize: Util.Functions.FontSize(25)
     }
 })
 

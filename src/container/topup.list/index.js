@@ -5,6 +5,7 @@ import style from './style';
 import {AppHeader} from "../../components/AppHeader";
 import Icon from "../../components/Icons";
 import Text from "../../components/Text";
+import {AppStyles} from "../../App.style";
 
 
 type Props = {};
@@ -36,31 +37,32 @@ export const TopupList: * = (props: Props): * => {
     }, []);
 
     const creditCard = React.useCallback(() => {
-        props.navigation.push('Creditcard');
+        props.navigation.push('TopupEnterAmount');
     }, []);
     return (
         <>
             <AppHeader headerText={'Add Money'} leftIcon={{icon: 'Back', action: goBack}}/>
             <View style={style.mainContainer}>
                 <ScrollView contentContainerStyle={{padding: 15}}>
-                    <Text style={style.topText}>Add Money by one of the following methods:</Text>
+                    <Text type={'des'} style={style.topText}>Add Money by one of the following methods:</Text>
                     {
                         config.map((card, index) => {
                             return (
                                 <TouchableOpacity key={index} style={style.cardContainer} onPress={creditCard}>
-                                    <Text style={style.header}>{card.header}</Text>
-                                    <Text style={style.description}>{card.description}</Text>
+                                    <Text type={'h3-b'} style={style.header}>{card.header}</Text>
+                                    <Text type={'des'} style={style.description}>{card.description}</Text>
                                     <View style={style.iconContainer}>
                                         {
                                             card.icons.map((icon, index) => {
                                                 if (icon === 'Alrajhi') {
                                                     return (
-                                                        <Image source={require('../../assets/img/blue_logo.png')} style={{width:20, height:20}} resizeMode={'contain'}/>
+                                                        <Image key={index} source={require('../../assets/img/blue_logo.png')}
+                                                               style={{width: 20, height: 20}} resizeMode={'contain'}/>
                                                     )
                                                 } else {
                                                     return (
                                                         <Icon key={index} name={icon} width={30} height={30}
-                                                              fill={'black'} style={{marginLeft:10}}/>
+                                                              fill={AppStyles.icon_color_1} style={{marginLeft: 10}}/>
                                                     )
                                                 }
 

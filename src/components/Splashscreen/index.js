@@ -10,8 +10,9 @@ export const Splashscreen = (props: Props) => {
     return (
         <View style={{justifyContent: 'center', height: height, width: width}}>
             <Icon name={'Animation_Splashscreen'} style={{height: height, width: width}}/>
-            <Image source={require('../../assets/img/1-Splash-logo.png')}
-                   style={{width: 200, height: 200, alignSelf: 'center', position: 'absolute'}} resizeMode={'contain'}/>
+            <Icon name={'LOGO'} width={140} height={140} style={{width: 200, height: 200, alignSelf: 'center', position: 'absolute'}}/>
+            {/*<Image source={require('../../assets/img/1-Splash-logo.png')}*/}
+            {/*       style={{width: 200, height: 200, alignSelf: 'center', position: 'absolute'}} resizeMode={'contain'}/>*/}
         </View>
     );
 };

@@ -6,7 +6,7 @@ const style = StyleSheet.create({
     mainContainer: {
         padding: 30,
         flex: 1,
-        backgroundColor: AppStyles.bg_color_1,
+        backgroundColor: AppStyles.body_bg_color_1,
         flexDirection: 'column',
     },
     submitButt: {
@@ -16,13 +16,12 @@ const style = StyleSheet.create({
     haveAccountText: {
         marginTop: 20,
         textAlign: 'center',
-        color: AppStyles.font_light,
+        color: AppStyles.content_heading_color_3,
         fontSize: Util.Functions.FontSize(10)
     },
     loginText: {
-        color: AppStyles.font_colored,
+        color: AppStyles.content_text_color_3,
         fontSize: Util.Functions.FontSize(11),
-        fontWeight: "600"
     }
 });
 

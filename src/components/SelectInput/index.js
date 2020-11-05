@@ -4,7 +4,7 @@ import {Modal, Platform, ScrollView, TouchableHighlight, TouchableOpacity, View}
 import {Picker} from '@react-native-community/picker';
 import _ from 'lodash';
 import style from './style';
-import {Text} from '../Text';
+import Text from '../Text';
 import {_InputField} from './inputField';
 
 

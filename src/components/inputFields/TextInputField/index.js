@@ -129,22 +129,22 @@ const InputField = (props: InputFieldProps) => {
         switch (props.styleType) {
             case 1:
                 return ({
-                    color: AppStyles.input_label_color_1,
+                    color: AppStyles.input_text_color_1,
 
                 })
             case 2:
                 return ({
-                    color: AppStyles.input_label_color_2,
+                    color: AppStyles.input_text_color_1,
 
                 })
             case 3:
                 return ({
-                    color: AppStyles.input_label_color_3,
+                    color: AppStyles.input_text_color_1,
 
                 })
             default:
                 return ({
-                    color: AppStyles.input_label_color_1,
+                    color: AppStyles.input_text_color_1,
 
                 })
         }

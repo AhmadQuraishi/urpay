@@ -46,7 +46,7 @@ const style = StyleSheet.create({
         position: 'absolute',
         marginLeft: 10,
         zIndex: 2,
-        color: AppStyles.font_light
+        color: AppStyles.input_text_color_1
     },
     mobileStartCodeTextAndroid: {
         position: 'absolute',

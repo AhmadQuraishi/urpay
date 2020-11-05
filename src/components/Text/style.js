@@ -2,7 +2,7 @@ import {StyleSheet} from 'react-native';
 
 const style = StyleSheet.create({
     bold: {
-        fontWeight: "800"
+        fontWeight: "600"
     },
     regular: {
         fontWeight: "500"

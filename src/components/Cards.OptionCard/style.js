@@ -21,7 +21,6 @@ const style = StyleSheet.create({
     },
     subHeader: {
         color: '#fff',
-        fontSize: Util.Functions.FontSize(10)
     },
     actionsContainer: {
         flexDirection: 'row',

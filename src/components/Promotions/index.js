@@ -14,9 +14,8 @@ export const Promotions = (props: Props) => {
             <ScrollView horizontal={true} showsHorizontalScrollIndicator={false} nestedScrollEnabled={true}>
                 {
                     props.promotions.reverse().map((prom, index) => {
-                        console.log('img: ', prom.img);
                         return (
-                            <View style={style.insideContainer} key={index}>
+                            <View key={index} style={style.insideContainer} key={index}>
                                 <Image source={{uri: prom.img}} style={style.img} resizeMode={"cover"}/>
                                 <View style={style.textContainer}>
                                     <Text style={style.text_1} numberOfLines={1}>{prom.text_1}</Text>

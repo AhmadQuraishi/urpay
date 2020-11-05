@@ -2,7 +2,7 @@
 import * as React from 'react';
 import {View, TouchableOpacity, TouchableWithoutFeedback, Animated} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
-import style from './OptionCard.style';
+import style from './style';
 import Text from "../Text";
 import Button from "../Button";
 import Icon from "../Icons";
@@ -18,7 +18,7 @@ export type OptionCardProps = {
     secondaryAction: { label: string, action: ()=>void, style: string },
     style?: *,
 };
-export const OptionCard = (props: OptionCardProps) => {
+export const Cards_OptionCard = (props: OptionCardProps) => {
     return (
         <Animated.View style={props.style}>
             <TouchableWithoutFeedback onPress={props.onPress}>
@@ -41,15 +41,15 @@ export const OptionCard = (props: OptionCardProps) => {
                     }
                     <View style={style.textContainer}>
                         <View>
-                            <Text weight={'light'} style={[style.subTitle, {color: props.subTitle.color}]}>
+                            <Text  weight={'light'} style={[style.subTitle, {color: props.subTitle.color}]}>
                                 {props.subTitle.text}
                             </Text>
                         </View>
                         <View>
-                            <Text weight={'bold'} style={[style.header, {color: props.header.color}]}>
+                            <Text type={'subtitle'} style={[style.header, {color: props.header.color}]}>
                                 {props.header.text}
                             </Text>
-                            <Text style={[style.subHeader, {color: props.subHeader.color}]}>
+                            <Text type={'subtext'} style={[style.subHeader, {color: props.subHeader.color}]}>
                                 {props.subHeader.text}
                             </Text>
                         </View>
@@ -57,7 +57,7 @@ export const OptionCard = (props: OptionCardProps) => {
                             {
                                 props.secondaryAction &&
                                 <TouchableOpacity onPress={props.secondaryAction.action}>
-                                    <Text
+                                    <Text type={'button'}
                                         style={[style.secondaryAction, props.secondaryAction.style]}>{props.secondaryAction.label}</Text>
                                 </TouchableOpacity>
                             }

@@ -5,25 +5,24 @@ import {Util} from "../../../util";
 const _inputFieldHeight = 40;
 const style = StyleSheet.create({
     borderColorValid: {
-        borderColor: AppStyles.inputField_success
+        borderColor: AppStyles.primary_color_1
     },
     borderColorInValid: {
-        borderColor: AppStyles.inputField_warning
-    },
-    borderColorNormal: {
-        borderColor: AppStyles.inputField_color_1
+        borderColor: AppStyles.secondary_color_3
     },
     shadowInvalid: {
-        shadowColor: AppStyles.danger_color,
+        shadowColor: AppStyles.secondary_color_3,
         shadowOpacity: 0.5,
     },
-    focusedInput:{
+    focusedInput: {
+        borderWidth: 1,
+        borderColor: AppStyles.primary_color_2,
         shadowOpacity: 0.5,
     },
-    disabledInput:{
-        opacity:0.5
+    disabledInput: {
+        opacity: 0.5
     },
-    phoneInput:{
+    phoneInput: {
         paddingLeft: 30,
     },
     InputField: {
@@ -33,7 +32,7 @@ const style = StyleSheet.create({
         elevation: 1,
         paddingLeft: 5,
         height: _inputFieldHeight,
-        fontSize: 14,
+        fontSize: Util.Functions.FontSize(4),
         borderRadius: 4,
         paddingHorizontal: 15,
     },
@@ -46,7 +45,7 @@ const style = StyleSheet.create({
         position: 'absolute',
         marginLeft: 10,
         zIndex: 2,
-        color: AppStyles.input_text_color_1
+        color: AppStyles.base_color_3
     },
     mobileStartCodeTextAndroid: {
         position: 'absolute',
@@ -57,7 +56,7 @@ const style = StyleSheet.create({
         marginTop: 5,
         marginLeft: 3,
         textAlign: 'left',
-        color: AppStyles.danger_color
+        color: AppStyles.secondary_color_3
     },
 })
 

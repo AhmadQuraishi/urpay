@@ -1,9 +1,9 @@
 // @flow
 
 import axios from 'axios';
-import {CheckPaymentStatus, CreatePayment, GetWalletDts, TierManage, WalletManage} from "./walletMng";
-import Authentication, {Login_API} from "./authentication";
-import {CheckIfUserAvailable, GetNafathLink, GetPaymentLink, ProcessNafathLink} from "./alRajhi";
+import uuid from 'react-native-uuid';
+import {WalletManage} from "./walletMng";
+import Authentication from "./authentication";
 import _APIErrorCodes from "./_APIErrorCodes";
 import type {APIHeaderType} from "../util/types";
 
@@ -15,10 +15,15 @@ class API extends _APIErrorCodes {
     AlRajhi_URL = 'https://gwt.alrajhibank.com.sa:9443/api-factory/dev';
     AlRajhi_PAYMENT_URL = 'https://securepayments.alrajhibank.com.sa/pg/payment/hosted.htm';
 
+    /**
+     * Used to generate API header
+     * @param data
+     * @returns {{"X-Session-Language": ("EN"|"AR"|string), "X-Client-Id": string, "X-Longitude": (number|string), "X-Security-Token ": (string|string), "X-Session-Id": string, "X-Device-Token": (string|string), "X-Content-Type": string, "X-Request-Id": string, "X-Device-Platform": ("Android"|"IOS"|string), "X-App-Version": (number|string), "X-Latitude": (number|string), "X-Client-Secret ": string}}
+     */
     generateAPIHeader(data: APIHeaderType) {
         return ({
             "X-Content-Type": "application/json;charset=UTF-8",
-            "X-Request-Id": "",
+            "X-Request-Id": uuid.v1(),
             "X-Session-Id": "",
             "X-Device-Token": data.deviceToken || "",
             "X-Session-Language": data.lang || "",
@@ -32,23 +37,27 @@ class API extends _APIErrorCodes {
         });
     };
 
-    validateResponse({header: {status: {code, description}}}) {
-        if (StatusCode.substring(0, 1) !== 'I') {
-            return StatusCode
+    /**
+     * check if the response start with 'I' which means it's a success response or not.
+     * it will return null incase of success and return the status code in case of failed
+     * @param code
+     * @param description
+     * @returns {null|*}
+     */
+    validateResponse({status: {code, description}}) {
+        if (code.substring(0, 1) !== 'I') {
+            return code
         } else {
             return null;
         }
 
     };
 
-    async callAPI(type: 'post' | 'put' | 'get', apiURL: string, apiContainerTag: string, body: any = {}, header: APIHeaderType = {}, params: any = {}, config: any = {}) {
+    async callAPI(type: 'post' | 'put' | 'get', apiURL: string, body: any = {}, header: APIHeaderType = {}, params: any = {}, config: any = {}) {
         let request;
         switch (type) {
             case 'post':
-                request = axios.post(`${this.WALLET_CORE_API}/${apiURL}`,
-                    {
-                        [apiContainerTag]: body
-                    },
+                request = axios.post(`${this.WALLET_CORE_API}/${apiURL}`, body,
                     {
                         headers: {...this.generateAPIHeader(...header)},
                         params: {...param},
@@ -57,10 +66,7 @@ class API extends _APIErrorCodes {
                 );
                 break;
             case 'put':
-                request = axios.put(`${this.WALLET_CORE_API}/${apiURL}`,
-                    {
-                        [apiContainerTag]: body
-                    },
+                request = axios.put(`${this.WALLET_CORE_API}/${apiURL}`, body,
                     {
                         headers: {...this.generateAPIHeader(...header)},
                         params: {...param},

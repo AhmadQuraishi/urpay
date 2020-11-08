@@ -14,9 +14,9 @@ class Functions {
         } = Dimensions.get('window');
 
 // based on iphone 5s's scale
-        const scale = SCREEN_WIDTH / 320;
+        const scale = SCREEN_WIDTH / 400;
 
-        const newSize = size * scale;
+        const newSize = (size + 10) * scale;
         if (Platform.OS === 'ios') {
             return Math.round(PixelRatio.roundToNearestPixel(newSize))
         } else {
@@ -55,9 +55,9 @@ class Functions {
 
     GetIDType(ID: string): "1" | "2" {
         if (ID.substring(0, 1) === "2") {
-            return '2';
+            return 'IQA';
         } else {
-            return '1'
+            return 'NAT'
         }
     }
 

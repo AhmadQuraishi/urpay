@@ -4,10 +4,6 @@ import {Util} from "../../util";
 
 
 const style = StyleSheet.create({
-    mainContainer: {
-        flex: 1,
-        backgroundColor: AppStyles.header_bg_color_1,
-    },
     textContainer: {
         marginTop: '10%',
         justifyContent: 'center',
@@ -15,13 +11,13 @@ const style = StyleSheet.create({
         paddingRight: '10%',
     },
     header: {
-        color: AppStyles.content_heading_color_2,
+        color: AppStyles.base_color_10,
         textAlign: 'center',
         marginBottom: 20,
         letterSpacing: 0
     },
     message: {
-        color: AppStyles.content_text_color_2,
+        color: AppStyles.base_color_10,
         textAlign: 'center',
         letterSpacing: 0,
         lineHeight: 20,

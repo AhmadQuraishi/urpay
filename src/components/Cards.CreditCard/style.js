@@ -5,7 +5,7 @@ import {AppStyles} from "../../App.style";
 const leftMargin = 20;
 const style = StyleSheet.create({
     cardContainer: {
-        shadowColor: AppStyles.card_shadow_color_2,
+        shadowColor: AppStyles.primary_color_1,
         shadowOffset: {width: 2, height: 2},
         shadowOpacity: 0.5,
         shadowRadius: 5,
@@ -28,12 +28,12 @@ const style = StyleSheet.create({
         marginLeft: leftMargin
     },
     cardNumber: {
-        color: AppStyles.content_text_color_2,
+        color: AppStyles.base_color_10,
         letterSpacing: 1,
         marginBottom:2
     },
     name: {
-        color: AppStyles.content_heading_color_2,
+        color: AppStyles.base_color_10,
     }
 })
 

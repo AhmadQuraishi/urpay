@@ -4,10 +4,6 @@ import {Util} from "../../util";
 
 
 const style = StyleSheet.create({
-    mainContainer: {
-        flex: 1,
-        backgroundColor: AppStyles.bg_color_2,
-    },
     textContainer: {
         marginTop: '10%',
         justifyContent: 'center',
@@ -22,7 +18,7 @@ const style = StyleSheet.create({
         letterSpacing: 0
     },
     message: {
-        color: AppStyles.content_text_color_2,
+        color: AppStyles.base_color_10,
         textAlign: 'center',
         letterSpacing: 0,
         marginBottom: 20
@@ -48,8 +44,7 @@ const style = StyleSheet.create({
         borderRadius: 10,
     },
     otpText: {
-        color: '#fff',
-        fontSize: Util.Functions.FontSize(25)
+        color: AppStyles.base_color_10,
     }
 })
 

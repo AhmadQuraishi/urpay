@@ -132,8 +132,8 @@ class Carousel extends React.Component<Props, State> {
 
                                         </View>
                                         <View style={style.textContainer}>
-                                            <Text type={'h2-r'} style={style.title}>{dt.title}</Text>
-                                            <Text type={'normal'} style={style.subTitle}>{dt.subTitle}</Text>
+                                            <Text size={9} weight={'bold'} style={style.title}>{dt.title}</Text>
+                                            <Text size={7} weight={'regular'} style={style.subTitle}>{dt.subTitle}</Text>
                                         </View>
                                     </View>
                                 );

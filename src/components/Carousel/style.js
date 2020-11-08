@@ -8,7 +8,7 @@ const style = StyleSheet.create({
         width: '100%',
         height: '100%',
         alignItems: 'center',
-        backgroundColor: '#fff',
+        backgroundColor: AppStyles.body_bg_color_5,
     },
     scrollViewContainer: {},
     textContainer: {
@@ -20,12 +20,12 @@ const style = StyleSheet.create({
         width: "80%",
     },
     title: {
-        color: AppStyles.content_heading_color_1,
+        color: AppStyles.primary_color_2,
         marginBottom: 10,
         textAlign: 'center'
     },
     subTitle: {
-        color: AppStyles.content_text_color_1,
+        color: AppStyles.base_color_3,
         textAlign: 'center'
     },
     indicatorContainer: {
@@ -39,9 +39,7 @@ const style = StyleSheet.create({
         width: "80%",
         marginTop:50
     },
-    getStartedFont:{
-        fontSize:Util.Functions.FontSize(11)
-    }
+
 })
 
 export default style

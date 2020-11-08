@@ -5,7 +5,7 @@ import {AppStyles} from "../../App.style";
 import Text from "../Text";
 
 export type ButtonProps = {
-    type: 'primary' | 'secondary' | 'tertiary',
+    type: 'primary' | 'secondary' | 'tertiary' | 'quaternary',
     label: string,
     style: *,
     loading: boolean,
@@ -23,6 +23,8 @@ const Button = (props: ButtonProps) => {
                 return style.secondaryContainer;
             case 'tertiary':
                 return style.tertiaryContainer;
+            case 'quaternary':
+                return style.quaternaryContainer;
             default:
                 return style.primaryContainer;
         }
@@ -31,11 +33,13 @@ const Button = (props: ButtonProps) => {
     const setTextColor = () => {
         switch (props.type) {
             case 'primary':
-                return AppStyles.btn_text_color_1;
+                return AppStyles.base_color_10;
             case 'secondary':
-                return AppStyles.btn_text_color_2;
+                return AppStyles.base_color_10;
             case 'tertiary':
-                return AppStyles.btn_text_color_3;
+                return AppStyles.primary_color_2;
+            case 'quaternary':
+                return AppStyles.base_color_10;
         }
     }
 
@@ -45,7 +49,7 @@ const Button = (props: ButtonProps) => {
             {
                 props.loading ? <ActivityIndicator color={setTextColor()}/>
                     :
-                    <Text type={'button'}  style={[{color: setTextColor()}]}>
+                    <Text weight={'regular'} size={6}  style={[{color: setTextColor()}]}>
                         {props.label}
                     </Text>
             }

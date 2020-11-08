@@ -65,13 +65,13 @@ export class OTPInputField extends Component<PasscodeInputFieldsType, States> {
                 })
             )
         }
+
+        this.setState({passcode: value});
+        if (value.length === this.props.count) {
+            this.onSubmit(value);
+        }
         //start the animation in parallel
-        Animated.parallel(animationList).start(() => {
-            this.setState({passcode: value});
-            if (value.length === this.props.count) {
-                this.onSubmit(value);
-            }
-        });
+        Animated.parallel(animationList).start();
     };
 
     inputPressed: * = () => {
@@ -130,7 +130,7 @@ export class OTPInputField extends Component<PasscodeInputFieldsType, States> {
                                         })
                                     }]
                                 }]}>
-                                    <Text type={'h1-r'} style={style.otpText}>
+                                    <Text size={12} weight={'regular'} style={style.otpText}>
                                         {this.state.passcode[index]}
                                     </Text>
                                 </Animated.View>

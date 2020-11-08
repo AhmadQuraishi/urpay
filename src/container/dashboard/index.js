@@ -151,7 +151,6 @@ export const Dashboard = (props: Props) => {
     const scrollViewAnimation = React.useRef({}).current;
 
     const openProfile = React.useCallback(() => {
-        return;
         props.navigation.push('Profile');
     }, []);
 

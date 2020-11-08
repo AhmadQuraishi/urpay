@@ -29,12 +29,12 @@ export const Pages_StepPage = (props: Props) => {
                         <Icon name={'Animation_Fingerprint'}/>
                     </View>
                     <View style={{width: '80%', alignItems: 'center'}}>
-                        <Text style={style.bigText}>
+                        <Text size={9} weight={'bold'} style={style.bigText}>
                             {
                                 props.children && props.children[0] ? props.children[0] : props.title
                             }
                         </Text>
-                        <Text style={style.smallText}>
+                        <Text size={7} weight={'regular'} style={style.smallText}>
                             {
                                 props.children && props.children[1] ? props.children[1] : props.description
                             }

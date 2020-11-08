@@ -7,6 +7,8 @@ import {AppHeader} from "../AppHeader";
 import {Loader} from "../Loader";
 import type {PasscodeType} from "../../util/types";
 import PasscodeAnimationsFields from "../Passcode.AnimationField";
+import {AppStyles} from "../../App.style";
+import PageContainer from "../PageContainer";
 
 
 type State = {
@@ -64,16 +66,15 @@ class Passcode extends React.Component<PasscodeType, State> {
         return (
             <>
                 <AppHeader headerText={""} leftIcon={{icon: "Back", action: this.close}}/>
-                <View style={[style.mainContainer]}
-                      keyboardShouldPersistTaps={'always'}>
+                <PageContainer bgColor={AppStyles.primary_color_2}>
                     <View style={style.textContainer}>
-                        <Text type={'h2-r'} style={style.header}>VERIFICATION CODE</Text>
-                        <Text type={'normal'} style={[style.message]}>
+                        <Text size={12} weight={'regular'} style={style.header}>VERIFICATION CODE</Text>
+                        <Text size={5} weight={'regular'} type={'normal'} style={[style.message]}>
                             {this.props.message}
                         </Text>
                     </View>
                     {this.state.showOTPFields && <PasscodeAnimationsFields ref={this._inputField}  onSubmit={this.props.onSubmit}/>}
-                </View>
+                </PageContainer>
                 <Loader visible={this.state.submitting}/>
             </>
         );

@@ -22,10 +22,10 @@ export const DashboardActionCard = (props: Props) => {
             marginRight:10,
             height: 100,
             marginBottom:10,
-            backgroundColor: AppStyles.card_bg_color_1,
+            backgroundColor: AppStyles.supporting_color_1,
         }]}>
             <Icon name={props.icon} width={_deviceWidth * resize} height={_deviceWidth * resize}
-                  fill={AppStyles.isYouth ? '#fff' : AppStyles.icon_color_1} isYouth={props.isYouth === true}/>
+                  fill={AppStyles.isYouth ? '#fff' : AppStyles.base_color_10} isYouth={props.isYouth === true}/>
             <View style={{height: 35, justifyContent: 'flex-start', marginTop: 5}}>
                 <Text
                     style={[style.label]}>{props.label}</Text>

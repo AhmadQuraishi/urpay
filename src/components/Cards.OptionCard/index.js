@@ -36,20 +36,20 @@ export const Cards_OptionCard = (props: OptionCardProps) => {
                             alignItems: 'center'
                         }}>
                             <Icon name={'Badge'} fill={'#F6B6B6'} width={40} height={40}/>
-                            <Text weight={'light'} style={{fontSize:10,marginTop:5, color:'white'}}>Full Benefit</Text>
+                            <Text weight={'light'} size={0} style={{fontSize:10,marginTop:5, color:'white'}}>Full Benefit</Text>
                         </View>
                     }
                     <View style={style.textContainer}>
                         <View>
-                            <Text  weight={'light'} style={[style.subTitle, {color: props.subTitle.color}]}>
+                            <Text  weight={'regular'} size={5} style={[style.subTitle, {color: props.subTitle.color}]}>
                                 {props.subTitle.text}
                             </Text>
                         </View>
                         <View>
-                            <Text type={'subtitle'} style={[style.header, {color: props.header.color}]}>
+                            <Text weight={'regular'} size={10} style={[style.header, {color: props.header.color}]}>
                                 {props.header.text}
                             </Text>
-                            <Text type={'subtext'} style={[style.subHeader, {color: props.subHeader.color}]}>
+                            <Text weight={'regular'} size={12} style={[style.subHeader, {color: props.subHeader.color}]}>
                                 {props.subHeader.text}
                             </Text>
                         </View>
@@ -57,7 +57,7 @@ export const Cards_OptionCard = (props: OptionCardProps) => {
                             {
                                 props.secondaryAction &&
                                 <TouchableOpacity onPress={props.secondaryAction.action}>
-                                    <Text type={'button'}
+                                    <Text weight={'regular'} size={12}
                                         style={[style.secondaryAction, props.secondaryAction.style]}>{props.secondaryAction.label}</Text>
                                 </TouchableOpacity>
                             }

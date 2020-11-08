@@ -7,7 +7,7 @@ const style = StyleSheet.create({
         justifyContent: 'flex-end',
         alignItems: 'center',
         borderRadius: 8,
-        shadowColor: AppStyles.card_shadow_color_1,
+        shadowColor: AppStyles.primary_color_1,
         shadowOffset: {width: 2, height: 2},
         shadowOpacity: 0.1,
         shadowRadius: 5,
@@ -16,7 +16,7 @@ const style = StyleSheet.create({
     label: {
         fontSize: AppStyles.isYouth ? Util.Functions.FontSize(12) : Util.Functions.FontSize(9),
         fontWeight:AppStyles.isYouth?"600":"400",
-        color: AppStyles.content_text_color_1,
+        color: AppStyles.base_color_10,
         textAlign: 'center'
     }
 

@@ -9,6 +9,63 @@ import {Util} from "./util";
 class AppStyles {
 
     //=========== COLORS ============
+    primary_color_1 = '#0c1256';
+    primary_color_2 = '#142e8c';
+    primary_color_3 = '#198300';
+    primary_color_4 = '#5de000';
+
+    secondary_color_1 = '#6f0091';
+    secondary_color_2 = '#f02b3a';
+    secondary_color_3 = '#e00000';
+    secondary_color_4 = '#fdb725';
+
+    supporting_color_1 = '#1445b9';
+    supporting_color_2 = '#3ccbf0';
+    supporting_color_3 = '#47c6b4';
+    supporting_color_4 = '#c2cdd6';
+    supporting_color_5 = '#f3f7fd';
+
+    base_color_1 = '#000000';
+    base_color_2 = '#333333';
+    base_color_3 = '#444444';
+    base_color_4 = '#6d6d6d';
+    base_color_5 = '#7c7c7c';
+    base_color_6 = '#a9a9a9';
+    base_color_7 = '#b3b3b3';
+    base_color_8 = '#e5e5e5';
+    base_color_9 = '#f3f3f3';
+    base_color_10 = '#ffffff';
+
+    indication_color_1 = '#1445b9';
+    indication_color_2 = '#3ccbf0';
+    indication_color_3 = '#47c6b4';
+    indication_color_4 = '#c2cdd6';
+
+    body_bg_color_1 = '#142e8c';
+    body_bg_color_2 = '#1445b9';
+    body_bg_color_3 = '#3cccf1';
+    body_bg_color_4 = '#f3f7fd';
+    body_bg_color_5 = '#ffffff';
+    body_bg_color_6 = '#20242a';
+    body_bg_color_7 = '#2a3036';
+    body_bg_color_8 = '#000000';
+
+    gradiant_color_1 = ['#0c1256', '#142e8c'];
+    gradiant_color_2 = ['#6f0091', '#f02b3a'];
+    gradiant_color_3 = ['#e00000', '#fdb725'];
+    gradiant_color_4 = ['#198300', '#5de000'];
+
+
+
+    disabled_opacity: number = 0.5;
+    header_height = 60;
+    page_padding = 15;
+    card_border_radius = 10;
+
+
+
+
+
     header_bg_color_1 = '#142e8c';
     header_txt_color_1 = '#fff';
 
@@ -33,10 +90,10 @@ class AppStyles {
     icon_color_3 = '#babfca';
 
 
-    btn_bg_color_1 = '#1445b9';
+    btn_bg_color_1 = '#f02b3a';
     btn_border_color_1 = null;
     btn_text_color_1 = '#fff';
-    btn_shadow_color_1 = '#5ba5f8';
+    btn_shadow_color_1 = '#f02b3a';
 
 
     btn_bg_color_2 = '#f3f7fd';
@@ -54,7 +111,7 @@ class AppStyles {
     btn_icon_circle_bg_color_1 = '#53BFA2';
     btn_icon_color_1 = '#fff';
     btn_icon_border_color_1 = null;
-    btn_icon_text_color_1 = '#444';
+    btn_icon_text_color_1 = '#000';
     btn_icon_shadow_color_1 = '#0e53a0';
 
     card_bg_color_1 = '#fff';
@@ -93,31 +150,6 @@ class AppStyles {
     gradient_color_3 = ['', ''];
 
     danger_color = '#fe5f5f';
-
-    //===========================================
-
-    //=========== TEXT ========================
-    text_header_title = 14;
-    text_header_cta = 13;
-    text_normal = 12;
-    text_h1 = 16;
-    text_h2 = 15;
-    text_h3 = 12;
-    text_h4 = 11;
-    text_sub_title = 12;
-    text_button = 13;
-    text_nav = 9;
-    text_sub_text = 10;
-    text_label = 12;
-    text_desc = 13;
-
-
-    //=========================================
-
-    disabled_opacity: number = 0.5;
-    header_height = 60;
-    page_padding = 15;
-    card_border_radius = 10;
 
     constructor(colors: Object) {
 

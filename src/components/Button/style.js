@@ -11,39 +11,46 @@ const style = StyleSheet.create({
         height: btHeight,
         borderRadius: btHeight / 2
     },
-    ctaTxt: {
-        fontSize: Util.Functions.FontSize(18)
-    },
     primaryContainer: {
-        borderColor: AppStyles.btn_border_color_1,
-        borderWidth: AppStyles.btn_border_color_1 === null ? 0 : 1,
-        backgroundColor: AppStyles.btn_bg_color_1,
-        shadowColor: AppStyles.btn_shadow_color_1,
+        borderColor: AppStyles.primary_color_2,
+        borderWidth: 0,
+        backgroundColor: AppStyles.primary_color_2,
+        shadowColor: AppStyles.base_color_6,
         shadowOffset: {width: 2, height: 2},
-        shadowOpacity: AppStyles.btn_shadow_color_1 === null ? 0 : 0.3,
+        shadowOpacity: 0.3,
         shadowRadius: 5,
         elevation: 1
     },
     secondaryContainer: {
-        borderColor: AppStyles.btn_border_color_2,
-        borderWidth: AppStyles.btn_border_color_2 === null ? 0 : 1,
-        backgroundColor: AppStyles.btn_bg_color_2,
-        shadowColor: AppStyles.btn_shadow_color_2,
+        borderColor: AppStyles.supporting_color_3,
+        borderWidth: 0,
+        backgroundColor: AppStyles.supporting_color_3,
+        shadowColor: AppStyles.base_color_6,
         shadowOffset: {width: 2, height: 2},
-        shadowOpacity: AppStyles.btn_shadow_color_2 === null ? 0 : 0.3,
+        shadowOpacity: 0.3,
         shadowRadius: 5,
         elevation: 1
     },
     tertiaryContainer: {
-        borderColor: AppStyles.btn_border_color_3,
-        borderWidth: AppStyles.btn_border_color_3 === null ? 0 : 1,
-        backgroundColor: AppStyles.btn_bg_color_3,
-        shadowColor: AppStyles.btn_shadow_color_3,
+        borderColor: AppStyles.primary_color_2,
+        borderWidth: 0,
+        backgroundColor: 'transparent',
+        shadowColor: AppStyles.secondary_color_2,
         shadowOffset: {width: 2, height: 2},
-        shadowOpacity: AppStyles.btn_shadow_color_3 === null ? 0 : 0.3,
+        shadowOpacity: 0,
         shadowRadius: 5,
         elevation: 1
     },
+    quaternaryContainer:{
+        borderColor: '#fff',
+        borderWidth: 1,
+        backgroundColor: 'transparent',
+        shadowColor: AppStyles.secondary_color_2,
+        shadowOffset: {width: 2, height: 2},
+        shadowOpacity: 0,
+        shadowRadius: 5,
+        elevation: 1
+    }
 
 });
 export default style;

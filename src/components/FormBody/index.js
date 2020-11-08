@@ -6,7 +6,7 @@ import PageContainer from "../PageContainer";
 import {AppStyles} from "../../App.style";
 
 
-const FormBody = (props: { children: *, handleKeyboard: boolea }): * => {
+const FormBody = (props: { children: *, handleKeyboard: boolean }): * => {
 
     if (props.handleKeyboard === true) {
         return (

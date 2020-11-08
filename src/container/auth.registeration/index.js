@@ -17,7 +17,6 @@ import {Util} from "../../util";
 import {AppStyles} from "../../App.style";
 
 
-
 type Props = {
     navigation: any,
     route: any,
@@ -70,7 +69,7 @@ export const Registration = (props: Props) => {
     }, [formData]);
 
     return (
-        <View style={{flex: 1, backgroundColor:AppStyles.body_bg_color_1}}>
+        <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_1}}>
             <AppHeader headerText={"Get Started"} bgColor={'color_1'}
                        rightIcon={[{icon: 'Cancel', type: 'text', action: goBack}]}/>
             <>
@@ -80,15 +79,20 @@ export const Registration = (props: Props) => {
                         ({handleSubmit, isSubmitting}) => (
                             <FormBody>
                                 <Field name={'mobile'} component={InputField} keyboardType={'phone-pad'}
-                                       label={i18n.t('authentication.mobile')} placeholder={'XXXXXXXX'} style={{marginBottom: 20}}/>
+                                       label={i18n.t('authentication.mobile')} placeholder={'XXXXXXXX'}
+                                       style={{marginBottom: 20}}/>
                                 <Field name={'id'} component={InputField} keyboardType={'numeric'}
-                                       label={i18n.t('authentication.id')} placeholder={i18n.t('general.messages.1')} style={{marginBottom: 20}}/>
-                                <Button label={i18n.t('authentication.next')} action={handleSubmit} loading={isSubmitting} shape={'round'}
+                                       label={i18n.t('authentication.id')} placeholder={i18n.t('general.messages.1')}
+                                       style={{marginBottom: 20}}/>
+                                <Button label={i18n.t('authentication.next')} action={handleSubmit}
+                                        loading={isSubmitting} shape={'round'}
                                         type={'primary'}
                                         style={{width: '100%', marginTop: 50}}
                                         disabled={isSubmitting}/>
-                                <Text style={style.haveAccountText} onPress={navigateToLogin}>
-                                    Already have an account? <Text style={style.loginText}>SIGN IN</Text>
+                                <Text size={4} weight={'regular'} style={style.haveAccountText}
+                                      onPress={navigateToLogin}>
+                                    Already have an account? <Text size={4} weight={'regular'} style={style.loginText}>SIGN
+                                    IN</Text>
                                 </Text>
                             </FormBody>
                         )

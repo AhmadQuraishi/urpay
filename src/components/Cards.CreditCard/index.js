@@ -12,7 +12,7 @@ type Props = {
     type: 'VISA' | 'MADA' | 'MASTER',
     cardNum: string,
     userName: string,
-    style: *
+    style?: any
 };
 export const Cards_CreditCard = (props: Props) => {
     return (

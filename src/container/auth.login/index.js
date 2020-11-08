@@ -72,8 +72,8 @@ export const Login = (props: Props) => {
                                             type={'primary'}
                                             style={{width: '100%', marginTop: 50}}
                                             disabled={isSubmitting}/>
-                            <Text style={style.haveAccountText} onPress={navigateToSignup}>
-                                You don't have an account? <Text style={style.loginText}>SIGN UP</Text>
+                            <Text size={4} weight={'regular'} style={style.haveAccountText} onPress={navigateToSignup}>
+                                You don't have an account? <Text size={4} weight={'regular'} style={style.loginText}>SIGN UP</Text>
                             </Text>
                         </FormBody>
                     )

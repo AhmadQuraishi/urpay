@@ -5,7 +5,7 @@ const style = StyleSheet.create({
         fontWeight: "600"
     },
     regular: {
-        fontWeight: "500"
+        fontWeight: "400"
     },
     light: {
         fontWeight: "300"

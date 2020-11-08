@@ -67,36 +67,17 @@ const InputField = (props: InputFieldProps) => {
         switch (props.styleType) {
             case 1:
                 return ({
-                    color: AppStyles.input_text_color_1,
-                    backgroundColor: AppStyles.input_bg_color_1,
-                    shadowOpacity: AppStyles.input_shadow_color_1 === null ? 0 : 0.3,
-                    shadowColor: AppStyles.input_shadow_color_1,
-                    borderWidth: AppStyles.input_border_color_1 === null ? 0 : 1,
-                    borderColor: AppStyles.input_border_color_1,
-                })
-            case 2:
-                return ({
-                    color: AppStyles.input_text_color_2,
-                    backgroundColor: AppStyles.input_bg_color_2,
-                    shadowColor: AppStyles.input_shadow_color_2,
-                    borderWidth: AppStyles.input_border_color_2 === null ? 0 : 1,
-                    borderColor: AppStyles.input_border_color_2,
-                })
-            case 3:
-                return ({
-                    color: AppStyles.input_text_color_3,
-                    backgroundColor: AppStyles.input_bg_color_3,
-                    shadowColor: AppStyles.input_shadow_color_3,
-                    borderWidth: AppStyles.input_border_color_3 === null ? 0 : 1,
-                    borderColor: AppStyles.input_border_color_3,
+                    color: AppStyles.base_color_3,
+                    backgroundColor: AppStyles.base_color_10,
+                    shadowColor: AppStyles.supporting_color_1,
+                    borderWidth: 0,
                 })
             default:
                 return ({
-                    color: AppStyles.input_text_color_1,
-                    backgroundColor: AppStyles.input_bg_color_1,
-                    shadowColor: AppStyles.input_shadow_color_1,
-                    borderWidth: AppStyles.input_border_color_1 === null ? 0 : 1,
-                    borderColor: AppStyles.input_border_color_1,
+                    color: AppStyles.base_color_3,
+                    backgroundColor: AppStyles.base_color_10,
+                    shadowColor: AppStyles.supporting_color_1,
+                    borderWidth: 0,
                 })
         }
     }
@@ -129,22 +110,11 @@ const InputField = (props: InputFieldProps) => {
         switch (props.styleType) {
             case 1:
                 return ({
-                    color: AppStyles.input_text_color_1,
-
-                })
-            case 2:
-                return ({
-                    color: AppStyles.input_text_color_1,
-
-                })
-            case 3:
-                return ({
-                    color: AppStyles.input_text_color_1,
-
+                    color: AppStyles.base_color_3,
                 })
             default:
                 return ({
-                    color: AppStyles.input_text_color_1,
+                    color: AppStyles.base_color_3,
 
                 })
         }
@@ -154,7 +124,7 @@ const InputField = (props: InputFieldProps) => {
         <View style={[props.style]}>
             {
                 props.label &&
-                <Text type={'label'} style={[style.label, getLabelStyleFromType()]}>
+                <Text size={5} weight={'regular'} style={[style.label, getLabelStyleFromType()]}>
                     {props.label}
                 </Text>
             }
@@ -174,7 +144,7 @@ const InputField = (props: InputFieldProps) => {
                     returnKeyType={props.returnKeyType}/>
                 {
                     props.keyboardType === 'phone-pad' &&
-                    <Text
+                    <Text size={4}
                         style={[Platform.OS === 'ios' ? style.mobileStartCodeText : style.mobileStartCodeTextAndroid, getLabelStyleFromType()]}>05</Text>
                 }
             </View>
@@ -198,6 +168,7 @@ const InputField = (props: InputFieldProps) => {
 InputField.defaultProps = {
     type: 'text',
     editable: true,
+    styleType: 1,
     keyboardType: 'default',
     initialValue: '',
     returnKeyType: 'done',

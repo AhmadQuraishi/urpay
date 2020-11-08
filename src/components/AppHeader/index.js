@@ -29,7 +29,7 @@ export const AppHeader = (props: Props): any => {
         return (
             <>
                 <StatusBar barStyle={'light-content'}
-                           backgroundColor={`rgba(${Util.Functions.HexToRgb(AppStyles.header_txt_color_1)},0.8)`}/>
+                           backgroundColor={`rgba(${Util.Functions.HexToRgb(AppStyles.primary_color_1)},0.8)`}/>
                 <View
                     style={[style.mainContainerNoChildren]}>
                     {
@@ -39,7 +39,7 @@ export const AppHeader = (props: Props): any => {
                             </TouchableOpacity>
                             : <View style={{flex: 1}}/>
                     }
-                    <Text type={'header-title'} style={style.headerText}>
+                    <Text size={6} style={style.headerText}>
                         {props.headerText}
                     </Text>
                     <Animated.View style={[style.right_section, {
@@ -56,7 +56,7 @@ export const AppHeader = (props: Props): any => {
                                             return (
                                                 <TouchableOpacity onPress={icon.action} key={index}
                                                                   style={style.sub_icons_action}>
-                                                    <Text style={style.header_subText}>{icon.icon}</Text>
+                                                    <Text size={5} style={style.header_subText}>{icon.icon}</Text>
                                                 </TouchableOpacity>
                                             )
                                         } else {
@@ -81,7 +81,5 @@ export const AppHeader = (props: Props): any => {
 
 AppHeader.defaultProps = {
     height: AppStyles.header_height,
-    bgColor: 'color_1',
-    headerTextColor: 'color_1'
 };
 

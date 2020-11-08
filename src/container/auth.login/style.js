@@ -16,12 +16,10 @@ const style = StyleSheet.create({
     haveAccountText: {
         marginTop: 20,
         textAlign: 'center',
-        color: AppStyles.content_heading_color_3,
-        fontSize: Util.Functions.FontSize(10)
+        color: AppStyles.base_color_4,
     },
     loginText: {
-        color: AppStyles.content_text_color_3,
-        fontSize: Util.Functions.FontSize(11),
+        color: AppStyles.supporting_color_1,
     }
 });
 

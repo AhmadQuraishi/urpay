@@ -49,6 +49,11 @@ export type APIResponseType = {
     body: *
 }
 
+export type APIResponseStructureType = {
+    body: Object,
+    header: Object
+}
+
 export type GetWalletDetailsResType = {
     mobile: string,
     authToken: string,

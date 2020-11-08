@@ -66,13 +66,13 @@ class PasscodeAnimationsFields extends React.Component<PasscodeInputFieldsType, 
                 })
             )
         }
+
+        this.setState({passcode: value});
+        if (value.length === this.props.count) {
+            this.onSubmit(value);
+        }
         //start the animation in parallel
-        Animated.parallel(animationList).start(() => {
-            this.setState({passcode: value});
-            if (value.length === this.props.count) {
-                this.onSubmit(value);
-            }
-        });
+        Animated.parallel(animationList).start();
     };
 
     inputPressed:* = () => {

@@ -15,8 +15,8 @@ type Props = {
 export const Amount = (props: Props) => {
     return (
         <View style={style.mainContainer}>
-            <Text style={[style.amount, props.amountStyle]}>{props.amount}</Text>
-            <Text type={'subtext'} style={[style.currency,props.currencyStyle]}>{props.currency}</Text>
+            <Text weight={'bold'} size={15} style={[style.amount, props.amountStyle]}>{props.amount}</Text>
+            <Text weight={'light'} size={1} style={[style.currency, props.currencyStyle]}>{props.currency}</Text>
         </View>
     );
 };

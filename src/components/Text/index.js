@@ -1,6 +1,6 @@
 // @flow
 import React, {Component} from 'react';
-import {Text as ReactText} from 'react-native';
+import {Text as ReactText, Animated} from 'react-native';
 import style from './style';
 import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
@@ -9,6 +9,7 @@ import {Util} from "../../util";
 type Props = {
     size: number, // from 0 to 20
     weight: 'bold' | 'light' | 'regular',
+    withAnimation: boolean,
     style: *,
     children: *
 };
@@ -16,7 +17,8 @@ type Props = {
 class Text extends Component<Props> {
 
     static defaultProps = {
-        size: 0
+        size: 0,
+        withAnimation: false
     }
 
     fontWeight() {
@@ -34,11 +36,21 @@ class Text extends Component<Props> {
 
     render() {
         const {style, size, ...rest} = this.props;
-        return (
-            <ReactText {...rest} style={[this.fontWeight(), style, {fontSize: Util.Functions.FontSize(size)}]}>
-                {this.props.children}
-            </ReactText>
-        );
+        if (this.props.withAnimation) {
+            return (
+                <Animated.Text {...rest}
+                               style={[this.fontWeight(), ...style.length ? style : [style], {fontSize: Util.Functions.FontSize(size)}]}>
+                    {this.props.children}
+                </Animated.Text>
+            )
+        } else {
+            return (
+                <ReactText {...rest}
+                           style={[this.fontWeight(), {fontSize: Util.Functions.FontSize(size)}, ...style && style.length ? style : [style]]}>
+                    {this.props.children}
+                </ReactText>
+            );
+        }
     }
 }
 

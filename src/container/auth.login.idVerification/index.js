@@ -20,14 +20,14 @@ class Login_IDVerification extends React.Component<Props, State> {
     setupCard: Array<OptionCardProps> = [
         {
             primaryAction: {label: 'Verify Now', action: this.rajhiVerify.bind(this)},
-            secondaryAction: {label: 'No', action: this.notRajhiCustomer},
+            secondaryAction: {label: 'No', action: this.notRajhiCustomer.bind(this)},
             header: {text: 'Al Rajhi Customer Verification'},
             subHeader: {text: 'Verify your account by Alrajhi to get full privilege'},
             subTitle: {text: 'Option 1'}
         },
         {
             primaryAction: {label: 'Verify Now', action: this.rajhiVerify.bind(this)},
-            secondaryAction: {label: 'No', action: this.notRajhiCustomer},
+            secondaryAction: {label: 'No', action: this.notRajhiCustomer.bind(this)},
             header: {text: 'Al Rajhi Customer Verification'},
             subHeader: {text: 'Verify your account by Alrajhi to get full privilege'},
             subTitle: {text: 'Option 1'}
@@ -58,7 +58,7 @@ class Login_IDVerification extends React.Component<Props, State> {
 };
 
 const mapActionToProps = (dispatch) => {
-    return bindActionCreators({SetLoginStatus:SetLoginStatus}, dispatch);
+    return bindActionCreators({SetLoginStatus: SetLoginStatus}, dispatch);
 }
 
 export default connect(null, mapActionToProps)(Login_IDVerification)

@@ -13,7 +13,7 @@ type Props = {
 export const ProgressBar = (props: Props) => {
     return (
         <View style={[style.mainContainer]}>
-            <LinearGradient colors={AppStyles.gradient_color_2} start={{x: 0, y: 0}} end={{x: 1, y: 0}}
+            <LinearGradient colors={AppStyles.gradiant_color_2} start={{x: 0, y: 0}} end={{x: 1, y: 0}}
                             style={{width: props.percentage || '100%', height: '100%', transform: [{translateX: props.transformX || 0}]}}/>
         </View>
     );

@@ -11,8 +11,10 @@ import type {OptionCardProps} from "../Cards.OptionCard";
 
 type Props = {
     close: ()=>void,
+    //if the user selects 'in-order' then the statt of selected cards will be managed from the parent
+    changeOptionMode: 'in-order' | 'any',
     pageHeaderText: string,
-    activeOption: null | number,
+    activeOption: null | number,// this is the selected index
     options: Array<OptionCardProps>
 };
 type State = {
@@ -20,6 +22,9 @@ type State = {
 };
 
 export class Pages_IDVerification extends React.Component<Props, State> {
+    static defaultProps: * = {
+        changeOptionMode: 'in-order',
+    };
     animationValues: Array<*> = new Array(this.props.options.length).fill(null).map((x, index) => (new Animated.Value(0)));
 
     constructor(props: *) {
@@ -36,17 +41,10 @@ export class Pages_IDVerification extends React.Component<Props, State> {
 
     componentDidUpdate(prevProps: Props, prevState: State, prevContext: *): * {
         if (this.props.activeOption !== prevProps.activeOption && this.props.activeOption !== null) {
-            this.setState({activeCardIndex: this.props.activeOption});
-
+            this.onCardPress(this.props.activeOption, true);
         }
     }
 
-    shouldComponentUpdate(nextProps: Props, nextState: State, nextContext: *): boolean {
-        if (this.props.activeOption !== nextProps.activeOption && nextProps.activeOption === null) {
-            return false;
-        }
-        return true
-    }
 
     //get animation style
     getAnimationStyle(itemIndex: number): * {
@@ -66,29 +64,26 @@ export class Pages_IDVerification extends React.Component<Props, State> {
 
     /**
      * set active card and change do the animation.
+     * if we passed forceChange we will pass the check of 'in-order'
      * @param cardIndex
      */
-    onCardPress(cardIndex: number) {
+    onCardPress(cardIndex: number, forceChange: boolean) {
         //if same card do not do anything.
         if (this.state.activeCardIndex === cardIndex) return;
 
+        //if the user selects change the cards in order then clicking on any of the cards won't do anything.
+        if (this.props.changeOptionMode === 'in-order' && forceChange !== true) {
+            return;
+        }
+
         const animationList = [];
         for (let x = 0; x < this.props.options.length; x++) {
-            if (cardIndex === x) {
-                animationList.push(Animated.timing(this.animationValues[x], {
-                        toValue: 1,
-                        duration: 300,
-                        useNativeDriver: true
-                    })
-                )
-            } else {
-                animationList.push(Animated.timing(this.animationValues[x], {
-                        toValue: 0,
-                        duration: 300,
-                        useNativeDriver: true
-                    })
-                )
-            }
+            animationList.push(Animated.timing(this.animationValues[x], {
+                    toValue: cardIndex === x ? 1 : 0,
+                    duration: 300,
+                    useNativeDriver: true
+                })
+            )
         }
         Animated.parallel(animationList).start(() => {
             this.setState({activeCardIndex: cardIndex});
@@ -100,36 +95,38 @@ export class Pages_IDVerification extends React.Component<Props, State> {
             <View style={{flex: 1}}>
                 <AppHeader headerText={'ID Verifications'} leftIcon={{icon: 'back', action: this.props.close}}/>
                 <View style={style.subHeaderContainer}>
-                    <Text style={style.subHeaderText} numberOfLines={1}
+                    <Text size={5} style={style.subHeaderText} numberOfLines={1}
                           adjustsFontSizeToFit={true}>{this.props.pageHeaderText}</Text>
                 </View>
                 <PageContainer>
                     {
                         this.props.options.map((option: OptionCardProps, index) => {
                             return (
-                                <Cards_OptionCard onPress={this.onCardPress.bind(this, index)}
-                                       icon={{}}
-                                       style={{
-                                                marginTop: index === 0 ? 20 : 0,
-                                                marginBottom: 10,
-                                                ...this.getAnimationStyle(index)
-                                            }}
-                                       subTitle={{text: option.subTitle.text, color: '#fff'}}
-                                       header={{text: option.header.text, color: '#fff'}}
-                                       subHeader={{
-                                                text: option.subHeader.text,
-                                                color: '#fff'
-                                            }}
-                                       primaryAction={{
-                                                label: option.primaryAction.label,
-                                                action: option.primaryAction.action,
-                                                type: 'tertiary'
-                                            }}
-                                       secondaryAction={ {
-                                                label: option.secondaryAction.label,
-                                                action: option.secondaryAction.action
-                                            }}
-                                       bgColor={AppStyles.gradient_color_1}/>
+                                <Cards_OptionCard key={index} onPress={this.onCardPress.bind(this, index)}
+                                                  icon={{}}
+                                                  style={{
+                                                      marginTop: index === 0 ? 20 : 0,
+                                                      marginBottom: 10,
+                                                      ...this.getAnimationStyle(index)
+                                                  }}
+                                                  subTitle={{text: option.subTitle.text, color: '#fff'}}
+                                                  header={{text: option.header.text, color: '#fff'}}
+                                                  subHeader={{
+                                                      text: option.subHeader.text,
+                                                      color: '#fff'
+                                                  }}
+                                                  primaryAction={{
+                                                      label: option.primaryAction.label,
+                                                      action: option.primaryAction.action,
+                                                      type: 'secondary',
+                                                      isDisabled: this.state.activeCardIndex !== index
+                                                  }}
+                                                  secondaryAction={{
+                                                      label: option.secondaryAction.label,
+                                                      action: option.secondaryAction.action,
+                                                      isDisabled: this.state.activeCardIndex !== index
+                                                  }}
+                                                  bgColor={AppStyles.gradiant_color_1}/>
                             )
                         })
                     }

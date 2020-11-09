@@ -4,24 +4,21 @@ import {createStackNavigator} from "@react-navigation/stack";
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {createDrawerNavigator} from "@react-navigation/drawer";
 import {DrawerContent} from "../components/DrawerNav/drawerContent";
-import TabNavigationContent from "../components/tabNav/tabNav";
+import TabNavigationContent from "../components/tabNav";
 import {IsRajhiCustomer} from "../container/upgrade.isRajhiCustomer";
 
 import Profile from "../container/profile";
 import {TopupList} from "../container/topup.list";
 import {Topup_EnterAmount} from "../container/topup.enterAmount";
-import {MoreTabNav} from '../container/moreNav/index'
 import {TopupSuccess} from "../container/topup.success";
 import KYC from "../container/KYC";
 import {Topup_CardManagement} from "../container/topup.cardManagement";
+import {MoreTabNav} from "../components/tabNav/moreNav";
 
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
 const Drawer = createDrawerNavigator();
-
-
-
 
 
 const DashboardRoutes = () => {
@@ -68,7 +65,72 @@ const PrivateRoutes = [
         iconName: 'BillPayment2',
         label: 'Bill Payment',
         visible: true
-    }
+    },
+
+
+    //---
+    {
+        iconName: 'More',
+        label: "More",
+        component: MoreTabNav,
+        name: 'MoreNav',
+
+    },
+
+    {
+        iconName: 'GovPayment2',
+        label: "Goverment Payment",
+        component: DashboardRoutes,
+        name: 'GovPayment',
+
+    },
+    {
+        iconName: 'Cards2',
+        label: "Cards",
+        component: DashboardRoutes,
+        name: 'Cards'
+
+    },
+    {
+        iconName: 'Accounts',
+        label: "Accounts",
+        component: DashboardRoutes,
+        name: 'Accounts'
+
+    },
+    {
+        iconName: 'CardsWithdraw',
+        label: "Cash Withdrawal",
+        component: DashboardRoutes,
+        name: 'CardsWithdraw'
+
+    },
+    {
+        iconName: 'Profile2',
+        label: "Profile",
+        component: Profile,
+        name: 'Profile'
+    },
+    {
+        iconName: 'Locator',
+        label: "Locator",
+        component: DashboardRoutes,
+        name: 'Locator'
+    },
+    {
+        iconName: 'Language',
+        label: "Language",
+        component: DashboardRoutes,
+        leftText: 'Language',
+        name: 'Language'
+    },
+    {
+        iconName: 'Help',
+        label: "Help and Support",
+        component: DashboardRoutes,
+        name: 'Help'
+
+    },
 ]
 
 //===================== RENDER NAVIGATION COMPONENT ========================
@@ -81,11 +143,12 @@ const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
                 {
                     PrivateRoutes.map((route, index) => {
                         return (
-                            <Tabs.Screen key={route.name} name={route.name}  options={{tabBarIcon:route.iconName,tabBarLabel:route.label}} component={route.component}/>
+                            <Tabs.Screen key={route.name} name={route.name}
+                                         options={{tabBarIcon: route.iconName, tabBarLabel: route.label}}
+                                         component={route.component}/>
                         )
                     })
                 }
-                      <Tabs.Screen key={'More'} name={'More'}  options={{tabBarIcon:'More',tabBarLabel:'More'}} component={MoreTabNav}/>
             </Tabs.Navigator>
         )
     } else {
@@ -102,8 +165,6 @@ const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
         )
     }
 }
-
-
 
 
 export default PrivateNavigation

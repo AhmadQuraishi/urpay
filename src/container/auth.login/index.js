@@ -55,7 +55,7 @@ export const Login = (props: Props) => {
     }
 
     return (
-        <View style={{flex: 1, backgroundColor:AppStyles.body_bg_color_1}}>
+        <View style={{flex: 1, backgroundColor:AppStyles.body_bg_color_4}}>
             <AppHeader headerText={"Login"} bgColor={'color_1'} leftIcon={{icon: 'Back', action: goBack}}/>
             <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}
                   validateSchema={Util.FormValidations.login}>

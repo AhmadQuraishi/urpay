@@ -5,7 +5,7 @@ import {Util} from "../../util";
 const style = StyleSheet.create({
     mainContainer: {
         height:'100%',
-        backgroundColor: AppStyles.header_bg_color_1,
+        backgroundColor: AppStyles.body_bg_color_1,
     },
     contentContainer:{
         height:Dimensions.get('window').height,
@@ -14,14 +14,15 @@ const style = StyleSheet.create({
         marginBottom:5
     },
     bigText:{
-        color:AppStyles.content_text_color_1,
+        color:AppStyles.primary_color_2,
+        fontSize:Util.Functions.FontSize(10),
     },
     currencyText:{
-        color:AppStyles.font_light,
+        color:AppStyles.base_color_6,
     },
     cardOne: {
         marginTop:20,
-        backgroundColor: AppStyles.body_bg_color_2,
+        backgroundColor: AppStyles.body_bg_color_5,
         borderTopRightRadius: 15,
         borderTopLeftRadius: 15,
         padding:20,
@@ -33,7 +34,7 @@ const style = StyleSheet.create({
     },
     cardTwo:{
         marginTop:-30,
-        backgroundColor: AppStyles.body_bg_color_1,
+        backgroundColor: AppStyles.body_bg_color_4,
         borderTopRightRadius: 15,
         borderTopLeftRadius: 15,
         padding:20,
@@ -42,14 +43,13 @@ const style = StyleSheet.create({
     },
     limitMessage:{
         marginTop:10,
-        color:AppStyles.content_text_color_3,
+        color:AppStyles.base_color_4,
         textAlign:'center',
-        fontWeight:"300",
         marginBottom:5
     },
     limitAmount:{
         textAlign: 'center',
-        color:AppStyles.content_text_color_4,
+        color:AppStyles.base_color_2,
     },
     submitButt:{
         marginTop:50,

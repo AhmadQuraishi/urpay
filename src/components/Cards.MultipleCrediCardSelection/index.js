@@ -13,6 +13,12 @@ type States = {};
 export class Cards_MultipleCreditCardsSelection extends React.Component<Props, States> {
     _xTranslateAnimation = new Animated.Value(0);
     _screenWidth = Dimensions.get('window').width;
+    _initialValues = [
+        {opacity: 1, translateX: 0, scale: 1},
+        {opacity: 0.8, translateX: 25, scale: 0.9},
+        {opacity: 0.7, translateX: 50, scale: 0.8},
+        {opacity: 0, translateX: 75, scale: 0.7}
+    ]
 
     constructor(props) {
         super(props);
@@ -78,123 +84,36 @@ export class Cards_MultipleCreditCardsSelection extends React.Component<Props, S
         }
     }
 
-    initialValues(index) {
-        switch (index) {
-            case 0:
-                return {opacity: 1, translateX: 0, scale: 1};
-            case 1:
-                return {opacity: 0.8, translateX: 25, scale: 0.9};
-            case 2:
-                return {opacity: 0.7, translateX: 50, scale: 0.8};
-            case 3:
-                return {opacity: 0, translateX: 65, scale: 0.75};
-        }
+    opacity(index: number): * {
+        return (
+            this._xTranslateAnimation.interpolate({
+                inputRange: [-this._screenWidth, 0, this._screenWidth],
+                outputRange: [this._initialValues[Math.abs(index - 1)].opacity, this._initialValues[index].opacity, this._initialValues[index].opacity]
+            })
+        )
     }
 
-
-    opacity(index) {
-        switch (index) {
-            case 0:
-                return (
-                    this._xTranslateAnimation.interpolate({
-                        inputRange: [-this._screenWidth, 0, this._screenWidth],
-                        outputRange: [0, this.initialValues(index).opacity, this.initialValues(index).opacity]
-                    })
-                )
-            case 1:
-                return (
-                    this._xTranslateAnimation.interpolate({
-                        inputRange: [-this._screenWidth, 0, this._screenWidth],
-                        outputRange: [this.initialValues(0).opacity, this.initialValues(index).opacity, this.initialValues(index).opacity]
-                    })
-                )
-            case 2:
-                return (
-                    this._xTranslateAnimation.interpolate({
-                        inputRange: [-this._screenWidth, 0, this._screenWidth],
-                        outputRange: [this.initialValues(1).opacity, this.initialValues(index).opacity, this.initialValues(index).opacity]
-                    })
-                )
-            case 3:
-                return (
-                    this._xTranslateAnimation.interpolate({
-                        inputRange: [-this._screenWidth, 0, this._screenWidth],
-                        outputRange: [this.initialValues(2).opacity, this.initialValues(index).opacity, this.initialValues(index).opacity]
-                    })
-                )
-        }
-    }
-
-    transformTransition(index) {
-        switch (index) {
-            case 0:
-                return ([
-                    {
-                        translateX: this._xTranslateAnimation.interpolate({
-                            inputRange: [-this._screenWidth, 0, this._screenWidth],
-                            outputRange: [-this._screenWidth, this.initialValues(index).translateX, this.initialValues(index).translateX]
-                        })
-                    },
-                    {
-                        scale: this._xTranslateAnimation.interpolate({
-                            inputRange: [-this._screenWidth, 0, this._screenWidth],
-                            outputRange: [1, this.initialValues(index).scale, this.initialValues(index).scale]
-                        })
-                    }
-                ])
-            case 1:
-                return ([
-                    {
-                        translateX: this._xTranslateAnimation.interpolate({
-                            inputRange: [-this._screenWidth, 0, this._screenWidth],
-                            outputRange: [this.initialValues(0).translateX, this.initialValues(index).translateX, this.initialValues(index).translateX]
-                        })
-                    },
-                    {
-                        scale: this._xTranslateAnimation.interpolate({
-                            inputRange: [-this._screenWidth, 0, this._screenWidth],
-                            outputRange: [this.initialValues(0).scale, this.initialValues(index).scale, this.initialValues(index).scale]
-                        })
-                    }
-                ])
-            case 2:
-                return ([
-                    {
-                        translateX: this._xTranslateAnimation.interpolate({
-                            inputRange: [-this._screenWidth, 0, this._screenWidth],
-                            outputRange: [this.initialValues(1).translateX, this.initialValues(index).translateX, this.initialValues(index).translateX]
-                        })
-                    },
-                    {
-                        scale: this._xTranslateAnimation.interpolate({
-                            inputRange: [-this._screenWidth, 0, this._screenWidth],
-                            outputRange: [this.initialValues(1).scale, this.initialValues(index).scale, this.initialValues(index).scale]
-                        })
-                    }
-                ])
-            case 3:
-                return ([
-                    {
-                        translateX: this._xTranslateAnimation.interpolate({
-                            inputRange: [-this._screenWidth, 0, this._screenWidth],
-                            outputRange: [this.initialValues(2).translateX, this.initialValues(index).translateX, this.initialValues(index).translateX]
-                        })
-                    },
-                    {
-                        scale: this._xTranslateAnimation.interpolate({
-                            inputRange: [-this._screenWidth, 0, this._screenWidth],
-                            outputRange: [this.initialValues(2).scale, this.initialValues(index).scale, this.initialValues(index).scale]
-                        })
-                    }
-                ])
-
-        }
+    transformTransition(index: number): * {
+        return ([
+            {
+                translateX: this._xTranslateAnimation.interpolate({
+                    inputRange: [-this._screenWidth, 0, this._screenWidth],
+                    outputRange: [index === 0 ? -this._screenWidth : this._initialValues[Math.abs(index - 1)].translateX, this._initialValues[index].translateX, this._initialValues[index].translateX]
+                })
+            },
+            {
+                scale: this._xTranslateAnimation.interpolate({
+                    inputRange: [-this._screenWidth, 0, this._screenWidth],
+                    outputRange: [this._initialValues[Math.abs(index - 1)].scale, this._initialValues[index].scale, this._initialValues[index].scale]
+                })
+            }
+        ])
     }
 
 
     render() {
         return (
-            <View style={[{padding: 25, alignItems: 'center'}, this.props.style]}>
+            <View style={[{padding: 25, alignItems: 'center', height: 180}, this.props.style]}>
                 {
                     this.state.cardsList.slice(0, 4).map((card, index) => {
                         return (

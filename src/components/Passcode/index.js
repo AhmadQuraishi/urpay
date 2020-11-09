@@ -66,7 +66,7 @@ class Passcode extends React.Component<PasscodeType, State> {
         return (
             <>
                 <AppHeader headerText={""} leftIcon={{icon: "Back", action: this.close}}/>
-                <PageContainer bgColor={AppStyles.primary_color_2}>
+                <PageContainer bgColor={AppStyles.body_bg_color_1}>
                     <View style={style.textContainer}>
                         <Text size={12} weight={'regular'} style={style.header}>VERIFICATION CODE</Text>
                         <Text size={5} weight={'regular'} type={'normal'} style={[style.message]}>

@@ -5,7 +5,7 @@ import {Util} from "../../util";
 
 const style = StyleSheet.create({
     mainContainer: {
-        backgroundColor: AppStyles.bg_color_1,
+        backgroundColor: AppStyles.body_bg_color_4,
         flex: 1
     },
     animationContainer: {
@@ -28,7 +28,7 @@ const style = StyleSheet.create({
 
     enableButt: {
         width: '100%',
-        marginBottom:10
+        marginBottom: 10
     }
 })
 

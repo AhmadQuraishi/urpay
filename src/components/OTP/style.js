@@ -11,7 +11,7 @@ const style = StyleSheet.create({
         paddingRight: '10%'
     },
     header: {
-        color: AppStyles.content_heading_color_2,
+        color: AppStyles.body_bg_color_1,
         textAlign: 'center',
         fontWeight: "500",
         marginBottom: 20,
@@ -35,7 +35,7 @@ const style = StyleSheet.create({
         display: 'none',
     },
     otpFields: {
-        backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.input_bg_color_3)},0.1)`,
+        backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.base_color_10)},0.1)`,
         marginRight: 10,
         alignItems: 'center',
         justifyContent: 'center',

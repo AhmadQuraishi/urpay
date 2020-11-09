@@ -1,30 +1,22 @@
 // @flow
 import * as React from 'react';
-import {
-    View,
-    ScrollView,
-    Animated,
-    PanResponder,
-    Dimensions,
-    Modal,
-    Platform,
-} from 'react-native';
-import style from './style';
+import {Animated, Dimensions, Modal, Platform, ScrollView, View,} from 'react-native';
+import _style from './_style';
 import {AppHeader} from '../../components/AppHeader';
 import Text from '../../components/Text';
 import {Balance} from './balance';
 import {Loyalty} from './loyalty';
-import {DashboardActionCard} from '../../components/dashboardActionCard';
 import {AppStyles} from '../../App.style';
 import {UserLevel} from '../../components/UserLevel_Tier';
 import {Savings} from './savings';
-import {Promotions} from '../../components/Promotions';
 import Icon from '../../components/Icons';
 import {useSelector} from 'react-redux';
 import {UpgradeMessage} from '../upgrade.message';
-import TransListCard from '../../components/TranslistCard';
 import axios from 'axios';
 import {Dashboard_Camera} from "./camera";
+import Cards_Transaction from "../../components/Cards.TranslistCard";
+import {Cards_DashboardActionCard} from "../../components/Cards.DashboardActionCard";
+import {Dashboard_TransactionsList} from "./transactionList";
 
 type Props = {};
 export const Dashboard = (props: Props) => {
@@ -178,7 +170,7 @@ export const Dashboard = (props: Props) => {
                     alwaysBounceHorizontal={false} bounces={false}
                     showsHorizontalScrollIndicator={false}>
             <View style={{width: _deviceHeight, overflow: 'hidden'}}>
-                <Animated.View style={[style.mainContainer, mainHeaderAnimation]}>
+                <Animated.View style={[_style.mainContainer, mainHeaderAnimation]}>
                     <AppHeader headerText={''}
                                leftIcon={{
                                    icon: Platform.OS === 'ios' ? null : 'side-menu',
@@ -195,96 +187,70 @@ export const Dashboard = (props: Props) => {
                                ]}
                     />
 
-                    <Animated.Text style={[style.userName, userNameAnimation]}>
+                    <Text withAnimation={true} size={5} weight={'light'} style={[_style.userName, userNameAnimation]}>
                         {UserDetails.firstName
                             ? `Good Morning ${UserDetails.firstName}`
                             : 'Hello there!'}
-                    </Animated.Text>
-                    <Animated.View style={[style.lineSeparator, lineSeparatorAnimation]}/>
+                    </Text>
+                    <Animated.View style={[_style.lineSeparator, lineSeparatorAnimation]}/>
                     <Balance animationValue={yAnimatedValue} topUpPress={topupPressed}/>
                 </Animated.View>
 
-                <View style={style.cameraDragIcon}>
-                    <Icon name={'RightSide'} width={100} height={_deviceHeight + 100} fill={AppStyles.body_bg_color_3}/>
+                <View style={_style.cameraDragIcon}>
+                    <Icon name={'RightSide'} width={100} height={_deviceHeight + 100} fill={AppStyles.body_bg_color_2}/>
                 </View>
 
                 <View style={{height: '100%'}}>
                     <ScrollView scrollEnabled={true} showsVerticalScrollIndicator={false}
                                 onScroll={onScroll()} scrollEventThrottle={16}
-                                contentContainerStyle={{paddingBottom: 100}}
+                                contentContainerStyle={{paddingBottom: 200}}
                                 style={{
                                     marginTop: -20,
                                     paddingTop: 210,
-                                    backgroundColor: AppStyles.header_bg_color_1,
+                                    backgroundColor: AppStyles.body_bg_color_1,
                                 }}>
                         <Loyalty/>
                         <View
-                            style={[style.lastContainer]}>
-                            <View style={style.pagePadding}>
+                            style={[_style.lastContainer]}>
+                            <View style={_style.pagePadding}>
                                 <View
-                                    style={style.cardContainer}>
-                                    <DashboardActionCard icon={'SendMoney'} label={'Send Money'}
-                                                         isYouth={AppStyles.isYouth}/>
-                                    <DashboardActionCard icon={'RequestMoney'} label={'Request Money'}
-                                                         isYouth={AppStyles.isYouth}/>
-                                    <DashboardActionCard
+                                    style={_style.cardContainer}>
+                                    <Cards_DashboardActionCard icon={'SendMoney'} label={'Send Money'}
+                                                               isYouth={AppStyles.isYouth}/>
+                                    <Cards_DashboardActionCard icon={'RequestMoney'} label={'Request Money'}
+                                                               isYouth={AppStyles.isYouth}/>
+                                    <Cards_DashboardActionCard
                                         icon={'BillPayment'}
                                         label={'Bill Payments'}
                                         isYouth={AppStyles.isYouth}
                                     />
-                                    <DashboardActionCard
+                                    <Cards_DashboardActionCard
                                         icon={'MarketPlace'}
                                         label={'Market Place'}
                                         isYouth={AppStyles.isYouth}
                                     />
-                                    <DashboardActionCard icon={'Cards'} label={'Cards'} isYouth={AppStyles.isYouth}/>
-                                    <DashboardActionCard
+                                    <Cards_DashboardActionCard icon={'Cards'} label={'Cards'}
+                                                               isYouth={AppStyles.isYouth}/>
+                                    <Cards_DashboardActionCard
                                         icon={'GovPayments'}
                                         label={'Government Payments'}
                                         isYouth={AppStyles.isYouth}
                                     />
-                                    {/*<DashboardActionCard*/}
-                                    {/*    icon={'MarketPlace'}*/}
-                                    {/*    label={'Market Place'}*/}
-                                    {/*    isYouth={AppStyles.isYouth}*/}
-                                    {/*/>*/}
                                 </View>
                             </View>
                             {
                                 UserDetails.walletTier !== 'G' && (
-                                    <View style={style.pagePadding}>
+                                    <View style={[_style.pagePadding, _style.spaceBetweenContainers]}>
                                         <UserLevel level={walletTier(UserDetails.walletTier)}/>
                                     </View>
                                 )
                             }
                             {/*<Promotions promotions={promotions}/>*/}
-                            <View style={[style.pagePadding]}>
+                            <View style={[_style.pagePadding, _style.spaceBetweenContainers]}>
                                 <Savings/>
                             </View>
-                            <View
-                                style={[style.pagePadding, {marginTop: 10, marginBottom: 100}]}>
-                                <Text type={'h1-'} style={{marginLeft: 10, paddingVertical: 5}}>
-                                    Transaction History
-                                </Text>
-                                <TransListCard
-                                    firstRow={{
-                                        leftValue: 'issue new card',
-                                        rightValue: '2020-10-06',
-                                    }}
-                                    secRow={{
-                                        leftLabel: 'Transactions',
-                                        leftValue: 'Destination',
-                                        rightValue: '-800 SAR',
-                                    }}
-                                />
-                                <TransListCard
-                                    firstRow={{leftValue: 'WU transfer', rightValue: '2020-10-05'}}
-                                    secRow={{
-                                        leftLabel: 'Transactions',
-                                        leftValue: 'Destination',
-                                        rightValue: '-300 SAR',
-                                    }}
-                                />
+                            <View style={[_style.pagePadding, _style.spaceBetweenContainers]}>
+                                <Dashboard_TransactionsList/>
                             </View>
                         </View>
                     </ScrollView>
@@ -292,18 +258,20 @@ export const Dashboard = (props: Props) => {
                 <Modal visible={showUpgrade} animationType={'slide'}>
                     <UpgradeMessage close={closeUpgrade}/>
                 </Modal>
-                {showSuccessAnimation && (
-                    <View
-                        style={{
-                            position: 'absolute',
-                            top: 0,
-                            width: _deviceHeight,
-                            height: 300,
-                            zIndex: 100,
-                        }}>
-                        <Icon name={'Animation_Success'}/>
-                    </View>
-                )}
+                {
+                    showSuccessAnimation && (
+                        <View
+                            style={{
+                                position: 'absolute',
+                                top: 0,
+                                width: _deviceHeight,
+                                height: 300,
+                                zIndex: 100,
+                            }}>
+                            <Icon name={'Animation_Success'}/>
+                        </View>
+                    )
+                }
             </View>
             <View style={{width: _deviceHeight, overflow: 'hidden'}}>
                 <Dashboard_Camera/>

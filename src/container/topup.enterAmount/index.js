@@ -53,21 +53,20 @@ export const Topup_EnterAmount = (props: Props) => {
     }, [amt]);
     return (
         <>
-            <AppHeader headerText={'Credit Card'} leftIcon={{
-                icon: 'Back', action: goBack
-            }}/>
+            <AppHeader headerText={'Credit Card'} leftIcon={{icon: 'Back', action: goBack}}/>
             <View style={style.mainContainer}>
                 <ScrollView contentContainerStyle={style.contentContainer}>
                     <View style={style.cardOne}>
                         <View style={{alignItems: 'flex-start'}}>
-                            <Text type={'subtitle'} style={style.smallText}>Balance</Text>
+                            <Text size={4} weight={"light"} style={style.smallText}>Balance</Text>
                             <Amount amount={Util.Functions.MoneyFormat(UserDetails.balance)}
                                     currencyStyle={style.currencyText} amountStyle={style.bigText}
                                     currency={'SAR'}/>
                         </View>
                         <View style={{alignItems: 'flex-end'}}>
-                            <Text type={'subtitle'} style={style.smallText}>Remaining Monthly Limit</Text>
-                            <Amount amount={Util.Functions.MoneyFormat("400")} amountStyle={style.bigText} currencyStyle={style.currencyText}
+                            <Text size={4} weight={"light"} style={style.smallText}>Remaining Monthly Limit</Text>
+                            <Amount amount={Util.Functions.MoneyFormat("400")} amountStyle={style.bigText}
+                                    currencyStyle={style.currencyText}
                                     currency={'SAR'}/>
                         </View>
                     </View>
@@ -75,8 +74,8 @@ export const Topup_EnterAmount = (props: Props) => {
                         <InputField placeholder={'0.00'} label={'Amount'} name={'amt'} keyboardType={"numeric"}
                                     onChange={onInputChange} disabled={submitting} editable={submitting === false}/>
                         <View>
-                            <Text type={'subtitle'} style={style.limitMessage}>Monthly Add Money Limit</Text>
-                            <Text type={'subtitle'} style={style.limitAmount}>20,000 SAR</Text>
+                            <Text size={4} weight={"light"} style={style.limitMessage}>Monthly Add Money Limit</Text>
+                            <Text size={5} weight={"regular"} style={style.limitAmount}>20,000 SAR</Text>
                         </View>
                         <Button type={'primary'} label={'Next'} loading={submitting} action={onSubmit}
                                 style={style.submitButt}

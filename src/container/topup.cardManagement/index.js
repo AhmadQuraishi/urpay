@@ -34,12 +34,12 @@ export const Topup_CardManagement = (props: Props) => {
         <View style={style.pageContainer}>
             <AppHeader headerText={'Cards'} leftIcon={{icon: 'back', action: goBack}}/>
             <View style={style.topHeader}/>
-            <View style={{marginTop:-100}}>
+            <View style={{marginTop: -100}}>
                 <Cards_MultipleCreditCardsSelection/>
             </View>
-            {/*<PageContainer>*/}
-            {/*    <Button_IconButton width={null} text={'Add New Card'} onPress={addNewCardAction}/>*/}
-            {/*</PageContainer>*/}
+            <PageContainer bgColor={AppStyles.body_bg_color_4}>
+                <Button_IconButton width={null} text={'Add New Card'} onPress={addNewCardAction}/>
+            </PageContainer>
             <Modalize ref={modalRef} modalHeight={deviceHeight - 100}
                       modalStyle={{flex: 1, backgroundColor: AppStyles.body_bg_color_1}} childrenStyle={{flex: 1}}
                       scrollViewProps={{scrollEnabled: false, contentContainerStyle: {flex: 1}}}>

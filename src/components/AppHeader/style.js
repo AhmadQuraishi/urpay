@@ -20,7 +20,7 @@ const style = StyleSheet.create({
         justifyContent: 'space-between',
         alignItems: 'flex-end',
         paddingBottom: 10,
-        backgroundColor: AppStyles.primary_color_2,
+        backgroundColor: AppStyles.body_bg_color_1,
         paddingLeft: AppStyles.page_padding,
         paddingRight: AppStyles.page_padding,
         height: hasNotch() ? header_height + 30 : header_height,

@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {Image, Modal, ScrollView, StyleSheet, TouchableOpacity, View} from 'react-native';
+import style from './style';
 import Icon from '../../components/Icons';
 import Switcher from '../../components/Switcher';
 import {AppStyles} from '../../App.style';
@@ -9,6 +10,7 @@ import {useSelector} from "react-redux";
 import CustomToast from "../../components/customToast";
 import {Profile_ChangeBiometricStatus_Passcode} from "../profile.changeBiometricStatus.passcode";
 import Text from "../../components/Text";
+import {Profile_OptionItem} from "./optionItem";
 
 const Profile = (props) => {
     const {navigation} = props;
@@ -45,12 +47,14 @@ const Profile = (props) => {
         {
             label: 'Location',
             icon: 'Location',
+            isToggle: true,
             action: (value) => setLocation(value),
             value: location,
         },
         {
             label: 'Notification',
             icon: 'Notification2',
+            isToggle: true,
             action: (value) => setNotification(value),
             value: notifications,
         },
@@ -87,7 +91,7 @@ const Profile = (props) => {
     return (
         <>
             <AppHeader headerText={'Profile'} leftIcon={{icon: "Back", action: goBack}}/>
-            <View style={{backgroundColor: AppStyles.header_bg_color_1, flex: 1}}>
+            <View style={{flex: 1}}>
                 <View style={style.header}>
                     <Image
                         source={{
@@ -96,96 +100,53 @@ const Profile = (props) => {
                         }}
                         style={[style.imgstyle]}
                     />
-                    <Text type={'h2-r'} style={{marginTop: 10}}>Ali Bashiti</Text>
-                    <View style={{position: 'absolute', right: 22, top: 88}}>
-                        <Icon
-                            name="MyQR2"
-                            fill={'#fff'}
-                            height={30}
-                            width={30}/>
+                    <View style={style.nameRowContainer}>
+                        <View style={{flex: 1}}/>
+                        <View style={{flex: 2, alignItems: 'center'}}>
+                            <Text size={8} weight={"regular"} style={{color: AppStyles.base_color_10}}>
+                                Ali Bashiti
+                            </Text>
+                        </View>
+                        <View style={{flex: 1, alignItems: 'flex-end'}}>
+                            <Icon
+                                name="MyQR2"
+                                fill={'#fff'}
+                                height={30}
+                                width={30}/>
+                        </View>
                     </View>
                 </View>
                 <ScrollView style={style.main}>
                     <View style={{marginTop: 20}}>
-                        <Text type={'h2-t'}>PROFILE</Text>
-                        {ConfigProfile.map((data, index) => {
-                            return (
-                                <View key={index} style={style.row}>
-                                    <Icon
-                                        style={{marginRight: 20}}
-                                        name={data.icon}
-                                        width={20}
-                                        height={20}
-                                        fill={AppStyles.icon_color_2}
-                                    />
-                                    <TouchableOpacity
-                                        style={[style.txtContianer]}
-                                        onPress={data.action}>
-                                        <Text style={[style.label, {marginBottom: 10}]}>{data.label}</Text>
-                                        <View style={{marginRight: 25}}>
-                                            <Icon
-                                                name={'Next'}
-                                                width={15}
-                                                height={15}
-                                                fill={AppStyles.icon_color_3}
-                                            />
-                                        </View>
-                                    </TouchableOpacity>
-                                </View>
-                            );
-                        })}
+                        <Text size={3} weight={"light"} style={style.headers}>PROFILE</Text>
+                        {
+                            ConfigProfile.map((data, index) => {
+                                return (<Profile_OptionItem isToggle={false} icon={data.icon} label={data.label} onPress={data.action}/>)
+                            })
+                        }
                     </View>
 
                     <View style={{marginVertical: 10}}>
-                        <Text type={'h2-t'}>PRIVACY</Text>
-                        {configPrivacy.map((data, index) => {
-                            return (
-                                <View key={index} style={style.row}>
-                                    <Icon
-                                        name={data.icon}
-                                        width={20}
-                                        height={20}
-                                        fill={AppStyles.icon_color_2}
-                                    />
-                                    <View style={style.txtContianer}>
-                                        <Text style={[style.label, {marginBottom: 10}]}>{data.label}</Text>
-                                        <Switcher
-                                            value={data.value}
-                                            upperFunction={data.action}
-                                            style={{marginRight: 25}}
-                                        />
-                                    </View>
-                                </View>
-                            );
-                        })}
+                        <Text size={3} weight={"light"} style={style.headers}>PRIVACY</Text>
+                        {
+                            configPrivacy.map((data, index) => {
+                                return (
+                                    <Profile_OptionItem icon={data.icon} isToggle={data.isToggle}
+                                                        toggleValue={data.value} label={data.label}
+                                                        onPress={data.action}/>
+                                )
+                            })
+                        }
                     </View>
 
                     <View style={{marginVertical: 10}}>
-                        <Text type={'h2-t'}>SECURITY</Text>
+                        <Text size={3} weight={"light"} style={style.headers}>SECURITY</Text>
                         {configSecurity.map((data, index) => {
                             return (
-                                <View key={index} style={style.row}>
-                                    <Icon
-                                        style={{marginRight: 10}}
-                                        name={data.icon}
-                                        width={20}
-                                        height={20}
-                                        fill={AppStyles.icon_color_2}
-                                    />
-                                    <View style={style.txtContianer}>
-                                        <View style={{marginBottom: 10}}>
-                                            <Text style={style.label}>{data.label}</Text>
-                                            {data.subText && <Text style={{fontSize: 12, color: AppStyles.font_light}}>
-                                                {data.subText}
-                                            </Text>}
-                                        </View>
-                                        <Switcher
-                                            value={data.value}
-                                            upperFunction={data.action}
-                                            style={{marginRight: 25}}/>
-                                    </View>
-                                </View>
-                            );
+                                <Profile_OptionItem icon={data.icon} isToggle={data.isToggle === true}
+                                                    toggleValue={data.value} label={data.label}
+                                                    onPress={data.action} subLabel={data.subText}/>
+                            )
                         })}
                     </View>
                 </ScrollView>
@@ -199,47 +160,5 @@ const Profile = (props) => {
     );
 };
 
-const style = StyleSheet.create({
-    header: {
-        alignItems: 'center',
-        minHeight: '20%',
-        marginTop: 20,
-        backgroundColor: AppStyles.header_bg_color_1,
-    },
-    row: {
-        flexDirection: 'row',
-        height: 60,
-        alignItems: 'center',
-    },
-    imgstyle: {
-        borderRadius: 40,
-        width: 80,
-        height: 80,
-    },
-    main: {
-        borderTopLeftRadius: 20,
-        borderTopRightRadius: 20,
-        paddingLeft: 25,
-        backgroundColor: '#fff',
-        flex: 1
-    },
-    headers: {
-        color: AppStyles.font_light,
-        fontSize: Util.Functions.FontSize(12),
-        fontWeight: "500"
-    },
-    label: {
-        color: AppStyles.font_dark
-    },
-    txtContianer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        flex: 1,
-        borderBottomColor: AppStyles.border_light,
-        borderBottomWidth: 0.5,
-        height: 40,
-        marginLeft: 10
-    },
-});
+
 export default Profile;

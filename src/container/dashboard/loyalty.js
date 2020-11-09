@@ -1,7 +1,7 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native'
-import style from './style';
+import _style from './_style';
 import {Amount} from "../../components/Amount";
 import Text from "../../components/Text";
 import StandardButton from "../../components/Button";
@@ -14,13 +14,13 @@ export const Loyalty = (props: Props) => {
 
     }, []);
     return (
-        <View style={style.loyaltyContainer}>
+        <View style={_style.loyaltyContainer}>
             <View>
-                <Text type={'normal'} style={style.loyaltyLabel}>Loyalty Point</Text>
+                <Text size={5} weight={'light'} style={_style.loyaltyLabel}>Loyalty Point</Text>
             </View>
-            <View style={style.loyaltyPointsContainer}>
-                <Icon name={'Loyalty'} width={18} height={18} fill={AppStyles.icon_color_3}/>
-                <Text type={'normal'} style={style.loyaltyPointsText}>1,800</Text>
+            <View style={_style.loyaltyPointsContainer}>
+                <Icon name={'Loyalty'} width={18} height={18} fill={AppStyles.base_color_10}/>
+                <Text size={8} weight={'regular'} style={_style.loyaltyPointsText}>1,800</Text>
             </View>
         </View>
     );

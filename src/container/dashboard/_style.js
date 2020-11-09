@@ -4,7 +4,7 @@ import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 
 const borderRadius = 15;
-const style = StyleSheet.create({
+const _style = StyleSheet.create({
     mainContainer: {
         position: 'absolute',
         top: 0,
@@ -12,9 +12,11 @@ const style = StyleSheet.create({
         height: 20,
         zIndex: 10,
     },
+    spaceBetweenContainers: {
+        marginBottom: 10,
+    },
     userName: {
-        color: AppStyles.content_text_color_2,
-        fontSize: Util.Functions.FontSize(12),
+        color: AppStyles.base_color_10,
         paddingLeft: AppStyles.page_padding,
         marginBottom: 10,
     },
@@ -25,7 +27,7 @@ const style = StyleSheet.create({
     },
     lastContainer: {
         height: '100%',
-        backgroundColor: AppStyles.body_bg_color_1,
+        backgroundColor: AppStyles.body_bg_color_4,
         borderTopLeftRadius: borderRadius,
         borderTopRightRadius: borderRadius,
         marginTop: -20,
@@ -53,7 +55,6 @@ const style = StyleSheet.create({
 
     amountContainer: {
         flexDirection: 'row',
-        // backgroundColor: AppStyles.header_bg_color_1,
         justifyContent: 'space-between',
         alignItems: 'flex-start',
         paddingLeft: AppStyles.page_padding,
@@ -62,24 +63,21 @@ const style = StyleSheet.create({
         paddingBottom: 40,
     },
     amountStyle: {
-        color: AppStyles.content_text_color_2
+        color: AppStyles.base_color_10
     },
     balanceLabel: {
-        fontSize: Util.Functions.FontSize(8),
-        color: AppStyles.content_text_color_2
+        color: AppStyles.supporting_color_5
     },
     topUpButt: {
         width: 100,
-        height: 40
     },
     topUpButtFont: {
-        fontSize: Util.Functions.FontSize(10),
-        fontWeight: "700"
+        fontSize: Util.Functions.FontSize(6),
     },
     //=========== Loyalty ============
     loyaltyContainer: {
         flexDirection: 'row',
-        backgroundColor: AppStyles.body_bg_color_3,
+        backgroundColor: AppStyles.body_bg_color_2,
         justifyContent: 'space-between',
         alignItems: 'center',
         paddingLeft: AppStyles.page_padding,
@@ -90,7 +88,7 @@ const style = StyleSheet.create({
         borderTopRightRadius: borderRadius,
     },
     loyaltyLabel: {
-        color: AppStyles.content_text_color_2,
+        color: AppStyles.base_color_10,
     },
     loyaltyPointsContainer: {
         flexDirection: 'row',
@@ -98,29 +96,19 @@ const style = StyleSheet.create({
     },
     loyaltyPointsText: {
         marginLeft: 5,
-        fontWeight: "700",
-        color: AppStyles.content_text_color_2
+        color: AppStyles.base_color_10
     },
 
     //======== Savings ==============
     savingsContainer: {
         flexDirection: 'row',
-        justifyContent: 'space-between',
         alignItems: 'center',
         overflow: 'hidden',
-        width: '100%',
-        padding: 15,
-        backgroundColor: AppStyles.card_bg_color_1,
-        shadowColor: AppStyles.card_shadow_color_1,
-        shadowOffset: {width: 2, height: 2},
-        shadowOpacity: 0.1,
-        shadowRadius: 5,
-        elevation: 1,
-        borderRadius: AppStyles.card_border_radius,
-        marginTop: 10
+        paddingTop: 15,
+        paddingBottom: 15,
     },
     savingTitle: {
-        color: AppStyles.content_text_color_3,
+        color: AppStyles.primary_color_2,
         marginBottom: 5
     },
     savingSubTitle: {
@@ -133,4 +121,4 @@ const style = StyleSheet.create({
 
 });
 
-export default style
+export default _style

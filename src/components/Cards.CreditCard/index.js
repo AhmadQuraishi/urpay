@@ -17,7 +17,7 @@ type Props = {
 export const Cards_CreditCard = (props: Props) => {
     return (
         <View style={[style.cardContainer, props.style]}>
-            <LinearGradient colors={props.bgColor || AppStyles.gradient_color_1} start={{x: 0, y: 1}} end={{x: 1, y: 0}}
+            <LinearGradient colors={props.bgColor || AppStyles.gradiant_color_1} start={{x: 0, y: 1}} end={{x: 1, y: 0}}
                             style={[style.mainContainer]}>
                 <Icon name={'CardBubbleLG'} width={150} height={'100%'}
                       style={{position: 'absolute', right: -5, top: -20, opacity: 0.2}}/>

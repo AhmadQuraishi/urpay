@@ -20,9 +20,9 @@ const Switcher = (props) => {
     return (
         <Switch
             style={[style, styles.switch]}
-            trackColor={{false: "#767577", true: AppStyles.button_primary}}
-            thumbColor={"#f4f3f4"}
-            ios_backgroundColor="#3e3e3e"
+            trackColor={{false: AppStyles.base_color_8, true: AppStyles.primary_color_2}}
+            thumbColor={AppStyles.base_color_10}
+            ios_backgroundColor={AppStyles.base_color_7}
             onValueChange={() => upperFunction(!value)}
             value={value}
         />)

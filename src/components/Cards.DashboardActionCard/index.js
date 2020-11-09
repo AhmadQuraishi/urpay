@@ -11,23 +11,15 @@ type Props = {
     label: string,
     isYouth: boolean,
 };
-export const DashboardActionCard = (props: Props) => {
+export const Cards_DashboardActionCard = (props: Props) => {
     const _deviceWidth = Dimensions.get('window').width;
     const resize = AppStyles.isYouth ? 0.25 : 0.1
-    const _cardWidth = (_deviceWidth / 3) - 20;
     return (
-        <View style={[style.mainContainer, {
-            flex:1,
-            minWidth: _cardWidth,
-            marginRight:10,
-            height: 100,
-            marginBottom:10,
-            backgroundColor: AppStyles.supporting_color_1,
-        }]}>
+        <View style={[style.mainContainer]}>
             <Icon name={props.icon} width={_deviceWidth * resize} height={_deviceWidth * resize}
-                  fill={AppStyles.isYouth ? '#fff' : AppStyles.base_color_10} isYouth={props.isYouth === true}/>
+                  fill={AppStyles.primary_color_2} isYouth={props.isYouth === true}/>
             <View style={{height: 35, justifyContent: 'flex-start', marginTop: 5}}>
-                <Text
+                <Text size={3} weight={'light'}
                     style={[style.label]}>{props.label}</Text>
             </View>
         </View>

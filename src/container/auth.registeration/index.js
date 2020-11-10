@@ -10,11 +10,14 @@ import {AppHeader} from "../../components/AppHeader";
 import InputField from "../../components/inputFields/TextInputField";
 import Button from "../../components/Button";
 import Text from "../../components/Text";
-import {SetToast} from "../../redux.actions/setToast";
+import {SetToast} from "../../redux/redux.actions/setToast";
 import {Form} from "../../components/Form";
 import FormBody from "../../components/FormBody";
 import {Util} from "../../util";
 import {AppStyles} from "../../App.style";
+import type {APIResponseType, ConsumerPreLoginResType, GenerateOTPResType} from "../../api/_types";
+import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
+import {useTranslation} from "react-i18next";
 
 
 type Props = {
@@ -23,10 +26,7 @@ type Props = {
 };
 export const Registration = (props: Props) => {
     const dispatch = useDispatch();
-    const formData = React.useRef({mobile: "", id: ""});
-    const [isFormValid, setIsFormValid] = React.useState({mobile: false, id: false});
-    const [submitting, setSubmitting] = React.useState(false);
-
+    const {t} = useTranslation();
 
     const goBack = React.useCallback(() => {
         props.navigation.navigate('Tour');
@@ -37,36 +37,61 @@ export const Registration = (props: Props) => {
     }, []);
 
 
-    const onSubmit = React.useCallback(async () => {
-        setSubmitting(true);
+    const onSubmit = React.useCallback(async (values, actions) => {
+        //get mobile number and concatenate with '05';
+        const mobile = Util.Constants.COUNTRY_CODE + values.mobile;
+
+        //check if the user is registered
         try {
-            const mobile = "05" + formData.current.mobile;
-            await API.API_Calls.GetWalletDts(mobile);
-            dispatch(SetToast('Mobile number is already used', "warning"));
-            setSubmitting(false);
-        } catch (e) {
-            console.log(e);
-            //if there is an error that means the user is not registered with mobile number.
-            //we have to check the user id
-            try {
-                const id = formData.current.id;
-                await API.API_Calls.GetWalletDts(null, id);
-                dispatch(SetToast('Enter ID is already used in another wallet', "warning"));
-                setSubmitting(false);
-            } catch (e) {
-                if (e === "E430018") {
-                    const mobile = "05" + formData.current.mobile;
-                    const id = formData.current.id;
-                    //if there is an error that means the user is not registered with user id
-                    setSubmitting(false);
-                    props.navigation.push('Otp', {mobile: mobile, id: id});
-                } else {
-                    dispatch(SetToast('Something Wrong', "danger"));
-                    setSubmitting(false);
-                }
+            //check if the user is registered in
+            const result: { body: ConsumerPreLoginResType } & APIResponseType = await API.API_Calls.Authentication.preLogin({
+                mobile: mobile,
+                poiNum: values.id
+            });
+
+            //check if there is an error
+            if (result.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(result.errorCode), 'danger'));
+                actions.setSubmitting(false);
+                return;
+            } else if (result.body.isRegistered === true) {
+                dispatch(SetToast(t('authentication.messages.5'), 'warning'));
+                actions.setSubmitting(false);
+                return;
             }
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "warning"));
+            actions.setSubmitting(false);
+            return;
         }
-    }, [formData]);
+
+        //send the OTP
+        try {
+            const response: { body: GenerateOTPResType } & APIResponseType = await API.API_Calls.Authentication.generateOTP({
+                mobileNumber: mobile,
+                purpose: 'Testing'
+            });
+
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                actions.setSubmitting(false);
+                return;
+            } else {
+                actions.setSubmitting(false);
+
+                //set data in reducer
+                dispatch(SetLoginProcessDataAction({
+                    mobile: mobile,
+                    poiNumber: values.id,
+                    otpRef: response.body.OTPReference
+                }))
+                props.navigation.push('Registration_OTP');
+            }
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "warning"));
+            actions.setSubmitting(false);
+        }
+    }, []);
 
     return (
         <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>

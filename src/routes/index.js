@@ -4,7 +4,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import PublicNavigation from './routes.public';
 import {NavigationContainer} from '@react-navigation/native';
 import {useDispatch, useSelector} from 'react-redux';
-import {LOGIN_STATUS, SetLoginStatus} from '../redux.actions/setLoginStatus';
+import {LOGIN_STATUS, SetLoginStatus} from '../redux/redux.actions/setLoginStatus';
 import PrivateNavigation from './routes.private';
 import {log} from 'react-native-reanimated';
 import {Splashscreen} from '../components/Splashscreen';
@@ -22,7 +22,6 @@ const MainRoutes = (props) => {
                 method: 'get',
             })
                 .then((res) => {
-                    console.log('77777777777777777777777', res.data[0]);
                     AppStyles.setColors(res.data[0]);//this should be edited based on the response
                 })
                 .catch((e) => console.log(e));
@@ -73,11 +72,10 @@ const MainRoutes = (props) => {
     } else {
         return (
             <NavigationContainer>
-                {LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? (
-                    navigationType('dynamic')
-                ) : (
-                    <PublicNavigation initialRouteName={initialRoute(LoginStatus)}/>
-                )}
+                {
+                    LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? navigationType('dynamic')
+                        : <PublicNavigation initialRouteName={initialRoute(LoginStatus)}/>
+                }
             </NavigationContainer>
         );
     }

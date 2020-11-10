@@ -1,8 +1,3 @@
-import API from "./index";
-import axios from "axios";
-import {Util} from "../util";
-import AsyncStorage from "@react-native-community/async-storage";
-import type {APIHeaderType, GetWalletDetailsResType, ManageTierReqType, ManageWalletReqType} from "../util/types";
 import WalletMngMapping from "./walletMng.mapping";
 
 
@@ -15,11 +10,11 @@ class WalletManage extends WalletMngMapping {
         this.CallAPI = callAPI;
     }
 
-    async getWalletDts(walletID: string): Promise<GetWalletDetailsResType> {
+    async getWalletDts(walletID: string): Promise<*> {
         const FUNCTION_URL = `wallets/${walletID}`;
 
         const requestData = this.getWalletDtsReq({mobile, userId, type});
-        const msgRqHdr: APIHeaderType = {}
+        const msgRqHdr: * = {}
 
         try {
             const response = await this.CallAPI('get', FUNCTION_URL, null, msgRqHdr);

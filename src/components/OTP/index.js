@@ -6,15 +6,23 @@ import Text from "../Text";
 import {OTPInputField} from "./OTPInputField";
 import {AppHeader} from "../AppHeader";
 import {Loader} from "../Loader";
-import type {OTPComponentType} from "../../util/types.js";
 import PageContainer from "../PageContainer";
 import {AppStyles} from "../../App.style";
 
 
+type OTPComponentType = {
+    title: string,
+    message: string,
+    submitting: boolean,
+    onSubmit: (otp: string)=>Promise<{}>,
+    route: any,
+    navigation: any,
+    animationStart: 'bottom' | 'right',
+    close: ()=>void,
+}
 type State = {
     showOTPFields: boolean,
 };
-
 class OTP extends React.Component<OTPComponentType, State> {
     static defaultProps = {
         title:'VERIFICATION CODE',
@@ -67,7 +75,7 @@ class OTP extends React.Component<OTPComponentType, State> {
                 <AppHeader headerText={""} leftIcon={{icon: "Back", action: this.close}}/>
                 <PageContainer bgColor={AppStyles.primary_color_2}>
                     <View style={style.textContainer}>
-                        <Text size={12} weight={'regular'} style={style.header}>VERIFICATION CODE</Text>
+                        <Text size={12} weight={'regular'} style={style.header}>{this.props.title}</Text>
                         <Text size={5} weight={'regular'}
                             style={[style.message]}>
                             {

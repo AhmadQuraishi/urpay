@@ -5,11 +5,21 @@ import style from './style';
 import Text from "../Text";
 import {AppHeader} from "../AppHeader";
 import {Loader} from "../Loader";
-import type {PasscodeType} from "../../util/types";
 import PasscodeAnimationsFields from "../Passcode.AnimationField";
 import {AppStyles} from "../../App.style";
 import PageContainer from "../PageContainer";
 
+
+export type Props = {
+    title: string,
+    message: string,
+    submitting: boolean,
+    onSubmit: (code: string)=>void,
+    route: any,
+    navigation: any,
+    otpRef: any,
+    close: ()=>void,
+}
 
 type State = {
     showOTPFields: boolean,
@@ -17,7 +27,7 @@ type State = {
 };
 
 
-class Passcode extends React.Component<PasscodeType, State> {
+class Passcode extends React.Component<Props, State> {
     static defaultProps:* = {
         animationStart: 'right'
     };
@@ -28,7 +38,7 @@ class Passcode extends React.Component<PasscodeType, State> {
 
     _inputField = React.createRef();
 
-    constructor(props:PasscodeType) {
+    constructor(props:Props) {
         super(props);
         this.state = {
             showOTPFields: false,
@@ -68,7 +78,7 @@ class Passcode extends React.Component<PasscodeType, State> {
                 <AppHeader headerText={""} leftIcon={{icon: "Back", action: this.close}}/>
                 <PageContainer bgColor={AppStyles.body_bg_color_1}>
                     <View style={style.textContainer}>
-                        <Text size={12} weight={'regular'} style={style.header}>VERIFICATION CODE</Text>
+                        <Text size={12} weight={'regular'} style={style.header}>{this.props.title}</Text>
                         <Text size={5} weight={'regular'} type={'normal'} style={[style.message]}>
                             {this.props.message}
                         </Text>

@@ -12,7 +12,7 @@ import axios from 'axios';
 import {Provider} from 'react-redux';
 import {createStore} from 'redux';
 import AsyncStorage from '@react-native-community/async-storage';
-import Reducers from './src/redux.reducers';
+import Reducers from './src/redux/redux.reducers';
 import CustomToast from "./src/components/customToast";
 import MainRoutes from "./src/routes";
 import {initializeLang} from "./src/i18next/i18n";
@@ -40,10 +40,10 @@ class App extends React.Component<{}, StatesTypes> {
             return request
         })
 
-        axios.interceptors.response.use(response => {
-            console.log('Response:', response)
-            return response
-        })
+        // axios.interceptors.response.use(response => {
+        //     console.log('Response:', response)
+        //     return response
+        // })
 
     }
 

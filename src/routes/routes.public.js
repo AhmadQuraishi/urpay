@@ -9,9 +9,11 @@ import {EnableNotifications} from "../container/enableNotifications";
 import {Login_WithCamera} from "../container/auth.login.withCamera";
 import {Login} from "../container/auth.login";
 import {Login_Passcode} from "../container/auth.login.passcode";
-import {Login_ConfirmPasscode} from "../container/auth.login.passcode.confirm";
-import Login_IDVerification from "../container/auth.login.idVerification";
+import Registration_IDVerification from "../container/auth.registration.idVerification";
 import {Topup_CardManagement} from "../container/topup.cardManagement";
+import {Registration_OTP} from "../container/auth.registration.otp";
+import {Registration_Passcode} from "../container/auth.registration.passcode";
+import {Registration_ConfirmPasscode} from "../container/auth.registration.passcode.confirm";
 
 
 const StackNavigation = createStackNavigator();
@@ -30,11 +32,6 @@ const PublicRoutes = [
         visible: false
     },
     {
-        name: 'Registration',
-        component: Registration,
-        visible: false
-    },
-    {
         name: 'Login',
         component: Login
     },
@@ -49,13 +46,28 @@ const PublicRoutes = [
         visible: false
     },
     {
-        name: 'Login_ConfirmPasscode',
-        component: Login_ConfirmPasscode,
+        name: 'Registration',
+        component: Registration,
         visible: false
     },
     {
-        name: 'Login_SelectVerificationType',
-        component: Login_IDVerification,
+        name: 'Registration_OTP',
+        component: Registration_OTP,
+        visible: false
+    },
+    {
+        name: 'Registration_Passcode',
+        component: Registration_Passcode,
+        visible: false
+    },
+    {
+        name: 'Registration_ConfirmPasscode',
+        component: Registration_ConfirmPasscode,
+        visible: false
+    },
+    {
+        name: 'Registration_SelectVerificationType',
+        component: Registration_IDVerification,
         visible: false
     },
     {
@@ -82,7 +94,6 @@ type PublicNavigationType = {
     initialRouteName?: string,
 }
 const PublicNavigation = (props: PublicNavigationType) => {
-    console.log('Inside');
     return (
         <StackNavigation.Navigator headerMode={'none'} initialRouteName={props.initialRouteName}>
             {

@@ -1,4 +1,4 @@
-import {LOGIN_STATUS, SetLoginStatus} from "../../../redux.actions/setLoginStatus";
+import {LOGIN_STATUS, SetLoginStatus} from "../../../redux/redux.actions/setLoginStatus";
 
 export const drawerFunction = (navigation) => {
     return ([

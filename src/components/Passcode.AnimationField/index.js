@@ -2,9 +2,13 @@
 import * as React from 'react';
 import {Animated, TextInput, TouchableWithoutFeedback} from 'react-native';
 import style from './style';
-import type {PasscodeInputFieldsType} from "../../util/types";
 
 
+export type Props = {
+    count: number,
+    animateOnClear: boolean,
+    onSubmit: (value: string)=>Promise<*>
+}
 type State = {
     animationVariables: any,
     passcode: string
@@ -12,7 +16,7 @@ type State = {
 
 
 
-class PasscodeAnimationsFields extends React.Component<PasscodeInputFieldsType, State> {
+class PasscodeAnimationsFields extends React.Component<Props, State> {
     static defaultProps:* = {
         count: 4,
         animateOnClear: true
@@ -23,7 +27,7 @@ class PasscodeAnimationsFields extends React.Component<PasscodeInputFieldsType, 
     wrongAnimation:* = new Animated.Value(0);
     mountAnimation:* = new Animated.Value(0);
 
-    constructor(props:PasscodeInputFieldsType) {
+    constructor(props:Props) {
         super(props);
         this.state = {
             animationVariables: [],

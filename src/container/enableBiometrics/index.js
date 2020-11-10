@@ -10,8 +10,8 @@ import Icon from "../../components/Icons";
 import Text from "../../components/Text";
 import StandardButton from "../../components/Button";
 import {useDispatch, useSelector} from "react-redux";
-import {SetToast} from "../../redux.actions/setToast";
-import SetUserDetails from "../../redux.actions/setUserDetails";
+import {SetToast} from "../../redux/redux.actions/setToast";
+import SetUserDetails from "../../redux/redux.actions/setUserDetails";
 
 
 type Props = {};

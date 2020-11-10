@@ -7,7 +7,7 @@ import Icon from "../../components/Icons";
 import Text from "../../components/Text";
 import StandardButton from "../../components/Button";
 import {useDispatch} from "react-redux";
-import {LOGIN_STATUS, SetLoginStatus} from "../../redux.actions/setLoginStatus";
+import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
 
 
 type Props = {};

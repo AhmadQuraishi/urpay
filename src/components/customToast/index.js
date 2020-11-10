@@ -5,8 +5,8 @@ import {connect} from 'react-redux';
 import {bindActionCreators} from "redux";
 import style from './index.scss';
 import Text from "../Text";
-import {ClearToast, SetToast} from "../../redux.actions/setToast";
-import type {ToastType} from "../../redux.reducers/toasts";
+import {ClearToast, SetToast} from "../../redux/redux.actions/setToast";
+import type {ToastType} from "../../redux/redux.reducers/toasts";
 import {hasNotch} from "react-native-device-info";
 
 type Props = {
@@ -54,7 +54,7 @@ const CustomToast = (props: Props) => {
     };
 
     const getLayout = React.useCallback(({nativeEvent}) => {
-        console.log('-----',nativeEvent);
+        // console.log('-----',nativeEvent);
     }, []);
 
     return (

@@ -5,11 +5,11 @@ import uuid from 'react-native-uuid';
 import {WalletManage} from "./walletMng";
 import Authentication from "./authentication";
 import _APIErrorCodes from "./_APIErrorCodes";
-import type {APIHeaderType} from "../util/types";
+import type {APIHeaderType} from "./_types";
 
 
 class API extends _APIErrorCodes {
-    WALLET_CORE_API = 'http://34.246.12.93:15002';
+    WALLET_CORE_API = 'http://localhost:8080';
     WALLET_CORE_AUTH_API = 'http://34.246.12.93:15001';
     WALLET_COR_OTP_API = 'http://192.168.202.2:7000';
     AlRajhi_URL = 'https://gwt.alrajhibank.com.sa:9443/api-factory/dev';
@@ -33,25 +33,11 @@ class API extends _APIErrorCodes {
             "X-Longitude": data.long || "",
             "X-Client-Id": "",
             "X-Client-Secret ": '',
-            "X-Security-Token ": data.jwt || ""
+            "X-Security-Token ": data.jwt || "",
+            "X-OTP-Token": data.otpToken
         });
     };
 
-    /**
-     * check if the response start with 'I' which means it's a success response or not.
-     * it will return null incase of success and return the status code in case of failed
-     * @param code
-     * @param description
-     * @returns {null|*}
-     */
-    validateResponse({status: {code, description}}) {
-        if (code.substring(0, 1) !== 'I') {
-            return code
-        } else {
-            return null;
-        }
-
-    };
 
     async callAPI(type: 'post' | 'put' | 'get', apiURL: string, body: any = {}, header: APIHeaderType = {}, params: any = {}, config: any = {}) {
         let request;
@@ -59,8 +45,8 @@ class API extends _APIErrorCodes {
             case 'post':
                 request = axios.post(`${this.WALLET_CORE_API}/${apiURL}`, body,
                     {
-                        headers: {...this.generateAPIHeader(...header)},
-                        params: {...param},
+                        headers: this.generateAPIHeader(header),
+                        params: {...params},
                         ...config
                     }
                 );
@@ -68,8 +54,8 @@ class API extends _APIErrorCodes {
             case 'put':
                 request = axios.put(`${this.WALLET_CORE_API}/${apiURL}`, body,
                     {
-                        headers: {...this.generateAPIHeader(...header)},
-                        params: {...param},
+                        headers: this.generateAPIHeader(header),
+                        params: {...params},
                         ...config
                     }
                 );
@@ -77,8 +63,8 @@ class API extends _APIErrorCodes {
             case 'get':
                 request = axios.get(`${this.WALLET_CORE_API}/${apiURL}`,
                     {
-                        headers: {...this.generateAPIHeader(...header)},
-                        params: {...param},
+                        headers: this.generateAPIHeader(header),
+                        params: {...params},
                         ...config
                     }
                 );
@@ -88,14 +74,14 @@ class API extends _APIErrorCodes {
             request.then((response) => {
                 resolve(response.data);
             }, (e) => {
-                reject(e);
+                reject(this.getErrorCodeFromCatch(e));
             });
         });
     };
 
 
     API_Calls = {
-        Authentication: new Authentication(this.validateResponse, this.callAPI),
+        Authentication: new Authentication(this.validateResponse, this.callAPI.bind(this)),
     }
 }
 

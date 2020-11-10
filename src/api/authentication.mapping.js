@@ -1,16 +1,17 @@
-import type {APIResponseStructureType, APIResponseType} from "../util/types";
 import {Util} from "../util";
 import type {
+    APIResponseStructureType, APIResponseType,
     ConfirmAbsherConsumerVerificationReqType,
     ConsumerOnBoardingReqType,
-    ConsumerOnBoardingResType,
+    ConsumerOnBoardingResType, ConsumerPreLoginReqType, ConsumerPreLoginResType,
     ExecuteYakeenConsumerVerificationReqType,
-    ExecuteYakeenConsumerVerificationResType,
+    ExecuteYakeenConsumerVerificationResType, GenerateOTPReqType, GenerateOTPResType,
     InitiateAbsherConsumerVerificationResType,
     InitiateARBConsumerVerificationResType,
     LoginReqType,
-    LoginResType, UpdateKYCReqType
+    LoginResType, ResendOTPReqType, ResendOTPResType, UpdateKYCReqType, ValidateOTPReqType, ValidateOTPResType
 } from "./_types";
+import Authentication from "./authentication";
 
 class AuthenticationMapping {
     validate: (res: APIResponseStructureType)=>*;
@@ -42,26 +43,64 @@ class AuthenticationMapping {
                 errorCode: validate,
                 body: null
             })
-        }
+        }1
 
         return ({
             withError: false,
             body: {
                 consumerId: body.consumerId,
+                userId: body.userId,
                 consumerName: body.consumerName,
                 consumerStatus: body.consumerStatus,
                 mobileNumber: body.mobileNumber,
-                walletNumber: body.walletNumber,
-                walletType: body.walletType,
-                walletTier: body.walletTier,
-                kycStatus: body.kycStatus,
+                wallets: body.wallets.map(wallet => ({
+                        id: wallet.walletNumber,
+                        type: wallet.walletType,
+                        tier: wallet.walletTier
+                    })
+                ),
+                kycStatus: body.kycStatus === 'Valid',
                 kycDate: body.kycDate,
-                validIdStatus: body.IdValidationStatus === 'Valid',
-                validIdExpiry: body.IdExpiryStatus === 'Valid',
+                idValidationStatus: body.IdValidationStatus ,
+                idExpiryStatus: body.IdExpiryStatus,
 
             }
         })
 
+    }
+
+
+    consumerPreLoginReq(req: ConsumerPreLoginReqType): * {
+        return ({
+            poi: {
+                poiNumber: req.poiNum,
+                poiType: Util.Functions.GetIDType(req.poiNum)
+            },
+            mobileNumber: req.mobile,
+        })
+    }
+
+    consumerPreLoginRes(res): APIResponseType & { body: ConsumerPreLoginResType } {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null
+            })
+        }
+
+        return ({
+            withError: false,
+            body: {
+                isRegistered: body.isRegistered
+
+            }
+        })
     }
 
 
@@ -95,9 +134,9 @@ class AuthenticationMapping {
         return ({
             withError: false,
             body: {
-                consumerId: res.consumerId,
-                walletNum: res.walletNumber,
-                walletTier: res.walletTier
+                consumerId: body.consumerId,
+                walletNum: body.walletNumber,
+                walletTier: body.walletTier
 
             }
         })
@@ -159,8 +198,8 @@ class AuthenticationMapping {
             {
                 withError: false,
                 body: {
-                    otpReference: res.otpReference,
-                    otpEcho: res.otpEcho
+                    otpReference: body.otpReference,
+                    otpEcho: body.otpEcho
                 }
             }
         )
@@ -280,6 +319,116 @@ class AuthenticationMapping {
             {
                 withError: false,
                 body: body.consumerStatus
+            }
+        )
+    }
+
+    generateOTPReq(req: GenerateOTPReqType) {
+        return ({
+            mobileNumber: req.mobileNumber,
+            parameters: {
+                additionalProp1: "string",
+                additionalProp2: "string",
+                additionalProp3: "string"
+            },
+            purpose: req.purpose
+        })
+    }
+
+    generateOTPRes(res): APIResponseType & { body: GenerateOTPResType } {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null
+            })
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    OTPReference: body.otpReference
+                }
+            }
+        )
+    }
+
+
+    resendOTPReq(req: ResendOTPReqType) {
+        return ({
+            mobileNumber: req.mobileNumber,
+            otpReference: req.otpRef,
+            parameters: {
+                additionalProp1: "string",
+                additionalProp2: "string",
+                additionalProp3: "string"
+            },
+            purpose: req.purpose
+        })
+    }
+
+    resendOTPRes(res): APIResponseType & { body: ResendOTPResType } {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null
+            })
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    reference: body.otpReference
+                }
+            }
+        )
+    }
+
+    validateOTPReq(req: ValidateOTPReqType) {
+        return ({
+            mobileNumber: req.mobileNumber,
+            otp: req.otp,
+            otpReference: req.otpRef,
+            parameters: {
+                additionalProp1: "string",
+                additionalProp2: "string",
+                additionalProp3: "string"
+            },
+            purpose: req.purpose
+        })
+    }
+
+    validateOTPRes(res): APIResponseType & { body: ValidateOTPResType } {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null
+            })
+        }
+
+        return (
+            {
+                withError: false,
+                body: {}
             }
         )
     }

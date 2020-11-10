@@ -11,11 +11,11 @@ import API from '../../api';
 import {Util} from "../../util";
 import StandardButton from "../../components/Button";
 import CustomToast from "../../components/customToast";
-import {LOGIN_STATUS, SetLoginStatus} from "../../redux.actions/setLoginStatus";
+import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
 import {useDispatch} from "react-redux";
-import SetUserDetails from "../../redux.actions/setUserDetails";
+import SetUserDetails from "../../redux/redux.actions/setUserDetails";
 import {Loader} from "../../components/Loader";
-import {SetToast} from "../../redux.actions/setToast";
+import {SetToast} from "../../redux/redux.actions/setToast";
 import {Login_WithCamera_Passcode} from "../auth.login.withCamera.passcode";
 
 

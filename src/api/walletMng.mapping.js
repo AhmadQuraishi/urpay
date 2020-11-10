@@ -1,5 +1,5 @@
-import {Util} from "../util";
-import type {APIResponseType, ManageTierReqType, ManageWalletReqType} from "../util/types";
+import type {APIResponseType} from "./_types";
+
 
 class WalletMngMapping {
     validate: (req: Object)=>*;

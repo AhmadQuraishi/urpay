@@ -11,9 +11,8 @@ const style = StyleSheet.create({
         paddingRight: '10%'
     },
     header: {
-        color: AppStyles.body_bg_color_1,
+        color: AppStyles.base_color_10,
         textAlign: 'center',
-        fontWeight: "500",
         marginBottom: 20,
         letterSpacing: 0
     },

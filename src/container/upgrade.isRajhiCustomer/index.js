@@ -10,9 +10,9 @@ import StandardButton from "../../components/Button";
 import {useDispatch, useSelector} from "react-redux";
 import {sub} from "react-native-reanimated";
 import {Nafath} from "./nafath";
-import {SetToast} from "../../redux.actions/setToast";
+import {SetToast} from "../../redux/redux.actions/setToast";
 import {AppStyles} from "../../App.style";
-import SetUserDetails from "../../redux.actions/setUserDetails";
+import SetUserDetails from "../../redux/redux.actions/setUserDetails";
 
 
 type Props = {

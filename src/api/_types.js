@@ -1,26 +1,89 @@
 // @flow
 
-import {Util} from "../util";
-import {bool} from "yup";
+import type {WalletTypes} from "../util/types";
+
+export type APIHeaderType = {
+    deviceToken: string,
+    lang: "EN" | "AR",
+    devPlatform: "Android" | "IOS",
+    appVersion: number,
+    lat: number,
+    long: number,
+    jwt: string,
+    otpToken?: string,
+}
+
+export type APIResponseType = {
+    withError: boolean,
+    errorCode?: string,
+    body: {}
+}
+
+export type APIResponseStructureType = {
+    body: Object,
+    header: Object
+}
+
 
 export type LoginReqType = {
     poiNum: string,
     mobileNumber: string,
+    otpToken: string,
     passCode: string
 }
 
 export type LoginResType = {
+    userId: string,
     consumerId: string,
     consumerName: string,
     consumerStatus: string,
     mobileNumber: string,
-    walletNumber: string,
-    walletType: "C" | "M",
-    walletTier: string,
+    wallets: Array<{ id: string, type: WalletTypes, tier: string }>,
     kycStatus: string,
     kycDate: date,
-    validIdStatus: boolean,
-    validIdExpiry: boolean,
+    idValidationStatus: string,
+    idExpiryStatus: string,
+}
+
+export type GenerateOTPReqType = {
+    mobileNumber: string,
+    params: Array<string>,
+    purpose: string,
+}
+
+export type GenerateOTPResType = {
+    OTPReference: string
+}
+
+export type ResendOTPReqType = {
+    mobileNumber: string,
+    otpRef: string,
+    params: Array<string>,
+    purpose: string,
+}
+
+export type ResendOTPResType = {
+    OTPReference: string
+}
+
+
+export type ValidateOTPReqType = {
+    mobileNumber: string,
+    otp: number,
+    otpRef: number,
+    params: Array<string>,
+    purpose: string,
+}
+
+export type ValidateOTPResType = {}
+
+export type ConsumerPreLoginReqType = {
+    mobile: string,
+    poiNum: string
+}
+
+export type ConsumerPreLoginResType = {
+    isRegistered: boolean
 }
 
 

@@ -3,6 +3,8 @@
 
 key | format | description
 :----:|:-----:| :-----:
+deviceId | string | device id generate from BE
+securityToken | string | security token generated after login
 mobile | string | registered mobile number
 name | {en:string,ar:string} | registered user first name
 img | base64 | registered user image

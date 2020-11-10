@@ -3,6 +3,7 @@ import {Platform, StyleSheet, TextInput, View,} from 'react-native';
 import style from './style';
 import Text from "../../Text";
 import {AppStyles} from "../../../App.style";
+import {Util} from "../../../util";
 
 type InputFieldProps = {
     label: string,
@@ -145,7 +146,9 @@ const InputField = (props: InputFieldProps) => {
                 {
                     props.keyboardType === 'phone-pad' &&
                     <Text size={4}
-                        style={[Platform.OS === 'ios' ? style.mobileStartCodeText : style.mobileStartCodeTextAndroid, getLabelStyleFromType()]}>05</Text>
+                          style={[Platform.OS === 'ios' ? style.mobileStartCodeText : style.mobileStartCodeTextAndroid, getLabelStyleFromType()]}>
+                        {Util.Constants.COUNTRY_CODE}
+                    </Text>
                 }
             </View>
 

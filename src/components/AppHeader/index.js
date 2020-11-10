@@ -9,11 +9,11 @@ import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 
 type Props = {
-    height: number,
-    statusBarColor: string | 'transparent',
-    headerText: string,
-    leftIcon: { icon: string, action: ()=>void, fill?: string },
-    rightIcon: Array<{ icon: string, action: ()=>void, fill?: string, type?: 'text' }>,
+    height?: number,
+    statusBarColor?: string | 'transparent',
+    headerText?: string,
+    leftIcon?: { icon: string, action: ()=>void, fill?: string },
+    rightIcon?: Array<{ icon: string, action: ()=>void, fill?: string, type?: 'text' }>,
     animateValue?: any,//used to hide the right icons on scroll,
     children?: any,
 };

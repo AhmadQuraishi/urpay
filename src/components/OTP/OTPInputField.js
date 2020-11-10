@@ -2,16 +2,17 @@
 import React, {Component, useState, useEffect, useRef, useImperativeHandle} from 'react';
 import {View, TextInput, Animated, TouchableWithoutFeedback} from 'react-native';
 import style from './style';
-import type {PasscodeInputFieldsType} from "../../util/types";
 import Text from "../Text";
 
-type Props = {
-    submit: (otpNumber: number)=>void,
-};
+export type Props = {
+    count: number,
+    animateOnClear: boolean,
+    onSubmit: (value: string)=>Promise<*>
+}
 
 type States = {}
 
-export class OTPInputField extends Component<PasscodeInputFieldsType, States> {
+export class OTPInputField extends Component<Props, States> {
     static defaultProps: * = {
         count: 4,
         animateOnClear: true
@@ -22,7 +23,7 @@ export class OTPInputField extends Component<PasscodeInputFieldsType, States> {
     wrongAnimation: * = new Animated.Value(0);
     mountAnimation: * = new Animated.Value(0);
 
-    constructor(props: PasscodeInputFieldsType) {
+    constructor(props: Props) {
         super(props);
         this.state = {
             animationVariables: [],
@@ -122,7 +123,7 @@ export class OTPInputField extends Component<PasscodeInputFieldsType, States> {
                     {
                         this.state.animationVariables.map((animation, index) => {
                             return (
-                                <Animated.View key={index} style={[style.otpFields,{
+                                <Animated.View key={index} style={[style.otpFields, {
                                     transform: [{
                                         scale: animation.interpolate({
                                             inputRange: [0, 1],

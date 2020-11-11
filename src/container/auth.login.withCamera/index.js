@@ -1,7 +1,6 @@
 // @flow
 import * as React from 'react';
 import {Modal, TouchableOpacity, View} from 'react-native';
-import {RNCamera} from 'react-native-camera';
 import * as Keychain from 'react-native-keychain';
 import AsyncStorage from "@react-native-community/async-storage";
 import style from './style';
@@ -9,7 +8,7 @@ import Icon from "../../components/Icons";
 import Text from "../../components/Text";
 import API from '../../api';
 import {Util} from "../../util";
-import StandardButton from "../../components/Button";
+import Button from "../../components/Button";
 import CustomToast from "../../components/customToast";
 import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
 import {useDispatch} from "react-redux";
@@ -17,6 +16,8 @@ import SetUserDetails from "../../redux/redux.actions/setUserDetails";
 import {Loader} from "../../components/Loader";
 import {SetToast} from "../../redux/redux.actions/setToast";
 import {Login_WithCamera_Passcode} from "../auth.login.withCamera.passcode";
+import {Pages_ScanQR} from "../../components/Pages.scanQR";
+import {ClearReducer} from "../../redux/redux.actions/clearRedcuers";
 
 
 type Props = {};
@@ -28,7 +29,7 @@ export const Login_WithCamera = (props: Props): * => {
 
 
     React.useEffect(() => {
-        AsyncStorage.getItem('name')
+        AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME)
             .then(name => {
                 if (name) {
                     setUserDisplayName(name);
@@ -40,7 +41,8 @@ export const Login_WithCamera = (props: Props): * => {
 
     const onMenuPress = React.useCallback(async () => {
         await AsyncStorage.clear();
-        await Keychain.resetGenericPassword();
+        await Util.Functions.ResetBio();
+        dispatch(ClearReducer());
         dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
         props.navigation.navigate('Registration');
     }, []);
@@ -98,48 +100,25 @@ export const Login_WithCamera = (props: Props): * => {
     }, []);
     return (
         <>
-            <View style={style.mainContainer}>
-                <RNCamera captureAudio={false} style={{width: '100%', height: '100%'}}/>
-                <View style={style.overlay}/>
-                <Icon name={'Scanning'} width={300} height={300} fill={'rgba(255,255,255,0.5)'}
-                      style={{position: 'absolute'}}/>
-                <View style={style.centerIcon}>
-                    <View style={{width: 30, height: 30}}>
-                        <Icon name={'ScanQR'}/>
-                    </View>
-                    <Text style={{
-                        marginTop: 3,
-                        textAlign: 'center',
-                        color: '#fff',
-                        fontSize: Util.Functions.FontSize(8),
-                        fontWeight: "300",
-                    }}>Scan QR Code</Text>
-                </View>
-                <TouchableOpacity style={style.sideNavIconContainer} onPress={onMenuPress}>
-                    <Icon name={'side-menu'} width={30} height={30} fill={'#fff'}/>
-                </TouchableOpacity>
-                <View style={style.profileImgContainer}>
-                    {/*<Image*/}
-                    {/*    source={{uri: "https://media-exp1.licdn.com/dms/image/C4D03AQFqa0RIuMgq1w/profile-displayphoto-shrink_200_200/0?e=1602115200&v=beta&t=E_l9o9mqF0mPm6DxwFicEeUA9c4k0z4qK2ijsJvSBRk"}}*/}
-                    {/*    style={style.profileImg}/>*/}
-                    <View style={style.profileImg}>
-                        <Icon name={'Animation_Profile'}/>
-                    </View>
-                    <Text style={style.userName}>
-                        {userDisplayName === null ? "---" : userDisplayName}
-                    </Text>
-                </View>
-                <View style={style.footerContainer}>
-                    <StandardButton label={'Login'} loading={false} action={onLogin} style={style.loginButt}/>
-                    <View style={style.footerBarcodeSection}>
-                        <Icon name={'MyQR'} width={30} height={30} fill={'#fff'} style={style.showQRCodeIcon}/>
-                        <View style={{alignItems: 'center'}}>
-                            <Icon name={'ArrowUp'} width={15} height={15} fill={'#fff'}/>
-                            <Text style={style.showQRCodeLabel}>Show My QR Code</Text>
+            <Pages_ScanQR>
+                <>
+                    <TouchableOpacity style={style.sideNavIconContainer} onPress={onMenuPress}>
+                        <Icon name={'side-menu'} width={30} height={30} fill={'#fff'}/>
+                    </TouchableOpacity>
+                    <View style={style.profileImgContainer}>
+                        {/*<Image*/}
+                        {/*    source={{uri: "https://media-exp1.licdn.com/dms/image/C4D03AQFqa0RIuMgq1w/profile-displayphoto-shrink_200_200/0?e=1602115200&v=beta&t=E_l9o9mqF0mPm6DxwFicEeUA9c4k0z4qK2ijsJvSBRk"}}*/}
+                        {/*    style={style.profileImg}/>*/}
+                        <View style={style.profileImg}>
+                            <Icon name={'Animation_Profile'}/>
                         </View>
+                        <Text style={style.userName}>
+                            {userDisplayName === null ? "---" : userDisplayName}
+                        </Text>
                     </View>
-                </View>
-            </View>
+                    <Button type={'quaternary'} label={'Login'} loading={false} action={onLogin} style={style.loginButt}/>
+                </>
+            </Pages_ScanQR>
             <Loader visible={submitting}/>
             <Modal visible={isPasscodeVisible} animationType={'slide'}>
                 <CustomToast>

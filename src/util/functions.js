@@ -62,6 +62,18 @@ class Functions {
     }
 
 
+    async GetFromKeychain() {
+        const cred = await Keychain.getGenericPassword();
+        return Promise.resolve(cred);
+    }
+
+    /**
+     * Store keys and values to use in login using biometric
+     * @param username
+     * @param password
+     * @returns {Promise<unknown>}
+     * @constructor
+     */
     async EnabledBio(username, password) {
         await Keychain.setGenericPassword(username, password, {
             accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,

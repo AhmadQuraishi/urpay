@@ -15,18 +15,17 @@ type OTPComponentType = {
     message: string,
     submitting: boolean,
     onSubmit: (otp: string)=>Promise<{}>,
-    route: any,
-    navigation: any,
     animationStart: 'bottom' | 'right',
     close: ()=>void,
 }
 type State = {
     showOTPFields: boolean,
 };
+
 class OTP extends React.Component<OTPComponentType, State> {
     static defaultProps = {
-        title:'VERIFICATION CODE',
-        message:'',
+        title: 'VERIFICATION CODE',
+        message: '',
         animationStart: 'right',
         submitting: false,
     };
@@ -64,7 +63,7 @@ class OTP extends React.Component<OTPComponentType, State> {
             duration: this._animationTime,
             useNativeDriver: true
         }).start(() => {
-            this.props.navigation.goBack();
+            this.props.close();
         });
     };
 
@@ -77,13 +76,14 @@ class OTP extends React.Component<OTPComponentType, State> {
                     <View style={style.textContainer}>
                         <Text size={12} weight={'regular'} style={style.header}>{this.props.title}</Text>
                         <Text size={5} weight={'regular'}
-                            style={[style.message]}>
+                              style={[style.message]}>
                             {
                                 this.props.message
                             }
                         </Text>
                     </View>
-                    {this.state.showOTPFields && <OTPInputField onSubmit={this.props.onSubmit} count={4} ref={this.otpFieldsRef}/>}
+                    {this.state.showOTPFields &&
+                    <OTPInputField onSubmit={this.props.onSubmit} count={4} ref={this.otpFieldsRef}/>}
                 </PageContainer>
                 <Loader visible={this.props.submitting}/>
             </>

@@ -6,12 +6,13 @@ import {AppStyles} from "../../App.style";
 import Text from "../Text";
 
 export type ButtonProps = {
-    type: 'primary' | 'secondary' | 'tertiary' | 'quaternary',
+    key?: any,
+    type?: 'primary' | 'secondary' | 'tertiary' | 'quaternary',
     label: string,
     style: *,
     fontStyle?: *,
-    loading: boolean,
-    disabled: boolean,
+    loading?: boolean,
+    disabled?: boolean,
     action: () => void,
 };
 

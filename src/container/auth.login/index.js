@@ -15,7 +15,6 @@ import {Form} from "../../components/Form";
 import {Util} from "../../util";
 import FormBody from "../../components/FormBody";
 import {AppStyles} from "../../App.style";
-import type {APIResponseType, ConsumerPreLoginResType, GenerateOTPResType} from "../../api/_types";
 import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
 
 
@@ -50,7 +49,7 @@ export const Login = (props: Props): any => {
         //check if the user is registered
         try {
             //check if the user is registered in
-            const result: { body: ConsumerPreLoginResType } & APIResponseType = await API.API_Calls.Authentication.preLogin({
+            const result = await API.API_Calls.Authentication.preLogin({
                 mobile: mobile,
                 poiNum: values.id
             });
@@ -72,10 +71,11 @@ export const Login = (props: Props): any => {
 
         //send the OTP
         try {
-            const response: { body: GenerateOTPResType } & APIResponseType = await API.API_Calls.Authentication.generateOTP({
+            const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: mobile,
                 purpose: 'Testing'
             });
+
 
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));

@@ -3,8 +3,15 @@ export const en = {
         mobile: 'Mobile',
         id: 'ID',
         cancel: 'Cancel',
+        enableBiometric: 'Enable Biometrics\n(Face ID / Fingerprint)',
+        allowNotifications: 'Allow Push Notifications',
+        scanQRCode: 'Scan QR Code',
+        enable: 'Enable',
         messages: {
-            1: 'Please enter'
+            1: 'Please enter',
+            2: 'Set your biometrics for easier future login',
+            3: 'We are not able to read your credentials from keychain',
+            4: 'To know about your transactions\nand latest offers'
         }
     },
     authentication: {
@@ -20,6 +27,7 @@ export const en = {
         option: 'Option',
         verifyNow: 'Verify Now',
         no: 'No',
+        absherVerification: 'Absher Verification',
         messages: {
             1: 'You don\'t have an account?',
             2: 'User is not registered',

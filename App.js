@@ -40,10 +40,10 @@ class App extends React.Component<{}, StatesTypes> {
             return request
         })
 
-        // axios.interceptors.response.use(response => {
-        //     console.log('Response:', response)
-        //     return response
-        // })
+        axios.interceptors.response.use(response => {
+            console.log('Response:', response)
+            return response
+        })
 
     }
 

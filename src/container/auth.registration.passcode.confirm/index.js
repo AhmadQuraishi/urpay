@@ -11,6 +11,7 @@ import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginSt
 import SetUserDetails from "../../redux/redux.actions/setUserDetails";
 import AsyncStorage from "@react-native-community/async-storage";
 import {Util} from "../../util";
+import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
 
 
 type Props = {};
@@ -28,6 +29,7 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                     return;
                 }
 
+                //call consumer on boarding to create the user
                 const response: { body: ConsumerOnBoardingResType } & APIResponseType = await API.API_Calls.Authentication.consumerOnBoarding({
                     OTPRefrence: reduxState.LoginProcessStatues.otpRef,
                     passCode: reduxState.LoginProcessStatues.passcode,
@@ -35,13 +37,14 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                     poiNum: reduxState.LoginProcessStatues.poiNumber
                 })
 
-                setSubmitting(false);
 
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+                    //stop loader
+                    setSubmitting(false);
                     return;
                 } else {
-                    console.log('xxxx', response.body);
+                    //set user details in redux state
                     dispatch(SetUserDetails({
                         consumerId: response.body.consumerId,
                         wallets: [{
@@ -50,6 +53,15 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                             type: Util.Constants.WALLET_TYPES_CONSUMER
                         }]
                     }));
+
+                    //store security key , device token & set IsDeviceLoggedIn as true in async storage
+                    await Promise.all([
+                        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SECURITY_TOKEN, response.body.securityToken),
+                        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN, response.body.deviceToken),
+                        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.IS_LOGGED_IN, "true")
+                    ]);
+                    //set device id in login process state to be used in biometric linking
+                    dispatch(SetLoginProcessDataAction({deviceId: response.body.deviceToken}));
                     props.navigation.navigate('Registration_SelectVerificationType');
                 }
                 resolve();

@@ -1,0 +1,49 @@
+// @flow
+import * as React from 'react';
+import {View} from 'react-native';
+import style from './style';
+// import style from "../../container/dashboard/cameraStyle";
+import {RNCamera} from "react-native-camera";
+import Icon from "../Icons";
+import Text from "../Text";
+import {Util} from "../../util";
+import {useTranslation} from "react-i18next";
+
+type Props = {
+    scannedQRCode: (code: string)=>void,
+};
+export const Pages_ScanQR = (props: Props) => {
+    const {t} = useTranslation();
+
+    //todo scan QR code
+    const onScan = React.useCallback((code) => {
+        props.scannedQRCode(code);
+    }, []);
+    return (
+        <View style={style.mainContainer}>
+            <RNCamera captureAudio={false} style={{width: '100%', height: '100%'}}/>
+            <View style={style.overlay}/>
+            <Icon name={'Scanning'} width={300} height={300} fill={'rgba(255,255,255,0.5)'}
+                  style={{position: 'absolute'}}/>
+            <View style={style.centerIcon}>
+                <View style={{width: 30, height: 30}}>
+                    <Icon name={'ScanQR'} fill={'#fff'}/>
+                </View>
+                <Text size={4} weight={'light'} style={style.scanText}>{t('general.scanQRCode')}</Text>
+            </View>
+
+            <View style={style.footerContainer}>
+                <View style={style.footerBarcodeSection}>
+                    <Icon name={'MyQR'} width={30} height={30} fill={'#fff'} style={style.showQRCodeIcon}/>
+                    <View style={{alignItems: 'center'}}>
+                        <Icon name={'ArrowUp'} width={15} height={15} fill={'#fff'}/>
+                        <Text size={3} weight={'light'} style={style.showQRCodeLabel}>Show My QR Code</Text>
+                    </View>
+                </View>
+            </View>
+            {
+                props.children
+            }
+        </View>
+    );
+};

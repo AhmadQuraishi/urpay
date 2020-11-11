@@ -1,0 +1,176 @@
+// @flow
+
+
+import type {APIResponseType, WalletTypes} from "../util/types";
+
+
+//======================== Class Interface ==============================
+
+export interface AuthenticationInterface {
+    login(req: LoginReqType): Promise<{ body: LoginResType } & APIResponseType>,
+
+    consumerOnBoarding(req: ConsumerOnBoardingReqType): Promise<{ body: ConsumerOnBoardingResType } & APIResponseType>,
+
+    preLogin(req: ConsumerPreLoginReqType): Promise<{ body: ConsumerPreLoginResType } & APIResponseType>,
+
+    initiateAbsherConsumerVerification(req: InitiateAbsherConsumerVerificationReqType): Promise<{ body: InitiateAbsherConsumerVerificationResType } & APIResponseType>,
+
+    confirmAbsherConsumerVerification(req: ConfirmAbsherConsumerVerificationReqType): Promise<{ body: ConfirmAbsherConsumerVerificationResType } & APIResponseType>,
+
+    initiateARBConsumerVerification(req: InitiateARBConsumerVerificationReqType): Promise<{ body: InitiateARBConsumerVerificationResType } & APIResponseType>,
+
+    confirmARBConsumerVerification(req: ConfirmARBConsumerVerificationReqType): Promise<{ body: ConfirmARBConsumerVerificationResType } & APIResponseType>,
+
+    executeYakeenConsumerVerification(req: ExecuteYakeenConsumerVerificationReqType): Promise<{ body: ExecuteYakeenConsumerVerificationResType } & APIResponseType>,
+
+    updateKYC(req: UpdateKYCReqType): Promise<{ body: UpdateKYCResType & APIResponseType }>,
+
+    generateOTP(req: GenerateOTPReqType): Promise<{ body: GenerateOTPResType } & APIResponseType>,
+
+    resendOTP(req: ResendOTPReqType): Promise<{ body: ResendOTPResType } & APIResponseType>,
+
+    validateOTP(req: ValidateOTPReqType): Promise<{ body: ValidateOTPResType } & APIResponseType>,
+};
+
+
+//========================================================================
+export type LoginReqType = {
+    poiNum: string,
+    mobileNumber: string,
+    otpToken: string,
+    passCode: string
+};
+
+export type LoginResType = {
+    userId: string,
+    consumerId: string,
+    consumerName: string,
+    consumerStatus: string,
+    mobileNumber: string,
+    wallets: Array<{ id: string, type: WalletTypes, tier: string }>,
+    kycStatus: string,
+    kycDate: string,
+    idValidationStatus: string,
+    idExpiryStatus: string,
+    securityToken: string,
+    deviceToken: string,
+}
+
+export type GenerateOTPReqType = {
+    mobileNumber: string,
+    params?: Array<string>,
+    purpose?: string,
+}
+
+export type GenerateOTPResType = {
+    OTPReference: string
+}
+
+export type ResendOTPReqType = {
+    mobileNumber: string,
+    otpRef: string,
+    params: Array<string>,
+    purpose: string,
+}
+
+export type ResendOTPResType = {
+    OTPReference: string
+}
+
+
+export type ValidateOTPReqType = {
+    mobileNumber: string,
+    otp: number,
+    otpRef: number,
+    params?: Array<string>,
+    purpose: string,
+}
+
+export type ValidateOTPResType = {}
+
+export type ConsumerPreLoginReqType = {
+    mobile: string,
+    poiNum: string
+}
+
+export type ConsumerPreLoginResType = {
+    isRegistered: boolean
+}
+
+
+export type ConsumerOnBoardingReqType = {
+    poiNum: string,
+    mobileNumber: string,
+    passCode: string,
+    OTPRefrence: string
+}
+
+export type ConsumerOnBoardingResType = {
+    consumerId: string,
+    walletNum: string,
+    walletTier: string,
+    deviceToken: string,
+    securityToken: string
+}
+
+export type InitiateAbsherConsumerVerificationReqType = {
+    consumerId: string,
+}
+
+export type InitiateAbsherConsumerVerificationResType = {
+    otpReference: string,
+    otpEcho: string
+}
+
+export type ConfirmAbsherConsumerVerificationReqType = {
+    consumerId: string,
+    otpReference: string,
+    otpEcho: string,
+    otpValue: string
+}
+//todo check the expected status with BE
+export type ConfirmAbsherConsumerVerificationResType = {
+    status: string
+}
+
+export type InitiateARBConsumerVerificationReqType = {
+    consumerId: string,
+}
+export type InitiateARBConsumerVerificationResType = {
+    otpReference: string,
+    otpEcho: string
+}
+
+export type ConfirmARBConsumerVerificationReqType = {
+    consumerId: string,
+    otpReference: string,
+    otpEcho: string,
+    otpValue: string
+}
+
+export type ConfirmARBConsumerVerificationResType = {
+    status: string,
+}
+
+export type ExecuteYakeenConsumerVerificationReqType = {
+    consumerId: string,
+    dateOfBirth: string
+}
+
+
+export type ExecuteYakeenConsumerVerificationResType = {
+    status: string,
+}
+
+export type UpdateKYCReqType = {
+    consumerId: string,
+    email: string,
+    incomeMinAmt: number,
+    incomeMaxAmt: number,
+    currency: string,
+    jobDescription: string
+}
+
+export type UpdateKYCResType = {
+    consumerStatus: string
+}

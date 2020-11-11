@@ -1,16 +1,16 @@
 // @flow
 import AuthenticationMapping from "./authentication.mapping";
 import type {
-    APIHeaderType, APIResponseType,
     ConfirmAbsherConsumerVerificationReqType,
     ConfirmARBConsumerVerificationReqType,
     ConsumerOnBoardingReqType, ConsumerPreLoginReqType, ConsumerPreLoginResType,
     ExecuteYakeenConsumerVerificationReqType, GenerateOTPReqType,
     InitiateAbsherConsumerVerificationReqType,
     InitiateARBConsumerVerificationReqType,
-    LoginReqType, ResendOTPReqType,
+    LoginReqType, LoginResType, ResendOTPReqType,
     UpdateKYCReqType, ValidateOTPReqType
-} from "./_types";
+} from "./authentication.types";
+import type {APIHeaderType} from "../util/types";
 
 
 class Authentication extends AuthenticationMapping {
@@ -45,6 +45,7 @@ class Authentication extends AuthenticationMapping {
 
         try {
             const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            console.log('LOGGG: ', response);
             return Promise.resolve(this.consumerOnBoardingRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -52,7 +53,7 @@ class Authentication extends AuthenticationMapping {
 
     }
 
-    async preLogin(req: ConsumerPreLoginReqType): Promise<any> {
+    async preLogin(req: ConsumerPreLoginReqType): any {
         const FUNCTION_URL = 'consumers/pre-login';
 
         const requestData = this.consumerPreLoginReq(req);

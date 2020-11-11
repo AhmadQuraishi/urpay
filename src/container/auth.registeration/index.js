@@ -37,6 +37,10 @@ export const Registration = (props: Props) => {
     }, []);
 
 
+    /**
+     * handle form submit
+     * @type {function(*, *): Promise<undefined>}
+     */
     const onSubmit = React.useCallback(async (values, actions) => {
         //get mobile number and concatenate with '05';
         const mobile = Util.Constants.COUNTRY_CODE + values.mobile;

@@ -5,7 +5,8 @@ import uuid from 'react-native-uuid';
 import {WalletManage} from "./walletMng";
 import Authentication from "./authentication";
 import _APIErrorCodes from "./_APIErrorCodes";
-import type {APIHeaderType} from "./_types";
+import type {IndexInterface} from "./index.types";
+import type {APIHeaderType, APIResponseHeaderType} from "../util/types";
 
 
 class API extends _APIErrorCodes {
@@ -37,6 +38,25 @@ class API extends _APIErrorCodes {
             "X-OTP-Token": data.otpToken
         });
     };
+
+    /**
+     * used to extract values from the response header. so we can pass it back to the body
+     * @param header
+     * @returns {{}|{securityToken: *, otpToken: *, forceUpdate: *, sessionId: *, deviceToken: *}}
+     */
+    getValuesFromHeader(header: any): APIResponseHeaderType {
+        if (header) {
+            return ({
+                deviceToken: header['X-Device-Token'.toLowerCase()],
+                forceUpdate: header['X-App-Enforce-Update'.toLowerCase()] === 'Y',
+                otpToken: header['X-OTP-Token'.toLowerCase()],
+                securityToken: header['X-Security-Token'.toLowerCase()],
+                sessionId: header['X-Session-Id'.toLowerCase()]
+            })
+        } else {
+            return ({})
+        }
+    }
 
 
     async callAPI(type: 'post' | 'put' | 'get', apiURL: string, body: any = {}, header: APIHeaderType = {}, params: any = {}, config: any = {}) {
@@ -72,6 +92,7 @@ class API extends _APIErrorCodes {
         }
         return new Promise<{}>((resolve, reject) => {
             request.then((response) => {
+                response.data.http_header = this.getValuesFromHeader(response.headers);
                 resolve(response.data);
             }, (e) => {
                 reject(this.getErrorCodeFromCatch(e));
@@ -85,4 +106,5 @@ class API extends _APIErrorCodes {
     }
 }
 
-module.exports = new API();
+const AP: IndexInterface = new API();
+module.exports = AP

@@ -11,6 +11,16 @@ class Constants {
     WALLET_TYPES_CONSUMER = 'C';
     WALLET_TYPES_MERCHANT = 'M';
 
+    ASYNC_STORAGE_KEYS = {
+        SECURITY_TOKEN: 'securityToken',
+        DEVICE_TOKEN: 'deviceToken',
+        IS_LOGGED_IN: "isLoggedIn",
+        NAME: 'name',
+        IMG: 'img',
+        BIO: 'bio',
+        IS_FIRST_TIME_OPEN: 'isFirstTimeOpen'
+    }
+
     constructor(): * {
     }
 }

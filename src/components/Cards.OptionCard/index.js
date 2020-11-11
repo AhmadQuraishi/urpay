@@ -9,14 +9,14 @@ import Icon from "../Icons";
 import {bool} from "yup";
 
 export type OptionCardProps = {
-    onPress: ()=>void,
+    onPress?: ()=>void,
     icon?: { name: string, color: string, label: string, labelColor: string },
-    bgColor: Array<string, string>,
-    subTitle: { text: string, color: string },
-    header: { text: string, color: string },
-    subHeader: { text: string, color: string },
-    primaryAction: { label: string, action: ()=>void, type: string, isDisabled: boolean },
-    secondaryAction: { label: string, action: ()=>void, style: string, isDisabled: boolean, },
+    bgColor?: Array<string, string>,
+    subTitle: { text: string, color?: string },
+    header: { text: string, color?: string },
+    subHeader: { text: string, color?: string },
+    primaryAction: { label: string, action: ()=>void, type?: string, isDisabled?: boolean },
+    secondaryAction: { label: string, action: ()=>void, style?: string, isDisabled?: boolean, },
     style?: *,
 };
 export const Cards_OptionCard = (props: OptionCardProps) => {

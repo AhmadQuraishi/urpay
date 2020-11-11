@@ -4,17 +4,21 @@ import {View} from 'react-native';
 import Passcode from "../../components/Passcode";
 import {useTranslation} from "react-i18next";
 import {useDispatch, useSelector} from "react-redux";
-import type {APIResponseType, LoginResType} from "../../api/_types";
 import API from "../../api";
 import {SetToast} from "../../redux/redux.actions/setToast";
 import SetUserDetails from "../../redux/redux.actions/setUserDetails";
 import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
-import AsyncStorage from "@react-native-community/async-storage";
 import type {ReducerTypes} from "../../redux/redux.reducers";
 import {Loader} from "../../components/Loader";
+import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
+import AsyncStorage from "@react-native-community/async-storage";
+import {Util} from "../../util";
 
 
-type Props = {};
+type Props = {
+    navigation: any,
+    route: any,
+};
 export const Login_Passcode = (props: Props) => {
     const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
@@ -25,7 +29,8 @@ export const Login_Passcode = (props: Props) => {
         return new Promise(async (resolve, reject) => {
             try {
                 setSubmitting(true);
-                const response: { body: LoginResType } & APIResponseType = await API.API_Calls.Authentication.login({
+
+                const resp = await API.API_Calls.Authentication.login({
                     otpToken: reduxState.LoginProcessStatues.otpRef,
                     mobileNumber: reduxState.LoginProcessStatues.mobile,
                     passCode: passcode,
@@ -33,34 +38,36 @@ export const Login_Passcode = (props: Props) => {
                 })
                 setSubmitting(false);
 
-                if (response.withError === true) {
-                    dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+                if (resp.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(resp.errorCode), "danger"));
                     return;
                 } else {
                     dispatch(SetUserDetails({
-                        consumerId: response.body.consumerId,
-                        consumerName: response.body.consumerName,
-                        consumerStatus: response.body.consumerStatus,
-                        IdExpiryStatus: response.body.idExpiryStatus,
-                        IdValidationStatus: response.body.idValidationStatus,
-                        kycDate: response.body.kycDate,
-                        kycStatus: response.body.kycStatus,
-                        mobile: response.body.mobileNumber,
-                        userId: response.body.userId,
-                        wallets: response.body.wallets.map(wallet => ({
-                            id: wallet.walletNumber,
-                            type: wallet.walletType,
-                            tier: wallet.walletTier
+                        consumerId: resp.body.consumerId,
+                        consumerName: resp.body.consumerName,
+                        consumerStatus: resp.body.consumerStatus,
+                        IdExpiryStatus: resp.body.idExpiryStatus,
+                        IdValidationStatus: resp.body.idValidationStatus,
+                        kycDate: resp.body.kycDate,
+                        kycStatus: resp.body.kycStatus,
+                        mobile: resp.body.mobileNumber,
+                        userId: resp.body.userId,
+                        wallets: resp.body.wallets.map(wallet => ({
+                            id: wallet.id,
+                            type: wallet.type,
+                            tier: wallet.tier
                         }))
                     }));
-                    //this will let us login to the dashboard
-                    dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
-                    //todo check what we have to store after login
-                    // await Promise.all([
-                    //     AsyncStorage.setItem('mobile', response.body.mobileNumber),
-                    //     AsyncStorage.setItem('name', response.body.consumerName),
-                    //     AsyncStorage.setItem('img', img),
-                    // ])
+                    dispatch(SetLoginProcessDataAction({deviceId: resp.body.deviceToken, passcode: passcode}))
+
+                    //store security key , device token & set IsDeviceLoggedIn as true in async storage
+                    await Promise.all([
+                        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SECURITY_TOKEN, resp.body.securityToken),
+                        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN, resp.body.deviceToken),
+                        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.IS_LOGGED_IN, "true")
+                    ]);
+                    //navigate to
+                    props.navigation.navigate('Auth_EnableBio');
                 }
                 resolve();
             } catch (e) {

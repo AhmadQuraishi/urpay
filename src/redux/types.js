@@ -4,11 +4,14 @@ import {LOGIN_STATUS} from "./redux.actions/setLoginStatus";
 import type {WalletTypes} from "../util/types";
 
 export type LoginProcessDataType = {
-    mobile: string,
-    poiNumber: string,
-    otp: string,
-    otpRef: string,
-    passcode: string,
+    mobile?: string,
+    poiNumber?: string,
+    otp?: string,
+    otpRef?: string,
+    passcode?: string,
+    absherOTPEcho?: string,
+    absherOTPRef?: string,
+    deviceId: string,
 }
 
 
@@ -24,10 +27,9 @@ export type UserDetailsType = {
     consumerName: string,
     consumerStatus: string,
     mobile: string,
-    wallets: Array<{ id: string, type: WalletTypes, tier: string }>
+    wallets: Array<{ id: string, type: WalletTypes, tier: string }>,
     kycStatus: string,
     kycDate: string,
     IdValidationStatus: string,
-    IdExpiryStatus: string
-
+    IdExpiryStatus: string,
 }

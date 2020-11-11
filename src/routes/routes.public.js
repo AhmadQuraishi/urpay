@@ -4,7 +4,6 @@ import {createStackNavigator} from "@react-navigation/stack";
 import {Tour} from "../container/tour";
 import {Registration} from "../container/auth.registeration";
 import {Login_OTP} from "../container/auth.login.otp";
-import {EnableBiometrics} from "../container/enableBiometrics";
 import {EnableNotifications} from "../container/enableNotifications";
 import {Login_WithCamera} from "../container/auth.login.withCamera";
 import {Login} from "../container/auth.login";
@@ -14,6 +13,9 @@ import {Topup_CardManagement} from "../container/topup.cardManagement";
 import {Registration_OTP} from "../container/auth.registration.otp";
 import {Registration_Passcode} from "../container/auth.registration.passcode";
 import {Registration_ConfirmPasscode} from "../container/auth.registration.passcode.confirm";
+import {Registration_AbsherVerification_OTP} from "../container/auth.registration.absherVerification.otp";
+import {EnableBiometrics, Auth_EnableBiometrics} from "../container/auth.enableBiometrics";
+import {Auth_EnableNotifications} from "../container/auth.enableNotifications";
 
 
 const StackNavigation = createStackNavigator();
@@ -71,12 +73,17 @@ const PublicRoutes = [
         visible: false
     },
     {
-        name: 'EnableBio',
-        component: EnableBiometrics
+        name: 'Registration_AbsherVerification_OTP',
+        component: Registration_AbsherVerification_OTP,
+        visible: false
     },
     {
-        name: 'EnableNotification',
-        component: EnableNotifications
+        name: 'Auth_EnableBio',
+        component: Auth_EnableBiometrics
+    },
+    {
+        name: 'Auth_EnableNotification',
+        component: Auth_EnableNotifications
     },
     {
         name: 'LoginWithCamera',

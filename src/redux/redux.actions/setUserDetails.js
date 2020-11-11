@@ -13,9 +13,6 @@ export const SET_USER_DETAILS = 'set-user-details'
  */
 function SetUserDetails(userDetails: UserDetailsType): { type: string, payload: any } {
     const newUserDetails = {...userDetails};
-    if (newUserDetails.id) {
-        newUserDetails.idType = Util.Functions.GetIDType(userDetails.id);
-    }
     return ({type: SET_USER_DETAILS, payload: newUserDetails});
 }
 

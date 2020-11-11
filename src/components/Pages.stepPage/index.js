@@ -13,7 +13,7 @@ import {AppStyles} from "../../App.style";
 type Props = {
     icon: string,
     withSkip: boolean,
-    skipText: string,
+    skipText?: string,
     close: ()=>void,
     title: string,
     description: string,
@@ -28,7 +28,7 @@ export const Pages_StepPage = (props: Props) => {
             <View style={style.mainContainer}>
                 <ScrollView alwaysBounceVertical={false} contentContainerStyle={{alignItems: 'center'}}>
                     <View style={style.animationContainer}>
-                        <Icon name={'Animation_Fingerprint'} fill={AppStyles.primary_color_2}/>
+                        <Icon name={props.icon} fill={AppStyles.primary_color_2}/>
                     </View>
                     <View style={{width: '80%', alignItems: 'center'}}>
                         <Text size={9} weight={'bold'} style={style.bigText}>

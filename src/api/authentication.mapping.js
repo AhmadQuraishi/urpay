@@ -1,17 +1,25 @@
 import {Util} from "../util";
 import type {
-    APIResponseStructureType, APIResponseType,
     ConfirmAbsherConsumerVerificationReqType,
     ConsumerOnBoardingReqType,
-    ConsumerOnBoardingResType, ConsumerPreLoginReqType, ConsumerPreLoginResType,
+    ConsumerOnBoardingResType,
+    ConsumerPreLoginReqType,
+    ConsumerPreLoginResType,
     ExecuteYakeenConsumerVerificationReqType,
-    ExecuteYakeenConsumerVerificationResType, GenerateOTPReqType, GenerateOTPResType,
+    ExecuteYakeenConsumerVerificationResType,
+    GenerateOTPReqType,
+    GenerateOTPResType,
     InitiateAbsherConsumerVerificationResType,
     InitiateARBConsumerVerificationResType,
     LoginReqType,
-    LoginResType, ResendOTPReqType, ResendOTPResType, UpdateKYCReqType, ValidateOTPReqType, ValidateOTPResType
-} from "./_types";
-import Authentication from "./authentication";
+    LoginResType,
+    ResendOTPReqType,
+    ResendOTPResType,
+    UpdateKYCReqType,
+    ValidateOTPReqType,
+    ValidateOTPResType
+} from "./authentication.types";
+import type {APIResponseHeaderType, APIResponseStructureType, APIResponseType} from "../util/types";
 
 class AuthenticationMapping {
     validate: (res: APIResponseStructureType)=>*;
@@ -31,9 +39,10 @@ class AuthenticationMapping {
         })
     }
 
-    loginMappingRes(res): APIResponseType & { body: LoginResType } {
+    loginMappingRes(res: APIResponseStructureType): APIResponseType & { body: LoginResType } {
         const body = res.body;
         const header = res.header;
+        const httpHeader = res.http_header;
 
         const validate = this.validate(header);
 
@@ -43,7 +52,8 @@ class AuthenticationMapping {
                 errorCode: validate,
                 body: null
             })
-        }1
+        }
+        1
 
         return ({
             withError: false,
@@ -61,9 +71,10 @@ class AuthenticationMapping {
                 ),
                 kycStatus: body.kycStatus === 'Valid',
                 kycDate: body.kycDate,
-                idValidationStatus: body.IdValidationStatus ,
+                idValidationStatus: body.IdValidationStatus,
                 idExpiryStatus: body.IdExpiryStatus,
-
+                deviceToken: httpHeader.deviceToken,
+                securityToken: httpHeader.securityToken
             }
         })
 
@@ -80,10 +91,10 @@ class AuthenticationMapping {
         })
     }
 
-    consumerPreLoginRes(res): APIResponseType & { body: ConsumerPreLoginResType } {
+    consumerPreLoginRes(res: APIResponseStructureType): APIResponseType & { body: ConsumerPreLoginResType } {
         const body = res.body;
         const header = res.header;
-
+        console.log(body, header);
         const validate = this.validate(header);
 
         if (validate !== null) {
@@ -117,10 +128,10 @@ class AuthenticationMapping {
     }
 
     //todo check with BE what are the expected walletTiers
-    consumerOnBoardingRes(res): APIResponseType & { body: ConsumerOnBoardingResType } {
+    consumerOnBoardingRes(res: APIResponseStructureType): APIResponseType & { body: ConsumerOnBoardingResType } {
         const body = res.body;
         const header = res.header;
-
+        const httpHeader = res.http_header;
         const validate = this.validate(header);
 
         if (validate !== null) {
@@ -136,13 +147,14 @@ class AuthenticationMapping {
             body: {
                 consumerId: body.consumerId,
                 walletNum: body.walletNumber,
-                walletTier: body.walletTier
-
+                walletTier: body.walletTier,
+                deviceToken: httpHeader.deviceToken,
+                securityToken: httpHeader.securityToken
             }
         })
     }
 
-    initiateAbsherConsumerVerificationRes(res): APIResponseType & { body: InitiateAbsherConsumerVerificationResType } {
+    initiateAbsherConsumerVerificationRes(res: APIResponseStructureType): APIResponseType & { body: InitiateAbsherConsumerVerificationResType } {
         const body = res.body;
         const header = res.header;
 
@@ -180,7 +192,7 @@ class AuthenticationMapping {
         return ({})
     }
 
-    initiateARBConsumerVerificationRes(res): APIResponseType & { body: InitiateARBConsumerVerificationResType } {
+    initiateARBConsumerVerificationRes(res: APIResponseStructureType): APIResponseType & { body: InitiateARBConsumerVerificationResType } {
         const body = res.body;
         const header = res.header;
 
@@ -267,7 +279,7 @@ class AuthenticationMapping {
     }
 
     //todo what are the expected statuses - check with BE
-    executeYakeenConsumerVerificationRes(res): APIResponseType & { body: ExecuteYakeenConsumerVerificationResType } {
+    executeYakeenConsumerVerificationRes(res: APIResponseStructureType): APIResponseType & { body: ExecuteYakeenConsumerVerificationResType } {
         const body = res.body;
         const header = res.header;
 
@@ -301,7 +313,7 @@ class AuthenticationMapping {
         })
     }
 
-    updateKYCRes(res): APIResponseType & { body: string } {
+    updateKYCRes(res: APIResponseStructureType): APIResponseType & { body: string } {
         const body = res.body;
         const header = res.header;
 
@@ -335,7 +347,7 @@ class AuthenticationMapping {
         })
     }
 
-    generateOTPRes(res): APIResponseType & { body: GenerateOTPResType } {
+    generateOTPRes(res: APIResponseStructureType): APIResponseType & { body: GenerateOTPResType } {
         const body = res.body;
         const header = res.header;
 
@@ -373,7 +385,7 @@ class AuthenticationMapping {
         })
     }
 
-    resendOTPRes(res): APIResponseType & { body: ResendOTPResType } {
+    resendOTPRes(res: APIResponseStructureType): APIResponseType & { body: ResendOTPResType } {
         const body = res.body;
         const header = res.header;
 
@@ -411,7 +423,7 @@ class AuthenticationMapping {
         })
     }
 
-    validateOTPRes(res): APIResponseType & { body: ValidateOTPResType } {
+    validateOTPRes(res: APIResponseStructureType): APIResponseType & { body: ValidateOTPResType } {
         const body = res.body;
         const header = res.header;
 

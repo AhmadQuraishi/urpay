@@ -7,14 +7,15 @@ import API from '../../api';
 import OTP from "../../components/OTP";
 import {Loader} from "../../components/Loader";
 import {SetToast} from "../../redux/redux.actions/setToast";
-import {Reducer} from "redux";
 import type {ReducerTypes} from "../../redux/redux.reducers";
-import {Login} from "../auth.login";
 import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
 
 
-type Props = {};
-export const Login_OTP = (props: Props) => {
+type Props = {
+    navigation: any,
+    route: any,
+};
+export const Login_OTP = (props: Props): any => {
     const {t} = useTranslation();
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
@@ -23,7 +24,7 @@ export const Login_OTP = (props: Props) => {
     const [submitting, setSubmitting] = React.useState(false);
 
 
-    const onSubmit = React.useCallback((OTP) => {
+    const onSubmit = React.useCallback((OTP:string) => {
         return new Promise(async (resolve, reject) => {
             try {
                 setSubmitting(true);

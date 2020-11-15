@@ -26,29 +26,32 @@ type Props = {
     placeholder?: string,
     options: Array<{ label: string, value: string }>,
     styleType: number,
-    style: any,
+    style?: any,
+    inputFieldStyle?: any,
+    inputFieldFontStyle?: any,
     disabled: boolean,
     selectedValue: string,
     onValueChange: (value: string)=>void,
     validationText?: string,
     onCancel: ()=>void,
 };
+
 export const SelectInput = (props: Props) => {
     const [showPicker, setShowPicker] = React.useState(false);
     const {t} = useTranslation();
 
-    const close = React.useCallback(() => {
+    const close = () => {
         setShowPicker(false);
         if (props.onCancel) {
             props.onCancel();
         }
-    }, []);
+    };
 
     const openPicker = () => {
         if (isFieldEditable() === false) {
             return;
         }
-        if (Platform.OS === 'ios') {
+        if (Platform.OS === 'ios' && props.form) {
             //set first option once we open the picker.
             props.form.setFieldValue(props.field.name, props.options[0].value);
         }
@@ -109,7 +112,7 @@ export const SelectInput = (props: Props) => {
         if (props.form) {
             return props.form.isSubmitting === false;
         } else {
-            return props.disabled;
+            return props.disabled === false;
         }
     };
 
@@ -152,9 +155,12 @@ export const SelectInput = (props: Props) => {
     const getSelectedValue = (key) => {
         if (key) {
             const obj = _.find(props.options, {value: key});
-            return obj.label;
+            if (obj) {
+                return obj.label;
+            }
         } else {
-            return <Text style={[SharedStyles.selectInputField,{color:AppStyles.base_color_7}]}>{props.placeholder}</Text>
+            return <Text
+                style={[SharedStyles.selectInputField, props.inputFieldFontStyle, {color: AppStyles.base_color_7}]}>{props.placeholder}</Text>
         }
     }
 
@@ -163,12 +169,15 @@ export const SelectInput = (props: Props) => {
             <View style={[props.style]}>
                 <TouchableWithoutFeedback onPress={openPicker}>
                     <View>
-                        <Text size={5} weight={'regular'} style={[SharedStyles.label,getLabelStyleFromType()]}>
-                            {props.label || 'Select'}
-                        </Text>
-                        <View style={InputStyle()}>
-                            <Text style={SharedStyles.selectInputField}>
-                                {props.field ? getSelectedValue(props.field.value) : getSelectedValue(props.value)}
+                        {
+                            props.label &&
+                            <Text size={5} weight={'regular'} style={[SharedStyles.label, getLabelStyleFromType()]}>
+                                {props.label || 'Select'}
+                            </Text>
+                        }
+                        <View style={[...InputStyle(), props.inputFieldStyle]}>
+                            <Text style={[SharedStyles.selectInputField, props.inputFieldFontStyle]}>
+                                {props.field ? getSelectedValue(props.field.value) : getSelectedValue(props.selectedValue)}
                             </Text>
                         </View>
                     </View>
@@ -201,11 +210,14 @@ export const SelectInput = (props: Props) => {
             <View style={[props.style]}>
                 <TouchableWithoutFeedback onPress={openPicker}>
                     <View style={style.inputContainer}>
-                        <Text size={5} weight={'regular'} style={[SharedStyles.label,getLabelStyleFromType()]}>
-                            {props.label || 'Select'}
-                        </Text>
-                        <View style={InputStyle()}>
-                            <Text style={SharedStyles.selectInputField}>
+                        {
+                            props.label &&
+                            <Text size={5} weight={'regular'} style={[SharedStyles.label, getLabelStyleFromType()]}>
+                                {props.label || 'Select'}
+                            </Text>
+                        }
+                        <View style={[...InputStyle(), props.inputFieldStyle]}>
+                            <Text style={[SharedStyles.selectInputField, props.inputFieldFontStyle]}>
                                 {props.field ? props.field.value : props.value}
                             </Text>
                         </View>

@@ -41,7 +41,7 @@ const style = StyleSheet.create({
         shadowRadius: 5,
         elevation: 1
     },
-    quaternaryContainer:{
+    quaternaryContainer: {
         borderColor: '#fff',
         borderWidth: 1,
         backgroundColor: 'transparent',
@@ -50,6 +50,9 @@ const style = StyleSheet.create({
         shadowOpacity: 0,
         shadowRadius: 5,
         elevation: 1
+    },
+    disabled: {
+        opacity: AppStyles.disabled_opacity
     }
 
 });

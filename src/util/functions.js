@@ -161,6 +161,49 @@ class Functions {
         });
     };
 
+    /**
+     * convert gregorian year to hijri year
+     * @param gregorianYear
+     * @returns {number}
+     */
+    GetHijriYearFromGregorian(gregorianYear) {
+        return Math.round((gregorianYear - 622) * (33 / 32));
+    }
+
+    /**
+     * Get months list
+     */
+    GetMothsList() {
+        return (new Array(12).fill(0).map((x, index) => {
+            return ({label: ('0' + (index + 1)).slice(-2), value: index + 1})
+        }))
+    }
+
+    /**
+     * Get list of year.
+     * @param type
+     * @param length
+     * @returns {Array<{label, value}>}
+     */
+    GetYearsList(type: 'gregorian' | 'hijri' = 'gregorian', length: number = 100): Array<{ label: string, value: number }> {
+        //get current gregorian date
+        const gregorian = parseInt((new Date()).getFullYear());
+
+        if (type === 'hijri') {
+            //convert gregorian to hijri
+            const currentYear = this.GetHijriYearFromGregorian(gregorian);
+            return new Array(length).fill(0).map((x, index) => ({
+                label: (currentYear - index).toString(),
+                value: currentYear - index
+            }))
+        } else {
+            return new Array(length).fill(0).map((x, index) => ({
+                label: (gregorian - index).toString(),
+                value: gregorian - index
+            }))
+        }
+    }
+
 
     Alert(header: string, message: string, id: string | number, successButtText: string, failureButtText: string, action: (id: any, isSuccess: boolean) => void) {
         ReactAlert.alert(header, message, [

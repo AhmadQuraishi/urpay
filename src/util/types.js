@@ -25,6 +25,12 @@ export interface FunctionsInterface {
 
     HashPassword(password: string): Promise<string>,
 
+    GetHijriYearFromGregorian(gregorianDate: number | string): number,
+
+    GetMothsList(): Array<{ label: string, value: number }>,
+
+    GetYearsList(type: 'gregorian' | 'hijri', length: number): Array<{ label: string, value: number }>,
+
     Alert(header: string, message: string, id: string | number, successButtText: string, failureButtText: string, action: (id, isSuccess) => void): void
 }
 

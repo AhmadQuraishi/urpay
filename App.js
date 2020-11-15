@@ -18,6 +18,7 @@ import MainRoutes from "./src/routes";
 import {initializeLang} from "./src/i18next/i18n";
 import {ActivityIndicator} from "./src/components/ActivityIndicator";
 import {Dashboard} from "./src/container/dashboard";
+import {Pages_DateSelection} from "./src/components/Pages.DateSelection";
 
 
 const RootReducer = createStore(Reducers);

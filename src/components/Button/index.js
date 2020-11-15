@@ -47,8 +47,9 @@ const Button = (props: ButtonProps) => {
     }
 
     return (
-        <TouchableOpacity style={[style.mainContainer, setBtStyle(), props.style]}
-                          onPress={props.action} disabled={props.disabled}>
+        <TouchableOpacity
+            style={[style.mainContainer, setBtStyle(), props.disabled === true ? style.disabled : null, props.style]}
+            onPress={props.action} disabled={props.disabled}>
             {
                 props.loading ? <ActivityIndicator color={setTextColor()}/>
                     :

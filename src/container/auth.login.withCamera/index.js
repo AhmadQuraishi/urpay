@@ -21,6 +21,7 @@ import {ClearReducer} from "../../redux/redux.actions/clearRedcuers";
 import {AppHeader} from "../../components/AppHeader";
 import {Navigation_MoreNav} from "../../components/Navigation.moreNav";
 import {MoreOptions} from "./MoreOption";
+import {Pages_DateSelection} from "../../components/Pages.DateSelection";
 
 
 type Props = {};
@@ -142,10 +143,11 @@ export const Login_WithCamera = (props: Props): * => {
                 </>
             </Pages_ScanQR>
             <Loader visible={submitting}/>
-            <Modal visible={isPasscodeVisible} animationType={'slide'}>
-                <CustomToast>
-                    <Login_WithCamera_Passcode close={closePasscodeModal}/>
-                </CustomToast>
+            <Modal visible={true} animationType={'slide'}>
+                <Pages_DateSelection pageHeader={'Testing'} onClose={()=>{}}  onSubmit={()=>{}}/>
+                {/*<CustomToast>*/}
+                {/*    <Login_WithCamera_Passcode close={closePasscodeModal}/>*/}
+                {/*</CustomToast>*/}
             </Modal>
             <MoreOptions show={showMoreOptions} close={onMenuToggle}/>
         </>

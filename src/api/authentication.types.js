@@ -23,7 +23,7 @@ export interface AuthenticationInterface {
 
     executeYakeenConsumerVerification(req: ExecuteYakeenConsumerVerificationReqType): Promise<{ body: ExecuteYakeenConsumerVerificationResType } & APIResponseType>,
 
-    updateKYC(req: UpdateKYCReqType): Promise<{ body: UpdateKYCResType & APIResponseType }>,
+    updateKYC(req: UpdateKYCReqType): Promise<{ body: UpdateKYCResType }& APIResponseType>,
 
     generateOTP(req: GenerateOTPReqType): Promise<{ body: GenerateOTPResType } & APIResponseType>,
 
@@ -35,9 +35,9 @@ export interface AuthenticationInterface {
 
 //========================================================================
 export type LoginReqType = {
-    poiNum: string,
-    mobileNumber: string,
-    otpToken: string,
+    poiNum?: string,
+    mobileNumber?: string,
+    otpToken?: string,
     passCode: string
 };
 
@@ -164,11 +164,13 @@ export type ExecuteYakeenConsumerVerificationResType = {
 
 export type UpdateKYCReqType = {
     consumerId: string,
+    additionalIncomeSource:string,
+    basicIncomeSource:string,
+    employer:string,
+    incomeRange:string,
+    jobCategory:string,
     email: string,
-    incomeMinAmt: number,
-    incomeMaxAmt: number,
-    currency: string,
-    jobDescription: string
+    jobTitle: string,
 }
 
 export type UpdateKYCResType = {

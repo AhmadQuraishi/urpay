@@ -13,7 +13,7 @@ type Props = {
     animationValue: *,
     topUpPress: ()=>void,
 };
-export const Balance = (props: Props):* => {
+export const Balance = (props: Props): * => {
     const {UserDetails} = useSelector(state => state);
     const mainViewAnimation = React.useRef(
         {
@@ -58,15 +58,11 @@ export const Balance = (props: Props):* => {
             <Animated.View style={[mainViewAnimation]}>
                 <Amount amount={Util.Functions.MoneyFormat(UserDetails.balance)} amountStyle={_style.amountStyle}
                         currencyStyle={_style.amountStyle}/>
-                <Text withAnimation={true} size={5} weight={'light'} style={[_style.balanceLabel, totalBalanceLabelAnimation]}>Total Balance</Text>
+                <Text withAnimation={true} size={5} weight={'light'}
+                      style={[_style.balanceLabel, totalBalanceLabelAnimation]}>Total Balance</Text>
             </Animated.View>
-            <Animated.View style={[{
-                width: 100,
-                backgroundColor: AppStyles.header_bg_color_1,
-                alignItems: 'flex-end'
-            }, topUpButtAnimation]}>
-                <Button label={'Add Money'} type={"secondary"} action={props.topUpPress}
-                        style={_style.topUpButt}
+            <Animated.View style={[_style.topUpButtContainer, topUpButtAnimation]}>
+                <Button label={'Add Money'} type={"secondary"} action={props.topUpPress} style={_style.topUpButt}
                         fontStyle={_style.topUpButtFont}/>
             </Animated.View>
         </Animated.View>

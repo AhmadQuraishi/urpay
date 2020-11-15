@@ -13,12 +13,13 @@ type Props = {
     onPress: ()=>void,
     isFocused: boolean,
     iconName: string,
+    iconColor?: string,
     options: *,
     route: *,
 
 };
 export const MoreNav_MoreNavItem = (props: Props) => {
-    const {route, onPress, options, iconName, isFocused} = props;
+    const {route, onPress, options, iconName, isFocused, iconColor} = props;
     return (
         <TouchableOpacity key={route.name}
                           onPress={onPress}
@@ -28,7 +29,7 @@ export const MoreNav_MoreNavItem = (props: Props) => {
                     name={iconName}
                     width={25}
                     height={25}
-                    fill={isFocused ? AppStyles.base_color_10 : AppStyles.primary_color_2}
+                    fill={iconColor ? iconColor : isFocused ? AppStyles.base_color_10 : AppStyles.primary_color_2}
                 />
                 <Text size={5}
                       style={{marginLeft: 15, color: isFocused ? AppStyles.base_color_10 : AppStyles.base_color_4}}>

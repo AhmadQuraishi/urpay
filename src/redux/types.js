@@ -24,12 +24,12 @@ export type LoginStatusType =
 export type UserDetailsType = {
     consumerId: string,
     userId: string,
-    consumerName: string,
-    consumerStatus: string,
+    consumerName?: string,
+    consumerStatus?: string,
     mobile: string,
     wallets: Array<{ id: string, type: WalletTypes, tier: string }>,
-    kycStatus: string,
-    kycDate: string,
-    IdValidationStatus: string,
-    IdExpiryStatus: string,
+    kycStatus?: string,
+    kycDate?: string,
+    IdValidationStatus?: string,
+    IdExpiryStatus?: string,
 }

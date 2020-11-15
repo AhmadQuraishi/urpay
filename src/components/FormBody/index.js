@@ -11,7 +11,7 @@ const FormBody = (props: { children: *, handleKeyboard: boolean }): * => {
     if (props.handleKeyboard === true) {
         return (
             <KeyboardAvoidingView>
-                <ScrollView style={{padding: AppStyles.page_padding}} keyboardShouldPersistTaps='handled'>
+                <ScrollView style={{padding: AppStyles.page_padding}} contentContainerStyle={{paddingBottom:50}} keyboardShouldPersistTaps='handled'>
                     {props.children}
                 </ScrollView>
             </KeyboardAvoidingView>

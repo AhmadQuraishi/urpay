@@ -17,6 +17,7 @@ import {Dashboard_Camera} from "./camera";
 import Cards_Transaction from "../../components/Cards.TranslistCard";
 import {Cards_DashboardActionCard} from "../../components/Cards.DashboardActionCard";
 import {Dashboard_TransactionsList} from "./transactionList";
+import {Dashboard_ActionCards} from "./actionCards";
 
 type Props = {};
 export const Dashboard = (props: Props) => {
@@ -43,33 +44,7 @@ export const Dashboard = (props: Props) => {
         props.navigation.toggleDrawer();
     }, []);
 
-    React.useEffect(() => {
-        let array = [];
-        try {
-            axios({
-                url: `https://alrajhi-wallet.herokuapp.com/promotions`,
-                method: 'get',
-                //headers: {Authorization: `Bearer ${user}`},
-            })
-                .then((res) => {
-                    res.data.map((d) => {
-                        let background = d.image.url;
-                        let cardinfo = {
-                            text_1: d.title,
-                            text_2: d.subtitle,
-                            img: `https://alrajhi-wallet.herokuapp.com${background}`,
-                        };
-                        array.push(cardinfo);
-                    });
-                })
-                .then(() => {
-                    setPromotions(array);
-                })
-                .catch((e) => console.log(e));
-        } catch (e) {
-            (e) => console.log(e);
-        }
-    }, []);
+
     const closeUpgrade = React.useCallback((upgrade: boolean) => {
         if (upgrade === true) {
             setShowUpgrade(false);
@@ -213,29 +188,8 @@ export const Dashboard = (props: Props) => {
                         <View
                             style={[_style.lastContainer]}>
                             <View style={_style.pagePadding}>
-                                <View
-                                    style={_style.cardContainer}>
-                                    <Cards_DashboardActionCard icon={'SendMoney'} label={'Send Money'}
-                                                               isYouth={AppStyles.isYouth}/>
-                                    <Cards_DashboardActionCard icon={'RequestMoney'} label={'Request Money'}
-                                                               isYouth={AppStyles.isYouth}/>
-                                    <Cards_DashboardActionCard
-                                        icon={'BillPayment'}
-                                        label={'Bill Payments'}
-                                        isYouth={AppStyles.isYouth}
-                                    />
-                                    <Cards_DashboardActionCard
-                                        icon={'MarketPlace'}
-                                        label={'Market Place'}
-                                        isYouth={AppStyles.isYouth}
-                                    />
-                                    <Cards_DashboardActionCard icon={'Cards'} label={'Cards'}
-                                                               isYouth={AppStyles.isYouth}/>
-                                    <Cards_DashboardActionCard
-                                        icon={'GovPayments'}
-                                        label={'Government Payments'}
-                                        isYouth={AppStyles.isYouth}
-                                    />
+                                <View style={_style.cardContainer}>
+                                    <Dashboard_ActionCards/>
                                 </View>
                             </View>
                             {

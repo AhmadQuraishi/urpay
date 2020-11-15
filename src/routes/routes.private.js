@@ -3,17 +3,17 @@ import {Dashboard} from "../container/dashboard";
 import {createStackNavigator} from "@react-navigation/stack";
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {createDrawerNavigator} from "@react-navigation/drawer";
-import {DrawerContent} from "../components/DrawerNav/drawerContent";
-import TabNavigationContent from "../components/tabNav";
+import {DrawerContent} from "../components/Navigation.DrawerNav/drawerContent";
+import TabNavigationContent from "../components/Navigation.TabNav";
 import {IsRajhiCustomer} from "../container/upgrade.isRajhiCustomer";
 
 import Profile from "../container/profile";
 import {TopupList} from "../container/topup.list";
 import {Topup_EnterAmount} from "../container/topup.enterAmount";
 import {TopupSuccess} from "../container/topup.success";
-import KYC from "../container/KYC";
+import Profile_KYC from "../container/profile.KYC";
 import {Topup_CardManagement} from "../container/topup.cardManagement";
-import {MoreTabNav} from "../components/tabNav/moreNav";
+import {MoreTabNav} from "../components/Navigation.TabNav/moreNav";
 
 
 const Tabs = createBottomTabNavigator();
@@ -31,7 +31,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'TopupEnterAmount'} component={Topup_EnterAmount}/>
             <StackNavigation.Screen name={'TopupCardManage'} component={Topup_CardManagement}/>
             <StackNavigation.Screen name={'CreditcardSuccess'} component={TopupSuccess}/>
-            <StackNavigation.Screen name={'KYC'} component={KYC}/>
+            <StackNavigation.Screen name={'ProfileKYC'} component={Profile_KYC}/>
         </StackNavigation.Navigator>
     );
 };

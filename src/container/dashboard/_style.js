@@ -68,8 +68,12 @@ const _style = StyleSheet.create({
     balanceLabel: {
         color: AppStyles.supporting_color_5
     },
+    topUpButtContainer: {
+        alignItems: 'flex-end'
+    },
     topUpButt: {
-        width: 100,
+        paddingLeft: 15,
+        paddingRight: 15
     },
     topUpButtFont: {
         fontSize: Util.Functions.FontSize(6),

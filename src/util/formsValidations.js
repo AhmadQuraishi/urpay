@@ -12,7 +12,17 @@ class FormsValidations {
     registration = Yup.object().shape({
         id: Yup.string().required('Please enter'),
         mobile: Yup.string().required('Please enter')
-    })
+    });
+
+    KYC = Yup.object().shape({
+        email: Yup.string().email('Please enter a valid email').required('Please enter'),
+        additionalIncomeSource: Yup.string().required('Please enter'),
+        basicIncomeSource: Yup.string().required('Please enter'),
+        employer: Yup.string().required('Please enter'),
+        incomeRange: Yup.string().required('Please enter'),
+        jobCategory: Yup.string().required('Please enter'),
+        jobTitle: Yup.string().required('Please enter'),
+    });
 
 }
 

@@ -26,15 +26,11 @@ const Profile = (props) => {
     }, [UserDetails.biometricEnabled]);
 
 
-    const toggleBio = React.useCallback(async () => {
-        setShowAuth(!showAuth);
-    }, [showAuth])
-
     const ConfigProfile = [
         {
             label: 'Personal Information',
             icon: 'Profile',
-            action: () => navigation.navigate('KYC'),
+            action: () => navigation.navigate('ProfileKYC'),
         },
         {
             label: 'My Preferences',
@@ -60,10 +56,11 @@ const Profile = (props) => {
         },
     ];
 
-    const configSecurity = [
+    const configSecurity = React.useRef([
         {
-            label: 'Fingerprint Authentication',
+            label: 'Biometric Authentication',
             subText: null,
+            isToggle: true,
             icon: 'Fingerprints',
             value: isBioEnabled,
             action: toggleBio,
@@ -82,8 +79,12 @@ const Profile = (props) => {
             value: false,
             action: () => console.log('clicked'),
         },
-    ];
+    ]).current;
 
+
+    const toggleBio = React.useCallback(async () => {
+        setShowAuth(!showAuth);
+    }, [showAuth])
 
     const goBack = React.useCallback(() => {
         props.navigation.goBack();
@@ -121,7 +122,8 @@ const Profile = (props) => {
                         <Text size={3} weight={"light"} style={style.headers}>PROFILE</Text>
                         {
                             ConfigProfile.map((data, index) => {
-                                return (<Profile_OptionItem isToggle={false} icon={data.icon} label={data.label} onPress={data.action}/>)
+                                return (<Profile_OptionItem isToggle={false} icon={data.icon} label={data.label}
+                                                            onPress={data.action}/>)
                             })
                         }
                     </View>

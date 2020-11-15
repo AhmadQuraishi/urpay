@@ -30,6 +30,7 @@ export const Login_Passcode = (props: Props) => {
             try {
                 setSubmitting(true);
 
+                // call login API
                 const resp = await API.API_Calls.Authentication.login({
                     otpToken: reduxState.LoginProcessStatues.otpRef,
                     mobileNumber: reduxState.LoginProcessStatues.mobile,
@@ -61,11 +62,8 @@ export const Login_Passcode = (props: Props) => {
                     dispatch(SetLoginProcessDataAction({deviceId: resp.body.deviceToken, passcode: passcode}))
 
                     //store security key , device token & set IsDeviceLoggedIn as true in async storage
-                    await Promise.all([
-                        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SECURITY_TOKEN, resp.body.securityToken),
-                        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN, resp.body.deviceToken),
-                        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.IS_LOGGED_IN, "true")
-                    ]);
+                    await Util.SharedProcess.SaveLoggedInUserInLocalStorage(resp.body.securityToken, resp.body.deviceToken, 'true');
+
                     //navigate to
                     props.navigation.navigate('Auth_EnableBio');
                 }

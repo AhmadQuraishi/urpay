@@ -7,6 +7,9 @@ import {Util} from '../../util'
 import {AppHeader} from "../AppHeader";
 import Text from "../Text";
 import {MoreNav_MoreNavItem} from "./moreNav.moreNavItem";
+import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
+import {useDispatch} from "react-redux";
+import {useTranslation} from "react-i18next";
 
 
 type Props = {
@@ -16,6 +19,8 @@ type Props = {
     descriptors: *,
 }
 export const MoreTabNav = (props: Props) => {
+    const dispatch = useDispatch();
+    const {t} = useTranslation();
 
     const onPress = React.useCallback((index) => {
         const isFocused = props.state.index === index + 4
@@ -25,7 +30,6 @@ export const MoreTabNav = (props: Props) => {
             type: 'tabPress',
             target: route.key,
         });
-        console.log('xxxx', route.name)
         if (!isFocused && !event.defaultPrevented) {
             props.navigation.navigate(route.name);
         }
@@ -33,6 +37,14 @@ export const MoreTabNav = (props: Props) => {
         props.close();
 
     }, [props.state, props.navigation])
+
+    const logout = React.useCallback(() => {
+        Util.Functions.Alert(t('general.logout'), t('general.messages.5'), '0', 'Yes', 'Cancel', (id, isSuccess) => {
+            if (isSuccess === true) {
+                dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+            }
+        })
+    }, []);
 
     return (
         <View style={style.container}>
@@ -50,6 +62,9 @@ export const MoreTabNav = (props: Props) => {
                     );
                 })
             }
+            <MoreNav_MoreNavItem index={-1} onPress={logout}
+                                 options={{tabBarLabel: 'Logout'}}
+                                 route={{}} isFocused={false} iconName={'Logout'}/>
         </View>
     );
 }

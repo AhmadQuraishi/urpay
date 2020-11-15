@@ -7,11 +7,31 @@ export const en = {
         allowNotifications: 'Allow Push Notifications',
         scanQRCode: 'Scan QR Code',
         enable: 'Enable',
+        logout: 'Logout',
+        done: 'Done',
         messages: {
             1: 'Please enter',
             2: 'Set your biometrics for easier future login',
             3: 'We are not able to read your credentials from keychain',
-            4: 'To know about your transactions\nand latest offers'
+            4: 'To know about your transactions\nand latest offers',
+            5: 'Are you sure you want to logout?',
+        }
+    },
+    KYC: {
+        KYC: 'KYC',
+        email: 'Email Address',
+        incomeRange: 'Income Range',
+        basicIncomeSource: 'Basic Income Source',
+        additionalIncomeSource: 'additional Income Source',
+        employer: "Employer",
+        jobCategory: 'Job Category',
+        jobTitle: 'Job Title',
+        pleaseEnter: 'Please Enter',
+        pleaseSelect: 'Please Select',
+        cancel: 'Cancel',
+        submit: 'Submit',
+        messages: {
+            1: 'KYC has been updated successfully'
         }
     },
     authentication: {

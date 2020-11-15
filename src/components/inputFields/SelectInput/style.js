@@ -1,13 +1,9 @@
 import {StyleSheet} from 'react-native';
-import {AppStyles} from "../../App.style";
+import {AppStyles} from "../../../App.style";
+import {Util} from "../../../util";
 
-
+const _inputFieldHeight = 40;
 const style = StyleSheet.create({
-    inputContainer: {
-        height: 50,
-        borderBottomWidth: 0.5,
-        borderBottomColor: '#ededed',
-    },
     inputLabel: {
         color: AppStyles.text_label,
     },
@@ -19,8 +15,15 @@ const style = StyleSheet.create({
         fontSize: 13,
     },
     inputValue: {
-        backgroundColor:AppStyles.input_bg_color_1,
-        height:40
+        shadowOffset: {width: 0, height: 0},
+        shadowRadius: 5,
+        opacity: 1,
+        elevation: 1,
+        paddingLeft: 5,
+        height: _inputFieldHeight,
+        fontSize: Util.Functions.FontSize(4),
+        borderRadius: 4,
+        paddingHorizontal: 15,
     },
     validationMessage: {
         marginTop: 5,

@@ -1,13 +1,17 @@
+// @flow
 import React, {useState} from 'react';
 import {Platform, StyleSheet, TextInput, View,} from 'react-native';
 import style from './style';
 import Text from "../../Text";
 import {AppStyles} from "../../../App.style";
 import {Util} from "../../../util";
+import {FieldLabelStyle, GetMainFieldType, SharedStyles, StyleFieldBasedOnProps} from "../_sharedStyle";
 
 type InputFieldProps = {
     label: string,
     name: string,
+    form?: any,
+    field?: any,
     value?: string,
     styleType: 1 | 2 | 3 | 4,
     placeholder: String,
@@ -61,71 +65,28 @@ const InputField = (props: InputFieldProps) => {
         } else {
             return props.disabled;
         }
-    }, []);
+    }, [props.form,props.disabled]);
 
 
-    const getInputFieldStyleFromType = () => {
-        switch (props.styleType) {
-            case 1:
-                return ({
-                    color: AppStyles.base_color_3,
-                    backgroundColor: AppStyles.base_color_10,
-                    shadowColor: AppStyles.supporting_color_1,
-                    borderWidth: 0,
-                })
-            default:
-                return ({
-                    color: AppStyles.base_color_3,
-                    backgroundColor: AppStyles.base_color_10,
-                    shadowColor: AppStyles.supporting_color_1,
-                    borderWidth: 0,
-                })
-        }
-    }
     /**
      * Style input field
      * @returns {[*]}
      */
     const textInputStyle = () => {
-        const result = [style.InputField, getInputFieldStyleFromType()];
-        if (isFocused) {
-            result.push(style.focusedInput);
-        }
-
-        if (props.disabled === true) {
-            result.push(style.disabledInput);
-        }
-
-        if (props.keyboardType === 'phone-pad') {
-            result.push(style.phoneInput);
-        }
-
-        if (props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true) {
-            result.push(style.borderColorInValid, style.shadowInvalid);
-        }
-
-        return result;
+        const isInvalid = props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true;
+        const isPhoneField = props.keyboardType === 'phone-pad';
+        return StyleFieldBasedOnProps(isFocused, props.styleType, isInvalid, isPhoneField, props.disabled === true);
     }
 
     const getLabelStyleFromType = () => {
-        switch (props.styleType) {
-            case 1:
-                return ({
-                    color: AppStyles.base_color_3,
-                })
-            default:
-                return ({
-                    color: AppStyles.base_color_3,
-
-                })
-        }
+        return FieldLabelStyle(props.styleType);
     }
 
     return (
         <View style={[props.style]}>
             {
                 props.label &&
-                <Text size={5} weight={'regular'} style={[style.label, getLabelStyleFromType()]}>
+                <Text size={5} weight={'regular'} style={[SharedStyles.label, getLabelStyleFromType()]}>
                     {props.label}
                 </Text>
             }
@@ -135,6 +96,7 @@ const InputField = (props: InputFieldProps) => {
                     onChangeText={handleText}
                     placeholder={props.placeholder}
                     style={textInputStyle()}
+                    placeholderTextColor={AppStyles.base_color_7}
                     onFocus={onFocus}
                     onBlur={onBlur}
                     secureTextEntry={props.type === 'password'}
@@ -154,11 +116,11 @@ const InputField = (props: InputFieldProps) => {
 
             {
                 props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true ?
-                    <Text style={[style.errorMessage]}>
+                    <Text weight={'light'} style={[SharedStyles.errorMessage]}>
                         {props.form.errors[props.field.name]}
                     </Text>
                     : props.validationMessage ?
-                    <Text type={'label'} style={[style.errorMessage]}>
+                    <Text weight={'light'} style={[SharedStyles.errorMessage]}>
                         {props.validationMessage}
                     </Text>
                     : null

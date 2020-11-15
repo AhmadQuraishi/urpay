@@ -1,27 +1,41 @@
 // @flow
 import * as React from 'react';
-import {Modal, Platform, ScrollView, TouchableHighlight, TouchableOpacity, View} from 'react-native';
+import {
+    Modal,
+    Platform,
+    ScrollView,
+    TouchableHighlight,
+    TouchableOpacity,
+    TouchableWithoutFeedback,
+    View,
+} from 'react-native';
 import {Picker} from '@react-native-community/picker';
 import _ from 'lodash';
 import style from './style';
-import Text from '../Text';
-import {_InputField} from './inputField';
+import Text from '../../Text';
+import {FieldLabelStyle, SharedStyles, StyleFieldBasedOnProps} from "../_sharedStyle";
+import {useTranslation} from "react-i18next";
+import {AppStyles} from "../../../App.style";
 
 
 type Props = {
     name: string,
     label: string,
+    form?: any,
+    field?: any,
+    placeholder?: string,
     options: Array<{ label: string, value: string }>,
+    styleType: number,
     style: any,
-    editable: boolean,
+    disabled: boolean,
     selectedValue: string,
     onValueChange: (value: string)=>void,
-    validationText?:string,
+    validationText?: string,
     onCancel: ()=>void,
 };
 export const SelectInput = (props: Props) => {
     const [showPicker, setShowPicker] = React.useState(false);
-
+    const {t} = useTranslation();
 
     const close = React.useCallback(() => {
         setShowPicker(false);
@@ -37,7 +51,6 @@ export const SelectInput = (props: Props) => {
         if (Platform.OS === 'ios') {
             //set first option once we open the picker.
             props.form.setFieldValue(props.field.name, props.options[0].value);
-            props.form.setFieldTouched(props.field.name, true);
         }
         setShowPicker(true);
     };
@@ -96,35 +109,70 @@ export const SelectInput = (props: Props) => {
         if (props.form) {
             return props.form.isSubmitting === false;
         } else {
-            return props.editable;
+            return props.disabled;
         }
     };
 
-    const validationMessage = ()=>{
-        if(props.form && props.form.errors && props.form.errors[props.field.name]){
-            return(
-                <Text fontFamily={'regular'} style={style.validationMessage}>
+
+    /**
+     * Style input field
+     * @returns {[*]}
+     */
+    const InputStyle = () => {
+        const isInvalid: any = props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true;
+        return StyleFieldBasedOnProps(false, props.styleType, isInvalid, false, props.disabled === true);
+    }
+
+    /**
+     * get select label.
+     * @returns {*}
+     */
+    const getLabelStyleFromType = () => {
+        return FieldLabelStyle(props.styleType);
+    }
+
+    const validationMessage = () => {
+        if (props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true) {
+            return (
+                <Text weight={'light'} style={SharedStyles.errorMessage}>
                     {props.form.errors[props.field.name]}
                 </Text>
             )
-        }else if(props.validationText){
-            return(
-                <Text fontFamily={'regular'} style={style.validationMessage}>
+        } else if (props.validationText) {
+            return (
+                <Text weight={'light'} style={SharedStyles.errorMessage}>
                     {props.validationText}
                 </Text>
             )
-        }else{
+        } else {
             return null;
+        }
+    }
+
+    const getSelectedValue = (key) => {
+        if (key) {
+            const obj = _.find(props.options, {value: key});
+            return obj.label;
+        } else {
+            return <Text style={[SharedStyles.selectInputField,{color:AppStyles.base_color_7}]}>{props.placeholder}</Text>
         }
     }
 
     if (Platform.OS === 'ios') {
         return (
-            <View style={[{opacity: isFieldEditable() ? 1 : 0.5}, props.style]}>
-                <_InputField
-                    value={getInputValue()}
-                    label={props.label}
-                    onPress={openPicker}/>
+            <View style={[props.style]}>
+                <TouchableWithoutFeedback onPress={openPicker}>
+                    <View>
+                        <Text size={5} weight={'regular'} style={[SharedStyles.label,getLabelStyleFromType()]}>
+                            {props.label || 'Select'}
+                        </Text>
+                        <View style={InputStyle()}>
+                            <Text style={SharedStyles.selectInputField}>
+                                {props.field ? getSelectedValue(props.field.value) : getSelectedValue(props.value)}
+                            </Text>
+                        </View>
+                    </View>
+                </TouchableWithoutFeedback>
                 {
                     validationMessage()
                 }
@@ -132,7 +180,7 @@ export const SelectInput = (props: Props) => {
                     <View style={style.iosPickerModal}/>
                     <View style={style.iosPicker}>
                         <TouchableOpacity onPress={close} style={style.cancelContainer}>
-                            <Text style={style.cancelLabel}>Done</Text>
+                            <Text style={style.cancelLabel}>{t('general.done')}</Text>
                         </TouchableOpacity>
                         <Picker selectedValue={props.form ? props.form.values[props.field.name] : props.selectedValue}
                                 onValueChange={onSelect}>
@@ -151,9 +199,18 @@ export const SelectInput = (props: Props) => {
     } else {
         return (
             <View style={[props.style]}>
-                <_InputField value={getInputValue()}
-                             label={props.label}
-                             onPress={openPicker}/>
+                <TouchableWithoutFeedback onPress={openPicker}>
+                    <View style={style.inputContainer}>
+                        <Text size={5} weight={'regular'} style={[SharedStyles.label,getLabelStyleFromType()]}>
+                            {props.label || 'Select'}
+                        </Text>
+                        <View style={InputStyle()}>
+                            <Text style={SharedStyles.selectInputField}>
+                                {props.field ? props.field.value : props.value}
+                            </Text>
+                        </View>
+                    </View>
+                </TouchableWithoutFeedback>
                 {
                     validationMessage()
                 }
@@ -186,4 +243,11 @@ export const SelectInput = (props: Props) => {
             </View>
         );
     }
+};
+
+SelectInput.defaultProps = {
+    disabled: false,
+    styleType: 1,
+    initialValue: '',
+    placeholder: 'Please enter'
 };

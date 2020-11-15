@@ -4,9 +4,12 @@ import {Dimensions, PixelRatio, Platform, Alert as ReactAlert} from "react-nativ
 import Keychain from "react-native-keychain";
 import CryptoJS from "react-native-crypto-js";
 import {sha256} from "react-native-sha256";
-import API from "../api";
+import Constants from './constants';
 
 class Functions {
+    constructor() {
+    }
+
     FontSize(size: number) {
         const {
             width: SCREEN_WIDTH,
@@ -25,7 +28,7 @@ class Functions {
     }
 
 
-    HexToRgb(hex) {
+    HexToRgb(hex: string): string {
         // Expand shorthand form (e.g. "03F") to full form (e.g. "0033FF")
         var shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
         hex = hex.replace(shorthandRegex, function (m, r, g, b) {
@@ -36,7 +39,7 @@ class Functions {
         return result ? `${parseInt(result[1], 16)},${parseInt(result[2], 16)},${parseInt(result[3], 16)}` : null;
     }
 
-    MoneyFormat(amount: number, decimalCount: number = 2, decimal: string = ".", thousands: string = ",") {
+    MoneyFormat(amount: number, decimalCount: number = 2, decimal: string = ".", thousands: string = ","): string {
         try {
             decimalCount = Math.abs(decimalCount);
             decimalCount = isNaN(decimalCount) ? 2 : decimalCount;
@@ -53,18 +56,37 @@ class Functions {
     };
 
 
-    GetIDType(ID: string): "1" | "2" {
+    GetIDType(ID: string): any {
         if (ID.substring(0, 1) === "2") {
-            return 'IQA';
+            return Constants.IQAMA_ID_TYPE;
         } else {
-            return 'NAT'
+            return Constants.NATIONAL_ID_TYPE;
         }
     }
 
 
-    async GetFromKeychain() {
-        const cred = await Keychain.getGenericPassword();
+    async BioAuthentication(options: any): any {
+        const cred = await Keychain.getGenericPassword(options);
         return Promise.resolve(cred);
+    }
+
+    GetValue(value: string): string {
+        if (value) {
+            return value;
+        } else {
+            return "";
+        }
+    }
+
+    /**
+     * Check if the device is supporting any of biometric authentications
+     * @returns {Promise<boolean>}
+     * @constructor
+     */
+    async IsDeviceSupportBio(): boolean {
+        const result = await getSupportedBiometryType();
+        const supportedList = [Keychain.BIOMETRY_TYPE.FINGERPRINT, Keychain.BIOMETRY_TYPE.TOUCH_ID, Keychain.BIOMETRY_TYPE.FACE_ID];
+        return supportedList.indexOf(result) > -1;
     }
 
     /**
@@ -140,7 +162,7 @@ class Functions {
     };
 
 
-    Alert(header: string, message: string, id: string | number, successButtText: string, failureButtText: string, action: (id, isSuccess) => void) {
+    Alert(header: string, message: string, id: string | number, successButtText: string, failureButtText: string, action: (id: any, isSuccess: boolean) => void) {
         ReactAlert.alert(header, message, [
             {text: successButtText, onPress: action.bind(this, id, true)},
             {text: failureButtText, onPress: action.bind(this, id, false)}
@@ -150,4 +172,5 @@ class Functions {
 
 }
 
-module.exports = new Functions();
+
+module.exports = Functions;

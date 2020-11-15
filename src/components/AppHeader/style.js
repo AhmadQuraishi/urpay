@@ -9,8 +9,9 @@ const style = StyleSheet.create({
     mainContainerWithChildren: {
         width: '100%',
         flexDirection: 'row',
-        alignItems: 'center',
+        alignItems: 'flex-end',
         backgroundColor: 'transparent',
+        height: hasNotch() ? header_height + 30 : header_height,
         paddingLeft: AppStyles.page_padding,
         paddingRight: AppStyles.page_padding
     },

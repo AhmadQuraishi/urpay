@@ -1,3 +1,5 @@
+// @flow
+
 import {Util} from "../util";
 import type {
     ConfirmAbsherConsumerVerificationReqType,
@@ -24,22 +26,22 @@ import type {APIResponseHeaderType, APIResponseStructureType, APIResponseType} f
 class AuthenticationMapping {
     validate: (res: APIResponseStructureType)=>*;
 
-    constructor(validateFun) {
+    constructor(validateFun: any) {
         this.validate = validateFun;
     }
 
-    loginMappingReq(req: LoginReqType) {
+    loginMappingReq(req: LoginReqType): any {
         return ({
             poi: {
-                poiNumber: req.poiNum,
-                poiType: Util.Functions.GetIDType(req.poiNum)
+                poiNumber: Util.Functions.GetValue(req.poiNum),
+                poiType: req.poiNum ? Util.Functions.GetIDType(req.poiNum) : "",
             },
-            mobileNumber: req.mobileNumber,
+            mobileNumber: Util.Functions.GetValue(req.mobileNumber),
             passCode: req.passCode
         })
     }
 
-    loginMappingRes(res: APIResponseStructureType): APIResponseType & { body: LoginResType } {
+    loginMappingRes(res: APIResponseStructureType): { body: LoginResType | null } & APIResponseType {
         const body = res.body;
         const header = res.header;
         const httpHeader = res.http_header;
@@ -69,12 +71,12 @@ class AuthenticationMapping {
                         tier: wallet.walletTier
                     })
                 ),
-                kycStatus: body.kycStatus === 'Valid',
+                kycStatus: body.kycStatus,
                 kycDate: body.kycDate,
                 idValidationStatus: body.IdValidationStatus,
                 idExpiryStatus: body.IdExpiryStatus,
-                deviceToken: httpHeader.deviceToken,
-                securityToken: httpHeader.securityToken
+                deviceToken: httpHeader.deviceToken ? httpHeader.deviceToken : "",
+                securityToken: httpHeader.securityToken ? httpHeader.securityToken : ""
             }
         })
 
@@ -303,16 +305,17 @@ class AuthenticationMapping {
 
     updateKYCReq(req: UpdateKYCReqType) {
         return ({
+            additionalIncomeSource: req.additionalIncomeSource,
+            basicIncomeSource: req.basicIncomeSource,
             email: req.email,
-            incomeRange: {
-                minAmount: req.incomeMinAmt,
-                maxAmount: req.incomeMaxAmt,
-                currency: req.currency
-            },
-            jobDescription: req.jobDescription
+            employer: req.employer,
+            incomeRange: req.incomeRange,
+            jobCategory: req.jobCategory,
+            jobTitle: req.jobTitle
         })
     }
 
+    //todo check the consumer status.
     updateKYCRes(res: APIResponseStructureType): APIResponseType & { body: string } {
         const body = res.body;
         const header = res.header;

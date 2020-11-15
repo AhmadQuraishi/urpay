@@ -2,6 +2,7 @@
 
 import API from "../api";
 import AsyncStorage from "@react-native-community/async-storage";
+import {Util} from "./index";
 
 class SharedProcess {
 
@@ -31,6 +32,15 @@ class SharedProcess {
                 reject(e);
             }
         })
+    }
+
+    async SaveLoggedInUserInLocalStorage(securityToken: string, deviceToken: string, isLoggedIn: string): Promise<any> {
+        await Promise.all([
+            AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SECURITY_TOKEN, securityToken),
+            AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN, deviceToken),
+            AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.IS_LOGGED_IN, isLoggedIn)
+        ]);
+        return Promise.resolve();
     }
 }
 

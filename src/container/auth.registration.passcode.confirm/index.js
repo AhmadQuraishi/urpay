@@ -12,6 +12,7 @@ import SetUserDetails from "../../redux/redux.actions/setUserDetails";
 import AsyncStorage from "@react-native-community/async-storage";
 import {Util} from "../../util";
 import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
+import UserDetails from "../../redux/redux.reducers/userDetails";
 
 
 type Props = {};
@@ -30,7 +31,7 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                 }
 
                 //call consumer on boarding to create the user
-                const response: { body: ConsumerOnBoardingResType } & APIResponseType = await API.API_Calls.Authentication.consumerOnBoarding({
+                const response = await API.API_Calls.Authentication.consumerOnBoarding({
                     OTPRefrence: reduxState.LoginProcessStatues.otpRef,
                     passCode: reduxState.LoginProcessStatues.passcode,
                     mobileNumber: reduxState.LoginProcessStatues.mobile,
@@ -47,6 +48,8 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                     //set user details in redux state
                     dispatch(SetUserDetails({
                         consumerId: response.body.consumerId,
+                        userId: reduxState.LoginProcessStatues.poiNumber,
+                        mobile: reduxState.LoginProcessStatues.mobile,
                         wallets: [{
                             id: response.body.walletNum,
                             tier: response.body.walletTier,
@@ -55,11 +58,8 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                     }));
 
                     //store security key , device token & set IsDeviceLoggedIn as true in async storage
-                    await Promise.all([
-                        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SECURITY_TOKEN, response.body.securityToken),
-                        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN, response.body.deviceToken),
-                        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.IS_LOGGED_IN, "true")
-                    ]);
+                    await Util.SharedProcess.SaveLoggedInUserInLocalStorage(response.body.securityToken, response.body.deviceToken, 'true');
+
                     //set device id in login process state to be used in biometric linking
                     dispatch(SetLoginProcessDataAction({deviceId: response.body.deviceToken}));
                     props.navigation.navigate('Registration_SelectVerificationType');

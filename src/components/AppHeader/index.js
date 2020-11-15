@@ -15,13 +15,14 @@ type Props = {
     leftIcon?: { icon: string, action: ()=>void, fill?: string },
     rightIcon?: Array<{ icon: string, action: ()=>void, fill?: string, type?: 'text' }>,
     animateValue?: any,//used to hide the right icons on scroll,
+    style?: any,
     children?: any,
 };
 export const AppHeader = (props: Props): any => {
     //if we passed a child for the component
     if (props.children) {
         return (
-            <View style={[style.mainContainerWithChildren]}>
+            <View style={[style.mainContainerWithChildren, props.style]}>
                 {props.children}
             </View>
         );
@@ -31,7 +32,7 @@ export const AppHeader = (props: Props): any => {
                 <StatusBar barStyle={'light-content'}
                            backgroundColor={`rgba(${Util.Functions.HexToRgb(AppStyles.primary_color_1)},0.8)`}/>
                 <View
-                    style={[style.mainContainerNoChildren]}>
+                    style={[style.mainContainerNoChildren, props.style]}>
                     {
                         typeof props.leftIcon !== 'undefined' ?
                             <TouchableOpacity style={[{flex: 1}]} onPress={props.leftIcon.action}>

@@ -6,7 +6,7 @@ import style from './style';
 import Icon from '../Icons'
 import {hasNotch} from "react-native-device-info";
 import Text from "../Text";
-import {MoreTabNav} from "./moreNav";
+import {Navigation_MoreNav} from "../Navigation.moreNav";
 
 const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
     const [showMoreMenu, setShowMoreMenu] = React.useState(false);
@@ -57,7 +57,7 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
                 })
             }
             <Modal visible={showMoreMenu} animationType={'slide'}>
-                <MoreTabNav state={state} navigation={navigation} descriptors={descriptors} close={closeModal}/>
+                <Navigation_MoreNav state={state} navigation={navigation} descriptors={descriptors} close={closeModal}/>
             </Modal>
         </View>
     );

@@ -7,6 +7,7 @@ import {Pages_IDVerification} from "../../components/Pages.IdVerificationOptions
 import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
 import {withTranslation} from "react-i18next";
 import {Registration_AbsherVerification} from "../auth.registration.absherVerification";
+import {Registration_YakeenVerification} from "../auth.registration.yakeenVerification";
 
 
 type Props = {
@@ -79,6 +80,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
                 this.setState({verificationType: type});
                 break;
             case 'yakeen':
+                this.setState({verificationType: type});
                 break;
         }
     }
@@ -109,6 +111,10 @@ class Registration_IDVerification extends React.Component<Props, State> {
                 {
                     this.state.verificationType === 'absher' &&
                     <Registration_AbsherVerification close={this.closeVerification.bind(this, 'absher')}/>
+                }
+                {
+                    this.state.verificationType === 'yakeen' &&
+                    <Registration_YakeenVerification close={this.closeVerification.bind(this, 'yakeen')}/>
                 }
             </>
         )

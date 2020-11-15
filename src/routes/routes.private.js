@@ -13,7 +13,7 @@ import {Topup_EnterAmount} from "../container/topup.enterAmount";
 import {TopupSuccess} from "../container/topup.success";
 import Profile_KYC from "../container/profile.KYC";
 import {Topup_CardManagement} from "../container/topup.cardManagement";
-import {MoreTabNav} from "../components/Navigation.TabNav/moreNav";
+import {Navigation_MoreNav} from "../components/Navigation.moreNav";
 
 
 const Tabs = createBottomTabNavigator();
@@ -72,7 +72,7 @@ const PrivateRoutes = [
     {
         iconName: 'More',
         label: "More",
-        component: MoreTabNav,
+        component: Navigation_MoreNav,
         name: 'MoreNav',
 
     },

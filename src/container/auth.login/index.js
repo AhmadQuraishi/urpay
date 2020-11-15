@@ -100,7 +100,7 @@ export const Login = (props: Props): any => {
     }
 
     return (
-        <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
+        <View style={{flex: 1}}>
             <AppHeader headerText={t('authentication.login')} bgColor={'color_1'}
                        leftIcon={{icon: 'Back', action: goBack}}/>
             <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}

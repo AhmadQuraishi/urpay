@@ -2,12 +2,8 @@ import {StyleSheet} from 'react-native';
 
 const style = StyleSheet.create({
     sideNavIconContainer: {
-        position: 'absolute',
-        left: 10,
-        top: 30,
         justifyContent: 'center',
         alignItems: 'center',
-        zIndex:100
     },
     profileImgContainer: {
         position: 'absolute',

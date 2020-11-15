@@ -43,6 +43,7 @@ const Profile_KYC = (props) => {
                 }
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+                resolve();
             }
         })
     }, []);

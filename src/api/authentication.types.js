@@ -30,6 +30,7 @@ export interface AuthenticationInterface {
     resendOTP(req: ResendOTPReqType): Promise<{ body: ResendOTPResType } & APIResponseType>,
 
     validateOTP(req: ValidateOTPReqType): Promise<{ body: ValidateOTPResType } & APIResponseType>,
+
 };
 
 

@@ -34,6 +34,10 @@ export const en = {
             1: 'KYC has been updated successfully'
         }
     },
+    loginWithCamera: {
+        more: "More",
+        forgetMe: 'Forget Me',
+    },
     authentication: {
         login: 'Login',
         passcode: 'PASSCODE',

@@ -19,12 +19,15 @@ import {Login_WithCamera_Passcode} from "../auth.login.withCamera.passcode";
 import {Pages_ScanQR} from "../../components/Pages.scanQR";
 import {ClearReducer} from "../../redux/redux.actions/clearRedcuers";
 import {AppHeader} from "../../components/AppHeader";
+import {Navigation_MoreNav} from "../../components/Navigation.moreNav";
+import {MoreOptions} from "./MoreOption";
 
 
 type Props = {};
 export const Login_WithCamera = (props: Props): * => {
     const dispatch = useDispatch();
     const [isPasscodeVisible, setIsPasscodeVisible] = React.useState(false);
+    const [showMoreOptions, setShowMoreOptions] = React.useState(false);
     const [submitting, setSubmitting] = React.useState(false);
     const [userDisplayName, setUserDisplayName] = React.useState(null);
 
@@ -40,13 +43,9 @@ export const Login_WithCamera = (props: Props): * => {
             })
     }, []);
 
-    const onMenuPress = React.useCallback(async () => {
-        await AsyncStorage.clear();
-        await Util.Functions.ResetBio();
-        dispatch(ClearReducer());
-        dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
-        props.navigation.navigate('Registration');
-    }, []);
+    const onMenuToggle = React.useCallback(async () => {
+        setShowMoreOptions(!showMoreOptions);
+    }, [showMoreOptions]);
 
     const closePasscodeModal = () => {
         setIsPasscodeVisible(false);
@@ -92,7 +91,6 @@ export const Login_WithCamera = (props: Props): * => {
                 setSubmitting(false);
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                    resolve();
                 } else {
                     dispatch(SetUserDetails({
                         consumerId: response.body.consumerId,
@@ -107,13 +105,11 @@ export const Login_WithCamera = (props: Props): * => {
                         consumerName: response.body.consumerName
                     }))
                     dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
-                    resolve();
                 }
             } catch (e) {
                 console.log(e);
                 setSubmitting(false);
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-                resolve();
             }
         } else {
             dispatch(SetToast(API.getErrorMessage(''), 'danger'));
@@ -126,7 +122,7 @@ export const Login_WithCamera = (props: Props): * => {
             <Pages_ScanQR>
                 <>
                     <AppHeader style={{position: 'absolute', top: 0, zIndex: 100}}>
-                        <TouchableOpacity style={style.sideNavIconContainer} onPress={onMenuPress}>
+                        <TouchableOpacity style={style.sideNavIconContainer} onPress={onMenuToggle}>
                             <Icon name={'side-menu'} width={30} height={30} fill={'#fff'}/>
                         </TouchableOpacity>
                     </AppHeader>
@@ -151,6 +147,7 @@ export const Login_WithCamera = (props: Props): * => {
                     <Login_WithCamera_Passcode close={closePasscodeModal}/>
                 </CustomToast>
             </Modal>
+            <MoreOptions show={showMoreOptions} close={onMenuToggle}/>
         </>
     );
 };

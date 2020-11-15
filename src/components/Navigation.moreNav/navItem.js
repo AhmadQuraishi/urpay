@@ -1,27 +1,27 @@
 // @flow
 import * as React from 'react';
 import {TouchableOpacity, View} from "react-native";
-import style from './style';
+import style from './_style';
 import Icon from "../Icons";
 import {AppStyles} from "../../App.style";
 import Text from "../Text";
 import {Util} from "../../util";
 
 type Props = {
-    key: string,
+    name: string,
     index: number,
     onPress: ()=>void,
     isFocused: boolean,
     iconName: string,
     iconColor?: string,
-    options: *,
-    route: *,
+    label: string,
+    otherSideLabel: string
 
 };
-export const MoreNav_MoreNavItem = (props: Props) => {
-    const {route, onPress, options, iconName, isFocused, iconColor} = props;
+export const Navigation_MoreNav_Item = (props: Props): any => {
+    const {name, onPress, iconName, isFocused, iconColor} = props;
     return (
-        <TouchableOpacity key={route.name}
+        <TouchableOpacity key={name}
                           onPress={onPress}
                           style={[style.mainTitleWrapper]}>
             <View style={[style.iconAndLabel, isFocused ? style.activeTitle : null]}>
@@ -33,16 +33,11 @@ export const MoreNav_MoreNavItem = (props: Props) => {
                 />
                 <Text size={5}
                       style={{marginLeft: 15, color: isFocused ? AppStyles.base_color_10 : AppStyles.base_color_4}}>
-                    {options.tabBarLabel}
+                    {props.label}
                 </Text>
             </View>
-            <Text
-                style={{
-                    color: AppStyles.font_colored,
-                    marginRight: 30,
-                    fontSize: Util.Functions.FontSize(12),
-                }}>
-                {route.leftText ? 'English' : ''}
+            <Text size={4} style={{color: AppStyles.primary_color_1, marginRight: 30,}}>
+                {props.otherSideLabel ? props.otherSideLabel : ''}
             </Text>
         </TouchableOpacity>
     );

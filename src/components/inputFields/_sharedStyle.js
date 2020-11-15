@@ -25,6 +25,9 @@ export const SharedStyles: any = StyleSheet.create({
     disabledInput: {
         opacity: 0.5
     },
+    phoneInput: {
+        paddingLeft: 30,
+    },
     InputField: {
         shadowOffset: {width: 0, height: 0},
         shadowRadius: 5,

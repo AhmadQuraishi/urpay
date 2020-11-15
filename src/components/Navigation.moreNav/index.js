@@ -1,15 +1,13 @@
-import React from 'react';
-import {StyleSheet, TouchableOpacity, View} from 'react-native';
-import style from './style';
-import Icon from '../../components/Icons';
-import {AppStyles} from '../../App.style'
-import {Util} from '../../util'
-import {AppHeader} from "../AppHeader";
-import Text from "../Text";
-import {MoreNav_MoreNavItem} from "./moreNav.moreNavItem";
-import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
+// @flow
+import * as React from 'react';
+import {View} from 'react-native';
 import {useDispatch} from "react-redux";
 import {useTranslation} from "react-i18next";
+import {Util} from "../../util";
+import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
+import style from "../Navigation.TabNav/style";
+import {AppHeader} from "../AppHeader";
+import {Navigation_MoreNav_Item} from "./navItem";
 
 
 type Props = {
@@ -17,8 +15,8 @@ type Props = {
     state: *,
     navigation: *,
     descriptors: *,
-}
-export const MoreTabNav = (props: Props) => {
+};
+export const Navigation_MoreNav = (props: Props): any => {
     const dispatch = useDispatch();
     const {t} = useTranslation();
 
@@ -56,17 +54,15 @@ export const MoreTabNav = (props: Props) => {
                     const iconName = options.tabBarIcon
                     const isFocused = props.state.index === index + 4;
                     return (
-                        <MoreNav_MoreNavItem key={route.name} index={index} onPress={onPress.bind(this, index)}
-                                             options={options}
-                                             route={route} isFocused={isFocused} iconName={iconName}/>
+                        <Navigation_MoreNav_Item key={route.name} name={route.name} index={index} onPress={onPress.bind(this, index)}
+                                                 label={options.tabBarLabel}
+                                                 isFocused={isFocused} iconName={iconName}/>
                     );
                 })
             }
-            <MoreNav_MoreNavItem index={-1} onPress={logout}
-                                 options={{tabBarLabel: 'Logout'}}
-                                 route={{}} isFocused={false} iconName={'Logout'}/>
+            <Navigation_MoreNav_Item index={-1} onPress={logout}
+                                     label={'Logout'}
+                                     route={{}} isFocused={false} iconName={'Logout'}/>
         </View>
     );
-}
-
-
+};

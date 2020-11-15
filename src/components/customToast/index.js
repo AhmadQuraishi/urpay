@@ -3,7 +3,7 @@ import React, {useState, useEffect, useRef} from 'react';
 import {View, Dimensions, Animated, Easing, TouchableWithoutFeedback} from 'react-native';
 import {connect} from 'react-redux';
 import {bindActionCreators} from "redux";
-import style from './index.scss';
+import style from './style'
 import Text from "../Text";
 import {ClearToast, SetToast} from "../../redux/redux.actions/setToast";
 import type {ToastType} from "../../redux/redux.reducers/toasts";
@@ -17,7 +17,7 @@ const CustomToast = (props: Props) => {
     const _screenHeight = Dimensions.get('window').height;
     const _animationValue = useRef(new Animated.Value(0)).current;
     const _timeOutVar = useRef(null);
-    const viewHeight = hasNotch()? 100:80;
+    const viewHeight = hasNotch() ? 100 : 80;
 
     useEffect(() => {
         if (props.Toast !== null) {
@@ -73,7 +73,7 @@ const CustomToast = (props: Props) => {
                                        })
                                    }]
                                }]}>
-                    <Text style={style.text}>{props.Toast ? props.Toast.message : ''} </Text>
+                    <Text size={5} weight={'light'} style={style.text}>{props.Toast ? props.Toast.message : ''} </Text>
                 </Animated.View>
             </TouchableWithoutFeedback>
         </View>

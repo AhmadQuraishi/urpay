@@ -1,0 +1,40 @@
+{
+  "project_info": {
+    "project_number": "46731496025",
+    "firebase_url": "https://yalah-aafc0.firebaseio.com",
+    "project_id": "yalah-aafc0",
+    "storage_bucket": "yalah-aafc0.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:46731496025:android:9560ea0e37cce2118e7f48",
+        "android_client_info": {
+          "package_name": "com.dwp"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "46731496025-5rb56m8evuiik3s9bmt5nrsuedepif88.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDFJ3LvaW7bR8YyiEEc9cwjbusmgkmUBl4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "46731496025-5rb56m8evuiik3s9bmt5nrsuedepif88.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,55 @@
+// @flow
+import * as React from 'react';
+import {View} from 'react-native';
+import style from './style';
+import Icon from "../Icons";
+import Text from "../Text";
+import {useTranslation} from "react-i18next";
+import {AppStyles} from "../../App.style";
+import {Util} from "../../util";
+
+
+type Props = {
+    img: string,
+    mainContainerStyle?: any,
+    profileName: string,
+    imgSize?: number,
+    imgBgColor?: any,
+    profileNameTextStyle?: any,
+};
+export const ProfilePicture = (props: Props) => {
+    const {t} = useTranslation();
+    return (
+        <View style={props.mainContainerStyle}>
+            {
+                props.img ?
+                    <Image
+                        source={{uri: props.img}}
+                        style={[{
+                            backgroundColor: props.imgBgColor,
+                            width: props.imgSize,
+                            height: props.imgSize,
+                            borderRadius: props.imgSize / 2,
+                        }]}/>
+                    :
+                    <View style={[{
+                        backgroundColor: props.imgBgColor,
+                        width: props.imgSize,
+                        height: props.imgSize,
+                        borderRadius: props.imgSize / 2,
+                    }]}>
+                        <Icon name={'Animation_Profile'}/>
+                    </View>
+            }
+
+            <Text size={2} style={[style.userName, props.profileNameTextStyle]}>
+                {props.profileName ? props.profileName : t('general.helloThere')}
+            </Text>
+        </View>
+    );
+};
+
+ProfilePicture.defaultProps = {
+    imgSize: 60,
+    imgBgColor: `rgba(${Util.Functions.HexToRgb(AppStyles.base_color_10)},0.5)`
+}

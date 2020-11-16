@@ -9,6 +9,7 @@ export const en = {
         enable: 'Enable',
         logout: 'Logout',
         done: 'Done',
+        helloThere: 'Hello There!',
         messages: {
             1: 'Please enter',
             2: 'Set your biometrics for easier future login',
@@ -38,6 +39,11 @@ export const en = {
         more: "More",
         forgetMe: 'Forget Me',
     },
+    dateSelectionPage: {
+        day: 'DD',
+        month: 'MM',
+        year: 'YYYY',
+    },
     authentication: {
         login: 'Login',
         passcode: 'PASSCODE',
@@ -52,6 +58,7 @@ export const en = {
         verifyNow: 'Verify Now',
         no: 'No',
         absherVerification: 'Absher Verification',
+        dateOfBirth: 'Date of Birth',
         messages: {
             1: 'You don\'t have an account?',
             2: 'User is not registered',
@@ -63,7 +70,9 @@ export const en = {
             8: 'ABSHER Verification',
             9: 'Verify your account using Absher to get full privilege',
             10: 'Yakeen Verification',
-            11: 'Verify your account using Absher to get full privilege'
+            11: 'Verify your account using Absher to get full privilege',
+            12: 'Please enter your date of birth',
+            13: 'Your are verified successfully using Yakeen',
         }
     }
 };

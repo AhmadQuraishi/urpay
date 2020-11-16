@@ -34,6 +34,7 @@ export const SharedStyles: any = StyleSheet.create({
         opacity: 1,
         elevation: 1,
         paddingLeft: 5,
+        paddingRight:5,
         height: inputFieldHeight,
         fontSize: Util.Functions.FontSize(4),
         borderRadius: 4,

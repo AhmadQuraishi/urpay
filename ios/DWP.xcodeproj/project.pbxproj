@@ -695,7 +695,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.reactjs.native.example.RAJHI;
+				PRODUCT_BUNDLE_IDENTIFIER = org.reactjs.native.RAJHI;
 				PRODUCT_NAME = DWP;
 				PROVISIONING_PROFILE_SPECIFIER = AlrajhiProfile;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
@@ -723,7 +723,7 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.reactjs.native.example.RAJHI;
+				PRODUCT_BUNDLE_IDENTIFIER = org.reactjs.native.RAJHI;
 				PRODUCT_NAME = DWP;
 				PROVISIONING_PROFILE_SPECIFIER = AlrajhiProfile;
 				SWIFT_VERSION = 5.0;

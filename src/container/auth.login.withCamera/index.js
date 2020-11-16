@@ -21,12 +21,14 @@ import {ClearReducer} from "../../redux/redux.actions/clearRedcuers";
 import {AppHeader} from "../../components/AppHeader";
 import {Navigation_MoreNav} from "../../components/Navigation.moreNav";
 import {MoreOptions} from "./MoreOption";
-import {Pages_DateSelection} from "../../components/Pages.DateSelection";
+import {QRModal} from "../../components/QRModal";
+import {ProfilePicture} from "../../components/ProfilePicture";
 
 
 type Props = {};
 export const Login_WithCamera = (props: Props): * => {
     const dispatch = useDispatch();
+    const [showQR, setShowQR] = React.useState(false);
     const [isPasscodeVisible, setIsPasscodeVisible] = React.useState(false);
     const [showMoreOptions, setShowMoreOptions] = React.useState(false);
     const [submitting, setSubmitting] = React.useState(false);
@@ -51,6 +53,10 @@ export const Login_WithCamera = (props: Props): * => {
     const closePasscodeModal = () => {
         setIsPasscodeVisible(false);
     }
+
+    const showQRToggle = React.useCallback(() => {
+        setShowQR(!showQR);
+    }, [showQR]);
 
     const onLogin = React.useCallback(async () => {
         let deviceId, password;
@@ -120,35 +126,25 @@ export const Login_WithCamera = (props: Props): * => {
 
     return (
         <>
-            <Pages_ScanQR>
+            <Pages_ScanQR showQRCode={showQRToggle}>
                 <>
                     <AppHeader style={{position: 'absolute', top: 0, zIndex: 100}}>
                         <TouchableOpacity style={style.sideNavIconContainer} onPress={onMenuToggle}>
                             <Icon name={'side-menu'} width={30} height={30} fill={'#fff'}/>
                         </TouchableOpacity>
                     </AppHeader>
-                    <View style={style.profileImgContainer}>
-                        {/*<Image*/}
-                        {/*    source={{uri: "https://media-exp1.licdn.com/dms/image/C4D03AQFqa0RIuMgq1w/profile-displayphoto-shrink_200_200/0?e=1602115200&v=beta&t=E_l9o9mqF0mPm6DxwFicEeUA9c4k0z4qK2ijsJvSBRk"}}*/}
-                        {/*    style={style.profileImg}/>*/}
-                        <View style={style.profileImg}>
-                            <Icon name={'Animation_Profile'}/>
-                        </View>
-                        <Text style={style.userName}>
-                            {userDisplayName === null ? "---" : userDisplayName}
-                        </Text>
-                    </View>
+                    <ProfilePicture mainContainerStyle={style.profileImgContainer}/>
                     <Button type={'quaternary'} label={'Login'} loading={false} action={onLogin}
                             style={style.loginButt}/>
                 </>
             </Pages_ScanQR>
             <Loader visible={submitting}/>
-            <Modal visible={true} animationType={'slide'}>
-                <Pages_DateSelection pageHeader={'Testing'} onClose={()=>{}}  onSubmit={()=>{}}/>
-                {/*<CustomToast>*/}
-                {/*    <Login_WithCamera_Passcode close={closePasscodeModal}/>*/}
-                {/*</CustomToast>*/}
+            <Modal visible={isPasscodeVisible} animationType={'slide'}>
+                <CustomToast>
+                    <Login_WithCamera_Passcode close={closePasscodeModal}/>
+                </CustomToast>
             </Modal>
+            {showQR && <QRModal close={showQRToggle}/>}
             <MoreOptions show={showMoreOptions} close={onMenuToggle}/>
         </>
     );

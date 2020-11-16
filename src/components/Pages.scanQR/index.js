@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
+import {View, TouchableOpacity} from 'react-native';
 import style from './style';
 // import style from "../../container/dashboard/cameraStyle";
 import {RNCamera} from "react-native-camera";
@@ -11,6 +11,7 @@ import {useTranslation} from "react-i18next";
 
 type Props = {
     scannedQRCode: (code: string)=>void,
+    showQRCode: ()=>void,
 };
 export const Pages_ScanQR = (props: Props) => {
     const {t} = useTranslation();
@@ -32,7 +33,7 @@ export const Pages_ScanQR = (props: Props) => {
                 <Text size={4} weight={'light'} style={style.scanText}>{t('general.scanQRCode')}</Text>
             </View>
 
-            <View style={style.footerContainer}>
+            <TouchableOpacity style={style.footerContainer} onPress={props.showQRCode}>
                 <View style={style.footerBarcodeSection}>
                     <Icon name={'MyQR'} width={30} height={30} fill={'#fff'} style={style.showQRCodeIcon}/>
                     <View style={{alignItems: 'center'}}>
@@ -40,7 +41,7 @@ export const Pages_ScanQR = (props: Props) => {
                         <Text size={3} weight={'light'} style={style.showQRCodeLabel}>Show My QR Code</Text>
                     </View>
                 </View>
-            </View>
+            </TouchableOpacity>
             {
                 props.children
             }

@@ -7,7 +7,7 @@ import {Pages_IDVerification} from "../../components/Pages.IdVerificationOptions
 import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
 import {withTranslation} from "react-i18next";
 import {Registration_AbsherVerification} from "../auth.registration.absherVerification";
-import {Registration_YakeenVerification} from "../auth.registration.yakeenVerification";
+import Registration_YakeenVerification from "../auth.registration.yakeenVerification";
 
 
 type Props = {
@@ -93,6 +93,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
                 this.setState({verificationType: null});
                 break;
             case 'yakeen':
+                this.setState({verificationType: null});
                 break;
         }
     }
@@ -105,7 +106,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
     render() {
         return (
             <>
-                <Pages_IDVerification activeOption={this.state.activeOptionIndex}
+                <Pages_IDVerification changeOptionMode={'any'}
                                       pageHeaderText={'Please verify your ID using one of below options'}
                                       options={this.setupCard}/>
                 {
@@ -114,7 +115,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
                 }
                 {
                     this.state.verificationType === 'yakeen' &&
-                    <Registration_YakeenVerification close={this.closeVerification.bind(this, 'yakeen')}/>
+                    <Registration_YakeenVerification close={this.closeVerification.bind(this, 'yakeen')} navigation={this.props.navigation}/>
                 }
             </>
         )

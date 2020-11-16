@@ -189,7 +189,7 @@ export const SelectInput = (props: Props) => {
                     <View style={style.iosPickerModal}/>
                     <View style={style.iosPicker}>
                         <TouchableOpacity onPress={close} style={style.cancelContainer}>
-                            <Text style={style.cancelLabel}>{t('general.done')}</Text>
+                            <Text size={5} style={style.cancelLabel}>{t('general.done')}</Text>
                         </TouchableOpacity>
                         <Picker selectedValue={props.form ? props.form.values[props.field.name] : props.selectedValue}
                                 onValueChange={onSelect}>
@@ -211,6 +211,7 @@ export const SelectInput = (props: Props) => {
                 <TouchableWithoutFeedback onPress={openPicker}>
                     <View style={style.inputContainer}>
                         {
+                            //label
                             props.label &&
                             <Text size={5} weight={'regular'} style={[SharedStyles.label, getLabelStyleFromType()]}>
                                 {props.label || 'Select'}

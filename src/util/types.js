@@ -5,6 +5,8 @@ import Constants from './constants';
 export interface FunctionsInterface {
     FontSize(size: number): number,
 
+    GetDeviceDimensions(): { width: number, height: number },
+
     HexToRgb(hex: string): string | null,
 
     MoneyFormat(amount: number, decimalCount: number, decimal: string, thousands: string): string | false,
@@ -28,6 +30,8 @@ export interface FunctionsInterface {
     GetHijriYearFromGregorian(gregorianDate: number | string): number,
 
     GetMothsList(): Array<{ label: string, value: number }>,
+
+    GetDaysList(): Array<{ label: string, value: number }>,
 
     GetYearsList(type: 'gregorian' | 'hijri', length: number): Array<{ label: string, value: number }>,
 
@@ -67,4 +71,35 @@ export type APIResponseStructureType = {
     body: Object,
     header: Object,
     http_header: APIResponseHeaderType
+}
+
+export type QRType = {
+    masterCard?: string,
+    visa?: string,
+    unionPay?: string,
+    SAQRid: string,
+    ver: string,
+    instanceID: string,
+    dateAndTime: string,
+    CategoryCode: string,
+    transAmount?: number | string,
+    fixedFee?: number | string,
+    PercentFee?: number | string,
+    merchantName: string,
+    merchantCity: string,
+    postalCode?: number | string,
+    ArName?: string,
+    ArCity?: string,
+    crc: string,
+    billNo?: string,
+    mobileNo?: string,
+    storeLabel?: string,
+    loyeltyNo?: string,
+    RefNo?: string,
+    CustomerLabel?: string,
+    TerminalLabel?: string,
+    purposeOfTrans?: string,
+    AdditionalConsumerDataReq?: string,
+    MerchantTaxID?: string,
+    MerchantChannel?: string,
 }

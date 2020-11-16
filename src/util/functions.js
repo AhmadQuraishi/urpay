@@ -27,6 +27,11 @@ class Functions {
         }
     }
 
+    GetDeviceDimensions(): any {
+        const width = Dimensions.get('window').width;
+        const height = Dimensions.get('window').height;
+        return ({width, height});
+    }
 
     HexToRgb(hex: string): string {
         // Expand shorthand form (e.g. "03F") to full form (e.g. "0033FF")
@@ -175,6 +180,15 @@ class Functions {
      */
     GetMothsList() {
         return (new Array(12).fill(0).map((x, index) => {
+            return ({label: ('0' + (index + 1)).slice(-2), value: index + 1})
+        }))
+    }
+
+    /**
+     * Get months list
+     */
+    GetDaysList() {
+        return (new Array(31).fill(0).map((x, index) => {
             return ({label: ('0' + (index + 1)).slice(-2), value: index + 1})
         }))
     }

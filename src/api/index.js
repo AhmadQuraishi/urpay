@@ -10,7 +10,7 @@ import type {APIHeaderType, APIResponseHeaderType} from "../util/types";
 
 
 class API extends _APIErrorCodes {
-    WALLET_CORE_API = 'http://localhost:8080';
+    WALLET_CORE_API = 'http://192.168.100.48:8080';
     WALLET_CORE_AUTH_API = 'http://34.246.12.93:15001';
     WALLET_COR_OTP_API = 'http://192.168.202.2:7000';
     AlRajhi_URL = 'https://gwt.alrajhibank.com.sa:9443/api-factory/dev';

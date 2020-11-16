@@ -14,7 +14,7 @@ export const Loader = (props: Props) => {
     return (
         <Modal visible={props.visible}  statusBarTranslucent={true}
                onModalHide={props.onModalHide ? props.onModalHide : undefined} transparent={true}
-               hardwareAccelerated={false}>
+               hardwareAccelerated={true}>
             <View style={style.mainContainer}>
                 <View style={style.insideContainer}>
                     <Icon name={'Animation_Loading'}/>

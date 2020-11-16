@@ -19,6 +19,7 @@ const style = StyleSheet.create({
     },
     textStyle: {
         fontSize: Util.Functions.FontSize(20),
+        textAlign:'center'
     }
 })
 

@@ -50,7 +50,8 @@ const Pages_KYC = (props: Props): any => {
                 {
                     ({handleSubmit, isSubmitting}) => (
                         <FormBody handleKeyboard={true}>
-                            <Field name={'email'} label={t('KYC.email')} placeholder={'abc@domain.com'}
+                            <Field name={'email'} label={t('KYC.email')} keyboardType={'email-address'}
+                                   placeholder={'abc@domain.com'}
                                    component={InputField} style={style.inputContainer} disabled={isSubmitting}/>
                             <Field name={'basicIncomeSource'} label={t('KYC.basicIncomeSource')} component={SelectInput}
                                    options={Util.Constants.BASIC_INCOME_SOURCE} style={style.inputContainer}

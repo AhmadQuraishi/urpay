@@ -12,6 +12,7 @@ import {Util} from "../../util";
 type Props = {
     img: string,
     mainContainerStyle?: any,
+    showName?: boolean,
     profileName: string,
     imgSize?: number,
     imgBgColor?: any,
@@ -42,14 +43,18 @@ export const ProfilePicture = (props: Props) => {
                     </View>
             }
 
-            <Text size={2} style={[style.userName, props.profileNameTextStyle]}>
-                {props.profileName ? props.profileName : t('general.helloThere')}
-            </Text>
+            {
+                props.showName &&
+                <Text size={2} style={[style.userName, props.profileNameTextStyle]}>
+                    {props.profileName ? props.profileName : t('general.helloThere')}
+                </Text>
+            }
         </View>
     );
 };
 
 ProfilePicture.defaultProps = {
     imgSize: 60,
+    showName: true,
     imgBgColor: `rgba(${Util.Functions.HexToRgb(AppStyles.base_color_10)},0.5)`
 }

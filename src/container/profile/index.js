@@ -11,11 +11,13 @@ import CustomToast from "../../components/customToast";
 import {Profile_ChangeBiometricStatus_Passcode} from "../profile.changeBiometricStatus.passcode";
 import Text from "../../components/Text";
 import {Profile_OptionItem} from "./optionItem";
+import {ProfilePicture} from "../../components/ProfilePicture";
+import {QRModal} from "../../components/QRModal";
 
 const Profile = (props) => {
     const {navigation} = props;
     const {UserDetails} = useSelector(state => state);
-
+    const [showQR, setShowQR] = React.useState(false);
     const [location, setLocation] = useState(false);
     const [notifications, setNotification] = useState(false);
     const [isBioEnabled, setIsBioEnabled] = useState(false);
@@ -89,18 +91,16 @@ const Profile = (props) => {
     const goBack = React.useCallback(() => {
         props.navigation.goBack();
     }, []);
+
+    const QRToggle = React.useCallback(() => {
+        setShowQR(!showQR);
+    }, [showQR]);
     return (
         <>
             <AppHeader headerText={'Profile'} leftIcon={{icon: "Back", action: goBack}}/>
             <View style={{flex: 1}}>
                 <View style={style.header}>
-                    <Image
-                        source={{
-                            uri:
-                                'https://icon-library.com/images/anonymous-avatar-icon/anonymous-avatar-icon-25.jpg',
-                        }}
-                        style={[style.imgstyle]}
-                    />
+                    <ProfilePicture imgSize={70}/>
                     <View style={style.nameRowContainer}>
                         <View style={{flex: 1}}/>
                         <View style={{flex: 2, alignItems: 'center'}}>
@@ -108,13 +108,13 @@ const Profile = (props) => {
                                 Ali Bashiti
                             </Text>
                         </View>
-                        <View style={{flex: 1, alignItems: 'flex-end'}}>
+                        <TouchableOpacity style={{flex: 1, alignItems: 'flex-end'}} onPress={QRToggle}>
                             <Icon
                                 name="MyQR2"
                                 fill={'#fff'}
                                 height={30}
                                 width={30}/>
-                        </View>
+                        </TouchableOpacity>
                     </View>
                 </View>
                 <ScrollView style={style.main}>
@@ -158,6 +158,7 @@ const Profile = (props) => {
                     <Profile_ChangeBiometricStatus_Passcode/>
                 </CustomToast>
             </Modal>
+            {showQR &&<QRModal close={QRToggle} userName={'Ali Bashiti'}/>}
         </>
     );
 };

@@ -10,6 +10,7 @@ export const en = {
         logout: 'Logout',
         done: 'Done',
         helloThere: 'Hello There!',
+        sar: 'SAR',
         messages: {
             1: 'Please enter',
             2: 'Set your biometrics for easier future login',
@@ -43,6 +44,11 @@ export const en = {
         day: 'DD',
         month: 'MM',
         year: 'YYYY',
+    },
+    topUp: {
+        remaining: 'Remaining',
+        max: 'Max',
+        currentBalance: 'Current Balance',
     },
     authentication: {
         login: 'Login',

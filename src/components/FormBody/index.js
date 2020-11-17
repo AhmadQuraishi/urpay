@@ -10,7 +10,7 @@ const FormBody = (props: { children: *, handleKeyboard: boolean, backgroundColor
 
     if (props.handleKeyboard === true) {
         return (
-            <KeyboardAvoidingView>
+            <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null}>
                 <ScrollView style={{padding: AppStyles.page_padding, backgroundColor: props.backgroundColor}}
                             contentContainerStyle={{paddingBottom: 50}} keyboardShouldPersistTaps='handled'>
                     {props.children}

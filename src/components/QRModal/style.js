@@ -11,7 +11,9 @@ const style = StyleSheet.create({
         padding: 15,
         bottom: 0,
         left: 0,
-        backgroundColor: AppStyles.base_color_10
+        backgroundColor: AppStyles.base_color_10,
+        shadowColor: AppStyles.base_color_8,
+        shadowOpacity: 0.5,
     },
     closeIconContainer: {
         alignItems: 'flex-end'

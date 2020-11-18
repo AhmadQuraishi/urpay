@@ -1,26 +1,37 @@
 import {StyleSheet} from 'react-native';
 import {AppStyles} from "../../App.style";
+import {Util} from "../../util";
 
 
 const style = StyleSheet.create({
-    mainContainer: {
-        position: 'absolute',
-        borderTopLeftRadius: 15,
-        borderTopRightRadius: 15,
-        padding: 15,
-        bottom: 0,
-        left: 0,
-        backgroundColor: AppStyles.base_color_10,
-        shadowColor: AppStyles.base_color_8,
-        shadowOpacity: 0.5,
-    },
     closeIconContainer: {
-        alignItems: 'flex-end'
+        alignItems: 'flex-end',
+        padding: 5,
     },
-    bodyContainer: {
-        flex: 1,
+    padding: {
+        paddingLeft: 10,
+        paddingRight: 10,
+    },
+    row: {
+        flexDirection: 'row',
+        borderBottomWidth: 1,
+        borderBottomColor: AppStyles.base_color_8,
+        paddingBottom: 15,
+        paddingTop: 15,
         alignItems: 'center',
-        justifyContent: 'center',
+        justifyContent: 'space-between'
+    },
+    amount: {
+        color: AppStyles.primary_color_1,
+        fontSize: Util.Functions.FontSize(10)
+    },
+    currency: {
+        fontSize: Util.Functions.FontSize(3),
+        color: AppStyles.primary_color_1,
+    },
+    footerSection: {
+        paddingBottom: 50,
+        backgroundColor: AppStyles.base_color_8
     }
 })
 

@@ -36,6 +36,8 @@ export interface FunctionsInterface {
     GetYearsList(type: 'gregorian' | 'hijri', length: number): Array<{ label: string, value: number }>,
 
     Alert(header: string, message: string, id: string | number, successButtText: string, failureButtText: string, action: (id, isSuccess) => void): void
+
+    ValidateSaudiID(id: string): 1 | 2 | -1
 }
 
 export type WalletTypes = 'C' | 'M';
@@ -74,12 +76,13 @@ export type APIResponseStructureType = {
 }
 
 export type QRType = {
+    dynamic: boolean,
     masterCard?: string,
     visa?: string,
     unionPay?: string,
     SAQRid: string,
     ver: string,
-    instanceID: string,
+    InstanceID: string,
     dateAndTime: string,
     CategoryCode: string,
     transAmount?: number | string,

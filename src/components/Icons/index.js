@@ -354,6 +354,8 @@ function Icon(props: Props) {
             return <Cancel width={width} height={height} fill={fill} style={style}/>;
         case 'DownArrow':
             return <DownArrow width={width} height={height} fill={fill} style={style}/>;
+        case 'RightArrow':
+            return <DownArrow width={width} height={height} fill={fill} style={[style,{transform:[{rotateZ: '270deg'}]}]}/>;
         case 'Next':
             return <Next width={width} height={height} fill={fill} style={style}/>;
         case 'More':

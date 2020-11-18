@@ -1,50 +1,59 @@
 // @flow
 import * as React from 'react';
-import {Animated, Easing, Modal, View} from 'react-native';
+import {Animated, Easing, Modal, TouchableOpacity, View} from 'react-native';
 import style from "./style";
 import {Util} from "../../util";
+import Icon from "../Icons";
+import {AppStyles} from "../../App.style";
+import Text from "../Text";
+import {Amount} from "../Amount";
+import {ConfirmSlider} from "../ConfirmSlider";
+import {SliderModal} from "../SliderModal";
+import {PaymentProcess_ConfirmStep} from "./confirmStep";
 
-type Props = {};
-type State = {};
+type Props = {
+    close: ()=>void,
+    allowPaymentMethodSelection: boolean,
+    page: 1 | 2 | 3
+};
 
-export const PaymentProcess = () => {
-    const {width, height} = Util.Functions.GetDeviceDimensions();
-    const modalHeight = height * 0.8;
-    const animationVar = new Animated.Value(0);
 
-    React.useEffect(() => {
-        Animated.timing(animationVar, {
-            duration: 250,
-            toValue: 1,
-            easing: Easing.ease,
-            useNativeDriver: true
-        }).start();
-    }, []);
+export const PaymentProcess = (props: Props) => {
+    const modalRef = React.useRef();
+    const {width} = Util.Functions.GetDeviceDimensions();
+    const slideAnimation = React.useRef(new Animated.Value(1)).current;
+
+
+    const onChange = React.useCallback(() => {
+        Animated.timing(slideAnimation, {
+            toValue: 2,
+            duration: 250
+        })
+    }, [props.page]);
 
     const onClose = React.useCallback(() => {
-        Animated.timing(animationVar, {
-            duration: 250,
-            toValue: 0,
-            useNativeDriver: true
-        }).start(() => {
-            props.close();
-        });
+        modalRef.current.onClose();
     }, []);
 
     return (
-        <Modal visible={true} statusBarTranslucent={true} transparent={true}>
-            <Animated.View style={[style.mainContainer, {
-                height: modalHeight,
-                width: width,
-                transform: [{
-                    translateY: animationVar.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [modalHeight, 0]
-                    })
-                }]
-            }]}>
-
+        <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10}>
+            <Animated.View
+                style={{
+                    transform: [{
+                        translateX: slideAnimation.interpolate({
+                            inputRange: [1, 2, 3],
+                            outputRange: [0, 0, 0]
+                        })
+                    }]
+                }}>
+                <View style={{width: width}}>
+                    <PaymentProcess_ConfirmStep onClose={onClose}/>
+                </View>
             </Animated.View>
-        </Modal>
+        </SliderModal>
     );
 };
+
+PaymentProcess.defaultProps = {
+    allowPaymentMethodSelection: false,
+}

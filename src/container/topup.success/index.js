@@ -1,32 +1,42 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
+import moment from 'moment';
 import style from './style';
-import {AppHeader} from "../../components/AppHeader";
 import {AppStyles} from "../../App.style";
 import Text from "../../components/Text";
 import Icon from "../../components/Icons";
-import StandardButton from "../../components/Button";
+import Button from "../../components/Button";
+import {GradientContainer} from "../../components/GradientContainer";
 import {Util} from "../../util";
+import {useTranslation} from "react-i18next";
 
 
-type Props = {};
-export const TopupSuccess = (props: Props) => {
+type Props = {
+    params: { amt: number | string }
+};
+export const Topup_Success = (props: Props) => {
+    const {t} = useTranslation();
     const {params} = props.route;
     const goDashboard = () => {
         props.navigation.navigate('dashboard');
     }
     return (
-        <View style={{backgroundColor: AppStyles.header_bg_color_1}}>
-            <AppHeader headerText={""}/>
-            <View style={style.contentContainer}>
-                <View style={style.animationIcon}>
-                    <Icon name={"Animation_Payment_Success"}/>
-                </View>
-                <Text style={style.bigText}>Your wallet has been funded successfully</Text>
-
-                <StandardButton label={'Go To Dashboard'} loading={false} action={goDashboard} style={style.backButt}/>
+        <GradientContainer colors={AppStyles.gradiant_color_1} style={style.mainContainer}>
+            <View style={style.animationIcon}>
+                <Icon name={"Animation_Payment_Success"}/>
             </View>
-        </View>
+            <Text size={9} weight={'bold'} style={style.bigText}>{t('topUp.messages.1', {
+                amt: params.amt,
+                currency: Util.Constants.CURRENCY
+            })}</Text>
+            <View style={style.lineSeparator}/>
+            <Text size={6} weight={'regular'} style={style.bigText}>
+                {Util.Functions.DateTimeFormat(new Date())}
+
+            </Text>
+            <Button label={'Go To Dashboard'} type={'quaternary'} loading={false} action={goDashboard}
+                    style={style.backButt}/>
+        </GradientContainer>
     );
 };

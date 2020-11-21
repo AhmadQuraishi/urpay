@@ -14,6 +14,7 @@ type InputFieldProps = {
     field?: any,
     value?: string,
     styleType: 1 | 2 | 3 | 4,
+    fieldFormatter?: (value: string)=>string,
     placeholder: String,
     onChange?: (value: string) => void,
     onFocusOut: (name: string)=>void,
@@ -65,7 +66,7 @@ const InputField = (props: InputFieldProps) => {
         } else {
             return props.disabled;
         }
-    }, [props.form,props.disabled]);
+    }, [props.form, props.disabled]);
 
 
     /**
@@ -82,6 +83,16 @@ const InputField = (props: InputFieldProps) => {
         return FieldLabelStyle(props.styleType);
     }
 
+    const fieldValue = () => {
+        if (typeof props.fieldFormatter === 'function') {
+            return (
+                props.field ? props.fieldFormatter(props.field.value) : props.fieldFormatter(props.value)
+            )
+        } else {
+            return (props.field ? props.field.value : props.value)
+        }
+    }
+
     return (
         <View style={[props.style]}>
             {
@@ -92,7 +103,7 @@ const InputField = (props: InputFieldProps) => {
             }
             <View style={{justifyContent: 'center'}}>
                 <TextInput
-                    value={props.field ? props.field.value : props.value}
+                    value={fieldValue()}
                     onChangeText={handleText}
                     placeholder={props.placeholder}
                     style={textInputStyle()}

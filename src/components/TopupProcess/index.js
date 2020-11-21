@@ -1,0 +1,193 @@
+// @flow
+import * as React from 'react';
+import {Animated, Easing, View} from 'react-native';
+import {useDispatch, useSelector} from "react-redux";
+import {Util} from "../../util";
+import {AppStyles} from "../../App.style";
+import {SliderModal} from "../SliderModal";
+import {TopupProcess_ConfirmStep} from "./confirmStep";
+import {TopupProcess_SelectCard} from "./selectCard";
+import {Pages_AddCreditCard} from "../Pages.AddCreditCard";
+import type {CreditCardDetailsType} from "../../util/types";
+import {Loader} from "../Loader";
+import API from "../../api";
+import type {ReducerTypes} from "../../redux/redux.reducers";
+import {SetToast} from "../../redux/redux.actions/setToast";
+import MicroSite from "../MicrositeWebView";
+
+type Props = {
+    close: ()=>void,
+    amt: string,
+    formattedAmt: string,
+    onSuccess: (amt: string)=>void,
+    onConfirm: (cardDetails: CreditCardDetailsType)=>Promise,
+};
+
+
+export const TopupProcess = (props: Props) => {
+    const modalRef = React.useRef();
+    const {width, height} = Util.Functions.GetDeviceDimensions();
+    const dispatch = useDispatch();
+    const reduxState: ReducerTypes = useSelector(state => state);
+    const [microSiteURL, setMicroSiteURL] = React.useState(null);
+    const [submitting, setSubmitting] = React.useState(false);
+    const [selectedHeightIndex, setSelectedHeightIndex] = React.useState(1);
+    const [selectedCard, setSelectedCard] = React.useState(null);
+    const slideAnimation = React.useRef(new Animated.Value(1)).current;
+
+
+    const onClose = React.useCallback(() => {
+        modalRef.current.onClose();
+    }, []);
+
+    const updateSelectedPage = React.useCallback((page) => {
+        if (page === 3) {
+            setSelectedHeightIndex(2);
+        } else {
+            setSelectedHeightIndex(1);
+        }
+        Animated.spring(slideAnimation, {
+            toValue: page,
+            useNativeDriver: true,
+        }).start();
+    }, []);
+
+
+    const addNewCard = React.useCallback((values: CreditCardDetailsType) => {
+        setSelectedCard(values);
+        updateSelectedPage(1);
+    }, []);
+
+    const stopLoader = () => {
+        setTimeout(() => {
+            setSubmitting(false);
+        }, 200);
+    }
+
+    const closeMicroSite = React.useCallback((isForcedClose:boolean,withError:boolean,paymentId) => {
+        if(isForcedClose){
+            dispatch(SetToast('Issue', 'warning'));
+        }
+        setMicroSiteURL(null);
+    }, [])
+
+
+    /**
+     * initiate the payment, in case of 2D will call props.onSuccess in case of 3D security will open the microsite
+     * @param cardDetails
+     * @returns {Promise<unknown>}
+     */
+    const submitPayment = async (cardDetails: CreditCardDetailsType) => {
+        const walletNumber = reduxState.UserDetails.wallets[0].id;
+        setSubmitting(true);
+        try {
+            var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
+                amt: props.amt,
+                cardHolderName: cardDetails.cardHolderName,
+                cardNum: cardDetails.cardNumber,
+                currency: 'SAR',
+                cvv2: cardDetails.cvv,
+                displayNumber: cardDetails.nickname,
+                type: Util.Constants.TOPUP_TYPES.CREDIT,
+                walletNum: walletNumber,
+                expiryDate: cardDetails.expiry,
+                cardNetwork: "VISA"
+
+            });
+
+            if (initiateResponse.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), 'danger'));
+                stopLoader()
+                return Promise.reject();
+            } else {
+                if (initiateResponse.body.require3DSecurity === false && initiateResponse.body.status === Util.Constants.PAYMENT_STATUSES.SUCCESS) {
+                    stopLoader();
+                    props.onSuccess();
+                } else if (initiateResponse.body.require3DSecurity === false && initiateResponse.body.status !== Util.Constants.PAYMENT_STATUSES.SUCCESS) {
+                    dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), 'danger'));
+                } else if (initiateResponse.body.require3DSecurity === true) {
+                    setSubmitting(false);
+                    //return reject just to return the slider to original place
+                    setMicroSiteURL(initiateResponse.body.callBack3DSecurityURL);
+                    return Promise.reject();
+                }
+            }
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            stopLoader()
+            return Promise.reject();
+        }
+
+    }
+
+    /**
+     * this function will be used in case of 3D security, after coming back from micro site
+     * @returns {Promise<void>}
+     */
+    const confirmPayment = async () => {
+        //todo we have to check with BE what other statuses we have to handle and what related messages
+        try {
+            const confirmResponse = await API.API_Calls.Payments.confirmCardTopUp({
+                txnRefNum: initiateResponse.body.txnRefNum,
+                walletNum: walletNumber
+            })
+            if (confirmResponse.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(confirmResponse.errorCode), 'danger'));
+                stopLoader()
+                return;
+            } else {
+                //redirect to the success page
+                stopLoader()
+                props.onSuccess()
+            }
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            stopLoader()
+        }
+    }
+
+
+    return (
+        <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10}
+                     heightSizes={[450, height * 0.85]} selectedHeightIndex={selectedHeightIndex}>
+            <Animated.View
+                style={{
+                    flex: 1,
+                    flexDirection: 'row',
+                    opacity: slideAnimation.interpolate({
+                        inputRange: [1, 1.5, 2, 2.5, 3],
+                        outputRange: [1, 0.2, 1, 0.2, 1]
+                    }),
+                    transform: [{
+                        translateX: slideAnimation.interpolate({
+                            inputRange: [1, 2, 3],
+                            outputRange: [0, -width, -width * 2]
+                        })
+                    }]
+                }}>
+                <View style={{width: width}}>
+                    <TopupProcess_ConfirmStep onClose={onClose} addNewCardAction={updateSelectedPage.bind(this, 3)}
+                                              amt={props.amt} onConfirm={submitPayment.bind(this, selectedCard)}
+                                              changeCard={updateSelectedPage.bind(this, 3)}
+                                              isConfirmDisabled={selectedCard === null}
+                                              selectedCardDetails={selectedCard}/>
+                </View>
+                <View style={{width: width}}>
+                    <TopupProcess_SelectCard goBack={updateSelectedPage.bind(this, 1)}
+                                             addCard={updateSelectedPage.bind(this, 3)}/>
+                </View>
+                <View style={{width: width}}>
+                    <Pages_AddCreditCard close={updateSelectedPage.bind(this, 1)} onSubmit={addNewCard}/>
+                </View>
+            </Animated.View>
+            {
+                submitting && <Loader visible={true}/>
+            }
+            {
+                microSiteURL !== null && <MicroSite url={microSiteURL} close={closeMicroSite}/>
+            }
+        </SliderModal>
+    );
+};
+
+TopupProcess.defaultProps = {}

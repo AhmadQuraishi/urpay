@@ -1,18 +1,16 @@
 // @flow
 
 import * as React from 'react';
-import {View, ActivityIndicator, Platform} from 'react-native';
+import {Platform} from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
 import PublicNavigation from './routes.public';
 import {NavigationContainer} from '@react-navigation/native';
 import {useDispatch, useSelector} from 'react-redux';
 import {LOGIN_STATUS, SetLoginStatus} from '../redux/redux.actions/setLoginStatus';
 import PrivateNavigation from './routes.private';
-import {log} from 'react-native-reanimated';
 import {Splashscreen} from '../components/Splashscreen';
-import {AppStyles} from '../App.style';
-import axios from 'axios';
 import {Util} from "../util";
+import {Topup_Success} from "../container/topup.success";
 
 const MainRoutes = (props) => {
     const {LoginStatus} = useSelector((state) => state);

@@ -11,36 +11,30 @@ type Props = {
     onClose: ()=>void,
     showClose?: boolean,
     bgColor: string,
+    heightSizes?: Array<number>,
+    selectedHeightIndex: number,//index start from 1
 };
 export const SliderModal = React.forwardRef((props: Props, ref: any) => {
-    const {width, height} = Util.Functions.GetDeviceDimensions();
-    const [compHeight, setCompHeight] = React.useState(0);
+    const {width} = Util.Functions.GetDeviceDimensions();
     const animationVar = React.useRef(new Animated.Value(0)).current;
 
     React.useEffect(() => {
-        Animated.timing(animationVar, {
-            duration: 250,
-            toValue: compHeight,
-            easing: Easing.ease,
-            useNativeDriver: true
+        Animated.spring(animationVar, {
+            toValue: props.selectedHeightIndex,
+            useNativeDriver: false
         }).start();
-    }, [compHeight,animationVar]);
+    }, [props.selectedHeightIndex]);
 
 
     const onClose = React.useCallback(() => {
         Animated.timing(animationVar, {
-            duration: 250,
+            duration: 300,
             toValue: 0,
-            useNativeDriver: true
+            useNativeDriver: false
         }).start(() => {
             props.onClose();
         });
-    }, [animationVar]);
-
-    //get modal content height and set it in the state
-    const onLayoutReady = ({nativeEvent}) => {
-        setCompHeight(nativeEvent.layout.height);
-    }
+    }, []);
 
     React.useImperativeHandle(ref, () => ({
         onClose: onClose
@@ -55,15 +49,13 @@ export const SliderModal = React.forwardRef((props: Props, ref: any) => {
 
                 })
             }]}/>
-            <Animated.View onLayout={onLayoutReady} style={[style.mainContainer, {
+            <Animated.View style={[style.mainContainer, {
                 width: width,
-                backgroundColor:props.bgColor,
-                transform: [{
-                    translateY: animationVar.interpolate({
-                        inputRange: [0, compHeight],
-                        outputRange: [compHeight, 0]
-                    })
-                }]
+                height: animationVar.interpolate({
+                    inputRange: [0, ...props.heightSizes.map((h, index) => (index + 1))],
+                    outputRange: [0, ...props.heightSizes.map((h, index) => (h))]
+                }),
+                backgroundColor: props.bgColor,
             }]}>
                 {
                     props.showClose &&
@@ -77,6 +69,7 @@ export const SliderModal = React.forwardRef((props: Props, ref: any) => {
     );
 });
 
-SliderModal.defaultProps={
-    bgColor:AppStyles.base_color_9
+SliderModal.defaultProps = {
+    bgColor: AppStyles.base_color_9,
+    selectedHeightIndex: 0,
 }

@@ -22,17 +22,14 @@ export const QRModal = (props: Props) => {
     const animationVar = new Animated.Value(0);
 
     React.useEffect(() => {
-        Animated.timing(animationVar, {
-            duration: 250,
+        Animated.spring(animationVar, {
             toValue: 1,
-            easing: Easing.ease,
             useNativeDriver: true
         }).start();
     }, []);
 
     const onClose = React.useCallback(() => {
-        Animated.timing(animationVar, {
-            duration: 250,
+        Animated.spring(animationVar, {
             toValue: 0,
             useNativeDriver: true
         }).start(() => {

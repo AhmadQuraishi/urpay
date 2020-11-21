@@ -4,36 +4,32 @@ import {Util} from "../../util";
 
 const style = StyleSheet.create({
     mainContainer: {
-        height: '100%',
-        backgroundColor: AppStyles.header_bg_color_1,
-    },
-    contentContainer: {
-        marginTop: '30%',
+        flex: 1,
+        backgroundColor: AppStyles.primary_color_2,
+        paddingLeft: AppStyles.page_padding,
+        paddingRight: AppStyles.page_padding,
         alignItems: 'center',
-        paddingTop: "30%",
-        backgroundColor: AppStyles.bg_color_1,
-        height: Dimensions.get('window').height,
-        borderTopLeftRadius: 20,
-        borderTopRightRadius: 20,
-        paddingLeft: 20,
-        paddingRight: 20
     },
+
     bigText: {
         textAlign: 'center',
-        fontWeight: "600",
-        fontSize: Util.Functions.FontSize(15),
-        color: AppStyles.font_colored,
+        color: AppStyles.base_color_10,
     },
     animationIcon: {
         width: 350,
         height: 350,
-        position: 'absolute',
-        top: "-25%"
+    },
+    lineSeparator: {
+        backgroundColor: '#fff',
+        width: 30,
+        height: 5,
+        borderRadius:5,
+        marginTop:20,
+        marginBottom:20
     },
     backButt: {
         width: '100%',
-        marginTop: 'auto',
-        marginBottom: 300
+        marginTop: 100,
     }
 
 });

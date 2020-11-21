@@ -49,6 +49,29 @@ export const en = {
         remaining: 'Remaining',
         max: 'Max',
         currentBalance: 'Current Balance',
+        topupPayment: 'Top up payment',
+        method: 'Method',
+        debitCredit: 'Debit/Credit Card',
+        availableIn: 'Available In',
+        instant: 'Instant',
+        amount: 'Amount',
+        swipeToConfirm: 'Swipe To Confirm',
+        messages: {
+            1: 'You have successfully added \n{{amt}} {{currency}} to your wallet'
+        }
+    },
+    transfer: {
+        confirm: 'Confirm',
+        payment: 'Payment',
+        sendMoneyTo: 'Send Money To',
+        from: 'From',
+        selectedAccount: 'Selected Account',
+        availableIn: 'Available In',
+        instant: 'Instant',
+        transferAmt: 'Transfer Amount',
+        fee: 'Fee',
+        vat: 'VAT',
+        totalAmt:'Total Amount',
     },
     authentication: {
         login: 'Login',

@@ -1,6 +1,6 @@
 //@flow
 import React, {useEffect, useRef} from 'react'
-import {TextInput, View, Platform, KeyboardAvoidingView, ScrollView, TouchableWithoutFeedback} from 'react-native';
+import {TextInput, View, Platform, KeyboardAvoidingView, Keyboard, TouchableWithoutFeedback} from 'react-native';
 import {style} from './style'
 import Text from '../Text'
 import {AppHeader} from '../AppHeader'
@@ -12,11 +12,14 @@ import {ProgressBar} from "../ProgressBar";
 import {useTranslation} from "react-i18next";
 
 type Props = {
+    showAccountInfo?: boolean,
     balacne: string,
     max: string,
     currency: string,
     remaning: string,
-    action: () => void,
+    closeIcon: string,
+    closeAction: ()=>void,
+    action: (enteredAmt: string, formatedAmt: string) => void,
 };
 
 const Pages_TopUp = (props: Props) => {
@@ -32,7 +35,7 @@ const Pages_TopUp = (props: Props) => {
         //store the actual value without formatting
         amountToSend.current = value;
         if (value.length > 4) {
-            leftValues = Util.Functions.MoneyFormat(value.slice(0, -2), 0) ;
+            leftValues = Util.Functions.MoneyFormat(value.slice(0, -2), 0);
             rightValues = value.slice(-2);
         } else {
             const newVal = '0000' + value;
@@ -42,14 +45,18 @@ const Pages_TopUp = (props: Props) => {
         setAmount(leftValues + '.' + rightValues);
     };
 
+    const onSubmit = React.useCallback(() => {
+        textRef.current.blur()
+        props.action(amountToSend.current, amount)
+    }, [textRef, amount]);
+
     return (
         <View style={style.container}>
-            <AppHeader headerText={'TopUp'}/>
+            <AppHeader headerText={'TopUp'} leftIcon={{icon: props.closeIcon, action: props.closeAction}}/>
             <TextInput
                 style={style.textinput}
                 autoFocus={true}
                 ref={textRef}
-                onBlur={() => textRef.current.focus()}
                 blurOnSubmit={false}
                 keyboardType={Platform.OS == "android" ? "numeric" : "number-pad"}
                 onChangeText={changingAmount}
@@ -67,29 +74,32 @@ const Pages_TopUp = (props: Props) => {
             </View>
             <ProgressBar startColor={'red'} endColor={'blue'} percentage={'50%'} style={{borderRadius: 0}}/>
             <View style={style.infoContainer}>
-                <View>
-                    <View style={style.row}>
-                        <Text size={4}>
-                            {t('topUp.remaining')}: {props.balacne}
-                        </Text>
-                        <Text size={4}>
-                            {t('topUp.max')}: {props.max}
-                        </Text>
-                    </View>
-                    <View style={style.row}>
+                {
+                    props.showAccountInfo &&
+                    <View>
+                        <View style={style.row}>
+                            <Text size={4}>
+                                {t('topUp.remaining')}: {props.balacne}
+                            </Text>
+                            <Text size={4}>
+                                {t('topUp.max')}: {props.max}
+                            </Text>
+                        </View>
+                        <View style={style.row}>
 
-                        <Text size={4} style={{}}>
-                            {t('topUp.currentBalance')}
-                        </Text>
+                            <Text size={4} style={{}}>
+                                {t('topUp.currentBalance')}
+                            </Text>
 
-                        <Amount amount={30} amountStyle={{fontSize: Util.Functions.FontSize(4)}}
-                                currencyStyle={{fontSize: Util.Functions.FontSize(0)}} currency={'SAR'}/>
+                            <Amount amount={30} amountStyle={{fontSize: Util.Functions.FontSize(4)}}
+                                    currencyStyle={{fontSize: Util.Functions.FontSize(0)}} currency={'SAR'}/>
+                        </View>
                     </View>
-                </View>
+                }
                 <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={{flex: 1}}>
                     <View>
                         <Button style={{marginTop: 20, width: "95%", alignSelf: "center"}} label={'submit'}
-                                action={() => props.action(amountToSend.current)}/>
+                                action={onSubmit}/>
                     </View>
                 </KeyboardAvoidingView>
             </View>
@@ -99,6 +109,8 @@ const Pages_TopUp = (props: Props) => {
 };
 
 Pages_TopUp.defaultProps = {
-    currency: "SAR"
+    currency: "SAR",
+    showAccountInfo: true,
+    closeIcon: 'Back',
 }
 export default Pages_TopUp;

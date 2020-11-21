@@ -18,6 +18,7 @@ class _APIErrorCodes {
      * @returns {string|*}
      */
     getErrorMessage = (error: string, e) => {
+        console.log('YY: ', error);
         if (typeof _APIErrorCodes.CODES[error] !== "undefined") {
             return _APIErrorCodes.CODES[error].message;
         } else {

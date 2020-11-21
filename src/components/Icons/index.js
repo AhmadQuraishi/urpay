@@ -96,6 +96,7 @@ import DownArrow from '../../assets/icons/down-arrow'
 
 import Mastercard from '../../assets/icons/mastercard.svg';
 import Visa from '../../assets/icons/visa.svg';
+import MADA from '../../assets/icons/Mada_Logo.svg';
 
 import Alrjahi from '../../assets/icons/Scroll Group 2.svg';
 import ApplePay from '../../assets/icons/Apple-Pay-01.svg';
@@ -108,6 +109,8 @@ import CardBubbleLG from '../../assets/icons/9.1-card-bubble-large.svg';
 import CardBubbleSM from '../../assets/icons/9.2-card-bubble-small.svg';
 import SIM from '../../assets/icons/8-sim.svg';
 import LOGO from '../../assets/icons/10-URPay-logo-01.svg';
+
+import AddCircle from '../../assets/icons/add-circle.svg';
 
 
 type Props = {
@@ -342,6 +345,8 @@ function Icon(props: Props) {
             return <Visa width={width} height={height} fill={fill} style={style}/>;
         case 'Mastercard':
             return <Mastercard width={width} height={height} fill={fill} style={style}/>;
+        case 'MADA':
+            return <MADA width={width} height={height} fill={fill} style={style}/>;
         case 'MyQR':
             return <MyQR width={width} height={height} fill={fill} style={style}/>;
         case 'ScanQR':
@@ -376,6 +381,8 @@ function Icon(props: Props) {
             return <SIM width={width} height={height} fill={fill} style={style}/>;
         case 'LOGO':
             return <LOGO width={width} height={height} fill={fill} style={style}/>;
+        case 'AddCircle':
+            return <AddCircle width={width} height={height} fill={fill} style={style}/>;
 
 
         case 'Animation_Profile':

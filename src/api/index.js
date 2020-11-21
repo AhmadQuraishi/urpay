@@ -4,13 +4,14 @@ import axios from 'axios';
 import uuid from 'react-native-uuid';
 import {WalletManage} from "./walletMng";
 import Authentication from "./authentication";
+import Payments from "./payments";
 import _APIErrorCodes from "./_APIErrorCodes";
 import type {IndexInterface} from "./index.types";
 import type {APIHeaderType, APIResponseHeaderType} from "../util/types";
 
 
 class API extends _APIErrorCodes {
-    WALLET_CORE_API = 'http://172.20.10.2:8080';
+    WALLET_CORE_API = 'http://localhost:8080';
     WALLET_CORE_AUTH_API = 'http://34.246.12.93:15001';
     WALLET_COR_OTP_API = 'http://192.168.202.2:7000';
     AlRajhi_URL = 'https://gwt.alrajhibank.com.sa:9443/api-factory/dev';
@@ -103,6 +104,7 @@ class API extends _APIErrorCodes {
 
     API_Calls = {
         Authentication: new Authentication(this.validateResponse, this.callAPI.bind(this)),
+        Payments: new Payments(this.validateResponse, this.callAPI.bind(this)),
     }
 }
 

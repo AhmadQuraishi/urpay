@@ -4,11 +4,12 @@ import {AppStyles} from "../../App.style";
 const style = StyleSheet.create({
     mainContainer: {
         position: 'absolute',
+        overflow: 'hidden',
         borderTopLeftRadius: 15,
         borderTopRightRadius: 15,
         bottom: 0,
         left: 0,
-        backgroundColor: AppStyles.base_color_10,
+        backgroundColor: AppStyles.body_bg_color_5,
         shadowColor: AppStyles.base_color_8,
         shadowOpacity: 0.5,
     },

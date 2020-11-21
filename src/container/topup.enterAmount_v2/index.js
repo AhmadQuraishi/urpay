@@ -1,29 +1,36 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
-import Pages_TopUp from "../../components/Pages.Topup";
-import {PaymentProcess} from "../../components/PaymentProcess";
+import {connect} from "react-redux";
+import {bindActionCreators} from "redux";
+import Pages_TopUp from "../../components/Pages.TopupEnterAmount";
+import {TopupProcess} from "../../components/TopupProcess";
+import type {ReducerTypes} from "../../redux/redux.reducers";
+import {SetToast} from "../../redux/redux.actions/setToast";
 
 
 type Props = {};
 type States = {
     enteredAmt: string | number,
-    showPaymentProcess: boolean
+    formattedAmt: string,
+    showPaymentProcess: boolean,
+    submitting: boolean,
 };
 
-export class Topup_EnterAmount_V2 extends React.Component<Props, States> {
+class Topup_EnterAmount_V2 extends React.Component<Props, States> {
     constructor(props: Props) {
         super(props);
         this.state = {
             enteredAmt: null,
             showPaymentProcess: false,
+            formattedAmt: null,
+            submitting: false,
         }
     }
 
-    setAmountAction = (value) => {
-
+    setAmountAction = (value, formattedAmt) => {
         if (parseFloat(value) > 0) {
-            this.setState({enteredAmt: value, showPaymentProcess: true});
+            this.setState({enteredAmt: value, showPaymentProcess: true, formattedAmt: formattedAmt});
         }
     };
 
@@ -31,12 +38,35 @@ export class Topup_EnterAmount_V2 extends React.Component<Props, States> {
         this.setState({showPaymentProcess: false});
     }
 
+
+    onSuccess = () => {
+        this.setState({showPaymentProcess:false})
+        this.props.navigation.navigate('TopupSuccess', {amt: this.state.formattedAmt});
+    }
+
     render() {
         return (
-            <View style={{flex: 1}}>
-                <Pages_TopUp max={30} balacne={30} remaning={200} action={this.setAmountAction}/>
-                {this.state.showPaymentProcess === true && <PaymentProcess close={this.closePaymentProcess}/>}
-            </View>
+            <>
+                <View style={{flex: 1}}>
+                    <Pages_TopUp max={30} balacne={30} remaning={200} action={this.setAmountAction}/>
+                    {
+                        this.state.showPaymentProcess === true &&
+                        <TopupProcess close={this.closePaymentProcess} amt={this.state.formattedAmt}
+                                      onSuccess={this.onSuccess}/>
+                    }
+                </View>
+            </>
         );
     }
 }
+
+
+const mapActionToProps = (dispatch) => {
+    return bindActionCreators({SetToast}, dispatch)
+}
+
+const mapStateToProps = ({UserDetails}: ReducerTypes) => {
+    return ({UserDetails});
+}
+
+export default connect(mapStateToProps, mapActionToProps)(Topup_EnterAmount_V2)

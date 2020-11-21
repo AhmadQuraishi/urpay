@@ -24,6 +24,26 @@ class FormsValidations {
         jobTitle: Yup.string().required('Please enter'),
     });
 
+    addCard = Yup.object().shape({
+        cardHolderName: Yup.string().required('Please enter'),
+        cardNumber: Yup.string().min(13).max(16).required('Please enter'),
+        expiry: Yup.string().test('format', 'Please enter a valid expiry date', (value) => {
+            const currentYear = new Date().getFullYear().toString().substr(-2);
+            console.log(currentYear);
+            const checkNumber = new RegExp('^[0-9]{2}\/*[0-9]{2}$', 'g');
+            const isValidFormat = checkNumber.test(value);
+            if (isValidFormat === false) {
+                return false
+            }
+            const [month, year] = value.split('/');
+            if (parseInt(month) > 12 || (month < 1) || parseInt(year)< parseInt(currentYear)) {
+                return false
+            }
+            return true
+        }).required('Please enter'),
+        cvv: Yup.string().min(3, 'Enter correct cvv').max(3, 'Enter correct cvv').required('Please enter'),
+    })
+
 }
 
 module.exports = new FormsValidations();

@@ -8,12 +8,21 @@ import Icon from "../Icons";
 import {Amount} from "../Amount";
 import {ConfirmSlider} from "../ConfirmSlider";
 import {SliderModal} from "../SliderModal";
+import {useTranslation} from "react-i18next";
+import type {CreditCardDetailsType} from "../../util/types";
 
 type Props = {
+    isConfirmDisabled: boolean,
+    amt: string,
     onClose: ()=>void,
+    selectedCardDetails: CreditCardDetailsType | null,
     changeCard: ()=>void,
+    addNewCardAction: ()=>void,
+    onConfirm: ()=>void,
 };
-export const PaymentProcess_ConfirmStep = (props: Props) => {
+export const TopupProcess_ConfirmStep = (props: Props) => {
+    const {t} = useTranslation();
+
     const onClose = React.useCallback(() => {
         props.onClose();
     }, []);
@@ -22,18 +31,19 @@ export const PaymentProcess_ConfirmStep = (props: Props) => {
         <>
             <View style={style.padding}>
                 <View style={style.row}>
-                    <Text size={8} weight={'regular'} style={{color: AppStyles.primary_color_1}}>Top up
-                        payment</Text>
+                    <Text size={8} weight={'regular'}
+                          style={{color: AppStyles.primary_color_1}}>{t('topUp.topupPayment')}</Text>
                     <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
                         <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>
                     </TouchableOpacity>
                 </View>
                 <View style={style.row}>
                     <View>
-                        <Text size={2} weight={'light'}
-                              style={{color: AppStyles.base_color_5, marginBottom: 5}}>METHOD</Text>
+                        <Text size={2} weight={'light'} style={{color: AppStyles.base_color_5, marginBottom: 5}}>
+                            {t('topUp.method')}
+                        </Text>
                         <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_1}}>
-                            Debit/Credit Card
+                            {t('topUp.debitCredit')}
                         </Text>
                     </View>
                     {
@@ -41,29 +51,42 @@ export const PaymentProcess_ConfirmStep = (props: Props) => {
                         <Icon name={'RightArrow'} width={15} height={15} fill={'black'}/>
                     }
                 </View>
+                <TouchableOpacity style={style.row}
+                                  onPress={props.selectedCardDetails === null ? props.addNewCardAction : props.changeCard}>
+                    <View>
+                        <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_1, marginBottom: 5}}>
+                            {
+                                props.selectedCardDetails === null ? 'No Card Available' : props.selectedCardDetails.cardHolderName
+                            }
+                        </Text>
+                        {
+                            props.selectedCardDetails !== null &&
+                            <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
+                                {props.selectedCardDetails.cardNumber}
+                            </Text>
+                        }
+                    </View>
+                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                        {
+                            props.selectedCardDetails === null ?
+                                <Icon name={'AddCircle'} width={40} height={40} fill={AppStyles.primary_color_2}/>
+                                :
+                                <>
+                                    <Icon name={'Visa'} width={30} height={30} fill={'black'} style={{marginRight: 5}}/>
+                                    <Icon name={'RightArrow'} width={15} height={15} fill={'black'}/>
+                                </>
+                        }
+                    </View>
+                </TouchableOpacity>
                 <View style={style.row}>
                     <View>
                         <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_1, marginBottom: 5}}>
-                            Ali Bashiti
-                        </Text>
-                        <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
-                            234 XXXX XXXX
-                        </Text>
-                    </View>
-                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                        <Icon name={'Visa'} width={30} height={30} fill={'black'} style={{marginRight: 5}}/>
-                        <Icon name={'RightArrow'} width={15} height={15} fill={'black'}/>
-                    </View>
-                </View>
-                <View style={style.row}>
-                    <View>
-                        <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_1, marginBottom: 5}}>
-                            Available In
+                            {t('topUp.availableIn')}
                         </Text>
                     </View>
                     <View style={{flexDirection: 'row', alignItems: 'center'}}>
                         <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
-                            Instant
+                            {t('topUp.instant')}
                         </Text>
                     </View>
                 </View>
@@ -75,14 +98,13 @@ export const PaymentProcess_ConfirmStep = (props: Props) => {
                     </View>
                     <View style={{flexDirection: 'column', alignItems: 'flex-end'}}>
                         <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_5, marginBottom: 5}}>
-                            Amount
+                            {t('topUp.amount')}
                         </Text>
-                        <Amount amount={223} amountStyle={style.amount} currencyStyle={style.currency}/>
+                        <Amount amount={props.amt} currency={t('general.sar')} amountStyle={style.amount} currencyStyle={style.currency}/>
                     </View>
                 </View>
-                <ConfirmSlider placeholder={'Testing'} onConfirm={() => {
-                    console.log('ddd')
-                }}/>
+                <ConfirmSlider placeholder={'Testing'} onConfirm={props.onConfirm}
+                               isDisabled={props.isConfirmDisabled === true}/>
             </View>
         </>
     );

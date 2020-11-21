@@ -1,6 +1,7 @@
 // @flow
 
 import {Dimensions, PixelRatio, Platform, Alert as ReactAlert} from "react-native";
+import moment from 'moment';
 import Keychain from "react-native-keychain";
 import CryptoJS from "react-native-crypto-js";
 import {sha256} from "react-native-sha256";
@@ -259,7 +260,348 @@ class Functions {
 
         }
         return (sum % 10 !== 0) ? -1 : type;
+    };
+
+    DateTimeFormat(date, withTime: boolean = false, isRelative: boolean = false, lng: 'en' | 'ar' = 'en') {
+        return (moment(date).format(`MMM DD YYYY  hh:mm:ss A`));
     }
+
+    GetCreditCardType(cardNumber: string): string {
+        const visaReg = new RegExp('^4[0-9]{6,}$');
+        const masterReg = new RegExp('^5[1-5][0-9]{5,}|222[1-9][0-9]{3,}|22[3-9][0-9]{4,}|2[3-6][0-9]{5,}|27[01][0-9]{4,}|2720[0-9]{3,}$');
+
+        const isVisa = visaReg.test(cardNumber);
+        const isMaster = masterReg.test(cardNumber);
+        const isMada = Constants.MADA_BIN.indexOf(cardNumber.substring(0, 6)) > -1;
+
+        console.log('IS MADA', isMada, cardNumber.substring(0, 6));
+        //we have to check mada first because MADA is subset of VISA & MASTER
+        if (isMada) {
+            return Constants.CREDIT_CARD_TYPES.MADA
+        }
+        if (isVisa) {
+            return Constants.CREDIT_CARD_TYPES.VISA
+        }
+        if (isMaster) {
+            return Constants.CREDIT_CARD_TYPES.MASTER
+        }
+        return false
+    }
+
+    GenerateQRCodeDATA(QR: QRType) {
+        let tipOrConvenienceIndecator = '';
+        let tampleteLanguage = '';
+        let additionalData = '';
+        let AdditionalAmounts = '';
+        let saqrDataObj = {};
+        let crc = '1111'
+        //validating postal code should start with 1-8 only
+        if (QR.postalCode) {
+            let str = QR.postalCode.toString();
+            const validatepostalcode = str.slice(0, 1);
+            if (validatepostalcode > 8) {
+                return false;
+            }
+        }
+
+        const returnLengthString = (val) => {
+            if (val < 10) {
+                return `0${val}`;
+            } else {
+                return `${val}`;
+            }
+        };
+
+
+        const list = [
+            {name: 'PayloadFormatIndicator', maxLength: 2, id: '00', mandatory: true, value: '01'},//static
+            {name: 'PointofInitiationMethod', maxLength: 2, id: '01', mandatory: true, value: QR.dynamic ? '12' : '11'},//static code or dynamic code
+            {name: 'visa', maxLength: 99, id: '02', mandatory: false, value: QR.visa},
+            {name: 'masterCard', maxLength: 99, id: '04', mandatory: false, value: QR.masterCard},
+            {name: 'unionPay', maxLength: 99, id: '15', mandatory: false, value: QR.unionPay},
+            {name: 'GlobalUniqueID', maxLength: 16, id: '00', mandatory: true, value: 'SA.GOV.SAMA.SAQR'},
+            {name: 'SAQRid', maxLength: 16, id: '01', mandatory: true, value: QR.SAQRid},//id from sama
+            {name: 'ver', maxLength: 6, id: '02', mandatory: true, value: QR.ver},//version from sama
+            {name: 'InstanceID', maxLength: 2, id: '03', mandatory: true, value: QR.InstanceID},//from sama
+            {name: 'dateAndTime', maxLength: 31, id: '04', mandatory: true, value: QR.dateAndTime},//should be start and end date of qr : ByyyymmddThhmmnnyyyymmddThhmmss
+            {name: 'CategoryCode', maxLength: 4, id: '52', mandatory: true, value: QR.CategoryCode},//category of merchant(ex:fastfood resturant) we get from the list of codes provided in the document
+            {name: 'currencyCode', maxLength: 3, id: '53', mandatory: true, value: '682'},
+            {name: 'transAmount', maxLength: 13, id: '54', mandatory: false, value: QR.transAmount},
+            {name: 'fixedFee', maxLength: 13, id: '56', mandatory: false, value: QR.fixedFee},//if i want  to add a fee with a fixed number
+            {name: 'PercentFee', maxLength: 5, id: '57', mandatory: false, value: QR.PercentFee},///if i want  to add a fee with a percentage number
+            {name: 'countryCode', maxLength: 2, id: '58', mandatory: true, value: 'SA'},
+            {name: 'merchantName', maxLength: 25, id: '59', mandatory: true, value: QR.merchantName},
+            {name: 'merchantCity', maxLength: 15, id: '60', mandatory: true, value: QR.merchantCity},//the name should match the city names provided in the document
+            {name: 'postalCode', maxLength: 10, id: '61', mandatory: false, value: QR.postalCode},
+            {name: 'lang', maxLength: 2, id: '00', mandatory: false, value: 'AR'},
+            {name: 'ArName', maxLength: 25, id: '01', mandatory: false, value: QR.ArName},
+            {name: 'ArCity', maxLength: 15, id: '02', mandatory: false, value: QR.ArCity},
+            {name: 'crc', maxLength: 4, id: '63', mandatory: true, value: crc},//idk....
+            //from here bellow are addtional data .. not sure if it works 100%
+            {name: 'billNo', maxLength: 25, id: '01', mandatory: false, value: QR.billNo},
+            {name: 'mobileNo', maxLength: 25, id: '02', mandatory: false, value: QR.mobileNo},
+            {name: 'storeLabel', maxLength: 25, id: '03', mandatory: false, value: QR.storeLabel},
+            {name: 'loyeltyNo', maxLength: 25, id: '04', mandatory: false, value: QR.loyeltyNo},
+            {name: 'RefLabel', maxLength: 25, id: '05', mandatory: false, value: QR.RefNo},
+            {name: 'CustomerLabel', maxLength: 25, id: '06', mandatory: false, value: QR.CustomerLabel},
+            {name: 'TerminalLabel', maxLength: 25, id: '07', mandatory: false, value: QR.TerminalLabel},
+            {name: 'purposeOfTrans', maxLength: 25, id: '08', mandatory: false, value: QR.purposeOfTrans},
+            {
+                name: 'AdditionalConsumerDataReq',
+                maxLength: 3,
+                id: '09',
+                mandatory: false,
+                value: QR.AdditionalConsumerDataReq,
+            },
+            {name: 'MerchantTaxID', maxLength: 20, id: '10', mandatory: false, value: QR.MerchantTaxID},
+            {name: 'MerchantChannel', maxLength: 3, id: '11', mandatory: false, value: QR.MerchantChannel},
+        ];
+
+
+        for (const item of list) {
+
+            if (item.mandatory == true && item.value === undefined) {
+                console.log(item.name);
+                return false;
+            } else if (item.value !== undefined) {
+                const Length = item.value.toString().length;
+                let result = returnLengthString(Length);
+                if (Length <= item.maxLength) {
+                    saqrDataObj[item.name] = `${item.id}${result}${item.value}`;
+                } else {
+                    return false;
+                }
+            } else {
+                saqrDataObj[item.name] = '';
+            }
+        }
+
+
+        const tampleteContentLength = (saqrDataObj.GlobalUniqueID + saqrDataObj.SAQRid + saqrDataObj.ver + saqrDataObj.InstanceID + saqrDataObj.dateAndTime).length;
+        const tampleteContent = `32${tampleteContentLength}${saqrDataObj.GlobalUniqueID}${saqrDataObj.SAQRid}${saqrDataObj.ver}${saqrDataObj.InstanceID}${saqrDataObj.dateAndTime}`;
+
+
+        if (QR.fixedFee !== undefined) {
+            tipOrConvenienceIndecator = `550202${saqrDataObj.fixedFee}`; //optional //length = 99
+        }
+        if (QR.percentageFee !== undefined) {
+            tipOrConvenienceIndecator = `550203${saqrDataObj.percentageFee}`; //optional //length = 99
+        }
+
+        if (QR.tipOrConvenienceIndecatorUser) {
+            tipOrConvenienceIndecator = `550201`;
+        }
+
+
+        if (QR.ArName !== undefined) {
+            const tempLangLength = `${saqrDataObj.lang}${saqrDataObj.nameAr}${saqrDataObj.cityAr}`.length;
+            tampleteLanguage = `64${tempLangLength}${saqrDataObj.lang}${saqrDataObj.ArName}${saqrDataObj.ArCity}`;
+        }
+
+
+        if (QR.tranVATamount !== undefined) {
+            let TransactionVATAmount = `01${VATAmount.length}${QR.tranVATamount}`;
+            length = `${saqrDataObj.GlobalUniqueID}${TransactionVATAmount}`.length;
+            AdditionalAmounts = `54${length}${saqrDataObj.GlobalUniqueID}${TransactionVATAmount}`;
+            let additionalDataLength = `${saqrDataObj.billNo}${saqrDataObj.mobileNo}${saqrDataObj.storeLabel}${saqrDataObj.loyeltyNo}${saqrDataObj.RefLabel}${saqrDataObj.CustomerLabel}${saqrDataObj.TerminalLabel}${saqrDataObj.purposeOfTrans}${saqrDataObj.AdditionalConsumerDataReq}${saqrDataObj.MerchantTaxID}${saqrDataObj.MerchantChannel}${AdditionalAmounts}`.length;
+            additionalData = `62${additionalDataLength}${saqrDataObj.billNo}${saqrDataObj.mobileNo}${saqrDataObj.storeLabel}${saqrDataObj.loyeltyNo}${saqrDataObj.RefLabel}${saqrDataObj.CustomerLabel}${saqrDataObj.TerminalLabel}${saqrDataObj.purposeOfTrans}${saqrDataObj.AdditionalConsumerDataReq}${saqrDataObj.MerchantTaxID}${saqrDataObj.MerchantChannel}${AdditionalAmounts}`;
+        }
+
+        let final =
+            saqrDataObj.PayloadFormatIndicator +
+            saqrDataObj.PointofInitiationMethod +
+            saqrDataObj.visa +
+            saqrDataObj.masterCard +
+            saqrDataObj.unionPay +
+            tampleteContent +
+            saqrDataObj.CategoryCode +
+            saqrDataObj.currencyCode +
+            saqrDataObj.transAmount +
+            tipOrConvenienceIndecator +
+            saqrDataObj.countryCode +
+            saqrDataObj.merchantName +
+            saqrDataObj.merchantCity +
+            saqrDataObj.postalCode +
+            additionalData +
+            tampleteLanguage +
+            saqrDataObj.crc;
+        return final;
+    }
+
+    GetDataFromQR(QR: string) {
+
+        const LangItems = (id) => {
+            switch (id) {
+                case '00':
+                    return 'lang';
+
+                case '01':
+                    return 'ArName';
+
+                case '02':
+                    return 'ArCity';
+                default:
+                    return '';
+            }
+        }
+
+        const addAmountItems = (id) => {
+            switch (id) {
+                case '00':
+                    return 'Global';
+
+                case '01':
+                    return 'TransVATamount';
+                default:
+                    return '';
+            }
+        }
+
+        const additionalDataItems = (id) => {
+            switch (id) {
+                case '01':
+                    return 'billNo';
+
+                case '02':
+                    return 'mobileNo';
+                case '03':
+                    return 'storeLabel';
+                case '04':
+                    return 'loyeltyNo';
+                case '05':
+                    return 'RefNo';
+                case '06':
+                    return 'CustomerLabel';
+                case '07':
+                    return 'TerminalLabel';
+                case '08':
+                    return 'purposeOfTrans';
+                case '09':
+                    return 'AdditionalConsumerDataReq';
+                case '10':
+                    return 'MerchantTaxID';
+                case '11':
+                    return 'MerchantChannel';
+                case '54':
+                    return 'AdditionalAmounts';
+                default:
+                    return '';
+            }
+        }
+
+        const idItems = (id) => {
+            switch (id) {
+                case '00':
+                    return 'GlobalUniqueID';
+
+                case '01':
+                    return 'SAQRid';
+
+                case '02':
+                    return 'ver';
+                case '03':
+                    return 'InstanceID';
+                case '04':
+                    return 'dateAndTime';
+                default:
+                    return '';
+            }
+        }
+
+        const mainItems = (id) => {
+            switch (id) {
+                case '00':
+                    return 'PayloadFormatIndicator';
+
+                case '01':
+                    return 'PointofInitiationMethod';
+
+                case '02':
+                    return 'visa';
+
+                case '04':
+                    return 'masterCard';
+
+                case '15':
+                    return 'UnionPay';
+
+                case '32':
+                    return 'templateContent';
+
+                case '52':
+                    return 'categoryCode';
+
+                case '53':
+                    return 'currencyCode';
+
+                case '54':
+                    return 'transAmount';
+                case '55':
+                    return 'tipOrConvenienceIndecator';
+                case '56':
+                    return 'fixedFee'
+                case '57':
+                    return 'PercentFee'
+                case '58':
+                    return 'countryCode';
+                case '59':
+                    return 'merchantName';
+                case '60':
+                    return 'merchantCity';
+                case '61':
+                    return 'postalCode';
+                case '62':
+                    return 'additionalData';
+                case '63':
+                    return 'crc';
+                case '64':
+                    return "tampleteLanguage"
+                default:
+                    return ""
+            }
+        }
+
+
+        //============== START ================
+        let string = QR;
+        const obj = {};
+        while (string !== '') {
+            let Length = string.substring(2, 4);
+            let id = string.substring(0, 2);
+            let objName = mainItems(id);
+            obj[objName] = string.substring(4, 4 + parseInt(Length));
+            string = string.substring(4 + parseInt(Length));
+
+        }
+
+        const getIDDATA = (obj, type) => {
+            const obj2 = {};
+            while (obj !== '') {
+                let Length = obj.substring(2, 4);
+                let _id = obj.substring(0, 2);
+
+                let objName = type === 'id' ? idItems(_id) : type === 'addData' ? additionalDataItems(_id) : type === 'lang' ? LangItems(_id) : addAmountItems(_id);
+                obj2[objName] = obj.substring(4, 4 + parseInt(Length));
+                obj = obj.substring(4 + parseInt(Length));
+            }
+            return obj2;
+        }
+
+        if (obj.templateContent !== undefined) {
+            obj.templateContent = getIDDATA(obj.templateContent, 'id');
+        }
+        if (obj.additionalData !== undefined) {
+            obj.additionalData = getIDDATA(obj.additionalData, 'addData');
+        }
+        if (obj?.additionalData?.AdditionalAmounts !== undefined) {
+            obj.additionalData.AdditionalAmounts = getIDDATA(obj.additionalData.AdditionalAmounts, 'add');
+        }
+        if (obj.tampleteLanguage !== undefined) {
+            obj.tampleteLanguage = getIDDATA(obj.tampleteLanguage, 'lang');
+        }
+        return obj;
+    }
+
 }
 
 

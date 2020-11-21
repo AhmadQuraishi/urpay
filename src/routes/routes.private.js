@@ -10,11 +10,11 @@ import {IsRajhiCustomer} from "../container/upgrade.isRajhiCustomer";
 import Profile from "../container/profile";
 import {TopupList} from "../container/topup.list";
 import {Topup_EnterAmount} from "../container/topup.enterAmount";
-import {TopupSuccess} from "../container/topup.success";
+import {Topup_Success} from "../container/topup.success";
 import Profile_KYC from "../container/profile.KYC";
 import {Topup_CardManagement} from "../container/topup.cardManagement";
 import {Navigation_MoreNav} from "../components/Navigation.moreNav";
-import {Topup_EnterAmount_V2} from "../container/topup.enterAmount_v2";
+import Topup_EnterAmount_V2 from "../container/topup.enterAmount_v2";
 
 
 const Tabs = createBottomTabNavigator();
@@ -31,7 +31,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'TopupList'} component={TopupList}/>
             <StackNavigation.Screen name={'TopupEnterAmount'} component={Topup_EnterAmount_V2}/>
             <StackNavigation.Screen name={'TopupCardManage'} component={Topup_CardManagement}/>
-            <StackNavigation.Screen name={'CreditcardSuccess'} component={TopupSuccess}/>
+            <StackNavigation.Screen name={'TopupSuccess'} component={Topup_Success}/>
             <StackNavigation.Screen name={'ProfileKYC'} component={Profile_KYC}/>
         </StackNavigation.Navigator>
     );

@@ -23,6 +23,7 @@ import {Navigation_MoreNav} from "../../components/Navigation.moreNav";
 import {MoreOptions} from "./MoreOption";
 import {QRModal} from "../../components/QRModal";
 import {ProfilePicture} from "../../components/ProfilePicture";
+import {TransferProcess} from "../../components/TransferProcess";
 
 
 type Props = {};
@@ -36,6 +37,7 @@ export const Login_WithCamera = (props: Props): * => {
 
 
     React.useEffect(() => {
+
         AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME)
             .then(name => {
                 if (name) {
@@ -44,6 +46,18 @@ export const Login_WithCamera = (props: Props): * => {
                     setUserDisplayName("Hello there!")
                 }
             })
+        console.log(Util.Functions.GenerateQRCodeDATA({
+            dynamic: true,
+            SAQRid: 'M123456789A65432',
+            ver: '010000',
+            InstanceID: '01',
+            dateAndTime: 'B20200122T09000120210122T090001',
+            CategoryCode: '5814',
+            transAmount: 15.75,
+            merchantName: 'FALCON CAFE',
+            merchantCity: 'RIYADH',
+            crc: 6304
+        }))
     }, []);
 
     const onMenuToggle = React.useCallback(async () => {
@@ -95,6 +109,7 @@ export const Login_WithCamera = (props: Props): * => {
         if (deviceId && password) {
             try {
                 const response = await API.API_Calls.Authentication.login({passCode: password});
+                console.log('RES: ', response.body.wallets);
                 setSubmitting(false);
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -146,6 +161,7 @@ export const Login_WithCamera = (props: Props): * => {
             </Modal>
             {showQR && <QRModal close={showQRToggle}/>}
             <MoreOptions show={showMoreOptions} close={onMenuToggle}/>
+            <TransferProcess transferType={'toMerchant'} close={() => (null)}/>
         </>
     );
 };

@@ -1,43 +1,52 @@
 // @flow
 
 import Constants from './constants';
+import {Util} from "./index";
 
 export interface FunctionsInterface {
-    FontSize(size: number): number,
+    FontSize(size: number): number;
 
-    GetDeviceDimensions(): { width: number, height: number },
+    GetDeviceDimensions(): { width: number, height: number }
 
-    HexToRgb(hex: string): string | null,
+    HexToRgb(hex: string): string | null
 
-    MoneyFormat(amount: number, decimalCount: number, decimal: string, thousands: string): string | false,
+    MoneyFormat(amount: number, decimalCount: number, decimal: string, thousands: string): string | false
 
-    GetIDType(ID: string): IDTypeTyps,
+    GetIDType(ID: string): IDTypeTyps
 
-    BioAuthentication(options: any): Promise<{ username: string, password: string } | null>,
+    BioAuthentication(options: any): Promise<{ username: string, password: string } | null>
 
-    GetValue(value?: string): string,
+    GetValue(value?: string): string
 
-    IsDeviceSupportBio(): Promise<boolean>,
+    IsDeviceSupportBio(): Promise<boolean>
 
-    EnabledBio(username: string, password: string): Promise<any>,
+    EnabledBio(username: string, password: string): Promise<any>
 
-    ResetBio(): Promise<any>,
+    ResetBio(): Promise<any>
 
-    Logging(text: string, type: 'log' | 'info' | 'error'): void,
+    Logging(text: string, type: 'log' | 'info' | 'error'): void
 
-    HashPassword(password: string): Promise<string>,
+    HashPassword(password: string): Promise<string>
 
-    GetHijriYearFromGregorian(gregorianDate: number | string): number,
+    GetHijriYearFromGregorian(gregorianDate: number | string): number
 
-    GetMothsList(): Array<{ label: string, value: number }>,
+    GetMothsList(): Array<{ label: string, value: number }>
 
-    GetDaysList(): Array<{ label: string, value: number }>,
+    GetDaysList(): Array<{ label: string, value: number }>
 
-    GetYearsList(type: 'gregorian' | 'hijri', length: number): Array<{ label: string, value: number }>,
+    GetYearsList(type: 'gregorian' | 'hijri', length: number): Array<{ label: string, value: number }>
 
     Alert(header: string, message: string, id: string | number, successButtText: string, failureButtText: string, action: (id, isSuccess) => void): void
 
     ValidateSaudiID(id: string): 1 | 2 | -1
+
+    DateTimeFormat(date, withTime: boolean, isRelative: boolean, lng: 'en' | 'ar'): string
+
+    GetCreditCardType(card: string): string | false,
+
+    GenerateQRCodeDATA(QRData: QRType): string,
+
+    GetDataFromQR(QR: string): QRType,
 }
 
 export type WalletTypes = 'C' | 'M';
@@ -105,4 +114,14 @@ export type QRType = {
     AdditionalConsumerDataReq?: string,
     MerchantTaxID?: string,
     MerchantChannel?: string,
+}
+
+export type CreditCardDetailsType = {
+    cardHolderName: string,
+    cardNumber: string,
+    expiry: string,
+    cvv: string,
+    saveCard: string,//boolean but will be as string
+    nickname: string,
+    isFav: string,//boolean but will be as string
 }

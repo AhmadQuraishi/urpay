@@ -5,16 +5,19 @@ import {PanGestureHandler, State} from 'react-native-gesture-handler';
 import style from './style';
 import Text from "../Text";
 import {AppStyles} from "../../App.style";
+import {useTranslation} from "react-i18next";
 
 
 type Props = {
     placeholder: string,
     dragBgColor: string,
     bgColor: stting,
-    onConfirm: ()=>void,
+    isDisabled: boolean,
+    onConfirm: ()=>Promise<>,//reject the promise to return the slider to original position
 };
 
 export const ConfirmSlider = (props: Props) => {
+    const {t} = useTranslation();
     const [compWidth, setCompWidth] = React.useState(0);
     const buttonWidth = React.useRef(70).current;
     const _xTranslateAnimation = React.useRef(new Animated.Value(0)).current;
@@ -28,30 +31,25 @@ export const ConfirmSlider = (props: Props) => {
                         translationX: _xTranslateAnimation
                     }
                 }
-            ], (x) => {
-                console.log('aaa', x)
-            })
+            ], {useNativeDriver: false})
         )
     }
 
     //used to change the state
     const onStateChange = ({nativeEvent}) => {
         if (nativeEvent.oldState === State.ACTIVE) {
-            console.log('xx', nativeEvent);
             const confirmRange = compWidth * 0.6;
-            if (nativeEvent.translationX < -confirmRange) {
-                Animated.timing(_xTranslateAnimation, {
-                    toValue: -compWidth,
-                    duration: 200,
-                    easing: Easing.ease
+            if (nativeEvent.translationX > confirmRange) {
+                Animated.spring(_xTranslateAnimation, {
+                    toValue: compWidth - buttonWidth,
+                    useNativeDriver: false,
                 }).start(() => {
-                    props.onConfirm();
+                    onConfirm();
                 });
             } else {
-                Animated.timing(_xTranslateAnimation, {
+                Animated.spring(_xTranslateAnimation, {
                     toValue: 0,
-                    duration: 200,
-                    easing: Easing.ease
+                    useNativeDriver: false
                 }).start();
             }
         }
@@ -61,9 +59,19 @@ export const ConfirmSlider = (props: Props) => {
         setCompWidth(nativeEvent.layout.width);
     }
 
+    const onConfirm = async () => {
+        try {
+            await props.onConfirm();
+        } catch (e) {
+            //reset in case of failed
+            _xTranslateAnimation.setValue(0);
+        }
+    }
+
 
     return (
-        <View onLayout={onLayoutReady} style={{width: '100%', alignItems: 'flex-end'}}>
+        <View onLayout={onLayoutReady}
+              style={{width: '100%', alignItems: 'flex-end', opacity: props.isDisabled === true ? 0.5 : 1}}>
             <Animated.View style={[style.mainContainer, {
                 backgroundColor: props.bgColor,
                 width: _xTranslateAnimation.interpolate({
@@ -74,9 +82,10 @@ export const ConfirmSlider = (props: Props) => {
             }]}>
                 <Text size={4} weight={'light'} numberOfLines={1} ellipsizeMode={'head'}
                       style={{color: AppStyles.base_color_4, position: 'absolute', right: 20}}>
-                    Swipe To Confirm
+                    {t('topUp.swipeToConfirm')}
                 </Text>
-                <PanGestureHandler onGestureEvent={onMove()} onHandlerStateChange={onStateChange}>
+                <PanGestureHandler onGestureEvent={props.isDisabled === true ? undefined : onMove()}
+                                   onHandlerStateChange={onStateChange}>
                     <Animated.View style={{
                         width: buttonWidth,
                         height: '100%',

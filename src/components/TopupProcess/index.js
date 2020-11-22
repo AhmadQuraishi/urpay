@@ -78,7 +78,9 @@ export const TopupProcess = (props: Props) => {
      * @returns {Promise<unknown>}
      */
     const submitPayment = async (cardDetails: CreditCardDetailsType) => {
+        console.log('sss',reduxState.UserDetails.wallets)
         const walletNumber = reduxState.UserDetails.wallets[0].id;
+        console.log('xxx',cardDetails)
         setSubmitting(true);
         try {
             var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({

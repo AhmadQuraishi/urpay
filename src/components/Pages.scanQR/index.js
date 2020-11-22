@@ -11,18 +11,25 @@ import {useTranslation} from "react-i18next";
 
 type Props = {
     scannedQRCode: (code: string)=>void,
+    enableQRScanning: boolean,
     showQRCode: ()=>void,
 };
 export const Pages_ScanQR = (props: Props) => {
     const {t} = useTranslation();
 
     //todo scan QR code
-    const onScan = React.useCallback((code) => {
-        props.scannedQRCode(code);
-    }, []);
+    const onScan = React.useCallback(({data}) => {
+        if (props.enableQRScanning === false) {
+            return;
+        }
+
+        if (data) {
+            props.scannedQRCode(data);
+        }
+    }, [props.enableQRScanning]);
     return (
         <View style={style.mainContainer}>
-            <RNCamera captureAudio={false} style={{width: '100%', height: '100%'}}/>
+            <RNCamera captureAudio={false} style={{width: '100%', height: '100%'}} onBarCodeRead={onScan}/>
             <View style={style.overlay}/>
             <Icon name={'Scanning'} width={300} height={300} fill={'rgba(255,255,255,0.5)'}
                   style={{position: 'absolute'}}/>

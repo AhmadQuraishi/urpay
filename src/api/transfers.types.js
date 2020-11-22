@@ -1,3 +1,5 @@
+// @flow
+
 export interface TransfersInterface {
 
 }
@@ -31,6 +33,6 @@ export type WalletToWalletExecutionReqType = {
 }
 
 export type WalletToWalletExecutionResType = {
-    newBalance:{value:number, currency:string},
-    transactionId:string,
+    newBalance: { value: number, currency: string },
+    transactionId: string,
 }

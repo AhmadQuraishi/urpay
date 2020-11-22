@@ -15,17 +15,19 @@ export type InitiateCardTopUpReqType = {
     walletNum: string,
     amt: number,
     currency: string,
-    cardNetwork: 'MADA' | 'VISA' | 'MASTER' | 'ApplyPay',
+    cardNetwork: string,
     cardNum: string,
     cardHolderName: string,
     cvv2: string,
     expiryDate: string,
     displayNumber: string,
-    type: 'Debit' | 'Credit'
+    type: string
 }
+
 
 export type InitiateCardTopUpResType = {
     txnRefNum: string,
+    paymentRefNum: string,
     require3DSecurity: boolean,
     callBack3DSecurityURL?: string,
     status?: string,
@@ -48,10 +50,28 @@ export type ValidateCardTopUpResType = {
 }
 
 export type ConfirmCardTopUpReqType = {
+    amt: number | string,
+    currency: string,
     walletNum: string,
     txnRefNum: string,
+    paymentRefNum: string,
 }
 
 export type ConfirmCardTopUpResType = {
     status: string,
+}
+
+
+export type ExecuteApplePayReqType = {
+    walletNum: string,
+    amt: number,
+    currency: string,
+    applePayToken: string,
+    displayNumber: string,
+    cardType: string
+}
+
+export type ExecuteApplePayResType = {
+    status: string,
+    txnRefNum: string,
 }

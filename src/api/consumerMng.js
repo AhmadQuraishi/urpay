@@ -23,7 +23,7 @@ class ConsumerMng extends ConsumerMngMapping {
         const msgRqHdr: APIHeaderType = {}
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('get', FUNCTION_URL, {}, msgRqHdr, requestData);
             return Promise.resolve(this.getConsumerDetailsRes(response));
         } catch (e) {
             return Promise.reject(e);

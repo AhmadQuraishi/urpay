@@ -20,59 +20,26 @@ type Props = {
     route: any,
 };
 export const Login_Passcode = (props: Props) => {
-    const {t} = useTranslation();
+    const {t, i18n} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
     const [submitting, setSubmitting] = React.useState(false);
 
     const onSubmit = React.useCallback(async (passcode) => {
         return new Promise(async (resolve, reject) => {
-            try {
-                setSubmitting(true);
+            setSubmitting(true);
+            const response = await Util.SharedProcess.LoginProcess({
+                passcode: passcode,
+                otpToken: reduxState.LoginProcessStatues.otpRef,
+                mobileNum: reduxState.LoginProcessStatues.mobile,
+                poiNum: reduxState.LoginProcessStatues.poiNumber,
+                lang: i18n.language
+            })
+            dispatch(SetLoginProcessDataAction({deviceId: response.deviceId, passcode: passcode}))
+            //navigate to
+            props.navigation.navigate('Auth_EnableBio');
+            resolve();
 
-                // call login API
-                const resp = await API.API_Calls.Authentication.login({
-                    otpToken: reduxState.LoginProcessStatues.otpRef,
-                    mobileNumber: reduxState.LoginProcessStatues.mobile,
-                    passCode: passcode,
-                    poiNum: reduxState.LoginProcessStatues.poiNumber
-                })
-                setSubmitting(false);
-
-                if (resp.withError === true) {
-                    dispatch(SetToast(API.getErrorMessage(resp.errorCode), "danger"));
-                    return;
-                } else {
-                    dispatch(SetUserDetails({
-                        consumerId: resp.body.consumerId,
-                        consumerName: resp.body.consumerName,
-                        consumerStatus: resp.body.consumerStatus,
-                        IdExpiryStatus: resp.body.idExpiryStatus,
-                        IdValidationStatus: resp.body.idValidationStatus,
-                        kycDate: resp.body.kycDate,
-                        kycStatus: resp.body.kycStatus,
-                        mobile: resp.body.mobileNumber,
-                        userId: resp.body.userId,
-                        wallets: resp.body.wallets.map(wallet => ({
-                            id: wallet.id,
-                            type: wallet.type,
-                            tier: wallet.tier
-                        }))
-                    }));
-                    dispatch(SetLoginProcessDataAction({deviceId: resp.body.deviceToken, passcode: passcode}))
-
-                    //store security key , device token & set IsDeviceLoggedIn as true in async storage
-                    await Util.SharedProcess.SaveLoggedInUserInLocalStorage(resp.body.securityToken, resp.body.deviceToken, 'true');
-
-                    //navigate to
-                    props.navigation.navigate('Auth_EnableBio');
-                }
-                resolve();
-            } catch (e) {
-                setSubmitting(false);
-                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-                reject();
-            }
         })
     }, []);
 

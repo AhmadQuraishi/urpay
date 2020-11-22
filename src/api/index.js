@@ -8,6 +8,7 @@ import Payments from "./payments";
 import _APIErrorCodes from "./_APIErrorCodes";
 import type {IndexInterface} from "./index.types";
 import type {APIHeaderType, APIResponseHeaderType} from "../util/types";
+import ConsumerMng from "./consumerMng";
 
 
 class API extends _APIErrorCodes {
@@ -104,6 +105,7 @@ class API extends _APIErrorCodes {
 
     API_Calls = {
         Authentication: new Authentication(this.validateResponse, this.callAPI.bind(this)),
+        ConsumerMng: new ConsumerMng(this.validateResponse, this.callAPI.bind(this)),
         Payments: new Payments(this.validateResponse, this.callAPI.bind(this)),
     }
 }

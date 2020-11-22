@@ -24,13 +24,16 @@ import {MoreOptions} from "./MoreOption";
 import {QRModal} from "../../components/QRModal";
 import {ProfilePicture} from "../../components/ProfilePicture";
 import {TransferProcess} from "../../components/TransferProcess";
+import {useTranslation} from "react-i18next";
 
 
 type Props = {};
 export const Login_WithCamera = (props: Props): * => {
     const dispatch = useDispatch();
+    const {t, i18n} = useTranslation();
     const [showQR, setShowQR] = React.useState(false);
     const [isPasscodeVisible, setIsPasscodeVisible] = React.useState(false);
+    const [enableQRScanning, setEnableQRScanning] = React.useState(true);
     const [showMoreOptions, setShowMoreOptions] = React.useState(false);
     const [submitting, setSubmitting] = React.useState(false);
     const [userDisplayName, setUserDisplayName] = React.useState(null);
@@ -41,9 +44,14 @@ export const Login_WithCamera = (props: Props): * => {
         AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME)
             .then(name => {
                 if (name) {
-                    setUserDisplayName(name);
+                    const {en, ar} = JSON.parse(name);
+                    if (i18n.language === 'en') {
+                        setUserDisplayName(en);
+                    } else {
+                        setUserDisplayName(ar);
+                    }
                 } else {
-                    setUserDisplayName("Hello there!")
+                    setUserDisplayName(t('loginWithCamera.helloThere'))
                 }
             })
         console.log(Util.Functions.GenerateQRCodeDATA({
@@ -71,6 +79,18 @@ export const Login_WithCamera = (props: Props): * => {
     const showQRToggle = React.useCallback(() => {
         setShowQR(!showQR);
     }, [showQR]);
+
+    const QRCodeScanned = React.useCallback((code) => {
+        setEnableQRScanning(false);
+
+        //read QR DATA for merchant
+        const result = Util.Functions.GetDataFromQR(code)
+        if (result) {
+            console.log(result);
+        } else {
+            dispatch(SetToast(t('general.messages.6'), 'warning'));
+        }
+    }, []);
 
     const onLogin = React.useCallback(async () => {
         let deviceId, password;
@@ -108,30 +128,14 @@ export const Login_WithCamera = (props: Props): * => {
         //user has been authenticated using biometric
         if (deviceId && password) {
             try {
-                const response = await API.API_Calls.Authentication.login({passCode: password});
-                console.log('RES: ', response.body.wallets);
+                setSubmitting(true);
+                await Util.SharedProcess.LoginProcess({passcode: password, lang: i18n.language});
                 setSubmitting(false);
-                if (response.withError === true) {
-                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                } else {
-                    dispatch(SetUserDetails({
-                        consumerId: response.body.consumerId,
-                        userId: response.body.userId,
-                        mobile: response.body.mobileNumber,
-                        wallets: response.body.wallets,
-                        kycStatus: response.body.kycStatus,
-                        kycDate: response.body.kycDate,
-                        IdValidationStatus: response.body.idValidationStatus,
-                        IdExpiryStatus: response.body.idExpiryStatus,
-                        consumerStatus: response.body.consumerStatus,
-                        consumerName: response.body.consumerName
-                    }))
-                    dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
-                }
+                dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
             } catch (e) {
-                console.log(e);
                 setSubmitting(false);
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+                reject();
             }
         } else {
             dispatch(SetToast(API.getErrorMessage(''), 'danger'));
@@ -141,14 +145,14 @@ export const Login_WithCamera = (props: Props): * => {
 
     return (
         <>
-            <Pages_ScanQR showQRCode={showQRToggle}>
+            <Pages_ScanQR showQRCode={showQRToggle} scannedQRCode={QRCodeScanned} enableQRScanning={enableQRScanning}>
                 <>
                     <AppHeader style={{position: 'absolute', top: 0, zIndex: 100}}>
                         <TouchableOpacity style={style.sideNavIconContainer} onPress={onMenuToggle}>
                             <Icon name={'side-menu'} width={30} height={30} fill={'#fff'}/>
                         </TouchableOpacity>
                     </AppHeader>
-                    <ProfilePicture mainContainerStyle={style.profileImgContainer}/>
+                    <ProfilePicture mainContainerStyle={style.profileImgContainer} profileName={userDisplayName}/>
                     <Button type={'quaternary'} label={'Login'} loading={false} action={onLogin}
                             style={style.loginButt}/>
                 </>
@@ -161,7 +165,7 @@ export const Login_WithCamera = (props: Props): * => {
             </Modal>
             {showQR && <QRModal close={showQRToggle}/>}
             <MoreOptions show={showMoreOptions} close={onMenuToggle}/>
-            <TransferProcess transferType={'toMerchant'} close={() => (null)}/>
+            {/*<TransferProcess transferType={'toMerchant'} close={() => (null)}/>*/}
         </>
     );
 };

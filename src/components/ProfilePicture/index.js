@@ -13,12 +13,12 @@ type Props = {
     img: string,
     mainContainerStyle?: any,
     showName?: boolean,
-    profileName: string,
+    profileName: string | null,
     imgSize?: number,
     imgBgColor?: any,
     profileNameTextStyle?: any,
 };
-export const ProfilePicture = (props: Props) => {
+export const ProfilePicture = (props: Props): any => {
     const {t} = useTranslation();
     return (
         <View style={props.mainContainerStyle}>

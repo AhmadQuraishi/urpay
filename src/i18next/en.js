@@ -17,6 +17,7 @@ export const en = {
             3: 'We are not able to read your credentials from keychain',
             4: 'To know about your transactions\nand latest offers',
             5: 'Are you sure you want to logout?',
+            6: 'Wrong QR Code'
         }
     },
     KYC: {
@@ -39,6 +40,7 @@ export const en = {
     loginWithCamera: {
         more: "More",
         forgetMe: 'Forget Me',
+        helloThere: 'Hello There!'
     },
     dateSelectionPage: {
         day: 'DD',
@@ -71,7 +73,7 @@ export const en = {
         transferAmt: 'Transfer Amount',
         fee: 'Fee',
         vat: 'VAT',
-        totalAmt:'Total Amount',
+        totalAmt: 'Total Amount',
     },
     authentication: {
         login: 'Login',

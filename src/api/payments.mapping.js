@@ -3,7 +3,7 @@ import type {APIResponseStructureType, APIResponseType} from "../util/types";
 import type {GetConsumerDetailsResType} from "./consumerMng.types";
 import type {
     ConfirmCardTopUpReqType,
-    ConfirmCardTopUpResType,
+    ConfirmCardTopUpResType, ExecuteApplePayReqType, ExecuteApplePayResType,
     InitiateCardTopUpReqType,
     InitiateCardTopUpResType,
     ValidateCardTopUpReqType,
@@ -55,6 +55,7 @@ class PaymentsMapping {
                 withError: false,
                 body: {
                     txnRefNum: body.transactionReferenceNumber,
+                    paymentRefNum: body.paymentReferenceNumber,
                     require3DSecurity: body.secure3DFlg === true,
                     callBack3DSecurityURL: body.secure3DCallbackURL,
                     status: body.status,
@@ -108,7 +109,12 @@ class PaymentsMapping {
 
     confirmCardTopUpReq(req: ConfirmCardTopUpReqType): any {
         return ({
-            transactionReferenceNumber: req.txnRefNum
+            transactionReferenceNumber: req.txnRefNum,
+            paymentReferenceNumber: req.paymentRefNum,
+            amount: {
+                value: req.amt,
+                currency: req.currency
+            }
         })
     }
 
@@ -131,6 +137,45 @@ class PaymentsMapping {
                 withError: false,
                 body: {
                     status: body.status
+                }
+            }
+        )
+    }
+
+
+    ExecuteApplePayReq(req: ExecuteApplePayReqType): any {
+        return ({
+            amount: {
+                value: req.amt,
+                currency: req.currency
+            },
+            transactionType: 'ApplePay',
+            applePayToken: req.applePayToken,
+            displayNumber: req.displayNumber,
+            cardType: req.cardType
+        })
+    }
+
+    ExecuteApplePayRes(res: any): { body: ExecuteApplePayResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null
+            })
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    status: body.status,
+                    txnRefNum: body.transactionReferenceNumber
                 }
             }
         )

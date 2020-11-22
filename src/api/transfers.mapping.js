@@ -1,14 +1,14 @@
 // @flow
 import type {APIResponseStructureType, APIResponseType} from "../util/types";
-import type {GetConsumerDetailsResType} from "./consumerMng.types";
 import type {
-    WalletToWalletExecutionReqType, WalletToWalletExecutionResType,
+    WalletToWalletExecutionReqType,
+    WalletToWalletExecutionResType,
     WalletToWalletValidationReqType,
     WalletToWalletValidationResType
 } from "./transfers.types";
 
 class TransfersMapping {
-    validate: (res: APIResponseStructureType)=>*;
+    validate: (res: APIResponseStructureType)=>any;
 
     constructor(validateFun: any) {
         this.validate = validateFun;

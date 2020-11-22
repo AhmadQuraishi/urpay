@@ -21,6 +21,7 @@ export class Constants {
 
     TOPUP_TYPES = {CREDIT: 'Credit', DEBIT: 'Debit'}
 
+    //used to show the right icon
     CREDIT_CARD_TYPES = {VISA: 'VISA', MASTER: 'MASTER', MADA: 'MADA'};
 
     //used in wallet to wallet transfer call
@@ -30,6 +31,13 @@ export class Constants {
 
     PAYMENT_STATUSES = {
         SUCCESS: 'Success',
+    }
+
+    //used in initiate payment (top-up)
+    CARD_NETWORK = {
+        MADA: 'MADA',
+        VISA: 'VISA',
+        MASTER: 'MASTER'
     }
 
     FEES_CATEGORIES = {

@@ -18,10 +18,11 @@ import Cards_Transaction from "../../components/Cards.TranslistCard";
 import {Cards_DashboardActionCard} from "../../components/Cards.DashboardActionCard";
 import {Dashboard_TransactionsList} from "./transactionList";
 import {Dashboard_ActionCards} from "./actionCards";
+import type {ReducerTypes} from "../../redux/redux.reducers";
 
 type Props = {};
 export const Dashboard = (props: Props) => {
-    const {UserDetails} = useSelector((state) => state);
+    const reduxState: ReducerTypes = useSelector((state) => state);
     const yAnimatedValue = React.useRef(new Animated.Value(0)).current;
     const _deviceHeight = React.useRef(Dimensions.get('window').width).current;
     const [showUpgrade, setShowUpgrade] = React.useState(false);
@@ -62,7 +63,7 @@ export const Dashboard = (props: Props) => {
                 setShowUpgrade(true);
             }
         },
-        [UserDetails],
+        [reduxState.UserDetails],
     );
 
     const mainHeaderAnimation = React.useRef({
@@ -163,8 +164,8 @@ export const Dashboard = (props: Props) => {
                     />
 
                     <Text withAnimation={true} size={5} weight={'light'} style={[_style.userName, userNameAnimation]}>
-                        {UserDetails.firstName
-                            ? `Good Morning ${UserDetails.firstName}`
+                        {reduxState.UserDetails.showingNameBasedOnLang
+                            ? `Good Morning ${reduxState.UserDetails.showingNameBasedOnLang}`
                             : 'Hello there!'}
                     </Text>
                     <Animated.View style={[_style.lineSeparator, lineSeparatorAnimation]}/>
@@ -193,9 +194,9 @@ export const Dashboard = (props: Props) => {
                                 </View>
                             </View>
                             {
-                                UserDetails.walletTier !== 'G' && (
+                                reduxState.UserDetails.walletTier !== 'G' && (
                                     <View style={[_style.pagePadding, _style.spaceBetweenContainers]}>
-                                        <UserLevel level={walletTier(UserDetails.walletTier)}/>
+                                        <UserLevel level={walletTier(reduxState.UserDetails.walletTier)}/>
                                     </View>
                                 )
                             }

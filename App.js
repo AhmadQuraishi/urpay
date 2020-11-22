@@ -21,7 +21,7 @@ import {Dashboard} from "./src/container/dashboard";
 import {Pages_DateSelection} from "./src/components/Pages.DateSelection";
 
 
-const RootReducer = createStore(Reducers);
+export const RootReducer = createStore(Reducers);
 
 type StatesTypes = {
     isLoggedIn: null | boolean,

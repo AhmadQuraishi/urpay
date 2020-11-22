@@ -2,7 +2,9 @@
 import type {APIResponseType, WalletTypes} from "../util/types";
 
 export interface ConsumerMngInterface {
-    getConsumerDetails(req: GetConsumerDetailsReqType): Promise<{ body: GetConsumerDetailsResType } & APIResponseType>
+    getConsumerDetails(req: GetConsumerDetailsReqType): Promise<{ body: GetConsumerDetailsResType } & APIResponseType>,
+
+    getConsumerProfileDisplayDetails(req: GetConsumerProfileDisplayDetailsReqType): Promise<{ body: GetConsumerProfileDisplayDetailsResType } & APIResponseType>,
 }
 
 export type GetConsumerDetailsReqType = {

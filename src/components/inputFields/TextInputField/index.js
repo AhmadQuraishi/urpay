@@ -53,12 +53,13 @@ const InputField = (props: InputFieldProps) => {
     }, [])
 
     const handleText = React.useCallback((newValue) => {
+        const hasFormat = typeof props.fieldFormatter === 'function';
         if (props.form) {
-            props.form.handleChange(props.field.name)(newValue);
+            props.form.handleChange(props.field.name)(hasFormat ? props.fieldFormatter(newValue) : newValue);
         } else {
-            props.onChange(newValue);
+            props.onChange(hasFormat ? props.fieldFormatter(newValue) : newValue);
         }
-    }, []);
+    }, [props.fieldFormatter]);
 
     const isFieldDisabled = React.useCallback(() => {
         if (props.form) {

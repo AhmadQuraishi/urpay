@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import {Image, Modal, ScrollView, StyleSheet, TouchableOpacity, View} from 'react-native';
+import AsyncStorage from '@react-native-community/async-storage';
 import style from './style';
 import Icon from '../../components/Icons';
 import Switcher from '../../components/Switcher';
@@ -13,10 +14,11 @@ import Text from "../../components/Text";
 import {Profile_OptionItem} from "./optionItem";
 import {ProfilePicture} from "../../components/ProfilePicture";
 import {QRModal} from "../../components/QRModal";
+import type {ReducerTypes} from "../../redux/redux.reducers";
 
 const Profile = (props) => {
     const {navigation} = props;
-    const {UserDetails} = useSelector(state => state);
+    const reduxState: ReducerTypes = useSelector(state => state);
     const [showQR, setShowQR] = React.useState(false);
     const [location, setLocation] = useState(false);
     const [notifications, setNotification] = useState(false);
@@ -24,8 +26,15 @@ const Profile = (props) => {
     const [showAuth, setShowAuth] = useState(false);
 
     React.useEffect(() => {
-        setIsBioEnabled(UserDetails.biometricEnabled);
-    }, [UserDetails.biometricEnabled]);
+        AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO).then(val => {
+            if(val === 'true'){
+                setIsBioEnabled(true);
+            }else{
+                setIsBioEnabled(false);
+            }
+        })
+
+    }, []);
 
 
     const ConfigProfile = [
@@ -100,12 +109,12 @@ const Profile = (props) => {
             <AppHeader headerText={'Profile'} leftIcon={{icon: "Back", action: goBack}}/>
             <View style={{flex: 1}}>
                 <View style={style.header}>
-                    <ProfilePicture imgSize={70}/>
+                    <ProfilePicture imgSize={70} showName={false}/>
                     <View style={style.nameRowContainer}>
                         <View style={{flex: 1}}/>
                         <View style={{flex: 2, alignItems: 'center'}}>
                             <Text size={8} weight={"regular"} style={{color: AppStyles.base_color_10}}>
-                                Ali Bashiti
+                                {reduxState.UserDetails.showingNameBasedOnLang}
                             </Text>
                         </View>
                         <TouchableOpacity style={{flex: 1, alignItems: 'flex-end'}} onPress={QRToggle}>
@@ -158,7 +167,7 @@ const Profile = (props) => {
                     <Profile_ChangeBiometricStatus_Passcode/>
                 </CustomToast>
             </Modal>
-            {showQR &&<QRModal close={QRToggle} userName={'Ali Bashiti'}/>}
+            {showQR && <QRModal close={QRToggle} userName={'Ali Bashiti'}/>}
         </>
     );
 };

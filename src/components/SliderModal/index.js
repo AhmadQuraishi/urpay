@@ -9,13 +9,14 @@ import Icon from "../Icons";
 
 type Props = {
     onClose: ()=>void,
+    isModal: boolean,
     showClose?: boolean,
     bgColor: string,
     heightSizes?: Array<number>,
     selectedHeightIndex: number,//index start from 1
 };
 export const SliderModal: any = React.forwardRef((props: Props, ref: any): any => {
-    const {width} = Util.Functions.GetDeviceDimensions();
+    const {width, height} = Util.Functions.GetDeviceDimensions();
     const animationVar = React.useRef(new Animated.Value(0)).current;
 
     React.useEffect(() => {
@@ -47,8 +48,9 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
     React.useImperativeHandle(ref, () => ({
         onClose: onClose
     }))
-    return (
-        <Modal visible={true} statusBarTranslucent={true} transparent={true}>
+
+    const renderContent = () => (
+        <>
             <Animated.View style={[style.overlay, {
                 opacity: animationVar.interpolate({
                     inputRange: [0, 1],
@@ -73,11 +75,31 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
                 }
                 {props.children}
             </Animated.View>
-        </Modal>
-    );
+        </>
+    )
+
+    if (props.isModal === true) {
+        return (
+            <Modal visible={true} statusBarTranslucent={true} transparent={true}>
+                {
+                    renderContent()
+                }
+            </Modal>
+        );
+    } else {
+        return (
+            <View style={style.mainContainerNoModule}>
+                {
+                    renderContent()
+                }
+            </View>
+        );
+    }
+
 });
 
 SliderModal.defaultProps = {
     bgColor: AppStyles.base_color_9,
     selectedHeightIndex: 0,
+    isModal: true,
 }

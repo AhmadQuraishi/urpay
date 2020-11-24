@@ -76,7 +76,7 @@ class Functions {
             const cred = await Keychain.getGenericPassword(options);
             return Promise.resolve(cred);
         } catch (e) {
-            this.Logging(e, 'error');
+            this.Logging(e, 'info');
             return Promise.resolve(null);
         }
     }

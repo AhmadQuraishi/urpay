@@ -44,9 +44,12 @@ export interface FunctionsInterface {
 
     GetCreditCardType(card: string): string | false;
 
+    CalculateFees(data: { category: string, txnAmt: number, percentage?: number, feeAmt: number, vatAmt: number }): { total: number, fee: number }
+
     GenerateQRCodeDATA(QRData: QRType): string;
 
     GetDataFromQR(QR: string): QRType;
+
 }
 
 export type WalletTypes = 'C' | 'M';
@@ -75,7 +78,7 @@ export type APIResponseHeaderType = {
 export type APIResponseType = {
     withError: boolean,
     errorCode?: string,
-    body: null | {}
+    body: null | any
 }
 
 export type APIResponseStructureType = {
@@ -85,6 +88,7 @@ export type APIResponseStructureType = {
 }
 
 export type QRType = {
+    to: 'merchant' | 'consumer',
     dynamic: boolean,
     masterCard?: string,
     visa?: string,
@@ -96,12 +100,12 @@ export type QRType = {
     CategoryCode: string,
     transAmount?: number | string,
     fixedFee?: number | string,
-    PercentFee?: number | string,
+    percentFee?: number | string,
     merchantName: string,
     merchantCity: string,
     postalCode?: number | string,
-    ArName?: string,
-    ArCity?: string,
+    arName?: string,
+    arCity?: string,
     crc: string,
     billNo?: string,
     mobileNo?: string,
@@ -110,10 +114,11 @@ export type QRType = {
     RefNo?: string,
     CustomerLabel?: string,
     TerminalLabel?: string,
+    additionalData?: { additionalConsumerDataReq?: string, billNo: string, mobileNo: string, storeLabel: string, loyeltyNo: string, CustomerLabel: string, TerminalLabel: string, purposeOfTrans: string, merchantTaxID: string, merchantChannel: string, },
+    tranVATamount?: string | number,
     purposeOfTrans?: string,
-    AdditionalConsumerDataReq?: string,
-    MerchantTaxID?: string,
-    MerchantChannel?: string,
+    merchantTaxID?: string,
+    merchantChannel?: string,
 }
 
 export type CreditCardDetailsType = {

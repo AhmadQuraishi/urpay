@@ -7,38 +7,12 @@ import {Util} from "./index";
 import {SetToast} from "../redux/redux.actions/setToast";
 import SetUserDetails from "../redux/redux.actions/setUserDetails";
 import {LOGIN_STATUS, SetLoginStatus} from "../redux/redux.actions/setLoginStatus";
+import type {GetConsumerDetailsResType} from "../api/consumerMng.types";
+import type {WalletManageResType} from "../api/walletMng.types";
 
 class SharedProcess {
 
-    /**
-     * call login API and wallet details and set localStorage and return the wallet details.
-     * @param mobile
-     * @param passcode
-     * @returns {Promise<R>}
-     * @constructor
-     */
-    // LoginProcess(mobile: string, passcode: string): * {
-    //     return new Promise(async (resolve, reject) => {
-    //         try {
-    //             const response = await API.API_Calls.Login(mobile, passcode);
-    //             const walletDts = await API.API_Calls.GetWalletDts(mobile, null, 'full');
-    //
-    //             const userName = walletDts.firstName ? walletDts.firstName : "Hello There!";
-    //             const img = walletDts.profImage ? walletDts.profImage : "";
-    //
-    //             await Promise.all([
-    //                 AsyncStorage.setItem('mobile', mobile),
-    //                 AsyncStorage.setItem('name', userName),
-    //                 AsyncStorage.setItem('img', img),
-    //             ])
-    //             resolve(walletDts);
-    //         } catch (e) {
-    //             reject(e);
-    //         }
-    //     })
-    // }
-
-    async SaveLoggedInUserInLocalStorage(securityToken: string, deviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }): Promise<any> {
+    async SaveLoggedInUserInLocalStorage(securityToken: string, deviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string): Promise<any> {
         await Promise.all([
             AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME, JSON.stringify(userName)),
             AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SECURITY_TOKEN, securityToken),
@@ -92,10 +66,17 @@ class SharedProcess {
             }
 
             try {
-                const consumerDetails = await API.API_Calls.ConsumerMng.getConsumerDetails({consumerId: response.body.consumerId})
+                const [consumerDetails, walletDetails] = await Promise.all([
+                    API.API_Calls.ConsumerMng.getConsumerDetails({consumerId: response.body.consumerId}),
+                    API.API_Calls.WalletManage.getWalletDts({walletId: response.body.wallets[0].id})
+                ])
 
                 if (consumerDetails.withError === true) {
-                    RootReducer.dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+                    RootReducer.dispatch(SetToast(API.getErrorMessage(consumerDetails.errorCode), "danger"));
+                    reject();
+                    return;
+                } else if (walletDetails.withError === true) {
+                    RootReducer.dispatch(SetToast(API.getErrorMessage(walletDetails.errorCode), "danger"));
                     reject();
                     return;
                 } else {
@@ -111,13 +92,14 @@ class SharedProcess {
                         jobCategory: consumerDetails.body.jobCategory,
                         profilePic: consumerDetails.body.profilePic,
                         showName: consumerDetails.body.showName,
+                        availableBalance: walletDetails.body.availableBalance
                     }))
 
                     //store security key , device token & set IsDeviceLoggedIn as true in async storage
                     await this.SaveLoggedInUserInLocalStorage(response.body.securityToken, response.body.deviceToken, 'true', {
                         ar: consumerDetails.body.name.ar,
                         en: consumerDetails.body.name.en
-                    });
+                    }, response.body.consumerId);
 
                     //navigate to
                     resolve({deviceId: response.body.deviceToken});

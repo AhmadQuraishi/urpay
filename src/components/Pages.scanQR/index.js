@@ -1,8 +1,7 @@
 // @flow
 import * as React from 'react';
-import {View, TouchableOpacity} from 'react-native';
+import {View, TouchableOpacity, Vibration} from 'react-native';
 import style from './style';
-// import style from "../../container/dashboard/cameraStyle";
 import {RNCamera} from "react-native-camera";
 import Icon from "../Icons";
 import Text from "../Text";
@@ -24,6 +23,7 @@ export const Pages_ScanQR = (props: Props) => {
         }
 
         if (data) {
+            Vibration.vibrate([400]);
             props.scannedQRCode(data);
         }
     }, [props.enableQRScanning]);

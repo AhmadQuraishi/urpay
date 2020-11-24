@@ -1,30 +1,27 @@
 // @flow
 import * as React from 'react';
-import {Modal, TouchableOpacity, View} from 'react-native';
+import {Modal, TouchableOpacity} from 'react-native';
 import * as Keychain from 'react-native-keychain';
 import AsyncStorage from "@react-native-community/async-storage";
 import style from './style';
 import Icon from "../../components/Icons";
-import Text from "../../components/Text";
 import API from '../../api';
 import {Util} from "../../util";
 import Button from "../../components/Button";
 import CustomToast from "../../components/customToast";
 import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
 import {useDispatch} from "react-redux";
-import SetUserDetails from "../../redux/redux.actions/setUserDetails";
 import {Loader} from "../../components/Loader";
 import {SetToast} from "../../redux/redux.actions/setToast";
 import {Login_WithCamera_Passcode} from "../auth.login.withCamera.passcode";
 import {Pages_ScanQR} from "../../components/Pages.scanQR";
-import {ClearReducer} from "../../redux/redux.actions/clearRedcuers";
 import {AppHeader} from "../../components/AppHeader";
-import {Navigation_MoreNav} from "../../components/Navigation.moreNav";
 import {MoreOptions} from "./MoreOption";
 import {QRModal} from "../../components/QRModal";
 import {ProfilePicture} from "../../components/ProfilePicture";
-import {TransferProcess} from "../../components/TransferProcess";
 import {useTranslation} from "react-i18next";
+import {TransferProcess} from "../../components/TransferProcess";
+import type {QRType} from "../../util/types";
 
 
 type Props = {};
@@ -37,6 +34,7 @@ export const Login_WithCamera = (props: Props): * => {
     const [showMoreOptions, setShowMoreOptions] = React.useState(false);
     const [submitting, setSubmitting] = React.useState(false);
     const [userDisplayName, setUserDisplayName] = React.useState(null);
+    const [txnDetails, setTxnDetails] = React.useState<null | QRType>(null);
 
 
     React.useEffect(() => {
@@ -55,8 +53,12 @@ export const Login_WithCamera = (props: Props): * => {
                 }
             })
         console.log(Util.Functions.GenerateQRCodeDATA({
+            storeLabel: 'Al MALAZ STORE',
+            TerminalLabel: '2334334',
+            tranVATamount: '1.00',
             dynamic: true,
             SAQRid: 'M123456789A65432',
+            fixedFee: 50,
             ver: '010000',
             InstanceID: '01',
             dateAndTime: 'B20200122T09000120210122T090001',
@@ -66,6 +68,7 @@ export const Login_WithCamera = (props: Props): * => {
             merchantCity: 'RIYADH',
             crc: 6304
         }))
+
     }, []);
 
     const onMenuToggle = React.useCallback(async () => {
@@ -80,6 +83,10 @@ export const Login_WithCamera = (props: Props): * => {
         setShowQR(!showQR);
     }, [showQR]);
 
+    /**
+     * QR code scanned and we get the code. we are going to stop scanning until we validate the code
+     * @type {function(*=): void}
+     */
     const QRCodeScanned = React.useCallback((code) => {
         setEnableQRScanning(false);
 
@@ -87,9 +94,20 @@ export const Login_WithCamera = (props: Props): * => {
         const result = Util.Functions.GetDataFromQR(code)
         if (result) {
             console.log(result);
+            setTxnDetails(result);
         } else {
             dispatch(SetToast(t('general.messages.6'), 'warning'));
+            setEnableQRScanning(true);
         }
+    }, []);
+
+    /**
+     * Close transfer pop-up that appear when we scan the QR code
+     * @type {function(): void}
+     */
+    const closeTransferModal = React.useCallback(() => {
+        setTxnDetails(null);
+        setEnableQRScanning(true);
     }, []);
 
     const onLogin = React.useCallback(async () => {
@@ -165,7 +183,22 @@ export const Login_WithCamera = (props: Props): * => {
             </Modal>
             {showQR && <QRModal close={showQRToggle}/>}
             <MoreOptions show={showMoreOptions} close={onMenuToggle}/>
-            {/*<TransferProcess transferType={'toMerchant'} close={() => (null)}/>*/}
+            {
+                txnDetails !== null &&
+                <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toMerchant'}
+                                 amountDetails={{
+                                     amt: txnDetails.transAmount ? parseFloat(txnDetails.transAmount) : null,
+                                     total: 33,
+                                     vat: 23,
+                                     fee: txnDetails.fixedFee
+                                 }}
+                                 sendTo={{
+                                     value1: txnDetails.merchantName,
+                                     value2: txnDetails.additionalData.storeLabel,
+                                     id: txnDetails.additionalData.TerminalLabel
+                                 }}
+                                 close={closeTransferModal}/>
+            }
         </>
     );
 };

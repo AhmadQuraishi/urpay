@@ -53,7 +53,7 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                         wallets: [{
                             id: response.body.walletNum,
                             tier: response.body.walletTier,
-                            type: Util.Constants.WALLET_TYPES_CONSUMER
+                            type: Util.Constants.WALLET_TYPES.CONSUMER
                         }]
                     }));
 

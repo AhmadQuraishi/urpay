@@ -55,6 +55,7 @@ const style = StyleSheet.create({
     },
     footerSection: {
         paddingBottom: 50,
+        justifyContent:'center',
         backgroundColor: AppStyles.body_bg_color_4
     }
 })

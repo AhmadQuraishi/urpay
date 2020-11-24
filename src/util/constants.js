@@ -13,8 +13,10 @@ export class Constants {
     COUNTRY_CODE = '05';
     CURRENCY = 'SAR';
 
-    WALLET_TYPES_CONSUMER = 'C';
-    WALLET_TYPES_MERCHANT = 'M';
+    WALLET_TYPES: {
+        CONSUMER: 'C',
+        MERCHANT: 'M',
+    }
 
     NATIONAL_ID_TYPE = 'NAT';
     IQAMA_ID_TYPE = 'IQA';
@@ -26,7 +28,8 @@ export class Constants {
 
     //used in wallet to wallet transfer call
     PAYMENT_TYPES = {
-        PAY: 'PAY'
+        PAY: 'PAY',
+        PARTNER: 'PARTNER',
     }
 
     PAYMENT_STATUSES = {
@@ -44,6 +47,14 @@ export class Constants {
         FIXED: 'FIXED',
         PERCENTAGE: 'PERCENTAGE'
     }
+
+    WALLET_STATUSES = {
+        UNDER_APPROVAL: 'U',
+        ACTIVE: 'A',
+        DEACTIVATED: 'I',
+        DELETED: 'D',
+    }
+
 
     MADA_BIN = [
         "588845", "440647", "440795", "446404", "457865", "968208",
@@ -95,6 +106,7 @@ export class Constants {
         SECURITY_TOKEN: 'securityToken',
         DEVICE_TOKEN: 'deviceToken',
         IS_LOGGED_IN: "isLoggedIn",
+        CONSUMER_ID: 'consumerId',
         NAME: 'name',
         IMG: 'img',
         BIO: 'bio',

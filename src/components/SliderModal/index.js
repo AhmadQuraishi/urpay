@@ -14,7 +14,7 @@ type Props = {
     heightSizes?: Array<number>,
     selectedHeightIndex: number,//index start from 1
 };
-export const SliderModal = React.forwardRef((props: Props, ref: any) => {
+export const SliderModal: any = React.forwardRef((props: Props, ref: any): any => {
     const {width} = Util.Functions.GetDeviceDimensions();
     const animationVar = React.useRef(new Animated.Value(0)).current;
 

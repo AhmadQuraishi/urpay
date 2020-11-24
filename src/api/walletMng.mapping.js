@@ -1,4 +1,8 @@
+// @flow
+
 import type {APIResponseType} from "./_types";
+import type {ExecuteApplePayResType} from "./payments.types";
+import type {GetTerminalDisplayResType, WalletManageResType} from "./walletMng.types";
 
 
 class WalletMngMapping {
@@ -8,7 +12,7 @@ class WalletMngMapping {
         this.validate = validateFun;
     }
 
-    getWalletDtsRes(res, resContainerTag): APIResponseType {
+    getWalletDtsRes(res): { body: WalletManageResType } & APIResponseType {
         const data = res.data;
         const body: { wallet: {} } = data.body;
         const headers = res.header;
@@ -43,6 +47,41 @@ class WalletMngMapping {
             }
         })
 
+    }
+
+    getTerminalDisplayReqMapping(req): any {
+        return ({})
+    }
+
+    getTerminalDisplayResMapping(res: any): { body: GetTerminalDisplayResType } & APIResponseType {
+        const data = res.data;
+        const body: { wallet: {} } = data.body;
+        const headers = res.header;
+
+        const validate = this.validate(data);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null
+            })
+        }
+
+        return ({
+            withError: false,
+            body: {
+                merchantName: {
+                    en: body.merchantTerminal.merchantDisplayNameEn,
+                    ar: body.merchantTerminal.merchantDisplayNameEn
+                },
+                logo: body.merchantTerminal.merchantLogo,
+                terminalName: {
+                    en: body.merchantTerminal.terminalDisplayNameEn,
+                    ar: body.merchantTerminal.terminalDisplayNameAr
+                }
+            }
+        })
     }
 
 }

@@ -26,6 +26,7 @@ export type UserDetailsType = {
     userId?: string,
     consumerName?: { en: string, ar: string },
     showingNameBasedOnLang?: string,
+    availableBalance?: number,
     consumerStatus?: string,
     mobile?: string,
     wallets?: Array<{ id: string, type: WalletTypes, tier: string, walletNum: string }>,

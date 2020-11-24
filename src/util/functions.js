@@ -274,7 +274,6 @@ class Functions {
         const isMaster = masterReg.test(cardNumber);
         const isMada = Constants.MADA_BIN.indexOf(cardNumber.substring(0, 6)) > -1;
 
-        console.log('IS MADA', isMada, cardNumber.substring(0, 6));
         //we have to check mada first because MADA is subset of VISA & MASTER
         if (isMada) {
             return Constants.CREDIT_CARD_TYPES.MADA
@@ -286,6 +285,22 @@ class Functions {
             return Constants.CREDIT_CARD_TYPES.MASTER
         }
         return false
+    }
+
+    CalculateFees(data: { category: string, txnAmt: number, percentage?: number, feeAmt: number, vatAmt: number }): { total: number, fee: number } {
+        if (data.category === Constants.FEES_CATEGORIES.FIXED) {
+            return ({
+                total: parseFloat(data.txnAmt) + parseFloat(data.feeAmt) + parseFloat(data.vatAmt),
+                fee: data.feeAmt
+            })
+        } else {
+            //percentage
+            const feeAmt = parseFloat(data.txnAmt) * (parseFloat(data.percentage) / 100);
+            return ({
+                total: parseFloat(data.txnAmt) + feeAmt + parseFloat(data.vatAmt),
+                fee: feeAmt
+            })
+        }
     }
 
     GenerateQRCodeDATA(QR: QRType) {
@@ -314,7 +329,13 @@ class Functions {
 
 
         const list = [
-            {name: 'PayloadFormatIndicator', maxLength: 2, id: '00', mandatory: true, value: '01'},//static
+            {
+                name: 'PayloadFormatIndicator',
+                maxLength: 2,
+                id: '00',
+                mandatory: true,
+                value: QR.to === 'merchant' ? '01' : '02'
+            },//static
             {name: 'PointofInitiationMethod', maxLength: 2, id: '01', mandatory: true, value: QR.dynamic ? '12' : '11'},//static code or dynamic code
             {name: 'visa', maxLength: 99, id: '02', mandatory: false, value: QR.visa},
             {name: 'masterCard', maxLength: 99, id: '04', mandatory: false, value: QR.masterCard},
@@ -328,14 +349,14 @@ class Functions {
             {name: 'currencyCode', maxLength: 3, id: '53', mandatory: true, value: '682'},
             {name: 'transAmount', maxLength: 13, id: '54', mandatory: false, value: QR.transAmount},
             {name: 'fixedFee', maxLength: 13, id: '56', mandatory: false, value: QR.fixedFee},//if i want  to add a fee with a fixed number
-            {name: 'PercentFee', maxLength: 5, id: '57', mandatory: false, value: QR.PercentFee},///if i want  to add a fee with a percentage number
+            {name: 'percentFee', maxLength: 5, id: '57', mandatory: false, value: QR.percentFee},///if i want  to add a fee with a percentage number
             {name: 'countryCode', maxLength: 2, id: '58', mandatory: true, value: 'SA'},
             {name: 'merchantName', maxLength: 25, id: '59', mandatory: true, value: QR.merchantName},
             {name: 'merchantCity', maxLength: 15, id: '60', mandatory: true, value: QR.merchantCity},//the name should match the city names provided in the document
             {name: 'postalCode', maxLength: 10, id: '61', mandatory: false, value: QR.postalCode},
             {name: 'lang', maxLength: 2, id: '00', mandatory: false, value: 'AR'},
-            {name: 'ArName', maxLength: 25, id: '01', mandatory: false, value: QR.ArName},
-            {name: 'ArCity', maxLength: 15, id: '02', mandatory: false, value: QR.ArCity},
+            {name: 'arName', maxLength: 25, id: '01', mandatory: false, value: QR.arName},
+            {name: 'arCity', maxLength: 15, id: '02', mandatory: false, value: QR.arCity},
             {name: 'crc', maxLength: 4, id: '63', mandatory: true, value: crc},//idk....
             //from here bellow are addtional data .. not sure if it works 100%
             {name: 'billNo', maxLength: 25, id: '01', mandatory: false, value: QR.billNo},
@@ -347,14 +368,15 @@ class Functions {
             {name: 'TerminalLabel', maxLength: 25, id: '07', mandatory: false, value: QR.TerminalLabel},
             {name: 'purposeOfTrans', maxLength: 25, id: '08', mandatory: false, value: QR.purposeOfTrans},
             {
-                name: 'AdditionalConsumerDataReq',
+                name: 'additionalConsumerDataReq',
                 maxLength: 3,
                 id: '09',
                 mandatory: false,
-                value: QR.AdditionalConsumerDataReq,
+                value: QR.additionalConsumerDataReq,
             },
-            {name: 'MerchantTaxID', maxLength: 20, id: '10', mandatory: false, value: QR.MerchantTaxID},
-            {name: 'MerchantChannel', maxLength: 3, id: '11', mandatory: false, value: QR.MerchantChannel},
+            {name: 'merchantTaxID', maxLength: 20, id: '10', mandatory: false, value: QR.merchantTaxID},
+            {name: 'merchantChannel', maxLength: 3, id: '11', mandatory: false, value: QR.merchantChannel},
+            {name: 'tranVATamount', maxLength: 13, id: '01', mandatory: false, value: QR.tranVATamount},
         ];
 
 
@@ -393,19 +415,18 @@ class Functions {
         }
 
 
-        if (QR.ArName !== undefined) {
+        if (QR.arName !== undefined) {
             const tempLangLength = `${saqrDataObj.lang}${saqrDataObj.nameAr}${saqrDataObj.cityAr}`.length;
-            tampleteLanguage = `64${tempLangLength}${saqrDataObj.lang}${saqrDataObj.ArName}${saqrDataObj.ArCity}`;
+            tampleteLanguage = `64${tempLangLength}${saqrDataObj.lang}${saqrDataObj.arName}${saqrDataObj.arCity}`;
         }
 
-
         if (QR.tranVATamount !== undefined) {
-            let TransactionVATAmount = `01${VATAmount.length}${QR.tranVATamount}`;
-            length = `${saqrDataObj.GlobalUniqueID}${TransactionVATAmount}`.length;
-            AdditionalAmounts = `54${length}${saqrDataObj.GlobalUniqueID}${TransactionVATAmount}`;
+            let AdditionalAmountslength = `${saqrDataObj.GlobalUniqueID}${saqrDataObj.tranVATamount}`.length;
+            AdditionalAmounts = `54${AdditionalAmountslength}${saqrDataObj.GlobalUniqueID}${saqrDataObj.tranVATamount}`;
             let additionalDataLength = `${saqrDataObj.billNo}${saqrDataObj.mobileNo}${saqrDataObj.storeLabel}${saqrDataObj.loyeltyNo}${saqrDataObj.RefLabel}${saqrDataObj.CustomerLabel}${saqrDataObj.TerminalLabel}${saqrDataObj.purposeOfTrans}${saqrDataObj.AdditionalConsumerDataReq}${saqrDataObj.MerchantTaxID}${saqrDataObj.MerchantChannel}${AdditionalAmounts}`.length;
             additionalData = `62${additionalDataLength}${saqrDataObj.billNo}${saqrDataObj.mobileNo}${saqrDataObj.storeLabel}${saqrDataObj.loyeltyNo}${saqrDataObj.RefLabel}${saqrDataObj.CustomerLabel}${saqrDataObj.TerminalLabel}${saqrDataObj.purposeOfTrans}${saqrDataObj.AdditionalConsumerDataReq}${saqrDataObj.MerchantTaxID}${saqrDataObj.MerchantChannel}${AdditionalAmounts}`;
         }
+
 
         let final =
             saqrDataObj.PayloadFormatIndicator +
@@ -436,10 +457,10 @@ class Functions {
                     return 'lang';
 
                 case '01':
-                    return 'ArName';
+                    return 'arName';
 
                 case '02':
-                    return 'ArCity';
+                    return 'arCity';
                 default:
                     return '';
             }
@@ -477,11 +498,11 @@ class Functions {
                 case '08':
                     return 'purposeOfTrans';
                 case '09':
-                    return 'AdditionalConsumerDataReq';
+                    return 'additionalConsumerDataReq';
                 case '10':
-                    return 'MerchantTaxID';
+                    return 'merchantTaxID';
                 case '11':
-                    return 'MerchantChannel';
+                    return 'merchantChannel';
                 case '54':
                     return 'AdditionalAmounts';
                 default:
@@ -541,7 +562,7 @@ class Functions {
                 case '56':
                     return 'fixedFee'
                 case '57':
-                    return 'PercentFee'
+                    return 'percentFee'
                 case '58':
                     return 'countryCode';
                 case '59':
@@ -599,6 +620,7 @@ class Functions {
         if (obj.tampleteLanguage !== undefined) {
             obj.tampleteLanguage = getIDDATA(obj.tampleteLanguage, 'lang');
         }
+        obj['to'] = obj.PayloadFormatIndicator === '01' ? 'merchant' : 'consumer'
         return obj;
     }
 
@@ -606,3 +628,6 @@ class Functions {
 
 
 module.exports = Functions;
+
+
+

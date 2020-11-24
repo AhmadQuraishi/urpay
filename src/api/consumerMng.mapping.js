@@ -59,7 +59,8 @@ class ConsumerMngMapping {
 
     getConsumerProfileDisplayDetailsReq(req: GetConsumerProfileDisplayDetailsReqType): any {
         return ({
-            mobileNumber: req.mobile
+            mobileNumber: req.mobile || undefined,
+            walletNumber: req.walletNum || undefined
         })
     }
 

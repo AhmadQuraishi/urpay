@@ -74,6 +74,7 @@ export const en = {
         fee: 'Fee',
         vat: 'VAT',
         totalAmt: 'Total Amount',
+        account: 'Account'
     },
     authentication: {
         login: 'Login',

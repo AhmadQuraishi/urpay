@@ -31,7 +31,8 @@ export type GetConsumerDetailsResType = {
 }
 
 export type GetConsumerProfileDisplayDetailsReqType = {
-    mobile: string,
+    mobile?: string,
+    walletNum?:string
 }
 
 export type GetConsumerProfileDisplayDetailsResType = {

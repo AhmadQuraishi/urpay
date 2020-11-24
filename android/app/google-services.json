@@ -1,35 +1,42 @@
 {
   "project_info": {
-    "project_number": "46731496025",
-    "firebase_url": "https://yalah-aafc0.firebaseio.com",
-    "project_id": "yalah-aafc0",
-    "storage_bucket": "yalah-aafc0.appspot.com"
+    "project_number": "773738239730",
+    "firebase_url": "https://alrajhi-consumer.firebaseio.com",
+    "project_id": "alrajhi-consumer",
+    "storage_bucket": "alrajhi-consumer.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:46731496025:android:9560ea0e37cce2118e7f48",
+        "mobilesdk_app_id": "1:773738239730:android:1f203e66ba004408af226b",
         "android_client_info": {
           "package_name": "com.dwp"
         }
       },
       "oauth_client": [
         {
-          "client_id": "46731496025-5rb56m8evuiik3s9bmt5nrsuedepif88.apps.googleusercontent.com",
+          "client_id": "773738239730-objbqf5mp7478m19n0cafau1lea3avla.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDFJ3LvaW7bR8YyiEEc9cwjbusmgkmUBl4"
+          "current_key": "AIzaSyCNd3hs9hbF_vfSWi_4eIksy0GUGXxm5Cs"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "46731496025-5rb56m8evuiik3s9bmt5nrsuedepif88.apps.googleusercontent.com",
+              "client_id": "773738239730-objbqf5mp7478m19n0cafau1lea3avla.apps.googleusercontent.com",
               "client_type": 3
+            },
+            {
+              "client_id": "773738239730-gd2ctrshpk4fcimeck8ft2bgvhec8490.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "org.reactjs.native.RAJHI"
+              }
             }
           ]
         }

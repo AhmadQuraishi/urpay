@@ -1,3 +1,5 @@
+// @flow
+
 import {combineReducers} from 'redux';
 import {CLEAR_REDUCER} from '../redux.actions/clearRedcuers';
 import Toast from './toasts';

@@ -12,7 +12,7 @@
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		276BB006EA05EB53482072D8 /* libPods-DWP-tvOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 43B70810C334BF600B63DA27 /* libPods-DWP-tvOS.a */; };
-		2A3362C5255D1AD400F42D9B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2A3362C4255D1AD300F42D9B /* GoogleService-Info.plist */; };
+		2A2D3324256B9C7400CD0F28 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2A2D3323256B9C7400CD0F28 /* GoogleService-Info.plist */; };
 		2AF80951252DA8C90033670D /* assets in Resources */ = {isa = PBXBuildFile; fileRef = 2AF80950252DA8C90033670D /* assets */; };
 		2AF80957252DA8D40033670D /* main.jsbundle in Resources */ = {isa = PBXBuildFile; fileRef = 2AF80956252DA8D40033670D /* main.jsbundle */; };
 		2D02E4BC1E0B4A80006451C7 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
@@ -54,7 +54,7 @@
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = DWP/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = DWP/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = DWP/main.m; sourceTree = "<group>"; };
-		2A3362C4255D1AD300F42D9B /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		2A2D3323256B9C7400CD0F28 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		2A3ED809D917CA22E359286E /* libPods-DWP.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-DWP.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2AF8088C252B49C60033670D /* DWP.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = DWP.entitlements; path = DWP/DWP.entitlements; sourceTree = "<group>"; };
 		2AF80950252DA8C90033670D /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = assets; path = DWP/assets; sourceTree = "<group>"; };
@@ -169,7 +169,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
-				2A3362C4255D1AD300F42D9B /* GoogleService-Info.plist */,
+				2A2D3323256B9C7400CD0F28 /* GoogleService-Info.plist */,
 				13B07FAE1A68108700A75B9A /* DWP */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* DWPTests */,
@@ -354,8 +354,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				2AF80951252DA8C90033670D /* assets in Resources */,
+				2A2D3324256B9C7400CD0F28 /* GoogleService-Info.plist in Resources */,
 				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
-				2A3362C5255D1AD400F42D9B /* GoogleService-Info.plist in Resources */,
 				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
 				2AF80957252DA8D40033670D /* main.jsbundle in Resources */,
 			);
@@ -391,7 +391,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "export NODE_BINARY=node\n../node_modules/react-native/scripts/react-native-xcode.sh";
+			shellScript = "export NODE_BINARY=node\n../node_modules/react-native/scripts/react-native-xcode.sh\n";
 		};
 		1288AA47201C12642002103E /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;

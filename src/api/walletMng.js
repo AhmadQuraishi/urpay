@@ -1,4 +1,6 @@
+// @flow
 import WalletMngMapping from "./walletMng.mapping";
+import type {GetTerminalDisplayReqType, WalletManageReqType} from "./walletMng.types";
 
 
 class WalletManage extends WalletMngMapping {
@@ -10,10 +12,10 @@ class WalletManage extends WalletMngMapping {
         this.CallAPI = callAPI;
     }
 
-    async getWalletDts(walletID: string): Promise<*> {
-        const FUNCTION_URL = `wallets/${walletID}`;
+    async getWalletDts(req: WalletManageReqType): Promise<*> {
+        const FUNCTION_URL = `v1/wallets/${req.walletId}`;
 
-        const requestData = this.getWalletDtsReq({mobile, userId, type});
+        const requestData = {};
         const msgRqHdr: * = {}
 
         try {
@@ -24,6 +26,23 @@ class WalletManage extends WalletMngMapping {
         }
     }
 
+    async getTerminalDisplay(req: GetTerminalDisplayReqType): Promise<any> {
+        const FUNCTION_URL = `v1/terminals/${req.terminalId}`;
+
+        const requestData = this.getTerminalDisplayReqMapping(req);
+        const msgRqHdr: * = {}
+
+        try {
+            const response = await this.CallAPI('get', FUNCTION_URL, null, msgRqHdr);
+            return Promise.resolve(this.getWalletDtsRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+
 }
+
+export default WalletManage
 
 

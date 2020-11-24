@@ -72,8 +72,13 @@ class Functions {
 
 
     async BioAuthentication(options: any): any {
-        const cred = await Keychain.getGenericPassword(options);
-        return Promise.resolve(cred);
+        try {
+            const cred = await Keychain.getGenericPassword(options);
+            return Promise.resolve(cred);
+        } catch (e) {
+            this.Logging(e, 'error');
+            return Promise.resolve(null);
+        }
     }
 
     GetValue(value: string): string {

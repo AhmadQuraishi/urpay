@@ -109,7 +109,7 @@ class API extends _APIErrorCodes {
         ConsumerMng: new ConsumerMng(this.validateResponse, this.callAPI.bind(this)),
         Payments: new Payments(this.validateResponse, this.callAPI.bind(this)),
         Transfers: new Transfers(this.validateResponse, this.callAPI.bind(this)),
-        WalletMng: new WalletManage(this.validateResponse, this.callAPI.bind(this)),
+        WalletManage: new WalletManage(this.validateResponse, this.callAPI.bind(this)),
     }
 }
 

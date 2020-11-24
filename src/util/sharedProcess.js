@@ -106,7 +106,7 @@ class SharedProcess {
                 }
             } catch (e) {
                 RootReducer.dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-                reject();
+                reject(e);
                 return;
             }
         })

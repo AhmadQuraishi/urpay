@@ -15,8 +15,6 @@ export type Props = {
     message: string,
     submitting: boolean,
     onSubmit: (code: string)=>void,
-    route: any,
-    navigation: any,
     otpRef: any,
     close: ()=>void,
 }

@@ -13,11 +13,10 @@ class WalletMngMapping {
     }
 
     getWalletDtsRes(res): { body: WalletManageResType } & APIResponseType {
-        const data = res.data;
-        const body: { wallet: {} } = data.body;
+        const body: { wallet: {} } = res.body;
         const headers = res.header;
 
-        const validate = this.validate(data);
+        const validate = this.validate(headers);
 
         if (validate !== null) {
             return ({
@@ -54,11 +53,10 @@ class WalletMngMapping {
     }
 
     getTerminalDisplayResMapping(res: any): { body: GetTerminalDisplayResType } & APIResponseType {
-        const data = res.data;
-        const body: { wallet: {} } = data.body;
+        const body: { wallet: {} } = res.body;
         const headers = res.header;
 
-        const validate = this.validate(data);
+        const validate = this.validate(headers);
 
         if (validate !== null) {
             return ({

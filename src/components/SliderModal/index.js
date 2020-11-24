@@ -19,10 +19,18 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
     const animationVar = React.useRef(new Animated.Value(0)).current;
 
     React.useEffect(() => {
-        Animated.spring(animationVar, {
-            toValue: props.selectedHeightIndex,
-            useNativeDriver: false
-        }).start();
+        if (props.selectedHeightIndex === 0) {
+            Animated.timing(animationVar, {
+                duration: 300,
+                toValue: 0,
+                useNativeDriver: false
+            }).start();
+        } else {
+            Animated.spring(animationVar, {
+                toValue: props.selectedHeightIndex,
+                useNativeDriver: false
+            }).start();
+        }
     }, [props.selectedHeightIndex]);
 
 

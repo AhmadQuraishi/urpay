@@ -2,6 +2,7 @@
 
 import {ScrollView} from "react-native";
 import React from "react";
+import Keychain from "react-native-keychain";
 
 export class Constants {
     PAYMENT_GW_PASS = 'I1cA#N89Y!cc#8q';
@@ -53,6 +54,13 @@ export class Constants {
         ACTIVE: 'A',
         DEACTIVATED: 'I',
         DELETED: 'D',
+    }
+
+    BIO_AUTH_OPTIONS = {
+        accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
+        authenticationPrompt: {title: "Scan QR Code"},
+        accessible: Keychain.ACCESSIBLE.ALWAYS,
+        authenticationType: Keychain.AUTHENTICATION_TYPE.BIOMETRICS
     }
 
 

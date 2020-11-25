@@ -13,6 +13,7 @@ import {TransferProcess_Confirmation} from "./confirmation";
 import {SetToast} from "../../redux/redux.actions/setToast";
 import Passcode from "../Passcode";
 import {Pages_SuccessPage} from "../Pages.SuccessPage";
+import {TransferProcess_Passcode} from "./passcode";
 
 
 export type TransferProcessPropsType = {
@@ -22,60 +23,59 @@ export type TransferProcessPropsType = {
     amountDetails: { amt: number | null, fee: number, vat: number, total: string },
     close: ()=>void,
 };
-
+export type TransferProcessContextTypes = {
+    amt: ?number,
+    setLoader: (status: boolean)=>void,
+    onConfirm: ()=>Promise<any>
+}
+export const TransferProcessContext = React.createContext(null);
 export const TransferProcess = (props: TransferProcessPropsType): any => {
     const reduxState: ReducerTypes = useSelector(state => state);
 
     //used to show the pop-up containing the txn details
     const [showTransferProcess, setShowTransferProcess] = React.useState(0);
 
-
     //used to show loader while submitting the transaction
     const [submitting, setSubmitting] = React.useState(false);
 
     const [showPasscode, setShowPasscode] = React.useState(false);
 
-    const confirmModalRef: any = React.useRef();
-    const passCodeModalRef = React.useRef();
-    const passCodeRef = React.useRef();
-    const topUpModalRef = React.useRef();
-    const {height, width} = React.useRef(Util.Functions.GetDeviceDimensions()).current;
+    const [amount, setAmount] = React.useState(null);
+
 
     React.useEffect(() => {
         if (props.amountDetails !== null) {
-            setShowTransferProcess(1);
+            setAmount(props.amountDetails.amt);
+            setShowTransferProcess(true);
         }
     }, []);
 
 
+    const setLoaderStatus = React.useCallback((status: boolean,) => {
+        setSubmitting(status);
+    }, []);
+
     const onMoneyEntered = React.useCallback((enteredValue) => {
-        setShowTransferProcess(1);
+        setShowTransferProcess(true);
     }, []);
 
     const closePasscode = React.useCallback((closeUsingRef: boolean) => {
-        if (closeUsingRef === true) {
-            passCodeModalRef.current.onClose();
-        } else {
-            setShowPasscode(false);
-        }
+
     }, []);
 
-    const closeTopUpModal = React.useCallback(() => {
-        topUpModalRef.current.onClose();
-    }, []);
 
-    const closeConfirmModal = React.useCallback((closeUsingRef: boolean) => {
-        if (closeUsingRef === true) {
-            confirmModalRef.current.onClose();
+    const closeConfirmModal = React.useCallback(() => {
+        /*check if we got the amount from QR(dynamic QR) if yes, and the user trying to close the confirmation modal
+        we have to call parent close to enable the qr code reading again.
+        if we got amountDetails === null that means we have to open the enter amount module and then the confirmation module.
+        so if the user close the confirmation module we are still in enter amount page so we don't need to enable the qr code reading again.
+        */
+        if (props.amountDetails !== null) {
+            props.close();
         } else {
-            //check if null. that mean topup modal is open
-            if (props.amountDetails === null) {
-                setShowTransferProcess(0);
-            } else {
-                props.close();
-            }
+            setShowTransferProcess(false);
         }
-    }, [props.amountDetails]);
+    }, []);
 
     //used when the user slide the confirmation
     const onConfirm = React.useCallback(async () => {
@@ -87,10 +87,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         }
         return Promise.reject();
     }, []);
-
-    const onLayout = ({nativeEvent}) => {
-        console.log(nativeEvent);
-    }
 
 
     //submit transaction
@@ -129,44 +125,34 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
 
 
     return (
-        <>
+        <TransferProcessContext.Provider
+            value={{amountDetails: props.amountDetails, setLoader: setLoaderStatus, onConfirm: onConfirm}}>
             {
                 //in case the user close this modal we are going to call parent close
                 props.amountDetails === null &&
                 <TransferProcess_EnterAmt/>
             }
 
-            {/*in case the user close this modal we have to check if topup modal is open or not if No(closed) then we are going
-            to call parent close if yes(open) then we are going to call local close*/}
-            <SliderModal ref={confirmModalRef} onClose={closeConfirmModal} bgColor={AppStyles.body_bg_color_5}
-                         heightSizes={[680]} selectedHeightIndex={showTransferProcess} isModal={false}>
-                <ScrollView>
-                    <View onLayout={onLayout} style={{width: width}}>
-                        <TransferProcess_Confirmation {...props} close={closeConfirmModal.bind(this, true)}
-                                                      onConfirm={onConfirm}/>
-                    </View>
-                </ScrollView>
-            </SliderModal>
             {
-                submitting && <Loader visible={true}/>
+                showTransferProcess === true &&
+                <TransferProcess_Confirmation {...props} close={closeConfirmModal}
+                                              onConfirm={onConfirm}/>
             }
             {
-                showPasscode &&
-                <SliderModal ref={passCodeModalRef} onClose={closePasscode} bgColor={AppStyles.body_bg_color_5}
-                             heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
-                    <Passcode submitting={submitting} close={closePasscode.bind(this, true)} message={'Enter Your Code'}
-                              onSubmit={onSubmit}
-                              title={'Please Enter'} otpRef={passCodeRef}/>
-                </SliderModal>
+                submitting === true && <Loader visible={true}/>
             }
             {
-                <SliderModal ref={passCodeModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
-                             heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
-                    <Pages_SuccessPage amt={txnDetails.} closeAction={}
-                </SliderModal>
+                showPasscode === true &&
+                <TransferProcess_Passcode/>
             }
+            {/*{*/}
+            {/*    <SliderModal ref={passCodeModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}*/}
+            {/*                 heightSizes={[height]} selectedHeightIndex={1} isModal={false}>*/}
+            {/*        /!*<Pages_SuccessPage amt={txnDetails.} closeAction={}*!/*/}
+            {/*    </SliderModal>*/}
+            {/*}*/}
 
-        </>
+        </TransferProcessContext.Provider>
     )
 
 };

@@ -21,7 +21,7 @@ import {SliderModal} from "../SliderModal";
 
 type Props = {
     close: ()=>void,
-    onConfirm: ()=>void,
+    onConfirm: ()=>Promise<any>,
 };
 export const TransferProcess_Confirmation = (props: Props & TransferProcessPropsType): any => {
     const reduxState: ReducerTypes = useSelector(state => state);
@@ -32,10 +32,13 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
     const {t} = useTranslation();
     const {width} = Util.Functions.GetDeviceDimensions();
 
+
+    const onClose = React.useCallback(() => {
+        confirmModalRef.current.onClose();
+    }, []);
     React.useEffect(() => {
         validateAmt();
     }, []);
-
 
 
     //todo if we need the image of the merchant we have to have to have the image in the QR because if we need to go the open loop SAQR
@@ -84,8 +87,8 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
     }
 
     return (
-        <SliderModal ref={confirmModalRef} onClose={closeConfirmModal} bgColor={AppStyles.body_bg_color_5}
-                     heightSizes={[680]} selectedHeightIndex={showTransferProcess} isModal={false}>
+        <SliderModal ref={confirmModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
+                     heightSizes={[680]} selectedHeightIndex={1} isModal={false}>
             <ScrollView>
                 <View style={{width: width}}>
                     <View style={style.padding}>
@@ -103,7 +106,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                     {t('transfer.payment')}
                                 </Text>
                             </View>
-                            <TouchableOpacity style={style.closeIconContainer} onPress={props.close}>
+                            <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
                                 <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>
                             </TouchableOpacity>
                         </View>

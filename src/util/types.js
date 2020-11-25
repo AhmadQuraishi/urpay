@@ -44,7 +44,7 @@ export interface FunctionsInterface {
 
     GetCreditCardType(card: string): string | false;
 
-    CalculateFees(data: { category: string, txnAmt: number, percentage?: number, feeAmt: number, vatAmt: number }): { total: number, fee: number }
+    CalculateFees(data: { category: string, txnAmt: number, percentage?: number, feeAmt: number, vatAmt: number }): { total: number, fee: number };
 
     GenerateQRCodeDATA(QRData: QRType): string;
 

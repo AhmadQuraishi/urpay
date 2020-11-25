@@ -2,7 +2,7 @@ import {StyleSheet} from 'react-native';
 import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 
-const {widh, height} = Util.Functions.GetDeviceDimensions();
+const {width, height} = Util.Functions.GetDeviceDimensions();
 const style = StyleSheet.create({
     mainContainer: {
         position: 'absolute',
@@ -17,10 +17,11 @@ const style = StyleSheet.create({
     },
     mainContainerNoModule: {
         position: 'absolute',
+        backgroundColor: 'transparent',
         top: 0,
         left: 0,
-        width: widh,
-        height: height
+        width: width,
+        height: height,
     },
     overlay: {
         backgroundColor: '#000',

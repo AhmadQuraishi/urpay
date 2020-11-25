@@ -36,6 +36,7 @@ export const Login_Passcode = (props: Props) => {
                 lang: i18n.language
             })
             dispatch(SetLoginProcessDataAction({deviceId: response.deviceId, passcode: passcode}))
+            setSubmitting(false);
             //navigate to
             props.navigation.navigate('Auth_EnableBio');
             resolve();

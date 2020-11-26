@@ -38,7 +38,6 @@ export const Login_WithCamera = (props: Props): * => {
 
 
     React.useEffect(() => {
-
         AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME)
             .then(name => {
                 if (name) {
@@ -52,25 +51,6 @@ export const Login_WithCamera = (props: Props): * => {
                     setUserDisplayName(t('loginWithCamera.helloThere'))
                 }
             })
-        const x = Util.Functions.GenerateQRCodeDATA({
-            storeLabel: 'Al MALAZ STORE',
-            TerminalLabel: '2334334',
-            tranVATamount: '1.00',
-            dynamic: false,
-            SAQRid: 'M123456789A65432',
-            fixedFee: 50,
-            ver: '010000',
-            InstanceID: '01',
-            dateAndTime: 'B20200122T09000120210122T090001',
-            CategoryCode: '5814',
-            transAmount: 15.75,
-            merchantName: 'FALCON CAFE',
-            merchantCity: 'RIYADH',
-            crc: 6304
-        })
-        // const x = Util.Functions.GetDataFromQR("00020201021132910016SA.GOV.SAMA.SAQR0116M123456789A6543202060100000302010431B20200122T09000120210122T090001520458145303682540515.755502025602505802SA5911FALCON CAFE6006RIYADH62880314Al MALAZ STORE07072334334undefinedundefinedundefined54280016SA.GOV.SAMA.SAQR01041.0063041111");
-        console.log('RESSSS: ', x);
-
     }, []);
 
     const onMenuToggle = React.useCallback(async () => {
@@ -90,7 +70,10 @@ export const Login_WithCamera = (props: Props): * => {
      * @type {function(*=): void}
      */
     const QRCodeScanned = React.useCallback((code) => {
-        //read QR DATA for merchant
+        //read QR DATA
+
+        //close my qr code in case its open
+        setShowQR(false);
         const result = Util.Functions.GetDataFromQR(code)
         if (result) {
             setTxnDetails(result);
@@ -159,6 +142,7 @@ export const Login_WithCamera = (props: Props): * => {
             setSubmitting(false);
         }
     }, []);
+
 
     return (
         <>

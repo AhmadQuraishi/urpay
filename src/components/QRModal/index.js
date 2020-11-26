@@ -8,6 +8,8 @@ import Text from "../Text";
 import Icon from "../Icons";
 import {AppStyles} from "../../App.style";
 import {ProfilePicture} from "../ProfilePicture";
+import AsyncStorage from "@react-native-community/async-storage";
+import {SliderModal} from "../SliderModal";
 
 
 type Props = {
@@ -19,35 +21,51 @@ type Props = {
 export const QRModal = (props: Props) => {
     const {width, height} = Util.Functions.GetDeviceDimensions();
     const modalHeight = height * 0.6;
+    const modalRef = React.useRef();
     const animationVar = new Animated.Value(0);
+    const [qrCode, setQRCode] = React.useState(null);
 
     React.useEffect(() => {
-        Animated.spring(animationVar, {
-            toValue: 1,
-            useNativeDriver: true
-        }).start();
+        if (props.qrString) {
+            setQRCode(props.qrString);
+        } else {
+            getMyQRCode();
+        }
+
     }, []);
 
     const onClose = React.useCallback(() => {
-        Animated.spring(animationVar, {
-            toValue: 0,
-            useNativeDriver: true
-        }).start(() => {
-            props.close();
-        });
+        modalRef.current.onClose();
     }, []);
+
+
+    const getMyQRCode = async () => {
+        const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
+        console.log(consumerId);
+        const qr = Util.Functions.GenerateQRCodeDATA({
+            to: 'consumer',
+            storeLabel: 'Al MALAZ STORE',
+            TerminalLabel: '2334334',
+            tranVATamount: '1.00',
+            dynamic: false,
+            SAQRid: consumerId,
+            fixedFee: 50,
+            ver: '010000',
+            InstanceID: '01',
+            dateAndTime: 'B20200122T09000120210122T090001',
+            CategoryCode: '5814',
+            transAmount: 15.75,
+            merchantName: 'FALCON CAFE',
+            merchantCity: 'RIYADH',
+            crc: 6304
+        });
+        console.log(qr);
+        setQRCode(qr);
+    }
     return (
-        <Modal visible={true} statusBarTranslucent={true} transparent={true}>
-            <Animated.View style={[style.mainContainer, {
-                height: modalHeight,
-                width: width,
-                transform: [{
-                    translateY: animationVar.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [modalHeight, 0]
-                    })
-                }]
-            }]}>
+        <SliderModal ref={modalRef} isModal={false} onClose={props.close} heightSizes={[modalHeight]}
+                     selectedHeightIndex={1}>
+            <View style={{flex: 1}}>
                 <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
                     <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>
                 </TouchableOpacity>
@@ -56,15 +74,19 @@ export const QRModal = (props: Props) => {
                                     profileName={props.userName}
                                     profileNameTextStyle={{color: AppStyles.base_color_1}}/>
 
-                    <View style={{flex: 1, justifyContent:'center'}}>
-                        <QRCode
-                            style={{marginTop: 20}}
-                            value="http://awesome.link.qr"
-                            size={height * 0.25}
-                        />
+                    <View style={{flex: 1, justifyContent: 'center'}}>
+
+                        {
+                            qrCode !== null &&
+                            <QRCode
+                                style={{marginTop: 20}}
+                                value={qrCode}
+                                size={height * 0.25}
+                            />
+                        }
                     </View>
                 </View>
-            </Animated.View>
-        </Modal>
+            </View>
+        </SliderModal>
     );
 };

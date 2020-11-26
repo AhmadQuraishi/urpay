@@ -16,7 +16,9 @@ const style = StyleSheet.create({
         shadowOpacity: 0.5,
     },
     closeIconContainer: {
-        alignItems: 'flex-end'
+        alignItems: 'flex-end',
+        paddingRight:20,
+        paddingTop:20,
     },
     bodyContainer: {
         flex: 1,

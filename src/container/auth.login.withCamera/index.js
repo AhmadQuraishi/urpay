@@ -52,11 +52,11 @@ export const Login_WithCamera = (props: Props): * => {
                     setUserDisplayName(t('loginWithCamera.helloThere'))
                 }
             })
-        console.log(Util.Functions.GenerateQRCodeDATA({
+        const x = Util.Functions.GenerateQRCodeDATA({
             storeLabel: 'Al MALAZ STORE',
             TerminalLabel: '2334334',
             tranVATamount: '1.00',
-            dynamic: true,
+            dynamic: false,
             SAQRid: 'M123456789A65432',
             fixedFee: 50,
             ver: '010000',
@@ -67,7 +67,9 @@ export const Login_WithCamera = (props: Props): * => {
             merchantName: 'FALCON CAFE',
             merchantCity: 'RIYADH',
             crc: 6304
-        }))
+        })
+        // const x = Util.Functions.GetDataFromQR("00020201021132910016SA.GOV.SAMA.SAQR0116M123456789A6543202060100000302010431B20200122T09000120210122T090001520458145303682540515.755502025602505802SA5911FALCON CAFE6006RIYADH62880314Al MALAZ STORE07072334334undefinedundefinedundefined54280016SA.GOV.SAMA.SAQR01041.0063041111");
+        console.log('RESSSS: ', x);
 
     }, []);
 
@@ -88,12 +90,9 @@ export const Login_WithCamera = (props: Props): * => {
      * @type {function(*=): void}
      */
     const QRCodeScanned = React.useCallback((code) => {
-        setEnableQRScanning(false);
-
         //read QR DATA for merchant
         const result = Util.Functions.GetDataFromQR(code)
         if (result) {
-            console.log(result);
             setTxnDetails(result);
         } else {
             dispatch(SetToast(t('general.messages.6'), 'warning'));
@@ -186,12 +185,7 @@ export const Login_WithCamera = (props: Props): * => {
             {
                 txnDetails !== null &&
                 <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toMerchant'}
-                                 amountDetails={{
-                                     amt: txnDetails.transAmount ? parseFloat(txnDetails.transAmount) : null,
-                                     total: 33,
-                                     vat: 23,
-                                     fee: txnDetails.fixedFee
-                                 }}
+                                 amount={txnDetails.dynamic ? parseFloat(txnDetails.transAmount) : null}
                                  sendTo={{
                                      value1: txnDetails.merchantName,
                                      value2: txnDetails.additionalData.storeLabel,

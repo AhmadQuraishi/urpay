@@ -102,6 +102,8 @@ class SharedProcess {
                     }, response.body.consumerId);
 
                     //navigate to
+                    const {UserDetails} = RootReducer.getState();
+                    console.log('AFTER: ',UserDetails);
                     resolve({deviceId: response.body.deviceToken});
                 }
             } catch (e) {

@@ -29,7 +29,8 @@ export const Pages_ScanQR = (props: Props) => {
     }, [props.enableQRScanning]);
     return (
         <View style={style.mainContainer}>
-            <RNCamera captureAudio={false} style={{width: '100%', height: '100%'}} onBarCodeRead={onScan}/>
+            <RNCamera captureAudio={false} barCodeTypes={[RNCamera.Constants.BarCodeType.qr]}
+                      style={{width: '100%', height: '100%'}} onBarCodeRead={onScan}/>
             <View style={style.overlay}/>
             <Icon name={'Scanning'} width={300} height={300} fill={'rgba(255,255,255,0.5)'}
                   style={{position: 'absolute'}}/>

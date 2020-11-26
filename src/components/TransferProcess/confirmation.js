@@ -2,20 +2,18 @@
 import * as React from 'react';
 import {ScrollView, TouchableOpacity, View} from 'react-native';
 import {useTranslation} from "react-i18next";
-import AsyncStorage from '@react-native-community/async-storage';
 import style from "./style";
 import Text from "../Text";
 import {AppStyles} from "../../App.style";
 import Icon from "../Icons";
 import {Amount} from "../Amount";
 import {ConfirmSlider} from "../ConfirmSlider";
-import type {TransferProcessPropsType} from "./index";
+import type {TransferProcessContextTypes, TransferProcessPropsType} from "./index";
+import {TransferProcessContext} from "./index";
 import type {ReducerTypes} from "../../redux/redux.reducers";
-import {useDispatch, useSelector} from "react-redux";
+import {useSelector} from "react-redux";
 import {ActivityIndicator} from "../ActivityIndicator";
-import API from "../../api";
 import {Util} from "../../util";
-import {SetToast} from "../../redux/redux.actions/setToast";
 import {SliderModal} from "../SliderModal";
 
 
@@ -25,10 +23,9 @@ type Props = {
 };
 export const TransferProcess_Confirmation = (props: Props & TransferProcessPropsType): any => {
     const reduxState: ReducerTypes = useSelector(state => state);
-    const dispatch = useDispatch();
+    const transferProcessContext: TransferProcessContextTypes = React.useContext(TransferProcessContext);
     const confirmModalRef: any = React.useRef();
-    //used to show loader while we are getting txn details and it will contain the txn details once we receive it.
-    const [txnDetails, setTxnDetails] = React.useState<{ txnAmt: number, vatAmt: number, feeAmt: number, total: number }>(null);
+
     const {t} = useTranslation();
     const {width} = Util.Functions.GetDeviceDimensions();
 
@@ -36,55 +33,6 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
     const onClose = React.useCallback(() => {
         confirmModalRef.current.onClose();
     }, []);
-    React.useEffect(() => {
-        validateAmt();
-    }, []);
-
-
-    //todo if we need the image of the merchant we have to have to have the image in the QR because if we need to go the open loop SAQR
-    const validateAmt = async () => {
-        if (props.transferType === 'toMerchant') {
-            const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
-            try {
-                const response = await API.API_Calls.Transfers.walletToMerchantValidation({
-                    amt: parseFloat(props.amountDetails.amt),
-                    consumerId: parseInt(consumerId),
-                    currency: 'SAR',
-                    paymentType: Util.Constants.PAYMENT_TYPES.PAY,
-                    targetTerminalId: parseInt(props.sendTo.id),
-                })
-
-                if (response.withError === true) {
-                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                    return;
-                }
-                const txnAmt = props.amountDetails.amt;
-                const txnVat = response.body[0].vatAmt.value;
-                const feeCategory = response.body[0].category;
-                const feePercentage = response.body[0].percentage;
-                const txnFee = response.body[0].feeAmt.value;
-                //get total and correct fee amount
-                const calculation = Util.Functions.CalculateFees({
-                    category: feeCategory,
-                    percentage: feePercentage,
-                    txnAmt: txnAmt,
-                    vatAmt: txnVat,
-                    feeAmt: txnFee
-                });
-
-                setTxnDetails({
-                    txnAmt: Util.Functions.MoneyFormat(txnAmt),
-                    vatAmt: Util.Functions.MoneyFormat(txnVat),
-                    feeAmt: Util.Functions.MoneyFormat(calculation.fee),
-                    total: Util.Functions.MoneyFormat(calculation.total)
-                });
-            } catch (e) {
-                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-            }
-        } else if (props.transferType === 'toWallet') {
-
-        }
-    }
 
     return (
         <SliderModal ref={confirmModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
@@ -98,7 +46,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                     {t('transfer.confirm')}
                                 </Text>
                                 <View style={{marginHorizontal: 10}}>
-                                    <Amount amount={props.amountDetails.amt}
+                                    <Amount amount={transferProcessContext.txnDetails?.txnAmt}
                                             amountStyle={[style.headerColor, style.headerAmtStyle]}
                                             currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
                                 </View>
@@ -161,14 +109,15 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                     </View>
                     <View style={[style.footerSection, style.padding]}>
                         {
-                            txnDetails === null ? <ActivityIndicator/>
+                            transferProcessContext.txnDetails === null ? <ActivityIndicator/>
                                 :
                                 <>
                                     <View style={style.row}>
                                         <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
                                             {t('transfer.transferAmt')}
                                         </Text>
-                                        <Amount currencyStyle={style.rowSubHeaderColor} amount={props.amountDetails.amt}
+                                        <Amount currencyStyle={style.rowSubHeaderColor}
+                                                amount={transferProcessContext.txnDetails.txnAmt}
                                                 amountStyle={style.rowHeaderColor}
                                                 amountSize={4} currencySize={1}/>
                                     </View>
@@ -176,7 +125,8 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                         <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
                                             {t('transfer.fee')}
                                         </Text>
-                                        <Amount currencyStyle={style.rowSubHeaderColor} amount={txnDetails.feeAmt}
+                                        <Amount currencyStyle={style.rowSubHeaderColor}
+                                                amount={transferProcessContext.txnDetails.feeAmt}
                                                 amountStyle={style.rowHeaderColor}
                                                 amountSize={4} currencySize={1}/>
                                     </View>
@@ -184,7 +134,8 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                         <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
                                             {t('transfer.vat')}
                                         </Text>
-                                        <Amount currencyStyle={style.rowSubHeaderColor} amount={txnDetails.vatAmt}
+                                        <Amount currencyStyle={style.rowSubHeaderColor}
+                                                amount={transferProcessContext.txnDetails.vatAmt}
                                                 amountStyle={style.rowHeaderColor}
                                                 amountSize={4} currencySize={1}/>
                                     </View>
@@ -195,7 +146,8 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                   style={{color: AppStyles.base_color_5, marginBottom: 5}}>
                                                 {t('transfer.totalAmt')}
                                             </Text>
-                                            <Amount amount={txnDetails.total} currency={t('general.sar')}
+                                            <Amount amount={transferProcessContext.txnDetails.total}
+                                                    currency={t('general.sar')}
                                                     amountStyle={style.amount}
                                                     currencyStyle={style.currency}/>
                                         </View>

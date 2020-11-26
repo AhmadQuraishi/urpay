@@ -388,7 +388,6 @@ class Functions {
         ];
 
 
-        console.log('ssss')
         for (const item of list) {
             if (item.mandatory == true && item.value === undefined) {
                 console.log(item.name);

@@ -5,6 +5,7 @@ key | format | description
 :----:|:-----:| :-----:
 securityToken | string | security token generated after login
 deviceToken | string | this is the BE generated token
+consumerID | string | consumer id
 name | {en:string,ar:string} | registered user first name
 img | base64 | registered user image
 bio | boolean | is user enable the bio

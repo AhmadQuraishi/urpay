@@ -58,7 +58,10 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                     }));
 
                     //store security key , device token & set IsDeviceLoggedIn as true in async storage
-                    await Util.SharedProcess.SaveLoggedInUserInLocalStorage(response.body.securityToken, response.body.deviceToken, 'true');
+                    await Util.SharedProcess.SaveLoggedInUserInLocalStorage(response.body.securityToken, response.body.deviceToken, 'true', {
+                        en: "",
+                        ar: ""
+                    }, response.body.consumerId);
 
                     //set device id in login process state to be used in biometric linking
                     dispatch(SetLoginProcessDataAction({deviceId: response.body.deviceToken}));

@@ -17,7 +17,8 @@ class SharedProcess {
             AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME, JSON.stringify(userName)),
             AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SECURITY_TOKEN, securityToken),
             AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN, deviceToken),
-            AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.IS_LOGGED_IN, isLoggedIn)
+            AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.IS_LOGGED_IN, isLoggedIn),
+            AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID, consumerId)
         ]);
         return Promise.resolve();
     }
@@ -103,7 +104,6 @@ class SharedProcess {
 
                     //navigate to
                     const {UserDetails} = RootReducer.getState();
-                    console.log('AFTER: ',UserDetails);
                     resolve({deviceId: response.body.deviceToken});
                 }
             } catch (e) {

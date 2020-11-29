@@ -121,6 +121,16 @@ export class Constants {
         IS_FIRST_TIME_OPEN: 'isFirstTimeOpen'
     }
 
+    APPLE_PAY_METHOD_DATA = [{
+        supportedMethods: ['apple-pay'],
+        data: {
+            merchantIdentifier: 'merchant.org.reactjs.native.RAJHI',
+            supportedNetworks: ['visa', 'mastercard', 'mada'],
+            countryCode: 'SA',
+            currencyCode: 'SAR'
+        }
+    }];
+
     constructor(): * {
     }
 }

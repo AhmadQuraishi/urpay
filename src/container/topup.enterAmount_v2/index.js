@@ -40,7 +40,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
 
 
     onSuccess = () => {
-        this.setState({showPaymentProcess:false})
+        this.setState({showPaymentProcess: false})
         this.props.navigation.navigate('TopupSuccess', {amt: this.state.formattedAmt});
     }
 
@@ -48,7 +48,8 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
         return (
             <>
                 <View style={{flex: 1}}>
-                    <Pages_TopUp max={30} balacne={30} remaning={200} action={this.setAmountAction}/>
+                    <Pages_TopUp max={400} balacne={this.props.UserDetails.availableBalance} remaining={200}
+                                 action={this.setAmountAction}/>
                     {
                         this.state.showPaymentProcess === true &&
                         <TopupProcess close={this.closePaymentProcess} amt={this.state.formattedAmt}

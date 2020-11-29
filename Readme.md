@@ -6,7 +6,7 @@ key | format | description
 securityToken | string | security token generated after login
 deviceToken | string | this is the BE generated token
 consumerID | string | consumer id
-name | {en:string,ar:string} | registered user first name
+name | {en:string,ar:string} | registered user first name. we have to use JSON.parse()
 img | base64 | registered user image
 bio | boolean | is user enable the bio
 isLoggedIn | boolean | used to know if we are going to show the camera at startup

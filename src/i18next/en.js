@@ -58,8 +58,10 @@ export const en = {
         instant: 'Instant',
         amount: 'Amount',
         swipeToConfirm: 'Swipe To Confirm',
+        enterAmt: 'Enter Amount',
         messages: {
-            1: 'You have successfully added \n{{amt}} {{currency}} to your wallet'
+            1: 'Your topUp in the amount',
+            2: "User closed MicroSite"
         }
     },
     transfer: {
@@ -74,7 +76,14 @@ export const en = {
         fee: 'Fee',
         vat: 'VAT',
         totalAmt: 'Total Amount',
-        account: 'Account'
+        account: 'Account',
+        messages: {
+            1: 'Your transfer in the amount'
+        }
+    },
+    successPage: {
+        //Pages_SuccessPage.js
+        wasSuccessful: 'was successful'
     },
     authentication: {
         login: 'Login',

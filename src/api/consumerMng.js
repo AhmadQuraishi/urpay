@@ -31,7 +31,7 @@ class ConsumerMng extends ConsumerMngMapping {
     }
 
     async getConsumerProfileDisplayDetails(req: GetConsumerProfileDisplayDetailsReqType): any {
-        const FUNCTION_URL = `v1/display-profile`;
+        const FUNCTION_URL = `v1/consumers/display-profile`;
 
         const requestData = this.getConsumerProfileDisplayDetailsReq(req);
         const msgRqHdr: APIHeaderType = {}

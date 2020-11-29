@@ -14,6 +14,7 @@ import API from "../../api";
 import type {ReducerTypes} from "../../redux/redux.reducers";
 import {SetToast} from "../../redux/redux.actions/setToast";
 import MicroSite from "../MicrositeWebView";
+import {useTranslation} from "react-i18next";
 
 type Props = {
     close: ()=>void,
@@ -25,6 +26,7 @@ type Props = {
 
 
 export const TopupProcess = (props: Props) => {
+    const {t} = useTranslation();
     const modalRef = React.useRef();
     const {width, height} = Util.Functions.GetDeviceDimensions();
     const dispatch = useDispatch();
@@ -64,9 +66,9 @@ export const TopupProcess = (props: Props) => {
         }, 200);
     }
 
-    const closeMicroSite = React.useCallback((isForcedClose:boolean,withError:boolean,paymentId) => {
-        if(isForcedClose){
-            dispatch(SetToast('Issue', 'warning'));
+    const closeMicroSite = React.useCallback((isForcedClose: boolean, withError: boolean, paymentId) => {
+        if (isForcedClose) {
+            dispatch(SetToast(t('topUp.messages.2'), 'warning'));
         }
         setMicroSiteURL(null);
     }, [])
@@ -78,9 +80,9 @@ export const TopupProcess = (props: Props) => {
      * @returns {Promise<unknown>}
      */
     const submitPayment = async (cardDetails: CreditCardDetailsType) => {
-        console.log('sss',reduxState.UserDetails.wallets)
+        console.log('sss', reduxState.UserDetails.wallets)
         const walletNumber = reduxState.UserDetails.wallets[0].id;
-        console.log('xxx',cardDetails)
+        console.log('xxx', cardDetails)
         setSubmitting(true);
         try {
             var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
@@ -150,7 +152,7 @@ export const TopupProcess = (props: Props) => {
 
 
     return (
-        <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10}
+        <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10} isModal={true}
                      heightSizes={[450, height * 0.85]} selectedHeightIndex={selectedHeightIndex}>
             <Animated.View
                 style={{

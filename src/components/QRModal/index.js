@@ -10,6 +10,7 @@ import {AppStyles} from "../../App.style";
 import {ProfilePicture} from "../ProfilePicture";
 import AsyncStorage from "@react-native-community/async-storage";
 import {SliderModal} from "../SliderModal";
+import {useTranslation} from "react-i18next";
 
 
 type Props = {
@@ -19,11 +20,11 @@ type Props = {
     message: string,
 };
 export const QRModal = (props: Props) => {
+    const {t, i18n} = useTranslation();
     const {width, height} = Util.Functions.GetDeviceDimensions();
     const modalHeight = height * 0.6;
     const modalRef = React.useRef();
-    const animationVar = new Animated.Value(0);
-    const [qrCode, setQRCode] = React.useState(null);
+    const [qrCodeComp, setQRCodeComp] = React.useState<{ qr: string, userName: string }>(null);
 
     React.useEffect(() => {
         if (props.qrString) {
@@ -41,7 +42,10 @@ export const QRModal = (props: Props) => {
 
     const getMyQRCode = async () => {
         const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
-        console.log(consumerId);
+        let userName = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME);
+        console.log(userName);
+        userName = JSON.parse(userName);
+        userName = i18n.language === 'ar' ? userName.ar : userName.en;
         const qr = Util.Functions.GenerateQRCodeDATA({
             to: 'consumer',
             storeLabel: 'Al MALAZ STORE',
@@ -59,9 +63,11 @@ export const QRModal = (props: Props) => {
             merchantCity: 'RIYADH',
             crc: 6304
         });
-        console.log(qr);
-        setQRCode(qr);
-    }
+        setQRCodeComp({qr: qr, userName: userName});
+    };
+
+
+
     return (
         <SliderModal ref={modalRef} isModal={false} onClose={props.close} heightSizes={[modalHeight]}
                      selectedHeightIndex={1}>
@@ -71,16 +77,15 @@ export const QRModal = (props: Props) => {
                 </TouchableOpacity>
                 <View style={style.bodyContainer}>
                     <ProfilePicture imgBgColor={`rgba(${Util.Functions.HexToRgb(AppStyles.base_color_1)},0.2)`}
-                                    profileName={props.userName}
+                                    profileName={props.userName || qrCodeComp?.userName}
                                     profileNameTextStyle={{color: AppStyles.base_color_1}}/>
 
                     <View style={{flex: 1, justifyContent: 'center'}}>
-
                         {
-                            qrCode !== null &&
+                            qrCodeComp !== null &&
                             <QRCode
                                 style={{marginTop: 20}}
-                                value={qrCode}
+                                value={qrCodeComp.qr}
                                 size={height * 0.25}
                             />
                         }

@@ -19,12 +19,14 @@ import {TransferProcess_SuccessPage} from "./successPage";
 import AsyncStorage from "@react-native-community/async-storage";
 import {TransferProcess_EnterAmt} from "./enterAmt";
 import {enter} from "react-native/Libraries/Utilities/ReactNativeTestTools";
+import {useTranslation} from "react-i18next";
+import {LOGIN_STATUS} from "../../redux/redux.actions/setLoginStatus";
 
 
 export type TransferProcessPropsType = {
     transferType: 'toWallet' | 'toMobile' | 'toMerchant',
-    //id can be terminalID in case of merchant and wallet number in case of consumer
-    sendTo: { value1: string, value2: string, id: string },
+    //it can be terminal id or consumer wallet id
+    sendTo: string,
     amount: number | null,
     close: ()=>void,
 };
@@ -32,18 +34,23 @@ export type TransferProcessPropsType = {
 export type TransferProcessContextTypes = {
     amt: ?number,
     setLoader: (status: boolean)=>void,
-    txnDetails: { txnAmt: number, vatAmt: number, feeAmt: number, total: number }
+    txnDetails: { txnAmt: number, vatAmt: number, feeAmt: number, total: number },
+    sendToDetails: { value1: string, value2: string }
 
 }
 export const TransferProcessContext = React.createContext(null);
 export const TransferProcess = (props: TransferProcessPropsType): any => {
     const dispatch = useDispatch();
+    const reduxState: ReducerTypes = useSelector(state => state);
+    const {i18n} = useTranslation();
     const [txnDetails, setTxnDetails] = React.useState(null);
     const [enteredAmount, setEnteredAmount] = React.useState(props.amount);
     const [showEnterAmount, setShowEnterAmount] = React.useState(false);
     const [submitting, setSubmitting] = React.useState(false);
     const [showPasscode, setShowPasscode] = React.useState(false);
     const [showSuccess, setShowSuccess] = React.useState(false);
+    //This will be used in case of scanning consumer QR
+    const [sendToDetails, setSendToDetails] = React.useState<{ value1: string, value2: string }>(null);
 
 
     React.useEffect(() => {
@@ -53,6 +60,12 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         } else {
             setShowEnterAmount(true);
         }
+
+        if (props.transferType === 'toMerchant') {
+            getMerchantDisplayView();
+        } else {
+            getConsumerDisplayView();
+        }
     }, []);
 
 
@@ -61,7 +74,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     }, []);
 
     const onMoneyEntered = React.useCallback((enteredValue, formattedAmt) => {
-        console.log('MONEY: ', formattedAmt);
         setEnteredAmount(formattedAmt)
         validateTxn(formattedAmt);
     }, [txnDetails]);
@@ -84,22 +96,49 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         }
     }, [enteredAmount]);
 
-
-    //used when the user slide the confirmation
-    const onConfirm = async () => {
-        const cred = await Util.Functions.BioAuthentication(Util.Constants.BIO_AUTH_OPTIONS);
-        if (cred) {
-            await onSubmit(cred.password)
-        } else {
-            setShowPasscode(true);
+    /**
+     * Get consumer details (img & name)
+     * @param walletNum
+     * @returns {Promise<void>}
+     */
+    const getConsumerDisplayView = async () => {
+        try {
+            const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({walletNum: props.sendTo});
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                return;
+            } else {
+                setSendToDetails({
+                    value1: i18n.language === 'ar' ? response.body.name?.ar : response.body.name?.en,
+                    value2: null
+                });
+            }
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
         }
-        return Promise.reject();
-    };
+    }
 
+    /**
+     * Used to get merchant details. merchant name & branch name
+     * @param merchantId
+     * @returns {Promise<void>}
+     */
+    const getMerchantDisplayView = async () => {
+        try {
+            const response = await API.API_Calls.WalletManage.getTerminalDisplay({terminalId: props.sendTo});
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+            } else {
+                setSendToDetails({value1: response.body.merchantName, value2: response.body.terminalName});
+            }
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+        }
+    }
 
     const validateTxn = async (amount: number | string) => {
+        const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
         if (props.transferType === 'toMerchant') {
-            const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
             try {
                 const response = await API.API_Calls.Transfers.walletToMerchantValidation({
                     amt: parseFloat(amount),
@@ -137,35 +176,102 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
         } else if (props.transferType === 'toWallet') {
+            try {
+                const response = await API.API_Calls.Transfers.walletToWalletValidation({
+                    amt: parseFloat(amount),
+                    consumerId: parseInt(consumerId),
+                    currency: 'SAR',
+                    paymentType: Util.Constants.PAYMENT_TYPES.PAY,
+                    targetWalletNum: parseInt(props.sendTo.id),
+                })
 
+                if (response.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                    return;
+                }
+                const txnAmt = amount;
+                const txnVat = response.body[0].vatAmt.value;
+                const feeCategory = response.body[0].category;
+                const feePercentage = response.body[0].percentage;
+                const txnFee = response.body[0].feeAmt.value;
+                //get total and correct fee amount
+                const calculation = Util.Functions.CalculateFees({
+                    category: feeCategory,
+                    percentage: feePercentage,
+                    txnAmt: txnAmt,
+                    vatAmt: txnVat,
+                    feeAmt: txnFee
+                });
+
+                setTxnDetails({
+                    txnAmt: Util.Functions.MoneyFormat(txnAmt),
+                    vatAmt: Util.Functions.MoneyFormat(txnVat),
+                    feeAmt: Util.Functions.MoneyFormat(calculation.fee),
+                    total: Util.Functions.MoneyFormat(calculation.total)
+                });
+            } catch (e) {
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            }
         }
     }
+
+
+    //used when the user slide the confirmation
+    const onConfirm = async () => {
+        //check if the user is logged in then we don't have to authenticate user
+        if (reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
+            onSubmit();
+            return Promise.reject();
+        }
+        const cred = await Util.Functions.BioAuthentication(Util.Constants.BIO_AUTH_OPTIONS);
+        if (cred) {
+            await onSubmit(cred.password)
+        } else {
+            setShowPasscode(true);
+        }
+        return Promise.reject();
+    };
 
     //submit transaction
     const onSubmit = async (password: string) => {
         return new Promise(async (resolve, reject) => {
-            try {
-                setSubmitting(true);
-                const result = await Util.SharedProcess.LoginProcess({passcode: password});
-                setShowPasscode(false);
-            } catch (e) {
-                setSubmitting(false);
-                Util.Functions.Logging(e, "error");
-                reject();
-                return;
+            setSubmitting(true);
+            if (reduxState.LoginStatus !== LOGIN_STATUS.USER_LOGGED_IN) {
+                try {
+                    const result = await Util.SharedProcess.LoginProcess({passcode: password});
+                    setShowPasscode(false);
+                } catch (e) {
+                    setSubmitting(false);
+                    Util.Functions.Logging(e, "error");
+                    reject();
+                    return;
+                }
             }
 
             try {
                 const reduxState: ReducerTypes = RootReducer.getState();
-                const response = await API.API_Calls.Transfers.walletToMerchantExecution({
-                    amt: parseFloat(enteredAmount),
-                    currency: Util.Constants.CURRENCY,
-                    paymentDescription: '',
-                    paymentPurposeCode: '',
-                    paymentType: Util.Constants.PAYMENT_TYPES.PAY,
-                    sourceWalletNum: reduxState.UserDetails.wallets[0].id,
-                    targetTerminalId: parseInt(props.sendTo.id),
-                })
+                let response;
+                if (props.transferType === 'toMerchant') {
+                    response = await API.API_Calls.Transfers.walletToMerchantExecution({
+                        amt: parseFloat(enteredAmount),
+                        currency: Util.Constants.CURRENCY,
+                        paymentDescription: '',
+                        paymentPurposeCode: '',
+                        paymentType: Util.Constants.PAYMENT_TYPES.PAY,
+                        sourceWalletNum: reduxState.UserDetails.wallets[0].id,
+                        targetTerminalId: parseInt(props.sendTo),
+                    })
+                } else {
+                    response = await API.API_Calls.Transfers.walletToWalletExecution({
+                        amt: parseFloat(enteredAmount),
+                        currency: Util.Constants.CURRENCY,
+                        paymentDescription: '',
+                        paymentPurposeCode: '',
+                        paymentType: Util.Constants.PAYMENT_TYPES.PAY,
+                        sourceWalletNum: reduxState.UserDetails.wallets[0].id,
+                        targetWalletNum: parseInt(props.sendTo),
+                    })
+                }
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     setSubmitting(false);
@@ -184,7 +290,12 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
 
     return (
         <TransferProcessContext.Provider
-            value={{amt: enteredAmount, setLoader: setLoaderStatus, txnDetails: txnDetails}}>
+            value={{
+                amt: enteredAmount,
+                setLoader: setLoaderStatus,
+                txnDetails: txnDetails,
+                sendToDetails: sendToDetails
+            }}>
             {
                 //in case the user close this modal we are going to call parent close
                 showEnterAmount === true &&

@@ -12,6 +12,7 @@ type Props = {
     scannedQRCode: (code: string)=>void,
     enableQRScanning: boolean,
     showQRCode: ()=>void,
+    style: any,
 };
 export const Pages_ScanQR = (props: Props) => {
     const {t} = useTranslation();
@@ -28,7 +29,7 @@ export const Pages_ScanQR = (props: Props) => {
         }
     }, [props.enableQRScanning]);
     return (
-        <View style={style.mainContainer}>
+        <View style={[style.mainContainer,props.style]}>
             <RNCamera captureAudio={false} barCodeTypes={[RNCamera.Constants.BarCodeType.qr]}
                       style={{width: '100%', height: '100%'}} onBarCodeRead={onScan}/>
             <View style={style.overlay}/>

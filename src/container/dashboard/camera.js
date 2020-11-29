@@ -1,128 +1,70 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
-import {RNCamera} from 'react-native-camera';
-import * as Keychain from 'react-native-keychain';
-import AsyncStorage from "@react-native-community/async-storage";
-import style from './cameraStyle';
-import Icon from "../../components/Icons";
-import Text from "../../components/Text";
-import API from '../../api';
+import {Modal} from 'react-native';
 import {Util} from "../../util";
-import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
 import {useDispatch} from "react-redux";
-import SetUserDetails from "../../redux/redux.actions/setUserDetails";
 import {SetToast} from "../../redux/redux.actions/setToast";
+import {Pages_ScanQR} from "../../components/Pages.scanQR";
+import {QRModal} from "../../components/QRModal";
+import {TransferProcess} from "../../components/TransferProcess";
+import type {QRType} from "../../util/types";
 
 
 type Props = {};
 export const Dashboard_Camera = (props: Props): * => {
     const dispatch = useDispatch();
-    const [isPasscodeVisible, setIsPasscodeVisible] = React.useState(false);
-    const [submitting, setSubmitting] = React.useState(false);
-    const [userDisplayName, setUserDisplayName] = React.useState(null);
+    const [showQR, setShowQR] = React.useState(false);
+    const [enableQRScanning, setEnableQRScanning] = React.useState(true);
+    const [txnDetails, setTxnDetails] = React.useState<null | QRType>(null);
 
+    const showQRToggle = React.useCallback(() => {
+        setShowQR(!showQR);
+    }, [showQR]);
 
-    React.useEffect(() => {
-        AsyncStorage.getItem('name')
-            .then(name => {
-                if (name) {
-                    setUserDisplayName(name);
-                } else {
-                    setUserDisplayName("Hello there!")
-                }
-            })
-    }, []);
-
-    const onMenuPress = React.useCallback(async () => {
-        await AsyncStorage.clear();
-        await Keychain.resetGenericPassword();
-        dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
-        props.navigation.navigate('Registration');
-    }, []);
-
-    const onLogin = React.useCallback(async () => {
-        const type = await Keychain.getSupportedBiometryType();
-        const isBioEnabled = await AsyncStorage.getItem("bio");
-        if (isBioEnabled !== "enabled") {
-            setIsPasscodeVisible(true);
-            return;
-        }
-
-        let credentials;
-        try {
-            credentials = await Keychain.getGenericPassword({
-                accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
-                authenticationPrompt: {title: "Scan QR Code"},
-                accessible: Keychain.ACCESSIBLE.ALWAYS,
-                authenticationType: Keychain.AUTHENTICATION_TYPE.BIOMETRICS
-            });
-        } catch (e) {
-            console.log(e.code);
-            setSubmitting(false);
-            switch (e.code) {
-                case "-128":
-                    setIsPasscodeVisible(true);
-                    break;
-                case "-25293":
-                    setIsPasscodeVisible(true);
-                    console.log('user entered fingerprint multip times');
-                    break;
-            }
-        }
-
-        try {
-            if (credentials) {
-                setSubmitting(true);
-                const walletDts = await Util.Functions.LoginProcess(credentials.username, credentials.password);
-                dispatch(SetUserDetails(walletDts));
-                setSubmitting(false);
-                dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
-            } else {
-                setSubmitting(false);
-                setIsPasscodeVisible(true);
-            }
-        } catch (e) {
-            console.log(e);
-            setSubmitting(false);
-            if (e === "E430043") {
-                AsyncStorage.clear();
-                dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
-            }
-            dispatch(SetToast(API.HandleErrorMessages(e)));
+    /**
+     * QR code scanned and we get the code. we are going to stop scanning until we validate the code
+     * @type {function(*=): void}
+     */
+    const QRCodeScanned = React.useCallback((code) => {
+        //read QR DATA
+        //close my qr code in case its open
+        setShowQR(false);
+        const result = Util.Functions.GetDataFromQR(code);
+        if (result) {
+            setTxnDetails(result);
+        } else {
+            dispatch(SetToast(t('general.messages.6'), 'warning'));
+            setEnableQRScanning(true);
         }
     }, []);
+
+    /**
+     * Close transfer pop-up that appear when we scan the QR code
+     * @type {function(): void}
+     */
+    const closeTransferModal = React.useCallback(() => {
+        setTxnDetails(null);
+        setEnableQRScanning(true);
+    }, []);
+
+
     return (
-        <>
-            <View style={style.mainContainer}>
-                <RNCamera captureAudio={false} style={{width: '100%', height: '100%'}}/>
-                <View style={style.overlay}/>
-                <Icon name={'Scanning'} width={300} height={300} fill={'rgba(255,255,255,0.5)'}
-                      style={{position: 'absolute'}}/>
-                <View style={style.centerIcon}>
-                    <View style={{width: 30, height: 30}}>
-                        <Icon name={'ScanQR'}/>
-                    </View>
-                    <Text style={{
-                        marginTop: 3,
-                        textAlign: 'center',
-                        color: '#fff',
-                        fontSize: Util.Functions.FontSize(8),
-                        fontWeight: "300",
-                    }}>Scan QR Code</Text>
-                </View>
-
-                <View style={style.footerContainer}>
-                    <View style={style.footerBarcodeSection}>
-                        <Icon name={'MyQR'} width={30} height={30} fill={'#fff'} style={style.showQRCodeIcon}/>
-                        <View style={{alignItems: 'center'}}>
-                            <Icon name={'ArrowUp'} width={15} height={15} fill={'#fff'}/>
-                            <Text style={style.showQRCodeLabel}>Show My QR Code</Text>
-                        </View>
-                    </View>
-                </View>
-            </View>
-
-        </>
+        <Pages_ScanQR showQRCode={showQRToggle} scannedQRCode={QRCodeScanned} enableQRScanning={enableQRScanning}>
+            {
+                showQR &&
+                <Modal visible={true} transparent={true}>
+                    <QRModal close={showQRToggle}/>
+                </Modal>
+            }
+            {
+                txnDetails !== null &&
+                <Modal visible={true} transparent={true}>
+                    <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toWallet'}
+                                     amount={txnDetails.dynamic ? parseFloat(txnDetails.transAmount) : null}
+                                     sendTo={txnDetails.to === 'merchant' ? txnDetails.additionalData.TerminalLabel : txnDetails?.templateContent?.SAQRid}
+                                     close={closeTransferModal}/>
+                </Modal>
+            }
+        </Pages_ScanQR>
     );
 };

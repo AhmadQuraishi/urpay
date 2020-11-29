@@ -1,14 +1,5 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
-import moment from 'moment';
-import style from './style';
-import {AppStyles} from "../../App.style";
-import Text from "../../components/Text";
-import Icon from "../../components/Icons";
-import Button from "../../components/Button";
-import {GradientContainer} from "../../components/GradientContainer";
-import {Util} from "../../util";
 import {useTranslation} from "react-i18next";
 import {Pages_SuccessPage} from "../../components/Pages.SuccessPage";
 
@@ -23,7 +14,7 @@ export const Topup_Success = (props: Props) => {
         props.navigation.navigate('dashboard');
     }
     return (
-        <Pages_SuccessPage amt={params.amt} showClose={false}
+        <Pages_SuccessPage amt={params.amt} showClose={false} message={t('topUp.messages.1')}
                            actionButton={{label: 'Go To Dashboard', action: goDashboard}}/>
     );
 };

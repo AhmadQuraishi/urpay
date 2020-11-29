@@ -21,7 +21,7 @@ import {Dashboard_ActionCards} from "./actionCards";
 import type {ReducerTypes} from "../../redux/redux.reducers";
 
 type Props = {};
-export const Dashboard = (props: Props) => {
+export const Dashboard = (props: Props): any => {
     const reduxState: ReducerTypes = useSelector((state) => state);
     const yAnimatedValue = React.useRef(new Animated.Value(0)).current;
     const _deviceHeight = React.useRef(Dimensions.get('window').width).current;

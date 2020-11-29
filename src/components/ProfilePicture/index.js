@@ -21,7 +21,7 @@ type Props = {
 export const ProfilePicture = (props: Props): any => {
     const {t} = useTranslation();
     return (
-        <View style={props.mainContainerStyle}>
+        <View style={[style.mainContainer,props.mainContainerStyle]}>
             {
                 props.img ?
                     <Image

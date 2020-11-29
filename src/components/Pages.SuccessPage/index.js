@@ -15,6 +15,7 @@ import {AppHeader} from "../AppHeader";
 type Props = {
     amt: ?string,
     closeAction: ()=>void,
+    message: string,
     actionButton?: { label: string, action: ()=>void },
 };
 export const Pages_SuccessPage = (props: Props): any => {
@@ -24,15 +25,17 @@ export const Pages_SuccessPage = (props: Props): any => {
         <GradientContainer colors={AppStyles.gradiant_color_1} style={style.mainContainer}>
             {
                 typeof props.closeAction === 'function' &&
-                <AppHeader leftIcon={{icon: 'Back', action: props.closeAction}} style={{backgroundColor:'transparent'}}/>
+                <AppHeader leftIcon={{icon: 'Back', action: props.closeAction}}
+                           style={{backgroundColor: 'transparent'}}/>
             }
             <View style={style.animationIcon}>
                 <Icon name={"Animation_Payment_Success"}/>
             </View>
-            <Text size={9} weight={'bold'} style={style.bigText}>{t('topUp.messages.1', {
-                amt: props.amt,
-                currency: Util.Constants.CURRENCY
-            })}</Text>
+            <Text size={9} weight={'bold'} style={style.bigText}>
+                {
+                    `${props.message}\n ${props.amt} ${Util.Constants.CURRENCY} ${t('successPage.wasSuccessful')}`
+                }
+            </Text>
             <View style={style.lineSeparator}/>
             <Text size={6} weight={'regular'} style={style.bigText}>
                 {Util.Functions.DateTimeFormat(new Date())}

@@ -50,7 +50,7 @@ export const Login_WithCamera = (props: Props): * => {
                 } else {
                     setUserDisplayName(t('loginWithCamera.helloThere'))
                 }
-            })
+            });
     }, []);
 
     const onMenuToggle = React.useCallback(async () => {
@@ -168,13 +168,9 @@ export const Login_WithCamera = (props: Props): * => {
             <MoreOptions show={showMoreOptions} close={onMenuToggle}/>
             {
                 txnDetails !== null &&
-                <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toMerchant'}
+                <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toWallet'}
                                  amount={txnDetails.dynamic ? parseFloat(txnDetails.transAmount) : null}
-                                 sendTo={{
-                                     value1: txnDetails.merchantName,
-                                     value2: txnDetails.additionalData.storeLabel,
-                                     id: txnDetails.additionalData.TerminalLabel
-                                 }}
+                                 sendTo={txnDetails.to === 'merchant' ? txnDetails.additionalData.TerminalLabel : txnDetails?.templateContent?.SAQRid}
                                  close={closeTransferModal}/>
             }
         </>

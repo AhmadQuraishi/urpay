@@ -64,12 +64,12 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                     {t('transfer.sendMoneyTo')}
                                 </Text>
                                 <Text size={5} weight={'regular'} style={[style.rowHeaderColor, {marginVertical: 5}]}>
-                                    {props.sendTo.value1}
+                                    {transferProcessContext.sendToDetails?.value1}
                                 </Text>
                                 {
-                                    props.sendTo.value2 &&
+                                    transferProcessContext.sendToDetails?.value2 !== null &&
                                     <Text size={2} weight={'regular'} style={[style.rowSubHeaderColor]}>
-                                        {props.sendTo.value2}
+                                        {transferProcessContext.sendToDetails?.value2}
                                     </Text>
                                 }
                             </View>

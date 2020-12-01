@@ -6,11 +6,15 @@ import {AppStyles} from "../../App.style";
 const style = StyleSheet.create({
     mainContainer: {
         width: "100%",
-        backgroundColor: `rgba(${Util.Functions.HexToRgb('#ccc')},0.2)`,
-        borderRadius:5,
-        height:5,
-        overflow:'hidden'
+        height: 5,
+        borderRadius: 5,
+        overflow: 'hidden'
     },
+    progressBar: {
+        height: '100%',
+        alignSelf: 'flex-end',
+        backgroundColor: `rgba(${Util.Functions.HexToRgb('#e1e2e4')},1)`,
+    }
 })
 
 export default style

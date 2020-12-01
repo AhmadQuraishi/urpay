@@ -131,6 +131,13 @@ export class Constants {
         }
     }];
 
+    TOP_UP_OPTION_IDS = {
+        AL_RAJHI: 'al-rajhi',
+        APPLE_PAY: 'apple-pay',
+        DEBIT_CREDIT_CARD: 'debit-credit-card',
+        BANK_TRANSFER: 'bank-transfer'
+    }
+
     constructor(): * {
     }
 }

@@ -10,7 +10,8 @@ import type {ToastType} from "../../redux/redux.reducers/toasts";
 import {hasNotch} from "react-native-device-info";
 
 type Props = {
-    Toast: ToastType
+    Toast: ToastType,
+    isParent: boolean,
 };
 
 const CustomToast = (props: Props) => {
@@ -60,22 +61,48 @@ const CustomToast = (props: Props) => {
     return (
         <View style={{flex: 1}}>
             {props.children}
-            <TouchableWithoutFeedback onPress={close}>
-                <Animated.View onLayout={getLayout}
-                               style={[{backgroundColor: props.Toast && (props.Toast.status === 'danger' ? '#F64C54' : props.Toast.status === 'success' ? '#C0CE00' : '#F69E4C')}, style.mainContainer, {
-                                   height: viewHeight,
-                                   top: 0,
-                                   opacity: _animationValue,
-                                   transform: [{
-                                       translateY: _animationValue.interpolate({
-                                           inputRange: [0, 1],
-                                           outputRange: [-viewHeight, 0]
-                                       })
-                                   }]
-                               }]}>
-                    <Text size={5} weight={'light'} style={style.text}>{props.Toast ? props.Toast.message : ''} </Text>
-                </Animated.View>
-            </TouchableWithoutFeedback>
+            {
+                props.isParent === true && props.Toast?.showInParent ?
+                    <TouchableWithoutFeedback onPress={close}>
+                        <Animated.View onLayout={getLayout}
+                                       style={[{backgroundColor: props.Toast && (props.Toast.status === 'danger' ? '#F64C54' : props.Toast.status === 'success' ? '#50b484' : '#F69E4C')}, style.mainContainer, {
+                                           height: viewHeight,
+                                           top: 0,
+                                           opacity: _animationValue,
+                                           transform: [{
+                                               translateY: _animationValue.interpolate({
+                                                   inputRange: [0, 1],
+                                                   outputRange: [-viewHeight, 0]
+                                               })
+                                           }]
+                                       }]}>
+                            <Text size={5} weight={'regular'}
+                                  style={style.text}>{props.Toast ? props.Toast.message : ''} </Text>
+                        </Animated.View>
+                    </TouchableWithoutFeedback>
+                    : null
+            }
+            {
+                props.isParent === false && props.Toast?.showInParent === false ?
+                    <TouchableWithoutFeedback onPress={close}>
+                        <Animated.View onLayout={getLayout}
+                                       style={[{backgroundColor: props.Toast && (props.Toast.status === 'danger' ? '#F64C54' : props.Toast.status === 'success' ? '#50b484' : '#F69E4C')}, style.mainContainer, {
+                                           height: viewHeight,
+                                           top: 0,
+                                           opacity: _animationValue,
+                                           transform: [{
+                                               translateY: _animationValue.interpolate({
+                                                   inputRange: [0, 1],
+                                                   outputRange: [-viewHeight, 0]
+                                               })
+                                           }]
+                                       }]}>
+                            <Text size={5} weight={'regular'}
+                                  style={style.text}>{props.Toast ? props.Toast.message : ''} </Text>
+                        </Animated.View>
+                    </TouchableWithoutFeedback>
+                    : null
+            }
         </View>
     );
 };

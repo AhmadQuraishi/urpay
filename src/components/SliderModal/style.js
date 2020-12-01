@@ -23,6 +23,14 @@ const style = StyleSheet.create({
         width: width,
         height: height,
     },
+    closeIconContainer: {
+        position: 'absolute',
+        zIndex:5,
+        right: 15,
+        top:15,
+        alignItems: 'flex-end',
+        padding: 5,
+    },
     overlay: {
         backgroundColor: '#000',
         width: '100%',

@@ -1,6 +1,6 @@
 // @flow
 import React from 'react';
-import {Platform} from 'react-native';
+import {Platform, Image as ReactImg} from 'react-native';
 import LottieView from 'lottie-react-native';
 import Side from '../../assets/icons/8-menuicon-01.svg';
 
@@ -110,9 +110,13 @@ import CardBubbleSM from '../../assets/icons/9.2-card-bubble-small.svg';
 import SIM from '../../assets/icons/8-sim.svg';
 import LOGO from '../../assets/icons/10-URPay-logo-01.svg';
 
-import AlrjahiLOGO from '../../assets/icons/al-rajhi-bank-icon.svg';
+import AlrjahiLOGO from '../../assets/icons/alrajhi-logo.png';
 
 import AddCircle from '../../assets/icons/add-circle.svg';
+
+import Share from '../../assets/icons/share.svg';
+import Copy from '../../assets/icons/copy-icon.svg';
+import {Image} from "react-native-svg";
 
 
 type Props = {
@@ -387,7 +391,12 @@ function Icon(props: Props) {
         case 'AddCircle':
             return <AddCircle width={width} height={height} fill={fill} style={style}/>;
         case 'AlrjahiLOGO':
-            return <AddCircle width={width} height={height} fill={fill} style={style}/>;
+            return <ReactImg source={AlrjahiLOGO}
+                             style={[{width:width, height:height},style]} resizeMode={'contain'}/>;
+        case 'Share':
+            return <Share width={width} height={height} fill={fill} style={style}/>;
+        case 'Copy':
+            return <Copy width={width} height={height} fill={fill} style={style}/>;
 
         case 'Animation_Profile':
             return (

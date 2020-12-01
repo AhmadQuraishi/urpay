@@ -67,7 +67,7 @@ class App extends React.Component<{}, StatesTypes> {
         }
         return (
             <Provider store={RootReducer}>
-                <CustomToast>
+                <CustomToast isParent={true}>
                     <MainRoutes/>
                 </CustomToast>
             </Provider>

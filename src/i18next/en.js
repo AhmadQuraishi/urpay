@@ -17,7 +17,8 @@ export const en = {
             3: 'We are not able to read your credentials from keychain',
             4: 'To know about your transactions\nand latest offers',
             5: 'Are you sure you want to logout?',
-            6: 'Wrong QR Code'
+            6: 'Wrong QR Code',
+            7: 'Copied to clipboard'
         }
     },
     KYC: {
@@ -59,9 +60,24 @@ export const en = {
         amount: 'Amount',
         swipeToConfirm: 'Swipe To Confirm',
         enterAmt: 'Enter Amount',
+        addMoney: 'Add Money',
+        myAlrajhiAccount: "My Alrajhi Account",
+        myAlrajhiAccount_description: "Add Money to your wallet via your Alrajhi Account",
+        applePay: "Apple Pay",
+        applePay_description: "Add Money to your wallet via Apple Pay",
+        cards: "Debit / Credit Card",
+        cards_description: "No fee, quick and easy steps!",
+        bankTransfer: "Bank Transfer",
+        bankTransfer_description: "Transfer money from your Bank account to your wallet",
+        applePayProductLabel: 'Top up using applePay',
+        receiverName: 'Receiver Name',
+        iban: 'IBAN',
+        bankAccountNumber: 'Bank Account Number',
         messages: {
             1: 'Your topUp in the amount',
-            2: "User closed MicroSite"
+            2: "User closed MicroSite",
+            3: 'Add Money by one of the following methods:',
+            4: 'Not able to generate Apple Pay Payment'
         }
     },
     transfer: {

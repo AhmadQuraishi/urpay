@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Modal, View, ScrollView} from 'react-native';
+import {Modal, View, ScrollView, I18nManager} from 'react-native';
 import {useNavigation} from "@react-navigation/core";
 import {useDispatch} from "react-redux";
 import AsyncStorage from "@react-native-community/async-storage";
@@ -23,7 +23,7 @@ export const MoreOptions = (props: Props) => {
     const navigation = useNavigation();
 
 
-    logout = async () => {
+    const logout = async () => {
         console.log('logout');
         await AsyncStorage.clear();
         await Util.Functions.ResetBio();
@@ -32,6 +32,17 @@ export const MoreOptions = (props: Props) => {
         navigation.navigate('Registration');
     }
 
+    const changeLanguage = async (lang) => {
+        if (I18nManager.isRTL) {
+            I18nManager.forceRTL(false);
+        } else {
+            if (!I18nManager.isRTL) {
+                await I18nManager.forceRTL(true);
+            }
+        }
+
+        // RNRestart.Restart();
+    }
 
     const options = React.useRef([
         {
@@ -43,6 +54,7 @@ export const MoreOptions = (props: Props) => {
 
         }
     ]).current;
+
     return (
         <Modal visible={props.show} animationType={'slide'}>
             <View style={{flex: 1}}>

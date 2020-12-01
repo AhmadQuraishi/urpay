@@ -308,8 +308,6 @@ class Functions {
         }
     }
 
-
-
     GenerateQRCodeDATA(QR: QRType) {
         let tipOrConvenienceIndecator = '';
         let tampleteLanguage = '';
@@ -632,6 +630,23 @@ class Functions {
         return obj;
     }
 
+    SetApplePayPaymentDetails(id: string, displayItemLabel: string, displayItemPrice: string, totalLabel: string, totalAmt: string) {
+        const details = {
+            id: id,
+            displayItems: [
+                {
+                    label: displayItemLabel,
+                    amount: {currency: 'SAR', value: displayItemPrice}
+                }
+            ],
+            total: {
+                label: totalLabel,
+                amount: {currency: 'SAR', value: totalAmt}
+            }
+        };
+
+        return new PaymentRequest(Constants.APPLE_PAY_METHOD_DATA, details);
+    }
 }
 
 

@@ -50,6 +50,8 @@ export interface FunctionsInterface {
 
     GetDataFromQR(QR: string): QRType;
 
+    SetApplePayPaymentDetails(id: string, displayItemLabel: string, displayItemPrice: string, totalLabel: string, totalAmt: string): { show: ()=>Promise<{ details: { paymentToken: string } }>, abort: ()=>void, };
+
 }
 
 export type WalletTypes = 'C' | 'M';

@@ -36,6 +36,7 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
 
 
     const onClose = React.useCallback(() => {
+        console.log('CLLS')
         Animated.timing(animationVar, {
             duration: 300,
             toValue: 0,

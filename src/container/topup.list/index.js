@@ -1,56 +1,74 @@
 // @flow
 import * as React from 'react';
 import {View, ScrollView, TouchableOpacity, Image} from 'react-native';
+import i18n from '../../i18next/i18n';
 import style from './style';
 import {AppHeader} from "../../components/AppHeader";
 import Icon from "../../components/Icons";
 import Text from "../../components/Text";
 import {AppStyles} from "../../App.style";
 import Card from "../../components/Card";
+import {useTranslation} from "react-i18next";
+import {Util} from "../../util";
+import {TopupList_BankTransfer} from "./bankTransfer";
 
 
 type Props = {};
-const config = [
-    {
-        header: 'My Alrajhi Account',
-        description: 'Add Money to your wallet via your Alrajhi Account',
-        icons: [{name: 'Alrajhi'}]
-    },
-    {
-        header: 'Apple Pay',
-        description: 'Add Money to your wallet via Apple Pay',
-        icons: [{name: 'ApplePay', color: '#000'}]
-    },
-    {
-        header: 'Debit / Credit Card',
-        description: 'No fee, quick and easy steps!',
-        icons: [{name: 'Visa'}, {name: 'Mastercard'}]
-    },
-    {
-        header: 'Bank Transfer',
-        description: 'Transfer money from your Bank account to your wallet',
-        icons: [{}]
-    }
-]
+
 export const TopupList: * = (props: Props): * => {
+    const {t} = useTranslation();
+    const [showIBAN, setShowIBANK] = React.useState(false);
+    const config = React.useRef([
+        {
+            id: Util.Constants.TOP_UP_OPTION_IDS.AL_RAJHI,
+            header: t('topUp.myAlrajhiAccount'),
+            description: t('topUp.myAlrajhiAccount_description'),
+            icons: [{name: 'Alrajhi'}]
+        },
+        {
+            id: Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY,
+            header: t('topUp.applePay'),
+            description: t('topUp.applePay_description'),
+            icons: [{name: 'ApplePay', color: '#000'}]
+        },
+        {
+            id: Util.Constants.TOP_UP_OPTION_IDS.DEBIT_CREDIT_CARD,
+            header: t('topUp.cards'),
+            description: t('topUp.cards_description'),
+            icons: [{name: 'Visa', color: '#071e74'}, {name: 'Mastercard'}]
+        },
+        {
+            id: Util.Constants.TOP_UP_OPTION_IDS.BANK_TRANSFER,
+            header: t('topUp.bankTransfer'),
+            description: t('topUp.bankTransfer_description'),
+            icons: [{}]
+        }
+    ]).current;
+
+
     const goBack = React.useCallback(() => {
         props.navigation.goBack();
     }, []);
 
-    const creditCard = React.useCallback(() => {
-        props.navigation.push('TopupEnterAmount');
+    const creditCard = React.useCallback((optionId) => {
+        if (optionId === Util.Constants.TOP_UP_OPTION_IDS.BANK_TRANSFER) {
+            //no need to enter amount.
+            setShowIBANK(true);
+        } else {
+            props.navigation.push('TopupEnterAmount', {topUpOptionId: optionId});
+        }
     }, []);
+
     return (
         <>
-            <AppHeader headerText={'Add Money'} leftIcon={{icon: 'Back', action: goBack}}/>
+            <AppHeader headerText={t('topUp.addMoney')} leftIcon={{icon: 'Back', action: goBack}}/>
             <View style={style.mainContainer}>
                 <ScrollView contentContainerStyle={{padding: 15}}>
-                    <Text size={5} weight={'light'} style={style.topText}>Add Money by one of the following
-                        methods:</Text>
+                    <Text size={5} weight={'light'} style={style.topText}>{t('topUp.messages.3')}</Text>
                     {
                         config.map((card, index) => {
                             return (
-                                <Card key={index} style={style.cardContainer} onPress={creditCard}>
+                                <Card key={index} style={style.cardContainer} onPress={creditCard.bind(this, card.id)}>
                                     <Text size={5} weight={'regular'} style={style.header}>{card.header}</Text>
                                     <Text size={4} weight={'light'} style={style.description}>{card.description}</Text>
                                     <View style={style.iconContainer}>
@@ -65,7 +83,7 @@ export const TopupList: * = (props: Props): * => {
                                                 } else {
                                                     return (
                                                         <Icon key={index} name={icon.name} width={30} height={30}
-                                                              fill={icon.color || AppStyles.icon_color_1}
+                                                              fill={icon.color || AppStyles.base_color_1}
                                                               style={{marginLeft: 10}}/>
                                                     )
                                                 }
@@ -80,6 +98,9 @@ export const TopupList: * = (props: Props): * => {
                     }
                 </ScrollView>
             </View>
+            {
+                showIBAN === true && <TopupList_BankTransfer onClose={setShowIBANK.bind(this, false)}/>
+            }
         </>
     );
 };

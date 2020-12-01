@@ -3,6 +3,7 @@ import * as React from 'react';
 import {View} from 'react-native';
 import {connect} from "react-redux";
 import {bindActionCreators} from "redux";
+import {withTranslation} from "react-i18next";
 import Pages_TopUp from "../../components/Pages.TopupEnterAmount";
 import {TopupProcess} from "../../components/TopupProcess";
 import type {ReducerTypes} from "../../redux/redux.reducers";
@@ -10,7 +11,13 @@ import {SetToast} from "../../redux/redux.actions/setToast";
 import {Util} from "../../util";
 
 
-type Props = {};
+type Props = {
+    route: {
+        params: {
+            topUpOptionId: string
+        }
+    }
+};
 type States = {
     enteredAmt: string | number,
     formattedAmt: string,
@@ -30,27 +37,23 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
 
     }
 
-    setAmountAction = (value, formattedAmt) => {
+    setAmountAction = async (value, formattedAmt) => {
+        //get topUpOptionId from the params
+        const {topUpOptionId} = this.props.route.params;
         if (parseFloat(value) > 0) {
-            this.setState({enteredAmt: value, showPaymentProcess: true, formattedAmt: formattedAmt});
-            const payment = {
-                id: 'Testing',
-                displayItems: [
-                    {
-                        label: 'Top UP',
-                        amount: {currency: 'SAR', value: formattedAmt.replace(",", "")}
+            switch (topUpOptionId) {
+                case Util.Constants.TOP_UP_OPTION_IDS.DEBIT_CREDIT_CARD:
+                    this.setState({enteredAmt: value, showPaymentProcess: true, formattedAmt: formattedAmt});
+                    break;
+                case Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY:
+                    try {
+                        const paymentRequest = await Util.Functions.SetApplePayPaymentDetails('apple_pay_payment', this.props.t('topUp.applePayProductLabel'), formattedAmt, this.props.t('topUp.applePayProductLabel'), formattedAmt)
+                        const paymentProcess = await paymentRequest.show()
+                        const {paymentToken} = paymentProcess.details;
+                    } catch (e) {
+                        console.log(e);
+                        this.props.SetToast(this.props.t('topUp.messages.4'), 'danger');
                     }
-                ],
-                total: {
-                    label: 'AL Rajhi',
-                    amount: {currency: 'SAR', value: formattedAmt.replace(",", "")}
-                }
-            }
-            const paymentRequest = new PaymentRequest(Util.Constants.APPLE_PAY_METHOD_DATA, payment);
-            try {
-                paymentRequest.show();
-            } catch (e) {
-                console.log(e);
             }
         }
     };
@@ -66,7 +69,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
     }
 
     onClose = () => {
-        this.props.goBack();
+        this.props.navigation.goBack();
     }
 
     render() {
@@ -95,4 +98,4 @@ const mapStateToProps = ({UserDetails}: ReducerTypes) => {
     return ({UserDetails});
 }
 
-export default connect(mapStateToProps, mapActionToProps)(Topup_EnterAmount_V2)
+export default connect(mapStateToProps, mapActionToProps)(withTranslation()(Topup_EnterAmount_V2))

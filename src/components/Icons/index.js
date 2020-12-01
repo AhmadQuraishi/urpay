@@ -110,6 +110,8 @@ import CardBubbleSM from '../../assets/icons/9.2-card-bubble-small.svg';
 import SIM from '../../assets/icons/8-sim.svg';
 import LOGO from '../../assets/icons/10-URPay-logo-01.svg';
 
+import AlrjahiLOGO from '../../assets/icons/al-rajhi-bank-icon.svg';
+
 import AddCircle from '../../assets/icons/add-circle.svg';
 
 
@@ -360,7 +362,8 @@ function Icon(props: Props) {
         case 'DownArrow':
             return <DownArrow width={width} height={height} fill={fill} style={style}/>;
         case 'RightArrow':
-            return <DownArrow width={width} height={height} fill={fill} style={[style,{transform:[{rotateZ: '270deg'}]}]}/>;
+            return <DownArrow width={width} height={height} fill={fill}
+                              style={[style, {transform: [{rotateZ: '270deg'}]}]}/>;
         case 'Next':
             return <Next width={width} height={height} fill={fill} style={style}/>;
         case 'More':
@@ -383,7 +386,8 @@ function Icon(props: Props) {
             return <LOGO width={width} height={height} fill={fill} style={style}/>;
         case 'AddCircle':
             return <AddCircle width={width} height={height} fill={fill} style={style}/>;
-
+        case 'AlrjahiLOGO':
+            return <AddCircle width={width} height={height} fill={fill} style={style}/>;
 
         case 'Animation_Profile':
             return (

@@ -2,6 +2,7 @@
 
 import axios from 'axios';
 import uuid from 'react-native-uuid';
+import {getUniqueId} from 'react-native-device-info';
 import Authentication from "./authentication";
 import Payments from "./payments";
 import _APIErrorCodes from "./_APIErrorCodes";
@@ -30,6 +31,8 @@ class API extends _APIErrorCodes {
             "X-Request-Id": uuid.v1(),
             "X-Session-Id": "",
             "X-Device-Token": data.deviceToken || "",
+            "X-Device-id": getUniqueId(),
+            "X-Device-Name": deviceName,//take it from global. set in App.js
             "X-Session-Language": data.lang || "",
             "X-Device-Platform": data.devPlatform || "",
             "X-App-Version": data.appVersion || "",

@@ -21,7 +21,7 @@ export const MyIBANDetails = (props: Props) => {
     const dispatch = useDispatch();
 
     React.useEffect(() => {
-        return(()=>{
+        return (() => {
             dispatch(ClearToast());
         })
     }, []);

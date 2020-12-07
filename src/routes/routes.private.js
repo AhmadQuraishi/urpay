@@ -15,6 +15,7 @@ import Profile_KYC from "../container/profile.KYC";
 import {Topup_CardManagement} from "../container/topup.cardManagement";
 import {Navigation_MoreNav} from "../components/Navigation.moreNav";
 import Topup_EnterAmount_V2 from "../container/topup.enterAmount_v2";
+import {SendMoney} from "../container/SendMoney";
 
 
 const Tabs = createBottomTabNavigator();
@@ -48,7 +49,7 @@ const PrivateRoutes = [
     },
     {
         name: 'SendMoney',
-        component: DashboardRoutes,
+        component: SendMoney,
         iconName: 'SendMoney2',
         label: 'Send Money',
         visible: true

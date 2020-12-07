@@ -52,6 +52,7 @@ export interface FunctionsInterface {
 
     SetApplePayPaymentDetails(id: string, displayItemLabel: string, displayItemPrice: string, totalLabel: string, totalAmt: string): { show: ()=>Promise<{ details: { paymentToken: string } }>, abort: ()=>void, };
 
+    MoneyFormatRemove(amount: string): string;
 }
 
 export type WalletTypes = 'C' | 'M';

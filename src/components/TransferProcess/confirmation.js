@@ -34,6 +34,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
         confirmModalRef.current.onClose();
     }, []);
 
+    console.log('----FOUND: ', transferProcessContext.txnDetails);
     return (
         <SliderModal ref={confirmModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[680]} selectedHeightIndex={1} isModal={false}>
@@ -46,9 +47,10 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                     {t('transfer.confirm')}
                                 </Text>
                                 <View style={{marginHorizontal: 10}}>
-                                    <Amount amount={transferProcessContext.txnDetails?.txnAmt}
-                                            amountStyle={[style.headerColor, style.headerAmtStyle]}
-                                            currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
+                                    <Amount
+                                        amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.txnAmt)}
+                                        amountStyle={[style.headerColor, style.headerAmtStyle]}
+                                        currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
                                 </View>
                                 <Text size={8} weight={'regular'} style={style.headerColor}>
                                     {t('transfer.payment')}
@@ -87,10 +89,12 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                 </Text>
                                 {
                                     reduxState.UserDetails.availableBalance >= 0 ?
-                                        <Amount amount={reduxState.UserDetails.availableBalance} amountSize={4}
-                                                currencySize={0}
-                                                amountStyle={[style.rowHeaderColor]}
-                                                currencyStyle={[style.rowHeaderColor]}/>
+                                        <Amount
+                                            amount={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
+                                            amountSize={4}
+                                            currencySize={0}
+                                            amountStyle={[style.rowHeaderColor]}
+                                            currencyStyle={[style.rowHeaderColor]}/>
                                         : <Text size={5} weight={'regular'}>*****</Text>
                                 }
                             </View>
@@ -117,7 +121,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                             {t('transfer.transferAmt')}
                                         </Text>
                                         <Amount currencyStyle={style.rowSubHeaderColor}
-                                                amount={transferProcessContext.txnDetails.txnAmt}
+                                                amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.txnAmt)}
                                                 amountStyle={style.rowHeaderColor}
                                                 amountSize={4} currencySize={1}/>
                                     </View>
@@ -126,7 +130,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                             {t('transfer.fee')}
                                         </Text>
                                         <Amount currencyStyle={style.rowSubHeaderColor}
-                                                amount={transferProcessContext.txnDetails.feeAmt}
+                                                amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.feeAmt)}
                                                 amountStyle={style.rowHeaderColor}
                                                 amountSize={4} currencySize={1}/>
                                     </View>
@@ -135,7 +139,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                             {t('transfer.vat')}
                                         </Text>
                                         <Amount currencyStyle={style.rowSubHeaderColor}
-                                                amount={transferProcessContext.txnDetails.vatAmt}
+                                                amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.vatAmt)}
                                                 amountStyle={style.rowHeaderColor}
                                                 amountSize={4} currencySize={1}/>
                                     </View>
@@ -146,10 +150,11 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                   style={{color: AppStyles.base_color_5, marginBottom: 5}}>
                                                 {t('transfer.totalAmt')}
                                             </Text>
-                                            <Amount amount={transferProcessContext.txnDetails.total}
-                                                    currency={t('general.sar')}
-                                                    amountStyle={style.amount}
-                                                    currencyStyle={style.currency}/>
+                                            <Amount
+                                                amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.total)}
+                                                currency={t('general.sar')}
+                                                amountStyle={style.amount}
+                                                currencyStyle={style.currency}/>
                                         </View>
                                     </View>
                                     <ConfirmSlider placeholder={'Testing'} onConfirm={props.onConfirm}

@@ -1,26 +1,20 @@
 // @flow
 import * as React from 'react';
-import {Animated, Modal, View, ScrollView} from 'react-native';
 import {RootReducer} from '../../../App';
 import API from '../../api';
-import {AppStyles} from "../../App.style";
 import {Loader} from "../Loader";
-import {SliderModal} from "../SliderModal";
-import Pages_TopUp from "../Pages.TopupEnterAmount";
 import type {ReducerTypes} from "../../redux/redux.reducers";
 import {useDispatch, useSelector} from "react-redux";
 import {Util} from "../../util";
 import {TransferProcess_Confirmation} from "./confirmation";
 import {SetToast} from "../../redux/redux.actions/setToast";
-import Passcode from "../Passcode";
-import {Pages_SuccessPage} from "../Pages.SuccessPage";
 import {TransferProcess_Passcode} from "./passcode";
 import {TransferProcess_SuccessPage} from "./successPage";
 import AsyncStorage from "@react-native-community/async-storage";
 import {TransferProcess_EnterAmt} from "./enterAmt";
-import {enter} from "react-native/Libraries/Utilities/ReactNativeTestTools";
 import {useTranslation} from "react-i18next";
 import {LOGIN_STATUS} from "../../redux/redux.actions/setLoginStatus";
+import {enter} from "react-native/Libraries/Utilities/ReactNativeTestTools";
 
 
 export type TransferProcessPropsType = {
@@ -28,7 +22,7 @@ export type TransferProcessPropsType = {
     //it can be terminal id or consumer wallet id
     sendTo: string,
     amount: number | null,
-    close: ()=>void,
+    close: (isFinished: boolean)=>void,//used to know if the process is finished successfully
 };
 
 export type TransferProcessContextTypes = {
@@ -74,8 +68,9 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     }, []);
 
     const onMoneyEntered = React.useCallback((enteredValue, formattedAmt) => {
-        setEnteredAmount(formattedAmt)
-        validateTxn(formattedAmt);
+        const amount = Util.Functions.MoneyFormatRemove(formattedAmt);
+        setEnteredAmount(amount);
+        validateTxn(amount);
     }, [txnDetails]);
 
 
@@ -167,10 +162,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 });
 
                 setTxnDetails({
-                    txnAmt: Util.Functions.MoneyFormat(txnAmt),
-                    vatAmt: Util.Functions.MoneyFormat(txnVat),
-                    feeAmt: Util.Functions.MoneyFormat(calculation.fee),
-                    total: Util.Functions.MoneyFormat(calculation.total)
+                    txnAmt: txnAmt,
+                    vatAmt: txnVat,
+                    feeAmt: calculation.fee,
+                    total: calculation.total
                 });
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -204,10 +199,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 });
 
                 setTxnDetails({
-                    txnAmt: Util.Functions.MoneyFormat(txnAmt),
-                    vatAmt: Util.Functions.MoneyFormat(txnVat),
-                    feeAmt: Util.Functions.MoneyFormat(calculation.fee),
-                    total: Util.Functions.MoneyFormat(calculation.total)
+                    txnAmt: txnAmt,
+                    vatAmt: txnVat,
+                    feeAmt: calculation.fee,
+                    total: calculation.total
                 });
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -312,7 +307,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
             {
                 showSuccess === true &&
-                <TransferProcess_SuccessPage close={props.close}/>
+                <TransferProcess_SuccessPage close={props.close.bind(this, true)}/>
             }
             {
                 submitting === true && <Loader visible={true}/>

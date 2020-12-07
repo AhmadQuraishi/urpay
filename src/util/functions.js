@@ -647,6 +647,16 @@ class Functions {
 
         return new PaymentRequest(Constants.APPLE_PAY_METHOD_DATA, details);
     }
+
+    /**
+     * Remove comma from the amount
+     * @param amount
+     * @returns {string}
+     * @constructor
+     */
+    MoneyFormatRemove(amount: string) {
+        return amount.replace(",", "");
+    }
 }
 
 

@@ -21,6 +21,14 @@ export const en = {
             7: 'Copied to clipboard'
         }
     },
+    dashboard: {
+        sendMoney: "Send Money",
+        requestMoney: "Request Money",
+        billPayment: "Bill Payment",
+        marketPlace: "Market Place",
+        cards: "Cards",
+        governmentPayment: "Government Payment"
+    },
     KYC: {
         KYC: 'KYC',
         email: 'Email Address',
@@ -79,6 +87,11 @@ export const en = {
             3: 'Add Money by one of the following methods:',
             4: 'Not able to generate Apple Pay Payment'
         }
+    },
+    sendMoney: {
+        sendMoney: "Send Money",
+        addNewBen: 'Add new Beneficiary',
+        yourContacts: 'YOUR CONTACTS',
     },
     transfer: {
         confirm: 'Confirm',

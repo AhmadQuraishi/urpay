@@ -116,6 +116,10 @@ import AddCircle from '../../assets/icons/add-circle.svg';
 
 import Share from '../../assets/icons/share.svg';
 import Copy from '../../assets/icons/copy-icon.svg';
+import Search from '../../assets/icons/50-search.svg';
+import Filter from '../../assets/icons/49-filter.svg';
+import Pattern from '../../assets/icons/51-Pattern1.svg';
+import URPay from '../../assets/icons/46-URPay-logo.svg';
 import {Image} from "react-native-svg";
 
 
@@ -392,11 +396,19 @@ function Icon(props: Props) {
             return <AddCircle width={width} height={height} fill={fill} style={style}/>;
         case 'AlrjahiLOGO':
             return <ReactImg source={AlrjahiLOGO}
-                             style={[{width:width, height:height},style]} resizeMode={'contain'}/>;
+                             style={[{width: width, height: height}, style]} resizeMode={'contain'}/>;
         case 'Share':
             return <Share width={width} height={height} fill={fill} style={style}/>;
         case 'Copy':
             return <Copy width={width} height={height} fill={fill} style={style}/>;
+        case 'Search':
+            return <Search width={width} height={height} fill={fill} style={style}/>;
+        case 'Filter':
+            return <Filter width={width} height={height} fill={fill} style={style}/>;
+        case 'Pattern':
+            return <Pattern width={width} height={height} fill={fill} style={style}/>;
+        case 'URPay':
+            return <URPay width={width} height={height} fill={fill} style={style}/>;
 
         case 'Animation_Profile':
             return (

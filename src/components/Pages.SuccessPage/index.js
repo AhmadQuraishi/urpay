@@ -25,7 +25,7 @@ export const Pages_SuccessPage = (props: Props): any => {
         <GradientContainer colors={AppStyles.gradiant_color_1} style={style.mainContainer}>
             {
                 typeof props.closeAction === 'function' &&
-                <AppHeader leftIcon={{icon: 'Back', action: props.closeAction}}
+                <AppHeader leftIcon={{icon: 'Cancel', action: props.closeAction}}
                            style={{backgroundColor: 'transparent'}}/>
             }
             <View style={style.animationIcon}>

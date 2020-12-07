@@ -12,13 +12,13 @@ import axios from 'axios';
 import {Provider} from 'react-redux';
 import {createStore} from 'redux';
 import AsyncStorage from '@react-native-community/async-storage';
+import {getDeviceName} from 'react-native-device-info';
 import Reducers from './src/redux/redux.reducers';
 import CustomToast from "./src/components/customToast";
 import MainRoutes from "./src/routes";
 import {initializeLang} from "./src/i18next/i18n";
 import {ActivityIndicator} from "./src/components/ActivityIndicator";
-import {Dashboard} from "./src/container/dashboard";
-import {Pages_DateSelection} from "./src/components/Pages.DateSelection";
+import {OnStart} from "./src/OnStart";
 
 
 export const RootReducer = createStore(Reducers);
@@ -42,7 +42,7 @@ class App extends React.Component<{}, StatesTypes> {
         })
 
         axios.interceptors.response.use(response => {
-            console.log('Response:', response)
+            console.log('Response:', response);
             return response
         })
 
@@ -50,6 +50,9 @@ class App extends React.Component<{}, StatesTypes> {
 
 
     async componentDidMount(): * {
+        const deviceName = await getDeviceName();
+        //set device name globally to be accessed anywhere in the application.
+        global.deviceName = deviceName;
         AsyncStorage.getItem('lng')
             .then(lang => {
                 initializeLang(lang || 'en', () => {
@@ -68,7 +71,10 @@ class App extends React.Component<{}, StatesTypes> {
         return (
             <Provider store={RootReducer}>
                 <CustomToast isParent={true}>
-                    <MainRoutes/>
+                    <OnStart>
+                        <MainRoutes/>
+                        {/*<Pages_SendMoney/>*/}
+                    </OnStart>
                 </CustomToast>
             </Provider>
         )

@@ -26,7 +26,8 @@ export const TransferProcess_SuccessPage = (props: Props) => {
     return (
         <SliderModal ref={passCodeModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
-            <Pages_SuccessPage amt={TransferProcess.txnDetails.total} closeAction={props.close}
+            <Pages_SuccessPage amt={Util.Functions.MoneyFormat(TransferProcess.txnDetails.total)}
+                               closeAction={props.close}
                                message={t('transfer.messages.1')}/>
         </SliderModal>
     );

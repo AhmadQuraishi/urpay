@@ -8,13 +8,14 @@ import {AppStyles} from "../../App.style";
 import {useSelector} from "react-redux";
 import {Util} from "../../util";
 import Text from "../../components/Text";
+import type {ReducerTypes} from "../../redux/redux.reducers";
 
 type Props = {
     animationValue: *,
     topUpPress: ()=>void,
 };
 export const Balance = (props: Props): * => {
-    const {UserDetails} = useSelector(state => state);
+    const reduxState: ReducerTypes = useSelector(state => state);
     const mainViewAnimation = React.useRef(
         {
             transform: [{
@@ -56,7 +57,8 @@ export const Balance = (props: Props): * => {
     return (
         <Animated.View style={[_style.amountContainer]}>
             <Animated.View style={[mainViewAnimation]}>
-                <Amount amount={Util.Functions.MoneyFormat(UserDetails.balance)} amountStyle={_style.amountStyle}
+                <Amount amount={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
+                        amountStyle={_style.amountStyle}
                         currencyStyle={_style.amountStyle}/>
                 <Text withAnimation={true} size={5} weight={'light'}
                       style={[_style.balanceLabel, totalBalanceLabelAnimation]}>Total Balance</Text>

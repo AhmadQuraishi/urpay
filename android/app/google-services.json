@@ -1,38 +1,38 @@
 {
   "project_info": {
-    "project_number": "773738239730",
-    "firebase_url": "https://alrajhi-consumer.firebaseio.com",
-    "project_id": "alrajhi-consumer",
-    "storage_bucket": "alrajhi-consumer.appspot.com"
+    "project_number": "750714076268",
+    "firebase_url": "https://newco-wallet-dev.firebaseio.com",
+    "project_id": "newco-wallet-dev",
+    "storage_bucket": "newco-wallet-dev.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:773738239730:android:1f203e66ba004408af226b",
+        "mobilesdk_app_id": "1:750714076268:android:8bd196bcc02afcb79aac49",
         "android_client_info": {
           "package_name": "com.dwp"
         }
       },
       "oauth_client": [
         {
-          "client_id": "773738239730-objbqf5mp7478m19n0cafau1lea3avla.apps.googleusercontent.com",
+          "client_id": "750714076268-bilnllekm2lahm0u603gshdfa7p7r28o.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyCNd3hs9hbF_vfSWi_4eIksy0GUGXxm5Cs"
+          "current_key": "AIzaSyCmHn63ui8zKvDp8D8DNoeCrWHmsufn6nw"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "773738239730-objbqf5mp7478m19n0cafau1lea3avla.apps.googleusercontent.com",
+              "client_id": "750714076268-bilnllekm2lahm0u603gshdfa7p7r28o.apps.googleusercontent.com",
               "client_type": 3
             },
             {
-              "client_id": "773738239730-gd2ctrshpk4fcimeck8ft2bgvhec8490.apps.googleusercontent.com",
+              "client_id": "750714076268-fg99kl0jjgaru91g58i7jkjh1mo8v1ui.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
                 "bundle_id": "org.reactjs.native.RAJHI"

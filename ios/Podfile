@@ -17,6 +17,8 @@ target 'DWP' do
   pod 'RNPermissions', :path => '../node_modules/react-native-permissions'
   
   pod 'RNSha256', :path => '../node_modules/react-native-sha256'
+  
+  pod 'react-native-contacts', :path => '../node_modules/react-native-contacts'
  
   permissions_path = '../node_modules/react-native-permissions/ios'
   pod 'Permission-Camera', :path => "#{permissions_path}/Camera.podspec"

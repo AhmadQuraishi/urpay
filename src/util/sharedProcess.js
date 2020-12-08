@@ -46,7 +46,6 @@ class SharedProcess {
                         consumerId: response.body.consumerId,
                         userId: response.body.userId,
                         mobile: response.body.mobileNumber,
-                        wallets: response.body.wallets,
                         kycStatus: response.body.kycStatus,
                         kycDate: response.body.kycDate,
                         IdValidationStatus: response.body.idValidationStatus,
@@ -112,6 +111,31 @@ class SharedProcess {
                 return;
             }
         })
+    }
+
+    async GetConsumerDetails(consumerId: string) {
+        try {
+            const consumerDetails = await API.API_Calls.ConsumerMng.getConsumerDetails({consumerId: consumerId});
+            if (consumerDetails.withError === true) {
+                RootReducer.dispatch(SetToast(API.getErrorMessage(consumerDetails.errorCode), "danger"));
+                return Promise.reject();
+            } else {
+                RootReducer.dispatch(SetUserDetails({
+                    consumerName: {en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar},
+                    showProfilePic: consumerDetails.body.showProfilePic,
+                    allowPromotions: consumerDetails.body.allowPromotions,
+                    allowQRCodePaymentBeforeLogin: consumerDetails.body.allowQRCodePaymentBeforeLogin,
+                    incomeRange: consumerDetails.body.incomeRange,
+                    email: consumerDetails.body.email,
+                    isIdExpired: consumerDetails.body.isIdExpired,
+                    jobCategory: consumerDetails.body.jobCategory,
+                    profilePic: consumerDetails.body.profilePic,
+                    showName: consumerDetails.body.showName,
+                }))
+            }
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
 }
 

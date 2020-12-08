@@ -2,10 +2,12 @@
 import * as React from 'react';
 import {View, Platform, PermissionsAndroid} from 'react-native';
 import {useDispatch, useSelector} from "react-redux";
+import messaging from '@react-native-firebase/messaging';
 import _ from 'lodash';
 import Contacts from 'react-native-contacts';
 import type {ReducerTypes} from "./redux/redux.reducers";
 import {SetContactsListAction} from "./redux/redux.actions/setContactsList";
+import {Util} from "./util";
 
 
 type Props = {};
@@ -19,7 +21,15 @@ export const OnStart = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
     React.useEffect(() => {
+        let pushNotificationVar;
         checkContactsPermission();
+        requestNotificationsUserPermission()
+            .then((result) => {
+                if (result === true) {
+                    pushNotificationVar = readNotificationMessage()
+                }
+            })
+        return pushNotificationVar;
     }, []);
 
     /**
@@ -47,6 +57,10 @@ export const OnStart = (props: Props) => {
         }
     }
 
+    /**
+     * Get Contacts List and save them in the reducer
+     * @returns {Promise<void>}
+     */
     const getContactsList = async () => {
         const finalContacts = [];
         const contactsList = await Contacts.getAll();
@@ -58,7 +72,7 @@ export const OnStart = (props: Props) => {
             }
             for (let y = 0; y < contact.phoneNumbers.length; y++) {
                 let phone = contact.phoneNumbers[y]
-                phone.number = phone.number.replace(/\s/g,'');
+                phone.number = phone.number.replace(/\s/g, '');
                 const index = y;
                 const allowedMobilesReg = new RegExp("^\\+9665[0-9]*|^9665[0-9]*|^009665[0-9]*|^05[0-9]*")
                 if (allowedMobilesReg.test(phone.number) === false) {
@@ -92,6 +106,42 @@ export const OnStart = (props: Props) => {
         const result = _.sortBy(finalContacts, ["fullName"]);
         dispatch(SetContactsListAction(result));
     }
+
+
+    /**
+     * ask user for notification permission
+     * @returns {Promise<void>}
+     */
+    const requestNotificationsUserPermission = async () => {
+        return new Promise(async (resolve) => {
+            const authStatus = await messaging().requestPermission();
+            const enabled =
+                authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+                authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+            if (enabled) {
+                resolve(true)
+            } else {
+                resolve(false);
+            }
+        })
+    }
+
+    /**
+     * read push notification and do some processing
+     * @returns {() => void}
+     */
+    const readNotificationMessage = () => {
+        const unsubscribe = messaging().onMessage(async remoteMessage => {
+            Util.Functions.Alert('Notification', JSON.stringify(remoteMessage), '3', 'Done', 'Failed', (x, isSuccess) => {
+                return true;
+            })
+        });
+
+        return unsubscribe;
+    }
+
+
     return (
         props.children
     );

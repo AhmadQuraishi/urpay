@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, ScrollView, TouchableOpacity, Image} from 'react-native';
+import {View, ScrollView, TouchableOpacity, Image, Platform} from 'react-native';
 import i18n from '../../i18next/i18n';
 import style from './style';
 import {AppHeader} from "../../components/AppHeader";
@@ -25,12 +25,13 @@ export const TopupList: * = (props: Props): * => {
             description: t('topUp.myAlrajhiAccount_description'),
             icons: [{name: 'Alrajhi'}]
         },
-        {
-            id: Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY,
-            header: t('topUp.applePay'),
-            description: t('topUp.applePay_description'),
-            icons: [{name: 'ApplePay', color: '#000'}]
-        },
+            ...Platform.OS === 'ios' ?
+            [{
+                id: Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY,
+                header: t('topUp.applePay'),
+                description: t('topUp.applePay_description'),
+                icons: [{name: 'ApplePay', color: '#000'}]
+            }] : [],
         {
             id: Util.Constants.TOP_UP_OPTION_IDS.DEBIT_CREDIT_CARD,
             header: t('topUp.cards'),

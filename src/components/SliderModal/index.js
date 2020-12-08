@@ -55,7 +55,7 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
             <Animated.View style={[style.overlay, {
                 opacity: animationVar.interpolate({
                     inputRange: [0, 1],
-                    outputRange: [0, 0.3],
+                    outputRange: [0, 0.6],
                     extrapolate: 'clamp',
 
                 })

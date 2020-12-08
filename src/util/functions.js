@@ -6,6 +6,8 @@ import Keychain from "react-native-keychain";
 import CryptoJS from "react-native-crypto-js";
 import {sha256} from "react-native-sha256";
 import Constants from './constants';
+import {Util} from "./index";
+import AsyncStorage from "@react-native-community/async-storage";
 
 class Functions {
     constructor() {
@@ -112,11 +114,13 @@ class Functions {
             accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
             accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY
         });
+        await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO, "true");
         return Promise.resolve();
     }
 
     async ResetBio() {
         await Keychain.resetGenericPassword();
+        await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO, "false");
         return Promise.resolve()
     }
 

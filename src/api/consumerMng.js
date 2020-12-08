@@ -4,7 +4,11 @@ import AuthenticationMapping from "./authentication.mapping";
 import ConsumerMngMapping from "./consumerMng.mapping";
 import type {ConsumerOnBoardingReqType} from "./authentication.types";
 import type {APIHeaderType} from "../util/types";
-import type {GetConsumerDetailsReqType, GetConsumerProfileDisplayDetailsReqType} from "./consumerMng.types";
+import type {
+    GetConsumerDetailsReqType,
+    GetConsumerProfileDisplayDetailsReqType,
+    UpdateProfileDetailsReqType
+} from "./consumerMng.types";
 
 
 class ConsumerMng extends ConsumerMngMapping {
@@ -43,6 +47,20 @@ class ConsumerMng extends ConsumerMngMapping {
             return Promise.reject(e);
         }
 
+    }
+
+    async updateProfileSettings(req: UpdateProfileDetailsReqType): any {
+        const FUNCTION_URL = `v1/consumers/${req.consumerId}/profile`;
+
+        const requestData = this.updateProfileDetailsReq(req);
+        const msgRqHdr: APIHeaderType = {}
+
+        try {
+            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            return Promise.resolve(this.updateProfileDetailsRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
 }
 

@@ -32,7 +32,6 @@ export const Auth_EnableBiometrics = (props: Props) => {
             const passcode = reduxState.LoginProcessStatues.passcode;
             //enable biometric
             await Util.Functions.EnabledBio(deviceToken, passcode);
-            await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO, "enabled");
             props.navigation.push('Auth_EnableNotification');
         } catch (e) {
             console.log(e)

@@ -5,6 +5,8 @@ export interface ConsumerMngInterface {
     getConsumerDetails(req: GetConsumerDetailsReqType): Promise<{ body: GetConsumerDetailsResType } & APIResponseType>,
 
     getConsumerProfileDisplayDetails(req: GetConsumerProfileDisplayDetailsReqType): Promise<{ body: GetConsumerProfileDisplayDetailsResType } & APIResponseType>,
+
+    updateProfileSettings(req: UpdateProfileDetailsReqType): Promise<{ body: UpdateProfileDetailsResType } & APIResponseType>,
 }
 
 export type GetConsumerDetailsReqType = {
@@ -32,10 +34,21 @@ export type GetConsumerDetailsResType = {
 
 export type GetConsumerProfileDisplayDetailsReqType = {
     mobile?: string,
-    walletNum?:string
+    walletNum?: string
 }
 
 export type GetConsumerProfileDisplayDetailsResType = {
     name: { en: string, ar: string },
     img: string,
 }
+
+
+export type UpdateProfileDetailsReqType = {
+    consumerId: string,
+    allowPushNotifications: boolean,
+    allowQRPaymentBeforeLogin: boolean,
+    profilePicture: string,
+    showName: boolean,
+    showProfilePicture?: boolean
+}
+export type UpdateProfileDetailsResType = {}

@@ -1,50 +1,59 @@
 import React, {useState} from 'react';
-import {Image, Modal, ScrollView, StyleSheet, TouchableOpacity, View} from 'react-native';
+import {Modal, ScrollView, TouchableOpacity, View} from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
+import {useTranslation} from "react-i18next";
+import {useDispatch, useSelector} from "react-redux";
 import style from './style';
+import API from '../../api';
 import Icon from '../../components/Icons';
-import Switcher from '../../components/Switcher';
 import {AppStyles} from '../../App.style';
 import {AppHeader} from "../../components/AppHeader";
 import {Util} from "../../util";
-import {useSelector} from "react-redux";
-import CustomToast from "../../components/customToast";
-import {Profile_ChangeBiometricStatus_Passcode} from "../profile.changeBiometricStatus.passcode";
 import Text from "../../components/Text";
 import {Profile_OptionItem} from "./optionItem";
 import {ProfilePicture} from "../../components/ProfilePicture";
 import {QRModal} from "../../components/QRModal";
 import type {ReducerTypes} from "../../redux/redux.reducers";
+import {SetToast} from "../../redux/redux.actions/setToast";
+import {Loader} from "../../components/Loader";
+import CustomToast from "../../components/customToast";
+import {Profile_ChangeBiometricStatus_Passcode} from "../profile.changeBiometricStatus.passcode";
 
 const Profile = (props) => {
     const {navigation} = props;
+    const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
+    const dispatch = useDispatch();
     const [showQR, setShowQR] = React.useState(false);
-    const [location, setLocation] = useState(false);
-    const [notifications, setNotification] = useState(false);
+    const [loading, setLoader] = React.useState(false);
+    const [settings, setSettings] = React.useState({
+        allowNotifications: reduxState.UserDetails.allowPromotions,
+        allowShowName: reduxState.UserDetails.showName,
+        showProfilePic: reduxState.UserDetails.showProfilePic,
+        allowQRPaymentBeforeLogin: reduxState.UserDetails.allowQRCodePaymentBeforeLogin
+    });
+
     const [isBioEnabled, setIsBioEnabled] = useState(false);
     const [showAuth, setShowAuth] = useState(false);
 
     React.useEffect(() => {
         AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO).then(val => {
-            if(val === 'true'){
+            if (val === 'true') {
                 setIsBioEnabled(true);
-            }else{
+            } else {
                 setIsBioEnabled(false);
             }
         })
-
-    }, []);
-
+    }, [showAuth]);
 
     const ConfigProfile = [
         {
-            label: 'Personal Information',
+            label: t('profile.personalInformation'),
             icon: 'Profile',
             action: () => navigation.navigate('ProfileKYC'),
         },
         {
-            label: 'My Preferences',
+            label: t('profile.myPreferences'),
             icon: 'Preferences',
             action: () => console.log('clicked'),
         },
@@ -52,50 +61,104 @@ const Profile = (props) => {
 
     const configPrivacy = [
         {
-            label: 'Location',
-            icon: 'Location',
-            isToggle: true,
-            action: (value) => setLocation(value),
-            value: location,
-        },
-        {
-            label: 'Notification',
+            label: t('profile.notification'),
             icon: 'Notification2',
             isToggle: true,
-            action: (value) => setNotification(value),
-            value: notifications,
+            action: (value) => setSettingsItem('allowNotifications', value),
+            value: settings.allowNotifications,
+        },
+        {
+            label: t('profile.showName'),
+            icon: 'Notification2',
+            isToggle: true,
+            action: (value) => setSettingsItem('allowShowName', value),
+            value: settings.allowShowName,
+        },
+        {
+            label: t('profile.showProfilePic'),
+            icon: 'Notification2',
+            isToggle: true,
+            action: (value) => setSettingsItem('showProfilePic', value),
+            value: settings.showProfilePic,
         },
     ];
 
-    const configSecurity = React.useRef([
+    const configSecurity = [
         {
-            label: 'Biometric Authentication',
+            label: t('profile.biometricAuth'),
             subText: null,
             isToggle: true,
             icon: 'Fingerprints',
             value: isBioEnabled,
-            action: toggleBio,
+            action: (value) => toggleBio(value),
         },
         {
-            label: 'QR Payment',
-            subText: 'Enable before login',
+            label: t('profile.qrPayment'),
+            subText: t('profile.enableBeforeLogin'),
             icon: 'QRPayment',
             value: false,
             action: () => console.log('clicked'),
         },
         {
-            label: 'NFC Payments',
-            subText: 'Enable before login',
+            label: t('profile.nfcPayments'),
+            subText: t('profile.enableBeforeLogin'),
             icon: 'NFC',
             value: false,
             action: () => console.log('clicked'),
         },
-    ]).current;
+    ];
 
 
-    const toggleBio = React.useCallback(async () => {
-        setShowAuth(!showAuth);
-    }, [showAuth])
+    const setSettingsItem = async (type: string, value) => {
+        let newSettings = {...settings};
+        switch (type) {
+            case 'allowNotifications':
+                newSettings.allowNotifications = value;
+                setSettings(newSettings);
+                break;
+            case 'allowShowName':
+                newSettings.allowShowName = value;
+                setSettings(newSettings);
+                break;
+            case 'showProfilePic':
+                newSettings.showProfilePic = value;
+                break;
+            case 'allowQRPaymentBeforeLogin':
+                newSettings.allowQRPaymentBeforeLogin = value;
+                break;
+        }
+
+        try {
+            setLoader(true);
+            const response = await API.API_Calls.ConsumerMng.updateProfileSettings({
+                consumerId: reduxState.UserDetails.consumerId,
+                showProfilePicture: newSettings.showProfilePic,
+                showName: newSettings.allowShowName,
+                allowPushNotifications: newSettings.allowNotifications,
+                allowQRPaymentBeforeLogin: newSettings.allowQRPaymentBeforeLogin
+            })
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                setLoader(false);
+            } else {
+                await Util.SharedProcess.GetConsumerDetails(reduxState.UserDetails.consumerId);
+                setLoader(false);
+            }
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            setLoader(false);
+        }
+    }
+
+    const toggleBio = async (value) => {
+        if (value === false) {
+            await Util.Functions.ResetBio()
+            await AsyncStorage.removeItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO);
+            setIsBioEnabled(false);
+        } else {
+            setShowAuth(true);
+        }
+    }
 
     const goBack = React.useCallback(() => {
         props.navigation.goBack();
@@ -106,7 +169,7 @@ const Profile = (props) => {
     }, [showQR]);
     return (
         <>
-            <AppHeader headerText={'Profile'} leftIcon={{icon: "Back", action: goBack}}/>
+            <AppHeader headerText={t('profile.profile')} leftIcon={{icon: "Back", action: goBack}}/>
             <View style={{flex: 1}}>
                 <View style={style.header}>
                     <ProfilePicture imgSize={70} showName={false}/>
@@ -136,9 +199,8 @@ const Profile = (props) => {
                             })
                         }
                     </View>
-
                     <View style={{marginVertical: 10}}>
-                        <Text size={3} weight={"light"} style={style.headers}>PRIVACY</Text>
+                        <Text size={3} weight={"light"} style={style.headers}>{t('profile.privacy')}</Text>
                         {
                             configPrivacy.map((data, index) => {
                                 return (
@@ -149,25 +211,35 @@ const Profile = (props) => {
                             })
                         }
                     </View>
-
                     <View style={{marginVertical: 10}}>
                         <Text size={3} weight={"light"} style={style.headers}>SECURITY</Text>
-                        {configSecurity.map((data, index) => {
-                            return (
-                                <Profile_OptionItem icon={data.icon} isToggle={data.isToggle === true}
-                                                    toggleValue={data.value} label={data.label}
-                                                    onPress={data.action} subLabel={data.subText}/>
-                            )
-                        })}
+                        {
+                            configSecurity.map((data, index) => {
+                                return (
+                                    <Profile_OptionItem key={index} icon={data.icon} isToggle={data.isToggle === true}
+                                                        toggleValue={data.value} label={data.label}
+                                                        onPress={data.action} subLabel={data.subText}/>
+                                )
+                            })
+                        }
                     </View>
                 </ScrollView>
             </View>
             <Modal visible={showAuth} animationType={'slide'}>
                 <CustomToast>
-                    <Profile_ChangeBiometricStatus_Passcode/>
+                    <Profile_ChangeBiometricStatus_Passcode close={() => {
+                        setShowAuth(false)
+                    }}/>
                 </CustomToast>
             </Modal>
-            {showQR && <QRModal close={QRToggle} userName={'Ali Bashiti'}/>}
+
+            {
+                showQR &&
+                <Modal visible={true} transparent={true}>
+                    <QRModal close={QRToggle}/>
+                </Modal>
+            }
+            <Loader visible={loading}/>
         </>
     );
 };

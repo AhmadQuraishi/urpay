@@ -20,7 +20,6 @@ export type Props = {
 
 type State = {
     showOTPFields: boolean,
-    submitting: boolean,
 };
 
 
@@ -39,7 +38,6 @@ class Passcode extends React.Component<Props, State> {
         super(props);
         this.state = {
             showOTPFields: false,
-            submitting: false,
         }
     }
 
@@ -82,7 +80,7 @@ class Passcode extends React.Component<Props, State> {
                     </View>
                     {this.state.showOTPFields && <PasscodeAnimationsFields ref={this._inputField}  onSubmit={this.props.onSubmit}/>}
                 </PageContainer>
-                <Loader visible={this.state.submitting}/>
+                <Loader visible={this.props.submitting}/>
             </>
         );
     };

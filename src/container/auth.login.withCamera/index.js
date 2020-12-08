@@ -135,7 +135,6 @@ export const Login_WithCamera = (props: Props): * => {
             } catch (e) {
                 setSubmitting(false);
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-                reject();
             }
         } else {
             dispatch(SetToast(API.getErrorMessage(''), 'danger'));

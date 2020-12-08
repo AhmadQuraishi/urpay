@@ -114,6 +114,20 @@ export const en = {
         //Pages_SuccessPage.js
         wasSuccessful: 'was successful'
     },
+    profile: {
+        profile: 'Profile',
+        personalInformation: "Personal Information",
+        myPreferences: "My Preferences",
+        location: "Location",
+        notification: "Notification",
+        biometricAuth: "Biometric Authentication",
+        qrPayment: "QR Payment",
+        nfcPayments: "NFC Payments",
+        enableBeforeLogin: "Enable before login",
+        privacy: 'PRIVACY',
+        showName: 'Show Name For Others',
+        showProfilePic: 'Show Profile Picture',
+    },
     authentication: {
         login: 'Login',
         passcode: 'PASSCODE',

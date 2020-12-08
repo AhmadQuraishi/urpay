@@ -3,7 +3,7 @@ import type {APIResponseStructureType, APIResponseType, WalletTypes} from "../ut
 import type {
     GetConsumerDetailsResType,
     GetConsumerProfileDisplayDetailsReqType,
-    GetConsumerProfileDisplayDetailsResType
+    GetConsumerProfileDisplayDetailsResType, UpdateProfileDetailsReqType, UpdateProfileDetailsResType
 } from "./consumerMng.types";
 
 class ConsumerMngMapping {
@@ -85,6 +85,38 @@ class ConsumerMngMapping {
                     img: body.consumer.logo,
                     name: {en: body.consumer.displayNameEn, ar: body.consumer.displayNameAr}
                 }
+            }
+        )
+    }
+
+    updateProfileDetailsReq(req: UpdateProfileDetailsReqType): any {
+        return ({
+            allowPromotionsAndAdvertisements: req.allowPushNotifications,
+            allowQRCodePaymentBeforeLogin: req.allowQRPaymentBeforeLogin,
+            profilePicture: req.profilePicture || undefined,
+            showName: req.showName,
+            showProfilePicture: req.showProfilePicture
+        })
+    }
+
+    updateProfileDetailsRes(res: any): { body: UpdateProfileDetailsResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null
+            })
+        }
+
+        return (
+            {
+                withError: false,
+                body: {}
             }
         )
     }

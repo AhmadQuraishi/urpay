@@ -8,12 +8,15 @@ import API from "../../api";
 import {SetToast} from "../../redux/redux.actions/setToast";
 import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
 import {useDispatch} from "react-redux";
+import {Util} from "../../util";
+import {useTranslation} from "react-i18next";
 
 
 type Props = {
     close: ()=>void,
 };
 export const Login_WithCamera_Passcode = (props: Props) => {
+    const {t, i18n} = useTranslation();
     const [submitting, setSubmitting] = React.useState(false);
     const dispatch = useDispatch();
     const navigation = useNavigation();
@@ -22,14 +25,9 @@ export const Login_WithCamera_Passcode = (props: Props) => {
         return new Promise(async (resolve, reject) => {
             try {
                 setSubmitting(true);
-                const response = await API.API_Calls.Authentication.login({passCode: passcode});
-
-                if (response.withError === true) {
-                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                } else {
-                    setSubmitting(false);
-                    dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
-                }
+                await Util.SharedProcess.LoginProcess({passcode: passcode, lang: i18n.language});
+                setSubmitting(false);
+                dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
             } catch (e) {
                 setSubmitting(false);
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));

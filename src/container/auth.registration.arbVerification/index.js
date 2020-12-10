@@ -1,0 +1,56 @@
+// @flow
+import * as React from 'react';
+import {useDispatch, useSelector} from "react-redux";
+import API from '../../api';
+import {Loader} from "../../components/Loader";
+import type {ReducerTypes} from "../../redux/redux.reducers";
+import {SetToast} from "../../redux/redux.actions/setToast";
+import {useNavigation} from "@react-navigation/core";
+import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
+
+
+type Props = {
+    close: ()=>void,
+};
+export const Registration_ARBVerification = (props: Props) => {
+    const dispatch: any = useDispatch();
+    const navigation = useNavigation();
+    const reduxState: ReducerTypes = useSelector(state => state);
+
+    React.useEffect(() => {
+        initiateRequest();
+
+        return (() => {
+            props.close();
+        })
+    }, []);
+
+    const initiateRequest = async () => {
+        const consumerId: string = reduxState.UserDetails.consumerId;
+        try {
+            const response = await API.API_Calls.Authentication.initiateARBConsumerVerification({
+                consumerId: consumerId
+            });
+            // response.body.
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                return;
+            } else {
+                //store values in redux state
+                dispatch(SetLoginProcessDataAction({
+                    arbOTPEcho: response.body.otpEcho,
+                    arbOTPRef: response.body.otpReference
+                }));
+                navigation.push('Registration_ARBVerification_OTP');
+                props.close();
+            }
+        } catch (e) {
+            props.close();
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'), e);
+        }
+    }
+
+    return (
+        <Loader visible={true}/>
+    );
+};

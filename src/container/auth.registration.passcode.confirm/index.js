@@ -5,14 +5,10 @@ import API from '../../api';
 import Passcode from "../../components/Passcode";
 import type {ReducerTypes} from "../../redux/redux.reducers";
 import {useDispatch, useSelector} from "react-redux";
-import type {APIResponseType, ConsumerOnBoardingResType, LoginResType} from "../../api/_types";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
-import SetUserDetails from "../../redux/redux.actions/setUserDetails";
-import AsyncStorage from "@react-native-community/async-storage";
 import {Util} from "../../util";
+import {SetToast} from "../../redux/redux.actions/setToast";
+import SetUserDetails from "../../redux/redux.actions/setUserDetails";
 import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
-import UserDetails from "../../redux/redux.reducers/userDetails";
 
 
 type Props = {};
@@ -21,9 +17,11 @@ export const Registration_ConfirmPasscode = (props: Props) => {
     const dispatch = useDispatch();
     const [submitting, setSubmitting] = React.useState(false);
 
+    console.log('TESTINg: ');
     const onSubmit = React.useCallback(async (passcode) => {
         return new Promise(async (resolve, reject) => {
             try {
+                console.log('MISS: ', Util.Constants.WALLET_TYPES);
                 //validate passcode if match the original passcode
                 if (passcode !== reduxState.LoginProcessStatues.passcode) {
                     reject();
@@ -46,6 +44,7 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                     return;
                 } else {
                     //set user details in redux state
+                    console.log('MISS: ', Util.Constants.WALLET_TYPES.CONSUMER);
                     dispatch(SetUserDetails({
                         consumerId: response.body.consumerId,
                         userId: reduxState.LoginProcessStatues.poiNumber,
@@ -69,6 +68,7 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                 }
                 resolve();
             } catch (e) {
+                console.log(e);
                 setSubmitting(false);
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
                 reject();

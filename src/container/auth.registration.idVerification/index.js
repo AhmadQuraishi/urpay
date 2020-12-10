@@ -8,6 +8,7 @@ import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginSt
 import {withTranslation} from "react-i18next";
 import {Registration_AbsherVerification} from "../auth.registration.absherVerification";
 import Registration_YakeenVerification from "../auth.registration.yakeenVerification";
+import {Registration_ARBVerification} from "../auth.registration.arbVerification";
 
 
 type Props = {
@@ -75,6 +76,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
     verify(type: 'arb' | 'absher' | 'yakeen') {
         switch (type) {
             case 'arb':
+                this.setState({verificationType: type});
                 break;
             case 'absher':
                 this.setState({verificationType: type});
@@ -88,6 +90,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
     closeVerification(type: 'arb' | 'absher' | 'yakeen') {
         switch (type) {
             case 'arb':
+                this.setState({verificationType: null});
                 break;
             case 'absher':
                 this.setState({verificationType: null});
@@ -115,7 +118,13 @@ class Registration_IDVerification extends React.Component<Props, State> {
                 }
                 {
                     this.state.verificationType === 'yakeen' &&
-                    <Registration_YakeenVerification close={this.closeVerification.bind(this, 'yakeen')} navigation={this.props.navigation}/>
+                    <Registration_YakeenVerification close={this.closeVerification.bind(this, 'yakeen')}
+                                                     navigation={this.props.navigation}/>
+                }
+                {
+                    this.state.verificationType === 'arb' &&
+                    <Registration_ARBVerification close={this.closeVerification.bind(this, 'arb')}
+                                                  navigation={this.props.navigation}/>
                 }
             </>
         )

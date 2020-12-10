@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {ScrollView, View} from 'react-native';
+import {View} from 'react-native';
 import {useDispatch} from "react-redux";
 import {Field} from "formik";
 import style from './style';
@@ -15,7 +15,6 @@ import {Form} from "../../components/Form";
 import FormBody from "../../components/FormBody";
 import {Util} from "../../util";
 import {AppStyles} from "../../App.style";
-import type {APIResponseType, ConsumerPreLoginResType, GenerateOTPResType} from "../../api/_types";
 import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
 import {useTranslation} from "react-i18next";
 
@@ -48,7 +47,7 @@ export const Registration = (props: Props) => {
         //check if the user is registered
         try {
             //check if the user is registered in
-            const result: { body: ConsumerPreLoginResType } & APIResponseType = await API.API_Calls.Authentication.preLogin({
+            const result = await API.API_Calls.Authentication.preLogin({
                 mobile: mobile,
                 poiNum: values.id
             });
@@ -71,7 +70,7 @@ export const Registration = (props: Props) => {
 
         //send the OTP
         try {
-            const response: { body: GenerateOTPResType } & APIResponseType = await API.API_Calls.Authentication.generateOTP({
+            const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: mobile,
                 purpose: 'Testing'
             });

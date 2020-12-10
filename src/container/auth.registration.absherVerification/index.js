@@ -1,8 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
 import {useDispatch, useSelector} from "react-redux";
-import style from './style';
 import API from '../../api';
 import {Loader} from "../../components/Loader";
 import type {ReducerTypes} from "../../redux/redux.reducers";

@@ -5,6 +5,7 @@ import style from './style';
 import Text from "../Text";
 import {AppStyles} from "../../App.style";
 import Icon from "../Icons";
+import Button from "../Button";
 
 type Props = {
     name: string,
@@ -28,7 +29,7 @@ export const SendMoney_Item = (props: Props) => {
         <View style={style.item}>
             <View style={style.item_nameCircle}>
                 {
-                    props.img ? <Image source={{uri:props.img}} style={{width: '100%', height: '100%'}}/>
+                    props.img ? <Image source={{uri: props.img}} style={{width: '100%', height: '100%'}}/>
                         :
                         <>
                             <Icon name={'Pattern'} width={100} height={100} style={style.item_nameCircle_pattern}/>
@@ -41,12 +42,18 @@ export const SendMoney_Item = (props: Props) => {
                 <Text size={5} numberOfLines={1} weight={'regular'} style={{color: AppStyles.base_color_1}}>
                     {props.name}
                 </Text>
-                <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
-                    {props.type}
-                </Text>
+                {
+                    props.type ?
+                        <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
+                            {props.type}
+                        </Text>
+                        : null
+                }
             </View>
             <View style={style.item_leftIconsContainer}>
                 <Icon name={'URPay'} width={30} height={30} fill={AppStyles.primary_color_2}/>
+                <Button label={'Invite'} action={() => {
+                }} type={'tertiary'} style={style.actionButt}/>
             </View>
         </View>
     );

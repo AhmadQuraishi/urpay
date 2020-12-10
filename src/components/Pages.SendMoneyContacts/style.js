@@ -19,6 +19,7 @@ const style = StyleSheet.create({
         marginHorizontal: AppStyles.page_padding,
     },
     searchInput: {
+        flex: 1,
         height: '100%',
         paddingLeft: AppStyles.page_padding + 10,
     },
@@ -64,7 +65,19 @@ const style = StyleSheet.create({
         transform: [{rotate: '90deg'}]
     },
     item_leftIconsContainer: {
-        marginLeft: 'auto'
+        marginLeft: 'auto',
+        flexDirection:'row-reverse',
+        alignItems:'center'
+    },
+    notFoundText: {
+        alignSelf: 'center',
+        color: AppStyles.base_color_5
+    },
+    actionButt: {
+        width: 80,
+        borderWidth: 1,
+        borderColor: AppStyles.base_color_1,
+        marginRight:5
     }
 });
 

@@ -4,7 +4,7 @@ import {ScrollView} from "react-native";
 import React from "react";
 import Keychain from "react-native-keychain";
 
-export class Constants {
+class Constants {
     PAYMENT_GW_PASS = 'I1cA#N89Y!cc#8q';
     PAYMENT_GW_KEY = '02736708588002736708588002736708';
     PAYMENT_GW_TRNS_ID = 'QZtIfHtn233I17a';
@@ -13,11 +13,6 @@ export class Constants {
 
     COUNTRY_CODE = '05';
     CURRENCY = 'SAR';
-
-    WALLET_TYPES: {
-        CONSUMER: 'C',
-        MERCHANT: 'M',
-    }
 
     NATIONAL_ID_TYPE = 'NAT';
     IQAMA_ID_TYPE = 'IQA';
@@ -31,23 +26,28 @@ export class Constants {
     PAYMENT_TYPES = {
         PAY: 'PAY',
         PARTNER: 'PARTNER',
-    }
+    };
 
     PAYMENT_STATUSES = {
         SUCCESS: 'Success',
-    }
+    };
 
     //used in initiate payment (top-up)
     CARD_NETWORK = {
         MADA: 'MADA',
         VISA: 'VISA',
         MASTER: 'MASTER'
-    }
+    };
 
     FEES_CATEGORIES = {
         FIXED: 'FIXED',
         PERCENTAGE: 'PERCENTAGE'
-    }
+    };
+
+    WALLET_TYPES = {
+        CONSUMER: 'C',
+        MERCHANT: 'M',
+    };
 
     WALLET_STATUSES = {
         UNDER_APPROVAL: 'U',
@@ -136,6 +136,11 @@ export class Constants {
         APPLE_PAY: 'apple-pay',
         DEBIT_CREDIT_CARD: 'debit-credit-card',
         BANK_TRANSFER: 'bank-transfer'
+    }
+
+    LANGUAGES = {
+        EN: 'en',
+        AR: 'ar'
     }
 
     constructor(): * {

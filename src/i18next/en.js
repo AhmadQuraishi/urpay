@@ -92,6 +92,9 @@ export const en = {
         sendMoney: "Send Money",
         addNewBen: 'Add new Beneficiary',
         yourContacts: 'YOUR CONTACTS',
+        notFound: 'Not in the list',
+        foundInURPay: 'URPAY CUSTOMER',
+        notFoundInURPay:'INVITE OR SEND MONEY'
     },
     transfer: {
         confirm: 'Confirm',
@@ -142,6 +145,7 @@ export const en = {
         verifyNow: 'Verify Now',
         no: 'No',
         absherVerification: 'Absher Verification',
+        arbVerification: 'ARB Verification',
         dateOfBirth: 'Date of Birth',
         messages: {
             1: 'You don\'t have an account?',

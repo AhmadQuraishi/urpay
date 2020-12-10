@@ -11,6 +11,8 @@ export type LoginProcessDataType = {
     passcode?: string,
     absherOTPEcho?: string,
     absherOTPRef?: string,
+    arbOTPEcho?: string,
+    arbOTPRef?: string,
     deviceId: string,
 }
 

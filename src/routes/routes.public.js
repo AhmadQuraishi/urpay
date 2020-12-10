@@ -16,6 +16,7 @@ import {Registration_ConfirmPasscode} from "../container/auth.registration.passc
 import {Registration_AbsherVerification_OTP} from "../container/auth.registration.absherVerification.otp";
 import {EnableBiometrics, Auth_EnableBiometrics} from "../container/auth.enableBiometrics";
 import {Auth_EnableNotifications} from "../container/auth.enableNotifications";
+import {Registration_ARBVerification_OTP} from "../container/auth.registration.arbVerification.confirm";
 
 
 const StackNavigation = createStackNavigator();
@@ -75,6 +76,11 @@ const PublicRoutes = [
     {
         name: 'Registration_AbsherVerification_OTP',
         component: Registration_AbsherVerification_OTP,
+        visible: false
+    },
+    {
+        name: 'Registration_ARBVerification_OTP',
+        component: Registration_ARBVerification_OTP,
         visible: false
     },
     {

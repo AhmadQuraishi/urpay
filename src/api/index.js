@@ -14,7 +14,7 @@ import WalletManage from "./walletMng";
 
 
 class API extends _APIErrorCodes {
-    WALLET_CORE_API = 'http://172.20.10.2:8080';
+    WALLET_CORE_API = 'http://192.168.8.102:8080';
     WALLET_CORE_AUTH_API = 'http://34.246.12.93:15001';
     WALLET_COR_OTP_API = 'http://192.168.202.2:7000';
     AlRajhi_URL = 'https://gwt.alrajhibank.com.sa:9443/api-factory/dev';
@@ -98,6 +98,13 @@ class API extends _APIErrorCodes {
         }
         return new Promise<{}>((resolve, reject) => {
             request.then((response) => {
+                if(!response || !response.data){
+                    reject({
+                        withError: true,
+                        errorCode: 'API Connection Issue',
+                    })
+                    return;
+                }
                 response.data.http_header = this.getValuesFromHeader(response.headers);
                 resolve(response.data);
             }, (e) => {

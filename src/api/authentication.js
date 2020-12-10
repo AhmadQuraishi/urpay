@@ -96,7 +96,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async initiateARBConsumerVerification(req: InitiateARBConsumerVerificationReqType): any {
-        const FUNCTION_URL = `${req.consumerId}/id-verification/rajhi/initiate`;
+        const FUNCTION_URL = `v1/consumers/${req.consumerId}/id-verification/rajhi/initiate`;
 
         const requestData = this.initiateARBConsumerVerificationReq(req);
         const msgRqHdr: APIHeaderType = {}
@@ -110,10 +110,10 @@ class Authentication extends AuthenticationMapping {
     }
 
     async confirmARBConsumerVerification(req: ConfirmARBConsumerVerificationReqType): any {
-        const FUNCTION_URL = `${req.consumerId}/id-verification/rajhi/confirm`;
+        const FUNCTION_URL = `v1/consumers/${req.consumerId}/id-verification/rajhi/confirm`;
 
         const requestData = this.confirmARBConsumerVerificationReq(req);
-        const msgRqHdr: APIHeaderType = {}
+        const msgRqHdr: APIHeaderType = {otpToken: req.otpReference}
 
         try {
             const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);

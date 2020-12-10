@@ -18,7 +18,6 @@ class _APIErrorCodes {
      * @returns {string|*}
      */
     getErrorMessage = (error: string, e) => {
-        console.log('YY: ', error);
         if (typeof _APIErrorCodes.CODES[error] !== "undefined") {
             return _APIErrorCodes.CODES[error].message;
         } else {
@@ -34,7 +33,11 @@ class _APIErrorCodes {
      * @param description
      * @returns {null|*}
      */
-    validateResponse({status: {code, description}}) {
+    validateResponse(response) {
+        if(!response){
+            return '00'
+        }
+        const {code, description}= response.status;
         if (code.substring(0, 1) !== 'I') {
             return code
         } else {

@@ -14,7 +14,7 @@ import WalletManage from "./walletMng";
 
 
 class API extends _APIErrorCodes {
-    WALLET_CORE_API = 'http://192.168.8.102:8080';
+    WALLET_CORE_API = 'https://34.246.12.93:14307';
     WALLET_CORE_AUTH_API = 'http://34.246.12.93:15001';
     WALLET_COR_OTP_API = 'http://192.168.202.2:7000';
     AlRajhi_URL = 'https://gwt.alrajhibank.com.sa:9443/api-factory/dev';
@@ -38,7 +38,7 @@ class API extends _APIErrorCodes {
             "X-App-Version": data.appVersion || "",
             "X-Latitude": data.lat || "",
             "X-Longitude": data.long || "",
-            "X-Client-Id": "",
+            "X-Client-Id": "1278490422",
             "X-Client-Secret ": '',
             "X-Security-Token ": data.jwt || "",
             "X-OTP-Token": data.otpToken

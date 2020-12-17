@@ -21,6 +21,7 @@ import {ActionSheet} from "../ActionSheet";
 type Props = {
     onClose: ()=>void,
     onContactSelect: (contactId: string, mobile: string)=>void,
+    navigation?: any,
     i18n: any,
 };
 type State = {
@@ -104,7 +105,7 @@ class Pages_SendMoneyContacts extends React.Component<Props, State> {
     }
 
     onScanQrPressed = () => {
-
+        console.log('dddd');
     }
 
     onContactClick = (item) => {
@@ -123,6 +124,10 @@ class Pages_SendMoneyContacts extends React.Component<Props, State> {
         )
     }
 
+    addNewBeneficiary = () => {
+       this.props.navigation.push('addBeneficiary');
+    }
+
     render() {
         const {t} = this.props;
         return (
@@ -131,8 +136,9 @@ class Pages_SendMoneyContacts extends React.Component<Props, State> {
                            leftIcon={{icon: 'Back', action: this.close}}
                     // rightIcon={[{icon: 'Filter', action: this.showFilterToggle}]}
                 />
-                <View style={style.searchContainer} onLayout={({nativeEvent})=>{
-                    console.log(nativeEvent)}}>
+                <View style={style.searchContainer} onLayout={({nativeEvent}) => {
+                    console.log(nativeEvent)
+                }}>
                     <Icon name={'Search'} width={25} height={25} fill={AppStyles.base_color_5}
                           style={style.searchIcons}/>
                     <TextInput onChangeText={this.onSearch} style={style.searchInput}
@@ -141,14 +147,13 @@ class Pages_SendMoneyContacts extends React.Component<Props, State> {
                         <Icon name={'MyQR2'} width={25} height={25} fill={AppStyles.base_color_5}
                               style={style.searchIcons}/>
                     </TouchableOpacity>
-                    <ActionSheet icon={'MyQR2'}  actions={[{label:'Click', action:this.onScanQrPressed}]}/>
                 </View>
-                <View style={style.addBeneficiaryContainer}>
+                <TouchableOpacity style={style.addBeneficiaryContainer} onPress={this.addNewBeneficiary}>
                     <Icon name={'AddCircle'} width={40} height={40} fill={AppStyles.primary_color_2}/>
                     <Text size={6} weight={'bold'} style={style.addBeneficiaryContainerText}>
                         {t('sendMoney.addNewBen')}
                     </Text>
-                </View>
+                </TouchableOpacity>
                 <View style={style.contactsList}>
                     <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_5, marginBottom: 20}}>
                         {t("sendMoney.yourContacts")}

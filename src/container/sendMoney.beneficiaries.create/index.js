@@ -1,0 +1,57 @@
+// @flow
+import * as React from 'react';
+import {View} from 'react-native';
+import {AppHeader} from "../../components/AppHeader";
+import {useTranslation} from "react-i18next";
+import {Tabs} from "../../components/Tabs";
+import {LocalTransfer_URPay} from "./local.urPay";
+import {AppStyles} from "../../App.style";
+import {LocalTransfer_OtherBanks} from "./local.otherBanks";
+
+type Props = {};
+export type Beneficiaries_SendMoney_Context_Type = {
+    selectedTransferType: number,
+    selectedLocalTransferType: number,
+}
+export const Beneficiaries_SendMoney_Context: Beneficiaries_SendMoney_Context_Type = React.createContext(null);
+export const Beneficiaries_SendMoney = (props: Props) => {
+    const {t} = useTranslation();
+    const [selectedTransferType, setSelectedTransferType] = React.useState(0);
+    const [selectedLocalTransferType, setSelectedLocalTransferType] = React.useState(0);
+
+    const goBack = React.useCallback(() => {
+        props.navigation.goBack();
+    }, []);
+
+    const changeSelectedTransferType = React.useCallback((itemIndex) => {
+        setSelectedTransferType(itemIndex);
+    }, []);
+
+    const changeSelectedLocalTransferType = React.useCallback((itemIndex) => {
+        setSelectedLocalTransferType(itemIndex);
+    }, []);
+
+
+    return (
+        <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
+            <AppHeader leftIcon={{icon: 'Back', action: goBack}} headerText={t('beneficiaries.newTrans')}/>
+            <Tabs type={0} activeTab={selectedTransferType} onPress={changeSelectedTransferType}
+                  items={[t('beneficiaries.local'), t('beneficiaries.international')]}
+                  style={{marginTop: 20, marginHorizontal: 20}}/>
+            {
+                selectedTransferType === 0 &&
+                <Tabs type={1} activeTab={selectedLocalTransferType} onPress={changeSelectedLocalTransferType}
+                      items={[t('general.urPay'), t('beneficiaries.otherBanks')]}
+                      style={{marginTop: 40, marginHorizontal: 20}}/>
+            }
+
+            <Beneficiaries_SendMoney_Context.Provider value={{
+                selectedTransferType: selectedTransferType,
+                selectedLocalTransferType: selectedLocalTransferType
+            }}>
+                <LocalTransfer_URPay/>
+                <LocalTransfer_OtherBanks/>
+            </Beneficiaries_SendMoney_Context.Provider>
+        </View>
+    );
+};

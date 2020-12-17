@@ -11,7 +11,8 @@ class Constants {
     PAYMENT_GW_IV = 'PGKEYENCDECIVSPC';
     PAYMENT_HOST_URL = 'https://securepayments.alrajhibank.com.sa/pg/payment/hosted.htm';
 
-    COUNTRY_CODE = '05';
+    MOBILE_START_CODE = '05';
+    COUNTRY_CODE = '+9665';
     CURRENCY = 'SAR';
 
     NATIONAL_ID_TYPE = 'NAT';
@@ -118,7 +119,8 @@ class Constants {
         NAME: 'name',
         IMG: 'img',
         BIO: 'bio',
-        IS_FIRST_TIME_OPEN: 'isFirstTimeOpen'
+        IS_FIRST_TIME_OPEN: 'isFirstTimeOpen',
+        LANG: 'lang'
     }
 
     APPLE_PAY_METHOD_DATA = [{

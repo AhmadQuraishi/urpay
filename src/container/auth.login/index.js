@@ -67,6 +67,7 @@ export const Login = (props: Props): any => {
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "warning"));
             actions.setSubmitting(false);
+            return;
         }
 
         //send the OTP

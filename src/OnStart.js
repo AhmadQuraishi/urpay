@@ -46,13 +46,17 @@ export const OnStart = (props: Props) => {
                 await getContactsList();
             }
         } else {
-            const permissionResult: boolean = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_CONTACTS);
-            if (permissionResult === false) {
-                //todo show the specific message and title
-                const requestPermissionResult = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.WRITE_CONTACTS);
-                if (requestPermissionResult === PermissionsAndroid.RESULTS.GRANTED) {
-                    await getContactsList();
+            try {
+                const permissionResult: boolean = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_CONTACTS);
+                if (permissionResult === false) {
+                    //todo show the specific message and title
+                    const requestPermissionResult = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.WRITE_CONTACTS);
+                    if (requestPermissionResult === PermissionsAndroid.RESULTS.GRANTED) {
+                        await getContactsList();
+                    }
                 }
+            } catch (e) {
+                Util.Functions.Logging(e);
             }
         }
     }

@@ -11,6 +11,9 @@ export const en = {
         done: 'Done',
         helloThere: 'Hello There!',
         sar: 'SAR',
+        urPay: 'UR Pay',
+        newTrans: 'New Transfer',
+        changeLanguage: 'Change Language',
         messages: {
             1: 'Please enter',
             2: 'Set your biometrics for easier future login',
@@ -18,7 +21,8 @@ export const en = {
             4: 'To know about your transactions\nand latest offers',
             5: 'Are you sure you want to logout?',
             6: 'Wrong QR Code',
-            7: 'Copied to clipboard'
+            7: 'Copied to clipboard',
+            8: 'Are you sure you want to change the language. The application will restart'
         }
     },
     dashboard: {
@@ -60,6 +64,7 @@ export const en = {
         remaining: 'Remaining',
         max: 'Max',
         currentBalance: 'Current Balance',
+        includeFees: 'Include transfer fees',
         topupPayment: 'Top up payment',
         method: 'Method',
         debitCredit: 'Debit/Credit Card',
@@ -94,7 +99,7 @@ export const en = {
         yourContacts: 'YOUR CONTACTS',
         notFound: 'Not in the list',
         foundInURPay: 'URPAY CUSTOMER',
-        notFoundInURPay:'INVITE OR SEND MONEY'
+        notFoundInURPay: 'INVITE OR SEND MONEY'
     },
     transfer: {
         confirm: 'Confirm',
@@ -161,6 +166,19 @@ export const en = {
             11: 'Verify your account using Absher to get full privilege',
             12: 'Please enter your date of birth',
             13: 'Your are verified successfully using Yakeen',
+        }
+    },
+    beneficiaries: {
+        newTrans: 'New Transfer',
+        otherBanks: 'Other Banks',
+        local: 'Local',
+        international: 'International',
+        next: 'Next',
+        pleaseEnter: 'Please Enter',
+        relationsShip: 'Relationship',
+        fullName: 'Full Name',
+        messages: {
+            1: 'Enter full name'
         }
     }
 };

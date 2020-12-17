@@ -121,7 +121,7 @@ const InputField = (props: InputFieldProps) => {
                     props.keyboardType === 'phone-pad' &&
                     <Text size={4}
                           style={[Platform.OS === 'ios' ? style.mobileStartCodeText : style.mobileStartCodeTextAndroid, getLabelStyleFromType()]}>
-                        {Util.Constants.COUNTRY_CODE}
+                        {Util.Constants.MOBILE_START_CODE}
                     </Text>
                 }
             </View>

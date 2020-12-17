@@ -15,7 +15,8 @@ import Profile_KYC from "../container/profile.KYC";
 import {Topup_CardManagement} from "../container/topup.cardManagement";
 import {Navigation_MoreNav} from "../components/Navigation.moreNav";
 import Topup_EnterAmount_V2 from "../container/topup.enterAmount_v2";
-import {SendMoney} from "../container/SendMoney";
+import {SendMoney} from "../container/sendMoney";
+import {Beneficiaries_SendMoney} from "../container/sendMoney.beneficiaries.create";
 
 
 const Tabs = createBottomTabNavigator();
@@ -38,6 +39,15 @@ const DashboardRoutes = () => {
     );
 };
 
+const SendMoneyRoutes = () => {
+    return (
+        <StackNavigation.Navigator headerMode={'none'}>
+            <StackNavigation.Screen name={'sendMoney'} component={SendMoney}/>
+            <StackNavigation.Screen name={'addBeneficiary'} component={Beneficiaries_SendMoney}/>
+        </StackNavigation.Navigator>
+    )
+}
+
 
 const PrivateRoutes = [
     {
@@ -49,7 +59,7 @@ const PrivateRoutes = [
     },
     {
         name: 'SendMoney',
-        component: SendMoney,
+        component: SendMoneyRoutes,
         iconName: 'SendMoney2',
         label: 'Send Money',
         visible: true

@@ -11,23 +11,27 @@ import FormBody from "../FormBody";
 import {ProgressBar} from "../ProgressBar";
 import {useTranslation} from "react-i18next";
 import {enter} from "react-native/Libraries/Utilities/ReactNativeTestTools";
+import Switcher from "../Switcher";
 
 type Props = {
+    headerTitle: string,
     showAccountInfo?: boolean,
-    balacne: string,
+    balance: string,
     max: string,
     currency: string,
     remaining: string,
     closeIcon: string,
     closeAction: ()=>void,
-    action: (enteredAmt: string, formatedAmt: string) => void,
+    showIncludeFeesToggle:boolean,
+    action: (enteredAmt: string, formatedAmt: string, includeFees?:boolean | null) => void,
 };
 
-const Pages_TopUp = (props: Props) => {
+const Pages_EnterAmt = (props: Props) => {
     const {t} = useTranslation();
     const textRef = useRef(null)
     const [amount, setAmount] = React.useState('00.00');
     const [inputFieldVal, setInputFieldVal] = React.useState();
+    const [includeFeesFlag, setIncludeFeesFlag]= React.useState(null);
     const amountToSend = React.useRef(0);
 
     const changingAmount = (value) => {
@@ -74,14 +78,22 @@ const Pages_TopUp = (props: Props) => {
         })
     }
 
+    /**
+     * called when we change the switch
+     * @type {function(*=): void}
+     */
+    const onFeesChange = React.useCallback((value)=>{
+        setIncludeFeesFlag(value)
+    },[]);
+
     const onSubmit = React.useCallback(() => {
         textRef.current.blur()
-        props.action(amountToSend.current, amount)
+        props.action(amountToSend.current, amount, includeFeesFlag)
     }, [textRef, amount]);
 
     return (
         <View style={style.container}>
-            <AppHeader headerText={'TopUp'} leftIcon={{icon: props.closeIcon, action: props.closeAction}}/>
+            <AppHeader headerText={props.headerTitle} leftIcon={{icon: props.closeIcon, action: props.closeAction}}/>
             <TextInput
                 style={style.textinput}
                 value={inputFieldVal}
@@ -129,6 +141,16 @@ const Pages_TopUp = (props: Props) => {
                                     amountStyle={{fontSize: Util.Functions.FontSize(4)}}
                                     currencyStyle={{fontSize: Util.Functions.FontSize(0)}} currency={'SAR'}/>
                         </View>
+                        {
+                            props.showIncludeFeesToggle === true &&
+                            <View style={style.row}>
+
+                                <Text size={4} style={{}}>
+                                    {t('topUp.includeFees')}
+                                </Text>
+                                <Switcher value={includeFeesFlag} upperFunction={onFeesChange}/>
+                            </View>
+                        }
                     </View>
                 }
                 <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={{flex: 1}}>
@@ -143,9 +165,10 @@ const Pages_TopUp = (props: Props) => {
     );
 };
 
-Pages_TopUp.defaultProps = {
+Pages_EnterAmt.defaultProps = {
+    headerTitle: 'Top UP',
     currency: "SAR",
     showAccountInfo: true,
     closeIcon: 'Back',
 }
-export default Pages_TopUp;
+export default Pages_EnterAmt;

@@ -40,6 +40,8 @@ export interface FunctionsInterface {
 
     ValidateSaudiID(id: string): 1 | 2 | -1;
 
+    ValidateMobile(number: ?number, country: 'SA'): boolean;
+
     DateTimeFormat(date: string, withTime: boolean, isRelative: boolean, lng: 'en' | 'ar'): string;
 
     GetCreditCardType(card: string): string | false;
@@ -53,6 +55,8 @@ export interface FunctionsInterface {
     SetApplePayPaymentDetails(id: string, displayItemLabel: string, displayItemPrice: string, totalLabel: string, totalAmt: string): { show: ()=>Promise<{ details: { paymentToken: string } }>, abort: ()=>void, };
 
     MoneyFormatRemove(amount: string): string;
+
+    GetLanguageDirection(lang: string): 'rtl' | 'ltr';
 }
 
 export type WalletTypes = 'C' | 'M';

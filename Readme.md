@@ -11,5 +11,6 @@ img | base64 | registered user image
 bio | boolean | is user enable the bio
 isLoggedIn | boolean | used to know if we are going to show the camera at startup
 isFirstTimeOpen | boolean | check if this is the first time the user open the application. will set this flag as false once we show the tour
+lang | string | selected language
 
 

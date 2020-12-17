@@ -12,9 +12,9 @@ export interface TransfersInterface {
 
     walletToMerchantExecution(req: WalletToMerchantExecutionReqType): Promise<{ body: WalletToMerchantExecutionResType } & APIResponseType>,
 
-    walletToMobileValidation(req: WalletToMerchantValidationReqType): Promise<{ body: WalletToMerchantValidationResType } & APIResponseType>,
+    walletToMobileValidation(req: WalletToMobileValidationReqType): Promise<{ body: WalletToMobileValidationResType } & APIResponseType>,
 
-    walletToMobileExecution(req: WalletToMerchantExecutionReqType): Promise<{ body: WalletToMerchantExecutionResType } & APIResponseType>,
+    walletToMobileExecution(req: WalletToMobileExecutionReqType): Promise<{ body: WalletToMobileExecutionResType } & APIResponseType>,
 }
 
 export type WalletToWalletValidationReqType = {

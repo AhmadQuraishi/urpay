@@ -271,6 +271,11 @@ class Functions {
         return (sum % 10 !== 0) ? -1 : type;
     };
 
+    ValidateMobile(number: ?number, country: 'SA' = 'SA') {
+        const mobileReg = new RegExp('^[0-9]{8}$')
+        return mobileReg.test(number);
+    }
+
     DateTimeFormat(date, withTime: boolean = false, isRelative: boolean = false, lng: 'en' | 'ar' = 'en') {
         return (moment(date).format(`MMM DD YYYY  hh:mm:ss A`));
     }
@@ -661,6 +666,18 @@ class Functions {
     MoneyFormatRemove(amount: string) {
         return amount.replace(",", "");
     }
+
+    GetLanguageDirection(lang: string) {
+        switch (lang) {
+            case Constants.LANGUAGES.AR:
+                return 'rtl';
+            case Constants.LANGUAGES.EN:
+                return 'ltr';
+            default:
+                return 'ltr';
+        }
+    }
+
 }
 
 

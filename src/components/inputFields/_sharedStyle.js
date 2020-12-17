@@ -39,6 +39,7 @@ export const SharedStyles: any = StyleSheet.create({
         fontSize: Util.Functions.FontSize(4),
         borderRadius: 4,
         paddingHorizontal: 15,
+        borderColor:AppStyles.base_color_8
     },
     selectInputField: {
         fontSize: Util.Functions.FontSize(4),
@@ -69,7 +70,7 @@ export const GetMainFieldType = (styleType: number): any => {
                 color: AppStyles.base_color_3,
                 backgroundColor: AppStyles.base_color_10,
                 shadowColor: AppStyles.supporting_color_1,
-                borderWidth: 0,
+                borderWidth: 1,
                 justifyContent: 'center',
             })
         default:
@@ -77,7 +78,7 @@ export const GetMainFieldType = (styleType: number): any => {
                 color: AppStyles.base_color_3,
                 backgroundColor: AppStyles.base_color_10,
                 shadowColor: AppStyles.supporting_color_1,
-                borderWidth: 0,
+                borderWidth: 1,
                 justifyContent: 'center',
             })
     }

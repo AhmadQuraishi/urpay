@@ -7,13 +7,16 @@ import {Formik} from 'formik';
 type Props = {
     initialValues: any,
     onSubmit: *,
+    enableReinitialize: boolean,
     validateSchema: ()=>void,
 };
 
-export const Form = (props: Props) => {
+export const Form = (props: Props, ref: any) => {
     return (
-        <Formik initialValues={props.initialValues} onSubmit={props.onSubmit} validationSchema={props.validateSchema}>
-                {props.children}
+        <Formik initialValues={props.initialValues} enableReinitialize={props.enableReinitialize}
+                onSubmit={props.onSubmit}
+                validationSchema={props.validateSchema}>
+            {props.children}
         </Formik>
     );
 };

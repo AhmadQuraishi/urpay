@@ -376,6 +376,8 @@ function Icon(props: Props) {
             return <Next width={width} height={height} fill={fill} style={style}/>;
         case 'More':
             return <More width={width} height={height} fill={fill} style={style}/>;
+        case 'MoreVertical':
+            return <More width={width} height={height} fill={fill} style={[{transform:[{rotate:'90deg'}]},style]}/>;
         case 'Badge':
             return <Badge width={width} height={height} fill={fill || '#F6B6B6'} style={style}/>;
         case 'BadgeLessBenefit':

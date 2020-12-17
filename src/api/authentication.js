@@ -54,11 +54,17 @@ class Authentication extends AuthenticationMapping {
     }
 
     async preLogin(req: ConsumerPreLoginReqType): any {
-        const FUNCTION_URL = 'consumers/pre-login';
+        const FUNCTION_URL = 'v1/consumers/pre-login';
 
         const requestData = this.consumerPreLoginReq(req);
         const msgRqHdr: APIHeaderType = {}
+        return Promise.resolve({
+            withError: false,
+            body: {
+                isRegistered: true
 
+            }
+        })
         try {
             const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
             return Promise.resolve(this.consumerPreLoginRes(response));
@@ -152,7 +158,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async generateOTP(req: GenerateOTPReqType): any {
-        const FUNCTION_URL = `generate`;
+        const FUNCTION_URL = `v1/otp/generate`;
 
         const requestData = this.generateOTPReq(req);
         const msgRqHdr: APIHeaderType = {}
@@ -161,12 +167,13 @@ class Authentication extends AuthenticationMapping {
             const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
             return Promise.resolve(this.generateOTPRes(response));
         } catch (e) {
+            console.log(JSON.stringify(e));
             return Promise.reject(e);
         }
     }
 
     async resendOTP(req: ResendOTPReqType): any {
-        const FUNCTION_URL = `resend`;
+        const FUNCTION_URL = `v1/otp/resend`;
 
         const requestData = this.resendOTPReq(req);
         const msgRqHdr: APIHeaderType = {}
@@ -180,7 +187,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async validateOTP(req: ValidateOTPReqType): any {
-        const FUNCTION_URL = `verify`;
+        const FUNCTION_URL = `v1/otp/verify`;
 
         const requestData = this.validateOTPReq(req);
         const msgRqHdr: APIHeaderType = {}

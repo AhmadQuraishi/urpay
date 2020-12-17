@@ -22,17 +22,20 @@ export const SendMoney = (props: Props) => {
 
     const closeTransferProcess = (isFinished) => {
         setShowEnterAmount(false);
-        props.navigation.goBack();
+        if (isFinished) {
+            props.navigation.goBack();
+        }
     }
     return (
         <>
-            <Pages_SendMoneyContacts onClose={onPageClose} onContactSelect={onContactSelected}/>
+            <Pages_SendMoneyContacts onClose={onPageClose} onContactSelect={onContactSelected}
+                                     navigation={props.navigation}/>
             {
                 showEnterAmount &&
                 <Modal visible={showEnterAmount} transparent={true}>
-                    <TransferProcess transferType={'toWallet'}
+                    <TransferProcess transferType={'toMobile'}
                                      amount={null}
-                                     sendTo={selectedContactDetails.current.id}
+                                     sendTo={selectedContactDetails.current.mobile}
                                      close={closeTransferProcess}/>
                 </Modal>
             }

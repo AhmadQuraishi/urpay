@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Animated, Easing, View} from 'react-native';
+import {Animated, Easing, View, I18nManager} from 'react-native';
 import {useDispatch, useSelector} from "react-redux";
 import {Util} from "../../util";
 import {AppStyles} from "../../App.style";
@@ -80,9 +80,7 @@ export const TopupProcess = (props: Props) => {
      * @returns {Promise<unknown>}
      */
     const submitPayment = async (cardDetails: CreditCardDetailsType) => {
-        console.log('sss', reduxState.UserDetails.wallets)
         const walletNumber = reduxState.UserDetails.wallets[0].id;
-        console.log('xxx', cardDetails)
         setSubmitting(true);
         try {
             var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
@@ -165,7 +163,7 @@ export const TopupProcess = (props: Props) => {
                     transform: [{
                         translateX: slideAnimation.interpolate({
                             inputRange: [1, 2, 3],
-                            outputRange: [0, -width, -width * 2]
+                            outputRange: [0, I18nManager.isRTL ? width : -width, I18nManager.isRTL ? width * 2 : width * 2]
                         })
                     }]
                 }}>

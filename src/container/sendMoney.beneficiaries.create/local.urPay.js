@@ -72,7 +72,7 @@ export const LocalTransfer_URPay = (props: Props) => {
                   validateSchema={Util.FormValidations.localURPay} onSubmit={onSubmit}>
                 {
                     ({handleSubmit, isSubmitting}) => (
-                        <FormBody handleKeyboard={false} backgroundColor={'transparent'}>
+                        <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
                             <Field name={'mobile'} placeholder={''} type={'number'} keyboardType={'phone-pad'}
                                    label={'Mobile'} component={InputField}/>
                             <Button label={t('beneficiaries.next')} action={handleSubmit}

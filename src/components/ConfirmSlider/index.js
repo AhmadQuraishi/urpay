@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Animated, View, Easing} from "react-native";
+import {Animated, View, Easing, I18nManager} from "react-native";
 import {PanGestureHandler, State} from 'react-native-gesture-handler';
 import style from './style';
 import Text from "../Text";
@@ -39,7 +39,14 @@ export const ConfirmSlider = (props: Props) => {
     const onStateChange = ({nativeEvent}) => {
         if (nativeEvent.oldState === State.ACTIVE) {
             const confirmRange = compWidth * 0.6;
-            if (nativeEvent.translationX > confirmRange) {
+            if (nativeEvent.translationX > confirmRange && I18nManager.isRTL === false) {
+                Animated.spring(_xTranslateAnimation, {
+                    toValue: compWidth - buttonWidth,
+                    useNativeDriver: false,
+                }).start(() => {
+                    onConfirm();
+                });
+            }else if(-nativeEvent.translationX > confirmRange && I18nManager.isRTL === true){
                 Animated.spring(_xTranslateAnimation, {
                     toValue: compWidth - buttonWidth,
                     useNativeDriver: false,
@@ -75,8 +82,8 @@ export const ConfirmSlider = (props: Props) => {
             <Animated.View style={[style.mainContainer, {
                 backgroundColor: props.bgColor,
                 width: _xTranslateAnimation.interpolate({
-                    inputRange: [0, compWidth],
-                    outputRange: [compWidth, 0],
+                    inputRange: [-compWidth, 0, compWidth],
+                    outputRange: [0, compWidth, 0],
                     extrapolate: 'clamp',
                 })
             }]}>

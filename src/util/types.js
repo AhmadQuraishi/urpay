@@ -57,6 +57,8 @@ export interface FunctionsInterface {
     MoneyFormatRemove(amount: string): string;
 
     GetLanguageDirection(lang: string): 'rtl' | 'ltr';
+
+    ChangeLanguage(lang: string): void,
 }
 
 export type WalletTypes = 'C' | 'M';

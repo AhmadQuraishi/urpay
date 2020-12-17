@@ -1,5 +1,6 @@
 import * as React from 'react';
-import {StyleSheet} from 'react-native';
+import {StyleSheet, I18nManager} from 'react-native';
+import i18n from '../../i18next/i18n';
 import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 
@@ -16,6 +17,7 @@ const _style = StyleSheet.create({
         marginBottom: 10,
     },
     userName: {
+        textAlign: 'left',
         color: AppStyles.base_color_10,
         paddingLeft: AppStyles.page_padding,
         marginBottom: 10,
@@ -46,6 +48,7 @@ const _style = StyleSheet.create({
 
     cameraDragIcon: {
         position: 'absolute',
+        transform: [{rotateZ: I18nManager.isRTL ? '180deg' : '0'}],
         right: -55,
         top: 200,
         zIndex: 10
@@ -66,6 +69,7 @@ const _style = StyleSheet.create({
         color: AppStyles.base_color_10
     },
     balanceLabel: {
+        textAlign: 'left',
         color: AppStyles.supporting_color_5
     },
     topUpButtContainer: {

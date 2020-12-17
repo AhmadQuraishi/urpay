@@ -19,6 +19,7 @@ import MainRoutes from "./src/routes";
 import {initializeLang} from "./src/i18next/i18n";
 import {ActivityIndicator} from "./src/components/ActivityIndicator";
 import {OnStart} from "./src/OnStart";
+import {Util} from "./src/util";
 
 
 export const RootReducer = createStore(Reducers);
@@ -53,8 +54,9 @@ class App extends React.Component<{}, StatesTypes> {
         const deviceName = await getDeviceName();
         //set device name globally to be accessed anywhere in the application.
         global.deviceName = deviceName;
-        AsyncStorage.getItem('lng')
+        AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG)
             .then(lang => {
+                console.log(lang);
                 initializeLang(lang || 'en', () => {
                     this.setState({loadedLang: true});
                 });

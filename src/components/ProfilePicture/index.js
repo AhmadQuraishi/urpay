@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
+import {View, TouchableOpacity} from 'react-native';
 import style from './style';
 import Icon from "../Icons";
 import Text from "../Text";
@@ -17,11 +17,12 @@ type Props = {
     imgSize?: number,
     imgBgColor?: any,
     profileNameTextStyle?: any,
+    onClick: ()=>void,
 };
 export const ProfilePicture = (props: Props): any => {
     const {t} = useTranslation();
     return (
-        <View style={[style.mainContainer,props.mainContainerStyle]}>
+        <TouchableOpacity style={[style.mainContainer, props.mainContainerStyle]} onPress={props.onClick}>
             {
                 props.img ?
                     <Image
@@ -49,7 +50,7 @@ export const ProfilePicture = (props: Props): any => {
                     {props.profileName ? props.profileName : t('general.helloThere')}
                 </Text>
             }
-        </View>
+        </TouchableOpacity>
     );
 };
 

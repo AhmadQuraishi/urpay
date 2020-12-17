@@ -34,39 +34,14 @@ export const MoreOptions = (props: Props) => {
     }
 
     const changeLanguage = async (lang) => {
-        try {
-            //check the current language and toggle it to the other language.
-            let language = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG);
-            if (language === Util.Constants.LANGUAGES.EN) {
-                language = Util.Constants.LANGUAGES.AR;
-            } else {
-                language = Util.Constants.LANGUAGES.EN;
-            }
-
-            const direction = Util.Functions.GetLanguageDirection(language);
-
-            if (direction === 'rtl') {
-                await I18nManager.forceRTL(true);
-            } else {
-                await I18nManager.forceRTL(false);
-            }
-
-            await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, language);
-            Util.Functions.Alert(t('general.changeLanguage'), t('general.messages.8'), '33', 'Yes', 'Cancel', (id, isSuccess) => {
-                if (isSuccess) {
-                    RNRestart.Restart();
-                }
-            });
-        } catch (e) {
-            console.log(e);
-        }
+        Util.Functions.ChangeLanguage(lang);
     }
 
     const options = React.useRef([
         {
             name: 'changeLanguage',
             label: t('general.changeLanguage'),
-            icon: 'Logout',
+            icon: 'Language',
             onPress: changeLanguage
         },
         {

@@ -26,16 +26,18 @@ const style = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         marginTop: 10,
-        paddingLeft: 5,
+        paddingLeft: 0,
         paddingRight: 5
     },
     main: {
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
-        paddingLeft: 25,
         backgroundColor: '#fff',
         marginTop: -20,
         flex: 1
+    },
+    mainContainer:{
+        paddingLeft: 25,
     },
     headers: {
         color: AppStyles.base_color_6,

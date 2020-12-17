@@ -1,6 +1,8 @@
 import React, {useState} from 'react';
 import {Modal, ScrollView, TouchableOpacity, View} from 'react-native';
+import {launchImageLibrary} from 'react-native-image-picker';
 import AsyncStorage from '@react-native-community/async-storage';
+import Axios from "axios";
 import {useTranslation} from "react-i18next";
 import {useDispatch, useSelector} from "react-redux";
 import style from './style';
@@ -167,12 +169,48 @@ const Profile = (props) => {
     const QRToggle = React.useCallback(() => {
         setShowQR(!showQR);
     }, [showQR]);
+
+    const selectImg = React.useCallback(() => {
+        launchImageLibrary({
+            mediaType: 'photo',
+            quality: 0.8,
+            includeBase64: false,
+        }, onImageSelected)
+    }, []);
+
+    const onImageSelected = React.useCallback(async(response) => {
+        try {
+            console.log(response.uri);
+            const formData = new FormData();
+            formData.append('files', {
+                uri: response.uri,
+                name: 'profile.png',
+                type: 'image/png'
+            });
+            formData.append('refId', '5f7e9a73e9b13e001788bddc');
+            formData.append('ref', 'promotion');
+            formData.append('field', 'image');
+            formData.append('path','/sdlfkj')
+
+            const res = await Axios.post('https://alrajhi-wallet.herokuapp.com/upload', formData, {
+                headers: {
+                    'Content-Type': 'multipart/form-data',
+                }
+            })
+            console.log(res);
+            dispatch(SetToast('Upload successfully', 'success'));
+        }catch (e){
+            dispatch(SetToast('Error while Uploading Image', 'danger'));
+            console.log(e);
+        }
+
+    }, []);
     return (
         <>
             <AppHeader headerText={t('profile.profile')} leftIcon={{icon: "Back", action: goBack}}/>
             <View style={{flex: 1}}>
                 <View style={style.header}>
-                    <ProfilePicture imgSize={70} showName={false}/>
+                    <ProfilePicture imgSize={70} showName={false} onClick={selectImg}/>
                     <View style={style.nameRowContainer}>
                         <View style={{flex: 1}}/>
                         <View style={{flex: 2, alignItems: 'center'}}>
@@ -189,13 +227,15 @@ const Profile = (props) => {
                         </TouchableOpacity>
                     </View>
                 </View>
-                <ScrollView style={style.main}>
+                <ScrollView showsVerticalScrollIndicator={false} style={[style.main]}
+                            contentContainerStyle={style.mainContainer}>
                     <View style={{marginTop: 20}}>
-                        <Text size={3} weight={"light"} style={style.headers}>PROFILE</Text>
+                        <Text size={3} weight={"light"} style={style.headers}>{t('profile.profile')}</Text>
                         {
                             ConfigProfile.map((data, index) => {
-                                return (<Profile_OptionItem isToggle={false} icon={data.icon} label={data.label}
-                                                            onPress={data.action}/>)
+                                return (
+                                    <Profile_OptionItem key={index} isToggle={false} icon={data.icon} label={data.label}
+                                                        onPress={data.action}/>)
                             })
                         }
                     </View>
@@ -204,7 +244,7 @@ const Profile = (props) => {
                         {
                             configPrivacy.map((data, index) => {
                                 return (
-                                    <Profile_OptionItem icon={data.icon} isToggle={data.isToggle}
+                                    <Profile_OptionItem key={index} icon={data.icon} isToggle={data.isToggle}
                                                         toggleValue={data.value} label={data.label}
                                                         onPress={data.action}/>
                                 )
@@ -212,7 +252,7 @@ const Profile = (props) => {
                         }
                     </View>
                     <View style={{marginVertical: 10}}>
-                        <Text size={3} weight={"light"} style={style.headers}>SECURITY</Text>
+                        <Text size={3} weight={"light"} style={style.headers}>{t('profile.security')}</Text>
                         {
                             configSecurity.map((data, index) => {
                                 return (

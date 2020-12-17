@@ -44,6 +44,10 @@ export const Navigation_MoreNav = (props: Props): any => {
         })
     }, []);
 
+    const changeLanguage = ()=>{
+        Util.Functions.ChangeLanguage();
+    }
+
     return (
         <View style={style.container}>
             {/* <StatusBar backgroundColor={'white'} barStyle={'light-content'} /> */}
@@ -60,8 +64,11 @@ export const Navigation_MoreNav = (props: Props): any => {
                     );
                 })
             }
+            <Navigation_MoreNav_Item index={-1} onPress={changeLanguage}
+                                     label={t('changeLanguage')}
+                                     route={{}} isFocused={false} iconName={'Language'}/>
             <Navigation_MoreNav_Item index={-1} onPress={logout}
-                                     label={'Logout'}
+                                     label={t('general.logout')}
                                      route={{}} isFocused={false} iconName={'Logout'}/>
         </View>
     );

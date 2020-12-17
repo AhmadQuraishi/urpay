@@ -1,5 +1,5 @@
 // @flow
-import {StyleSheet} from 'react-native';
+import {StyleSheet, I18nManager} from 'react-native';
 import {AppStyles} from "../../App.style";
 import style from "./TextInputField/style";
 import {Util} from "../../util";
@@ -39,7 +39,8 @@ export const SharedStyles: any = StyleSheet.create({
         fontSize: Util.Functions.FontSize(4),
         borderRadius: 4,
         paddingHorizontal: 15,
-        borderColor:AppStyles.base_color_8
+        borderColor:AppStyles.base_color_8,
+        textAlign:I18nManager.isRTL?'right':'left'
     },
     selectInputField: {
         fontSize: Util.Functions.FontSize(4),

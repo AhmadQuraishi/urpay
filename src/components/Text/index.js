@@ -39,14 +39,14 @@ class Text extends Component<Props> {
         if (this.props.withAnimation) {
             return (
                 <Animated.Text {...rest}
-                               style={[this.fontWeight(), ...style.length ? style : [style], {fontSize: Util.Functions.FontSize(size)}]}>
+                               style={[{textAlign:'center'},this.fontWeight(), ...style.length ? style : [style], {fontSize: Util.Functions.FontSize(size)}]}>
                     {this.props.children}
                 </Animated.Text>
             )
         } else {
             return (
                 <ReactText {...rest}
-                           style={[this.fontWeight(), {fontSize: Util.Functions.FontSize(size)}, ...style && style.length ? style : [style]]}>
+                           style={[{textAlign:'left'},this.fontWeight(), {fontSize: Util.Functions.FontSize(size)}, ...style && style.length ? style : [style]]}>
                     {this.props.children}
                 </ReactText>
             );

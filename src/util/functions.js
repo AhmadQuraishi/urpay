@@ -1,13 +1,15 @@
 // @flow
 
-import {Dimensions, PixelRatio, Platform, Alert as ReactAlert} from "react-native";
+import {Dimensions, PixelRatio, Platform , I18nManager, Alert as ReactAlert} from "react-native";
 import moment from 'moment';
 import Keychain from "react-native-keychain";
 import CryptoJS from "react-native-crypto-js";
 import {sha256} from "react-native-sha256";
 import Constants from './constants';
+import i18n from '../i18next/i18n';
 import {Util} from "./index";
 import AsyncStorage from "@react-native-community/async-storage";
+import RNRestart from "react-native-restart";
 
 class Functions {
     constructor() {
@@ -675,6 +677,34 @@ class Functions {
                 return 'ltr';
             default:
                 return 'ltr';
+        }
+    }
+
+    async ChangeLanguage(lang) {
+        try {
+            //check the current language and toggle it to the other language.
+            let language = await AsyncStorage.getItem(Constants.ASYNC_STORAGE_KEYS.LANG);
+            if (language === Constants.LANGUAGES.EN) {
+                language = Constants.LANGUAGES.AR;
+            } else {
+                language = Constants.LANGUAGES.EN;
+            }
+
+            const direction = this.GetLanguageDirection(language);
+
+            await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, language);
+            this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', 'Yes', 'Cancel', async(id, isSuccess) => {
+                if (isSuccess) {
+                    if (direction === 'rtl') {
+                        await I18nManager.forceRTL(true);
+                    } else {
+                        await I18nManager.forceRTL(false);
+                    }
+                    RNRestart.Restart();
+                }
+            });
+        } catch (e) {
+            console.log(e);
         }
     }
 

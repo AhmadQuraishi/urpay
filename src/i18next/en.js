@@ -26,6 +26,9 @@ export const en = {
         }
     },
     dashboard: {
+        goodMorning:'Good Morning',
+        hello:'Hello there!',
+        addMoney:'Add Money',
         sendMoney: "Send Money",
         requestMoney: "Request Money",
         billPayment: "Bill Payment",
@@ -123,7 +126,8 @@ export const en = {
         wasSuccessful: 'was successful'
     },
     profile: {
-        profile: 'Profile',
+        profile: 'PROFILE',
+        security:'SECURITY',
         personalInformation: "Personal Information",
         myPreferences: "My Preferences",
         location: "Location",

@@ -16,9 +16,11 @@ import {Dashboard_Camera} from "./camera";
 import {Dashboard_TransactionsList} from "./transactionList";
 import {Dashboard_ActionCards} from "./actionCards";
 import type {ReducerTypes} from "../../redux/redux.reducers";
+import {useTranslation} from "react-i18next";
 
 type Props = {};
 export const Dashboard = (props: Props): any => {
+    const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector((state) => state);
     const yAnimatedValue = React.useRef(new Animated.Value(0)).current;
     const _deviceHeight = React.useRef(Dimensions.get('window').width).current;
@@ -161,9 +163,11 @@ export const Dashboard = (props: Props): any => {
                     />
 
                     <Text withAnimation={true} size={5} weight={'light'} style={[_style.userName, userNameAnimation]}>
-                        {reduxState.UserDetails.showingNameBasedOnLang
-                            ? `Good Morning ${reduxState.UserDetails.showingNameBasedOnLang}`
-                            : 'Hello there!'}
+                        {
+                            reduxState.UserDetails.showingNameBasedOnLang
+                            ? `${t('dashboard.goodMorning')} ${reduxState.UserDetails.showingNameBasedOnLang}`
+                            : t('dashboard.hello')
+                        }
                     </Text>
                     <Animated.View style={[_style.lineSeparator, lineSeparatorAnimation]}/>
                     <Balance animationValue={yAnimatedValue} topUpPress={topupPressed}/>

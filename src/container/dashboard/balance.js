@@ -9,12 +9,14 @@ import {useSelector} from "react-redux";
 import {Util} from "../../util";
 import Text from "../../components/Text";
 import type {ReducerTypes} from "../../redux/redux.reducers";
+import {useTranslation} from "react-i18next";
 
 type Props = {
     animationValue: *,
     topUpPress: ()=>void,
 };
 export const Balance = (props: Props): * => {
+    const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
     const mainViewAnimation = React.useRef(
         {
@@ -64,7 +66,8 @@ export const Balance = (props: Props): * => {
                       style={[_style.balanceLabel, totalBalanceLabelAnimation]}>Total Balance</Text>
             </Animated.View>
             <Animated.View style={[_style.topUpButtContainer, topUpButtAnimation]}>
-                <Button label={'Add Money'} type={"secondary"} action={props.topUpPress} style={_style.topUpButt}
+                <Button label={t('dashboard.addMoney')} type={"secondary"} action={props.topUpPress}
+                        style={_style.topUpButt}
                         fontStyle={_style.topUpButtFont}/>
             </Animated.View>
         </Animated.View>

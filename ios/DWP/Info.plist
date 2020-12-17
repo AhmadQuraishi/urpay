@@ -81,5 +81,7 @@
 	<false/>
 	<key>NSContactsUsageDescription</key>
 	<string>Please allow contact access</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Allow Image</string>
 </dict>
 </plist>

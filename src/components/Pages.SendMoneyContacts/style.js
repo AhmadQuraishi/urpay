@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native';
+import {StyleSheet, I18nManager} from 'react-native';
 import {AppStyles} from "../../App.style";
 
 const style = StyleSheet.create({
@@ -21,6 +21,7 @@ const style = StyleSheet.create({
     searchInput: {
         flex: 1,
         height: '100%',
+        textAlign: I18nManager.isRTL ? 'right' : 'left',
         paddingLeft: AppStyles.page_padding + 10,
     },
     addBeneficiaryContainer: {
@@ -66,8 +67,8 @@ const style = StyleSheet.create({
     },
     item_leftIconsContainer: {
         marginLeft: 'auto',
-        flexDirection:'row-reverse',
-        alignItems:'center'
+        flexDirection: 'row-reverse',
+        alignItems: 'center'
     },
     notFoundText: {
         alignSelf: 'center',
@@ -77,7 +78,7 @@ const style = StyleSheet.create({
         width: 80,
         borderWidth: 1,
         borderColor: AppStyles.base_color_1,
-        marginRight:5
+        marginRight: 5
     }
 });
 

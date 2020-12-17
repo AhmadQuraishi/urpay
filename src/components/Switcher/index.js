@@ -50,8 +50,7 @@ Switcher.defaultProps = {
 const styles = StyleSheet.create({
     switch: {
         transform: [
-            {scale: 0.8},
-            {translateX: 20}
+            {scale: 1},
         ]
     }
 })

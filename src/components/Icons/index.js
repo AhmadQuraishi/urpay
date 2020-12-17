@@ -121,6 +121,8 @@ import Filter from '../../assets/icons/49-filter.svg';
 import Pattern from '../../assets/icons/51-Pattern1.svg';
 import URPay from '../../assets/icons/46-URPay-logo.svg';
 import {Image} from "react-native-svg";
+import {Util} from "../../util";
+import i18n from "../../i18next/i18n";
 
 
 type Props = {
@@ -156,7 +158,7 @@ function Icon(props: Props) {
         case 'RightSide':
             return <RightSide width={width} height={height} fill={fill}/>;
         case 'Back':
-            return <Back width={width} height={height} fill={fill}/>;
+            return <Back width={width} height={height} fill={fill} style={{transform: [{rotateZ: Util.Functions.GetLanguageDirection(i18n.language) === 'rtl' ? '180deg' : '0deg'}],}}/>;
         case 'Configuration':
             return <Configuration width={width} height={height} fill={fill}/>;
         case 'Profile2':

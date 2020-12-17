@@ -17,6 +17,7 @@ import {Navigation_MoreNav} from "../components/Navigation.moreNav";
 import Topup_EnterAmount_V2 from "../container/topup.enterAmount_v2";
 import {SendMoney} from "../container/sendMoney";
 import {Beneficiaries_SendMoney} from "../container/sendMoney.beneficiaries.create";
+import {Util} from "../util";
 
 
 const Tabs = createBottomTabNavigator();
@@ -128,13 +129,6 @@ const PrivateRoutes = [
         label: "Locator",
         component: DashboardRoutes,
         name: 'Locator'
-    },
-    {
-        iconName: 'Language',
-        label: "Language",
-        component: DashboardRoutes,
-        leftText: 'Language',
-        name: 'Language'
     },
     {
         iconName: 'Help',

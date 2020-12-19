@@ -1,14 +1,13 @@
 import type {APIResponseType} from "./_types";
+import {DBErrors, EngineErrors, ErrorMappingErrors, FrameworkErrors} from "./_errorCodesList";
 
 class _APIErrorCodes {
 
     static CODES = {
-        "C0001": {message: ''},
-        "E430043": {message: 'NOt able'},
-        "E430018": {message: ''},
-        "E430032": {message: ''},
-        "E0030": {message: ''},
-        "E0003": {message: ''},
+        ...FrameworkErrors,
+        ...ErrorMappingErrors,
+        ...EngineErrors,
+        ...DBErrors
     }
 
     /**

@@ -24,7 +24,7 @@ export const Dashboard_ActionCards = (props: Props) => {
         <>
             <Cards_DashboardActionCard icon={'SendMoney'} label={t('dashboard.sendMoney')}
                                        onPress={onCardPress.bind(this, 'sendMoney')}/>
-            <Cards_DashboardActionCard icon={'RequestMoney'} label={t('dashboard.requestMoney')}
+            <Cards_DashboardActionCard icon={'RequestMoney'} label={t('dashboard.requests.requestsList.requestMoney')}
                                        onPress={onCardPress.bind(this, 'requestMoney')}/>
             <Cards_DashboardActionCard icon={'BillPayment'} label={t('dashboard.billPayment')}
                                        onPress={onCardPress.bind(this, 'billPayment')}/>

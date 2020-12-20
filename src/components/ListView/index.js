@@ -2,14 +2,15 @@
 import * as React from 'react';
 import {View, FlatList, SafeAreaView, ActivityIndicator, SectionList} from 'react-native';
 import style from './style';
-import Text from "../../components/Text";
+import Text from '../../components/Text';
 
 type Props = {
     data: any,
-    isSectionList: boolean,
+    isSectionList?: boolean,
+    sectionHeader?: (section: { title: string })=>React.Node,
     onRefresh: ()=>Promise<any>,
     onLoadMore: ()=>Promise<any>,
-    renderComponent: React.Node
+    renderComponent: (x: { item: any })=>React.Node
 };
 export const ListView = (props: Props) => {
     const [isRefreshing, setIsRefreshing] = React.useState(false);
@@ -42,48 +43,49 @@ export const ListView = (props: Props) => {
 
     const LoadingMore = React.useCallback(() => {
         if (isLoadingMore === true) {
-            return <ActivityIndicator/>
+            return <ActivityIndicator/>;
         }
     }, [isLoadingMore]);
 
     const sectionHeader = React.useCallback(({section: {title}}) => {
         return (
             <Text>{title}</Text>
-        )
+        );
     }, []);
 
     if (props.isSectionList) {
         return (
-            <SafeAreaView style={style.container}>
-                <SectionList
-                    data={props.data}
-                    renderSectionHeader={sectionHeader}
-                    renderItem={props.renderComponent}
-                    onEndReached={onLoadMore}
-                    ListFooterComponentStyle={LoadingMore}
-                    RefreshControl={LoadingIndicator}
-                    onRefresh={onRefresh}
-                    refreshing={isRefreshing}
-                    keyExtractor={item => item.id}
-                />
-            </SafeAreaView>
-        )
+            <SectionList
+                data={props.data}
+                renderSectionHeader={sectionHeader}
+                renderItem={props.renderComponent}
+                onEndReached={onLoadMore}
+                ListFooterComponentStyle={LoadingMore}
+                RefreshControl={LoadingIndicator}
+                onRefresh={onRefresh}
+                refreshing={isRefreshing}
+                keyExtractor={item => item.id}
+            />
+        );
     } else {
         return (
-            <SafeAreaView style={style.container}>
-                <FlatList
-                    data={props.data}
-                    renderItem={props.renderComponent}
-                    onEndReached={onLoadMore}
-                    ListFooterComponentStyle={LoadingMore}
-                    RefreshControl={LoadingIndicator}
-                    onRefresh={onRefresh}
-                    refreshing={isRefreshing}
-                    keyExtractor={item => item.id}
-                />
-            </SafeAreaView>
+            <FlatList
+                data={props.data}
+                renderItem={props.renderComponent}
+                onEndReached={onLoadMore}
+                ListFooterComponentStyle={LoadingMore}
+                RefreshControl={LoadingIndicator}
+                onRefresh={onRefresh}
+                refreshing={isRefreshing}
+                keyExtractor={item => item.id}
+            />
+
         );
     }
 
 
+};
+
+ListView.defaultProps = {
+    isSectionList: false,
 };

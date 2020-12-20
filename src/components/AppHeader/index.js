@@ -5,8 +5,8 @@ import {hasNotch} from 'react-native-device-info';
 import style from './style';
 import Icon from '../Icons';
 import Text from '../Text';
-import {AppStyles} from "../../App.style";
-import {Util} from "../../util";
+import {AppStyles} from '../../App.style';
+import {Util} from '../../util';
 
 type Props = {
     height?: number,
@@ -22,9 +22,11 @@ export const AppHeader = (props: Props): any => {
     //if we passed a child for the component
     if (props.children) {
         return (
-            <View style={[style.mainContainerWithChildren, props.style]}>
-                {props.children}
-            </View>
+            <>
+                <View style={[style.mainContainerWithChildren, props.style]}>
+                    {props.children}
+                </View>
+            </>
         );
     } else {
         return (
@@ -46,8 +48,8 @@ export const AppHeader = (props: Props): any => {
                     <Animated.View style={[style.right_section, {
                         opacity: props.animateValue ? props.animateValue.interpolate({
                             inputRange: [50, 100],
-                            outputRange: [0.8, 0]
-                        }) : 1
+                            outputRange: [0.8, 0],
+                        }) : 1,
                     }]}>
                         <View style={style.sub_icons_container}>
                             {
@@ -59,7 +61,7 @@ export const AppHeader = (props: Props): any => {
                                                                   style={style.sub_icons_action}>
                                                     <Text size={5} style={style.header_subText}>{icon.icon}</Text>
                                                 </TouchableOpacity>
-                                            )
+                                            );
                                         } else {
                                             return (
                                                 <TouchableOpacity onPress={icon.action} key={index}
@@ -67,7 +69,7 @@ export const AppHeader = (props: Props): any => {
                                                     <Icon name={icon.icon} width={20} height={20}
                                                           fill={icon.fill ? icon.fill : AppStyles.base_color_10}/>
                                                 </TouchableOpacity>
-                                            )
+                                            );
                                         }
                                     })
                                     : null

@@ -18,6 +18,7 @@ import Topup_EnterAmount_V2 from "../container/topup.enterAmount_v2";
 import {SendMoney} from "../container/sendMoney";
 import {Beneficiaries_SendMoney} from "../container/sendMoney.beneficiaries.create";
 import {Util} from "../util";
+import {RequestMoney} from "../container/requestMoney";
 
 
 const Tabs = createBottomTabNavigator();
@@ -49,6 +50,14 @@ const SendMoneyRoutes = () => {
     )
 }
 
+const RequestMoneyRoutes = () => {
+    return (
+        <StackNavigation.Navigator headerMode={'none'}>
+            <StackNavigation.Screen name={'requestMoney'} component={RequestMoney}/>
+        </StackNavigation.Navigator>
+    )
+}
+
 
 const PrivateRoutes = [
     {
@@ -67,7 +76,7 @@ const PrivateRoutes = [
     },
     {
         name: 'RequestMoney',
-        component: DashboardRoutes,
+        component: RequestMoneyRoutes,
         iconName: 'RequestMoney2',
         label: 'Request Money',
         visible: true

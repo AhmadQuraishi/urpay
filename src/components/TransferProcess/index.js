@@ -18,13 +18,13 @@ import {enter} from "react-native/Libraries/Utilities/ReactNativeTestTools";
 
 
 export type TransferProcessPropsType = {
-    transferType: 'toWallet' | 'toMobile' | 'toMerchant' | 'toBeneficiary',
+    transferType: 'toWallet' | 'toMobile' | 'toMerchant' | 'toBeneficiary' | 'requestMoney',
     /*
     terminalId in case of merchant
     consumer wallet id in case of wallet
     mobile number in case of toMobile
      */
-    sendTo: string|{iban:string, fullName:string, relationShip:string},
+    sendTo: string | { iban: string, fullName: string, relationShip: string },
     amount: number | null,
     close: (isFinished: boolean)=>void,//used to know if the process is finished successfully
 };
@@ -49,7 +49,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     const [showPasscode, setShowPasscode] = React.useState(false);
     const [showSuccess, setShowSuccess] = React.useState(false);
     //This will be used in case of scanning consumer QR
-    const [sendToDetails, setSendToDetails] = React.useState<{ value1: string, value2: string, value3?:string, value4?:string }>(null);
+    const [sendToDetails, setSendToDetails] = React.useState<{ value1: string, value2: string, value3?: string, value4?: string }>(null);
 
 
     React.useEffect(() => {
@@ -355,7 +355,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 //in case the user close this modal we are going to call parent close
                 showEnterAmount === true &&
                 <TransferProcess_EnterAmt headerTitle={t('general.newTrans')} onMoneyEntered={onMoneyEntered}
-                                          close={props.close} showIncludeFeesSwitch={props.transferType === 'toBeneficiary'}/>
+                                          close={props.close}
+                                          showIncludeFeesSwitch={props.transferType === 'toBeneficiary'}/>
             }
             {
                 enteredAmount !== null &&

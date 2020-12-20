@@ -1,7 +1,7 @@
 // @flow
 import * as React from 'react';
 import {View, Keyboard, Modal} from 'react-native';
-import Pages_SendMoneyContacts from "../../components/Pages.SendMoneyContacts";
+import Pages_ContactsList from "../../components/Pages.ContactsList";
 import {TransferProcess_EnterAmt} from "../../components/TransferProcess/enterAmt";
 import {TransferProcess} from "../../components/TransferProcess";
 
@@ -23,13 +23,14 @@ export const SendMoney = (props: Props) => {
     const closeTransferProcess = (isFinished) => {
         setShowEnterAmount(false);
         if (isFinished) {
-            props.navigation.goBack();
+            props.navigation.navigate('Dashboard');
         }
     }
+
     return (
         <>
-            <Pages_SendMoneyContacts onClose={onPageClose} onContactSelect={onContactSelected}
-                                     navigation={props.navigation}/>
+            <Pages_ContactsList onClose={onPageClose} onContactSelect={onContactSelected}
+                                     navigation={props.navigation} type={'sendMoney'}/>
             {
                 showEnterAmount &&
                 <Modal visible={showEnterAmount} transparent={true}>

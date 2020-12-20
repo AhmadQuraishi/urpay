@@ -19,10 +19,11 @@ import {Loader} from "../Loader";
 import {ActionSheet} from "../ActionSheet";
 
 type Props = {
+    type: 'sendMoney' | 'requestMoney',
     onClose: ()=>void,
     onContactSelect: (contactId: string, mobile: string)=>void,
     navigation?: any,
-    i18n: any,
+    i18n?: any,
 };
 type State = {
     showFilter: boolean,
@@ -33,7 +34,7 @@ type State = {
     loadingURPayDetails: boolean,
 };
 
-class Pages_SendMoneyContacts extends React.Component<Props, State> {
+class Pages_ContactsList extends React.Component<Props, State> {
 
     constructor(props) {
         super(props);
@@ -125,20 +126,19 @@ class Pages_SendMoneyContacts extends React.Component<Props, State> {
     }
 
     addNewBeneficiary = () => {
-       this.props.navigation.push('addBeneficiary');
+        this.props.navigation.push('addBeneficiary');
     }
 
     render() {
-        const {t} = this.props;
+        const {t, type} = this.props;
         return (
             <View style={style.mainContainer}>
-                <AppHeader headerText={t('sendMoney.sendMoney')} statusBarColor={AppStyles.primary_color_2}
+                <AppHeader headerText={type === 'sendMoney' ? t('sendMoney.sendMoney') : t('sendMoney.requestMoney')}
+                           statusBarColor={AppStyles.primary_color_2}
                            leftIcon={{icon: 'Back', action: this.close}}
                     // rightIcon={[{icon: 'Filter', action: this.showFilterToggle}]}
                 />
-                <View style={style.searchContainer} onLayout={({nativeEvent}) => {
-                    console.log(nativeEvent)
-                }}>
+                <View style={style.searchContainer}>
                     <Icon name={'Search'} width={25} height={25} fill={AppStyles.base_color_5}
                           style={style.searchIcons}/>
                     <TextInput onChangeText={this.onSearch} style={style.searchInput}
@@ -148,15 +148,22 @@ class Pages_SendMoneyContacts extends React.Component<Props, State> {
                               style={style.searchIcons}/>
                     </TouchableOpacity>
                 </View>
-                <TouchableOpacity style={style.addBeneficiaryContainer} onPress={this.addNewBeneficiary}>
-                    <Icon name={'AddCircle'} width={40} height={40} fill={AppStyles.primary_color_2}/>
-                    <Text size={6} weight={'bold'} style={style.addBeneficiaryContainerText}>
-                        {t('sendMoney.addNewBen')}
-                    </Text>
-                </TouchableOpacity>
+                {
+                    this.props.type === 'sendMoney' &&
+                    <TouchableOpacity style={style.addBeneficiaryContainer} onPress={this.addNewBeneficiary}>
+                        <Icon name={'AddCircle'} width={40} height={40} fill={AppStyles.primary_color_2}/>
+                        <Text size={6} weight={'bold'} style={style.addBeneficiaryContainerText}>
+                            {t('sendMoney.addNewBen')}
+                        </Text>
+                    </TouchableOpacity>
+                }
                 <View style={style.contactsList}>
                     <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_5, marginBottom: 20}}>
-                        {t("sendMoney.yourContacts")}
+                        {
+                            this.state.URPayUserDetails !== null ?
+                                t('sendMoney.foundInURPay') :
+                                t("sendMoney.yourContacts")
+                        }
                     </Text>
                     {
                         this.state.filteredContacts?.length === 0 && this.state.URPayUserDetails !== null &&
@@ -174,14 +181,19 @@ class Pages_SendMoneyContacts extends React.Component<Props, State> {
                         </TouchableOpacity>
                     }
                     {
-                        //show not found
+                        /*show "not found" in case of
+                         search result is zero
+                        * and userDetails is null
+                          and there is no loading.
+                          -- Note: we are searching locally first then we did a call for the BE to check
+                          if the user is available as URPay */
                         this.state.filteredContacts?.length === 0 &&
                         this.state.URPayUserDetails === null &&
                         this.state.loadingURPayDetails === false &&
                         <Text size={8} style={style.notFoundText}>{t('sendMoney.notFound')}</Text>
                     }
                     {
-                        //show loader
+                        //show loader, we are checking URPay DB
                         this.state.filteredContacts?.length === 0 &&
                         this.state.URPayUserDetails === null &&
                         this.state.loadingURPayDetails === true &&
@@ -207,4 +219,4 @@ const mapActionToProps = (dispatch) => {
 const mapStateToProps = ({ContactsList}: ReducerTypes) => {
     return ({ContactsList})
 }
-export default connect(mapStateToProps, mapActionToProps)(withTranslation()(Pages_SendMoneyContacts))
+export default connect(mapStateToProps, mapActionToProps)(withTranslation()(Pages_ContactsList))

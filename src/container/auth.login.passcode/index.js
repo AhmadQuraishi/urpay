@@ -27,19 +27,23 @@ export const Login_Passcode = (props: Props) => {
 
     const onSubmit = React.useCallback(async (passcode) => {
         return new Promise(async (resolve, reject) => {
-            setSubmitting(true);
-            const response = await Util.SharedProcess.LoginProcess({
-                passcode: passcode,
-                otpToken: reduxState.LoginProcessStatues.otpRef,
-                mobileNum: reduxState.LoginProcessStatues.mobile,
-                poiNum: reduxState.LoginProcessStatues.poiNumber,
-                lang: i18n.language
-            })
-            dispatch(SetLoginProcessDataAction({deviceId: response.deviceId, passcode: passcode}))
-            setSubmitting(false);
-            //navigate to
-            props.navigation.navigate('Auth_EnableBio');
-            resolve();
+            try {
+                setSubmitting(true);
+                const response = await Util.SharedProcess.LoginProcess({
+                    passcode: passcode,
+                    otpToken: reduxState.LoginProcessStatues.otpRef,
+                    mobileNum: reduxState.LoginProcessStatues.mobile,
+                    poiNum: reduxState.LoginProcessStatues.poiNumber,
+                    lang: i18n.language
+                })
+                dispatch(SetLoginProcessDataAction({deviceId: response.deviceId, passcode: passcode}))
+                setSubmitting(false);
+                //navigate to
+                props.navigation.navigate('Auth_EnableBio');
+                resolve();
+            } catch (e) {
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            }
 
         })
     }, []);

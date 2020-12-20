@@ -1,6 +1,6 @@
 // @flow
 
-import {Dimensions, PixelRatio, Platform , I18nManager, Alert as ReactAlert} from "react-native";
+import {Dimensions, PixelRatio, Platform, I18nManager, Alert as ReactAlert} from "react-native";
 import moment from 'moment';
 import Keychain from "react-native-keychain";
 import CryptoJS from "react-native-crypto-js";
@@ -325,7 +325,7 @@ class Functions {
         let additionalData = '';
         let AdditionalAmounts = '';
         let saqrDataObj = {};
-        let crc = '1111'
+        let crc = '1111';
         //validating postal code should start with 1-8 only
         if (QR.postalCode) {
             let str = QR.postalCode.toString();
@@ -350,7 +350,7 @@ class Functions {
                 maxLength: 2,
                 id: '00',
                 mandatory: true,
-                value: QR.to === 'merchant' ? '01' : '02'
+                value: QR.to === 'merchant' ? '01' : '02',
             },//static
             {name: 'PointofInitiationMethod', maxLength: 2, id: '01', mandatory: true, value: QR.dynamic ? '12' : '11'},//static code or dynamic code
             {name: 'visa', maxLength: 99, id: '02', mandatory: false, value: QR.visa},
@@ -480,7 +480,7 @@ class Functions {
                 default:
                     return '';
             }
-        }
+        };
 
         const addAmountItems = (id) => {
             switch (id) {
@@ -492,7 +492,7 @@ class Functions {
                 default:
                     return '';
             }
-        }
+        };
 
         const additionalDataItems = (id) => {
             switch (id) {
@@ -524,7 +524,7 @@ class Functions {
                 default:
                     return '';
             }
-        }
+        };
 
         const idItems = (id) => {
             switch (id) {
@@ -543,7 +543,7 @@ class Functions {
                 default:
                     return '';
             }
-        }
+        };
 
         const mainItems = (id) => {
             switch (id) {
@@ -576,9 +576,9 @@ class Functions {
                 case '55':
                     return 'tipOrConvenienceIndecator';
                 case '56':
-                    return 'fixedFee'
+                    return 'fixedFee';
                 case '57':
-                    return 'PercentFee'
+                    return 'PercentFee';
                 case '58':
                     return 'countryCode';
                 case '59':
@@ -592,21 +592,25 @@ class Functions {
                 case '63':
                     return 'crc';
                 case '64':
-                    return "tampleteLanguage"
-                default:
-                    return ""
+                    return 'tampleteLanguage';
             }
-        }
+        };
 
 
         //============== START ================
         let string = QR;
-        const obj = {};
+        let obj = {};
+        let isValid = true
         while (string !== '') {
             let Length = string.substring(2, 4);
             let id = string.substring(0, 2);
             let objName = mainItems(id);
-            obj[objName] = string.substring(4, 4 + parseInt(Length));
+            if (isNaN(Length) || objName === undefined) {
+                isValid = false
+                break;
+            }
+            let item = string.substring(4, 4 + parseInt(Length));
+            obj[objName] = item;
             string = string.substring(4 + parseInt(Length));
 
         }
@@ -618,27 +622,37 @@ class Functions {
                 let _id = obj.substring(0, 2);
 
                 let objName = type === 'id' ? idItems(_id) : type === 'addData' ? additionalDataItems(_id) : type === 'lang' ? LangItems(_id) : addAmountItems(_id);
-                obj2[objName] = obj.substring(4, 4 + parseInt(Length));
+                if (isNaN(Length) || objName === undefined) {
+                    isValid = false
+                    break;
+                }
+                let subitem = obj.substring(4, 4 + parseInt(Length));
+                obj2[objName] = subitem;
                 obj = obj.substring(4 + parseInt(Length));
             }
-            return obj2;
-        }
+            if (isValid) {
+                return obj2;
+            }
+            return
+        };
 
         if (obj.templateContent !== undefined) {
             obj.templateContent = getIDDATA(obj.templateContent, 'id');
         }
         if (obj.additionalData !== undefined) {
             obj.additionalData = getIDDATA(obj.additionalData, 'addData');
-        }
-        if (obj.additionalData.AdditionalAmounts !== undefined) {
-            obj.additionalData.AdditionalAmounts = getIDDATA(obj.additionalData.AdditionalAmounts, 'add');
+            if (obj.additionalData !== undefined && obj.additionalData.AdditionalAmounts !== undefined) {
+                obj.additionalData.AdditionalAmounts = getIDDATA(obj.additionalData.AdditionalAmounts, 'add');
+            }
         }
         if (obj.tampleteLanguage !== undefined) {
             obj.tampleteLanguage = getIDDATA(obj.tampleteLanguage, 'lang');
         }
-        obj['to'] = obj.PayloadFormatIndicator === '01' ? 'merchant' : 'consumer'
-        obj['dynamic'] = obj.PointofInitiationMethod === '12'
-        return obj;
+        obj['to'] = obj.PayloadFormatIndicator === '01' ? 'merchant' : 'consumer';
+
+        if (isValid) {
+            return obj
+        } else return isValid
     }
 
     SetApplePayPaymentDetails(id: string, displayItemLabel: string, displayItemPrice: string, totalLabel: string, totalAmt: string) {
@@ -693,7 +707,7 @@ class Functions {
             const direction = this.GetLanguageDirection(language);
 
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, language);
-            this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', 'Yes', 'Cancel', async(id, isSuccess) => {
+            this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', 'Yes', 'Cancel', async (id, isSuccess) => {
                 if (isSuccess) {
                     if (direction === 'rtl') {
                         await I18nManager.forceRTL(true);

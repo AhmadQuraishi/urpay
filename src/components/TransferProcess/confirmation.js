@@ -18,6 +18,7 @@ import {SliderModal} from "../SliderModal";
 
 
 type Props = {
+    title: string,
     close: ()=>void,
     onConfirm: ()=>Promise<any>,
 };
@@ -34,7 +35,6 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
         confirmModalRef.current.onClose();
     }, []);
 
-    console.log('----FOUND: ', transferProcessContext.txnDetails);
     return (
         <SliderModal ref={confirmModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[680]} selectedHeightIndex={1} isModal={false}>

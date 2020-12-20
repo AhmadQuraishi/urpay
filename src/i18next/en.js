@@ -26,9 +26,9 @@ export const en = {
         }
     },
     dashboard: {
-        goodMorning:'Good Morning',
-        hello:'Hello there!',
-        addMoney:'Add Money',
+        goodMorning: 'Good Morning',
+        hello: 'Hello there!',
+        addMoney: 'Add Money',
         sendMoney: "Send Money",
         requestMoney: "Request Money",
         billPayment: "Bill Payment",
@@ -98,6 +98,7 @@ export const en = {
     },
     sendMoney: {
         sendMoney: "Send Money",
+        requestMoney: 'Request Money',
         addNewBen: 'Add new Beneficiary',
         yourContacts: 'YOUR CONTACTS',
         notFound: 'Not in the list',
@@ -127,7 +128,7 @@ export const en = {
     },
     profile: {
         profile: 'PROFILE',
-        security:'SECURITY',
+        security: 'SECURITY',
         personalInformation: "Personal Information",
         myPreferences: "My Preferences",
         location: "Location",

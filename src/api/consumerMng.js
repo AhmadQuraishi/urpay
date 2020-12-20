@@ -9,6 +9,7 @@ import type {
     GetConsumerProfileDisplayDetailsReqType,
     UpdateProfileDetailsReqType
 } from "./consumerMng.types";
+import {Util} from "../util";
 
 
 class ConsumerMng extends ConsumerMngMapping {
@@ -27,7 +28,10 @@ class ConsumerMng extends ConsumerMngMapping {
         const msgRqHdr: APIHeaderType = {}
 
         try {
-            const response = await this.CallAPI('get', FUNCTION_URL, {}, msgRqHdr, requestData);
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: Util.Constants.API_URL_TYPES.CONSUMER
+            }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.getConsumerDetailsRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -41,7 +45,10 @@ class ConsumerMng extends ConsumerMngMapping {
         const msgRqHdr: APIHeaderType = {}
 
         try {
-            const response = await this.CallAPI('get', FUNCTION_URL, {}, msgRqHdr, requestData);
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: Util.Constants.API_URL_TYPES.CONSUMER
+            }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.getConsumerProfileDisplayDetailsRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -56,7 +63,10 @@ class ConsumerMng extends ConsumerMngMapping {
         const msgRqHdr: APIHeaderType = {}
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: Util.Constants.API_URL_TYPES.CONSUMER
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.updateProfileDetailsRes(response));
         } catch (e) {
             return Promise.reject(e);

@@ -1,8 +1,9 @@
 // @flow
 
 import axios from 'axios';
+import {Platform} from 'react-native';
 import uuid from 'react-native-uuid';
-import {getUniqueId} from 'react-native-device-info';
+import {getUniqueId, getDeviceName} from 'react-native-device-info';
 import Authentication from "./authentication";
 import Payments from "./payments";
 import _APIErrorCodes from "./_APIErrorCodes";
@@ -11,14 +12,15 @@ import type {APIHeaderType, APIResponseHeaderType} from "../util/types";
 import ConsumerMng from "./consumerMng";
 import Transfers from "./transfers";
 import WalletManage from "./walletMng";
+import {Util} from "../util";
 
 
 class API extends _APIErrorCodes {
     WALLET_CORE_API = 'https://alrajhipay.ejada.com:14307';
-    WALLET_CORE_AUTH_API = 'http://34.246.12.93:15001';
-    WALLET_COR_OTP_API = 'http://192.168.202.2:7000';
-    AlRajhi_URL = 'https://gwt.alrajhibank.com.sa:9443/api-factory/dev';
-    AlRajhi_PAYMENT_URL = 'https://securepayments.alrajhibank.com.sa/pg/payment/hosted.htm';
+    WALLET_OTP_API = 'https://alrajhipay.ejada.com:14307';
+    WALLET_CONSUMER_API = 'https://alrajhipay.ejada.com:14300'
+    WALLET_AUTH_API = 'https://alrajhipay.ejada.com:14306'
+    WALLET_WALLET_API = 'https://alrajhipay.ejada.com:14305'
 
     /**
      * Used to generate API header
@@ -29,19 +31,21 @@ class API extends _APIErrorCodes {
         return ({
             "X-Content-Type": "application/json;charset=UTF-8",
             "X-Request-Id": uuid.v1(),
-            "X-Session-Id": "",
-            "X-Device-Token": data.deviceToken || "",
+            "X-Session-Id": "123456",
+            "X-Device-Token": data.deviceToken || "432",
             "X-Device-id": getUniqueId(),
             "X-Device-Name": deviceName,//take it from global. set in App.js
-            "X-Session-Language": data.lang || "",
-            "X-Device-Platform": data.devPlatform || "",
-            "X-App-Version": data.appVersion || "",
-            "X-Latitude": data.lat || "",
-            "X-Longitude": data.long || "",
+            "X-Session-Language": data.lang || "EN",
+            "X-Device-Platform": Platform.OS.toUpperCase() || "",
+            "X-App-Version": data.appVersion || "456",
+            "X-Latitude": data.lat || "45",
+            "X-Longitude": data.long || "456",
             "X-Client-Id": "1278490422",
-            "X-Client-Secret ": '',
-            "X-Security-Token ": data.jwt || "",
-            "X-OTP-Token": data.otpToken
+            "X-Client-Secret ": '64',
+            "X-Security-Token ": data.jwt || "456",
+            "X-OTP-Token": data.otpToken,
+            "X-Principle-Id": '5656',
+            "X-Principle-Type": '45'
         });
     };
 
@@ -65,11 +69,30 @@ class API extends _APIErrorCodes {
     }
 
 
-    async callAPI(type: 'post' | 'put' | 'get', apiURL: string, body: any = {}, header: APIHeaderType = {}, params: any = {}, config: any = {}) {
+    async callAPI(type: 'post' | 'put' | 'get', apiURL: { url: string, type: string }, body: any = {}, header: APIHeaderType = {}, params: any = {}, config: any = {}) {
         let request;
+
+        const URL = (() => {
+            if (!apiURL.type) {
+                return {base:this.WALLET_CONSUMER_API,path:apiURL};
+            }
+            switch (apiURL.type) {
+                case Util.Constants.API_URL_TYPES.CONSUMER:
+                    return {base: this.WALLET_CONSUMER_API, path: apiURL.url};
+                case Util.Constants.API_URL_TYPES.OTP:
+                    return {base: this.WALLET_OTP_API, path: apiURL.url};
+                case Util.Constants.API_URL_TYPES.AUTH:
+                    return {base: this.WALLET_AUTH_API, path: apiURL.url};
+                case Util.Constants.API_URL_TYPES.WALLET:
+                    return {base: this.WALLET_WALLET_API, path: apiURL.url};
+                default:
+                    return this.WALLET_CONSUMER_API;
+            }
+        })()
+        console.log('URLSSS: ', URL);
         switch (type) {
             case 'post':
-                request = axios.post(`${this.WALLET_CORE_API}/${apiURL}`, body,
+                request = axios.post(`${URL.base}/${URL.path}`, body,
                     {
                         headers: this.generateAPIHeader(header),
                         params: {...params},
@@ -78,7 +101,7 @@ class API extends _APIErrorCodes {
                 );
                 break;
             case 'put':
-                request = axios.put(`${this.WALLET_CORE_API}/${apiURL}`, body,
+                request = axios.put(`${URL.base}/${URL.path}`, body,
                     {
                         headers: this.generateAPIHeader(header),
                         params: {...params},
@@ -87,7 +110,7 @@ class API extends _APIErrorCodes {
                 );
                 break;
             case 'get':
-                request = axios.get(`${this.WALLET_CORE_API}/${apiURL}`,
+                request = axios.get(`${URL.base}/${URL.path}`,
                     {
                         headers: this.generateAPIHeader(header),
                         params: {...params},
@@ -98,7 +121,7 @@ class API extends _APIErrorCodes {
         }
         return new Promise<{}>((resolve, reject) => {
             request.then((response) => {
-                if(!response || !response.data){
+                if (!response || !response.data) {
                     reject({
                         withError: true,
                         errorCode: 'API Connection Issue',

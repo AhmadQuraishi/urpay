@@ -353,6 +353,7 @@ class AuthenticationMapping {
     generateOTPRes(res: APIResponseStructureType): APIResponseType & { body: GenerateOTPResType } {
         const body = res.body;
         const header = res.header;
+        const httpHeader = res.http_header;
 
         const validate = this.validate(header);
 
@@ -368,7 +369,8 @@ class AuthenticationMapping {
             {
                 withError: false,
                 body: {
-                    OTPReference: body.otpReference
+                    OTPReference: body.otpReference,
+                    OTPToken: httpHeader.otpToken
                 }
             }
         )
@@ -391,6 +393,7 @@ class AuthenticationMapping {
     resendOTPRes(res: APIResponseStructureType): APIResponseType & { body: ResendOTPResType } {
         const body = res.body;
         const header = res.header;
+        const httpHeader= res.http_header;
 
         const validate = this.validate(header);
 
@@ -406,7 +409,8 @@ class AuthenticationMapping {
             {
                 withError: false,
                 body: {
-                    reference: body.otpReference
+                    reference: body.otpReference,
+                    OTPToken: httpHeader.otpToken
                 }
             }
         )

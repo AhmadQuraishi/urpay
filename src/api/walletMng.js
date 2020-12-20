@@ -1,6 +1,7 @@
 // @flow
 import WalletMngMapping from "./walletMng.mapping";
 import type {GetTerminalDisplayReqType, WalletManageReqType} from "./walletMng.types";
+import {Util} from "../util";
 
 
 class WalletManage extends WalletMngMapping {
@@ -19,7 +20,10 @@ class WalletManage extends WalletMngMapping {
         const msgRqHdr: * = {}
 
         try {
-            const response = await this.CallAPI('get', FUNCTION_URL, null, msgRqHdr);
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: Util.Constants.API_URL_TYPES.WALLET
+            }, null, msgRqHdr);
             return Promise.resolve(this.getWalletDtsRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -33,7 +37,10 @@ class WalletManage extends WalletMngMapping {
         const msgRqHdr: * = {}
 
         try {
-            const response = await this.CallAPI('get', FUNCTION_URL, null, msgRqHdr);
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: Util.Constants.API_URL_TYPES.WALLET
+            }, null, msgRqHdr, requestData);
             return Promise.resolve(this.getWalletDtsRes(response));
         } catch (e) {
             return Promise.reject(e);

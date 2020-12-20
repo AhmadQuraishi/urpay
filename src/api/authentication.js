@@ -11,11 +11,10 @@ import type {
     UpdateKYCReqType, ValidateOTPReqType
 } from "./authentication.types";
 import type {APIHeaderType} from "../util/types";
+import {Util} from "../util";
 
 
 class Authentication extends AuthenticationMapping {
-
-    CallAPI: any;
 
     constructor(validationFunction: any, callAPI: any): any {
         super(validationFunction);
@@ -23,13 +22,16 @@ class Authentication extends AuthenticationMapping {
     }
 
     async login(req: LoginReqType): any {
-        const FUNCTION_URL = 'login';
+        const FUNCTION_URL = 'v1/authentication/consumers/login';
 
         const requestData = this.loginMappingReq(req);
         const msgRqHdr: APIHeaderType = {otpToken: req.otpToken}
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: Util.Constants.API_URL_TYPES.AUTH
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.loginMappingRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -38,14 +40,16 @@ class Authentication extends AuthenticationMapping {
     }
 
     async consumerOnBoarding(req: ConsumerOnBoardingReqType): any {
-        const FUNCTION_URL = 'registration';
+        const FUNCTION_URL = 'v1/authentication/consumers/registration';
 
         const requestData = this.consumerOnBoardingReq(req);
         const msgRqHdr: APIHeaderType = {}
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
-            console.log('LOGGG: ', response);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: Util.Constants.API_URL_TYPES.CONSUMER
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.consumerOnBoardingRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -58,6 +62,7 @@ class Authentication extends AuthenticationMapping {
 
         const requestData = this.consumerPreLoginReq(req);
         const msgRqHdr: APIHeaderType = {}
+
         return Promise.resolve({
             withError: false,
             body: {
@@ -66,7 +71,10 @@ class Authentication extends AuthenticationMapping {
             }
         })
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: Util.Constants.API_URL_TYPES.CONSUMER
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.consumerPreLoginRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -74,7 +82,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async initiateAbsherConsumerVerification(req: InitiateAbsherConsumerVerificationReqType): any {
-        const FUNCTION_URL = `${req.consumerId}/id-verification/absher/initiate`;
+        const FUNCTION_URL = `v1/consumers/${req.consumerId}/id-verification/absher/initiate`;
 
         const requestData = {}
         const msgRqHdr: APIHeaderType = {}
@@ -88,7 +96,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async confirmAbsherConsumerVerification(req: ConfirmAbsherConsumerVerificationReqType): any {
-        const FUNCTION_URL = `${req.consumerId}/id-verification/absher/confirm`;
+        const FUNCTION_URL = `v1/consumers/${req.consumerId}/id-verification/absher/confirm`;
 
         const requestData = this.confirmAbsherConsumerVerificationReq(req);
         const msgRqHdr: APIHeaderType = {}
@@ -130,7 +138,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async executeYakeenConsumerVerification(req: ExecuteYakeenConsumerVerificationReqType): any {
-        const FUNCTION_URL = `${req.consumerId}/id-verification/yakeen`;
+        const FUNCTION_URL = `v1/consumers/${req.consumerId}/id-verification/yakeen`;
 
         const requestData = this.confirmARBConsumerVerificationReq(req);
         const msgRqHdr: APIHeaderType = {}
@@ -164,7 +172,10 @@ class Authentication extends AuthenticationMapping {
         const msgRqHdr: APIHeaderType = {}
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: Util.Constants.API_URL_TYPES.OTP
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.generateOTPRes(response));
         } catch (e) {
             console.log(JSON.stringify(e));
@@ -179,7 +190,10 @@ class Authentication extends AuthenticationMapping {
         const msgRqHdr: APIHeaderType = {}
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: Util.Constants.API_URL_TYPES.OTP
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.resendOTPRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -190,10 +204,13 @@ class Authentication extends AuthenticationMapping {
         const FUNCTION_URL = `v1/otp/verify`;
 
         const requestData = this.validateOTPReq(req);
-        const msgRqHdr: APIHeaderType = {}
+        const msgRqHdr: APIHeaderType = {otpToken: req.otpToken}
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: Util.Constants.API_URL_TYPES.OTP
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.validateOTPRes(response));
         } catch (e) {
             return Promise.reject(e);

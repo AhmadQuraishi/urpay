@@ -8,6 +8,7 @@ export type LoginProcessDataType = {
     poiNumber?: string,
     otp?: string,
     otpRef?: string,
+    otpToken?: string,
     passcode?: string,
     absherOTPEcho?: string,
     absherOTPRef?: string,

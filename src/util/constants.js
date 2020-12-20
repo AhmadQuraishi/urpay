@@ -145,6 +145,21 @@ class Constants {
         AR: 'ar'
     }
 
+    OTP_GENERATION_PURPOSE = {
+        CONSUMER_REGISTRATION: '001',
+        CONSUMER_LOGIN: '002',
+        CONSUMER_LOGIN_NEW_MOBILE: '003',
+        CONSUMER_RESET_PASSWORD: '005',
+        MERCHANT_ADMIN_LOGIN: '004',
+    }
+
+    API_URL_TYPES = {
+        CONSUMER: 'consumer',
+        OTP: 'otp',
+        AUTH: 'authentication',
+        WALLET: 'wallet',
+    }
+
     constructor(): * {
     }
 }

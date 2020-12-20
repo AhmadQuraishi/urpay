@@ -74,7 +74,7 @@ export const Login = (props: Props): any => {
         try {
             const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: mobile,
-                purpose: 'Testing'
+                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE
             });
 
 
@@ -89,7 +89,8 @@ export const Login = (props: Props): any => {
                 dispatch(SetLoginProcessDataAction({
                     mobile: mobile,
                     poiNumber: values.id,
-                    otpRef: response.body.OTPReference
+                    otpRef: response.body.OTPReference,
+                    otpToken: response.body.OTPToken
                 }))
                 props.navigation.push('Login_OTP');
             }

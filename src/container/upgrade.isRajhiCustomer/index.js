@@ -63,11 +63,11 @@ export const IsRajhiCustomer = (props: Props) => {
 
     }, []);
 
-    const closeNafathLink = async(success:boolean, data) => {
+    const closeNafathLink = async (success: boolean, data) => {
         console.log('data', data);
         if (success === true) {
             await API.API_Calls.TierManage(null, UserDetails.poiNumber, null, UserDetails.walletNumber, data)
-            const walletDts = await API.API_Calls.GetWalletDts(null, UserDetails.poiNumber, 'full');
+            const walletDts = await API.API_Calls.WalletManage.getWalletDts({walletId: UserDetails.walletNumber});
             dispatch(SetUserDetails(walletDts));
             props.navigation.navigate("KYC");
             setNafathLink(null);

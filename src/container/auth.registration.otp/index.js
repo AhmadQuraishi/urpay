@@ -9,6 +9,7 @@ import {Loader} from "../../components/Loader";
 import {SetToast} from "../../redux/redux.actions/setToast";
 import type {ReducerTypes} from "../../redux/redux.reducers";
 import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
+import {Util} from "../../util";
 
 
 type Props = {};
@@ -26,10 +27,11 @@ export const Registration_OTP = (props: Props) => {
                 setSubmitting(true);
                 //call OTP API
                 await API.API_Calls.Authentication.validateOTP({
-                    purpose: 'Testing',
+                    purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION,
                     mobileNumber: reduxState.LoginProcessStatues.mobile,
                     otp: OTP,
-                    otpRef: reduxState.LoginProcessStatues.otpRef
+                    otpRef: reduxState.LoginProcessStatues.otpRef,
+                    otpToken: reduxState.LoginProcessStatues.otpToken
                 })
                 setSubmitting(false);
                 resolve();

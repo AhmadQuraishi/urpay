@@ -49,14 +49,14 @@ export const ListView = (props: Props) => {
 
     const sectionHeader = React.useCallback(({section: {title}}) => {
         return (
-            <Text>{title}</Text>
+            <Text size={4} style={style.sectionHeaderText}>{title}</Text>
         );
     }, []);
 
-    if (props.isSectionList) {
+    if (props.isSectionList === true) {
         return (
             <SectionList
-                data={props.data}
+                sections={props.data}
                 renderSectionHeader={sectionHeader}
                 renderItem={props.renderComponent}
                 onEndReached={onLoadMore}
@@ -64,7 +64,7 @@ export const ListView = (props: Props) => {
                 RefreshControl={LoadingIndicator}
                 onRefresh={onRefresh}
                 refreshing={isRefreshing}
-                keyExtractor={item => item.id}
+                keyExtractor={(item, index) => (item.id + index)}
             />
         );
     } else {

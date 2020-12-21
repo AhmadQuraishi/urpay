@@ -145,7 +145,7 @@ export const ActionSheet = (props: Props) => {
 };
 
 ActionSheet.defaultProps = {
-    icon: 'MoreVertical',
+    icon: 'MoreMenuFilledVertical',
     iconWidth: 20,
     iconColor: AppStyles.base_color_1
 }

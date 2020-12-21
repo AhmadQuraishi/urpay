@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {AppStyles} from "../../App.style";
+import {AppStyles} from '../../App.style';
 
 const style = StyleSheet.create({
     container: {
@@ -8,14 +8,23 @@ const style = StyleSheet.create({
 
     item: {
         flexDirection: 'row',
+        alignItems: 'flex-start',
+        borderBottomColor: AppStyles.base_color_8,
+        borderBottomWidth: 1,
+        paddingBottom: 10,
+        marginBottom: 20,
+    },
+    rowStyle: {
+        flex:1,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        marginBottom: 5,
         alignItems: 'center',
-        marginBottom: 20
     },
     item_name: {
         flex: 1,
         flexDirection: 'column',
         marginLeft: 10,
-        paddingRight: 20,
     },
     item_image: {
         overflow: 'hidden',
@@ -23,26 +32,24 @@ const style = StyleSheet.create({
         height: 40,
         alignItems: 'center',
         justifyContent: 'center',
-        borderRadius: 20
+        borderRadius: 20,
     },
-    item_image_Icon: {
-
-    },
+    item_image_Icon: {},
     item_leftIconsContainer: {
         marginLeft: 'auto',
         flexDirection: 'row-reverse',
-        alignItems: 'center'
+        alignItems: 'center',
     },
     notFoundText: {
         alignSelf: 'center',
-        color: AppStyles.base_color_5
+        color: AppStyles.base_color_5,
     },
     actionButt: {
         width: 80,
         borderWidth: 1,
         borderColor: AppStyles.base_color_1,
-        marginRight: 5
-    }
+        marginRight: 5,
+    },
 });
 
-export default style
+export default style;

@@ -1,8 +1,8 @@
 // @flow
 
-import {ScrollView} from "react-native";
-import React from "react";
-import Keychain from "react-native-keychain";
+import {ScrollView} from 'react-native';
+import React from 'react';
+import Keychain from 'react-native-keychain';
 
 class Constants {
     PAYMENT_GW_PASS = 'I1cA#N89Y!cc#8q';
@@ -18,7 +18,7 @@ class Constants {
     NATIONAL_ID_TYPE = 'NAT';
     IQAMA_ID_TYPE = 'IQA';
 
-    TOPUP_TYPES = {CREDIT: 'Credit', DEBIT: 'Debit'}
+    TOPUP_TYPES = {CREDIT: 'Credit', DEBIT: 'Debit'};
 
     //used to show the right icon
     CREDIT_CARD_TYPES = {VISA: 'VISA', MASTER: 'MASTER', MADA: 'MADA'};
@@ -37,12 +37,12 @@ class Constants {
     CARD_NETWORK = {
         MADA: 'MADA',
         VISA: 'VISA',
-        MASTER: 'MASTER'
+        MASTER: 'MASTER',
     };
 
     FEES_CATEGORIES = {
         FIXED: 'FIXED',
-        PERCENTAGE: 'PERCENTAGE'
+        PERCENTAGE: 'PERCENTAGE',
     };
 
     WALLET_TYPES = {
@@ -55,20 +55,20 @@ class Constants {
         ACTIVE: 'A',
         DEACTIVATED: 'I',
         DELETED: 'D',
-    }
+    };
 
     BIO_AUTH_OPTIONS = {
         accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
-        authenticationPrompt: {title: "Scan QR Code"},
+        authenticationPrompt: {title: 'Scan QR Code'},
         accessible: Keychain.ACCESSIBLE.ALWAYS,
-        authenticationType: Keychain.AUTHENTICATION_TYPE.BIOMETRICS
-    }
+        authenticationType: Keychain.AUTHENTICATION_TYPE.BIOMETRICS,
+    };
 
 
     MADA_BIN = [
-        "588845", "440647", "440795", "446404", "457865", "968208",
-        "588846", "493428", "539931", "558848", "557606", "968210",
-        "636120", "417633", "468540", "468541", "468542", '468543',
+        '588845', '440647', '440795', '446404', '457865', '968208',
+        '588846', '493428', '539931', '558848', '557606', '968210',
+        '636120', '417633', '468540', '468541', '468542', '468543',
         '968201', '446393', '588847', '400861', '409201', '458456',
         '484783', '968205', '462220', '455708', '588848', '455036',
         '968203', '486094', '486095', '486096', '504300', '440533',
@@ -81,8 +81,8 @@ class Constants {
         '588982', '589005', '508160', '531095', '530906', '532013',
         '588851', '605141', '968204', '422817', '422818', '422819',
         '428331', '483010', '483011', '483012', '589206', '968207',
-        '419593', '439954', '407197', '407395', '520058', '530060'
-    ]
+        '419593', '439954', '407197', '407395', '520058', '530060',
+    ];
 
 
     INCOME_RANGE = [
@@ -99,7 +99,7 @@ class Constants {
         {value: 3, label: 'Government payments'},
         {value: 4, label: 'Inheritance'},
         {value: 5, label: 'Other'},
-    ]
+    ];
 
     JOB_CATEGORIES = [
         {value: 1, label: 'Advisor'},
@@ -109,19 +109,19 @@ class Constants {
         {value: 5, label: 'Attorney at law'},
         {value: 6, label: 'Accountant'},
         {value: 7, label: 'Administration'},
-    ]
+    ];
 
     ASYNC_STORAGE_KEYS = {
         SECURITY_TOKEN: 'securityToken',
         DEVICE_TOKEN: 'deviceToken',
-        IS_LOGGED_IN: "isLoggedIn",
+        IS_LOGGED_IN: 'isLoggedIn',
         CONSUMER_ID: 'consumerId',
         NAME: 'name',
         IMG: 'img',
         BIO: 'bio',
         IS_FIRST_TIME_OPEN: 'isFirstTimeOpen',
-        LANG: 'lang'
-    }
+        LANG: 'lang',
+    };
 
     APPLE_PAY_METHOD_DATA = [{
         supportedMethods: ['apple-pay'],
@@ -129,21 +129,21 @@ class Constants {
             merchantIdentifier: 'merchant.org.reactjs.native.RAJHI',
             supportedNetworks: ['visa', 'mastercard', 'mada'],
             countryCode: 'SA',
-            currencyCode: 'SAR'
-        }
+            currencyCode: 'SAR',
+        },
     }];
 
     TOP_UP_OPTION_IDS = {
         AL_RAJHI: 'al-rajhi',
         APPLE_PAY: 'apple-pay',
         DEBIT_CREDIT_CARD: 'debit-credit-card',
-        BANK_TRANSFER: 'bank-transfer'
-    }
+        BANK_TRANSFER: 'bank-transfer',
+    };
 
     LANGUAGES = {
         EN: 'en',
-        AR: 'ar'
-    }
+        AR: 'ar',
+    };
 
     OTP_GENERATION_PURPOSE = {
         CONSUMER_REGISTRATION: '001',
@@ -151,14 +151,21 @@ class Constants {
         CONSUMER_LOGIN_NEW_MOBILE: '003',
         CONSUMER_RESET_PASSWORD: '005',
         MERCHANT_ADMIN_LOGIN: '004',
-    }
+    };
 
     API_URL_TYPES = {
         CONSUMER: 'consumer',
         OTP: 'otp',
         AUTH: 'authentication',
         WALLET: 'wallet',
-    }
+    };
+
+    NOTIFICATION_METHODS = {
+        SMS: 'SMS',
+        EMAIL: 'EMAIL',
+        PUSH: 'PUSH',
+        INBOX: 'INBOX',
+    };
 
     constructor(): * {
     }

@@ -3,6 +3,7 @@ import * as React from 'react';
 import {View, FlatList, SafeAreaView, ActivityIndicator, SectionList} from 'react-native';
 import style from './style';
 import Text from '../../components/Text';
+import {EmptyView} from './emptyView';
 
 type Props = {
     data: any,
@@ -76,6 +77,7 @@ export const ListView = (props: Props) => {
                 ListFooterComponentStyle={LoadingMore}
                 RefreshControl={LoadingIndicator}
                 onRefresh={onRefresh}
+                ListEmptyComponent={EmptyView}
                 refreshing={isRefreshing}
                 keyExtractor={item => item.id}
             />

@@ -189,4 +189,7 @@ export const en = {
     requests: {
         requests: 'Requests',
     },
+    notifications: {
+        notifications: 'Notifications',
+    },
 };

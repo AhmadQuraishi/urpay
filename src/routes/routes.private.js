@@ -20,6 +20,7 @@ import {Beneficiaries_SendMoney} from '../container/sendMoney.beneficiaries.crea
 import {Util} from '../util';
 import {RequestMoney} from '../container/requests.requestMoney';
 import {Requests_RequestList} from '../container/requests.requestsList';
+import {Notifications} from '../container/notifications';
 
 
 const Tabs = createBottomTabNavigator();
@@ -38,6 +39,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'TopupCardManage'} component={Topup_CardManagement}/>
             <StackNavigation.Screen name={'TopupSuccess'} component={Topup_Success}/>
             <StackNavigation.Screen name={'ProfileKYC'} component={Profile_KYC}/>
+            <StackNavigation.Screen name={'Notification'} component={Notifications}/>
         </StackNavigation.Navigator>
     );
 };

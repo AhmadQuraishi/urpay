@@ -4,23 +4,24 @@ import axios from 'axios';
 import {Platform} from 'react-native';
 import uuid from 'react-native-uuid';
 import {getUniqueId, getDeviceName} from 'react-native-device-info';
-import Authentication from "./authentication";
-import Payments from "./payments";
-import _APIErrorCodes from "./_APIErrorCodes";
-import type {IndexInterface} from "./index.types";
-import type {APIHeaderType, APIResponseHeaderType} from "../util/types";
-import ConsumerMng from "./consumerMng";
-import Transfers from "./transfers";
-import WalletManage from "./walletMng";
-import {Util} from "../util";
+import Authentication from './authentication';
+import Payments from './payments';
+import _APIErrorCodes from './_APIErrorCodes';
+import type {IndexInterface} from './index.types';
+import type {APIHeaderType, APIResponseHeaderType} from '../util/types';
+import ConsumerMng from './consumerMng';
+import Transfers from './transfers';
+import WalletManage from './walletMng';
+import Notification from './notifications';
+import {Util} from '../util';
 
 
 class API extends _APIErrorCodes {
     WALLET_CORE_API = 'http://192.168.8.102:8080';
     WALLET_OTP_API = 'http://192.168.8.102:8080';
-    WALLET_CONSUMER_API = 'http://192.168.8.102:8080'
-    WALLET_AUTH_API = 'http://192.168.8.102:8080'
-    WALLET_WALLET_API = 'http://192.168.8.102:8080'
+    WALLET_CONSUMER_API = 'http://192.168.8.102:8080';
+    WALLET_AUTH_API = 'http://192.168.8.102:8080';
+    WALLET_WALLET_API = 'http://192.168.8.102:8080';
 
     /**
      * Used to generate API header
@@ -29,23 +30,23 @@ class API extends _APIErrorCodes {
      */
     generateAPIHeader(data: APIHeaderType) {
         return ({
-            "X-Content-Type": "application/json;charset=UTF-8",
-            "X-Request-Id": uuid.v1(),
-            "X-Session-Id": "123456",
-            "X-Device-Token": data.deviceToken || "432",
-            "X-Device-id": getUniqueId(),
-            "X-Device-Name": deviceName,//take it from global. set in App.js
-            "X-Session-Language": data.lang || "EN",
-            "X-Device-Platform": Platform.OS.toUpperCase() || "",
-            "X-App-Version": data.appVersion || "456",
-            "X-Latitude": data.lat || "45",
-            "X-Longitude": data.long || "456",
-            "X-Client-Id": "1278490422",
-            "X-Client-Secret ": '64',
-            "X-Security-Token ": data.jwt || "456",
-            "X-OTP-Token": data.otpToken,
-            "X-Principle-Id": '5656',
-            "X-Principle-Type": '45'
+            'X-Content-Type': 'application/json;charset=UTF-8',
+            'X-Request-Id': uuid.v1(),
+            'X-Session-Id': '123456',
+            'X-Device-Token': data.deviceToken || '432',
+            'X-Device-id': getUniqueId(),
+            'X-Device-Name': deviceName,//take it from global. set in App.js
+            'X-Session-Language': data.lang || 'EN',
+            'X-Device-Platform': Platform.OS.toUpperCase() || '',
+            'X-App-Version': data.appVersion || '456',
+            'X-Latitude': data.lat || '45',
+            'X-Longitude': data.long || '456',
+            'X-Client-Id': '1278490422',
+            'X-Client-Secret ': '64',
+            'X-Security-Token ': data.jwt || '456',
+            'X-OTP-Token': data.otpToken,
+            'X-Principle-Id': '101',
+            'X-Principle-Type': '45',
         });
     };
 
@@ -61,10 +62,10 @@ class API extends _APIErrorCodes {
                 forceUpdate: header['X-App-Enforce-Update'.toLowerCase()] === 'Y',
                 otpToken: header['X-OTP-Token'.toLowerCase()],
                 securityToken: header['X-Security-Token'.toLowerCase()],
-                sessionId: header['X-Session-Id'.toLowerCase()]
-            })
+                sessionId: header['X-Session-Id'.toLowerCase()],
+            });
         } else {
-            return ({})
+            return ({});
         }
     }
 
@@ -74,7 +75,7 @@ class API extends _APIErrorCodes {
 
         const URL = (() => {
             if (!apiURL.type) {
-                return {base:this.WALLET_CONSUMER_API,path:apiURL};
+                return {base: this.WALLET_CONSUMER_API, path: apiURL};
             }
             switch (apiURL.type) {
                 case Util.Constants.API_URL_TYPES.CONSUMER:
@@ -88,7 +89,7 @@ class API extends _APIErrorCodes {
                 default:
                     return this.WALLET_CONSUMER_API;
             }
-        })()
+        })();
         console.log('URLSSS: ', URL);
         switch (type) {
             case 'post':
@@ -96,8 +97,8 @@ class API extends _APIErrorCodes {
                     {
                         headers: this.generateAPIHeader(header),
                         params: {...params},
-                        ...config
-                    }
+                        ...config,
+                    },
                 );
                 break;
             case 'put':
@@ -105,8 +106,8 @@ class API extends _APIErrorCodes {
                     {
                         headers: this.generateAPIHeader(header),
                         params: {...params},
-                        ...config
-                    }
+                        ...config,
+                    },
                 );
                 break;
             case 'get':
@@ -114,8 +115,8 @@ class API extends _APIErrorCodes {
                     {
                         headers: this.generateAPIHeader(header),
                         params: {...params},
-                        ...config
-                    }
+                        ...config,
+                    },
                 );
                 break;
         }
@@ -125,7 +126,7 @@ class API extends _APIErrorCodes {
                     reject({
                         withError: true,
                         errorCode: 'API Connection Issue',
-                    })
+                    });
                     return;
                 }
                 response.data.http_header = this.getValuesFromHeader(response.headers);
@@ -143,8 +144,9 @@ class API extends _APIErrorCodes {
         Payments: new Payments(this.validateResponse, this.callAPI.bind(this)),
         Transfers: new Transfers(this.validateResponse, this.callAPI.bind(this)),
         WalletManage: new WalletManage(this.validateResponse, this.callAPI.bind(this)),
-    }
+        Notifications: new Notification(this.validateResponse, this.callAPI.bind(this)),
+    };
 }
 
 const AP: IndexInterface = new API();
-module.exports = AP
+module.exports = AP;

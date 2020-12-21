@@ -133,7 +133,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         const {t, type} = this.props;
         return (
             <View style={style.mainContainer}>
-                <AppHeader headerText={type === 'sendMoney' ? t('sendMoney.sendMoney') : t('sendMoney.requests.requestsList.requestMoney')}
+                <AppHeader headerText={type === 'sendMoney' ? t('sendMoney.sendMoney') : t('sendMoney.requestMoney')}
                            statusBarColor={AppStyles.primary_color_2}
                            leftIcon={{icon: 'Back', action: this.close}}
                     // rightIcon={[{icon: 'Filter', action: this.showFilterToggle}]}

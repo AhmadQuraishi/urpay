@@ -1,8 +1,10 @@
 //@flow
 import _ from 'lodash';
 import moment from 'moment';
-import type {NotificationRetainedReqType, NotificationRetainedResType} from './notification.types';
-import type {APIResponseStructureType} from '../util/types';
+import type {NotificationRetainedReqType, NotificationRetainedResType} from './notifications.types';
+import type {APIResponseStructureType, APIResponseType} from '../util/types';
+import type {InitiateCardTopUpResType} from './payments.types';
+import {Util} from '../util';
 
 class NotificationMapping {
     validate: (res: APIResponseStructureType)=>any;
@@ -19,24 +21,58 @@ class NotificationMapping {
         });
     }
 
-    notificationRetainedRes(res: NotificationRetainedResType): any {
+    notificationRetainedRes(res: any): { body: NotificationRetainedResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
 
-        const retainedMessagesList = (_.groupBy(res.retainedMessagesList, function (o) {
-
-            return moment(o.receivedDate).format('l');
+        const list = body.retainedMessagesList.map(item => ({
+            messageId: item.messageId,
+            notificationMethod: item.notificationMethod,
+            messageHeader: item.messageHeader,
+            messageBody: item.messageBody,
+            parametersList: item.parametersList.map(x => ({
+                parameterCode: x.parameterCode,
+                parameterValue: x.parameterValue,
+            })),
+            readMessageFlg: item.readMessageFlg,
+            deletedMessageFlg: item.deletedMessageFlg,
+            receivedDate: moment(item.receivedDate),
+            timeFormat: moment().diff(item.receivedDate, 'days') > 0 ? moment(item.receivedDate).format('HH:mm A') : moment(item.receivedDate).fromNow(),
+            eventCode: item.eventCode,
         }));
 
-        const myArray = Object.keys(retainedMessagesList).sort((a, b) => a.valueOf() - b.valueOf());
-
+        //group list by date only
+        const retainedMessagesList = (_.groupBy(list, function (o) {
+            return o.receivedDate.format('l');
+        }));
+        //sort list by date
+        const myArray = Object.keys(retainedMessagesList).sort((a, b) => {
+            const newA = moment(a);
+            const newB = moment(b);
+            return (newB.unix() - newA.unix());
+        });
+        //format date and return it as title
         const finalNotification = myArray.map((element) => {
-            return ({title: element, data: retainedMessagesList[element]});
+            const formattedDate = Util.Functions.FormatDateRelativeToToday(element);
+            return ({title: formattedDate, data: retainedMessagesList[element]});
         });
 
         return (
             {
                 withError: false,
                 body: {
-                    transactionsCount: body.transactionsCount,
+                    transactionsCountDetails: {
+                        recordsCount: body.recordsPagination.matchedRecords,
+                        returnedRecords: body.recordsPagination.returnedRecords,
+                    },
                     retainedMessagesList: finalNotification,
                 },
             }

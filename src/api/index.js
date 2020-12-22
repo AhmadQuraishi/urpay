@@ -22,6 +22,7 @@ class API extends _APIErrorCodes {
     WALLET_CONSUMER_API = 'http://192.168.8.102:8080';
     WALLET_AUTH_API = 'http://192.168.8.102:8080';
     WALLET_WALLET_API = 'http://192.168.8.102:8080';
+    WALLET_NOTIFICATIONS_API = 'http://192.168.8.102:8080';
 
     /**
      * Used to generate API header
@@ -86,6 +87,8 @@ class API extends _APIErrorCodes {
                     return {base: this.WALLET_AUTH_API, path: apiURL.url};
                 case Util.Constants.API_URL_TYPES.WALLET:
                     return {base: this.WALLET_WALLET_API, path: apiURL.url};
+                case Util.Constants.API_URL_TYPES.NOTIFICATIONS:
+                    return {base: this.WALLET_NOTIFICATIONS_API, path: apiURL.url};
                 default:
                     return this.WALLET_CONSUMER_API;
             }

@@ -1,8 +1,8 @@
 //@flow
-import type {APIHeaderType, APIResponseType} from "../util/types";
-import NotificationMapping from "./notifications.mapping";
-import type {NotificationRetainedReqType} from "./notifications.types";
-
+import type {APIHeaderType, APIResponseType} from '../util/types';
+import NotificationMapping from './notifications.mapping';
+import type {NotificationRetainedReqType} from './notifications.types';
+import {Util} from '../util';
 
 
 class Notification extends NotificationMapping {
@@ -14,20 +14,21 @@ class Notification extends NotificationMapping {
         this.CallAPI = callAPI;
     }
 
-    async notificationRetained(req: NotificationRetainedReqType) : any {
-        const FUNCTION_URL = `v1/wallets/notification/top-up/confirm`;
-        console.log("we start now ")
+    async notificationRetained(req: NotificationRetainedReqType): any {
+        const FUNCTION_URL = `v1/notifications/retained-messages`;
         const requestData = this.notificationRetainedReq(req);
-        const msgRqHdr: APIHeaderType = {}
+        const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('get', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: Util.Constants.API_URL_TYPES.NOTIFICATIONS,
+            }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.notificationRetainedRes(response));
-        }
-        catch (e) {
+        } catch (e) {
             return Promise.reject(e);
         }
     }
 }
 
-export default Notification
+export default Notification;

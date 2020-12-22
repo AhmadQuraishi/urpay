@@ -158,6 +158,7 @@ class Constants {
         OTP: 'otp',
         AUTH: 'authentication',
         WALLET: 'wallet',
+        NOTIFICATIONS: 'notifications',
     };
 
     NOTIFICATION_METHODS = {

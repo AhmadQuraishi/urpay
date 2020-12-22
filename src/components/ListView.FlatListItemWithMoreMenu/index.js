@@ -15,6 +15,7 @@ type Props = {
     leftIcon: string,//this will be based on imgType
     title: string,
     subTitle: string,
+    sideText?: string,
     menuOptions: Array<{ label: string | (rowIndex: number)=>string, action: (rowIndex: number)=>void }>,
     actions: Array<{ label: string | (rowIndex: number)=>string, action: (rowIndex: number)=>void, type: 'primary' | 'secondary' | 'tertiary' | 'quaternary' }>
 };
@@ -38,34 +39,49 @@ export const ListView_FlatListItemWithMoreMenu = (props: Props) => {
                 }
             </View>
             <View style={style.item_name}>
-                <Text size={5} numberOfLines={1} weight={'regular'} style={{color: AppStyles.base_color_1, marginBottom:5}}>
+                <Text size={5} numberOfLines={1} weight={'regular'}
+                      style={{color: AppStyles.base_color_1, marginBottom: 5}}>
                     {props.title}
                 </Text>
                 {
                     props.subTitle ?
-                        <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5, marginBottom:10}}>
+                        <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5, marginBottom: 10}}>
                             {props.subTitle}
                         </Text>
                         : null
                 }
-                {
-                    props.actions?.length > 0 &&
-                    <View style={{marginTop: 5, flexDirection: 'row'}}>
-                        {
-                            props.actions.map((action, index) => {
-                                return (
-                                    <Button label={action.label}
-                                            style={{height: 30, maxWidth: '40%', marginLeft: index !== 0 ? 5 : 0}}
-                                            action={action.action} type={action.type || 'primary'}/>
-                                );
-                            })
-                        }
-                    </View>
-                }
+                <View style={{flexDirection: 'row'}}>
+                    {
+                        props.actions?.length > 0 &&
+                        <View style={{marginTop: 5, flexDirection: 'row'}}>
+                            {
+                                props.actions.map((action, index) => {
+                                    return (
+                                        <Button label={action.label}
+                                                style={{height: 30, maxWidth: '40%', marginLeft: index !== 0 ? 5 : 0}}
+                                                action={action.action} type={action.type || 'primary'}/>
+                                    );
+                                })
+                            }
+                        </View>
+                    }
+                    {
+                        props.sideText ?
+                            <View style={{marginLeft: 'auto'}}>
+                                <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
+                                    {props.sideText}
+                                </Text>
+                            </View>
+                            : null
+                    }
+                </View>
             </View>
-            <View>
-                <ActionSheet type={'native'} actions={props.menuOptions}/>
-            </View>
+            {
+                props.menuOptions?.length > 0 &&
+                <View>
+                    <ActionSheet type={'native'} actions={props.menuOptions}/>
+                </View>
+            }
         </View>
     );
 };

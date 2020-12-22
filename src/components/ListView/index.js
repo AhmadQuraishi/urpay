@@ -33,19 +33,24 @@ export const ListView = (props: Props) => {
      * @returns {Promise<void>}
      */
     const onLoadMore = React.useCallback(async () => {
+        if (isLoadingMore === true) {
+            return;
+        }
         setIsLoadingMore(true);
         await props.onLoadMore();
         setIsLoadingMore(false);
-    }, []);
+    }, [isLoadingMore]);
 
     const LoadingIndicator = React.useCallback(() => {
         return (<ActivityIndicator/>);
     }, []);
 
     const LoadingMore = React.useCallback(() => {
-        if (isLoadingMore === true) {
-            return <ActivityIndicator/>;
-        }
+        return (
+            <View style={{paddingBottom: 100}}>
+                {isLoadingMore && <ActivityIndicator/>}
+            </View>
+        );
     }, [isLoadingMore]);
 
     const sectionHeader = React.useCallback(({section: {title}}) => {
@@ -54,18 +59,24 @@ export const ListView = (props: Props) => {
         );
     }, []);
 
+    if (props.data === null) {
+        return (<ActivityIndicator/>);
+    }
+
     if (props.isSectionList === true) {
         return (
             <SectionList
                 sections={props.data}
                 renderSectionHeader={sectionHeader}
+                stickySectionHeadersEnabled={false}
                 renderItem={props.renderComponent}
                 onEndReached={onLoadMore}
-                ListFooterComponentStyle={LoadingMore}
+                onEndReachedThreshold={0.1}
+                ListFooterComponent={LoadingMore}
                 RefreshControl={LoadingIndicator}
                 onRefresh={onRefresh}
                 refreshing={isRefreshing}
-                keyExtractor={(item, index) => (item.id + index)}
+                keyExtractor={(item, index) => (index)}
             />
         );
     } else {
@@ -74,14 +85,14 @@ export const ListView = (props: Props) => {
                 data={props.data}
                 renderItem={props.renderComponent}
                 onEndReached={onLoadMore}
-                ListFooterComponentStyle={LoadingMore}
+                onEndReachedThreshold={0.1}
+                ListFooterComponent={LoadingMore}
                 RefreshControl={LoadingIndicator}
                 onRefresh={onRefresh}
                 ListEmptyComponent={EmptyView}
                 refreshing={isRefreshing}
                 keyExtractor={item => item.id}
             />
-
         );
     }
 

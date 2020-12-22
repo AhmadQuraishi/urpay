@@ -1,5 +1,5 @@
 // @flow
-import type {APIResponseType, WalletTypes} from "../util/types";
+import type {APIResponseType, WalletTypes} from '../util/types';
 
 export interface ConsumerMngInterface {
     getConsumerDetails(req: GetConsumerDetailsReqType): Promise<{ body: GetConsumerDetailsResType } & APIResponseType>,
@@ -29,7 +29,7 @@ export type GetConsumerDetailsResType = {
     showName: boolean,
     status: string,
     profilePic: string,
-    wallets: Array<{ id: number, tierId: number, type: WalletTypes, walletNum: string }>,
+    wallets: { id: number, tierId: number, type: WalletTypes, walletNum: string }[],
 }
 
 export type GetConsumerProfileDisplayDetailsReqType = {

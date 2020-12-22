@@ -1,7 +1,7 @@
 // @flow
 
-import type {APIResponseType} from "../util/types";
-import type {GetConsumerDetailsResType} from "./consumerMng.types";
+import type {APIResponseType} from '../util/types';
+import type {GetConsumerDetailsResType} from './consumerMng.types';
 
 export interface TransfersInterface {
     walletToWalletValidation(req: WalletToWalletValidationReqType): Promise<{ body: WalletToWalletValidationResType } & APIResponseType>,
@@ -26,13 +26,13 @@ export type WalletToWalletValidationReqType = {
     targetWalletNum: string,
 }
 
-export type WalletToWalletValidationResType = Array<{
+export type WalletToWalletValidationResType = {
     feeCategory: string,
     feeAmt: { value: number, currency: string },
     percentage?: number,
     paymentType: string,
     vatAmt: { value: number, currency: string }
-}>
+}[]
 
 
 export type WalletToWalletExecutionReqType = {
@@ -60,13 +60,13 @@ export type WalletToMerchantValidationReqType = {
     targetTerminalId: number,
 }
 
-export type WalletToMerchantValidationResType = Array<{
+export type WalletToMerchantValidationResType = {
     feeCategory: string,
     feeAmt: { value: number, currency: string },
     percentage?: number,
     paymentType: string,
     vatAmt: { value: number, currency: string }
-}>
+}[]
 
 
 export type WalletToMerchantExecutionReqType = {
@@ -94,13 +94,13 @@ export type WalletToMobileValidationReqType = {
     targetMobileNum: number,
 }
 
-export type WalletToMobileValidationResType = Array<{
+export type WalletToMobileValidationResType = {
     feeCategory: string,
     feeAmt: { value: number, currency: string },
     percentage?: number,
     paymentType: string,
     vatAmt: { value: number, currency: string }
-}>
+}[]
 
 
 export type WalletToMobileExecutionReqType = {

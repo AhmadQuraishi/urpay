@@ -6,16 +6,57 @@ export interface NotificationInterface {
 }
 
 export type NotificationRetainedReqType = {
-    notificationMethod: "SMS" | "EMAIL",
+    notificationMethod: string,
     offset: number,
     limit: number
 }
 
 export type NotificationRetainedResType = {
-    recordsPagination: {
-        matchedRecords: number,
+    transactionsCountDetails: {
+        recordsCount: number,
         returnedRecords: number
     },
-    retainedMessagesList: any
+    retainedMessagesList: {
+        messageId: string,
+        notificationMethod: string,
+        messageHeader: string,
+        messageBody: string,
+        parametersList: { parameterCode: string, parameterValue: string }[],
+        readMessageFlg: boolean,
+        deletedMessageFlg: boolean,
+        receivedDate: string,
+        timeFormat: string,
+        eventCode: string,
+    }[]
+
+}
+
+
+export type NotificationManageReqType = {
+    functionId: 0001,
+    messageId: 123456,
+    messageReadFlag: N,
+    messageDeletedFlag: N,
+    messageSnoozedFlag: N,
+    userAction: userAction,
+    notificationMethod: FinTech
+}
+
+export type NotificationManageResType = {
+    transactionsCountDetails: {
+        recordsCount: number,
+        returnedRecords: number
+    },
+    retainedMessagesList: {
+        messageId: string,
+        notificationMethod: string,
+        messageHeader: string,
+        messageBody: string,
+        parametersList: { parameterCode: string, parameterValue: string }[],
+        readMessageFlg: boolean,
+        deletedMessageFlg: boolean,
+        receivedDate: string,
+        eventCode: string,
+    }[]
 
 }

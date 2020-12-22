@@ -1,7 +1,7 @@
 // @flow
 
 
-import type {APIResponseType, WalletTypes} from "../util/types";
+import type {APIResponseType, WalletTypes} from '../util/types';
 
 
 //======================== Class Interface ==============================
@@ -48,7 +48,7 @@ export type LoginResType = {
     consumerName: string,
     consumerStatus: string,
     mobileNumber: string,
-    wallets: Array<{ id: string, type: WalletTypes, tier: string }>,
+    wallets: { id: string, type: WalletTypes, tier: string }[],
     kycStatus: string,
     kycDate: string,
     idValidationStatus: string,
@@ -59,7 +59,7 @@ export type LoginResType = {
 
 export type GenerateOTPReqType = {
     mobileNumber: string,
-    params?: Array<string>,
+    params?: string[],
     purpose?: string,
 }
 
@@ -71,7 +71,7 @@ export type GenerateOTPResType = {
 export type ResendOTPReqType = {
     mobileNumber: string,
     otpRef: string,
-    params: Array<string>,
+    params: string[],
     purpose: string,
 }
 
@@ -86,7 +86,7 @@ export type ValidateOTPReqType = {
     otp: number,
     otpRef: number,
     otpToken: string,
-    params?: Array<string>,
+    params?: string[],
     purpose: string,
 }
 

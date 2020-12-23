@@ -18,12 +18,13 @@ import {Util} from '../util';
 
 
 class API extends _APIErrorCodes {
-    WALLET_CORE_API = 'http://192.168.8.102:8080';
-    WALLET_OTP_API = 'http://192.168.8.102:8080';
-    WALLET_CONSUMER_API = 'http://192.168.8.102:8080';
-    WALLET_AUTH_API = 'http://192.168.8.102:8080';
-    WALLET_WALLET_API = 'http://192.168.8.102:8080';
-    WALLET_NOTIFICATIONS_API = 'http://192.168.8.102:8080';
+    WALLET_CORE_API = 'https://alrajhipay.ejada.com:8080';
+    WALLET_OTP_API = 'https://alrajhipay.ejada.com:14307';
+    WALLET_CONSUMER_API = 'https://alrajhipay.ejada.com:14306';
+    WALLET_AUTH_API = 'https://alrajhipay.ejada.com:14300';
+    WALLET_WALLET_API = 'https://alrajhipay.ejada.com:14305';
+    WALLET_NOTIFICATIONS_API = 'https://alrajhipay.ejada.com:8080';
+    WALLET_TRANSFERS_API = 'https://alrajhipay.ejada.com:1435';
 
 
     CONSTANTS = Constants;
@@ -83,16 +84,18 @@ class API extends _APIErrorCodes {
                 return {base: this.WALLET_CONSUMER_API, path: apiURL};
             }
             switch (apiURL.type) {
-                case Util.Constants.API_URL_TYPES.CONSUMER:
+                case Constants.API_URL_TYPES.CONSUMER:
                     return {base: this.WALLET_CONSUMER_API, path: apiURL.url};
-                case Util.Constants.API_URL_TYPES.OTP:
+                case Constants.API_URL_TYPES.OTP:
                     return {base: this.WALLET_OTP_API, path: apiURL.url};
-                case Util.Constants.API_URL_TYPES.AUTH:
+                case Constants.API_URL_TYPES.AUTH:
                     return {base: this.WALLET_AUTH_API, path: apiURL.url};
-                case Util.Constants.API_URL_TYPES.WALLET:
+                case Constants.API_URL_TYPES.WALLET:
                     return {base: this.WALLET_WALLET_API, path: apiURL.url};
-                case Util.Constants.API_URL_TYPES.NOTIFICATIONS:
+                case Constants.API_URL_TYPES.NOTIFICATIONS:
                     return {base: this.WALLET_NOTIFICATIONS_API, path: apiURL.url};
+                case Constants.API_URL_TYPES.TRANSFERS:
+                    return {base: this.WALLET_TRANSFERS_API, path: apiURL.url};
                 default:
                     return this.WALLET_CONSUMER_API;
             }
@@ -146,12 +149,12 @@ class API extends _APIErrorCodes {
 
 
     API_Calls = {
-        Authentication: new Authentication(this.validateResponse, this.callAPI.bind(this)),
-        ConsumerMng: new ConsumerMng(this.validateResponse, this.callAPI.bind(this)),
-        Payments: new Payments(this.validateResponse, this.callAPI.bind(this)),
-        Transfers: new Transfers(this.validateResponse, this.callAPI.bind(this)),
-        WalletManage: new WalletManage(this.validateResponse, this.callAPI.bind(this)),
-        Notifications: new Notification(this.validateResponse, this.callAPI.bind(this)),
+        Authentication: new Authentication(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
+        ConsumerMng: new ConsumerMng(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
+        Payments: new Payments(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
+        Transfers: new Transfers(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
+        WalletManage: new WalletManage(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
+        Notifications: new Notification(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
     };
 }
 

@@ -8,9 +8,10 @@ class WalletManage extends WalletMngMapping {
 
     validate: (req: Object)=>*;
 
-    constructor(validationFunction, callAPI) {
+    constructor(validationFunction: any, callAPI: any, Constants): any {
         super(validationFunction);
         this.CallAPI = callAPI;
+        this.CONSTANTS = Constants;
     }
 
     async getWalletDts(req: WalletManageReqType): Promise<*> {

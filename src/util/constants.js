@@ -158,13 +158,6 @@ class Constants {
         MERCHANT_ADMIN_LOGIN: '004',
     };
 
-    API_URL_TYPES = {
-        CONSUMER: 'consumer',
-        OTP: 'otp',
-        AUTH: 'authentication',
-        WALLET: 'wallet',
-        NOTIFICATIONS: 'notifications',
-    };
 
     NOTIFICATION_METHODS = {
         SMS: 'SMS',

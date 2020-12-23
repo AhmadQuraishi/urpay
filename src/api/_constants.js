@@ -8,6 +8,15 @@ class Constants {
         CLEAR_ALL_USER_NOTIFICATIONS: '0002',
         CLEAR_ALL_DEVICES_NOTIFICATIONS: '0003',
     };
+
+    API_URL_TYPES = {
+        CONSUMER: 'consumer',
+        OTP: 'otp',
+        AUTH: 'authentication',
+        WALLET: 'wallet',
+        NOTIFICATIONS: 'notifications',
+        TRANSFERS: 'transfers',
+    };
 }
 
 module.exports = new Constants();

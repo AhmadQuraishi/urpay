@@ -5,5 +5,14 @@ export interface APIConstantsInterface {
         CLEAR_SPECIFIC_NOTIFICATION: string,
         CLEAR_ALL_USER_NOTIFICATIONS: string,
         CLEAR_ALL_DEVICES_NOTIFICATIONS: string
+    };
+
+    API_URL_TYPES: {
+        CONSUMER: string,
+        OTP: string,
+        AUTH: string,
+        WALLET: string,
+        NOTIFICATIONS: string,
+        TRANSFERS: string,
     }
 }

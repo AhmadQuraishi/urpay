@@ -28,7 +28,7 @@ class TransfersMapping {
                 currency: req.currency
             },
             consumerId: req.consumerId,
-            paymentType: req.paymentType,
+            transactionRequestType: req.paymentType,
             sourceWalletNumber: req.sourceWalletNum,
             targetWalletNumber: req.targetWalletNum
         })
@@ -70,9 +70,9 @@ class TransfersMapping {
                 value: req.amt,
                 currency: req.currency
             },
-            paymentDescription: req.paymentDescription,
-            paymentPurpose: req.paymentPurposeCode,
-            paymentType: req.paymentType,
+            transactionDescription: req.paymentDescription,
+            transactionPurpose: req.paymentPurposeCode,
+            transactionRequestType: req.paymentType,
             sourceWalletNumber: req.sourceWalletNum,
             targetWalletNumber: req.targetWalletNum
         })
@@ -97,7 +97,7 @@ class TransfersMapping {
                 withError: false,
                 body: {
                     newBalance: {currency: body.newBalance.currency, value: body.newBalance.value},
-                    transactionId: body.transactionId
+                    transactionId: body.transactionReferenceId
                 }
             }
         )
@@ -111,7 +111,7 @@ class TransfersMapping {
                 currency: req.currency
             },
             consumerId: req.consumerId,
-            paymentType: req.paymentType,
+            transactionRequestType: req.paymentType,
             sourceWalletNumber: req.sourceWalletNum,
             targetTerminalId: req.targetTerminalId
         })
@@ -154,9 +154,9 @@ class TransfersMapping {
                 value: req.amt,
                 currency: req.currency
             },
-            paymentDescription: req.paymentDescription,
-            paymentPurpose: req.paymentPurposeCode,
-            paymentType: req.paymentType,
+            transactionDescription: req.paymentDescription,
+            transactionPurpose: req.paymentPurposeCode,
+            transactionRequestType: req.paymentType,
             sourceWalletNumber: req.sourceWalletNum,
             targetTerminalId: req.targetTerminalId
         })
@@ -181,7 +181,7 @@ class TransfersMapping {
                 withError: false,
                 body: {
                     newBalance: {currency: body.newBalance.currency, value: body.newBalance.value},
-                    transactionId: body.transactionId
+                    transactionId: body.transactionReferenceId
                 }
             }
         )
@@ -237,9 +237,9 @@ class TransfersMapping {
                 value: req.amt,
                 currency: req.currency
             },
-            paymentDescription: req.paymentDescription,
-            paymentPurpose: req.paymentPurposeCode,
-            paymentType: req.paymentType,
+            transactionDescription: req.paymentDescription,
+            transactionPurpose: req.paymentPurposeCode,
+            transactionRequestType: req.paymentType,
             sourceWalletNumber: req.sourceWalletNum,
             targetMobileNumber: req.targetMobileNum
         })
@@ -264,7 +264,7 @@ class TransfersMapping {
                 withError: false,
                 body: {
                     newBalance: {currency: body.newBalance.currency, value: body.newBalance.value},
-                    transactionId: body.transactionId
+                    transactionId: body.transactionReferenceId
                 }
             }
         )

@@ -4,7 +4,7 @@ import moment from 'moment';
 import type {
     NotificationManageReqType, NotificationManageResType,
     NotificationRetainedReqType,
-    NotificationRetainedResType,
+    NotificationRetainedResType, NotificationTokenManageReqType,
 } from './notifications.types';
 import type {APIResponseStructureType, APIResponseType} from '../util/types';
 import type {InitiateCardTopUpResType} from './payments.types';
@@ -116,6 +116,64 @@ class NotificationMapping {
             }
         );
     }
+
+    notificationTokenManageReq(req: NotificationTokenManageReqType): any {
+        return ({
+            userId: req.userId,
+            pushNotificationToken: req.pushNotificationToken,
+        });
+    }
+
+    notificationTokenManageRes(res): any {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+
+        return (
+            {
+                withError: false,
+                body: {},
+            }
+        );
+    }
+
+    notificationTokenUpdateReq(req: NotificationTokenManageReqType): any {
+        return ({
+            userId: req.userId,
+            pushNotificationToken: req.pushNotificationToken,
+        });
+    }
+
+    notificationTokenUpdateRes(res): any {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+
+        return (
+            {
+                withError: false,
+                body: {},
+            }
+        );
+    }
+
 }
+
 
 export default NotificationMapping;

@@ -83,15 +83,6 @@ export const Notifications = (props: Props) => {
         });
     }, []);
 
-    const menuActions = React.useCallback((actionId: string, rowIndex: number) => {
-        console.log(actionId, rowIndex);
-    }, []);
-
-    const rowActions = React.useCallback((actionId: string, rowIndex: number) => {
-        console.log(actionId, rowIndex);
-
-    }, []);
-
     const clearAllConfirmation = React.useCallback(() => {
         Util.Functions.Alert(t('notifications.clearAll'), t('notifications.messages.1'), '33', t('notifications.yes'), t('notifications.no'), async (id, isSuccess) => {
             if (isSuccess) {
@@ -119,7 +110,6 @@ export const Notifications = (props: Props) => {
         }
     };
 
-
     const clearOneNotification = async (notificationId) => {
         try {
             setIsLoaderShowing(true);
@@ -139,6 +129,7 @@ export const Notifications = (props: Props) => {
             setIsLoaderShowing(false);
         }
     };
+
 
     const itemRender = React.useCallback(({item}) => {
         return (

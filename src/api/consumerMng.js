@@ -1,36 +1,39 @@
 // @flow
 
-import AuthenticationMapping from "./authentication.mapping";
-import ConsumerMngMapping from "./consumerMng.mapping";
-import type {ConsumerOnBoardingReqType} from "./authentication.types";
-import type {APIHeaderType} from "../util/types";
+import AuthenticationMapping from './authentication.mapping';
+import ConsumerMngMapping from './consumerMng.mapping';
+import type {ConsumerOnBoardingReqType} from './authentication.types';
+import type {APIHeaderType} from '../util/types';
 import type {
     GetConsumerDetailsReqType,
     GetConsumerProfileDisplayDetailsReqType,
-    UpdateProfileDetailsReqType
-} from "./consumerMng.types";
-import {Util} from "../util";
+    UpdateProfileDetailsReqType,
+} from './consumerMng.types';
+import {Util} from '../util';
+import type {APIConstantsInterface} from './_constants.types';
 
 
 class ConsumerMng extends ConsumerMngMapping {
 
     CallAPI: any;
+    CONSTANTS: APIConstantsInterface;
 
-    constructor(validationFunction: any, callAPI: any): any {
+    constructor(validationFunction: any, callAPI: any, Constants): any {
         super(validationFunction);
         this.CallAPI = callAPI;
+        this.CONSTANTS = Constants;
     }
 
     async getConsumerDetails(req: GetConsumerDetailsReqType): any {
         const FUNCTION_URL = `v1/consumers/${req.consumerId}`;
 
         const requestData = {};
-        const msgRqHdr: APIHeaderType = {}
+        const msgRqHdr: APIHeaderType = {};
 
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: Util.Constants.API_URL_TYPES.CONSUMER
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.getConsumerDetailsRes(response));
         } catch (e) {
@@ -42,12 +45,12 @@ class ConsumerMng extends ConsumerMngMapping {
         const FUNCTION_URL = `v1/consumers/display-profile`;
 
         const requestData = this.getConsumerProfileDisplayDetailsReq(req);
-        const msgRqHdr: APIHeaderType = {}
+        const msgRqHdr: APIHeaderType = {};
 
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: Util.Constants.API_URL_TYPES.CONSUMER
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.getConsumerProfileDisplayDetailsRes(response));
         } catch (e) {
@@ -60,12 +63,12 @@ class ConsumerMng extends ConsumerMngMapping {
         const FUNCTION_URL = `v1/consumers/${req.consumerId}/profile`;
 
         const requestData = this.updateProfileDetailsReq(req);
-        const msgRqHdr: APIHeaderType = {}
+        const msgRqHdr: APIHeaderType = {};
 
         try {
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
-                type: Util.Constants.API_URL_TYPES.CONSUMER
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.updateProfileDetailsRes(response));
         } catch (e) {
@@ -74,4 +77,4 @@ class ConsumerMng extends ConsumerMngMapping {
     }
 }
 
-export default ConsumerMng
+export default ConsumerMng;

@@ -1,7 +1,11 @@
 //@flow
 import _ from 'lodash';
 import moment from 'moment';
-import type {NotificationRetainedReqType, NotificationRetainedResType} from './notifications.types';
+import type {
+    NotificationManageReqType, NotificationManageResType,
+    NotificationRetainedReqType,
+    NotificationRetainedResType,
+} from './notifications.types';
 import type {APIResponseStructureType, APIResponseType} from '../util/types';
 import type {InitiateCardTopUpResType} from './payments.types';
 import {Util} from '../util';
@@ -75,6 +79,40 @@ class NotificationMapping {
                     },
                     retainedMessagesList: finalNotification,
                 },
+            }
+        );
+    }
+
+
+    notificationManageReq(req: NotificationManageReqType): any {
+        return ({
+            functionId: req.functionId,
+            messageId: req.messageId,
+            messageReadFlag: req.messageReadFlag === true ? 'Y' : 'N',
+            messageDeletedFlag: req.messageDeletedFlag === true ? 'Y' : 'N',
+            messageSnoozedFlag: req.messageSnoozedFlag === true ? 'Y' : 'N',
+            userAction: req.userAction,
+            notificationMethod: 'FinTech',
+        });
+    }
+
+    notificationManageRes(res): any {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+
+        return (
+            {
+                withError: false,
+                body: {},
             }
         );
     }

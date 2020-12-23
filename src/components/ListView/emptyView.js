@@ -9,7 +9,7 @@ type Props = {
 export const EmptyView = (props: Props) => {
     return (
         <View>
-            <Text>Empty View</Text>
+            <Text style={{textAlign:'center'}}>Empty View</Text>
         </View>
     );
 };

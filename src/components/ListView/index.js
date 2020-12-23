@@ -8,7 +8,6 @@ import {EmptyView} from './emptyView';
 type Props = {
     data: any,
     isSectionList?: boolean,
-    sectionHeader?: (section: { title: string })=>React.Node,
     onRefresh: ()=>Promise<any>,
     onLoadMore: ()=>Promise<any>,
     renderComponent: (x: { item: any })=>React.Node
@@ -75,6 +74,7 @@ export const ListView = (props: Props) => {
                 ListFooterComponent={LoadingMore}
                 RefreshControl={LoadingIndicator}
                 onRefresh={onRefresh}
+                ListEmptyComponent={EmptyView}
                 refreshing={isRefreshing}
                 keyExtractor={(item, index) => (index)}
             />

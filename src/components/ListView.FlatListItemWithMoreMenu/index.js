@@ -79,7 +79,7 @@ export const ListView_FlatListItemWithMoreMenu = (props: Props) => {
             {
                 props.menuOptions?.length > 0 &&
                 <View>
-                    <ActionSheet type={'native'} actions={props.menuOptions}/>
+                    <ActionSheet type={'native'} actions={props.menuOptions} id={props.id}/>
                 </View>
             }
         </View>

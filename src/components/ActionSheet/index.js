@@ -9,13 +9,13 @@ import {
     Modal,
     UIManager,
     findNodeHandle,
-    TouchableHighlight
+    TouchableHighlight,
 } from 'react-native';
-import {useTranslation} from "react-i18next";
+import {useTranslation} from 'react-i18next';
 import style from './style';
-import Icon from "../Icons";
-import {AppStyles} from "../../App.style";
-import Text from "../Text";
+import Icon from '../Icons';
+import {AppStyles} from '../../App.style';
+import Text from '../Text';
 
 type Props = {
     id?: number,
@@ -43,12 +43,12 @@ export const ActionSheet = (props: Props) => {
             if (Platform.OS === 'ios') {
                 ActionSheetIOS.showActionSheetWithOptions({
                     options: [t('general.cancel'), ...props.actions.map(action => (action.label))],
-                    cancelButtonIndex: 0
+                    cancelButtonIndex: 0,
                 }, (index) => {
                     if (index !== 0) {
-                        props.actions[index - 1].action();
+                        props.actions[index - 1].action(props.id);
                     }
-                })
+                });
             } else {
                 setIsSActive(true);
             }
@@ -62,7 +62,7 @@ export const ActionSheet = (props: Props) => {
         Animated.timing(androidAnimationRef, {
             toValue: 0,
             duration: 250,
-            useNativeDriver: true
+            useNativeDriver: true,
         }).start(() => {
             setIsSActive(!isActive);
         });
@@ -79,18 +79,18 @@ export const ActionSheet = (props: Props) => {
             const {width} = nativeEvent.layout;
             const iconLeft = pageX;
             const iconTop = pageY;
-            const iconWidth = iconWidthOnScreen
+            const iconWidth = iconWidthOnScreen;
 
             //remove icon width + padding from the left location
             setMenuPosition({
-                top: iconTop, left: iconLeft - (width - iconWidth + containerPadding)
-            })
+                top: iconTop, left: iconLeft - (width - iconWidth + containerPadding),
+            });
             Animated.spring(androidAnimationRef, {
                 toValue: 1,
-                useNativeDriver: true
+                useNativeDriver: true,
             }).start();
-        })
-    }, [menuPosition])
+        });
+    }, [menuPosition]);
 
     return (
         <View ref={androidMenuRef}>
@@ -105,17 +105,17 @@ export const ActionSheet = (props: Props) => {
                     {
                         padding: containerPadding,
                         top: menuPosition.top,
-                        left: menuPosition.left
+                        left: menuPosition.left,
                     },
                     {
                         opacity: androidAnimationRef,
                         transform: [{
                             scale: androidAnimationRef.interpolate({
                                 inputRange: [0, 1],
-                                outputRange: [0.5, 1]
-                            })
-                        }]
-                    }
+                                outputRange: [0.5, 1],
+                            }),
+                        }],
+                    },
                 ]}>
                     <View onLayout={onLayoutReady}>
                         {
@@ -125,27 +125,27 @@ export const ActionSheet = (props: Props) => {
                                                         underlayColor="#DDDDDD"
                                                         style={{
                                                             paddingVertical: 5,
-                                                            backgroundColor: '#fff'
+                                                            backgroundColor: '#fff',
                                                         }}
-                                                        onPress={action.action}>
+                                                        onPress={action.action.bind(this, props.id)}>
                                         <Text size={4} weight={'regular'} style={style.menuText}>
                                             {
-                                                typeof action.label === "function" ? action.label(props.id) : action.label
+                                                typeof action.label === 'function' ? action.label(props.id) : action.label
                                             }
                                         </Text>
                                     </TouchableHighlight>
-                                )
+                                );
                             })
                         }
                     </View>
                 </Animated.View>
             </Modal>
         </View>
-    )
+    );
 };
 
 ActionSheet.defaultProps = {
     icon: 'MoreMenuFilledVertical',
     iconWidth: 20,
-    iconColor: AppStyles.base_color_1
-}
+    iconColor: AppStyles.base_color_1,
+};

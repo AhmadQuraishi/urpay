@@ -5,6 +5,11 @@ import React from 'react';
 import Keychain from 'react-native-keychain';
 
 class Constants {
+
+    constructor(): * {
+    }
+
+
     PAYMENT_GW_PASS = 'I1cA#N89Y!cc#8q';
     PAYMENT_GW_KEY = '02736708588002736708588002736708';
     PAYMENT_GW_TRNS_ID = 'QZtIfHtn233I17a';
@@ -168,8 +173,7 @@ class Constants {
         INBOX: 'INBOX',
     };
 
-    constructor(): * {
-    }
+
 }
 
 module.exports = new Constants();

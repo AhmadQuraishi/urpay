@@ -191,5 +191,17 @@ export const en = {
     },
     notifications: {
         notifications: 'Notifications',
+        youHave: 'You have',
+        today: 'today',
+        clearAll: 'Clear All',
+        yes: 'Yes',
+        no: 'No',
+        clear: 'Clear',
+        messages: {
+            1: 'Are you sure you want to clear all the notifications?',
+            2: 'All notifications has been cleared successfully',
+            3: 'Notification has been deleted successfully',
+        },
+
     },
 };

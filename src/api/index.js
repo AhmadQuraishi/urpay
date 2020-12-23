@@ -4,6 +4,7 @@ import axios from 'axios';
 import {Platform} from 'react-native';
 import uuid from 'react-native-uuid';
 import {getUniqueId, getDeviceName} from 'react-native-device-info';
+import Constants from './_constants';
 import Authentication from './authentication';
 import Payments from './payments';
 import _APIErrorCodes from './_APIErrorCodes';
@@ -23,6 +24,9 @@ class API extends _APIErrorCodes {
     WALLET_AUTH_API = 'http://192.168.8.102:8080';
     WALLET_WALLET_API = 'http://192.168.8.102:8080';
     WALLET_NOTIFICATIONS_API = 'http://192.168.8.102:8080';
+
+
+    CONSTANTS = Constants;
 
     /**
      * Used to generate API header
@@ -93,7 +97,7 @@ class API extends _APIErrorCodes {
                     return this.WALLET_CONSUMER_API;
             }
         })();
-        console.log('URLSSS: ', URL);
+
         switch (type) {
             case 'post':
                 request = axios.post(`${URL.base}/${URL.path}`, body,

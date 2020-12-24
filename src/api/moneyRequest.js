@@ -18,7 +18,7 @@ class moneyRequest extends moneyRequestMapping {
         this.CallAPI = callAPI;
     }
     async moneyGiftFundTransfer(req: MoneyGiftFundTransferReqType): any {
-        const FUNCTION_URL = `v1/wallets/${req.walletNum}/cards/top-up/confirm`;
+        const FUNCTION_URL = `v1/transfers/money-gift/initiate`;
 
         const requestData = this.moneyGiftFundTransferRes(req);
         const msgRqHdr: APIHeaderType = {}
@@ -31,7 +31,7 @@ class moneyRequest extends moneyRequestMapping {
         }
     }
     async moneyRequestUpdate(req: MoneyRequestUpdateReqType): any {
-        const FUNCTION_URL = `v1/wallets/${req.walletNum}/cards/top-up/confirm`;
+        const FUNCTION_URL = `v1/transfers//money-requests/${req.moneyRequestId}`;
 
         const requestData = this.moneyRequestUpdateReq(req);
         const msgRqHdr: APIHeaderType = {}
@@ -45,13 +45,13 @@ class moneyRequest extends moneyRequestMapping {
     }
 
     async moneyRequestListInquiry(req: MoneyRequestListInquiryReqType): any {
-        const FUNCTION_URL = `v1/wallets/${req.walletNum}/cards/top-up/confirm`;
+        const FUNCTION_URL = `v1/transfers/money-requests`;
 
         const requestData = this.moneyRequestListInquiryReq(req);
         const msgRqHdr: APIHeaderType = {}
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('get', FUNCTION_URL,{} ,requestData);
             return Promise.resolve(this.moneyRequestListInquiryRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -59,13 +59,13 @@ class moneyRequest extends moneyRequestMapping {
     }
 
     async moneyRequestDetailsInquiry(req: MoneyRequestDetailsInquiryReqType): any {
-        const FUNCTION_URL = `v1/wallets/${req.walletNum}/cards/top-up/confirm`;
+        const FUNCTION_URL = `v1/transfers/money-request/${req.moneyRequestId}`;
 
         const requestData = this.moneyRequestDetailsInquiryReq(req);
         const msgRqHdr: APIHeaderType = {}
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('get', FUNCTION_URL,{},requestData);
             return Promise.resolve(this.moneyRequestDetailsInquiryRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -73,7 +73,7 @@ class moneyRequest extends moneyRequestMapping {
     }
 
     async moneyRequestValidate(req: MoneyRequestValidateReqType): any {
-        const FUNCTION_URL = `v1/wallets/${req.walletNum}/cards/top-up/confirm`;
+        const FUNCTION_URL = `v1/transfers/money-requests/validate`;
 
         const requestData = this.moneyRequestValidateReq(req);
         const msgRqHdr: APIHeaderType = {}
@@ -87,13 +87,13 @@ class moneyRequest extends moneyRequestMapping {
     }
 
     async moneyRequestCreate(req: MoneyRequestCreateReqType): any {
-        const FUNCTION_URL = `v1/wallets//cards/top-up/confirm`;
+        const FUNCTION_URL = `v1/transfers/money-requests`;
 
         const requestData = this.moneyRequestCreateReq(req);
         const msgRqHdr: APIHeaderType = {}
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', FUNCTION_URL,requestData, msgRqHdr);
             return Promise.resolve(this.moneyRequestCreateRes(response));
         } catch (e) {
             return Promise.reject(e);

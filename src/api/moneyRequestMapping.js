@@ -96,9 +96,11 @@ return({
 
     async moneyRequestUpdateReq(req:MoneyRequestUpdateReqType):any{
         return({
-            action: req.action,
-            receiverComments: req.receiverComments,
-            sourceWalletNumber: req.sourceWalletNumber
+            moneyRequestId:req.moneyRequestId,
+            moneyRequestUpdateDetails:{
+            action: req.moneyRequestUpdateDetails.action,
+            receiverComments: req.moneyRequestUpdateDetails.receiverComments,
+            sourceWalletNumber: req.moneyRequestUpdateDetails.sourceWalletNumber}
         })
 
 
@@ -163,7 +165,7 @@ return({
 
     }
 
-    async MoneyRequestValidateReqType(req:MoneyRequestDetailsInquiryReqType):any{
+    async moneyRequestDetailsInquiryReq(req:MoneyRequestDetailsInquiryReqType):any{
         return({
             moneyRequestId:req.moneyRequestId
 

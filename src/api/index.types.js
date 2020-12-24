@@ -6,6 +6,7 @@ import type {ConsumerMngInterface} from "./consumerMng.types";
 import type {TransfersInterface} from "./transfers.types";
 import type {WalletManageInterface} from "./walletMng.types";
 import type {APIHeaderType} from "../util/types";
+import type {moneyRequestInterface} from "./moneyRequest.types"
 
 export interface IndexInterface {
     getErrorMessage(error?: string, e?: any): string,
@@ -17,6 +18,7 @@ export interface IndexInterface {
         ConsumerMng: ConsumerMngInterface,
         Payments: PaymentsInterface,
         Transfers: TransfersInterface,
-        WalletManage: WalletManageInterface
+        WalletManage: WalletManageInterface,
+        MoneyRequest:moneyRequestInterface
     }
 }

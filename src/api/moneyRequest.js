@@ -87,7 +87,7 @@ class moneyRequest extends moneyRequestMapping {
     }
 
     async moneyRequestCreate(req: MoneyRequestCreateReqType): any {
-        const FUNCTION_URL = `v1/wallets/${req.walletNum}/cards/top-up/confirm`;
+        const FUNCTION_URL = `v1/wallets//cards/top-up/confirm`;
 
         const requestData = this.moneyRequestCreateReq(req);
         const msgRqHdr: APIHeaderType = {}

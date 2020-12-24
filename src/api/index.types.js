@@ -19,6 +19,6 @@ export interface IndexInterface {
         Payments: PaymentsInterface,
         Transfers: TransfersInterface,
         WalletManage: WalletManageInterface,
-        MoneyRequest:moneyRequestInterface
+        MoneyRequest:MoneyRequestInterface
     }
 }

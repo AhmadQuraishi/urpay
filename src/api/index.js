@@ -13,6 +13,7 @@ import ConsumerMng from "./consumerMng";
 import Transfers from "./transfers";
 import WalletManage from "./walletMng";
 import {Util} from "../util";
+import MoneyRequest from "./moneyRequest"
 
 
 class API extends _APIErrorCodes {

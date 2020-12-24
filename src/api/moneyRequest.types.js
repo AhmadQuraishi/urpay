@@ -2,7 +2,7 @@
 
 import type {APIResponseType} from "../util/types";
 
-export interface moneyRequestInterface {
+export interface MoneyRequestInterface {
     moneyGiftFundTransfer(req: MoneyGiftFundTransferReqType): Promise<{ body: MoneyGiftFundTransferResType } & APIResponseType>,
 
     moneyRequestUpdate(req: MoneyRequestUpdateReqType): Promise<{ body: MoneyRequestUpdateResType } & APIResponseType>,

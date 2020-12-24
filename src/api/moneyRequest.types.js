@@ -51,10 +51,12 @@ export type MoneyGiftFundTransferResType = {
 
 
 export type MoneyRequestUpdateReqType = {
-
+    moneyRequestId:string,
+    moneyRequestUpdateDetails:{
     "action": string,
     "receiverComments": string,
     "sourceWalletNumber": number
+    }
 }
 
 

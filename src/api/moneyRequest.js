@@ -1,11 +1,12 @@
 import moneyRequestMapping from "./moneyRequestMapping";
 import type {ValidateCardTopUpReqType} from "./payments.types";
 import type {APIHeaderType} from "../util/types";
-import type {MoneyGiftFundTransferReqType,
+import type {
+    MoneyGiftFundTransferReqType,
     MoneyRequestUpdateReqType,
     MoneyRequestListInquiryReqType,
     MoneyRequestDetailsInquiryReqType,
-    MoneyRequestValidateReqType
+    MoneyRequestValidateReqType, MoneyRequestCreateReqType
 } from "./moneyRequest.types";
 
 class moneyRequest extends moneyRequestMapping {
@@ -85,15 +86,15 @@ class moneyRequest extends moneyRequestMapping {
         }
     }
 
-    async moneyRequestCreate(req: MoneyRequestValidateReqType): any {
+    async moneyRequestCreate(req: MoneyRequestCreateReqType): any {
         const FUNCTION_URL = `v1/wallets/${req.walletNum}/cards/top-up/confirm`;
 
-        const requestData = this.moneyRequestValidateReq(req);
+        const requestData = this.moneyRequestCreateReq(req);
         const msgRqHdr: APIHeaderType = {}
 
         try {
             const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
-            return Promise.resolve(this.moneyRequestValidateRes(response));
+            return Promise.resolve(this.moneyRequestCreateRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

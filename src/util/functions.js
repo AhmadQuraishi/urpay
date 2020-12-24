@@ -749,6 +749,19 @@ class Functions {
         }
     }
 
+    GetTxnType(type: string) {
+        switch (type) {
+            case 'QR':
+                return 'QR';
+            case 'WALLET_TO_WALLET':
+                return 'Wallet To Wallet';
+            case 'WALLET_TO_MERCHANT':
+                return 'Wallet To Merchant';
+            default:
+                return '---';
+        }
+    }
+
 }
 
 

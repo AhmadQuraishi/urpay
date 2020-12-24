@@ -17,6 +17,10 @@ class Constants {
         NOTIFICATIONS: 'notifications',
         TRANSFERS: 'transfers',
     };
+    TRANSACTIONS_SIGNS = {
+        DEBIT: 'debit',
+        CREDIT: 'credit',
+    };
 }
 
 module.exports = new Constants();

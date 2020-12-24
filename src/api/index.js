@@ -18,13 +18,13 @@ import {Util} from '../util';
 
 
 class API extends _APIErrorCodes {
-    WALLET_CORE_API = 'https://alrajhipay.ejada.com:8080';
-    WALLET_OTP_API = 'https://alrajhipay.ejada.com:14307';
-    WALLET_CONSUMER_API = 'https://alrajhipay.ejada.com:14306';
-    WALLET_AUTH_API = 'https://alrajhipay.ejada.com:14300';
-    WALLET_WALLET_API = 'https://alrajhipay.ejada.com:14305';
-    WALLET_NOTIFICATIONS_API = 'https://alrajhipay.ejada.com:8080';
-    WALLET_TRANSFERS_API = 'https://alrajhipay.ejada.com:1435';
+    WALLET_CORE_API = 'http://192.168.8.102:8080';
+    WALLET_OTP_API = 'http://192.168.8.102:8080';
+    WALLET_CONSUMER_API = 'http://192.168.8.102:8080';
+    WALLET_AUTH_API = 'http://192.168.8.102:8080';
+    WALLET_WALLET_API = 'http://192.168.8.102:8080';
+    WALLET_NOTIFICATIONS_API = 'http://192.168.8.102:8080';
+    WALLET_TRANSFERS_API = 'http://192.168.8.102:8080';
 
 
     CONSTANTS = Constants;

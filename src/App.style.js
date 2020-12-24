@@ -4,6 +4,7 @@ import * as React from 'react';
 import {StyleSheet} from 'react-native';
 import {color} from "react-native-reanimated";
 import {Util} from "./util";
+import {hasNotch} from 'react-native-device-info';
 
 
 class AppStyles {
@@ -58,7 +59,7 @@ class AppStyles {
 
 
     disabled_opacity: number = 0.5;
-    header_height = 60;
+    header_height = hasNotch() ? 90 : 60;
     page_padding = 15;
     card_border_radius = 10;
 

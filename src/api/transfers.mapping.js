@@ -1,6 +1,7 @@
 // @flow
-import type {APIResponseStructureType, APIResponseType} from "../util/types";
+import type {APIResponseStructureType, APIResponseType} from '../util/types';
 import type {
+    TransactionDetailsReqType, TransactionDetailsResType, TransactionHistoryReqType, TransactionHistoryResType,
     WalletToMerchantExecutionReqType,
     WalletToMerchantExecutionResType,
     WalletToMerchantValidationReqType,
@@ -10,8 +11,11 @@ import type {
     WalletToWalletExecutionReqType,
     WalletToWalletExecutionResType,
     WalletToWalletValidationReqType,
-    WalletToWalletValidationResType
-} from "./transfers.types";
+    WalletToWalletValidationResType,
+} from './transfers.types';
+import moment from 'moment';
+import _ from 'lodash';
+import {Util} from '../util';
 
 class TransfersMapping {
     validate: (res: APIResponseStructureType)=>any;
@@ -25,13 +29,13 @@ class TransfersMapping {
         return ({
             amount: {
                 value: req.amt,
-                currency: req.currency
+                currency: req.currency,
             },
             consumerId: req.consumerId,
             transactionRequestType: req.paymentType,
             sourceWalletNumber: req.sourceWalletNum,
-            targetWalletNumber: req.targetWalletNum
-        })
+            targetWalletNumber: req.targetWalletNum,
+        });
     }
 
     walletToWalletValidationRes(res: any): { body: WalletToWalletValidationResType } & APIResponseType {
@@ -44,8 +48,8 @@ class TransfersMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
@@ -56,10 +60,10 @@ class TransfersMapping {
                     feeAmt: {value: fees.feeAmount.value, currency: fees.feeAmount.currency},
                     percentage: fees.percentage,
                     paymentType: fees.type,
-                    vatAmt: {value: fees.vatAmount.value, currency: fees.vatAmount.currency}
-                }))
+                    vatAmt: {value: fees.vatAmount.value, currency: fees.vatAmount.currency},
+                })),
             }
-        )
+        );
     }
 
 
@@ -68,14 +72,14 @@ class TransfersMapping {
         return ({
             amount: {
                 value: req.amt,
-                currency: req.currency
+                currency: req.currency,
             },
             transactionDescription: req.paymentDescription,
             transactionPurpose: req.paymentPurposeCode,
             transactionRequestType: req.paymentType,
             sourceWalletNumber: req.sourceWalletNum,
-            targetWalletNumber: req.targetWalletNum
-        })
+            targetWalletNumber: req.targetWalletNum,
+        });
     }
 
     walletToWalletExecutionRes(res: any): { body: WalletToWalletExecutionResType } & APIResponseType {
@@ -88,8 +92,8 @@ class TransfersMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
@@ -97,10 +101,10 @@ class TransfersMapping {
                 withError: false,
                 body: {
                     newBalance: {currency: body.newBalance.currency, value: body.newBalance.value},
-                    transactionId: body.transactionReferenceId
-                }
+                    transactionId: body.transactionReferenceId,
+                },
             }
-        )
+        );
     }
 
 
@@ -108,17 +112,17 @@ class TransfersMapping {
         return ({
             amount: {
                 value: req.amt,
-                currency: req.currency
+                currency: req.currency,
             },
             consumerId: req.consumerId,
             transactionRequestType: req.paymentType,
             sourceWalletNumber: req.sourceWalletNum,
-            targetTerminalId: req.targetTerminalId
-        })
+            targetTerminalId: req.targetTerminalId,
+        });
     }
 
     walletToMerchantValidationRes(res: any): { body: WalletToMerchantValidationResType } & APIResponseType {
-        console.log('----',res);
+        console.log('----', res);
         const body = res.body;
         const header = res.header;
 
@@ -128,10 +132,10 @@ class TransfersMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
-        console.log(body)
+        console.log(body);
         return (
             {
                 withError: false,
@@ -140,10 +144,10 @@ class TransfersMapping {
                     feeAmt: {value: fees.feeAmount.value, currency: fees.feeAmount.currency},
                     percentage: fees.percentage,
                     paymentType: fees.type,
-                    vatAmt: {value: fees.vatAmount.value, currency: fees.vatAmount.currency}
-                }))
+                    vatAmt: {value: fees.vatAmount.value, currency: fees.vatAmount.currency},
+                })),
             }
-        )
+        );
     }
 
 
@@ -152,14 +156,14 @@ class TransfersMapping {
         return ({
             amount: {
                 value: req.amt,
-                currency: req.currency
+                currency: req.currency,
             },
             transactionDescription: req.paymentDescription,
             transactionPurpose: req.paymentPurposeCode,
             transactionRequestType: req.paymentType,
             sourceWalletNumber: req.sourceWalletNum,
-            targetTerminalId: req.targetTerminalId
-        })
+            targetTerminalId: req.targetTerminalId,
+        });
     }
 
     walletToMerchantExecutionRes(res: any): { body: WalletToMerchantExecutionResType } & APIResponseType {
@@ -172,8 +176,8 @@ class TransfersMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
@@ -181,10 +185,10 @@ class TransfersMapping {
                 withError: false,
                 body: {
                     newBalance: {currency: body.newBalance.currency, value: body.newBalance.value},
-                    transactionId: body.transactionReferenceId
-                }
+                    transactionId: body.transactionReferenceId,
+                },
             }
-        )
+        );
     }
 
 
@@ -192,13 +196,13 @@ class TransfersMapping {
         return ({
             amount: {
                 value: req.amt,
-                currency: req.currency
+                currency: req.currency,
             },
             consumerId: req.consumerId,
             paymentType: req.paymentType,
             sourceWalletNumber: req.sourceWalletNum,
-            targetMobileNumber: req.targetMobileNum
-        })
+            targetMobileNumber: req.targetMobileNum,
+        });
     }
 
     walletToMobileValidationRes(res: any): { body: WalletToMobileValidationResType } & APIResponseType {
@@ -211,8 +215,8 @@ class TransfersMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
@@ -223,10 +227,10 @@ class TransfersMapping {
                     feeAmt: {value: fees.feeAmount.value, currency: fees.feeAmount.currency},
                     percentage: fees.percentage,
                     paymentType: fees.type,
-                    vatAmt: {value: fees.vatAmount.value, currency: fees.vatAmount.currency}
-                }))
+                    vatAmt: {value: fees.vatAmount.value, currency: fees.vatAmount.currency},
+                })),
             }
-        )
+        );
     }
 
 
@@ -235,14 +239,14 @@ class TransfersMapping {
         return ({
             amount: {
                 value: req.amt,
-                currency: req.currency
+                currency: req.currency,
             },
             transactionDescription: req.paymentDescription,
             transactionPurpose: req.paymentPurposeCode,
             transactionRequestType: req.paymentType,
             sourceWalletNumber: req.sourceWalletNum,
-            targetMobileNumber: req.targetMobileNum
-        })
+            targetMobileNumber: req.targetMobileNum,
+        });
     }
 
     walletToMobileExecutionRes(res: any): { body: WalletToMobileExecutionResType } & APIResponseType {
@@ -255,8 +259,8 @@ class TransfersMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
@@ -264,13 +268,158 @@ class TransfersMapping {
                 withError: false,
                 body: {
                     newBalance: {currency: body.newBalance.currency, value: body.newBalance.value},
-                    transactionId: body.transactionReferenceId
-                }
+                    transactionId: body.transactionReferenceId,
+                },
             }
-        )
+        );
+    }
+
+
+    transactionHistoryReq(req: TransactionHistoryReqType): any {
+        return ({
+            walletNum: req.walletNum,
+            offset: req.offset,
+            limit: req.limit,
+            dateFrom: req.dateFrom,
+            dateTo: req.dateTo,
+            type: req.type,
+            sign: req.sign,
+
+        });
+
+    }
+
+    transactionHistoryRes(res: { body: TransactionHistoryResType }): any {
+
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        const list = body.transactions.map(item => ({
+            transactionReferenceNumber: item.transactionReferenceNumber,
+            targetPartyId: item.targetPartyId,
+            targetAccount: item.targetAccount,
+            targetLogo: item.targetLogo,
+            targetMobileNumber: item.targetMobileNumber,
+            targetWalletDisplayName: item.targetWalletDisplayName,
+            transactionType: item.transactionType,
+            transactionAmount: {
+                amount: item.transactionAmount.amount,
+                currency: item.transactionAmount.currency,
+            },
+            transactionSign: item.transactionSign,
+            transactionTimestamp: moment(item.transactionTimestamp, 'DD.MM.YYYY hh:mm'),
+            timeFormat: moment().diff(moment(item.transactionTimestamp, 'DD.MM.YYYY hh:mm'), 'days') > 0 ? moment(item.transactionTimestamp, 'DD.MM.YYYY hh:mm').format('HH:mm A') : moment(item.transactionTimestamp, 'DD.MM.YYYY hh:mm').fromNow(),
+        }));
+
+        //group list by date only
+        const groupedList = (_.groupBy(list, function (o) {
+            console.log('---yyyy: ', o.transactionTimestamp);
+            return o.transactionTimestamp.format('l');
+        }));
+        //sort list by date
+        const myArray = Object.keys(groupedList).sort((a, b) => {
+            const newA = moment(a);
+            const newB = moment(b);
+            return (newB.unix() - newA.unix());
+        });
+
+        //format date and return it as title
+        const finalList = myArray.map((element) => {
+            const formattedDate = Util.Functions.FormatDateRelativeToToday(element);
+            return ({title: formattedDate, data: groupedList[element]});
+        });
+
+        return (
+            {
+                withError: false,
+                body: {
+                    transactionsCount: body.transactionsCount,
+                    transactions: finalList,
+                },
+            }
+        );
+    }
+
+    transactionDetailsReq(req: TransactionDetailsReqType): any {
+        return ({
+            trxRefNum: req.trxRefNum,
+
+        });
+
+    }
+
+    transactionDetailsRes(res): any {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+
+        return (
+            {
+                withError: false,
+                body: {
+                    transactionReferenceNumber: body.transactionReferenceNumber,
+                    transactionDescription: body.transactionDescription,
+                    transactionType: body.transactionType,
+                    transactionSign: body.transactionSign,
+                    transactionAmount: {
+                        amount: body.transactionAmount.amount,
+                        currency: body.transactionAmount.currency,
+                    },
+                    transactionFees: {
+                        principleAmount: {
+                            amount: body.transactionFees.principleAmount.amount,
+                            currency: body.transactionFees.principleAmount.currency,
+                        },
+                        feeAmount: {
+                            amount: body.transactionFees.feeAmount.amount,
+                            currency: body.transactionFees.feeAmount.currency,
+                        },
+                        vatAmount: {
+                            amount: body.transactionFees.vatAmount.amount,
+                            currency: body.transactionFees.vatAmount.currency,
+                        },
+                        bankFeeAmount: {
+                            amount: body.transactionFees.bankFeeAmount.amount,
+                            currency: body.transactionFees.bankFeeAmount.currency,
+                        },
+                        bankVATAmount: {
+                            amount: body.transactionFees.bankVATAmount.amount,
+                            currency: body.transactionFees.bankVATAmount.currency,
+                        },
+                    },
+                    parentTransactionId: body.parentTransactionId,
+                    counterpartyMobileNumber: body.counterpartyMobileNumber,
+                    counterpartyAccount: body.counterpartyAccount,
+                    counterpartyAccountType: body.counterpartyAccountType,
+                    transactionTimeStamp: body.transactionTimeStamp,
+                    initiatorName: body.initiatorName,
+                    receiverName: body.receiverName,
+                    cardNumber: body.cardNumber,
+                },
+            }
+        );
     }
 
 
 }
 
-export default TransfersMapping
+export default TransfersMapping;

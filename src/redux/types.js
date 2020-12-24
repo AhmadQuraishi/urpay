@@ -1,7 +1,7 @@
 // @flow
 
-import {LOGIN_STATUS} from "./redux.actions/setLoginStatus";
-import type {WalletTypes} from "../util/types";
+import {LOGIN_STATUS} from './redux.actions/setLoginStatus';
+import type {WalletTypes} from '../util/types';
 
 export type LoginProcessDataType = {
     mobile?: string,
@@ -32,7 +32,7 @@ export type UserDetailsType = {
     availableBalance?: number,
     consumerStatus?: string,
     mobile?: string,
-    wallets?: Array<{ id: string, type: WalletTypes, tier: string, walletNum: string }>,
+    wallets?: { id: string, type: WalletTypes, tier: string, walletNum: string }[],
     kycStatus?: string,
     kycDate?: string,
     IdValidationStatus?: string,

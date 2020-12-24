@@ -14,5 +14,9 @@ export interface APIConstantsInterface {
         WALLET: string,
         NOTIFICATIONS: string,
         TRANSFERS: string,
+    },
+    TRANSACTIONS_SIGNS: {
+        DEBIT: string,
+        CREDIT: string,
     }
 }

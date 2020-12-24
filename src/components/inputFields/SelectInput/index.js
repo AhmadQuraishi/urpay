@@ -13,9 +13,10 @@ import {Picker} from '@react-native-community/picker';
 import _ from 'lodash';
 import style from './style';
 import Text from '../../Text';
-import {FieldLabelStyle, SharedStyles, StyleFieldBasedOnProps} from "../_sharedStyle";
-import {useTranslation} from "react-i18next";
-import {AppStyles} from "../../../App.style";
+import {FieldLabelStyle, SharedStyles, StyleFieldBasedOnProps} from '../_sharedStyle';
+import {useTranslation} from 'react-i18next';
+import {AppStyles} from '../../../App.style';
+import Icon from '../../Icons';
 
 
 type Props = {
@@ -124,7 +125,7 @@ export const SelectInput = (props: Props) => {
     const InputStyle = () => {
         const isInvalid: any = props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true;
         return StyleFieldBasedOnProps(false, props.styleType, isInvalid, false, props.disabled === true);
-    }
+    };
 
     /**
      * get select label.
@@ -132,7 +133,7 @@ export const SelectInput = (props: Props) => {
      */
     const getLabelStyleFromType = () => {
         return FieldLabelStyle(props.styleType);
-    }
+    };
 
     const validationMessage = () => {
         if (props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true) {
@@ -140,17 +141,17 @@ export const SelectInput = (props: Props) => {
                 <Text weight={'light'} style={SharedStyles.errorMessage}>
                     {props.form.errors[props.field.name]}
                 </Text>
-            )
+            );
         } else if (props.validationText) {
             return (
                 <Text weight={'light'} style={SharedStyles.errorMessage}>
                     {props.validationText}
                 </Text>
-            )
+            );
         } else {
             return null;
         }
-    }
+    };
 
     const getSelectedValue = (key) => {
         if (key) {
@@ -160,9 +161,9 @@ export const SelectInput = (props: Props) => {
             }
         } else {
             return <Text
-                style={[SharedStyles.selectInputField, props.inputFieldFontStyle, {color: AppStyles.base_color_7}]}>{props.placeholder}</Text>
+                style={[SharedStyles.selectInputField, props.inputFieldFontStyle, {color: AppStyles.base_color_7}]}>{props.placeholder}</Text>;
         }
-    }
+    };
 
     if (Platform.OS === 'ios') {
         return (
@@ -175,10 +176,17 @@ export const SelectInput = (props: Props) => {
                                 {props.label || 'Select'}
                             </Text>
                         }
-                        <View style={[...InputStyle(), props.inputFieldStyle]}>
-                            <Text style={[SharedStyles.selectInputField, props.inputFieldFontStyle]}>
+                        <View style={[...InputStyle(), {
+                            flexDirection: 'row',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                        }, props.inputFieldStyle]}>
+                            <Text
+                                style={[SharedStyles.selectInputField, props.inputFieldFontStyle]}>
                                 {props.field ? getSelectedValue(props.field.value) : getSelectedValue(props.selectedValue)}
                             </Text>
+                            <Icon name={'DownArrow'} width={10} height={10} fill={AppStyles.base_color_1}
+                                  style={{marginRight: 5}}/>
                         </View>
                     </View>
                 </TouchableWithoutFeedback>
@@ -217,10 +225,16 @@ export const SelectInput = (props: Props) => {
                                 {props.label || 'Select'}
                             </Text>
                         }
-                        <View style={[...InputStyle(), props.inputFieldStyle]}>
+                        <View style={[...InputStyle(), {
+                            flexDirection: 'row',
+                            justifyContent: 'space-between',
+                            alignItems: 'center',
+                        }, props.inputFieldStyle]}>
                             <Text style={[SharedStyles.selectInputField, props.inputFieldFontStyle]}>
                                 {props.field ? props.field.value : props.value}
                             </Text>
+                            <Icon name={'DownArrow'} width={10} height={10} fill={AppStyles.base_color_1}
+                                  style={{marginRight: 5}}/>
                         </View>
                     </View>
                 </TouchableWithoutFeedback>
@@ -262,5 +276,5 @@ SelectInput.defaultProps = {
     disabled: false,
     styleType: 1,
     initialValue: '',
-    placeholder: 'Please enter'
+    placeholder: 'Please enter',
 };

@@ -15,7 +15,7 @@ type Props = {
     iconType: 'img' | 'icon' | 'text',
     iconSettings: { bg: string, iconColor: string },
     leftIcon: string,//this will be based on imgType
-    firstRow: { leftValue: string, rightValue: String },
+    firstRow: { leftValue: string, rightValue: { val: string, currency: string } },
     secRow: { leftValue: string, rightValue: String },
     actions: Array<{ label: string | (rowIndex: number)=>string, action: (rowIndex: number)=>void, type: 'primary' | 'secondary' | 'tertiary' | 'quaternary' }>
 };
@@ -46,7 +46,9 @@ export const ListView_FlatListItemTransactional = (props: Props) => {
                     {
                         props.firstRow?.rightValue ?
                             <View>
-                                <Amount currencyStyle={Util.Constants.CURRENCY} amount={props.firstRow.rightValue}
+                                <Amount currencyStyle={Util.Constants.CURRENCY}
+                                        currency={props.firstRow.rightValue.currency || Util.Constants.CURRENCY}
+                                        amount={props.firstRow.rightValue.val}
                                         amountSize={5} currencySize={1}/>
                             </View>
                             : null

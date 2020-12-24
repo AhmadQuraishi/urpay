@@ -1,0 +1,118 @@
+// @flow
+import * as React from 'react';
+import {View, TouchableOpacity} from 'react-native';
+import style from './style';
+import {SliderModal} from '../../components/SliderModal';
+import {Form} from '../../components/Form';
+import FormBody from '../../components/FormBody';
+import {AppStyles} from '../../App.style';
+import Text from '../../components/Text';
+import Icon from '../../components/Icons';
+import {Field} from 'formik';
+import {SelectInput} from '../../components/inputFields/SelectInput';
+import InputField from '../../components/inputFields/TextInputField';
+import {useTranslation} from 'react-i18next';
+import Button from '../../components/Button';
+import {DatePicker} from '../../components/inputFields/DatePicker';
+
+type Props = {
+    initialValues: { dateFrom?: string, dateTo?: string, type?: string },
+    onClose: ()=>void,
+    onSearch: ()=>void,
+};
+export const TransactionSearch = (props: Props) => {
+    const {t} = useTranslation();
+    const sliderRef = React.useRef(null);
+
+    React.useEffect(() => {
+
+    }, []);
+
+    const onClose = React.useCallback(() => {
+        sliderRef.current.onClose();
+    }, []);
+
+
+    const onSubmit = React.useCallback((values, actions) => {
+        console.log(values);
+        actions.setSubmitting(false);
+    }, []);
+
+    return (
+        <SliderModal
+            ref={sliderRef}
+            isModal={true}
+            heightSizes={[400]}
+            selectedHeightIndex={1}
+            onClose={props.onClose}
+            bgColor={AppStyles.base_color_10}>
+            <View style={style.searchHeaderContainer}>
+                <Text size={7} style={{color: AppStyles.base_color_10}}>
+                    Filter
+                </Text>
+                <TouchableOpacity onPress={onClose} style={{padding:10}}>
+                    <Icon fill={AppStyles.base_color_10} name={'Cancel'} width={10}
+                          height={10}/>
+                </TouchableOpacity>
+            </View>
+
+            <Form initialValues={props.initialValues}
+                  onSubmit={onSubmit}
+            >
+                {
+                    ({handleSubmit, isSubmitting, resetForm}) => (
+
+
+                        <FormBody backgroundColor={AppStyles.base_color_10}>
+                            <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
+                                <Field name={'type'} component={SelectInput}
+                                       keyboardType={'numeric'}
+                                       label={t('transactions.transactionType')} placeholder={t('transactions.select')}
+                                       options={[{value: 'first', label: 'first'}, {
+                                           value: 'second',
+                                           label: 'second',
+                                       }, {value: 'third', label: 'third'}]}
+                                       style={{marginBottom: 20}}/>
+
+                                <Text size={2} style={{color: AppStyles.base_color_5, marginBottom: 10}}>
+                                    {t('transactions.dateRange')}
+                                </Text>
+                                <View style={{
+                                    flexDirection: 'row',
+                                    alignItems: 'center',
+                                    justifyContent: 'space-between',
+                                    marginBottom: 20,
+                                }}>
+                                    <Field name={'dateFrom'} component={DatePicker} keyboardType={'numeric'}
+                                           label={'From'} placeholder={'dd-mm-yy'} mode={'date'}
+                                           style={{flex: 1, marginRight: 5}}/>
+
+
+                                    <Field name={'dateTo'} component={InputField} keyboardType={'numeric'}
+                                           label={'To'} placeholder={'dd-mm-yy'}
+                                           style={{flex: 1, marginLeft: 5}}/>
+                                    <View style={{marginTop: 20, marginLeft: 5}}>
+                                        <Icon fill={AppStyles.base_color_4} name={'Calender'} width={20} height={20}
+                                              style={{marginTop: 8}}/>
+                                    </View>
+                                </View>
+                                <View style={{flexDirection: 'row', justifyContent: 'space-around', marginTop: 20}}>
+                                    <Button label={'Clear all'} action={resetForm}
+                                            shape={'round'}
+                                            type={'tertiary'}
+                                            style={{flex: 1, marginRight: 5}}
+                                    />
+                                    <Button label={'next'} action={handleSubmit}
+                                            shape={'round'}
+                                            type={'primary'}
+                                            loading={isSubmitting}
+                                            style={{flex: 1, marginLeft: 5}}
+                                    />
+
+                                </View>
+                            </View>
+                        </FormBody>)}
+            </Form>
+        </SliderModal>
+    );
+};

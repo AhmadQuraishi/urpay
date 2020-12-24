@@ -4,6 +4,8 @@ import type {APIHeaderType} from '../util/types';
 import type {InitiateCardTopUpReqType} from './payments.types';
 import TransfersMapping from './transfers.mapping';
 import type {
+    TransactionDetailsReqType,
+    TransactionHistoryReqType,
     WalletToMerchantExecutionReqType,
     WalletToMerchantValidationReqType, WalletToMobileExecutionReqType, WalletToMobileValidationReqType,
     WalletToWalletValidationReqType,
@@ -124,6 +126,40 @@ class Transfers extends TransfersMapping {
         } catch (e) {
             return Promise.reject(e);
         }
+    }
+
+    async transactionHistory(req: TransactionHistoryReqType): any {
+        const FUNCTION_URL = `v1/wallets/${req.walletNum}/transactions`;
+        const requestData = this.transactionHistoryReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.transactionHistoryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+
+    }
+
+    async transactionDetails(req: TransactionDetailsReqType): any {
+        const FUNCTION_URL = `v1/wallets/transactions/${req.trxRefNum}`;
+        const requestData = this.transactionDetailsReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.transactionDetailsRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+
     }
 
 

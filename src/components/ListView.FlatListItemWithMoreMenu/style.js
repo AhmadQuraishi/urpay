@@ -6,13 +6,22 @@ const style = StyleSheet.create({
         flex: 1,
     },
 
-    item: {
-        flexDirection: 'row',
-        alignItems: 'flex-start',
+    mainContainer: {
+        flexDirection: 'column',
         borderBottomColor: AppStyles.base_color_8,
         borderBottomWidth: 1,
         paddingBottom: 10,
         marginBottom: 20,
+    },
+
+    item: {
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+    },
+    lastRow: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        marginLeft: 40 + 10,
     },
     rowStyle: {
         flexDirection: 'row',

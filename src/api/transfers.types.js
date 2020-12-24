@@ -15,6 +15,10 @@ export interface TransfersInterface {
     walletToMobileValidation(req: WalletToMobileValidationReqType): Promise<{ body: WalletToMobileValidationResType } & APIResponseType>,
 
     walletToMobileExecution(req: WalletToMobileExecutionReqType): Promise<{ body: WalletToMobileExecutionResType } & APIResponseType>,
+
+    transactionHistory(req: TransactionHistoryReqType): Promise<{ body: TransactionHistoryResType } & APIResponseType>,
+
+    transactionDetails(req: TransactionDetailsReqType): Promise<{ body: TransactionDetailsResType } & APIResponseType>,
 }
 
 export type WalletToWalletValidationReqType = {
@@ -116,5 +120,83 @@ export type WalletToMobileExecutionReqType = {
 export type WalletToMobileExecutionResType = {
     newBalance: { value: number, currency: string },
     transactionId: string,
+}
+
+export type TransactionHistoryReqType = {
+    walletNum: string,
+    offset: number,
+    limit: number,
+    dateFrom: string,
+    dateTo: string,
+    type?: string,
+    sign?: string
+}
+
+export type TransactionHistoryResType = {
+    transactionsCount: number,
+    transactions: {
+        title: string,
+        data: {
+            transactionReferenceNumber: string,
+            targetPartyId: string,
+            targetAccount: string,
+            targetLogo: string,
+            targetMobileNumber: string,
+            targetWalletDisplayName: string,
+            transactionType: string,
+            transactionAmount: {
+                amount: string,
+                currency: string
+            },
+            transactionSign: string,
+            transactionTimestamp: string,
+            timeFormat: string,
+        }[]
+    }[]
+}
+
+export type TransactionDetailsReqType = {
+    trxRefNum: string
+}
+
+export type TransactionDetailsResType = {
+    transactionReferenceNumber: string,
+    transactionDescription: string,
+    transactionType: string,
+    transactionSign: string,
+    transactionAmount: {
+        amount: string,
+        currency: string
+    },
+    transactionFees: {
+        principleAmount: {
+            amount: string,
+            currency: string
+        },
+        feeAmount: {
+            amount: string,
+            currency: string
+        },
+        vatAmount: {
+            amount: string,
+            currency: string
+        },
+        bankFeeAmount: {
+            amount: string,
+            currency: string
+        },
+        bankVATAmount: {
+            amount: string,
+            currency: string
+        }
+    },
+    parentTransactionId: string,
+    counterpartyMobileNumber: string,
+    counterpartyAccount: string,
+    counterpartyAccountType: string,
+    transactionTimeStamp: Date,
+    initiatorName: string,
+    receiverName: string,
+    cardNumber: string
 }
 

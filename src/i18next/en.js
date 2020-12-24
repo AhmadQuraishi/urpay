@@ -204,4 +204,15 @@ export const en = {
         },
 
     },
+    transactions: {
+        transactions: 'Transactions',
+        filters: 'Filters',
+        transactionType: 'Transaction Type',
+        dateRange: 'DATE RANGE',
+        from: 'From',
+        to: 'To',
+        apply: 'Apply',
+        select: 'Select',
+        clearAll: 'Clear All',
+    },
 };

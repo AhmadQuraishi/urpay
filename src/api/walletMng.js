@@ -1,12 +1,14 @@
 // @flow
-import WalletMngMapping from "./walletMng.mapping";
-import type {GetTerminalDisplayReqType, WalletManageReqType} from "./walletMng.types";
-import {Util} from "../util";
+import WalletMngMapping from './walletMng.mapping';
+import type {GetTerminalDisplayReqType, WalletManageReqType} from './walletMng.types';
+import {Util} from '../util';
+import type {APIConstantsInterface} from './_constants.types';
 
 
 class WalletManage extends WalletMngMapping {
 
     validate: (req: Object)=>*;
+    CONSTANTS: APIConstantsInterface;
 
     constructor(validationFunction: any, callAPI: any, Constants): any {
         super(validationFunction);
@@ -18,12 +20,12 @@ class WalletManage extends WalletMngMapping {
         const FUNCTION_URL = `v1/wallets/${req.walletId}`;
 
         const requestData = {};
-        const msgRqHdr: * = {}
+        const msgRqHdr: * = {};
 
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: Util.Constants.API_URL_TYPES.WALLET
+                type: this.CONSTANTS.API_URL_TYPES.WALLET,
             }, null, msgRqHdr);
             return Promise.resolve(this.getWalletDtsRes(response));
         } catch (e) {
@@ -35,12 +37,12 @@ class WalletManage extends WalletMngMapping {
         const FUNCTION_URL = `v1/terminals/${req.terminalId}`;
 
         const requestData = this.getTerminalDisplayReqMapping(req);
-        const msgRqHdr: * = {}
+        const msgRqHdr: * = {};
 
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: Util.Constants.API_URL_TYPES.WALLET
+                type: this.CONSTANTS.API_URL_TYPES.WALLET,
             }, null, msgRqHdr, requestData);
             return Promise.resolve(this.getWalletDtsRes(response));
         } catch (e) {
@@ -51,6 +53,6 @@ class WalletManage extends WalletMngMapping {
 
 }
 
-export default WalletManage
+export default WalletManage;
 
 

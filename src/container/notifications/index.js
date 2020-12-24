@@ -50,6 +50,7 @@ export const Notifications = (props: Props) => {
                 //update number of records
                 pageDetails.current = {
                     ...pageDetails.current,
+                    pageNumber: pageDetails.current.pageNumber + 1,
                     numberOfRecords: response.body.transactionsCountDetails.recordsCount,
                 };
                 const newData = Util.Functions.SortSectionListOnTitle(data, response.body.retainedMessagesList);
@@ -79,6 +80,7 @@ export const Notifications = (props: Props) => {
         return new Promise(async (resolve) => {
             //get list and start from page 0
             await callAPI(0);
+            pageDetails.current = {...pageDetails.current, pageNumber: 0};
             resolve();
         });
     }, []);

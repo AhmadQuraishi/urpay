@@ -23,16 +23,19 @@ export type NotificationRetainedResType = {
         returnedRecords: number
     },
     retainedMessagesList: {
-        messageId: string,
-        notificationMethod: string,
-        messageHeader: string,
-        messageBody: string,
-        parametersList: { parameterCode: string, parameterValue: string }[],
-        readMessageFlg: boolean,
-        deletedMessageFlg: boolean,
-        receivedDate: string,
-        timeFormat: string,
-        eventCode: string,
+        title: string,
+        data: {
+            messageId: string,
+            notificationMethod: string,
+            messageHeader: string,
+            messageBody: string,
+            parametersList: { parameterCode: string, parameterValue: string }[],
+            readMessageFlg: boolean,
+            deletedMessageFlg: boolean,
+            receivedDate: string,
+            timeFormat: string,
+            eventCode: string,
+        }[]
     }[]
 
 }

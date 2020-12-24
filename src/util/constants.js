@@ -166,6 +166,12 @@ class Constants {
         INBOX: 'INBOX',
     };
 
+    TRANSACTIONS_TYPES = {
+        QR: 'QR',
+        WALLET_TO_WALLET: 'Wallet To Wallet',
+        WALLET_TO_MERCHANT: 'Wallet To Merchant',
+    };
+
 
 }
 

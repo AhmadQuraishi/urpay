@@ -92,7 +92,7 @@ import ScanQR from '../../assets/icons/11-ScanQR-01.svg';
 import Next from '../../assets/icons/next.svg';
 import More from '../../assets/icons/more.svg';
 import Cancel from '../../assets/icons/cancel.svg';
-import DownArrow from '../../assets/icons/down-arrow';
+import DownArrow from '../../assets/icons/down-arrow.svg';
 
 import Mastercard from '../../assets/icons/mastercard.svg';
 import Visa from '../../assets/icons/visa.svg';
@@ -120,6 +120,7 @@ import Search from '../../assets/icons/50-search.svg';
 import Filter from '../../assets/icons/49-filter.svg';
 import Pattern from '../../assets/icons/51-Pattern1.svg';
 import URPay from '../../assets/icons/46-URPay-logo.svg';
+import Calender from '../../assets/icons/61-calendar.svg';
 import MoreMenuFilled from '../../assets/icons/moreIconFilled.svg';
 import {Image} from 'react-native-svg';
 import {Util} from '../../util';
@@ -424,6 +425,9 @@ function Icon(props: Props) {
         case 'MoreMenuFilledVertical':
             return <MoreMenuFilled width={width} height={height} fill={fill}
                                    style={[{transform: [{rotate: '90deg'}]}, style]}/>;
+        case 'Calender':
+            return <Calender width={width} height={height} fill={fill}
+                             style={[style]}/>;
 
         case 'Animation_Profile':
             return (

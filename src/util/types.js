@@ -63,6 +63,8 @@ export interface FunctionsInterface {
     FormatDateRelativeToToday(date: string): string;
 
     SortSectionListOnTitle(currentList: { title: string, data: Object[] }[], newList: { title: string, data: Object[] }[]): { title: string, data: Object[] }[];
+
+    GetTxnType(type: string): string;
 }
 
 export type WalletTypes = 'C' | 'M';

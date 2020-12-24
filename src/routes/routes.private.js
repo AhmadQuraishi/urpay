@@ -21,6 +21,7 @@ import {Util} from '../util';
 import {RequestMoney} from '../container/requests.requestMoney';
 import {Requests_RequestList} from '../container/requests.requestsList';
 import {Notifications} from '../container/notifications';
+import {TransactionsList} from '../container/transactions.list';
 
 
 const Tabs = createBottomTabNavigator();
@@ -49,6 +50,14 @@ const SendMoneyRoutes = () => {
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'sendMoney'} component={SendMoney}/>
             <StackNavigation.Screen name={'addBeneficiary'} component={Beneficiaries_SendMoney}/>
+        </StackNavigation.Navigator>
+    );
+};
+
+const TransactionsListRoutes = () => {
+    return (
+        <StackNavigation.Navigator headerMode={'none'}>
+            <StackNavigation.Screen name={'transactions'} component={TransactionsList}/>
         </StackNavigation.Navigator>
     );
 };
@@ -93,10 +102,10 @@ const PrivateRoutes = [
         visible: true,
     },
     {
-        name: 'Requests',
-        component: RequestsList,
+        name: 'TransactionList',
+        component: TransactionsListRoutes,
         iconName: 'BillPayment2',
-        label: 'Bill Payment',
+        label: 'Transactions',
         visible: true,
     },
 

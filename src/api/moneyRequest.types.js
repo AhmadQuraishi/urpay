@@ -56,8 +56,7 @@ export type MoneyRequestUpdateReqType = {
     "action": string,
     "receiverComments": string,
     "sourceWalletNumber": number
-    }
-}
+    }s
 
 
 export type MoneyRequestUpdateResType = {
@@ -94,42 +93,42 @@ export type MoneyRequestDetailsInquiryReqType={
 }
 
 export type MoneyRequestDetailsInquiryResType={
-    "moneyRequest": {
-        "amount": {
-            "currency": string,
-            "value": number
+    moneyRequest: {
+        amount: {
+            currency: string,
+            value: number
         },
-        "receiverComments": string,
-        "receiverLogo": string,
-        "receiverMobileNumber": string,
-        "receiverNameAr": string,
-        "receiverNameEn": string,
-        "receiverWalletNumber": number,
-        "requestDateAndTime": string,
-        "requesterLogo": string,
-        "requesterMerchantId": number,
-        "requesterMobileNumber": string,
-        "requesterNameAr": string,
-        "requesterNameEn": string,
-        "requesterTerminalId": number,
-        "requesterWalletNumber": number,
-        "status": number,
-        "transactionDescription": number,
-        "transactionPurpose": number
+        receiverComments: string,
+        receiverLogo: string,
+        receiverMobileNumber: string,
+        receiverNameAr: string,
+        receiverNameEn: string,
+        receiverWalletNumber: number,
+        requestDateAndTime: string,
+        requesterLogo: string,
+        requesterMerchantId: number,
+        requesterMobileNumber: string,
+        requesterNameAr: string,
+        requesterNameEn: string,
+        requesterTerminalId: number,
+        requesterWalletNumber: number,
+        status: number,
+        transactionDescription: number,
+        transactionPurpose: number
     }
 }
 
 export type MoneyRequestValidateReqType={
 
-    "amount": {
-        "currency": string,
-        "value": number
+    amount: {
+        currency: string,
+        value: number
     },
-    "receiverMobileNumber": string,
-    "requesterMobileNumber": string,
-    "requesterTerminalId": number,
-    "requesterWalletNumber": number,
-    "transactionRequestType": number
+    receiverMobileNumber: string,
+    requesterMobileNumber: string,
+    requesterTerminalId: number,
+    requesterWalletNumber: number,
+    transactionRequestType: number
 
 }
 
@@ -137,38 +136,38 @@ export type MoneyRequestValidateResType={
     fees: Array<{
             category: string,
             feeAmount: {
-                "currency": string,
+                currency: string,
                 value: number
             },
-            "percentage": number,
-            "type": string,
-            "vatAmount": {
-                "currency": string,
-                "value": number
+            percentage: number,
+            type: string,
+            vatAmount: {
+                currency: string,
+                value: number
             }
         }>
     ,
-    "receiverLogo": string,
-    "receiverNameAr": string,
-    "receiverNameEn": string
+    receiverLogo: string,
+    receiverNameAr: string,
+    receiverNameEn: string
 }
 export type MoneyRequestCreateReqType={
 
 
-    "requestId": string
+    requestId: string
 }
 
 
 export type MoneyRequestCreateResType={
-    "amount": {
+    amount: {
         currency: string,
         value: number
     },
-    "receiveMobileNumber": string,
-    "requesterMobileNumber": string,
-    "requesterTerminalId": number,
-    "requesterWalletNumber": number,
-    "transactionDescription": string,
-    "transactionPurpose": string,
-    "transactionRequestType": string
+    receiveMobileNumber: string,
+    requesterMobileNumber: string,
+    requesterTerminalId: number,
+    requesterWalletNumber: number,
+    transactionDescription: string,
+    transactionPurpose: string,
+    transactionRequestType: string
 }

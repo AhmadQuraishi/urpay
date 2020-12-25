@@ -50,6 +50,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                     try {
                         const paymentRequest = await Util.Functions.SetApplePayPaymentDetails('apple_pay_payment', this.props.t('topUp.applePayProductLabel'), formattedAmt, this.props.t('topUp.applePayProductLabel'), formattedAmt)
                         var paymentProcess = await paymentRequest.show()
+                        console.log('---paymentProcess: ', paymentProcess);
                         const {transactionIdentifier,paymentData} = paymentProcess.details;
                         const response = API.API_Calls
                         /*

@@ -9,9 +9,10 @@ class Payments extends PaymentsMapping {
 
     CallAPI: any;
 
-    constructor(validationFunction: any, callAPI: any): any {
+    constructor(validationFunction: any, callAPI: any, Constants): any {
         super(validationFunction);
         this.CallAPI = callAPI;
+        this.CONSTANTS = Constants;
     }
 
     async initiateCardTopUp(req: InitiateCardTopUpReqType): any {

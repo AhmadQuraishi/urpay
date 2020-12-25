@@ -1,15 +1,15 @@
 // @flow
 
-import {Dimensions, PixelRatio, Platform , I18nManager, Alert as ReactAlert} from "react-native";
+import {Dimensions, PixelRatio, Platform, I18nManager, Alert as ReactAlert} from 'react-native';
 import moment from 'moment';
-import Keychain from "react-native-keychain";
-import CryptoJS from "react-native-crypto-js";
-import {sha256} from "react-native-sha256";
+import Keychain from 'react-native-keychain';
+import CryptoJS from 'react-native-crypto-js';
+import {sha256} from 'react-native-sha256';
 import Constants from './constants';
 import i18n from '../i18next/i18n';
-import {Util} from "./index";
-import AsyncStorage from "@react-native-community/async-storage";
-import RNRestart from "react-native-restart";
+import {Util} from './index';
+import AsyncStorage from '@react-native-community/async-storage';
+import RNRestart from 'react-native-restart';
 
 class Functions {
     constructor() {
@@ -26,9 +26,9 @@ class Functions {
 
         const newSize = (size + 10) * scale;
         if (Platform.OS === 'ios') {
-            return Math.round(PixelRatio.roundToNearestPixel(newSize))
+            return Math.round(PixelRatio.roundToNearestPixel(newSize));
         } else {
-            return Math.round(PixelRatio.roundToNearestPixel(newSize)) - 0
+            return Math.round(PixelRatio.roundToNearestPixel(newSize)) - 0;
         }
     }
 
@@ -49,25 +49,25 @@ class Functions {
         return result ? `${parseInt(result[1], 16)},${parseInt(result[2], 16)},${parseInt(result[3], 16)}` : null;
     }
 
-    MoneyFormat(amount: number, decimalCount: number = 2, decimal: string = ".", thousands: string = ","): string {
+    MoneyFormat(amount: number, decimalCount: number = 2, decimal: string = '.', thousands: string = ','): string {
         try {
             decimalCount = Math.abs(decimalCount);
             decimalCount = isNaN(decimalCount) ? 2 : decimalCount;
 
-            const negativeSign = amount < 0 ? "-" : "";
+            const negativeSign = amount < 0 ? '-' : '';
 
             let i = parseInt(amount = Math.abs(Number(amount) || 0).toFixed(decimalCount)).toString();
             let j = (i.length > 3) ? i.length % 3 : 0;
 
-            return negativeSign + (j ? i.substr(0, j) + thousands : '') + i.substr(j).replace(/(\d{3})(?=\d)/g, "$1" + thousands) + (decimalCount ? decimal + Math.abs(amount - i).toFixed(decimalCount).slice(2) : "");
+            return negativeSign + (j ? i.substr(0, j) + thousands : '') + i.substr(j).replace(/(\d{3})(?=\d)/g, '$1' + thousands) + (decimalCount ? decimal + Math.abs(amount - i).toFixed(decimalCount).slice(2) : '');
         } catch (e) {
-            return false
+            return false;
         }
     };
 
 
     GetIDType(ID: string): any {
-        if (ID.substring(0, 1) === "2") {
+        if (ID.substring(0, 1) === '2') {
             return Constants.IQAMA_ID_TYPE;
         } else {
             return Constants.NATIONAL_ID_TYPE;
@@ -89,7 +89,7 @@ class Functions {
         if (value) {
             return value;
         } else {
-            return "";
+            return '';
         }
     }
 
@@ -114,33 +114,33 @@ class Functions {
     async EnabledBio(username, password) {
         await Keychain.setGenericPassword(username, password, {
             accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
-            accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY
+            accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY,
         });
-        await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO, "true");
+        await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO, 'true');
         return Promise.resolve();
     }
 
     async ResetBio() {
         await Keychain.resetGenericPassword();
-        await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO, "false");
-        return Promise.resolve()
+        await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO, 'false');
+        return Promise.resolve();
     }
 
     GeneratePaymentPayload(amt: number, trackId: string, responseURL?: string, errorURL?: string) {
         const payload = JSON.stringify([{
-            "amt": MoneyFormat(amt).toString(),
-            "action": "1",
-            "password": Util.Constants.PAYMENT_GW_PASS,
-            "id": Util.Constants.PAYMENT_GW_TRNS_ID,
-            "currencyCode": "682",
-            "trackId": trackId.toString(),
-            "udf1": "udf1text",
-            "udf2": "udf2text",
-            "udf3": "udf3text",
-            "udf4": "udf4text",
-            "udf5": "udf5text",
-            "responseURL": "http://34.254.168.73:17080/PGW/Success",
-            "errorURL": "http://34.254.168.73:17080/PGW/Fail"
+            'amt': MoneyFormat(amt).toString(),
+            'action': '1',
+            'password': Util.Constants.PAYMENT_GW_PASS,
+            'id': Util.Constants.PAYMENT_GW_TRNS_ID,
+            'currencyCode': '682',
+            'trackId': trackId.toString(),
+            'udf1': 'udf1text',
+            'udf2': 'udf2text',
+            'udf3': 'udf3text',
+            'udf4': 'udf4text',
+            'udf5': 'udf5text',
+            'responseURL': 'http://34.254.168.73:17080/PGW/Success',
+            'errorURL': 'http://34.254.168.73:17080/PGW/Fail',
         }]);
         const key = CryptoJS.enc.Utf8.parse(Util.Constants.PAYMENT_GW_KEY);
         const iv = CryptoJS.enc.Utf8.parse(Util.Constants.PAYMENT_GW_IV);
@@ -174,7 +174,7 @@ class Functions {
                 resolve(hash.toUpperCase());
             }).catch((e) => {
                 reject(e);
-            })
+            });
         });
     };
 
@@ -192,8 +192,8 @@ class Functions {
      */
     GetMothsList() {
         return (new Array(12).fill(0).map((x, index) => {
-            return ({label: ('0' + (index + 1)).slice(-2), value: index + 1})
-        }))
+            return ({label: ('0' + (index + 1)).slice(-2), value: index + 1});
+        }));
     }
 
     /**
@@ -201,8 +201,8 @@ class Functions {
      */
     GetDaysList() {
         return (new Array(31).fill(0).map((x, index) => {
-            return ({label: ('0' + (index + 1)).slice(-2), value: index + 1})
-        }))
+            return ({label: ('0' + (index + 1)).slice(-2), value: index + 1});
+        }));
     }
 
     /**
@@ -220,13 +220,13 @@ class Functions {
             const currentYear = this.GetHijriYearFromGregorian(gregorian);
             return new Array(length).fill(0).map((x, index) => ({
                 label: (currentYear - index).toString(),
-                value: currentYear - index
-            }))
+                value: currentYear - index,
+            }));
         } else {
             return new Array(length).fill(0).map((x, index) => ({
                 label: (gregorian - index).toString(),
-                value: gregorian - index
-            }))
+                value: gregorian - index,
+            }));
         }
     }
 
@@ -234,8 +234,8 @@ class Functions {
     Alert(header: string, message: string, id: string | number, successButtText: string, failureButtText: string, action: (id: any, isSuccess: boolean) => void) {
         ReactAlert.alert(header, message, [
             {text: successButtText, onPress: action.bind(this, id, true)},
-            {text: failureButtText, onPress: action.bind(this, id, false)}
-        ], {cancelable: false})
+            {text: failureButtText, onPress: action.bind(this, id, false)},
+        ], {cancelable: false});
     };
 
     /**
@@ -248,7 +248,9 @@ class Functions {
      * @constructor
      */
     ValidateSaudiID(id: string) {
-        if (!id) return -1;
+        if (!id) {
+            return -1;
+        }
         id = id.trim();
         if (isNaN(parseInt(id))) {
             return -1;
@@ -274,7 +276,7 @@ class Functions {
     };
 
     ValidateMobile(number: ?number, country: 'SA' = 'SA') {
-        const mobileReg = new RegExp('^[0-9]{8}$')
+        const mobileReg = new RegExp('^[0-9]{8}$');
         return mobileReg.test(number);
     }
 
@@ -292,30 +294,30 @@ class Functions {
 
         //we have to check mada first because MADA is subset of VISA & MASTER
         if (isMada) {
-            return Constants.CREDIT_CARD_TYPES.MADA
+            return Constants.CREDIT_CARD_TYPES.MADA;
         }
         if (isVisa) {
-            return Constants.CREDIT_CARD_TYPES.VISA
+            return Constants.CREDIT_CARD_TYPES.VISA;
         }
         if (isMaster) {
-            return Constants.CREDIT_CARD_TYPES.MASTER
+            return Constants.CREDIT_CARD_TYPES.MASTER;
         }
-        return false
+        return false;
     }
 
     CalculateFees(data: { category: string, txnAmt: number, percentage?: number, feeAmt: number, vatAmt: number }): { total: number, fee: number } {
         if (data.category === Constants.FEES_CATEGORIES.FIXED) {
             return ({
                 total: parseFloat(data.txnAmt) + parseFloat(data.feeAmt) + parseFloat(data.vatAmt),
-                fee: data.feeAmt
-            })
+                fee: data.feeAmt,
+            });
         } else {
             //percentage
             const feeAmt = parseFloat(data.txnAmt) * (parseFloat(data.percentage) / 100);
             return ({
                 total: parseFloat(data.txnAmt) + feeAmt + parseFloat(data.vatAmt),
-                fee: feeAmt
-            })
+                fee: feeAmt,
+            });
         }
     }
 
@@ -325,7 +327,7 @@ class Functions {
         let additionalData = '';
         let AdditionalAmounts = '';
         let saqrDataObj = {};
-        let crc = '1111'
+        let crc = '1111';
         //validating postal code should start with 1-8 only
         if (QR.postalCode) {
             let str = QR.postalCode.toString();
@@ -350,7 +352,7 @@ class Functions {
                 maxLength: 2,
                 id: '00',
                 mandatory: true,
-                value: QR.to === 'merchant' ? '01' : '02'
+                value: QR.to === 'merchant' ? '01' : '02',
             },//static
             {name: 'PointofInitiationMethod', maxLength: 2, id: '01', mandatory: true, value: QR.dynamic ? '12' : '11'},//static code or dynamic code
             {name: 'visa', maxLength: 99, id: '02', mandatory: false, value: QR.visa},
@@ -480,7 +482,7 @@ class Functions {
                 default:
                     return '';
             }
-        }
+        };
 
         const addAmountItems = (id) => {
             switch (id) {
@@ -492,7 +494,7 @@ class Functions {
                 default:
                     return '';
             }
-        }
+        };
 
         const additionalDataItems = (id) => {
             switch (id) {
@@ -524,7 +526,7 @@ class Functions {
                 default:
                     return '';
             }
-        }
+        };
 
         const idItems = (id) => {
             switch (id) {
@@ -543,7 +545,7 @@ class Functions {
                 default:
                     return '';
             }
-        }
+        };
 
         const mainItems = (id) => {
             switch (id) {
@@ -576,9 +578,9 @@ class Functions {
                 case '55':
                     return 'tipOrConvenienceIndecator';
                 case '56':
-                    return 'fixedFee'
+                    return 'fixedFee';
                 case '57':
-                    return 'PercentFee'
+                    return 'PercentFee';
                 case '58':
                     return 'countryCode';
                 case '59':
@@ -592,21 +594,25 @@ class Functions {
                 case '63':
                     return 'crc';
                 case '64':
-                    return "tampleteLanguage"
-                default:
-                    return ""
+                    return 'tampleteLanguage';
             }
-        }
+        };
 
 
         //============== START ================
         let string = QR;
-        const obj = {};
+        let obj = {};
+        let isValid = true;
         while (string !== '') {
             let Length = string.substring(2, 4);
             let id = string.substring(0, 2);
             let objName = mainItems(id);
-            obj[objName] = string.substring(4, 4 + parseInt(Length));
+            if (isNaN(Length) || objName === undefined) {
+                isValid = false;
+                break;
+            }
+            let item = string.substring(4, 4 + parseInt(Length));
+            obj[objName] = item;
             string = string.substring(4 + parseInt(Length));
 
         }
@@ -618,27 +624,39 @@ class Functions {
                 let _id = obj.substring(0, 2);
 
                 let objName = type === 'id' ? idItems(_id) : type === 'addData' ? additionalDataItems(_id) : type === 'lang' ? LangItems(_id) : addAmountItems(_id);
-                obj2[objName] = obj.substring(4, 4 + parseInt(Length));
+                if (isNaN(Length) || objName === undefined) {
+                    isValid = false;
+                    break;
+                }
+                let subitem = obj.substring(4, 4 + parseInt(Length));
+                obj2[objName] = subitem;
                 obj = obj.substring(4 + parseInt(Length));
             }
-            return obj2;
-        }
+            if (isValid) {
+                return obj2;
+            }
+            return;
+        };
 
         if (obj.templateContent !== undefined) {
             obj.templateContent = getIDDATA(obj.templateContent, 'id');
         }
         if (obj.additionalData !== undefined) {
             obj.additionalData = getIDDATA(obj.additionalData, 'addData');
-        }
-        if (obj.additionalData.AdditionalAmounts !== undefined) {
-            obj.additionalData.AdditionalAmounts = getIDDATA(obj.additionalData.AdditionalAmounts, 'add');
+            if (obj.additionalData !== undefined && obj.additionalData.AdditionalAmounts !== undefined) {
+                obj.additionalData.AdditionalAmounts = getIDDATA(obj.additionalData.AdditionalAmounts, 'add');
+            }
         }
         if (obj.tampleteLanguage !== undefined) {
             obj.tampleteLanguage = getIDDATA(obj.tampleteLanguage, 'lang');
         }
-        obj['to'] = obj.PayloadFormatIndicator === '01' ? 'merchant' : 'consumer'
-        obj['dynamic'] = obj.PointofInitiationMethod === '12'
-        return obj;
+        obj['to'] = obj.PayloadFormatIndicator === '01' ? 'merchant' : 'consumer';
+
+        if (isValid) {
+            return obj;
+        } else {
+            return isValid;
+        }
     }
 
     SetApplePayPaymentDetails(id: string, displayItemLabel: string, displayItemPrice: string, totalLabel: string, totalAmt: string) {
@@ -647,13 +665,13 @@ class Functions {
             displayItems: [
                 {
                     label: displayItemLabel,
-                    amount: {currency: 'SAR', value: displayItemPrice}
-                }
+                    amount: {currency: 'SAR', value: displayItemPrice},
+                },
             ],
             total: {
                 label: totalLabel,
-                amount: {currency: 'SAR', value: totalAmt}
-            }
+                amount: {currency: 'SAR', value: totalAmt},
+            },
         };
 
         return new PaymentRequest(Constants.APPLE_PAY_METHOD_DATA, details);
@@ -666,7 +684,7 @@ class Functions {
      * @constructor
      */
     MoneyFormatRemove(amount: string) {
-        return amount.replace(",", "");
+        return amount.replace(',', '');
     }
 
     GetLanguageDirection(lang: string) {
@@ -693,7 +711,7 @@ class Functions {
             const direction = this.GetLanguageDirection(language);
 
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, language);
-            this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', 'Yes', 'Cancel', async(id, isSuccess) => {
+            this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', 'Yes', 'Cancel', async (id, isSuccess) => {
                 if (isSuccess) {
                     if (direction === 'rtl') {
                         await I18nManager.forceRTL(true);
@@ -705,6 +723,42 @@ class Functions {
             });
         } catch (e) {
             console.log(e);
+        }
+    }
+
+    FormatDateRelativeToToday(date: string): string {
+        const momentDate = moment(date);
+        return moment(momentDate).calendar(null, {
+            lastDay: '[Yesterday]',
+            sameDay: '[Today]',
+            nextDay: '[Tomorrow]',
+            lastWeek: '[last] dddd',
+            nextWeek: 'dddd',
+            sameElse: 'DD-MM-YYYY',
+        });
+    }
+
+    SortSectionListOnTitle(currentList: { title: string, data: Object[] }[], newList: { title: string, data: Object[] }[]) {
+        let list = currentList;
+        if (currentList && currentList[currentList.length - 1].title === newList[0].title) {
+            list = [...currentList];
+            currentList[currentList.length - 1].data.push(...newList[0].data);
+            return ([...list === null ? [] : currentList, ...newList.slice(1)]);
+        } else {
+            return ([...list === null ? [] : currentList, ...newList]);
+        }
+    }
+
+    GetTxnType(type: string) {
+        switch (type) {
+            case 'QR':
+                return 'QR';
+            case 'WALLET_TO_WALLET':
+                return 'Wallet To Wallet';
+            case 'WALLET_TO_MERCHANT':
+                return 'Wallet To Merchant';
+            default:
+                return '---';
         }
     }
 

@@ -35,12 +35,12 @@ export const Beneficiaries_SendMoney = (props: Props) => {
     return (
         <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
             <AppHeader leftIcon={{icon: 'Back', action: goBack}} headerText={t('beneficiaries.newTrans')}/>
-            <Tabs type={0} activeTab={selectedTransferType} onPress={changeSelectedTransferType}
+            <Tabs type={1} activeTab={selectedTransferType} onPress={changeSelectedTransferType}
                   items={[t('beneficiaries.local'), t('beneficiaries.international')]}
                   style={{marginTop: 20, marginHorizontal: 20}}/>
             {
                 selectedTransferType === 0 &&
-                <Tabs type={1} activeTab={selectedLocalTransferType} onPress={changeSelectedLocalTransferType}
+                <Tabs type={0} activeTab={selectedLocalTransferType} onPress={changeSelectedLocalTransferType}
                       items={[t('general.urPay'), t('beneficiaries.otherBanks')]}
                       style={{marginTop: 40, marginHorizontal: 20}}/>
             }

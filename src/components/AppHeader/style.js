@@ -4,14 +4,14 @@ import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 
 
-const header_height = 60;
+const header_height = AppStyles.header_height;
 const style = StyleSheet.create({
     mainContainerWithChildren: {
         width: '100%',
         flexDirection: 'row',
         alignItems: 'flex-end',
         backgroundColor: 'transparent',
-        height: hasNotch() ? header_height + 30 : header_height,
+        minHeight: header_height,
         paddingLeft: AppStyles.page_padding,
         paddingRight: AppStyles.page_padding
     },
@@ -24,7 +24,7 @@ const style = StyleSheet.create({
         backgroundColor: AppStyles.body_bg_color_1,
         paddingLeft: AppStyles.page_padding,
         paddingRight: AppStyles.page_padding,
-        height: hasNotch() ? header_height + 30 : header_height,
+        height: header_height,
     },
     headerText: {
         color: AppStyles.base_color_10,

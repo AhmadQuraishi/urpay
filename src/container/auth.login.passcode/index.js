@@ -1,18 +1,18 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
-import Passcode from "../../components/Passcode";
-import {useTranslation} from "react-i18next";
-import {useDispatch, useSelector} from "react-redux";
-import API from "../../api";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import SetUserDetails from "../../redux/redux.actions/setUserDetails";
-import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
-import type {ReducerTypes} from "../../redux/redux.reducers";
-import {Loader} from "../../components/Loader";
-import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
-import AsyncStorage from "@react-native-community/async-storage";
-import {Util} from "../../util";
+import Passcode from '../../components/Passcode';
+import {useTranslation} from 'react-i18next';
+import {useDispatch, useSelector} from 'react-redux';
+import API from '../../api';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import SetUserDetails from '../../redux/redux.actions/setUserDetails';
+import {LOGIN_STATUS, SetLoginStatus} from '../../redux/redux.actions/setLoginStatus';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {Loader} from '../../components/Loader';
+import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
+import AsyncStorage from '@react-native-community/async-storage';
+import {Util} from '../../util';
 
 
 type Props = {
@@ -27,27 +27,32 @@ export const Login_Passcode = (props: Props) => {
 
     const onSubmit = React.useCallback(async (passcode) => {
         return new Promise(async (resolve, reject) => {
-            setSubmitting(true);
-            const response = await Util.SharedProcess.LoginProcess({
-                passcode: passcode,
-                otpToken: reduxState.LoginProcessStatues.otpRef,
-                mobileNum: reduxState.LoginProcessStatues.mobile,
-                poiNum: reduxState.LoginProcessStatues.poiNumber,
-                lang: i18n.language
-            })
-            dispatch(SetLoginProcessDataAction({deviceId: response.deviceId, passcode: passcode}))
-            setSubmitting(false);
-            //navigate to
-            props.navigation.navigate('Auth_EnableBio');
-            resolve();
+            try {
+                setSubmitting(true);
+                const response = await Util.SharedProcess.LoginProcess({
+                    passcode: passcode,
+                    otpToken: reduxState.LoginProcessStatues.otpRef,
+                    mobileNum: reduxState.LoginProcessStatues.mobile,
+                    poiNum: reduxState.LoginProcessStatues.poiNumber,
+                    lang: i18n.language,
+                });
+                dispatch(SetLoginProcessDataAction({deviceId: response.deviceId, passcode: passcode}));
+                setSubmitting(false);
+                //navigate to
+                props.navigation.navigate('Auth_EnableBio');
+                resolve();
+            } catch (e) {
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+                setSubmitting(false);
+            }
 
-        })
+        });
     }, []);
 
     const close = () => {
         //if the user clicks on back we will redirect to login page
         props.navigation.navigate('Login');
-    }
+    };
 
     return (
         <View style={{flex: 1}}>

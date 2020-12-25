@@ -2,26 +2,26 @@
 import * as React from 'react';
 import {Modal, TouchableOpacity} from 'react-native';
 import * as Keychain from 'react-native-keychain';
-import AsyncStorage from "@react-native-community/async-storage";
+import AsyncStorage from '@react-native-community/async-storage';
 import style from './style';
-import Icon from "../../components/Icons";
+import Icon from '../../components/Icons';
 import API from '../../api';
-import {Util} from "../../util";
-import Button from "../../components/Button";
-import CustomToast from "../../components/customToast";
-import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
-import {useDispatch} from "react-redux";
-import {Loader} from "../../components/Loader";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import {Login_WithCamera_Passcode} from "../auth.login.withCamera.passcode";
-import {Pages_ScanQR} from "../../components/Pages.scanQR";
-import {AppHeader} from "../../components/AppHeader";
-import {MoreOptions} from "./MoreOption";
-import {QRModal} from "../../components/QRModal";
-import {ProfilePicture} from "../../components/ProfilePicture";
-import {useTranslation} from "react-i18next";
-import {TransferProcess} from "../../components/TransferProcess";
-import type {QRType} from "../../util/types";
+import {Util} from '../../util';
+import Button from '../../components/Button';
+import CustomToast from '../../components/customToast';
+import {LOGIN_STATUS, SetLoginStatus} from '../../redux/redux.actions/setLoginStatus';
+import {useDispatch} from 'react-redux';
+import {Loader} from '../../components/Loader';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {Login_WithCamera_Passcode} from '../auth.login.withCamera.passcode';
+import {Pages_ScanQR} from '../../components/Pages.scanQR';
+import {AppHeader} from '../../components/AppHeader';
+import {MoreOptions} from './MoreOption';
+import {QRModal} from '../../components/QRModal';
+import {ProfilePicture} from '../../components/ProfilePicture';
+import {useTranslation} from 'react-i18next';
+import {TransferProcess} from '../../components/TransferProcess';
+import type {QRType} from '../../util/types';
 
 
 type Props = {};
@@ -48,7 +48,7 @@ export const Login_WithCamera = (props: Props): * => {
                         setUserDisplayName(ar);
                     }
                 } else {
-                    setUserDisplayName(t('loginWithCamera.helloThere'))
+                    setUserDisplayName(t('loginWithCamera.helloThere'));
                 }
             });
     }, []);
@@ -59,7 +59,7 @@ export const Login_WithCamera = (props: Props): * => {
 
     const closePasscodeModal = () => {
         setIsPasscodeVisible(false);
-    }
+    };
 
     const showQRToggle = React.useCallback(() => {
         setShowQR(!showQR);
@@ -74,7 +74,7 @@ export const Login_WithCamera = (props: Props): * => {
 
         //close my qr code in case its open
         setShowQR(false);
-        const result = Util.Functions.GetDataFromQR(code)
+        const result = Util.Functions.GetDataFromQR(code);
         if (result) {
             setTxnDetails(result);
         } else {
@@ -98,9 +98,9 @@ export const Login_WithCamera = (props: Props): * => {
             setSubmitting(true);
             const cred = await Util.Functions.BioAuthentication({
                 accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
-                authenticationPrompt: {title: "Scan QR Code"},
+                authenticationPrompt: {title: 'Scan QR Code'},
                 accessible: Keychain.ACCESSIBLE.ALWAYS,
-                authenticationType: Keychain.AUTHENTICATION_TYPE.BIOMETRICS
+                authenticationType: Keychain.AUTHENTICATION_TYPE.BIOMETRICS,
             });
 
             if (cred) {
@@ -114,10 +114,10 @@ export const Login_WithCamera = (props: Props): * => {
         } catch (e) {
             setSubmitting(false);
             switch (e.code) {
-                case "-128":
+                case '-128':
                     setIsPasscodeVisible(true);
                     break;
-                case "-25293":
+                case '-25293':
                     setIsPasscodeVisible(true);
                     console.log('user entered fingerprint multip times');
                     break;
@@ -147,7 +147,7 @@ export const Login_WithCamera = (props: Props): * => {
         <>
             <Pages_ScanQR showQRCode={showQRToggle} scannedQRCode={QRCodeScanned} enableQRScanning={enableQRScanning}>
                 <>
-                    <AppHeader style={{position: 'absolute', top: 0, zIndex: 100}}>
+                    <AppHeader style={{position: 'absolute', top: 0, left: 0, zIndex: 100}}>
                         <TouchableOpacity style={style.sideNavIconContainer} onPress={onMenuToggle}>
                             <Icon name={'side-menu'} width={30} height={30} fill={'#fff'}/>
                         </TouchableOpacity>

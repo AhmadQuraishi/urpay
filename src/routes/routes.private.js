@@ -1,23 +1,27 @@
 import * as React from 'react';
-import {Dashboard} from "../container/dashboard";
-import {createStackNavigator} from "@react-navigation/stack";
-import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
-import {createDrawerNavigator} from "@react-navigation/drawer";
-import {DrawerContent} from "../components/Navigation.DrawerNav/drawerContent";
-import TabNavigationContent from "../components/Navigation.TabNav";
-import {IsRajhiCustomer} from "../container/upgrade.isRajhiCustomer";
+import {Dashboard} from '../container/dashboard';
+import {createStackNavigator} from '@react-navigation/stack';
+import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
+import {createDrawerNavigator} from '@react-navigation/drawer';
+import {DrawerContent} from '../components/Navigation.DrawerNav/drawerContent';
+import TabNavigationContent from '../components/Navigation.TabNav';
+import {IsRajhiCustomer} from '../container/upgrade.isRajhiCustomer';
 
-import Profile from "../container/profile";
-import {TopupList} from "../container/topup.list";
-import {Topup_EnterAmount} from "../container/topup.enterAmount";
-import {Topup_Success} from "../container/topup.success";
-import Profile_KYC from "../container/profile.KYC";
-import {Topup_CardManagement} from "../container/topup.cardManagement";
-import {Navigation_MoreNav} from "../components/Navigation.moreNav";
-import Topup_EnterAmount_V2 from "../container/topup.enterAmount_v2";
-import {SendMoney} from "../container/sendMoney";
-import {Beneficiaries_SendMoney} from "../container/sendMoney.beneficiaries.create";
-import {Util} from "../util";
+import Profile from '../container/profile';
+import {TopupList} from '../container/topup.list';
+import {Topup_EnterAmount} from '../container/topup.enterAmount';
+import {Topup_Success} from '../container/topup.success';
+import Profile_KYC from '../container/profile.KYC';
+import {Topup_CardManagement} from '../container/topup.cardManagement';
+import {Navigation_MoreNav} from '../components/Navigation.moreNav';
+import Topup_EnterAmount_V2 from '../container/topup.enterAmount_v2';
+import {SendMoney} from '../container/sendMoney';
+import {Beneficiaries_SendMoney} from '../container/sendMoney.beneficiaries.create';
+import {Util} from '../util';
+import {RequestMoney} from '../container/requests.requestMoney';
+import {Requests_RequestList} from '../container/requests.requestsList';
+import {Notifications} from '../container/notifications';
+import {TransactionsList} from '../container/transactions.list';
 
 
 const Tabs = createBottomTabNavigator();
@@ -36,6 +40,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'TopupCardManage'} component={Topup_CardManagement}/>
             <StackNavigation.Screen name={'TopupSuccess'} component={Topup_Success}/>
             <StackNavigation.Screen name={'ProfileKYC'} component={Profile_KYC}/>
+            <StackNavigation.Screen name={'Notification'} component={Notifications}/>
         </StackNavigation.Navigator>
     );
 };
@@ -46,8 +51,32 @@ const SendMoneyRoutes = () => {
             <StackNavigation.Screen name={'sendMoney'} component={SendMoney}/>
             <StackNavigation.Screen name={'addBeneficiary'} component={Beneficiaries_SendMoney}/>
         </StackNavigation.Navigator>
-    )
-}
+    );
+};
+
+const TransactionsListRoutes = () => {
+    return (
+        <StackNavigation.Navigator headerMode={'none'}>
+            <StackNavigation.Screen name={'transactions'} component={TransactionsList}/>
+        </StackNavigation.Navigator>
+    );
+};
+
+const RequestMoneyRoutes = () => {
+    return (
+        <StackNavigation.Navigator headerMode={'none'}>
+            <StackNavigation.Screen name={'requestMoney'} component={RequestMoney}/>
+        </StackNavigation.Navigator>
+    );
+};
+
+const RequestsList = () => {
+    return (
+        <StackNavigation.Navigator headerMode={'none'}>
+            <StackNavigation.Screen name={'requestsList'} component={Requests_RequestList}/>
+        </StackNavigation.Navigator>
+    );
+};
 
 
 const PrivateRoutes = [
@@ -56,35 +85,35 @@ const PrivateRoutes = [
         component: DashboardRoutes,
         iconName: 'Home',
         label: 'Home',
-        visible: true
+        visible: true,
     },
     {
         name: 'SendMoney',
         component: SendMoneyRoutes,
         iconName: 'SendMoney2',
         label: 'Send Money',
-        visible: true
+        visible: true,
     },
     {
         name: 'RequestMoney',
-        component: DashboardRoutes,
+        component: RequestMoneyRoutes,
         iconName: 'RequestMoney2',
         label: 'Request Money',
-        visible: true
+        visible: true,
     },
     {
-        name: 'BillPayment',
-        component: DashboardRoutes,
+        name: 'TransactionList',
+        component: TransactionsListRoutes,
         iconName: 'BillPayment2',
-        label: 'Bill Payment',
-        visible: true
+        label: 'Transactions',
+        visible: true,
     },
 
 
     //---
     {
         iconName: 'More',
-        label: "More",
+        label: 'More',
         component: Navigation_MoreNav,
         name: 'MoreNav',
 
@@ -92,52 +121,52 @@ const PrivateRoutes = [
 
     {
         iconName: 'GovPayment2',
-        label: "Goverment Payment",
+        label: 'Goverment Payment',
         component: DashboardRoutes,
         name: 'GovPayment',
 
     },
     {
         iconName: 'Cards2',
-        label: "Cards",
+        label: 'Cards',
         component: DashboardRoutes,
-        name: 'Cards'
+        name: 'Cards',
 
     },
     {
         iconName: 'Accounts',
-        label: "Accounts",
+        label: 'Accounts',
         component: DashboardRoutes,
-        name: 'Accounts'
+        name: 'Accounts',
 
     },
     {
         iconName: 'CardsWithdraw',
-        label: "Cash Withdrawal",
+        label: 'Cash Withdrawal',
         component: DashboardRoutes,
-        name: 'CardsWithdraw'
+        name: 'CardsWithdraw',
 
     },
     {
         iconName: 'Profile2',
-        label: "Profile",
+        label: 'Profile',
         component: Profile,
-        name: 'Profile'
+        name: 'Profile',
     },
     {
         iconName: 'Locator',
-        label: "Locator",
+        label: 'Locator',
         component: DashboardRoutes,
-        name: 'Locator'
+        name: 'Locator',
     },
     {
         iconName: 'Help',
-        label: "Help and Support",
+        label: 'Help and Support',
         component: DashboardRoutes,
-        name: 'Help'
+        name: 'Help',
 
     },
-]
+];
 
 //===================== RENDER NAVIGATION COMPONENT ========================
 const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
@@ -152,11 +181,11 @@ const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
                             <Tabs.Screen key={route.name} name={route.name}
                                          options={{tabBarIcon: route.iconName, tabBarLabel: route.label}}
                                          component={route.component}/>
-                        )
+                        );
                     })
                 }
             </Tabs.Navigator>
-        )
+        );
     } else {
         return (
             <Drawer.Navigator drawerContent={props => (<DrawerContent {...props}/>)}>
@@ -164,13 +193,13 @@ const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
                     PrivateRoutes.map((route, index) => {
                         return (
                             <Drawer.Screen key={route.name} name={route.name} component={route.component}/>
-                        )
+                        );
                     })
                 }
             </Drawer.Navigator>
-        )
+        );
     }
-}
+};
 
 
-export default PrivateNavigation
+export default PrivateNavigation;

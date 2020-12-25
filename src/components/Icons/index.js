@@ -89,10 +89,10 @@ import MyQR2 from '../../assets/icons/26-My QR-01.svg';
 import Scanning from '../../assets/icons/12-scanning-01.svg';
 import MyQR from '../../assets/icons/10-myQR.svg';
 import ScanQR from '../../assets/icons/11-ScanQR-01.svg';
-import Next from '../../assets/icons/next.svg'
-import More from '../../assets/icons/more.svg'
-import Cancel from '../../assets/icons/cancel.svg'
-import DownArrow from '../../assets/icons/down-arrow'
+import Next from '../../assets/icons/next.svg';
+import More from '../../assets/icons/more.svg';
+import Cancel from '../../assets/icons/cancel.svg';
+import DownArrow from '../../assets/icons/down-arrow.svg';
 
 import Mastercard from '../../assets/icons/mastercard.svg';
 import Visa from '../../assets/icons/visa.svg';
@@ -120,9 +120,11 @@ import Search from '../../assets/icons/50-search.svg';
 import Filter from '../../assets/icons/49-filter.svg';
 import Pattern from '../../assets/icons/51-Pattern1.svg';
 import URPay from '../../assets/icons/46-URPay-logo.svg';
-import {Image} from "react-native-svg";
-import {Util} from "../../util";
-import i18n from "../../i18next/i18n";
+import Calender from '../../assets/icons/61-calendar.svg';
+import MoreMenuFilled from '../../assets/icons/moreIconFilled.svg';
+import {Image} from 'react-native-svg';
+import {Util} from '../../util';
+import i18n from '../../i18next/i18n';
 
 
 type Props = {
@@ -158,7 +160,8 @@ function Icon(props: Props) {
         case 'RightSide':
             return <RightSide width={width} height={height} fill={fill}/>;
         case 'Back':
-            return <Back width={width} height={height} fill={fill} style={{transform: [{rotateZ: Util.Functions.GetLanguageDirection(i18n.language) === 'rtl' ? '180deg' : '0deg'}],}}/>;
+            return <Back width={width} height={height} fill={fill}
+                         style={{transform: [{rotateZ: Util.Functions.GetLanguageDirection(i18n.language) === 'rtl' ? '180deg' : '0deg'}]}}/>;
         case 'Configuration':
             return <Configuration width={width} height={height} fill={fill}/>;
         case 'Profile2':
@@ -174,12 +177,13 @@ function Icon(props: Props) {
                 ) : (
                     <YSendMoney width={width} height={height} fill={fill}/>
                 );
-            } else
+            } else {
                 return Platform.OS === 'ios' ? (
                     <SendMoneyIOS width={width} height={height} fill={fill}/>
                 ) : (
                     <SendMoney width={width} height={height} fill={fill}/>
                 );
+            }
         case 'SendMoney2':
             return Platform.OS === 'ios' ? (
                 <SendMoney2IOS width={width} height={height} fill={fill}/>
@@ -199,12 +203,13 @@ function Icon(props: Props) {
                 ) : (
                     <YRequestMoney width={width} height={height} fill={fill}/>
                 );
-            } else
+            } else {
                 return Platform.OS === 'ios' ? (
                     <RequestMoney1IOS width={width} height={height} fill={fill}/>
                 ) : (
                     <RequestMoney width={width} height={height} fill={fill}/>
                 );
+            }
         case 'RequestMoney2':
             return Platform.OS === 'ios' ? (
                 <RequestMoney2IOS width={width} height={height} fill={fill}/>
@@ -242,12 +247,13 @@ function Icon(props: Props) {
                 ) : (
                     <YCards width={width} height={height} fill={fill}/>
                 );
-            } else
+            } else {
                 return Platform.OS === 'ios' ? (
                     <CardsIOS width={width} height={height} fill={fill}/>
                 ) : (
                     <Cards width={width} height={height} fill={fill}/>
                 );
+            }
         case 'Cards2':
             return Platform.OS === 'ios' ? (
                 <Cards2IOS width={width} height={height} fill={fill}/>
@@ -298,12 +304,13 @@ function Icon(props: Props) {
                 ) : (
                     <YMarketPlace width={width} height={height} fill={fill}/>
                 );
-            } else
+            } else {
                 return Platform.OS === 'ios' ? (
                     <MarketPlaceIOS width={width} height={height} fill={fill}/>
                 ) : (
                     <MarketPlace width={width} height={height} fill={fill}/>
                 );
+            }
 
         case 'PersonalInfo':
             return <PersonalInfo width={width} height={height} fill={fill}/>;
@@ -379,7 +386,7 @@ function Icon(props: Props) {
         case 'More':
             return <More width={width} height={height} fill={fill} style={style}/>;
         case 'MoreVertical':
-            return <More width={width} height={height} fill={fill} style={[{transform:[{rotate:'90deg'}]},style]}/>;
+            return <More width={width} height={height} fill={fill} style={[{transform: [{rotate: '90deg'}]}, style]}/>;
         case 'Badge':
             return <Badge width={width} height={height} fill={fill || '#F6B6B6'} style={style}/>;
         case 'BadgeLessBenefit':
@@ -413,48 +420,56 @@ function Icon(props: Props) {
             return <Pattern width={width} height={height} fill={fill} style={style}/>;
         case 'URPay':
             return <URPay width={width} height={height} fill={fill} style={style}/>;
+        case 'MoreMenuFilled':
+            return <MoreMenuFilled width={width} height={height} fill={fill} style={style}/>;
+        case 'MoreMenuFilledVertical':
+            return <MoreMenuFilled width={width} height={height} fill={fill}
+                                   style={[{transform: [{rotate: '90deg'}]}, style]}/>;
+        case 'Calender':
+            return <Calender width={width} height={height} fill={fill}
+                             style={[style]}/>;
 
         case 'Animation_Profile':
             return (
                 <LottieView source={require('../../assets/icons/9993-name-proile-icon-animation-stroke.json')} autoPlay
-                            loop style={style}/>)
+                            loop style={style}/>);
         case 'Animation_Rocket':
             return (
                 <LottieView source={require('../../assets/icons/18889-rocket-qualibrate.json')} speed={0.5} autoPlay
-                            loop style={style}/>)
+                            loop style={style}/>);
         case 'Animation_Profile_Searching':
             return (
                 <LottieView source={require('../../assets/icons/27506-search-for-employee.json')} speed={0.5} autoPlay
-                            loop style={style}/>)
+                            loop style={style}/>);
         case 'Animation_Loading':
             return (
-                <LottieView source={require('../../assets/icons/197-glow-loading.json')} autoPlay loop style={style}/>)
+                <LottieView source={require('../../assets/icons/197-glow-loading.json')} autoPlay loop style={style}/>);
         case 'Animation_Fingerprint':
             return (
                 <LottieView source={require('../../assets/icons/2596-fingerprint-success.json')} speed={0.5} autoPlay
-                            loop style={style}/>)
+                            loop style={style}/>);
         case 'Animation_Notifications':
             return (
                 <LottieView source={require('../../assets/icons/24841-bell-notification.json')} speed={0.5} autoPlay
                             loop
-                            style={style}/>)
+                            style={style}/>);
         case 'Animation_Payment_Success':
             return (
                 <LottieView source={require('../../assets/icons/18923-payment-success.json')} autoPlay loop={false}
-                            style={style}/>)
+                            style={style}/>);
         case 'Animation_Splashscreen':
             return (
                 <LottieView source={require('../../assets/icons/434-gradient-animated-background.json')} autoPlay
                             loop={true}
-                            style={style}/>)
+                            style={style}/>);
         case 'Animation_Rajhi_Search':
             return (
                 <LottieView source={require('../../assets/icons/search-file-updated-colors.json')} autoPlay loop={true}
-                            style={style}/>)
+                            style={style}/>);
         case 'Animation_Success':
             return (
                 <LottieView source={require('../../assets/icons/last_success.json')} speed={0.8} autoPlay loop={false}
-                            style={style}/>)
+                            style={style}/>);
 
 
         default:

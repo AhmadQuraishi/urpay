@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Animated, Dimensions, Modal, Platform, ScrollView, View,} from 'react-native';
+import {Animated, Dimensions, Modal, Platform, ScrollView, View} from 'react-native';
 import _style from './_style';
 import {AppHeader} from '../../components/AppHeader';
 import Text from '../../components/Text';
@@ -12,11 +12,11 @@ import {Savings} from './savings';
 import Icon from '../../components/Icons';
 import {useSelector} from 'react-redux';
 import {UpgradeMessage} from '../upgrade.message';
-import {Dashboard_Camera} from "./camera";
-import {Dashboard_TransactionsList} from "./transactionList";
-import {Dashboard_ActionCards} from "./actionCards";
-import type {ReducerTypes} from "../../redux/redux.reducers";
-import {useTranslation} from "react-i18next";
+import {Dashboard_Camera} from './camera';
+import {Dashboard_TransactionsList} from './transactionList';
+import {Dashboard_ActionCards} from './actionCards';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {useTranslation} from 'react-i18next';
 
 type Props = {};
 export const Dashboard = (props: Props): any => {
@@ -137,8 +137,12 @@ export const Dashboard = (props: Props): any => {
     const onScroll = React.useCallback(() => {
         return (Animated.event([
             {nativeEvent: {contentOffset: {y: yAnimatedValue}}},
-        ], {useNativeDriver: false}))
-    })
+        ], {useNativeDriver: false}));
+    });
+
+    const notifications = React.useCallback(() => {
+        props.navigation.push('Notification')
+    }, []);
 
     return (
         <ScrollView horizontal={true} scrollEnabled={Platform.OS === 'ios'} pagingEnabled={true}
@@ -156,7 +160,7 @@ export const Dashboard = (props: Props): any => {
                                    {icon: 'Chat', action: menuToggle},
                                    {
                                        icon: 'Notifications',
-                                       action: menuToggle,
+                                       action: notifications,
                                    },
                                    {icon: 'Profile', action: openProfile},
                                ]}
@@ -165,8 +169,8 @@ export const Dashboard = (props: Props): any => {
                     <Text withAnimation={true} size={5} weight={'light'} style={[_style.userName, userNameAnimation]}>
                         {
                             reduxState.UserDetails.showingNameBasedOnLang
-                            ? `${t('dashboard.goodMorning')} ${reduxState.UserDetails.showingNameBasedOnLang}`
-                            : t('dashboard.hello')
+                                ? `${t('dashboard.goodMorning')} ${reduxState.UserDetails.showingNameBasedOnLang}`
+                                : t('dashboard.hello')
                         }
                     </Text>
                     <Animated.View style={[_style.lineSeparator, lineSeparatorAnimation]}/>

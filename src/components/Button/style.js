@@ -33,7 +33,7 @@ const style = StyleSheet.create({
     },
     tertiaryContainer: {
         borderColor: AppStyles.primary_color_2,
-        borderWidth: 0,
+        borderWidth: 1,
         backgroundColor: 'transparent',
         shadowColor: AppStyles.secondary_color_2,
         shadowOffset: {width: 2, height: 2},

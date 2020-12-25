@@ -1,17 +1,20 @@
 // @flow
 
-import type {AuthenticationInterface} from "./authentication.types";
-import type {PaymentsInterface} from "./payments.types";
-import type {ConsumerMngInterface} from "./consumerMng.types";
-import type {TransfersInterface} from "./transfers.types";
-import type {WalletManageInterface} from "./walletMng.types";
-import type {APIHeaderType} from "../util/types";
-import type {moneyRequestInterface} from "./moneyRequest.types"
+import type {AuthenticationInterface} from './authentication.types';
+import type {PaymentsInterface} from './payments.types';
+import type {ConsumerMngInterface} from './consumerMng.types';
+import type {TransfersInterface} from './transfers.types';
+import type {WalletManageInterface} from './walletMng.types';
+import type {APIHeaderType} from '../util/types';
+import type {NotificationInterface} from './notifications.types';
+import type {APIConstantsInterface} from './_constants.types';
 
 export interface IndexInterface {
     getErrorMessage(error?: string, e?: any): string,
 
     callAPI(type: 'post' | 'put' | 'get', apiURL: { url: string, type: string }, body: any, header: APIHeaderType, params: any, config: any): any
+
+    CONSTANTS: APIConstantsInterface,
 
     API_Calls: {
         Authentication: AuthenticationInterface,
@@ -19,6 +22,6 @@ export interface IndexInterface {
         Payments: PaymentsInterface,
         Transfers: TransfersInterface,
         WalletManage: WalletManageInterface,
-        MoneyRequest:MoneyRequestInterface
+        Notifications: NotificationInterface
     }
 }

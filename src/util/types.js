@@ -1,7 +1,7 @@
 // @flow
 
 import Constants from './constants';
-import {Util} from "./index";
+import {Util} from './index';
 
 export interface FunctionsInterface {
     FontSize(size: number): number;
@@ -58,15 +58,21 @@ export interface FunctionsInterface {
 
     GetLanguageDirection(lang: string): 'rtl' | 'ltr';
 
-    ChangeLanguage(lang: string): void,
+    ChangeLanguage(lang: string): void;
+
+    FormatDateRelativeToToday(date: string): string;
+
+    SortSectionListOnTitle(currentList: { title: string, data: Object[] }[], newList: { title: string, data: Object[] }[]): { title: string, data: Object[] }[];
+
+    GetTxnType(type: string): string;
 }
 
 export type WalletTypes = 'C' | 'M';
 
 export type APIHeaderType = {
     deviceToken?: string,
-    lang?: "EN" | "AR",
-    devPlatform?: "Android" | "IOS",
+    lang?: 'EN' | 'AR',
+    devPlatform?: 'Android' | 'IOS',
     appVersion: number | string,
     lat?: any,
     long?: any,

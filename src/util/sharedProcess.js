@@ -39,7 +39,7 @@ class SharedProcess {
 
                 if (response.withError === true) {
                     RootReducer.dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                    reject();
+                    reject(response);
                     return;
                 } else {
                     RootReducer.dispatch(SetUserDetails({
@@ -61,7 +61,7 @@ class SharedProcess {
                 }
             } catch (e) {
                 RootReducer.dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-                reject();
+                reject(e);
                 return;
             }
 
@@ -73,11 +73,11 @@ class SharedProcess {
 
                 if (consumerDetails.withError === true) {
                     RootReducer.dispatch(SetToast(API.getErrorMessage(consumerDetails.errorCode), "danger"));
-                    reject();
+                    reject(consumerDetails);
                     return;
                 } else if (walletDetails.withError === true) {
                     RootReducer.dispatch(SetToast(API.getErrorMessage(walletDetails.errorCode), "danger"));
-                    reject();
+                    reject(walletDetails);
                     return;
                 } else {
                     RootReducer.dispatch(SetUserDetails({

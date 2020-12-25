@@ -1,4 +1,5 @@
 import type {APIResponseStructureType, APIResponseType} from "../util/types";
+import moment from "moment"
 import {
     MoneyGiftFundTransferReqType,
     MoneyRequestUpdateReqType,
@@ -17,32 +18,9 @@ import {
 
 from "./moneyRequest.types"
 import type {MoneyRequestValidateReqType} from "./moneyRequest.types";
+import {Util} from "../util";
 
-const body = res.body;
-const header = res.header;
 
-const validate = this.validate(header);
-
-if (validate !== null) {
-    return ({
-        withError: true,
-        errorCode: validate,
-        body: null
-    })
-}
-
-return (
-    {
-        withError: false,
-        body: {
-            txnRefNum: body.transactionReferenceNumber,
-            paymentRefNum: body.paymentReferenceNumber,
-            require3DSecurity: body.secure3DFlg === true,
-            callBack3DSecurityURL: body.secure3DCallbackURL,
-            status: body.status,
-        }
-    }
-)
 class moneyRequestMapping {
     validate: (res: APIResponseStructureType)=>*;
 
@@ -64,7 +42,7 @@ class moneyRequestMapping {
 
 
     }
-    async moneyGiftFundTransferRes(res:MoneyGiftFundTransferResType):any{
+    async moneyGiftFundTransferRes(res:any):{body:MoneyGiftFundTransferResType} & APIResponseType{
 
         const header = res.header
         const body = res.body
@@ -76,13 +54,13 @@ class moneyRequestMapping {
                     body:null
                 })
         }
-return({
+return({body:{
     fees:body.fees.map(element=>({
         category:element.category,
         feeAmount:{
             currency: element.feeAmount.currency,
             value: element.feeAmount.value,
-            percentage:element.percentage}
+            percentage:element.percentage},
             type: element.type,
             vatAmount: {
                 currency: element.vatAmount.currency,
@@ -90,7 +68,7 @@ return({
         },
     })),
     transactionReferenceId: body.transactionReferenceId
-})
+}})
 
     }
 
@@ -106,7 +84,7 @@ return({
 
 
     }
-    async moneyRequestUpdateRes(res:MoneyRequestUpdateResType):any{
+    async moneyRequestUpdateRes(res:any):{body:MoneyRequestUpdateResType} & APIResponseType{
 
         const header = res.header
         const body = res.body
@@ -135,33 +113,56 @@ return({
 
 
     }
-    async moneyRequestListInquiryRes(res:MoneyRequestListInquiryResType):any{
+    async moneyRequestListInquiryRes(res:{body:MoneyRequestListInquiryResType}):any{
 
         const header = res.header
         const body = res.body
         const validate =this.validate(header)
-        if(validate !==null){
-            return({
-                withError:true,
-                errorCode:validate,
-                body:null
+        if(validate !==null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null
             })
         }
-        return({
-            moneyRequests: body.moneyRequests.map(element=>({
-                amount: {
-                    currency: element.amount.currency,
-                    value: element.amount.value
-                },
-                receiverNameAr: element.receiverNameAr,
-                receiverNameEn: element.receiverNameEn,
-                requestDateAndTime: element.requestDateAndTime,
-                requesterNameAr: element.requesterNameAr,
-                requesterNameEn: element.requesterNameEn,
-                status: element.status
-            }))
+         const list =body.moneyRequests.map(element=>({
+             amount: {
+                 currency: element.amount.currency,
+                 value: element.amount.value
+             },
+             receiverNameAr: element.receiverNameAr,
+             receiverNameEn: element.receiverNameEn,
+             requestDateAndTime: moment(element.requestDateAndTime , 'DD.MM.YYYY hh:mm'),
+             timeFormat: moment().diff(moment(element.requestDateAndTime , 'DD.MM.YYYY hh:mm'), 'days') > 0 ? moment(element.requestDateAndTime , 'DD.MM.YYYY hh:mm').format('HH:mm A') : moment(element.requestDateAndTime , 'DD.MM.YYYY hh:mm').fromNow(),
 
-        })
+             requesterNameAr: element.requesterNameAr,
+             requesterNameEn: element.requesterNameEn,
+             status: element.status
+         }))
+            //group list by date only
+            const groupedList = (_.groupBy(list, function (o) {
+
+                return o.requestDateAndTime.format('l');
+            }));
+            //sort list by date
+            const myArray = Object.keys(groupedList).sort((a, b) => {
+                const newA = moment(a);
+                const newB = moment(b);
+                return (newB.unix() - newA.unix());
+            });
+
+            //format date and return it as title
+            const finalList = myArray.map((element) => {
+                const formattedDate = Util.Functions.FormatDateRelativeToToday(element);
+                return ({title: formattedDate, data: groupedList[element]});
+            });
+
+
+
+        return({
+            withError: false,
+            body :{
+            moneyRequests:finalList}})
 
     }
 
@@ -174,7 +175,7 @@ return({
 
 
     }
-    async moneyRequestDetailsInquiryRes(res:MoneyRequestDetailsInquiryResType):any{
+    async moneyRequestDetailsInquiryRes(res:any):{body:MoneyRequestDetailsInquiryResType} & APIResponseType{
 
         const header = res.header
         const body = res.body
@@ -186,7 +187,8 @@ return({
                 body:null
             })
         }
-        return({
+        return({withError: false,
+                body:{
             moneyRequest: {
                 amount: {
                     currency: body.moneyRequest.amount.currency,
@@ -209,7 +211,7 @@ return({
                 status: body.moneyRequest.status,
                 transactionDescription: body.moneyRequest.transactionDescription,
                 transactionPurpose: body.moneyRequest.transactionPurpose
-            }}
+            }}}
 
         )
 
@@ -231,7 +233,7 @@ return({
 
 
     }
-    async moneyRequestValidateRes(res:MoneyRequestValidateResType):any{
+    async moneyRequestValidateRes(res:any):{body:MoneyRequestValidateResType} & APIResponseType{
 
         const header = res.header
         const body = res.body
@@ -243,7 +245,8 @@ return({
                 body:null
             })
         }
-        return({
+        return({withError: false,
+                body:{
                 fees: body.fees.map(element=>({
                         category:element.category,
                     feeAmount: {
@@ -263,7 +266,7 @@ return({
                 ,
                 receiverLogo: body.receiverLogo,
                 receiverNameAr: body.receiverNameAr,
-                receiverNameEn: body.receiverNameEn}
+                receiverNameEn: body.receiverNameEn}}
 
         )
 
@@ -278,7 +281,7 @@ return({
 
 
     }
-    async moneyRequestCreateRes(res:MoneyRequestCreateResType):any{
+    async moneyRequestCreateRes(res:any):{body:MoneyRequestCreateResType} & APIResponseType{
 
         const header = res.header
         const body = res.body
@@ -290,7 +293,7 @@ return({
                 body:null
             })
         }
-        return({
+        return({withError: false,
                 body: {
                     amount: {
                         currency: body.amount.currency,

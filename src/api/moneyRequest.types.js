@@ -56,7 +56,7 @@ export type MoneyRequestUpdateReqType = {
     "action": string,
     "receiverComments": string,
     "sourceWalletNumber": number
-    }s
+    }}
 
 
 export type MoneyRequestUpdateResType = {

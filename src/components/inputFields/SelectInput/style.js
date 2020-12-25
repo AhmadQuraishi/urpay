@@ -41,10 +41,11 @@ const style = StyleSheet.create({
         position: 'absolute',
         bottom: 0,
         width: '100%',
-        backgroundColor: '#fff',
+        backgroundColor: AppStyles.base_color_8,
     },
     cancelContainer: {
         alignItems: 'flex-end',
+        backgroundColor: AppStyles.base_color_10,
     },
     cancelLabel: {
         color: 'blue',

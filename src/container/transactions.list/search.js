@@ -51,8 +51,8 @@ export const TransactionSearch = (props: Props) => {
                     Filter
                 </Text>
                 <TouchableOpacity onPress={onClose} style={{padding:10}}>
-                    <Icon fill={AppStyles.base_color_10} name={'Cancel'} width={10}
-                          height={10}/>
+                    <Icon fill={AppStyles.base_color_10} name={'Cancel'} width={15}
+                          height={15}/>
                 </TouchableOpacity>
             </View>
 
@@ -63,7 +63,7 @@ export const TransactionSearch = (props: Props) => {
                     ({handleSubmit, isSubmitting, resetForm}) => (
 
 
-                        <FormBody backgroundColor={AppStyles.base_color_10}>
+                        <FormBody backgroundColor={AppStyles.base_color_10} handleKeyboard={true}>
                             <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
                                 <Field name={'type'} component={SelectInput}
                                        keyboardType={'numeric'}
@@ -83,13 +83,13 @@ export const TransactionSearch = (props: Props) => {
                                     justifyContent: 'space-between',
                                     marginBottom: 20,
                                 }}>
-                                    <Field name={'dateFrom'} component={DatePicker} keyboardType={'numeric'}
-                                           label={'From'} placeholder={'dd-mm-yy'} mode={'date'}
+                                    <Field name={'dateFrom'} component={DatePicker}
+                                           label={'From'} placeholder={'dd-mm-yyyy'}
                                            style={{flex: 1, marginRight: 5}}/>
 
 
-                                    <Field name={'dateTo'} component={InputField} keyboardType={'numeric'}
-                                           label={'To'} placeholder={'dd-mm-yy'}
+                                    <Field name={'dateTo'} component={DatePicker}
+                                           label={'To'} placeholder={'dd-mm-yyyy'}
                                            style={{flex: 1, marginLeft: 5}}/>
                                     <View style={{marginTop: 20, marginLeft: 5}}>
                                         <Icon fill={AppStyles.base_color_4} name={'Calender'} width={20} height={20}

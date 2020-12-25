@@ -163,7 +163,7 @@ export const TopupProcess = (props: Props) => {
                     transform: [{
                         translateX: slideAnimation.interpolate({
                             inputRange: [1, 2, 3],
-                            outputRange: [0, I18nManager.isRTL ? width : -width, I18nManager.isRTL ? width * 2 : width * 2]
+                            outputRange: [0, I18nManager.isRTL ? width : -width, I18nManager.isRTL ? width * 2 : -width * 2]
                         })
                     }]
                 }}>

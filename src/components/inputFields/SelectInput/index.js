@@ -161,7 +161,9 @@ export const SelectInput = (props: Props) => {
             }
         } else {
             return <Text
-                style={[SharedStyles.selectInputField, props.inputFieldFontStyle, {color: AppStyles.base_color_7}]}>{props.placeholder}</Text>;
+                style={[SharedStyles.selectInputField, props.inputFieldFontStyle, {color: AppStyles.base_color_7}]}>
+                {props.placeholder}
+            </Text>;
         }
     };
 

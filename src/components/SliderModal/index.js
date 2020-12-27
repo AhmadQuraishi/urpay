@@ -11,6 +11,7 @@ type Props = {
     onClose: ()=>void,
     isModal: boolean,
     showClose?: boolean,
+    title?:string,
     bgColor: string,
     heightSizes?: Array<number>,
     selectedHeightIndex: number,//index start from 1
@@ -69,10 +70,20 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
                 backgroundColor: props.bgColor,
             }]}>
                 {
-                    props.showClose &&
-                    <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
-                        <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>
-                    </TouchableOpacity>
+                    typeof props.title !== 'undefined'?
+                        <View style={style.headerContainer}>
+                            <Text size={7} style={{color: AppStyles.base_color_10}}>
+                                {props.title}
+                            </Text>
+                            {
+                                props.showClose &&
+                                <TouchableOpacity onPress={onClose} style={{padding: 10}}>
+                                    <Icon fill={AppStyles.base_color_10} name={'Cancel'} width={15}
+                                          height={15}/>
+                                </TouchableOpacity>
+                            }
+                        </View>
+                        :null
                 }
                 {props.children}
             </Animated.View>

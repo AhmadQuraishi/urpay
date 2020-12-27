@@ -7,6 +7,7 @@ import Text from '../Text';
 import {AppStyles} from '../../App.style';
 import Button from '../Button';
 import {ActionSheet} from '../ActionSheet';
+import {Util} from '../../util';
 
 type Props = {
     id: string | number,
@@ -36,7 +37,14 @@ export const ListView_FlatListItemWithMoreMenu = (props: Props) => {
                                 justifyContent: 'center',
                             }}>
                                 <Icon name={props.leftIcon} fill={props.iconSettings.iconColor} width={30}
-                                      height={30}/>
+                                      height={30}
+                                      style={{position: props.iconType === 'text' ? 'absolute' : 'relative'}}/>
+                                {
+                                    props.iconType === 'text' &&
+                                    <Text size={8} weight={'bold'} style={{color: AppStyles.base_color_10}}>
+                                        {Util.Functions.GetCharsFromString(props.title)}
+                                    </Text>
+                                }
                             </View>
                     }
                 </View>

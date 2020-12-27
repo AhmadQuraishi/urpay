@@ -8,12 +8,14 @@ import type {WalletManageInterface} from './walletMng.types';
 import type {APIHeaderType} from '../util/types';
 import type {NotificationInterface} from './notifications.types';
 import type {APIConstantsInterface} from './_constants.types';
-import type {moneyRequestInterface} from "./moneyRequest.types"
+import type {MoneyRequestInterface} from './moneyRequest.types';
 
 export interface IndexInterface {
     getErrorMessage(error?: string, e?: any): string,
 
     callAPI(type: 'post' | 'put' | 'get', apiURL: { url: string, type: string }, body: any, header: APIHeaderType, params: any, config: any): any
+
+    setDeviceId(devId: string): void,
 
     CONSTANTS: APIConstantsInterface,
 
@@ -24,6 +26,6 @@ export interface IndexInterface {
         Transfers: TransfersInterface,
         WalletManage: WalletManageInterface,
         Notifications: NotificationInterface
-        MoneyRequest:MoneyRequestInterface
+        MoneyRequest: MoneyRequestInterface
     }
 }

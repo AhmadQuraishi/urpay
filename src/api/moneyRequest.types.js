@@ -1,6 +1,6 @@
 //@flow
 
-import type {APIResponseType} from "../util/types";
+import type {APIResponseType} from '../util/types';
 
 export interface MoneyRequestInterface {
     moneyGiftFundTransfer(req: MoneyGiftFundTransferReqType): Promise<{ body: MoneyGiftFundTransferResType } & APIResponseType>,
@@ -51,18 +51,17 @@ export type MoneyGiftFundTransferResType = {
 
 
 export type MoneyRequestUpdateReqType = {
-    moneyRequestId:string,
-    moneyRequestUpdateDetails:{
-    "action": string,
-    "receiverComments": string,
-    "sourceWalletNumber": number
-    }}
+    moneyRequestId: string,
+    moneyRequestUpdateDetails: {
+        action: string,
+        receiverComments: string,
+        sourceWalletNumber: number
+    }
+}
 
 
 export type MoneyRequestUpdateResType = {
-
-
-    "requestStatus": string
+    requestStatus: string
 }
 
 
@@ -73,26 +72,29 @@ export type MoneyRequestListInquiryReqType = {
 
 }
 export type MoneyRequestListInquiryResType = {
-    "moneyRequests": Array<{
-        amount: {
-            currency: string,
-            value: number
-        },
-        receiverNameAr: string,
-        receiverNameEn: string,
-        requestDateAndTime: string,
-        requesterNameAr: string,
-        requesterNameEn: string,
-        status: string
+    moneyRequests: Array<{
+        title: string,
+        data: {
+            amount: {
+                currency: string,
+                value: number
+            },
+            receiverNameAr: string,
+            receiverNameEn: string,
+            requestDateAndTime: string,
+            requesterNameAr: string,
+            requesterNameEn: string,
+            status: string
+        }[]
     }>
 
 }
 
-export type MoneyRequestDetailsInquiryReqType={
-    moneyRequestId:string
+export type MoneyRequestDetailsInquiryReqType = {
+    moneyRequestId: string
 }
 
-export type MoneyRequestDetailsInquiryResType={
+export type MoneyRequestDetailsInquiryResType = {
     moneyRequest: {
         amount: {
             currency: string,
@@ -118,8 +120,7 @@ export type MoneyRequestDetailsInquiryResType={
     }
 }
 
-export type MoneyRequestValidateReqType={
-
+export type MoneyRequestValidateReqType = {
     amount: {
         currency: string,
         value: number
@@ -128,37 +129,27 @@ export type MoneyRequestValidateReqType={
     requesterMobileNumber: string,
     requesterTerminalId: number,
     requesterWalletNumber: number,
-    transactionRequestType: number
-
 }
 
-export type MoneyRequestValidateResType={
-    fees: Array<{
-            category: string,
-            feeAmount: {
-                currency: string,
-                value: number
-            },
-            percentage: number,
-            type: string,
-            vatAmount: {
-                currency: string,
-                value: number
-            }
-        }>
-    ,
+export type MoneyRequestValidateResType = {
+    fees: {
+        category: string,
+        feeAmount: {
+            currency: string,
+            value: number
+        },
+        percentage: number,
+        type: string,
+        vatAmount: {
+            currency: string,
+            value: number
+        }
+    }[],
     receiverLogo: string,
     receiverNameAr: string,
     receiverNameEn: string
 }
-export type MoneyRequestCreateReqType={
-
-
-    requestId: string
-}
-
-
-export type MoneyRequestCreateResType={
+export type MoneyRequestCreateReqType = {
     amount: {
         currency: string,
         value: number
@@ -170,4 +161,9 @@ export type MoneyRequestCreateResType={
     transactionDescription: string,
     transactionPurpose: string,
     transactionRequestType: string
+}
+
+
+export type MoneyRequestCreateResType = {
+    requestId: string
 }

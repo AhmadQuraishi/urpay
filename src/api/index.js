@@ -3,7 +3,7 @@
 import axios from 'axios';
 import {Platform} from 'react-native';
 import uuid from 'react-native-uuid';
-import {getUniqueId, getDeviceName} from 'react-native-device-info';
+import {getUniqueId, getVersion} from 'react-native-device-info';
 import Constants from './_constants';
 import Authentication from './authentication';
 import Payments from './payments';
@@ -15,20 +15,15 @@ import Transfers from './transfers';
 import WalletManage from './walletMng';
 import Notification from './notifications';
 import {Util} from '../util';
-import MoneyRequest from "./moneyRequest"
+import MoneyRequest from './moneyRequest';
 
 
 class API extends _APIErrorCodes {
-    WALLET_CORE_API = 'http://192.168.100.51:8080';
-    WALLET_OTP_API = 'http://192.168.100.51:8080';
-    WALLET_CONSUMER_API = 'http://192.168.100.51:8080';
-    WALLET_AUTH_API = 'http://192.168.100.51:8080';
-    WALLET_WALLET_API = 'http://192.168.100.51:8080';
-    WALLET_NOTIFICATIONS_API = 'http://192.168.100.51:8080';
-    WALLET_TRANSFERS_API = 'http://192.168.100.51:8080';
-
 
     CONSTANTS = Constants;
+
+    headerData: APIHeaderType = {};
+
 
     /**
      * Used to generate API header
@@ -36,26 +31,34 @@ class API extends _APIErrorCodes {
      * @returns {{"X-Session-Language": ("EN"|"AR"|string), "X-Client-Id": string, "X-Longitude": (number|string), "X-Security-Token ": (string|string), "X-Session-Id": string, "X-Device-Token": (string|string), "X-Content-Type": string, "X-Request-Id": string, "X-Device-Platform": ("Android"|"IOS"|string), "X-App-Version": (number|string), "X-Latitude": (number|string), "X-Client-Secret ": string}}
      */
     generateAPIHeader(data: APIHeaderType) {
-        return ({
+        const newHeader = {
             'X-Content-Type': 'application/json;charset=UTF-8',
             'X-Request-Id': uuid.v1(),
             'X-Session-Id': '123456',
-            'X-Device-Token': data.deviceToken || '432',
+            'X-Device-Token': data.deviceToken || this.headerData.refreshJWT,
             'X-Device-id': getUniqueId(),
             'X-Device-Name': deviceName,//take it from global. set in App.js
-            'X-Session-Language': data.lang || 'EN',
+            'X-Session-Language': data.lang || this.headerData.lang || 'EN',
             'X-Device-Platform': Platform.OS.toUpperCase() || '',
-            'X-App-Version': data.appVersion || '456',
-            'X-Latitude': data.lat || '45',
-            'X-Longitude': data.long || '456',
+            'X-App-Version': getVersion(),
+            'X-Latitude': data.lat || this.headerData.lat || '45',
+            'X-Longitude': data.long || this.headerData.long || '456',
             'X-Client-Id': '1278490422',
             'X-Client-Secret ': '64',
-            'X-Security-Token ': data.jwt || '456',
+            'X-Security-Token ': data.jwt || this.headerData.jwt || '456',
+            'X-Refresh-Security-Token': data.refreshJWT || this.headerData.refreshJWT,
             'X-OTP-Token': data.otpToken,
             'X-Principle-Id': '101',
             'X-Principle-Type': '45',
-        });
+        };
+        //update previous header if there is any update
+        this.headerData = {...this.headerData, data};
+        return (newHeader);
     };
+
+    setDeviceId(devId: string) {
+        this.deviceId = devId;
+    }
 
     /**
      * used to extract values from the response header. so we can pass it back to the body
@@ -66,9 +69,11 @@ class API extends _APIErrorCodes {
         if (header) {
             return ({
                 deviceToken: header['X-Device-Token'.toLowerCase()],
+                refreshDeviceToken: header['X-Refresh-Device-Token'.toLowerCase()],
                 forceUpdate: header['X-App-Enforce-Update'.toLowerCase()] === 'Y',
                 otpToken: header['X-OTP-Token'.toLowerCase()],
                 securityToken: header['X-Security-Token'.toLowerCase()],
+                refreshSecurityToken: header['X-Refresh-Security-Token'.toLowerCase()],
                 sessionId: header['X-Session-Id'.toLowerCase()],
             });
         } else {
@@ -82,23 +87,23 @@ class API extends _APIErrorCodes {
 
         const URL = (() => {
             if (!apiURL.type) {
-                return {base: this.WALLET_CONSUMER_API, path: apiURL};
+                return {base: this.CONSTANTS.API_URLS.WALLET_CONSUMER_API, path: apiURL};
             }
             switch (apiURL.type) {
                 case Constants.API_URL_TYPES.CONSUMER:
-                    return {base: this.WALLET_CONSUMER_API, path: apiURL.url};
+                    return {base: this.CONSTANTS.API_URLS.WALLET_CONSUMER_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.OTP:
-                    return {base: this.WALLET_OTP_API, path: apiURL.url};
+                    return {base: this.CONSTANTS.API_URLS.WALLET_OTP_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.AUTH:
-                    return {base: this.WALLET_AUTH_API, path: apiURL.url};
+                    return {base: this.CONSTANTS.API_URLS.WALLET_AUTH_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.WALLET:
-                    return {base: this.WALLET_WALLET_API, path: apiURL.url};
+                    return {base: this.CONSTANTS.API_URLS.WALLET_WALLET_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.NOTIFICATIONS:
-                    return {base: this.WALLET_NOTIFICATIONS_API, path: apiURL.url};
+                    return {base: this.CONSTANTS.API_URLS.WALLET_NOTIFICATIONS_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.TRANSFERS:
-                    return {base: this.WALLET_TRANSFERS_API, path: apiURL.url};
+                    return {base: this.CONSTANTS.API_URLS.WALLET_TRANSFERS_API, path: apiURL.url};
                 default:
-                    return this.WALLET_CONSUMER_API;
+                    return this.CONSTANTS.API_URLS.WALLET_CONSUMER_API;
             }
         })();
 
@@ -156,7 +161,7 @@ class API extends _APIErrorCodes {
         Transfers: new Transfers(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         WalletManage: new WalletManage(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         Notifications: new Notification(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
-        MoneyRequest:new MoneyRequest(this.validateResponse, this.callAPI.bind(this)),
+        MoneyRequest: new MoneyRequest(this.validateResponse, this.callAPI.bind(this)),
     };
 }
 

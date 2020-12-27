@@ -25,7 +25,6 @@ import {Util} from "./src/util";
 export const RootReducer = createStore(Reducers);
 
 type StatesTypes = {
-    isLoggedIn: null | boolean,
     loadedLang: boolean,
 }
 
@@ -66,7 +65,6 @@ class App extends React.Component<{}, StatesTypes> {
 
 
     render() {
-        const {isLoggedIn} = this.state;
         if (this.state.loadedLang === false) {
             return <ActivityIndicator/>
         }

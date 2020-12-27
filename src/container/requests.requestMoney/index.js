@@ -2,12 +2,12 @@
 import * as React from 'react';
 import {View, Keyboard, Modal} from 'react-native';
 import API from '../../api';
-import Pages_ContactsList from "../../components/Pages.ContactsList";
-import {TransferProcess_EnterAmt} from "../../components/TransferProcess/enterAmt";
-import {TransferProcess} from "../../components/TransferProcess";
-import {useDispatch} from "react-redux";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import {Loader} from "../../components/Loader";
+import Pages_ContactsList from '../../components/Pages.ContactsList';
+import {TransferProcess_EnterAmt} from '../../components/TransferProcess/enterAmt';
+import {TransferProcess} from '../../components/TransferProcess';
+import {useDispatch} from 'react-redux';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {Loader} from '../../components/Loader';
 
 type Props = {};
 export const RequestMoney = (props: Props) => {
@@ -17,7 +17,7 @@ export const RequestMoney = (props: Props) => {
     const selectedContactDetails = React.useRef({id: null, mobile: null});
 
     const onPageClose = React.useCallback(() => {
-        props.navigation.goBack();
+        props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
     }, []);
 
     const onContactSelected = React.useCallback(async (id, mobile) => {
@@ -25,7 +25,7 @@ export const RequestMoney = (props: Props) => {
             setShowLoader(true);
             const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: mobile});
             if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'))
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 setShowLoader(false);
             } else {
                 selectedContactDetails.current = {id: id, mobile: mobile};
@@ -44,7 +44,7 @@ export const RequestMoney = (props: Props) => {
         if (isFinished) {
             props.navigation.goBack();
         }
-    }
+    };
     return (
         <>
             <Pages_ContactsList onClose={onPageClose} onContactSelect={onContactSelected}
@@ -52,7 +52,7 @@ export const RequestMoney = (props: Props) => {
             {
                 showEnterAmount &&
                 <Modal visible={showEnterAmount} transparent={true}>
-                    <TransferProcess transferType={'toMobile'}
+                    <TransferProcess transferType={'requestMoney'}
                                      amount={null}
                                      sendTo={selectedContactDetails.current.mobile}
                                      close={closeTransferProcess}/>

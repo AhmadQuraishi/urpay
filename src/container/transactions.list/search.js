@@ -34,10 +34,15 @@ export const TransactionSearch = (props: Props) => {
 
 
     const onSubmit = React.useCallback((values, actions) => {
-        console.log(values);
+        sliderRef.current.onClose();
         actions.setSubmitting(false);
+        props.onSearch(values);
     }, []);
 
+    const clearAll = React.useCallback(() => {
+        sliderRef.current.onClose();
+        props.onSearch({});
+    }, []);
     return (
         <SliderModal
             ref={sliderRef}
@@ -50,7 +55,7 @@ export const TransactionSearch = (props: Props) => {
                 <Text size={7} style={{color: AppStyles.base_color_10}}>
                     Filter
                 </Text>
-                <TouchableOpacity onPress={onClose} style={{padding:10}}>
+                <TouchableOpacity onPress={onClose} style={{padding: 10}}>
                     <Icon fill={AppStyles.base_color_10} name={'Cancel'} width={15}
                           height={15}/>
                 </TouchableOpacity>
@@ -61,8 +66,6 @@ export const TransactionSearch = (props: Props) => {
             >
                 {
                     ({handleSubmit, isSubmitting, resetForm}) => (
-
-
                         <FormBody backgroundColor={AppStyles.base_color_10} handleKeyboard={true}>
                             <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
                                 <Field name={'type'} component={SelectInput}
@@ -97,12 +100,12 @@ export const TransactionSearch = (props: Props) => {
                                     </View>
                                 </View>
                                 <View style={{flexDirection: 'row', justifyContent: 'space-around', marginTop: 20}}>
-                                    <Button label={'Clear all'} action={resetForm}
+                                    <Button label={t('transactions.clearAll')} action={clearAll}
                                             shape={'round'}
                                             type={'tertiary'}
                                             style={{flex: 1, marginRight: 5}}
                                     />
-                                    <Button label={'next'} action={handleSubmit}
+                                    <Button label={t('transactions.search')} action={handleSubmit}
                                             shape={'round'}
                                             type={'primary'}
                                             loading={isSubmitting}

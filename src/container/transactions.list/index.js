@@ -28,7 +28,7 @@ export const TransactionsList = (props: Props) => {
     const dispatch = useDispatch();
     //used to show the loader over the page(on clear all for example)
     const [isLoaderShowing, setIsLoaderShowing] = React.useState(false);
-    const searchValues = React.useRef<{ dateFrom: string, dateTo: string, txnType: string }>({});
+    const searchValues = React.useRef<{ dateFrom: string, dateTo: string, txnType: string, sign: string }>({});
     const pageDetails = React.useRef<{ pageNumber: number, recordPerPage: number, numberOfRecords: null | number }>({
         pageNumber: 0,
         recordPerPage: 10,
@@ -41,17 +41,19 @@ export const TransactionsList = (props: Props) => {
     }, []);
 
     const goBack = React.useCallback(() => {
-        props.navigation.goBack();
+        props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
     }, []);
 
-    const callAPI = async (pageNumber = 0, type: string, sign: string) => {
+    const callAPI = async (pageNumber = 0) => {
         try {
             const response = await API.API_Calls.Transfers.transactionHistory({
                 walletNum: reduxState.UserDetails.wallets[0].id,
                 offset: pageNumber * 10,
                 limit: 10,
-                sign: sign,
-                type: type,
+                sign: searchValues.current.sign,
+                type: searchValues.current.txnType,
+                dateFrom: searchValues.current.dateFrom?.format('YYYY-MM-DD'),
+                dateTo: searchValues.current.dateTo?.format('YYYY-MM-DD'),
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -62,7 +64,7 @@ export const TransactionsList = (props: Props) => {
                     pageNumber: pageDetails.current.pageNumber + 1,
                     numberOfRecords: response.body.transactionsCount,
                 };
-                const newData = Util.Functions.SortSectionListOnTitle(data, response.body.transactions);
+                const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.transactions);
                 setData(newData);
             }
         } catch (e) {
@@ -95,43 +97,50 @@ export const TransactionsList = (props: Props) => {
         });
     }, []);
 
+
     /**
      * Change selected tab
      * */
     const onTabChanged = React.useCallback(async (selectedIndex) => {
         if (selectedIndex !== selectedTabIndex) {
             setSelectedTabIndex(selectedIndex);
-            setData(null);
             switch (selectedIndex) {
                 case 0:
                     //all transaction
-                    await callAPI(0, searchValues.current.txnType, undefined);
+                    searchValues.current.sign = undefined;
+                    await callAPI(0);
                     break;
                 case 1:
-                    await callAPI(0, searchValues.current.txnType, API.CONSTANTS.TRANSACTIONS_SIGNS.CREDIT);
+                    searchValues.current.sign = API.CONSTANTS.TRANSACTIONS_SIGNS.CREDIT;
+                    await callAPI(0);
                     break;
                 case 2:
-                    await callAPI(0, searchValues.current.txnType, API.CONSTANTS.TRANSACTIONS_SIGNS.DEBIT);
+                    searchValues.current.sign = API.CONSTANTS.TRANSACTIONS_SIGNS.DEBIT;
+                    await callAPI(0);
                     break;
                 default:
-                    await callAPI(0, searchValues.current.txnType, undefined);
+                    searchValues.current.sign = undefined;
+                    await callAPI(0);
 
             }
 
         }
     }, [selectedTabIndex]);
 
-    const onSearch = React.useCallback(() => {
-        console.log('SEARCH');
-    }, []);
+    const onSearch = React.useCallback(async (values: { dateFrom?: string, dateTo?: string, type?: string }) => {
+        searchValues.current.dateTo = values.dateTo;
+        searchValues.current.dateFrom = values.dateFrom;
+        searchValues.current.txnType = values.type;
+        await callAPI(0);
+    }, [searchValues.current]);
 
     const itemRender = React.useCallback(({item}) => {
         return (
-            <ListView_FlatListItemTransactional iconType={'icon'} leftIcon={'Profile'}
+            <ListView_FlatListItemTransactional iconType={'text'} leftIcon={''}
                                                 firstRow={{
                                                     leftValue: item.targetWalletDisplayName,
                                                     rightValue: {
-                                                        val: item.transactionAmount.amount,
+                                                        val: Util.Functions.MoneyFormat(item.transactionAmount.amount),
                                                         currency: item.transactionAmount.currency,
                                                     },
                                                 }}
@@ -153,7 +162,8 @@ export const TransactionsList = (props: Props) => {
                            action: () => (setShowFilter(true)),
                        }]}>
                 <View style={{flex: 1, justifyContent: 'flex-end'}}>
-                    <Tabs type={1} items={['All', 'Income', 'Expense']} onPress={onTabChanged}
+                    <Tabs type={1} items={[t('transactions.all'), t('transactions.income'), t('transactions.expense')]}
+                          onPress={onTabChanged}
                           activeTab={selectedTabIndex}
                           color={AppStyles.base_color_10}/>
                 </View>
@@ -169,9 +179,17 @@ export const TransactionsList = (props: Props) => {
             </View>
             {
                 showFilter &&
-                <TransactionSearch initialValues={{}} onClose={() => {
-                    setShowFilter(false);
-                }} onSearch={onSearch}/>
+                <TransactionSearch
+                    initialValues={
+                        {
+                            dateFrom: searchValues.current.dateFrom,
+                            dateTo: searchValues.current.dateTo,
+                            type: searchValues.current.txnType,
+                        }
+                    }
+                    onClose={() => {
+                        setShowFilter(false);
+                    }} onSearch={onSearch}/>
             }
             <Loader visible={isLoaderShowing}/>
         </View>

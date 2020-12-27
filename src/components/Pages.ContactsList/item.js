@@ -2,11 +2,12 @@
 import * as React from 'react';
 import {View, Image} from 'react-native';
 import style from './style';
-import Text from "../Text";
-import {AppStyles} from "../../App.style";
-import Icon from "../Icons";
-import Button from "../Button";
-import {ActionSheet} from "../ActionSheet";
+import Text from '../Text';
+import {AppStyles} from '../../App.style';
+import Icon from '../Icons';
+import Button from '../Button';
+import {ActionSheet} from '../ActionSheet';
+import {Util} from '../../util';
 
 type Props = {
     name: string,
@@ -18,13 +19,8 @@ type Props = {
 export const SendMoney_Item = (props: Props) => {
 
     const getNameChar = () => {
-        const name = props.name.split(" ");
-        if (name.length > 1) {
-            return `${name[0][0].toUpperCase()}${name[name.length - 1][0].toUpperCase()}`;
-        } else {
-            return `${name[0][0].toUpperCase()}`;
-        }
-    }
+        return Util.Functions.GetCharsFromString(props.name);
+    };
 
     return (
         <View style={style.item}>

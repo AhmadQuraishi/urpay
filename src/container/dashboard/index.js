@@ -151,6 +151,7 @@ export const Dashboard = (props: Props): any => {
             <View style={{width: _deviceHeight, overflow: 'hidden'}}>
                 <Animated.View style={[_style.mainContainer, mainHeaderAnimation]}>
                     <AppHeader headerText={''}
+                               style={{backgroundColor:AppStyles.body_bg_color_1}}
                                leftIcon={{
                                    icon: Platform.OS === 'ios' ? null : 'side-menu',
                                    action: menuToggle,

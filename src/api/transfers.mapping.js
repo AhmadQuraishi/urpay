@@ -322,7 +322,6 @@ class TransfersMapping {
 
         //group list by date only
         const groupedList = (_.groupBy(list, function (o) {
-            console.log('---yyyy: ', o.transactionTimestamp);
             return o.transactionTimestamp.format('l');
         }));
         //sort list by date

@@ -1,12 +1,12 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
-import {AppHeader} from "../../components/AppHeader";
-import {useTranslation} from "react-i18next";
-import {Tabs} from "../../components/Tabs";
-import {LocalTransfer_URPay} from "./local.urPay";
-import {AppStyles} from "../../App.style";
-import {LocalTransfer_OtherBanks} from "./local.otherBanks";
+import {AppHeader} from '../../components/AppHeader';
+import {useTranslation} from 'react-i18next';
+import {Tabs} from '../../components/Tabs';
+import {LocalTransfer_URPay} from './local.urPay';
+import {AppStyles} from '../../App.style';
+import {LocalTransfer_OtherBanks} from './local.otherBanks';
 
 type Props = {};
 export type Beneficiaries_SendMoney_Context_Type = {
@@ -34,10 +34,14 @@ export const Beneficiaries_SendMoney = (props: Props) => {
 
     return (
         <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
-            <AppHeader leftIcon={{icon: 'Back', action: goBack}} headerText={t('beneficiaries.newTrans')}/>
-            <Tabs type={1} activeTab={selectedTransferType} onPress={changeSelectedTransferType}
-                  items={[t('beneficiaries.local'), t('beneficiaries.international')]}
-                  style={{marginTop: 20, marginHorizontal: 20}}/>
+            <AppHeader leftIcon={{icon: 'Back', action: goBack}} headerText={t('beneficiaries.newTrans')}
+                       style={{backgroundColor: AppStyles.body_bg_color_1}}>
+                <View style={{flex:1}}>
+                    <Tabs type={1} activeTab={selectedTransferType} onPress={changeSelectedTransferType}
+                          items={[t('beneficiaries.local'), t('beneficiaries.international')]}
+                          color={AppStyles.base_color_10}/>
+                </View>
+            </AppHeader>
             {
                 selectedTransferType === 0 &&
                 <Tabs type={0} activeTab={selectedLocalTransferType} onPress={changeSelectedLocalTransferType}
@@ -47,7 +51,7 @@ export const Beneficiaries_SendMoney = (props: Props) => {
 
             <Beneficiaries_SendMoney_Context.Provider value={{
                 selectedTransferType: selectedTransferType,
-                selectedLocalTransferType: selectedLocalTransferType
+                selectedLocalTransferType: selectedLocalTransferType,
             }}>
                 <LocalTransfer_URPay/>
                 <LocalTransfer_OtherBanks/>

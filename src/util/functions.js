@@ -740,7 +740,7 @@ class Functions {
 
     SortSectionListOnTitle(currentList: { title: string, data: Object[] }[], newList: { title: string, data: Object[] }[]) {
         let list = currentList;
-        if (currentList && currentList[currentList.length - 1].title === newList[0].title) {
+        if (currentList && currentList.length && currentList[currentList.length - 1].title === newList[0].title) {
             list = [...currentList];
             currentList[currentList.length - 1].data.push(...newList[0].data);
             return ([...list === null ? [] : currentList, ...newList.slice(1)]);
@@ -761,6 +761,22 @@ class Functions {
                 return '---';
         }
     }
+
+    /**
+     * Get first 2 Char from a string.
+     * used in name to show first 2 char from the full name
+     * @param string
+     * @returns {string}
+     * @constructor
+     */
+    GetCharsFromString(string: string) {
+        const name = string.split(' ');
+        if (name.length > 1) {
+            return `${name[0][0].toUpperCase()}${name[name.length - 1][0].toUpperCase()}`;
+        } else {
+            return `${name[0][0].toUpperCase()}`;
+        }
+    };
 
 }
 

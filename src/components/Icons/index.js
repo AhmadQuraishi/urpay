@@ -142,291 +142,291 @@ function Icon(props: Props) {
         case 'side-menu':
             return <Side width={width} height={height} fill={fill}/>;
         case 'Profile':
-            return <Profile width={width} height={height} fill={fill}/>;
+            return <Profile {...props} width={width} height={height} fill={fill}/>;
         case 'Notifications':
-            return <Notifications width={width} height={height} fill={fill}/>;
+            return <Notifications {...props} width={width} height={height} fill={fill}/>;
         case 'Chat':
-            return <Chat width={width} height={height} fill={fill}/>;
+            return <Chat {...props} width={width} height={height} fill={fill}/>;
         case 'Loyalty':
-            return <Loyalty width={width} height={height} fill={fill}/>;
+            return <Loyalty {...props} width={width} height={height} fill={fill}/>;
         case 'Star':
-            return <Star width={width} height={height} fill={fill}/>;
+            return <Star {...props} width={width} height={height} fill={fill}/>;
         case 'Dashboard':
-            return <Dashboard width={width} height={height} fill={fill}/>;
+            return <Dashboard {...props} width={width} height={height} fill={fill}/>;
         case 'Savings':
-            return <Savings width={width} height={height} fill={fill}/>;
+            return <Savings {...props} width={width} height={height} fill={fill}/>;
         case 'LevelLine':
-            return <LevelLine width={width} height={height} fill={fill}/>;
+            return <LevelLine {...props} width={width} height={height} fill={fill}/>;
         case 'RightSide':
-            return <RightSide width={width} height={height} fill={fill}/>;
+            return <RightSide {...props} width={width} height={height} fill={fill}/>;
         case 'Back':
-            return <Back width={width} height={height} fill={fill}
+            return <Back {...props} width={width} height={height} fill={fill}
                          style={{transform: [{rotateZ: Util.Functions.GetLanguageDirection(i18n.language) === 'rtl' ? '180deg' : '0deg'}]}}/>;
         case 'Configuration':
-            return <Configuration width={width} height={height} fill={fill}/>;
+            return <Configuration {...props} width={width} height={height} fill={fill}/>;
         case 'Profile2':
             return Platform.OS === 'ios' ? (
-                <Profile2IOS width={width} height={height} fill={fill}/>
+                <Profile2IOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <Profile2 width={width} height={height} fill={fill}/>
+                <Profile2 {...props} width={width} height={height} fill={fill}/>
             );
         case 'SendMoney':
             if (isYouth) {
                 return Platform.OS === 'ios' ? (
-                    <YSendMoneyIOS width={width} height={height} fill={fill}/>
+                    <YSendMoneyIOS {...props} width={width} height={height} fill={fill}/>
                 ) : (
-                    <YSendMoney width={width} height={height} fill={fill}/>
+                    <YSendMoney {...props} width={width} height={height} fill={fill}/>
                 );
             } else {
                 return Platform.OS === 'ios' ? (
-                    <SendMoneyIOS width={width} height={height} fill={fill}/>
+                    <SendMoneyIOS {...props} width={width} height={height} fill={fill}/>
                 ) : (
-                    <SendMoney width={width} height={height} fill={fill}/>
+                    <SendMoney {...props} width={width} height={height} fill={fill}/>
                 );
             }
         case 'SendMoney2':
             return Platform.OS === 'ios' ? (
-                <SendMoney2IOS width={width} height={height} fill={fill}/>
+                <SendMoney2IOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <SendMoney2 width={width} height={height} fill={fill}/>
+                <SendMoney2 {...props} width={width} height={height} fill={fill}/>
             );
         case 'Home':
             return Platform.OS === 'ios' ? (
-                <HomeIOS width={width} height={height} fill={fill}/>
+                <HomeIOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <Home width={width} height={height} fill={fill}/>
+                <Home {...props} width={width} height={height} fill={fill}/>
             );
         case 'RequestMoney':
             if (isYouth) {
                 return Platform.OS === 'ios' ? (
-                    <YRequestMoneyIOS width={width} height={height} fill={fill}/>
+                    <YRequestMoneyIOS {...props} width={width} height={height} fill={fill}/>
                 ) : (
-                    <YRequestMoney width={width} height={height} fill={fill}/>
+                    <YRequestMoney {...props} width={width} height={height} fill={fill}/>
                 );
             } else {
                 return Platform.OS === 'ios' ? (
-                    <RequestMoney1IOS width={width} height={height} fill={fill}/>
+                    <RequestMoney1IOS {...props} width={width} height={height} fill={fill}/>
                 ) : (
-                    <RequestMoney width={width} height={height} fill={fill}/>
+                    <RequestMoney {...props} width={width} height={height} fill={fill}/>
                 );
             }
         case 'RequestMoney2':
             return Platform.OS === 'ios' ? (
-                <RequestMoney2IOS width={width} height={height} fill={fill}/>
+                <RequestMoney2IOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <RequestMoney2 width={width} height={height} fill={fill}/>
+                <RequestMoney2 {...props} width={width} height={height} fill={fill}/>
             );
         case 'BillPayment':
             return Platform.OS === 'ios' ? (
-                <BillPayment1IOS width={width} height={height} fill={fill}/>
+                <BillPayment1IOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <BillPayment width={width} height={height} fill={fill}/>
+                <BillPayment {...props} width={width} height={height} fill={fill}/>
             );
         case 'BillPayment2':
             return Platform.OS === 'ios' ? (
-                <BillPayment2IOS width={width} height={height} fill={fill}/>
+                <BillPayment2IOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <BillPayment2 width={width} height={height} fill={fill}/>
+                <BillPayment2 {...props} width={width} height={height} fill={fill}/>
             );
         case 'GovPayment':
             return Platform.OS === 'ios' ? (
-                <GovPayment1IOS width={width} height={height} fill={fill}/>
+                <GovPayment1IOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <GovPayment width={width} height={height} fill={fill}/>
+                <GovPayment {...props} width={width} height={height} fill={fill}/>
             );
         case 'GovPayment2':
             return Platform.OS === 'ios' ? (
-                <GovPayment2IOS width={width} height={height} fill={fill}/>
+                <GovPayment2IOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <GovPayment2 width={width} height={height} fill={fill}/>
+                <GovPayment2 {...props} width={width} height={height} fill={fill}/>
             );
         case 'Cards':
             if (isYouth) {
                 return Platform.OS === 'ios' ? (
-                    <YCardsIOS width={width} height={height} fill={fill}/>
+                    <YCardsIOS {...props} width={width} height={height} fill={fill}/>
                 ) : (
-                    <YCards width={width} height={height} fill={fill}/>
+                    <YCards {...props} width={width} height={height} fill={fill}/>
                 );
             } else {
                 return Platform.OS === 'ios' ? (
-                    <CardsIOS width={width} height={height} fill={fill}/>
+                    <CardsIOS {...props} width={width} height={height} fill={fill}/>
                 ) : (
-                    <Cards width={width} height={height} fill={fill}/>
+                    <Cards {...props} width={width} height={height} fill={fill}/>
                 );
             }
         case 'Cards2':
             return Platform.OS === 'ios' ? (
-                <Cards2IOS width={width} height={height} fill={fill}/>
+                <Cards2IOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <Cards2 width={width} height={height} fill={fill}/>
+                <Cards2 {...props} width={width} height={height} fill={fill}/>
             );
 
         case 'Accounts':
             return Platform.OS === 'ios' ? (
-                <AccountsIOS width={width} height={height} fill={fill}/>
+                <AccountsIOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <Accounts width={width} height={height} fill={fill}/>
+                <Accounts {...props} width={width} height={height} fill={fill}/>
             );
         case 'CardsWithdraw':
             return Platform.OS === 'ios' ? (
-                <CardsWithdrawIOS width={width} height={height} fill={fill}/>
+                <CardsWithdrawIOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <CardsWithdraw width={width} height={height} fill={fill}/>
+                <CardsWithdraw {...props} width={width} height={height} fill={fill}/>
             );
         case 'Help':
             return Platform.OS === 'ios' ? (
-                <HelpIOS width={width} height={height} fill={fill}/>
+                <HelpIOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <Help width={width} height={height} fill={fill}/>
+                <Help {...props} width={width} height={height} fill={fill}/>
             );
         case 'Locator':
             return Platform.OS === 'ios' ? (
-                <LocatorIOS width={width} height={height} fill={fill}/>
+                <LocatorIOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <Locator width={width} height={height} fill={fill}/>
+                <Locator {...props} width={width} height={height} fill={fill}/>
             );
         case 'Language':
             return Platform.OS === 'ios' ? (
-                <LanguageIOS width={width} height={height} fill={fill}/>
+                <LanguageIOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <Language width={width} height={height} fill={fill}/>
+                <Language {...props} width={width} height={height} fill={fill}/>
             );
         case 'Logout':
             return Platform.OS === 'ios' ? (
-                <LogoutIOS width={width} height={height} fill={fill}/>
+                <LogoutIOS {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <Logout width={width} height={height} fill={fill}/>
+                <Logout {...props} width={width} height={height} fill={fill}/>
             );
         case 'MarketPlace':
             if (isYouth) {
                 return Platform.OS === 'ios' ? (
-                    <YMarketPlaceIOS width={width} height={height} fill={fill}/>
+                    <YMarketPlaceIOS {...props} width={width} height={height} fill={fill}/>
                 ) : (
-                    <YMarketPlace width={width} height={height} fill={fill}/>
+                    <YMarketPlace {...props} width={width} height={height} fill={fill}/>
                 );
             } else {
                 return Platform.OS === 'ios' ? (
-                    <MarketPlaceIOS width={width} height={height} fill={fill}/>
+                    <MarketPlaceIOS {...props} width={width} height={height} fill={fill}/>
                 ) : (
-                    <MarketPlace width={width} height={height} fill={fill}/>
+                    <MarketPlace {...props} width={width} height={height} fill={fill}/>
                 );
             }
 
         case 'PersonalInfo':
-            return <PersonalInfo width={width} height={height} fill={fill}/>;
+            return <PersonalInfo {...props} width={width} height={height} fill={fill}/>;
         case 'Preferences':
             return Platform.OS === 'ios' ? (
-                <Preferences width={width} height={height} fill={fill}/>
+                <Preferences {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <Preferences width={width} height={height} fill={fill}/>
+                <Preferences {...props} width={width} height={height} fill={fill}/>
             );
         case 'GovPayments':
-            return (<GovPayments width={width} height={height} fill={fill} style={style}/>);
+            return (<GovPayments {...props} width={width} height={height} fill={fill} style={style}/>);
         case 'Location':
             return Platform.OS === 'ios' ? (
-                <Location width={width} height={height} fill={fill}/>
+                <Location {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <Location width={width} height={height} fill={fill}/>
+                <Location {...props} width={width} height={height} fill={fill}/>
             );
         case 'Notification2':
             return Platform.OS === 'ios' ? (
-                <Notification2 width={width} height={height} fill={fill}/>
+                <Notification2 {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <Notification2 width={width} height={height} fill={fill}/>
+                <Notification2 {...props} width={width} height={height} fill={fill}/>
             );
         case 'Fingerprints':
             return Platform.OS === 'ios' ? (
-                <Fingerprints width={width} height={height} fill={fill}/>
+                <Fingerprints {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <Fingerprints width={width} height={height} fill={fill}/>
+                <Fingerprints {...props} width={width} height={height} fill={fill}/>
             );
         case 'QRPayment':
             return Platform.OS === 'ios' ? (
-                <QRPayment width={width} height={height} fill={fill}/>
+                <QRPayment {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <QRPayment width={width} height={height} fill={fill}/>
+                <QRPayment {...props} width={width} height={height} fill={fill}/>
             );
         case 'NFC':
             return Platform.OS === 'ios' ? (
-                <NFC width={width} height={height} fill={fill}/>
+                <NFC {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <NFC width={width} height={height} fill={fill}/>
+                <NFC {...props} width={width} height={height} fill={fill}/>
             );
         case 'MyQR2':
             return Platform.OS === 'ios' ? (
-                <MyQR2 width={width} height={height} fill={fill}/>
+                <MyQR2 {...props} width={width} height={height} fill={fill}/>
             ) : (
-                <MyQR2 width={width} height={height} fill={fill}/>
+                <MyQR2 {...props} width={width} height={height} fill={fill}/>
             );
         case 'Scanning':
-            return <Scanning width={width} height={height} fill={fill} style={style}/>;
+            return <Scanning {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'Visa':
-            return <Visa width={width} height={height} fill={fill} style={style}/>;
+            return <Visa {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'Mastercard':
-            return <Mastercard width={width} height={height} fill={fill} style={style}/>;
+            return <Mastercard {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'MADA':
-            return <MADA width={width} height={height} fill={fill} style={style}/>;
+            return <MADA {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'MyQR':
-            return <MyQR width={width} height={height} fill={fill} style={style}/>;
+            return <MyQR {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'ScanQR':
-            return <ScanQR width={width} height={height} fill={fill} style={style}/>;
+            return <ScanQR {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'Alrajhi':
-            return <Alrjahi width={width} height={height} fill={fill} style={style}/>;
+            return <Alrjahi {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'ApplePay':
-            return <ApplePay width={width} height={height} fill={fill} style={style}/>;
+            return <ApplePay {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'Cancel':
-            return <Cancel width={width} height={height} fill={fill} style={style}/>;
+            return <Cancel {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'DownArrow':
-            return <DownArrow width={width} height={height} fill={fill} style={style}/>;
+            return <DownArrow {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'RightArrow':
-            return <DownArrow width={width} height={height} fill={fill}
+            return <DownArrow {...props} width={width} height={height} fill={fill}
                               style={[style, {transform: [{rotateZ: '270deg'}]}]}/>;
         case 'Next':
-            return <Next width={width} height={height} fill={fill} style={style}/>;
+            return <Next {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'More':
-            return <More width={width} height={height} fill={fill} style={style}/>;
+            return <More {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'MoreVertical':
-            return <More width={width} height={height} fill={fill} style={[{transform: [{rotate: '90deg'}]}, style]}/>;
+            return <More {...props} width={width} height={height} fill={fill} style={[{transform: [{rotate: '90deg'}]}, style]}/>;
         case 'Badge':
-            return <Badge width={width} height={height} fill={fill || '#F6B6B6'} style={style}/>;
+            return <Badge {...props} width={width} height={height} fill={fill || '#F6B6B6'} style={style}/>;
         case 'BadgeLessBenefit':
-            return <BadgeLessBenefit width={width} height={height} fill={fill} style={style}/>;
+            return <BadgeLessBenefit {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'BadgeBenefit':
-            return <BadgeBenefit width={width} height={height} fill={fill} style={style}/>;
+            return <BadgeBenefit {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'Plus':
-            return <Plus width={width} height={height} fill={fill} style={style}/>;
+            return <Plus {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'CardBubbleLG':
-            return <CardBubbleLG width={width} height={height} fill={fill} style={style}/>;
+            return <CardBubbleLG {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'CardBubbleSM':
-            return <CardBubbleSM width={width} height={height} fill={fill} style={style}/>;
+            return <CardBubbleSM {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'SIM':
-            return <SIM width={width} height={height} fill={fill} style={style}/>;
+            return <SIM {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'LOGO':
-            return <LOGO width={width} height={height} fill={fill} style={style}/>;
+            return <LOGO {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'AddCircle':
-            return <AddCircle width={width} height={height} fill={fill} style={style}/>;
+            return <AddCircle {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'AlrjahiLOGO':
             return <ReactImg source={AlrjahiLOGO}
                              style={[{width: width, height: height}, style]} resizeMode={'contain'}/>;
         case 'Share':
-            return <Share width={width} height={height} fill={fill} style={style}/>;
+            return <Share {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'Copy':
-            return <Copy width={width} height={height} fill={fill} style={style}/>;
+            return <Copy {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'Search':
-            return <Search width={width} height={height} fill={fill} style={style}/>;
+            return <Search {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'Filter':
-            return <Filter width={width} height={height} fill={fill} style={style}/>;
+            return <Filter {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'Pattern':
-            return <Pattern width={width} height={height} fill={fill} style={style}/>;
+            return <Pattern {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'URPay':
-            return <URPay width={width} height={height} fill={fill} style={style}/>;
+            return <URPay {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'MoreMenuFilled':
-            return <MoreMenuFilled width={width} height={height} fill={fill} style={style}/>;
+            return <MoreMenuFilled {...props} width={width} height={height} fill={fill} style={style}/>;
         case 'MoreMenuFilledVertical':
-            return <MoreMenuFilled width={width} height={height} fill={fill}
+            return <MoreMenuFilled {...props} width={width} height={height} fill={fill}
                                    style={[{transform: [{rotate: '90deg'}]}, style]}/>;
         case 'Calender':
-            return <Calender width={width} height={height} fill={fill}
+            return <Calender {...props} width={width} height={height} fill={fill}
                              style={[style]}/>;
 
         case 'Animation_Profile':

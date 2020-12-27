@@ -2,14 +2,14 @@
 import * as React from 'react';
 import {View} from 'react-native';
 import style from './style';
-import {AppStyles} from "../../App.style";
-import Text from "../Text";
-import Icon from "../Icons";
-import Button from "../Button";
-import {GradientContainer} from "../GradientContainer";
-import {Util} from "../../util";
-import {useTranslation} from "react-i18next";
-import {AppHeader} from "../AppHeader";
+import {AppStyles} from '../../App.style';
+import Text from '../Text';
+import Icon from '../Icons';
+import Button from '../Button';
+import {GradientContainer} from '../GradientContainer';
+import {Util} from '../../util';
+import {useTranslation} from 'react-i18next';
+import {AppHeader} from '../AppHeader';
 
 
 type Props = {
@@ -29,7 +29,7 @@ export const Pages_SuccessPage = (props: Props): any => {
                            style={{backgroundColor: 'transparent'}}/>
             }
             <View style={style.animationIcon}>
-                <Icon name={"Animation_Payment_Success"}/>
+                <Icon name={'Animation_Payment_Success'}/>
             </View>
             <Text size={9} weight={'bold'} style={style.bigText}>
                 {

@@ -121,9 +121,9 @@ const PrivateRoutes = [
 
     {
         iconName: 'GovPayment2',
-        label: 'Goverment Payment',
-        component: DashboardRoutes,
-        name: 'GovPayment',
+        label: 'Requests List',
+        component: RequestsList,
+        name: 'RequestsList',
 
     },
     {

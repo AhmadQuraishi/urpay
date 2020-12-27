@@ -65,6 +65,8 @@ export interface FunctionsInterface {
     SortSectionListOnTitle(currentList: { title: string, data: Object[] }[], newList: { title: string, data: Object[] }[]): { title: string, data: Object[] }[];
 
     GetTxnType(type: string): string;
+
+    GetCharsFromString(string: string): string;
 }
 
 export type WalletTypes = 'C' | 'M';
@@ -77,6 +79,7 @@ export type APIHeaderType = {
     lat?: any,
     long?: any,
     jwt?: string,
+    refreshJWT?: string,
     otpToken?: string,
 }
 
@@ -85,9 +88,13 @@ export type IDTypeTyps = string;
 export type APIResponseHeaderType = {
     sessionId?: string,
     securityToken?: string,
+    refreshSecurityToken?: string,
     deviceToken?: string,
+    refreshDeviceToken?: string,
     forceUpdate?: boolean,
-    otpToken?: string
+    otpToken?: string,
+    principleId?: string,
+    principleType?: string,
 }
 
 export type APIResponseType = {

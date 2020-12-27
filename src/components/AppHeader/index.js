@@ -22,10 +22,17 @@ export const AppHeader = (props: Props): any => {
     //if we passed a child for the component
 
 
-    const renderDefaultHeader = () => {
+    const renderDefaultHeader = (withChild: boolean) => {
+        const mainStyles = [style.mainContainerNoChildren];
+        if (withChild === true) {
+            mainStyles.push({backgroundColor: 'transparent'});
+        }
+        if (!withChild) {
+            mainStyles.push(props.style);
+        }
         return (
             <View
-                style={[style.mainContainerNoChildren]}>
+                style={mainStyles}>
                 {
                     typeof props.leftIcon !== 'undefined' ?
                         <TouchableOpacity style={[{flex: 1}]} onPress={props.leftIcon.action}>
@@ -74,10 +81,10 @@ export const AppHeader = (props: Props): any => {
         return (
             <View style={[{flexDirection: 'column'}, props.style]}>
                 <StatusBar barStyle={'light-content'}
-                           backgroundColor={`rgba(${Util.Functions.HexToRgb(AppStyles.primary_color_1)},0.8)`}/>
+                           backgroundColor={`rgba(${Util.Functions.HexToRgb(AppStyles.body_bg_color_2)},0.8)`}/>
                 {
                     typeof props.headerText !== 'undefined' &&
-                    renderDefaultHeader()
+                    renderDefaultHeader(true)
                 }
                 {/*check if we have title with the children*/}
                 <View

@@ -2,19 +2,19 @@
 import * as React from 'react';
 import {RootReducer} from '../../../App';
 import API from '../../api';
-import {Loader} from "../Loader";
-import type {ReducerTypes} from "../../redux/redux.reducers";
-import {useDispatch, useSelector} from "react-redux";
-import {Util} from "../../util";
-import {TransferProcess_Confirmation} from "./confirmation";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import {TransferProcess_Passcode} from "./passcode";
-import {TransferProcess_SuccessPage} from "./successPage";
-import AsyncStorage from "@react-native-community/async-storage";
-import {TransferProcess_EnterAmt} from "./enterAmt";
-import {useTranslation} from "react-i18next";
-import {LOGIN_STATUS} from "../../redux/redux.actions/setLoginStatus";
-import {enter} from "react-native/Libraries/Utilities/ReactNativeTestTools";
+import {Loader} from '../Loader';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {useDispatch, useSelector} from 'react-redux';
+import {Util} from '../../util';
+import {TransferProcess_Confirmation} from './confirmation';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {TransferProcess_Passcode} from './passcode';
+import {TransferProcess_SuccessPage} from './successPage';
+import AsyncStorage from '@react-native-community/async-storage';
+import {TransferProcess_EnterAmt} from './enterAmt';
+import {useTranslation} from 'react-i18next';
+import {LOGIN_STATUS} from '../../redux/redux.actions/setLoginStatus';
+import {enter} from 'react-native/Libraries/Utilities/ReactNativeTestTools';
 
 
 export type TransferProcessPropsType = {
@@ -68,7 +68,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     }, []);
 
 
-    const setLoaderStatus = React.useCallback((status: boolean,) => {
+    const setLoaderStatus = React.useCallback((status: boolean) => {
         setSubmitting(status);
     }, []);
 
@@ -115,13 +115,13 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             } else {
                 setSendToDetails({
                     value1: i18n.language === 'ar' ? response.body.name?.ar : response.body.name?.en,
-                    value2: null
+                    value2: null,
                 });
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
         }
-    }
+    };
 
     /**
      * Used to get merchant details. merchant name & branch name
@@ -139,8 +139,13 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
         }
-    }
+    };
 
+    /**
+     * validate transaction and get the fees
+     * @param amount
+     * @returns {Promise<void>}
+     */
     const validateTxn = async (amount: number | string) => {
         const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
         if (props.transferType === 'toMerchant') {
@@ -151,7 +156,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     currency: 'SAR',
                     paymentType: Util.Constants.PAYMENT_TYPES.PAY,
                     targetTerminalId: parseInt(props.sendTo.id),
-                })
+                });
 
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -168,14 +173,14 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     percentage: feePercentage,
                     txnAmt: txnAmt,
                     vatAmt: txnVat,
-                    feeAmt: txnFee
+                    feeAmt: txnFee,
                 });
 
                 setTxnDetails({
                     txnAmt: txnAmt,
                     vatAmt: txnVat,
                     feeAmt: calculation.fee,
-                    total: calculation.total
+                    total: calculation.total,
                 });
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -188,7 +193,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     currency: 'SAR',
                     paymentType: Util.Constants.PAYMENT_TYPES.PAY,
                     targetWalletNum: parseInt(props.sendTo.id),
-                })
+                });
 
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -205,17 +210,54 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     percentage: feePercentage,
                     txnAmt: txnAmt,
                     vatAmt: txnVat,
-                    feeAmt: txnFee
+                    feeAmt: txnFee,
                 });
 
                 setTxnDetails({
                     txnAmt: txnAmt,
                     vatAmt: txnVat,
                     feeAmt: calculation.fee,
-                    total: calculation.total
+                    total: calculation.total,
                 });
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            }
+        } else if (props.transferType === 'requestMoney') {
+            try {
+                const response = await API.API_Calls.MoneyRequest.moneyRequestValidate({
+                    amount: parseFloat(amount),
+                    receiverMobileNumber: props.sendTo,
+                    requesterMobileNumber: reduxState.UserDetails.mobile,
+                    requesterWalletNumber: reduxState.UserDetails.wallets[0].id,
+                });
+
+                if (response.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                    return;
+                }
+
+                const txnAmt = amount;
+                const txnVat = response.body.fees[0].vatAmount.value;
+                const feeCategory = response.body.fees[0].category;
+                const feePercentage = response.body.fees[0].percentage;
+                const txnFee = response.body.fees[0].feeAmount.value;
+                //get total and correct fee amount
+                const calculation = Util.Functions.CalculateFees({
+                    category: feeCategory,
+                    percentage: feePercentage,
+                    txnAmt: txnAmt,
+                    vatAmt: txnVat,
+                    feeAmt: txnFee,
+                });
+
+                setTxnDetails({
+                    txnAmt: txnAmt,
+                    vatAmt: txnVat,
+                    feeAmt: calculation.fee,
+                    total: calculation.total,
+                });
+            } catch (e) {
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger', false));
             }
         } else {
             try {
@@ -225,8 +267,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     currency: 'SAR',
                     paymentType: Util.Constants.PAYMENT_TYPES.PAY,
                     sourceWalletNum: reduxState.UserDetails.wallets[0].sourceWalletNum,
-                    targetMobileNum: props.sendTo
-                })
+                    targetMobileNum: props.sendTo,
+                });
 
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -243,20 +285,20 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     percentage: feePercentage,
                     txnAmt: txnAmt,
                     vatAmt: txnVat,
-                    feeAmt: txnFee
+                    feeAmt: txnFee,
                 });
 
                 setTxnDetails({
                     txnAmt: txnAmt,
                     vatAmt: txnVat,
                     feeAmt: calculation.fee,
-                    total: calculation.total
+                    total: calculation.total,
                 });
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
         }
-    }
+    };
 
 
     //used when the user slide the confirmation
@@ -269,7 +311,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         }
         const cred = await Util.Functions.BioAuthentication(Util.Constants.BIO_AUTH_OPTIONS);
         if (cred) {
-            await onSubmit(cred.password)
+            await onSubmit(cred.password);
         } else {
             setShowPasscode(true);
         }
@@ -277,6 +319,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     };
 
     //submit transaction
+    //this api will be called eigth from "confirm" function or directly if the user is not logged in
     const onSubmit = async (password: string) => {
         return new Promise(async (resolve, reject) => {
             setSubmitting(true);
@@ -286,7 +329,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     setShowPasscode(false);
                 } catch (e) {
                     setSubmitting(false);
-                    Util.Functions.Logging(e, "error");
+                    Util.Functions.Logging(e, 'error');
                     reject();
                     return;
                 }
@@ -304,7 +347,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         paymentType: Util.Constants.PAYMENT_TYPES.PAY,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                         targetTerminalId: parseInt(props.sendTo),
-                    })
+                    });
                 } else if (props.transferType === 'toWallet') {
                     response = await API.API_Calls.Transfers.walletToWalletExecution({
                         amt: parseFloat(enteredAmount),
@@ -314,7 +357,18 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         paymentType: Util.Constants.PAYMENT_TYPES.PAY,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                         targetWalletNum: parseInt(props.sendTo),
-                    })
+                    });
+                } else if (props.transferType === 'requestMoney') {
+                    //request money from mobile number
+                    response = await API.API_Calls.MoneyRequest.moneyRequestCreate({
+                        amount: parseFloat(enteredAmount),
+                        receiveMobileNumber: props.sendTo,
+                        requesterMobileNumber: reduxState.UserDetails.mobile,
+                        requesterWalletNumber: reduxState.UserDetails.wallets[0].id,
+                        transactionRequestType: '',
+                        transactionDescription: '',
+
+                    });
                 } else {
                     //to mobile
                     response = await API.API_Calls.Transfers.walletToMobileExecution({
@@ -324,8 +378,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         paymentPurposeCode: '',
                         paymentType: Util.Constants.PAYMENT_TYPES.PAY,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
-                        targetMobileNum: props.sendTo
-                    })
+                        targetMobileNum: props.sendTo,
+                    });
                 }
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -340,7 +394,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 setSubmitting(false);
             }
         });
-    }
+    };
 
 
     return (
@@ -349,7 +403,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 amt: enteredAmount,
                 setLoader: setLoaderStatus,
                 txnDetails: txnDetails,
-                sendToDetails: sendToDetails
+                sendToDetails: sendToDetails,
             }}>
             {
                 //in case the user close this modal we are going to call parent close
@@ -376,6 +430,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
 
         </TransferProcessContext.Provider>
-    )
+    );
 
 };

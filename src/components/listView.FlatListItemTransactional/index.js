@@ -34,7 +34,15 @@ export const ListView_FlatListItemTransactional = (props: Props) => {
                             alignItems: 'center',
                             justifyContent: 'center',
                         }}>
-                            <Icon name={props.leftIcon} fill={props.iconSettings.iconColor} width={30} height={30}/>
+                            <Icon name={props.leftIcon} fill={props.iconSettings.iconColor} width={30}
+                                  height={30}
+                                  style={{position: props.iconType === 'text' ? 'absolute' : 'absolute'}}/>
+                            {
+                                props.iconType === 'text' &&
+                                <Text size={8} weight={'bold'} style={{color: props.iconSettings.iconColor}}>
+                                    {Util.Functions.GetCharsFromString(props.firstRow.leftValue)}
+                                </Text>
+                            }
                         </View>
                 }
             </View>
@@ -67,7 +75,7 @@ export const ListView_FlatListItemTransactional = (props: Props) => {
                 <View style={{flex: 1, flexDirection: 'row', alignItems: 'flex-end'}}>
                     {
                         props.actions?.length > 0 &&
-                        <View style={{flexDirection: 'row'}}>
+                        <View style={{flexDirection: 'row', flex:1}}>
                             {
                                 props.actions.map((action, index) => {
                                     return (

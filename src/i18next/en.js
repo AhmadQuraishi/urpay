@@ -188,6 +188,11 @@ export const en = {
     },
     requests: {
         requests: 'Requests',
+        incomingReq: 'Incoming',
+        outgoingReq: 'Outgoing',
+        approve: 'Approve',
+        reject: 'Reject',
+        cancel: 'Cancel',
     },
     notifications: {
         notifications: 'Notifications',
@@ -214,5 +219,9 @@ export const en = {
         apply: 'Apply',
         select: 'Select',
         clearAll: 'Clear All',
+        search: 'Search',
+        all: 'All',
+        income: 'Income',
+        expense: 'Expense',
     },
 };

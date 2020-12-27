@@ -1,9 +1,9 @@
 // @flow
 import * as React from 'react';
 import {View, Keyboard, Modal} from 'react-native';
-import Pages_ContactsList from "../../components/Pages.ContactsList";
-import {TransferProcess_EnterAmt} from "../../components/TransferProcess/enterAmt";
-import {TransferProcess} from "../../components/TransferProcess";
+import Pages_ContactsList from '../../components/Pages.ContactsList';
+import {TransferProcess_EnterAmt} from '../../components/TransferProcess/enterAmt';
+import {TransferProcess} from '../../components/TransferProcess';
 
 type Props = {};
 export const SendMoney = (props: Props) => {
@@ -11,7 +11,7 @@ export const SendMoney = (props: Props) => {
     const selectedContactDetails = React.useRef({id: null, mobile: null});
 
     const onPageClose = React.useCallback(() => {
-        props.navigation.goBack();
+        props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
     }, []);
 
     const onContactSelected = React.useCallback((id, mobile) => {
@@ -23,14 +23,14 @@ export const SendMoney = (props: Props) => {
     const closeTransferProcess = (isFinished) => {
         setShowEnterAmount(false);
         if (isFinished) {
-            props.navigation.navigate('Dashboard');
+            props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
         }
-    }
+    };
 
     return (
         <>
             <Pages_ContactsList onClose={onPageClose} onContactSelect={onContactSelected}
-                                     navigation={props.navigation} type={'sendMoney'}/>
+                                navigation={props.navigation} type={'sendMoney'}/>
             {
                 showEnterAmount &&
                 <Modal visible={showEnterAmount} transparent={true}>

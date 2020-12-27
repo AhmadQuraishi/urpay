@@ -1,6 +1,17 @@
 // @flow
 
 export interface APIConstantsInterface {
+
+    API_URLS: {
+        WALLET_CORE_API: string,
+        WALLET_OTP_API: string,
+        WALLET_CONSUMER_API: string,
+        WALLET_AUTH_API: string,
+        WALLET_WALLET_API: string,
+        WALLET_NOTIFICATIONS_API: string,
+        WALLET_TRANSFERS_API: string,
+    };
+
     NOTIFICATIONS_CLEAR_FUNCTIONS: {
         CLEAR_SPECIFIC_NOTIFICATION: string,
         CLEAR_ALL_USER_NOTIFICATIONS: string,
@@ -18,5 +29,20 @@ export interface APIConstantsInterface {
     TRANSACTIONS_SIGNS: {
         DEBIT: string,
         CREDIT: string,
-    }
+    },
+    REQUEST_MONEY_UPDATE_DETAILS_ACTIONS: {
+        APPROVE: string,
+        CANCEL: string,
+        REJECT: string,
+    },
+    REQUEST_MONEY_LIST_USER_ROLE: {
+        RECEIVER: string,
+        REQUESTER: string,
+    };
+    REQUEST_MONEY_LIST_STATUSES: {
+        CANCELLED: string,
+        EXPIRED: string,
+        REJECTED: string,
+        REQUESTED: string,
+    };
 }

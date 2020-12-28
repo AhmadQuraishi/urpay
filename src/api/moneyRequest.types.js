@@ -75,6 +75,7 @@ export type MoneyRequestListInquiryResType = {
     moneyRequests: Array<{
         title: string,
         data: {
+            id:string,
             amount: {
                 currency: string,
                 value: number

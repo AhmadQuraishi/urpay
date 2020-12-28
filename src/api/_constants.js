@@ -4,13 +4,13 @@ class Constants {
     }
 
     API_URLS = {
-        WALLET_CORE_API: 'http://172.20.10.2:8080',
-        WALLET_OTP_API: 'http://172.20.10.2:8080',
-        WALLET_CONSUMER_API: 'http://172.20.10.2:8080',
-        WALLET_AUTH_API: 'http://172.20.10.2:8080',
-        WALLET_WALLET_API: 'http://172.20.10.2:8080',
-        WALLET_NOTIFICATIONS_API: 'http://172.20.10.2:8080',
-        WALLET_TRANSFERS_API: 'http://172.20.10.2:8080',
+        WALLET_CORE_API: 'http://192.168.8.102:8080',
+        WALLET_OTP_API: 'http://192.168.8.102:8080',
+        WALLET_CONSUMER_API: 'http://192.168.8.102:8080',
+        WALLET_AUTH_API: 'http://192.168.8.102:8080',
+        WALLET_WALLET_API: 'http://192.168.8.102:8080',
+        WALLET_NOTIFICATIONS_API: 'http://192.168.8.102:8080',
+        WALLET_TRANSFERS_API: 'http://192.168.8.102:8080',
     };
 
     NOTIFICATIONS_CLEAR_FUNCTIONS = {

@@ -1,6 +1,6 @@
 // @flow
 
-import {Util} from "../util";
+import {Util} from '../util';
 import type {
     ConfirmAbsherConsumerVerificationReqType,
     ConsumerOnBoardingReqType,
@@ -10,8 +10,8 @@ import type {
     ExecuteYakeenConsumerVerificationReqType,
     ExecuteYakeenConsumerVerificationResType,
     GenerateOTPReqType,
-    GenerateOTPResType,
-    InitiateAbsherConsumerVerificationResType,
+    GenerateOTPResType, InitiateAbsherConsumerVerificationReqType,
+    InitiateAbsherConsumerVerificationResType, InitiateARBConsumerVerificationReqType,
     InitiateARBConsumerVerificationResType,
     LoginReqType,
     LoginResType,
@@ -19,9 +19,9 @@ import type {
     ResendOTPResType,
     UpdateKYCReqType,
     ValidateOTPReqType,
-    ValidateOTPResType
-} from "./authentication.types";
-import type {APIResponseHeaderType, APIResponseStructureType, APIResponseType} from "../util/types";
+    ValidateOTPResType,
+} from './authentication.types';
+import type {APIResponseHeaderType, APIResponseStructureType, APIResponseType} from '../util/types';
 
 class AuthenticationMapping {
     validate: (res: APIResponseStructureType)=>*;
@@ -34,11 +34,11 @@ class AuthenticationMapping {
         return ({
             poi: {
                 poiNumber: Util.Functions.GetValue(req.poiNum),
-                poiType: req.poiNum ? Util.Functions.GetIDType(req.poiNum) : "",
+                poiType: req.poiNum ? Util.Functions.GetIDType(req.poiNum) : '',
             },
             mobileNumber: Util.Functions.GetValue(req.mobileNumber),
-            passCode: req.passCode
-        })
+            passCode: req.passCode,
+        });
     }
 
     loginMappingRes(res: APIResponseStructureType): { body: LoginResType | null } & APIResponseType {
@@ -52,10 +52,10 @@ class AuthenticationMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
-        1
+        1;
 
         return ({
             withError: false,
@@ -68,17 +68,17 @@ class AuthenticationMapping {
                 wallets: body.wallets.map(wallet => ({
                         id: wallet.walletNumber,
                         type: wallet.walletType,
-                        tier: wallet.walletTier
-                    })
+                        tier: wallet.walletTier,
+                    }),
                 ),
                 kycStatus: body.kycStatus,
                 kycDate: body.kycDate,
                 idValidationStatus: body.IdValidationStatus,
                 idExpiryStatus: body.IdExpiryStatus,
-                deviceToken: httpHeader.deviceToken ? httpHeader.deviceToken : "",
-                securityToken: httpHeader.securityToken ? httpHeader.securityToken : ""
-            }
-        })
+                deviceToken: httpHeader.deviceToken ? httpHeader.deviceToken : '',
+                securityToken: httpHeader.securityToken ? httpHeader.securityToken : '',
+            },
+        });
 
     }
 
@@ -87,10 +87,10 @@ class AuthenticationMapping {
         return ({
             poi: {
                 poiNumber: req.poiNum,
-                poiType: Util.Functions.GetIDType(req.poiNum)
+                poiType: Util.Functions.GetIDType(req.poiNum),
             },
             mobileNumber: req.mobile,
-        })
+        });
     }
 
     consumerPreLoginRes(res: APIResponseStructureType): APIResponseType & { body: ConsumerPreLoginResType } {
@@ -103,17 +103,17 @@ class AuthenticationMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return ({
             withError: false,
             body: {
-                isRegistered: body.isRegistered
+                isRegistered: body.isRegistered,
 
-            }
-        })
+            },
+        });
     }
 
 
@@ -121,12 +121,12 @@ class AuthenticationMapping {
         return ({
             poi: {
                 poiNumber: req.poiNum,
-                poiType: Util.Functions.GetIDType(req.poiNum)
+                poiType: Util.Functions.GetIDType(req.poiNum),
             },
             mobileNumber: req.mobileNumber,
             passCode: req.passCode,
-            OTPRefrence: req.OTPRefrence
-        })
+            OTPRefrence: req.OTPRefrence,
+        });
     }
 
     //todo check with BE what are the expected walletTiers
@@ -140,8 +140,8 @@ class AuthenticationMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return ({
@@ -151,9 +151,15 @@ class AuthenticationMapping {
                 walletNum: body.walletNumber,
                 walletTier: body.walletTier,
                 deviceToken: httpHeader.deviceToken,
-                securityToken: httpHeader.securityToken
-            }
-        })
+                securityToken: httpHeader.securityToken,
+            },
+        });
+    }
+
+    initiateAbsherConsumerVerificationReq(req: InitiateAbsherConsumerVerificationReqType) {
+        return ({
+            consumerId: req.consumerId,
+        });
     }
 
     initiateAbsherConsumerVerificationRes(res: APIResponseStructureType): APIResponseType & { body: InitiateAbsherConsumerVerificationResType } {
@@ -166,8 +172,8 @@ class AuthenticationMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
@@ -175,23 +181,26 @@ class AuthenticationMapping {
                 withError: false,
                 body: {
                     otpReference: res.otpReference,
-                    otpEcho: res.otpEcho
-                }
+                    otpEcho: res.otpEcho,
+                },
             }
-        )
+        );
     }
 
     confirmAbsherConsumerVerificationReq(req: ConfirmAbsherConsumerVerificationReqType): * {
         return ({
+            consumerId:req.consumerId,
             otpReference: req.otpReference,
             otpEcho: req.otpEcho,
-            otpValue: req.otpValue
-        })
+            otpValue: req.otpValue,
+        });
     }
 
 
-    initiateARBConsumerVerificationReq(req): * {
-        return ({})
+    initiateARBConsumerVerificationReq(req:InitiateARBConsumerVerificationReqType): * {
+        return ({
+            consumerId:req.consumerId
+        });
     }
 
     initiateARBConsumerVerificationRes(res: APIResponseStructureType): APIResponseType & { body: InitiateARBConsumerVerificationResType } {
@@ -204,8 +213,8 @@ class AuthenticationMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
@@ -213,10 +222,10 @@ class AuthenticationMapping {
                 withError: false,
                 body: {
                     otpReference: body.otpReference,
-                    otpEcho: body.otpEcho
-                }
+                    otpEcho: body.otpEcho,
+                },
             }
-        )
+        );
     }
 
     //todo check with BE what are the expected Statuses
@@ -230,24 +239,25 @@ class AuthenticationMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
             {
                 withError: false,
-                body: body.status
+                body: body.status,
             }
-        )
+        );
     }
 
     confirmARBConsumerVerificationReq(req: ConfirmAbsherConsumerVerificationReqType): * {
         return ({
+            consumerId: req.consumerId,
             otpReference: req.otpReference,
             otpEcho: req.otpEcho,
-            otpValue: req.otpValue
-        })
+            otpValue: req.otpValue,
+        });
     }
 
     //todo check with BE what are the expected Statuses
@@ -261,23 +271,23 @@ class AuthenticationMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
             {
                 withError: false,
-                body: body.status
+                body: body.status,
             }
-        )
+        );
     }
 
 
     executeYakeenConsumerVerificationReq(req: ExecuteYakeenConsumerVerificationReqType) {
         return ({
-            dateOfBirth: req.dateOfBirth
-        })
+            dateOfBirth: req.dateOfBirth,
+        });
     }
 
     //todo what are the expected statuses - check with BE
@@ -291,16 +301,16 @@ class AuthenticationMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
             {
                 withError: false,
-                body: body.status
+                body: body.status,
             }
-        )
+        );
     }
 
     updateKYCReq(req: UpdateKYCReqType) {
@@ -311,8 +321,8 @@ class AuthenticationMapping {
             employer: req.employer,
             incomeRange: req.incomeRange,
             jobCategory: req.jobCategory,
-            jobTitle: req.jobTitle
-        })
+            jobTitle: req.jobTitle,
+        });
     }
 
     //todo check the consumer status.
@@ -326,28 +336,28 @@ class AuthenticationMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
             {
                 withError: false,
-                body: body.consumerStatus
+                body: body.consumerStatus,
             }
-        )
+        );
     }
 
     generateOTPReq(req: GenerateOTPReqType) {
         return ({
             mobileNumber: req.mobileNumber,
             parameters: {
-                additionalProp1: "string",
-                additionalProp2: "string",
-                additionalProp3: "string"
+                additionalProp1: 'string',
+                additionalProp2: 'string',
+                additionalProp3: 'string',
             },
-            purpose: req.purpose
-        })
+            purpose: req.purpose,
+        });
     }
 
     generateOTPRes(res: APIResponseStructureType): APIResponseType & { body: GenerateOTPResType } {
@@ -361,8 +371,8 @@ class AuthenticationMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
@@ -370,10 +380,10 @@ class AuthenticationMapping {
                 withError: false,
                 body: {
                     OTPReference: body.otpReference,
-                    OTPToken: httpHeader.otpToken
-                }
+                    OTPToken: httpHeader.otpToken,
+                },
             }
-        )
+        );
     }
 
 
@@ -382,18 +392,18 @@ class AuthenticationMapping {
             mobileNumber: req.mobileNumber,
             otpReference: req.otpRef,
             parameters: {
-                additionalProp1: "string",
-                additionalProp2: "string",
-                additionalProp3: "string"
+                additionalProp1: 'string',
+                additionalProp2: 'string',
+                additionalProp3: 'string',
             },
-            purpose: req.purpose
-        })
+            purpose: req.purpose,
+        });
     }
 
     resendOTPRes(res: APIResponseStructureType): APIResponseType & { body: ResendOTPResType } {
         const body = res.body;
         const header = res.header;
-        const httpHeader= res.http_header;
+        const httpHeader = res.http_header;
 
         const validate = this.validate(header);
 
@@ -401,8 +411,8 @@ class AuthenticationMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
@@ -410,10 +420,10 @@ class AuthenticationMapping {
                 withError: false,
                 body: {
                     reference: body.otpReference,
-                    OTPToken: httpHeader.otpToken
-                }
+                    OTPToken: httpHeader.otpToken,
+                },
             }
-        )
+        );
     }
 
     validateOTPReq(req: ValidateOTPReqType) {
@@ -422,12 +432,12 @@ class AuthenticationMapping {
             otp: req.otp,
             otpReference: req.otpRef,
             parameters: {
-                additionalProp1: "string",
-                additionalProp2: "string",
-                additionalProp3: "string"
+                additionalProp1: 'string',
+                additionalProp2: 'string',
+                additionalProp3: 'string',
             },
-            purpose: req.purpose
-        })
+            purpose: req.purpose,
+        });
     }
 
     validateOTPRes(res: APIResponseStructureType): APIResponseType & { body: ValidateOTPResType } {
@@ -440,19 +450,19 @@ class AuthenticationMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
             {
                 withError: false,
-                body: {}
+                body: {},
             }
-        )
+        );
     }
 
 
 }
 
-export default AuthenticationMapping
+export default AuthenticationMapping;

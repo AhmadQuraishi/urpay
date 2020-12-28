@@ -10,7 +10,7 @@ import type {ToastType} from "../../redux/redux.reducers/toasts";
 import {hasNotch} from "react-native-device-info";
 
 type Props = {
-    Toast: ToastType,
+    Toast: ToastType,//redux prop
     isParent: boolean,
 };
 

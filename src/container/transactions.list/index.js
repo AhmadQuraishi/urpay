@@ -46,6 +46,9 @@ export const TransactionsList = (props: Props) => {
 
     const callAPI = async (pageNumber = 0) => {
         try {
+            if(pageNumber === 0){
+                setData(null)
+            }
             const response = await API.API_Calls.Transfers.transactionHistory({
                 walletNum: reduxState.UserDetails.wallets[0].id,
                 offset: pageNumber * 10,

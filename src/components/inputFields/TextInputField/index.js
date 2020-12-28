@@ -14,6 +14,8 @@ type InputFieldProps = {
     field?: any,
     value?: string,
     styleType: 1 | 2 | 3 | 4,
+    multiline?:boolean,
+    numberOfLines?:number,
     fieldFormatter?: (value: string)=>string,
     placeholder: String,
     onChange?: (value: string) => void,
@@ -27,6 +29,7 @@ type InputFieldProps = {
     maxLength?: Number,
     returnKeyType?: 'done' | 'go' | 'next' | 'search' | 'send' | string,
     style?: any,
+    inputFieldStyle?:any,
 };
 
 const InputField = (props: InputFieldProps) => {
@@ -107,10 +110,12 @@ const InputField = (props: InputFieldProps) => {
                     value={fieldValue()}
                     onChangeText={handleText}
                     placeholder={props.placeholder}
-                    style={textInputStyle()}
+                    style={[textInputStyle(),props.inputFieldStyle]}
                     placeholderTextColor={AppStyles.base_color_7}
                     onFocus={onFocus}
                     onBlur={onBlur}
+                    multiline={props.multiline}
+                    numberOfLines={props.numberOfLines}
                     secureTextEntry={props.type === 'password'}
                     defaultValue={props.initialValue}
                     editable={!isFieldDisabled()}
@@ -149,6 +154,8 @@ InputField.defaultProps = {
     keyboardType: 'default',
     initialValue: '',
     returnKeyType: 'done',
+    multiline:false,
+    numberOfLines:1
 };
 
 

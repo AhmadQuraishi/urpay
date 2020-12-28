@@ -44,6 +44,9 @@ export const Requests_RequestList = (props: Props) => {
 
     const callAPI = async (pageNumber = 0) => {
         try {
+            if(pageNumber === 0){
+                setData(null)
+            }
             const response = await API.API_Calls.MoneyRequest.moneyRequestListInquiry({
                 onlyPending: searchValues.current.onlyPending,
                 requestUserRole: searchValues.current.requestUserRole,
@@ -122,9 +125,17 @@ export const Requests_RequestList = (props: Props) => {
     };
 
     const manageRequest = (id: string, type: string) => {
-        console.log(id, type);
-        setActionType({type: 'approve', id: '343'});
+        setActionType({type: type, id: '343'});
     };
+
+    const onUpdateClosed = React.useCallback(async (withRefresh) => {
+        if (withRefresh === true) {
+            setActionType(null);
+            await callAPI(0);
+        } else {
+            setActionType(null);
+        }
+    }, []);
 
 
     const itemRender = React.useCallback(({item}) => {
@@ -138,7 +149,7 @@ export const Requests_RequestList = (props: Props) => {
             );
         } else if (isIncomingTabSelected === false && itemStatus === API.CONSTANTS.REQUEST_MONEY_LIST_STATUSES.REQUESTED) {
             actionsList.push(
-                {label: t('requests.cancel'), action: manageRequest.bind(this,item.id, 'cancel'), type: 'tertiary'},
+                {label: t('requests.cancel'), action: manageRequest.bind(this, item.id, 'cancel'), type: 'tertiary'},
             );
         }
 
@@ -185,11 +196,13 @@ export const Requests_RequestList = (props: Props) => {
                                       onRefresh={onRefresh}/>
                     }
                 </View>
+                {
+                    actionType !== null &&
+                    <ManageRequest id={actionType.id} type={actionType.type} refresh={onUpdateClosed.bind(this, true)}
+                                   onClose={onUpdateClosed}/>
+                }
             </View>
-            {
-                actionType !== null &&
-                <ManageRequest id={actionType.id} type={actionType} onClose={() => (setActionType(null))}/>
-            }
+
         </>
     );
 };

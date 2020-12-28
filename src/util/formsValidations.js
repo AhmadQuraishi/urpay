@@ -1,6 +1,6 @@
 // @flow
 import * as Yup from 'yup';
-import {Util} from "./index";
+import {Util} from './index';
 
 
 class FormsValidations {
@@ -15,12 +15,12 @@ class FormsValidations {
             const result = Util.Functions.ValidateSaudiID(value);
             console.log('result: ', result);
             return result !== -1;
-        })
+        }),
     });
 
     registration = Yup.object().shape({
         id: Yup.string().required('Please enter'),
-        mobile: Yup.string().required('Please enter')
+        mobile: Yup.string().required('Please enter'),
     });
 
     KYC = Yup.object().shape({
@@ -41,19 +41,23 @@ class FormsValidations {
             const checkNumber = new RegExp('^[0-9]{2}\/*[0-9]{2}$', 'g');
             const isValidFormat = checkNumber.test(value);
             if (isValidFormat === false) {
-                return false
+                return false;
             }
             const [month, year] = value.split('/');
             if (parseInt(month) > 12 || (month < 1) || parseInt(year) < parseInt(currentYear)) {
-                return false
+                return false;
             }
-            return true
+            return true;
         }).required('Please enter'),
         cvv: Yup.string().min(3, 'Enter correct cvv').max(3, 'Enter correct cvv').required('Please enter'),
     });
 
     localURPay = Yup.object().shape({
         mobile: this.mobileValidation,
+    });
+
+    requestMoney = Yup.object().shape({
+        comment: Yup.string().required('Please enter'),
     });
 
 }

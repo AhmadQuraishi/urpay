@@ -84,9 +84,9 @@ class Authentication extends AuthenticationMapping {
     }
 
     async initiateAbsherConsumerVerification(req: InitiateAbsherConsumerVerificationReqType): any {
-        const FUNCTION_URL = `v1/consumers/${req.consumerId}/id-verification/absher/initiate`;
+        const FUNCTION_URL = `v1/consumers/id-verification/absher/initiate`;
 
-        const requestData = {};
+        const requestData = this.initiateAbsherConsumerVerificationReq(req);
         const msgRqHdr: APIHeaderType = {};
 
         try {
@@ -101,7 +101,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async confirmAbsherConsumerVerification(req: ConfirmAbsherConsumerVerificationReqType): any {
-        const FUNCTION_URL = `v1/consumers/${req.consumerId}/id-verification/absher/confirm`;
+        const FUNCTION_URL = `v1/consumers/id-verification/absher/confirm`;
 
         const requestData = this.confirmAbsherConsumerVerificationReq(req);
         const msgRqHdr: APIHeaderType = {};
@@ -118,7 +118,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async initiateARBConsumerVerification(req: InitiateARBConsumerVerificationReqType): any {
-        const FUNCTION_URL = `v1/consumers/${req.consumerId}/id-verification/rajhi/initiate`;
+        const FUNCTION_URL = `v1/consumers/id-verification/rajhi/initiate`;
 
         const requestData = this.initiateARBConsumerVerificationReq(req);
         const msgRqHdr: APIHeaderType = {};
@@ -135,7 +135,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async confirmARBConsumerVerification(req: ConfirmARBConsumerVerificationReqType): any {
-        const FUNCTION_URL = `v1/consumers/${req.consumerId}/id-verification/rajhi/confirm`;
+        const FUNCTION_URL = `v1/consumers/id-verification/rajhi/confirm`;
 
         const requestData = this.confirmARBConsumerVerificationReq(req);
         const msgRqHdr: APIHeaderType = {otpToken: req.otpReference};
@@ -152,7 +152,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async executeYakeenConsumerVerification(req: ExecuteYakeenConsumerVerificationReqType): any {
-        const FUNCTION_URL = `v1/consumers/${req.consumerId}/id-verification/yakeen`;
+        const FUNCTION_URL = `v1/consumers/id-verification/yakeen`;
 
         const requestData = this.confirmARBConsumerVerificationReq(req);
         const msgRqHdr: APIHeaderType = {};
@@ -169,13 +169,13 @@ class Authentication extends AuthenticationMapping {
     }
 
     async updateKYC(req: UpdateKYCReqType): any {
-        const FUNCTION_URL = `${req.consumerId}/kyc`;
+        const FUNCTION_URL = `v1/consumers/${req.consumerId}/kyc`;
 
         const requestData = this.updateKYCReq(req);
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('post', {
+            const response = await this.CallAPI('put', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.AUTH,
             }, requestData, msgRqHdr);

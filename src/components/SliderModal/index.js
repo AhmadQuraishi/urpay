@@ -37,7 +37,6 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
 
 
     const onClose = React.useCallback(() => {
-        console.log('CLLS')
         Animated.timing(animationVar, {
             duration: 300,
             toValue: 0,
@@ -92,7 +91,7 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
 
     if (props.isModal === true) {
         return (
-            <Modal visible={true} statusBarTranslucent={true} transparent={true}>
+            <Modal visible={true} statusBarTranslucent={true} transparent={true} style={{flex:1}}>
                 {
                     renderContent()
                 }

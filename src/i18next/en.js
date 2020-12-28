@@ -193,6 +193,13 @@ export const en = {
         approve: 'Approve',
         reject: 'Reject',
         cancel: 'Cancel',
+        comment:'Comment',
+        pleaseEnter: 'Please enter',
+        messages:{
+            1:'You request has been approved successfully',
+            2:'You request has been rejected successfully',
+            3:'You request has been canceled successfully',
+        }
     },
     notifications: {
         notifications: 'Notifications',

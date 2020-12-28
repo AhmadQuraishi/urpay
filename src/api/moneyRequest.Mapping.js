@@ -116,7 +116,7 @@ class MoneyRequestMapping {
 
     }
 
-    async moneyRequestListInquiryRes(res: { body: MoneyRequestListInquiryResType }): any {
+    async moneyRequestListInquiryRes(res): any {
         const header = res.header;
         const body = res.body;
         const validate = this.validate(header);
@@ -128,6 +128,7 @@ class MoneyRequestMapping {
             });
         }
         const list = body.moneyRequests.map(element => ({
+            id: element.id,
             amount: {
                 currency: element.amount.currency,
                 value: element.amount.value,

@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Image, View} from 'react-native';
+import {Image, View, TouchableOpacity} from 'react-native';
 import style from './style';
 import Icon from '../Icons';
 import Text from '../Text';
@@ -13,6 +13,7 @@ import {Util} from '../../util';
 type Props = {
     id: string | number,
     iconType: 'img' | 'icon' | 'text',
+    onPress: (id: string)=>void,
     iconSettings: { bg: string, iconColor: string },
     leftIcon: string,//this will be based on imgType
     firstRow: { leftValue: string, rightValue: { val: string, currency: string } },
@@ -46,7 +47,7 @@ export const ListView_FlatListItemTransactional = (props: Props) => {
                         </View>
                 }
             </View>
-            <View style={style.item_name}>
+            <TouchableOpacity style={style.item_name} onPress={props.onPress.bind(this, props.id)}>
                 <View style={style.rowStyle}>
                     <Text size={5} numberOfLines={1} weight={'bold'} style={{color: AppStyles.base_color_1}}>
                         {props.firstRow?.leftValue}
@@ -75,7 +76,7 @@ export const ListView_FlatListItemTransactional = (props: Props) => {
                 <View style={{flex: 1, flexDirection: 'row', alignItems: 'flex-end'}}>
                     {
                         props.actions?.length > 0 &&
-                        <View style={{flexDirection: 'row', flex:1}}>
+                        <View style={{flexDirection: 'row', flex: 1}}>
                             {
                                 props.actions.map((action, index) => {
                                     return (
@@ -97,7 +98,7 @@ export const ListView_FlatListItemTransactional = (props: Props) => {
                             : null
                     }
                 </View>
-            </View>
+            </TouchableOpacity>
         </View>
     );
 };

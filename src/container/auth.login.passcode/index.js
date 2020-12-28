@@ -28,12 +28,19 @@ export const Login_Passcode = (props: Props) => {
     const onSubmit = React.useCallback(async (passcode) => {
         return new Promise(async (resolve, reject) => {
             try {
+                const response = await API.API_Calls.Authentication.consumerRegisterDevice({
+                    passcode: passcode,
+                    mobile: reduxState.LoginProcessStatues.mobile,
+                    poiNum: reduxState.LoginProcessStatues.poiNumber,
+                    otpToken: reduxState.LoginProcessStatues.otpRef,
+                });
+            } catch (e) {
+
+            }
+            try {
                 setSubmitting(true);
                 const response = await Util.SharedProcess.LoginProcess({
                     passcode: passcode,
-                    otpToken: reduxState.LoginProcessStatues.otpRef,
-                    mobileNum: reduxState.LoginProcessStatues.mobile,
-                    poiNum: reduxState.LoginProcessStatues.poiNumber,
                     lang: i18n.language,
                 });
                 dispatch(SetLoginProcessDataAction({deviceId: response.deviceId, passcode: passcode}));

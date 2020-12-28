@@ -31,6 +31,8 @@ export interface AuthenticationInterface {
 
     validateOTP(req: ValidateOTPReqType): Promise<{ body: ValidateOTPResType } & APIResponseType>,
 
+    consumerRegisterDevice(req: ConsumerRegisterDeviceReqType): Promise<{ body: ConsumerRegisterDeviceResType } & APIResponseType>,
+
 };
 
 
@@ -180,3 +182,12 @@ export type UpdateKYCReqType = {
 export type UpdateKYCResType = {
     consumerStatus: string
 }
+
+export type ConsumerRegisterDeviceReqType = {
+    mobile: string,
+    poiNum: string,
+    passcode: string,
+    otpToken: string,
+}
+
+export type ConsumerRegisterDeviceResType = {}

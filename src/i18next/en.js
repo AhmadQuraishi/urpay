@@ -230,5 +230,6 @@ export const en = {
         all: 'All',
         income: 'Income',
         expense: 'Expense',
+        txnDetails: 'Transaction Details',
     },
 };

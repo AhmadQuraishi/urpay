@@ -46,8 +46,8 @@ export const TransactionsList = (props: Props) => {
 
     const callAPI = async (pageNumber = 0) => {
         try {
-            if(pageNumber === 0){
-                setData(null)
+            if (pageNumber === 0) {
+                setData(null);
             }
             const response = await API.API_Calls.Transfers.transactionHistory({
                 walletNum: reduxState.UserDetails.wallets[0].id,
@@ -137,9 +137,15 @@ export const TransactionsList = (props: Props) => {
         await callAPI(0);
     }, [searchValues.current]);
 
+    const navigateToDetails = React.useCallback((id) => {
+        console.log(id);
+        props.navigation.push('transactionDetails');
+    }, []);
+
     const itemRender = React.useCallback(({item}) => {
         return (
             <ListView_FlatListItemTransactional iconType={'text'} leftIcon={''}
+                                                onPress={navigateToDetails}
                                                 firstRow={{
                                                     leftValue: item.targetWalletDisplayName,
                                                     rightValue: {

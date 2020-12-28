@@ -22,6 +22,7 @@ import {RequestMoney} from '../container/requests.requestMoney';
 import {Requests_RequestList} from '../container/requests.requestsList';
 import {Notifications} from '../container/notifications';
 import {TransactionsList} from '../container/transactions.list';
+import {TransactionDetails} from '../container/transactions.details';
 
 
 const Tabs = createBottomTabNavigator();
@@ -58,6 +59,7 @@ const TransactionsListRoutes = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'transactions'} component={TransactionsList}/>
+            <StackNavigation.Screen name={'transactionDetails'} component={TransactionDetails}/>
         </StackNavigation.Navigator>
     );
 };

@@ -6,7 +6,7 @@ import type {
     ConsumerOnBoardingReqType,
     ConsumerOnBoardingResType,
     ConsumerPreLoginReqType,
-    ConsumerPreLoginResType,
+    ConsumerPreLoginResType, ConsumerRegisterDeviceReqType, ConsumerRegisterDeviceResType,
     ExecuteYakeenConsumerVerificationReqType,
     ExecuteYakeenConsumerVerificationResType,
     GenerateOTPReqType,
@@ -55,7 +55,6 @@ class AuthenticationMapping {
                 body: null,
             });
         }
-        1;
 
         return ({
             withError: false,
@@ -189,7 +188,7 @@ class AuthenticationMapping {
 
     confirmAbsherConsumerVerificationReq(req: ConfirmAbsherConsumerVerificationReqType): * {
         return ({
-            consumerId:req.consumerId,
+            consumerId: req.consumerId,
             otpReference: req.otpReference,
             otpEcho: req.otpEcho,
             otpValue: req.otpValue,
@@ -197,9 +196,9 @@ class AuthenticationMapping {
     }
 
 
-    initiateARBConsumerVerificationReq(req:InitiateARBConsumerVerificationReqType): * {
+    initiateARBConsumerVerificationReq(req: InitiateARBConsumerVerificationReqType): * {
         return ({
-            consumerId:req.consumerId
+            consumerId: req.consumerId,
         });
     }
 
@@ -460,6 +459,40 @@ class AuthenticationMapping {
                 body: {},
             }
         );
+    }
+
+
+    consumerRegisterDeviceReq(req: ConsumerRegisterDeviceReqType): any {
+        return ({
+            poi: {
+                poiNumber: Util.Functions.GetValue(req.poiNum),
+                poiType: req.poiNum ? Util.Functions.GetIDType(req.poiNum) : '',
+            },
+            mobileNumber: Util.Functions.GetValue(req.mobile),
+            passCode: req.passcode,
+        });
+    }
+
+    consumerRegisterDeviceRes(res): { body: ConsumerRegisterDeviceResType | null } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return ({
+            withError: false,
+            body: {},
+        });
+
     }
 
 

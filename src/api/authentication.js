@@ -3,7 +3,7 @@ import AuthenticationMapping from './authentication.mapping';
 import type {
     ConfirmAbsherConsumerVerificationReqType,
     ConfirmARBConsumerVerificationReqType,
-    ConsumerOnBoardingReqType, ConsumerPreLoginReqType, ConsumerPreLoginResType,
+    ConsumerOnBoardingReqType, ConsumerPreLoginReqType, ConsumerPreLoginResType, ConsumerRegisterDeviceReqType,
     ExecuteYakeenConsumerVerificationReqType, GenerateOTPReqType,
     InitiateAbsherConsumerVerificationReqType,
     InitiateARBConsumerVerificationReqType,
@@ -60,7 +60,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async preLogin(req: ConsumerPreLoginReqType): any {
-        const FUNCTION_URL = 'v1/consumers/pre-login';
+        const FUNCTION_URL = 'v1/authentication/consumers/pre-login';
 
         const requestData = this.consumerPreLoginReq(req);
         const msgRqHdr: APIHeaderType = {};
@@ -236,6 +236,25 @@ class Authentication extends AuthenticationMapping {
             return Promise.reject(e);
         }
     }
+
+    async consumerRegisterDevice(req: ConsumerRegisterDeviceReqType): any {
+        const FUNCTION_URL = `v1/devices/register`;
+
+        const requestData = this.consumerRegisterDeviceReq(req);
+        const msgRqHdr: APIHeaderType = {otpToken: req.otpToken};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.OTP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.consumerRegisterDeviceRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+
 }
 
 export default Authentication;

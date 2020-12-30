@@ -18,7 +18,7 @@ type State = {
 
 class PasscodeAnimationsFields extends React.Component<Props, State> {
     static defaultProps:* = {
-        count: 4,
+        count: 6,
         animateOnClear: true
     }
 

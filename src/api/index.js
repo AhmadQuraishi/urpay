@@ -35,8 +35,8 @@ class API extends _APIErrorCodes {
             'X-Content-Type': 'application/json;charset=UTF-8',
             'X-Request-Id': uuid.v1(),
             'X-Session-Id': '123456',
-            'X-Device-Token': data.deviceToken || this.headerData.refreshJWT,
-            'X-Device-id': getUniqueId(),
+            'X-Device-Token': data.deviceToken || this.headerData.deviceToken,
+            'X-Device-Id': getUniqueId(),
             'X-Device-Name': deviceName,//take it from global. set in App.js
             'X-Session-Language': data.lang || this.headerData.lang || 'EN',
             'X-Device-Platform': Platform.OS.toUpperCase() || '',
@@ -45,9 +45,9 @@ class API extends _APIErrorCodes {
             'X-Longitude': data.long || this.headerData.long || '456',
             'X-Client-Id': '1278490422',
             'X-Client-Secret ': '64',
-            'X-Security-Token ': data.jwt || this.headerData.jwt || '456',
-            'X-Refresh-Security-Token': data.refreshJWT || this.headerData.refreshJWT,
-            'X-OTP-Token': data.otpToken,
+            'X-Security-Token ': data.securityToken || this.headerData.securityToken || '456',
+            'X-Refresh-Security-Token': data.refreshSecurityToken || this.headerData.refreshSecurityToken,
+            'X-OTP-Token': data.otpToken || this.headerData.otpToken,
             'X-Principle-Id': '101',
             'X-Principle-Type': '45',
         };
@@ -56,8 +56,8 @@ class API extends _APIErrorCodes {
         return (newHeader);
     };
 
-    setDeviceId(devId: string) {
-        this.deviceId = devId;
+    setHeaderData(data: APIHeaderType) {
+        this.headerData = {...this.headerData, ...data};
     }
 
     /**
@@ -161,7 +161,7 @@ class API extends _APIErrorCodes {
         Transfers: new Transfers(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         WalletManage: new WalletManage(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         Notifications: new Notification(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
-        MoneyRequest: new MoneyRequest(this.validateResponse, this.callAPI.bind(this)),
+        MoneyRequest: new MoneyRequest(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
     };
 }
 

@@ -1,15 +1,15 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
-import {useTranslation} from "react-i18next";
-import {useDispatch, useSelector} from "react-redux";
+import {useTranslation} from 'react-i18next';
+import {useDispatch, useSelector} from 'react-redux';
 import API from '../../api';
-import OTP from "../../components/OTP";
-import {Loader} from "../../components/Loader";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import type {ReducerTypes} from "../../redux/redux.reducers";
-import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
-import {Util} from "../../util";
+import OTP from '../../components/OTP';
+import {Loader} from '../../components/Loader';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
+import {Util} from '../../util';
 
 
 type Props = {
@@ -30,25 +30,30 @@ export const Login_OTP = (props: Props): any => {
             try {
                 setSubmitting(true);
                 //call OTP API
-                await API.API_Calls.Authentication.validateOTP({
+                const response = await API.API_Calls.Authentication.validateOTP({
                     purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE,
                     mobileNumber: reduxState.LoginProcessStatues.mobile,
                     otp: OTP,
                     otpRef: reduxState.LoginProcessStatues.otpRef,
-                    otpToken: reduxState.LoginProcessStatues.otpToken
-                })
+                    otpToken: reduxState.LoginProcessStatues.otpToken,
+                });
+                if (response.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                } else {
+                    //set OTP in reducer
+                    console.log('VALIDATE:', response.body.otpToken);
+                    API.setHeaderData({otpToken: response.body.otpToken});
+                    dispatch(SetLoginProcessDataAction({otp: OTP}));
+                    props.navigation.navigate('Login_Passcode');
+                }
                 setSubmitting(false);
                 resolve();
-
-                //set OTP in reducer
-                dispatch(SetLoginProcessDataAction({otp: OTP}))
-                props.navigation.navigate('Login_Passcode');
             } catch (e) {
                 setSubmitting(false);
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
                 reject();
             }
-        })
+        });
     }, []);
 
     const goBack = React.useCallback(() => {

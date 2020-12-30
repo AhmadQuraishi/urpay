@@ -117,8 +117,8 @@ class Constants {
     ];
 
     ASYNC_STORAGE_KEYS = {
-        SECURITY_TOKEN: 'securityToken',
         DEVICE_TOKEN: 'deviceToken',
+        REFRESH_DEVICE_TOKEN: 'refreshSessionToken',
         IS_LOGGED_IN: 'isLoggedIn',
         CONSUMER_ID: 'consumerId',
         NAME: 'name',

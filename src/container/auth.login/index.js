@@ -1,21 +1,21 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
-import {useDispatch} from "react-redux";
-import {useTranslation} from "react-i18next";
+import {useDispatch} from 'react-redux';
+import {useTranslation} from 'react-i18next';
 import {Field} from 'formik';
 import style from './style';
 import API from '../../api';
-import {AppHeader} from "../../components/AppHeader";
-import InputField from "../../components/inputFields/TextInputField";
-import StandardButton from "../../components/Button";
-import Text from "../../components/Text";
-import {ClearToast, SetToast} from "../../redux/redux.actions/setToast";
-import {Form} from "../../components/Form";
-import {Util} from "../../util";
-import FormBody from "../../components/FormBody";
-import {AppStyles} from "../../App.style";
-import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
+import {AppHeader} from '../../components/AppHeader';
+import InputField from '../../components/inputFields/TextInputField';
+import StandardButton from '../../components/Button';
+import Text from '../../components/Text';
+import {ClearToast, SetToast} from '../../redux/redux.actions/setToast';
+import {Form} from '../../components/Form';
+import {Util} from '../../util';
+import FormBody from '../../components/FormBody';
+import {AppStyles} from '../../App.style';
+import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
 
 
 type Props = {
@@ -30,7 +30,7 @@ export const Login = (props: Props): any => {
     React.useEffect(() => {
         return (() => {
             dispatch(ClearToast());
-        })
+        });
     }, []);
 
     const goBack = React.useCallback(() => {
@@ -51,7 +51,7 @@ export const Login = (props: Props): any => {
             //check if the user is registered in
             const result = await API.API_Calls.Authentication.preLogin({
                 mobile: mobile,
-                poiNum: values.id
+                poiNum: values.id,
             });
 
             //check if there is an error
@@ -65,7 +65,7 @@ export const Login = (props: Props): any => {
                 return;
             }
         } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "warning"));
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
             actions.setSubmitting(false);
             return;
         }
@@ -74,15 +74,15 @@ export const Login = (props: Props): any => {
         try {
             const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: mobile,
-                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE
+                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE,
             });
-
 
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 actions.setSubmitting(false);
                 return;
             } else {
+                API.setHeaderData({otpToken: response.body.OTPToken});
                 actions.setSubmitting(false);
 
                 //set data in reducer
@@ -90,16 +90,16 @@ export const Login = (props: Props): any => {
                     mobile: mobile,
                     poiNumber: values.id,
                     otpRef: response.body.OTPReference,
-                    otpToken: response.body.OTPToken
-                }))
+                    otpToken: response.body.OTPToken,
+                }));
                 props.navigation.push('Login_OTP');
             }
         } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "warning"));
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
             actions.setSubmitting(false);
             return;
         }
-    }
+    };
 
     return (
         <View style={{flex: 1}}>

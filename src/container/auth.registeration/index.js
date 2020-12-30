@@ -1,22 +1,22 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
-import {useDispatch} from "react-redux";
-import {Field} from "formik";
+import {useDispatch} from 'react-redux';
+import {Field} from 'formik';
 import style from './style';
 import i18n from '../../i18next/i18n';
 import API from '../../api';
-import {AppHeader} from "../../components/AppHeader";
-import InputField from "../../components/inputFields/TextInputField";
-import Button from "../../components/Button";
-import Text from "../../components/Text";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import {Form} from "../../components/Form";
-import FormBody from "../../components/FormBody";
-import {Util} from "../../util";
-import {AppStyles} from "../../App.style";
-import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
-import {useTranslation} from "react-i18next";
+import {AppHeader} from '../../components/AppHeader';
+import InputField from '../../components/inputFields/TextInputField';
+import Button from '../../components/Button';
+import Text from '../../components/Text';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {Form} from '../../components/Form';
+import FormBody from '../../components/FormBody';
+import {Util} from '../../util';
+import {AppStyles} from '../../App.style';
+import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
+import {useTranslation} from 'react-i18next';
 
 
 type Props = {
@@ -32,7 +32,7 @@ export const Registration = (props: Props) => {
     }, []);
 
     const navigateToLogin = React.useCallback(() => {
-        props.navigation.push("Login");
+        props.navigation.push('Login');
     }, []);
 
 
@@ -49,7 +49,7 @@ export const Registration = (props: Props) => {
             //check if the user is registered in
             const result = await API.API_Calls.Authentication.preLogin({
                 mobile: mobile,
-                poiNum: values.id
+                poiNum: values.id,
             });
 
             //check if there is an error
@@ -63,7 +63,7 @@ export const Registration = (props: Props) => {
                 return;
             }
         } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "warning"));
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
             actions.setSubmitting(false);
             return;
         }
@@ -72,7 +72,7 @@ export const Registration = (props: Props) => {
         try {
             const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: mobile,
-                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION
+                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION,
             });
 
             if (response.withError === true) {
@@ -87,19 +87,20 @@ export const Registration = (props: Props) => {
                     mobile: mobile,
                     poiNumber: values.id,
                     otpRef: response.body.OTPReference,
-                    otpToken: response.body.OTPToken
-                }))
+                    otpToken: response.body.OTPToken,
+                }));
+                API.setHeaderData({otpToken: response.body.OTPToken});
                 props.navigation.push('Registration_OTP');
             }
         } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "warning"));
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
             actions.setSubmitting(false);
         }
     }, []);
 
     return (
         <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
-            <AppHeader headerText={"Get Started"} bgColor={'color_1'}
+            <AppHeader headerText={'Get Started'} bgColor={'color_1'}
                        rightIcon={[{icon: 'Cancel', type: 'text', action: goBack}]}/>
             <>
                 <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}

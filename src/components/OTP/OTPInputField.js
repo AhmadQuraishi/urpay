@@ -1,12 +1,14 @@
 // @flow
 import React, {Component, useState, useEffect, useRef, useImperativeHandle} from 'react';
-import {View, TextInput, Animated, TouchableWithoutFeedback} from 'react-native';
+import {View, TextInput, Animated, TouchableWithoutFeedback, TouchableOpacity} from 'react-native';
 import style from './style';
-import Text from "../Text";
+import Text from '../Text';
+import {AppStyles} from '../../App.style';
 
 export type Props = {
     count: number,
     animateOnClear: boolean,
+    resendAction?: ()=>vodi,
     onSubmit: (value: string)=>Promise<*>
 }
 
@@ -15,8 +17,8 @@ type States = {}
 export class OTPInputField extends Component<Props, States> {
     static defaultProps: * = {
         count: 4,
-        animateOnClear: true
-    }
+        animateOnClear: true,
+    };
 
     inputRef: * = React.createRef();
     animationVariables: Array<Object> = [];
@@ -27,8 +29,8 @@ export class OTPInputField extends Component<Props, States> {
         super(props);
         this.state = {
             animationVariables: [],
-            passcode: "",
-        }
+            passcode: '',
+        };
     }
 
     componentDidMount(): * {
@@ -43,7 +45,7 @@ export class OTPInputField extends Component<Props, States> {
             animationVariables: animationsList,
         }, () => {
             Animated.timing(this.mountAnimation, {toValue: 1, duration: 500, useNativeDriver: false}).start();
-        })
+        });
 
     }
 
@@ -55,16 +57,16 @@ export class OTPInputField extends Component<Props, States> {
      * @returns {Promise<void>}
      */
     onInputChange: * = async (value): * => {
-        const animationList = []
+        const animationList = [];
         // loop over all fields views and create animation for each one based on the field status(active or not)
         for (let x = 0; x < this.props.count; x++) {
             animationList.push(
                 Animated.timing(this.state.animationVariables[x], {
                     toValue: x === value.length ? 1 : 0,
                     duration: 250,
-                    useNativeDriver: true
-                })
-            )
+                    useNativeDriver: true,
+                }),
+            );
         }
 
         this.setState({passcode: value});
@@ -77,7 +79,7 @@ export class OTPInputField extends Component<Props, States> {
 
     inputPressed: * = () => {
         this.inputRef.current.focus();
-    }
+    };
 
     onSubmit: * = async (data) => {
         try {
@@ -87,15 +89,15 @@ export class OTPInputField extends Component<Props, States> {
             console.log(e);
             this.clearFields(true);
         }
-    }
+    };
 
     clearFields: * = () => {
-        this.setState({passcode: ""});
+        this.setState({passcode: ''});
         //make first input view active
         Animated.timing(this.state.animationVariables[0], {
             toValue: 1,
             duration: 250,
-            useNativeDriver: true
+            useNativeDriver: true,
         }).start();
 
         //check if we have to do clear animation (shake animation)
@@ -103,49 +105,58 @@ export class OTPInputField extends Component<Props, States> {
             Animated.loop(Animated.timing(this.wrongAnimation, {
                 toValue: 1,
                 duration: 250,
-                useNativeDriver: false
+                useNativeDriver: false,
             }), {iterations: 2}).start();
         }
-    }
+    };
 
     render() {
         return (
-            <TouchableWithoutFeedback onPress={this.inputPressed}>
-                <Animated.View style={[style.inputFieldsMainContainer, {
-                    opacity: this.mountAnimation,
-                    transform: [{
-                        translateX: this.wrongAnimation.interpolate({
-                            inputRange: [0, 0.33, 0.66, 1],
-                            outputRange: [0, -20, 20, 0]
-                        })
-                    }]
-                }]}>
-                    {
-                        this.state.animationVariables.map((animation, index) => {
-                            return (
-                                <Animated.View key={index} style={[style.otpFields, {
-                                    transform: [{
-                                        scale: animation.interpolate({
-                                            inputRange: [0, 1],
-                                            outputRange: [1, 1.2]
-                                        })
-                                    }]
-                                }]}>
-                                    <Text size={12} weight={'regular'} style={style.otpText}>
-                                        {this.state.passcode[index]}
-                                    </Text>
-                                </Animated.View>
-                            )
-                        })
-                    }
-
-                    <TextInput ref={this.inputRef} caretHidden={true} maxLength={this.props.count}
-                               editable={true} value={this.state.passcode}
-                               onChangeText={this.onInputChange} style={style.inputField}
-                               blurOnSubmit={false}
-                               autoFocus={true} keyboardType={'numeric'}/>
-                </Animated.View>
-            </TouchableWithoutFeedback>
-        )
+            <>
+                <TouchableWithoutFeedback onPress={this.inputPressed}>
+                    <Animated.View style={[style.inputFieldsMainContainer, {
+                        opacity: this.mountAnimation,
+                        transform: [{
+                            translateX: this.wrongAnimation.interpolate({
+                                inputRange: [0, 0.33, 0.66, 1],
+                                outputRange: [0, -20, 20, 0],
+                            }),
+                        }],
+                    }]}>
+                        {
+                            this.state.animationVariables.map((animation, index) => {
+                                return (
+                                    <Animated.View key={index} style={[style.otpFields, {
+                                        transform: [{
+                                            scale: animation.interpolate({
+                                                inputRange: [0, 1],
+                                                outputRange: [1, 1.2],
+                                            }),
+                                        }],
+                                    }]}>
+                                        <Text size={12} weight={'regular'} style={style.otpText}>
+                                            {this.state.passcode[index]}
+                                        </Text>
+                                    </Animated.View>
+                                );
+                            })
+                        }
+                        <TextInput ref={this.inputRef} caretHidden={true} maxLength={this.props.count}
+                                   editable={true} value={this.state.passcode}
+                                   onChangeText={this.onInputChange} style={style.inputField}
+                                   blurOnSubmit={false}
+                                   autoFocus={true} keyboardType={'numeric'}/>
+                    </Animated.View>
+                </TouchableWithoutFeedback>
+                {
+                    typeof this.props.resendAction === 'function' &&
+                    <TouchableOpacity onPress={this.props.resendAction}>
+                        <Text style={{marginTop: 30, color: AppStyles.base_color_10, textAlign: 'center'}} size={8}>
+                            Resend
+                        </Text>
+                    </TouchableOpacity>
+                }
+            </>
+        );
     }
 }

@@ -1,25 +1,41 @@
 // @flow
 
-import AsyncStorage from "@react-native-community/async-storage";
+import AsyncStorage from '@react-native-community/async-storage';
 import {RootReducer} from '../../App';
 import API from '../api';
-import {Util} from "./index";
-import {SetToast} from "../redux/redux.actions/setToast";
-import SetUserDetails from "../redux/redux.actions/setUserDetails";
-import {LOGIN_STATUS, SetLoginStatus} from "../redux/redux.actions/setLoginStatus";
-import type {GetConsumerDetailsResType} from "../api/consumerMng.types";
-import type {WalletManageResType} from "../api/walletMng.types";
+import {Util} from './index';
+import {SetToast} from '../redux/redux.actions/setToast';
+import SetUserDetails from '../redux/redux.actions/setUserDetails';
+import {LOGIN_STATUS, SetLoginStatus} from '../redux/redux.actions/setLoginStatus';
+import type {GetConsumerDetailsResType} from '../api/consumerMng.types';
+import type {WalletManageResType} from '../api/walletMng.types';
+import {request} from 'react-native-permissions';
+import {SetLoginProcessDataAction} from '../redux/redux.actions/loginProcessActions';
 
 class SharedProcess {
 
-    async SaveLoggedInUserInLocalStorage(securityToken: string, deviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string): Promise<any> {
-        await Promise.all([
-            AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME, JSON.stringify(userName)),
-            AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SECURITY_TOKEN, securityToken),
-            AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN, deviceToken),
-            AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.IS_LOGGED_IN, isLoggedIn),
-            AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID, consumerId)
-        ]);
+    async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string }): Promise<any> {
+        const requestList = [];
+        console.log('data.isL', data, data.isLoggedIn);
+        if (data.deviceToken) {
+            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN, data.deviceToken));
+        }
+        if (data.refreshDeviceToken) {
+            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.REFRESH_DEVICE_TOKEN, data.refreshDeviceToken));
+        }
+        if (typeof data.isLoggedIn === 'boolean') {
+            const isLoggedIn = data.isLoggedIn === true ? 'true' : 'false';
+            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.IS_LOGGED_IN, isLoggedIn));
+        }
+        if (data.userName) {
+            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME, JSON.stringify(data.userName)));
+        }
+        if (data.consumerId) {
+            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID, data.consumerId));
+        }
+
+
+        await Promise.all(requestList);
         return Promise.resolve();
     }
 
@@ -27,6 +43,7 @@ class SharedProcess {
         return new Promise(async (resolve, reject) => {
             try {
                 if (req.mobileNum) {
+                    //BE did a change for the login and we are not going to call the login with mobile number
                     var response = await API.API_Calls.Authentication.login({
                         passCode: req.passcode,
                         poiNum: req.poiNum,
@@ -34,6 +51,7 @@ class SharedProcess {
                         otpToken: req.otpToken,
                     });
                 } else {
+                    //since we have the device id we are going to call the login with passcode only.
                     var response = await API.API_Calls.Authentication.login({passCode: req.passcode});
                 }
 
@@ -42,6 +60,13 @@ class SharedProcess {
                     reject(response);
                     return;
                 } else {
+                    //set session token and userDetails in the header
+                    API.setHeaderData({
+                        securityToken: response.body.securityToken,
+                        principleId: response.body.principleId,
+                        principleType: response.body.principleType,
+                    });
+                    //set user details that coming from login api
                     RootReducer.dispatch(SetUserDetails({
                         consumerId: response.body.consumerId,
                         userId: response.body.userId,
@@ -55,9 +80,9 @@ class SharedProcess {
                         wallets: response.body.wallets.map(wallet => ({
                             id: wallet.id,
                             type: wallet.type,
-                            tier: wallet.tier
-                        }))
-                    }))
+                            tier: wallet.tier,
+                        })),
+                    }));
                 }
             } catch (e) {
                 RootReducer.dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -68,15 +93,15 @@ class SharedProcess {
             try {
                 const [consumerDetails, walletDetails] = await Promise.all([
                     API.API_Calls.ConsumerMng.getConsumerDetails({consumerId: response.body.consumerId}),
-                    API.API_Calls.WalletManage.getWalletDts({walletId: response.body.wallets[0].id})
-                ])
+                    API.API_Calls.WalletManage.getWalletDts({walletId: response.body.wallets[0].id}),
+                ]);
 
                 if (consumerDetails.withError === true) {
-                    RootReducer.dispatch(SetToast(API.getErrorMessage(consumerDetails.errorCode), "danger"));
+                    RootReducer.dispatch(SetToast(API.getErrorMessage(consumerDetails.errorCode), 'danger'));
                     reject(consumerDetails);
                     return;
                 } else if (walletDetails.withError === true) {
-                    RootReducer.dispatch(SetToast(API.getErrorMessage(walletDetails.errorCode), "danger"));
+                    RootReducer.dispatch(SetToast(API.getErrorMessage(walletDetails.errorCode), 'danger'));
                     reject(walletDetails);
                     return;
                 } else {
@@ -92,14 +117,23 @@ class SharedProcess {
                         jobCategory: consumerDetails.body.jobCategory,
                         profilePic: consumerDetails.body.profilePic,
                         showName: consumerDetails.body.showName,
-                        availableBalance: walletDetails.body.availableBalance
-                    }))
+                        availableBalance: walletDetails.body.availableBalance,
+                    }));
 
                     //store security key , device token & set IsDeviceLoggedIn as true in async storage
-                    await this.SaveLoggedInUserInLocalStorage(response.body.securityToken, response.body.deviceToken, 'true', {
-                        ar: consumerDetails.body.name.ar,
-                        en: consumerDetails.body.name.en
-                    }, response.body.consumerId);
+                    RootReducer.dispatch(SetLoginProcessDataAction({
+                        securityToken: response.body.securityToken,
+                        refreshSecurityToken: response.body.refreshSecurityToken,
+                    }));
+                    await this.SaveLoggedInUserInLocalStorage({
+                        deviceToken: response.body.deviceToken,
+                        isLoggedIn: true,
+                        userName: {
+                            ar: consumerDetails.body.name.ar,
+                            en: consumerDetails.body.name.en,
+                        },
+                        consumerId: response.body.consumerId,
+                    });
 
                     //navigate to
                     const {UserDetails} = RootReducer.getState();
@@ -110,14 +144,14 @@ class SharedProcess {
                 reject(e);
                 return;
             }
-        })
+        });
     }
 
     async GetConsumerDetails(consumerId: string) {
         try {
             const consumerDetails = await API.API_Calls.ConsumerMng.getConsumerDetails({consumerId: consumerId});
             if (consumerDetails.withError === true) {
-                RootReducer.dispatch(SetToast(API.getErrorMessage(consumerDetails.errorCode), "danger"));
+                RootReducer.dispatch(SetToast(API.getErrorMessage(consumerDetails.errorCode), 'danger'));
                 return Promise.reject();
             } else {
                 RootReducer.dispatch(SetUserDetails({
@@ -131,7 +165,7 @@ class SharedProcess {
                     jobCategory: consumerDetails.body.jobCategory,
                     profilePic: consumerDetails.body.profilePic,
                     showName: consumerDetails.body.showName,
-                }))
+                }));
             }
         } catch (e) {
             return Promise.reject(e);
@@ -139,4 +173,4 @@ class SharedProcess {
     }
 }
 
-module.exports = new SharedProcess()
+module.exports = new SharedProcess();

@@ -20,6 +20,7 @@ import {initializeLang} from "./src/i18next/i18n";
 import {ActivityIndicator} from "./src/components/ActivityIndicator";
 import {OnStart} from "./src/OnStart";
 import {Util} from "./src/util";
+import {ComingSoon} from './src/components/ComingSoon';
 
 
 export const RootReducer = createStore(Reducers);

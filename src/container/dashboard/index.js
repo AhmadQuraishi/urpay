@@ -10,17 +10,19 @@ import {AppStyles} from '../../App.style';
 import {UserLevel} from '../../components/UserLevel_Tier';
 import {Savings} from './savings';
 import Icon from '../../components/Icons';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {UpgradeMessage} from '../upgrade.message';
 import {Dashboard_Camera} from './camera';
 import {Dashboard_TransactionsList} from './transactionList';
 import {Dashboard_ActionCards} from './actionCards';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useTranslation} from 'react-i18next';
+import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 
 type Props = {};
 export const Dashboard = (props: Props): any => {
     const {t} = useTranslation();
+    const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector((state) => state);
     const yAnimatedValue = React.useRef(new Animated.Value(0)).current;
     const _deviceHeight = React.useRef(Dimensions.get('window').width).current;
@@ -41,7 +43,7 @@ export const Dashboard = (props: Props): any => {
      * @type {unknown}
      */
     const menuToggle = React.useCallback(() => {
-        props.navigation.toggleDrawer();
+        dispatch(SetComingSoon(true));
     }, []);
 
 
@@ -141,7 +143,7 @@ export const Dashboard = (props: Props): any => {
     });
 
     const notifications = React.useCallback(() => {
-        props.navigation.push('Notification')
+        props.navigation.push('Notification');
     }, []);
 
     return (
@@ -151,7 +153,7 @@ export const Dashboard = (props: Props): any => {
             <View style={{width: _deviceHeight, overflow: 'hidden'}}>
                 <Animated.View style={[_style.mainContainer, mainHeaderAnimation]}>
                     <AppHeader headerText={''}
-                               style={{backgroundColor:AppStyles.body_bg_color_1}}
+                               style={{backgroundColor: AppStyles.body_bg_color_1}}
                                leftIcon={{
                                    icon: Platform.OS === 'ios' ? null : 'side-menu',
                                    action: menuToggle,

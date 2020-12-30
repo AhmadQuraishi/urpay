@@ -27,23 +27,41 @@ export const Login_Passcode = (props: Props) => {
 
     const onSubmit = React.useCallback(async (passcode) => {
         return new Promise(async (resolve, reject) => {
+            setSubmitting(true);
             try {
-                const response = await API.API_Calls.Authentication.consumerRegisterDevice({
+                var registerDeviceResponse = await API.API_Calls.Authentication.consumerRegisterDevice({
                     passcode: passcode,
                     mobile: reduxState.LoginProcessStatues.mobile,
-                    poiNum: reduxState.LoginProcessStatues.poiNumber,
-                    otpToken: reduxState.LoginProcessStatues.otpRef,
+                    poiNum: reduxState.LoginProcessStatues.poiNumber
                 });
-            } catch (e) {
 
+                if (registerDeviceResponse.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(registerDeviceResponse.errorCode), 'danger'));
+                    setSubmitting(false);
+                    return;
+                } else {
+                    //store device id and refresh device id in async storage
+                    await Util.SharedProcess.SaveLoggedInUserInLocalStorage({
+                        deviceToken: registerDeviceResponse.body.deviceToken,
+                        refreshDeviceToken: registerDeviceResponse.body.refreshDeviceToken,
+                    });
+                    //set device ID in the header
+                    API.setHeaderData({deviceToken: registerDeviceResponse.body.deviceToken});
+                }
+            } catch (e) {
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+                setSubmitting(false);
+                return;
             }
             try {
-                setSubmitting(true);
                 const response = await Util.SharedProcess.LoginProcess({
                     passcode: passcode,
                     lang: i18n.language,
                 });
-                dispatch(SetLoginProcessDataAction({deviceId: response.deviceId, passcode: passcode}));
+                dispatch(SetLoginProcessDataAction({
+                    deviceId: registerDeviceResponse.body.deviceToken,
+                    passcode: passcode,
+                }));
                 setSubmitting(false);
                 //navigate to
                 props.navigation.navigate('Auth_EnableBio');

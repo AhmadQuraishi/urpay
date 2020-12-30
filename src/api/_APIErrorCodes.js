@@ -1,5 +1,5 @@
-import type {APIResponseType} from "./_types";
-import {DBErrors, EngineErrors, ErrorMappingErrors, FrameworkErrors} from "./_errorCodesList";
+import type {APIResponseType} from './_types';
+import {DBErrors, EngineErrors, ErrorMappingErrors, FrameworkErrors} from './_errorCodesList';
 
 class _APIErrorCodes {
 
@@ -7,8 +7,8 @@ class _APIErrorCodes {
         ...FrameworkErrors,
         ...ErrorMappingErrors,
         ...EngineErrors,
-        ...DBErrors
-    }
+        ...DBErrors,
+    };
 
     /**
      * function taking error code and the cached error and return the mapped message
@@ -17,13 +17,13 @@ class _APIErrorCodes {
      * @returns {string|*}
      */
     getErrorMessage = (error: string, e) => {
-        if (typeof _APIErrorCodes.CODES[error] !== "undefined") {
+        if (typeof _APIErrorCodes.CODES[error] !== 'undefined') {
             return _APIErrorCodes.CODES[error].message;
         } else {
-            console.log(e)
+            console.log(e);
             return ('Something Wrong !!');
         }
-    }
+    };
 
     /**
      * check if the response start with 'I' which means it's a success response or not.
@@ -33,12 +33,12 @@ class _APIErrorCodes {
      * @returns {null|*}
      */
     validateResponse(response) {
-        if(!response){
-            return '00'
+        if (!response) {
+            return '00';
         }
-        const {code, description}= response.status;
+        const {code, description} = response.status;
         if (code.substring(0, 1) !== 'I') {
-            return code
+            return code;
         } else {
             return null;
         }
@@ -53,12 +53,13 @@ class _APIErrorCodes {
      */
     getErrorCodeFromCatch(e): APIResponseType {
         if (e && e.response && e.response.data && e.response.data.header) {
+            console.log('======== Error Response =======\n', e.response.data, '\n');
             return ({
                 withError: true,
                 errorCode: e.response.data.header.status.code,
-            })
+            });
         } else {
-            return e
+            return e;
         }
 
     }

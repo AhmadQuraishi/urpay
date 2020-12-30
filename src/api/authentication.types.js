@@ -56,7 +56,9 @@ export type LoginResType = {
     idValidationStatus: string,
     idExpiryStatus: string,
     securityToken: string,
-    deviceToken: string,
+    refreshSecurityToken: string,
+    principleId: string,
+    principleType: string,
 }
 
 export type GenerateOTPReqType = {
@@ -87,12 +89,13 @@ export type ValidateOTPReqType = {
     mobileNumber: string,
     otp: number,
     otpRef: number,
-    otpToken: string,
     params?: string[],
     purpose: string,
 }
 
-export type ValidateOTPResType = {}
+export type ValidateOTPResType = {
+    otpToken: string,
+}
 
 export type ConsumerPreLoginReqType = {
     mobile: string,
@@ -186,8 +189,10 @@ export type UpdateKYCResType = {
 export type ConsumerRegisterDeviceReqType = {
     mobile: string,
     poiNum: string,
-    passcode: string,
-    otpToken: string,
+    passcode: string
 }
 
-export type ConsumerRegisterDeviceResType = {}
+export type ConsumerRegisterDeviceResType = {
+    deviceToken: string,
+    refreshDeviceToken: string,
+}

@@ -1,18 +1,19 @@
 // @flow
 import * as React from 'react';
 import {Animated, Easing, Modal, TouchableOpacity, View} from 'react-native';
-import style from "./style";
-import {Util} from "../../util";
-import Text from "../Text";
-import {AppStyles} from "../../App.style";
-import Icon from "../Icons";
+import style from './style';
+import {Util} from '../../util';
+import Text from '../Text';
+import {AppStyles} from '../../App.style';
+import Icon from '../Icons';
 
 type Props = {
     onClose: ()=>void,
     isModal: boolean,
     showClose?: boolean,
-    title?:string,
+    title?: string,
     bgColor: string,
+    titleContainerStyle?: any,
     heightSizes?: Array<number>,
     selectedHeightIndex: number,//index start from 1
 };
@@ -25,12 +26,12 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
             Animated.timing(animationVar, {
                 duration: 300,
                 toValue: 0,
-                useNativeDriver: false
+                useNativeDriver: false,
             }).start();
         } else {
             Animated.spring(animationVar, {
                 toValue: props.selectedHeightIndex,
-                useNativeDriver: false
+                useNativeDriver: false,
             }).start();
         }
     }, [props.selectedHeightIndex]);
@@ -40,15 +41,15 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
         Animated.timing(animationVar, {
             duration: 300,
             toValue: 0,
-            useNativeDriver: false
+            useNativeDriver: false,
         }).start(() => {
             props.onClose();
         });
     }, []);
 
     React.useImperativeHandle(ref, () => ({
-        onClose: onClose
-    }))
+        onClose: onClose,
+    }));
 
     const renderContent = () => (
         <>
@@ -58,19 +59,19 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
                     outputRange: [0, 0.6],
                     extrapolate: 'clamp',
 
-                })
+                }),
             }]}/>
             <Animated.View style={[style.mainContainer, {
                 width: width,
                 height: animationVar.interpolate({
                     inputRange: [0, ...props.heightSizes.map((h, index) => (index + 1))],
-                    outputRange: [0, ...props.heightSizes.map((h, index) => (h))]
+                    outputRange: [0, ...props.heightSizes.map((h, index) => (h))],
                 }),
                 backgroundColor: props.bgColor,
             }]}>
                 {
-                    typeof props.title !== 'undefined'?
-                        <View style={style.headerContainer}>
+                    typeof props.title !== 'undefined' ?
+                        <View style={[style.headerContainer,props.titleContainerStyle]}>
                             <Text size={7} style={{color: AppStyles.base_color_10}}>
                                 {props.title}
                             </Text>
@@ -82,16 +83,16 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
                                 </TouchableOpacity>
                             }
                         </View>
-                        :null
+                        : null
                 }
                 {props.children}
             </Animated.View>
         </>
-    )
+    );
 
     if (props.isModal === true) {
         return (
-            <Modal visible={true} statusBarTranslucent={true} transparent={true} style={{flex:1}}>
+            <Modal visible={true} statusBarTranslucent={true} transparent={true} style={{flex: 1}}>
                 {
                     renderContent()
                 }
@@ -113,4 +114,4 @@ SliderModal.defaultProps = {
     bgColor: AppStyles.base_color_9,
     selectedHeightIndex: 0,
     isModal: true,
-}
+};

@@ -78,9 +78,11 @@ export type APIHeaderType = {
     appVersion: number | string,
     lat?: any,
     long?: any,
-    jwt?: string,
-    refreshJWT?: string,
+    securityToken?: string,
+    refreshSecurityToken?: string,
     otpToken?: string,
+    principleId?: string,
+    principleType?: string,
 }
 
 export type IDTypeTyps = string;

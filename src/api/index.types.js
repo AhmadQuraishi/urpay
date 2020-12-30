@@ -15,7 +15,7 @@ export interface IndexInterface {
 
     callAPI(type: 'post' | 'put' | 'get', apiURL: { url: string, type: string }, body: any, header: APIHeaderType, params: any, config: any): any
 
-    setDeviceId(devId: string): void,
+    setHeaderData(data: APIHeaderType): void,
 
     CONSTANTS: APIConstantsInterface,
 

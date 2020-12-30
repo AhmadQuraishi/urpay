@@ -48,7 +48,7 @@ export const ListView_FlatListItemWithMoreMenu = (props: Props) => {
                             </View>
                     }
                 </View>
-                <TouchableOpacity style={[style.item_name]} onPress={props.onPress.bind(this, props.id)}>
+                <TouchableOpacity style={[style.item_name]} onPress={props.onPress?.bind(this, props.id)}>
                     <Text size={5} numberOfLines={1} weight={'regular'}
                           style={{color: AppStyles.base_color_1, marginBottom: 5}}>
                         {props.title}

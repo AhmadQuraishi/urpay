@@ -42,7 +42,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async consumerOnBoarding(req: ConsumerOnBoardingReqType): any {
-        const FUNCTION_URL = 'v1/authentication/consumers/registration';
+        const FUNCTION_URL = 'v1/consumers/registration';
 
         const requestData = this.consumerOnBoardingReq(req);
         const msgRqHdr: APIHeaderType = {};
@@ -224,7 +224,7 @@ class Authentication extends AuthenticationMapping {
         const FUNCTION_URL = `v1/otp/verify`;
 
         const requestData = this.validateOTPReq(req);
-        const msgRqHdr: APIHeaderType = {otpToken: req.otpToken};
+        const msgRqHdr: APIHeaderType = {};
 
         try {
             const response = await this.CallAPI('post', {
@@ -241,7 +241,7 @@ class Authentication extends AuthenticationMapping {
         const FUNCTION_URL = `v1/devices/register`;
 
         const requestData = this.consumerRegisterDeviceReq(req);
-        const msgRqHdr: APIHeaderType = {otpToken: req.otpToken};
+        const msgRqHdr: APIHeaderType = {};
 
         try {
             const response = await this.CallAPI('post', {

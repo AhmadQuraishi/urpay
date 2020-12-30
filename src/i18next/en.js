@@ -14,6 +14,8 @@ export const en = {
         urPay: 'UR Pay',
         newTrans: 'New Transfer',
         changeLanguage: 'Change Language',
+        comingSoon: 'Coming soon!',
+        resend: 'Resend',
         messages: {
             1: 'Please enter',
             2: 'Set your biometrics for easier future login',
@@ -23,6 +25,7 @@ export const en = {
             6: 'Wrong QR Code',
             7: 'Copied to clipboard',
             8: 'Are you sure you want to change the language. The application will restart',
+            9: 'We are working hard to deliver exciting new features.',
         },
     },
     dashboard: {
@@ -193,13 +196,13 @@ export const en = {
         approve: 'Approve',
         reject: 'Reject',
         cancel: 'Cancel',
-        comment:'Comment',
+        comment: 'Comment',
         pleaseEnter: 'Please enter',
-        messages:{
-            1:'You request has been approved successfully',
-            2:'You request has been rejected successfully',
-            3:'You request has been canceled successfully',
-        }
+        messages: {
+            1: 'You request has been approved successfully',
+            2: 'You request has been rejected successfully',
+            3: 'You request has been canceled successfully',
+        },
     },
     notifications: {
         notifications: 'Notifications',

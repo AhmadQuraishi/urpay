@@ -10,20 +10,29 @@ import {GradientContainer} from '../GradientContainer';
 import Icon from '../Icons';
 import Text from '../Text';
 import {useTranslation} from 'react-i18next';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {useDispatch, useSelector} from 'react-redux';
+import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 
 type Props = {
     onClose: ()=>void,
 };
 export const ComingSoon = (props: Props) => {
     const {t} = useTranslation();
+    const reduxState: ReducerTypes = useSelector(state => state);
+    const dispatch = useDispatch();
     const modalRef = React.useRef<Modalize>(null);
 
     const onClose = () => {
         modalRef.current.onClose();
     };
 
+    const onClosedFinished = () => {
+        dispatch(SetComingSoon(false));
+    };
+
     return (
-        <SliderModal ref={modalRef} onClose={props.onClose} isModal={true} showClose={true} heightSizes={[350]}
+        <SliderModal ref={modalRef} onClose={onClosedFinished} isModal={true} showClose={true} heightSizes={[350]}
                      selectedHeightIndex={1} titleContainerStyle={{backgroundColor: 'transparent'}}>
             <TouchableOpacity onPress={onClose}
                               style={style.closeIcon}>

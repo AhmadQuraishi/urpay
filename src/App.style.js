@@ -55,6 +55,7 @@ class AppStyles {
     gradiant_color_2 = ['#6f0091', '#f02b3a'];
     gradiant_color_3 = ['#e00000', '#fdb725'];
     gradiant_color_4 = ['#198300', '#5de000'];
+    gradiant_color_5 = ['#1445b9', '#47c7ec']
 
 
 

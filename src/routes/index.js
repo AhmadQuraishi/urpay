@@ -7,13 +7,16 @@ import PublicNavigation from './routes.public';
 import {NavigationContainer} from '@react-navigation/native';
 import {useDispatch, useSelector} from 'react-redux';
 import {LOGIN_STATUS, SetLoginStatus} from '../redux/redux.actions/setLoginStatus';
+import API from '../api';
 import PrivateNavigation from './routes.private';
 import {Splashscreen} from '../components/Splashscreen';
-import {Util} from "../util";
-import {Topup_Success} from "../container/topup.success";
+import {Util} from '../util';
+import {Topup_Success} from '../container/topup.success';
+import {ComingSoon} from '../components/ComingSoon';
+import type {ReducerTypes} from '../redux/redux.reducers';
 
 const MainRoutes = (props) => {
-    const {LoginStatus} = useSelector((state) => state);
+    const reduxState: ReducerTypes = useSelector((state) => state);
     const dispatch = useDispatch();
 
     React.useEffect(() => {
@@ -23,20 +26,22 @@ const MainRoutes = (props) => {
 
     const getAsyncStorageData = async () => {
         try {
-            const [token, isDeviceLoggedIn] = await Promise.all([
-                AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.SECURITY_TOKEN),
+            const [isDeviceLoggedIn, deviceToken] = await Promise.all([
                 AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.IS_LOGGED_IN),
+                AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN),
             ]);
 
             if (isDeviceLoggedIn === 'true') {
                 dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+                //set device token in the header
+                API.setHeaderData({deviceToken: deviceToken});
             } else {
                 dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
             }
         } catch (e) {
-            Util.Functions.Logging(e, "error");
+            Util.Functions.Logging(e, 'error');
         }
-    }
+    };
 
     /**
      * render navigation based on OS or based on specific type
@@ -61,16 +66,19 @@ const MainRoutes = (props) => {
         }
     };
 
-    if (LoginStatus === null) {
+    if (reduxState.LoginStatus === null) {
         return <Splashscreen/>;
     } else {
         return (
-            <NavigationContainer>
-                {
-                    LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? navigationType('tab')
-                        : <PublicNavigation initialRouteName={initialRoute(LoginStatus)}/>
-                }
-            </NavigationContainer>
+            <>
+                <NavigationContainer>
+                    {
+                        reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? navigationType('tab')
+                            : <PublicNavigation initialRouteName={initialRoute(reduxState.LoginStatus)}/>
+                    }
+                </NavigationContainer>
+                {reduxState.ShowComingSoon && <ComingSoon/>}
+            </>
         );
     }
 };

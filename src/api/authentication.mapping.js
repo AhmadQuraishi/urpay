@@ -32,11 +32,11 @@ class AuthenticationMapping {
 
     loginMappingReq(req: LoginReqType): any {
         return ({
-            poi: {
-                poiNumber: Util.Functions.GetValue(req.poiNum),
-                poiType: req.poiNum ? Util.Functions.GetIDType(req.poiNum) : '',
-            },
-            mobileNumber: Util.Functions.GetValue(req.mobileNumber),
+            // poi: {
+            //     poiNumber: Util.Functions.GetValue(req.poiNum),
+            //     poiType: req.poiNum ? Util.Functions.GetIDType(req.poiNum) : '',
+            // },
+            // mobileNumber: Util.Functions.GetValue(req.mobileNumber),
             passCode: req.passCode,
         });
     }
@@ -74,8 +74,10 @@ class AuthenticationMapping {
                 kycDate: body.kycDate,
                 idValidationStatus: body.IdValidationStatus,
                 idExpiryStatus: body.IdExpiryStatus,
-                deviceToken: httpHeader.deviceToken ? httpHeader.deviceToken : '',
+                refreshSecurityToken: httpHeader.refreshSecurityToken ? httpHeader.refreshSecurityToken : '',
                 securityToken: httpHeader.securityToken ? httpHeader.securityToken : '',
+                principleId: httpHeader.principleId,
+                principleType: httpHeader.principleType,
             },
         });
 
@@ -124,7 +126,7 @@ class AuthenticationMapping {
             },
             mobileNumber: req.mobileNumber,
             passCode: req.passCode,
-            OTPRefrence: req.OTPRefrence,
+            otpReference: req.OTPRefrence,
         });
     }
 
@@ -442,6 +444,7 @@ class AuthenticationMapping {
     validateOTPRes(res: APIResponseStructureType): APIResponseType & { body: ValidateOTPResType } {
         const body = res.body;
         const header = res.header;
+        const httpHeader = res.http_header;
 
         const validate = this.validate(header);
 
@@ -456,7 +459,9 @@ class AuthenticationMapping {
         return (
             {
                 withError: false,
-                body: {},
+                body: {
+                    otpToken: httpHeader.otpToken,
+                },
             }
         );
     }
@@ -490,7 +495,10 @@ class AuthenticationMapping {
 
         return ({
             withError: false,
-            body: {},
+            body: {
+                deviceToken: httpHeader.deviceToken,
+                refreshDeviceToken: httpHeader.refreshDeviceToken,
+            },
         });
 
     }

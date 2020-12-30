@@ -2,6 +2,7 @@
 
 import {LOGIN_STATUS} from './redux.actions/setLoginStatus';
 import type {WalletTypes} from '../util/types';
+import {bool} from 'yup';
 
 export type LoginProcessDataType = {
     mobile?: string,
@@ -15,7 +16,11 @@ export type LoginProcessDataType = {
     arbOTPEcho?: string,
     arbOTPRef?: string,
     deviceId: string,
+    securityToken?: string,
+    refreshSecurityToken?: string,
 }
+
+export type ShowComingSoonType = boolean
 
 
 export type LoginStatusType =

@@ -75,6 +75,8 @@ class API extends _APIErrorCodes {
                 securityToken: header['X-Security-Token'.toLowerCase()],
                 refreshSecurityToken: header['X-Refresh-Security-Token'.toLowerCase()],
                 sessionId: header['X-Session-Id'.toLowerCase()],
+                principleId: header['X-Principle-Id'.toLowerCase()],
+                principleType: header['X-Principle-Type'.toLowerCase()],
             });
         } else {
             return ({});

@@ -92,7 +92,6 @@ export type WalletToMerchantExecutionResType = {
 export type WalletToMobileValidationReqType = {
     amt: number,
     currency: string,
-    consumerId: number,
     paymentType: string,
     sourceWalletNum: string,
     targetMobileNum: number,

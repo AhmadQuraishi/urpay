@@ -148,6 +148,7 @@ class API extends _APIErrorCodes {
                     return;
                 }
                 response.data.http_header = this.getValuesFromHeader(response.headers);
+                console.log('---- DATA ----\n',response.data);
                 resolve(response.data);
             }, (e) => {
                 reject(this.getErrorCodeFromCatch(e));

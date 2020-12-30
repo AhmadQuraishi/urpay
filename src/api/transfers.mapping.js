@@ -198,8 +198,7 @@ class TransfersMapping {
                 value: req.amt,
                 currency: req.currency,
             },
-            consumerId: req.consumerId,
-            paymentType: req.paymentType,
+            transactionRequestType: req.paymentType,
             sourceWalletNumber: req.sourceWalletNum,
             targetMobileNumber: req.targetMobileNum,
         });

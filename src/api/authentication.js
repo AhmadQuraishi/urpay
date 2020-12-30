@@ -118,7 +118,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async initiateARBConsumerVerification(req: InitiateARBConsumerVerificationReqType): any {
-        const FUNCTION_URL = `v1/consumers/id-verification/rajhi/initiate`;
+        const FUNCTION_URL = `v1/consumers/id-verification/arb`;
 
         const requestData = this.initiateARBConsumerVerificationReq(req);
         const msgRqHdr: APIHeaderType = {};
@@ -179,7 +179,7 @@ class Authentication extends AuthenticationMapping {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.AUTH,
             }, requestData, msgRqHdr);
-            return Promise.resolve(this.confirmARBConsumerVerificationRes(response));
+            return Promise.resolve(this.updateKYCRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

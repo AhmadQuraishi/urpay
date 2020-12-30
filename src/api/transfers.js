@@ -95,8 +95,7 @@ class Transfers extends TransfersMapping {
     }
 
     async walletToMobileValidation(req: WalletToMobileValidationReqType): any {
-        const FUNCTION_URL = `v1/payments/wallet-to-mobile/validate`;
-
+        const FUNCTION_URL = `v1/transfers/wallet-to-mobile/validate`;
         const requestData = this.walletToMobileValidationReq(req);
         const msgRqHdr: APIHeaderType = {};
 
@@ -112,7 +111,7 @@ class Transfers extends TransfersMapping {
     }
 
     async walletToMobileExecution(req: WalletToMobileExecutionReqType): any {
-        const FUNCTION_URL = `v1/payments/wallet-to-mobile/execute`;
+        const FUNCTION_URL = `v1/transfers/wallet-to-mobile/execute`;
 
         const requestData = this.walletToMobileExecutionReq(req);
         const msgRqHdr: APIHeaderType = {};

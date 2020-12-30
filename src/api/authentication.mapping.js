@@ -312,11 +312,11 @@ class AuthenticationMapping {
     updateKYCReq(req: UpdateKYCReqType) {
         return ({
             additionalIncomeSource: req.additionalIncomeSource,
-            basicIncomeSource: req.basicIncomeSource,
+            basicIncomeSource: req.basicIncomeSource.toString(),
             email: req.email,
             employer: req.employer,
-            incomeRange: req.incomeRange,
-            jobCategory: req.jobCategory,
+            incomeRange: req.incomeRange.toString(),
+            jobCategory: req.jobCategory.toString(),
             jobTitle: req.jobTitle,
         });
     }

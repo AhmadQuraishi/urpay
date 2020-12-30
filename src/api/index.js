@@ -48,8 +48,8 @@ class API extends _APIErrorCodes {
             'X-Security-Token ': data.securityToken || this.headerData.securityToken || '456',
             'X-Refresh-Security-Token': data.refreshSecurityToken || this.headerData.refreshSecurityToken,
             'X-OTP-Token': data.otpToken || this.headerData.otpToken,
-            'X-Principle-Id': '101',
-            'X-Principle-Type': '45',
+            'X-Principle-Id': data.principleId || this.headerData.principleId,
+            'X-Principle-Type': data.principleType || this.headerData.principleType,
         };
         //update previous header if there is any update
         this.headerData = {...this.headerData, data};

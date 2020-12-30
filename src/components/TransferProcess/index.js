@@ -263,11 +263,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             try {
                 const response = await API.API_Calls.Transfers.walletToMobileValidation({
                     amt: parseFloat(amount),
-                    consumerId: parseInt(consumerId),
                     currency: 'SAR',
-                    paymentType: Util.Constants.PAYMENT_TYPES.PAY,
-                    sourceWalletNum: reduxState.UserDetails.wallets[0].sourceWalletNum,
-                    targetMobileNum: props.sendTo,
+                    paymentType: Util.Constants.PAYMENT_TYPES.PAY_WALLET,
+                    sourceWalletNum: reduxState.UserDetails.wallets[0].id,
+                    targetMobileNum: `${Util.Constants.COUNTRY_CODE}${props.sendTo.substring(2)}`,
                 });
 
                 if (response.withError === true) {
@@ -375,10 +374,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         amt: parseFloat(enteredAmount),
                         currency: Util.Constants.CURRENCY,
                         paymentDescription: '',
-                        paymentPurposeCode: '',
-                        paymentType: Util.Constants.PAYMENT_TYPES.PAY,
+                        paymentPurposeCode: '001',
+                        paymentType: Util.Constants.PAYMENT_TYPES.PAY_WALLET,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
-                        targetMobileNum: props.sendTo,
+                        targetMobileNum: `${Util.Constants.COUNTRY_CODE}${props.sendTo.substring(2)}`,
                     });
                 }
                 if (response.withError === true) {

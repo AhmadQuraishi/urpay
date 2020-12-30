@@ -1,22 +1,22 @@
 // @flow
 import * as React from 'react';
 import {View, TextInput, FlatList, TouchableOpacity, SafeAreaView, ActivityIndicator} from 'react-native';
-import {withTranslation} from "react-i18next";
+import {withTranslation} from 'react-i18next';
 import _ from 'lodash';
 import style from './style';
 import API from '../../api';
-import {AppHeader} from "../AppHeader";
-import {AppStyles} from "../../App.style";
-import Icon from "../Icons";
-import Text from "../Text";
-import {SendMoney_Item} from "./item";
-import {connect} from "react-redux";
-import type {ReducerTypes} from "../../redux/redux.reducers";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import {bindActionCreators} from "redux";
-import {Util} from "../../util";
-import {Loader} from "../Loader";
-import {ActionSheet} from "../ActionSheet";
+import {AppHeader} from '../AppHeader';
+import {AppStyles} from '../../App.style';
+import Icon from '../Icons';
+import Text from '../Text';
+import {SendMoney_Item} from './item';
+import {connect} from 'react-redux';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {bindActionCreators} from 'redux';
+import {Util} from '../../util';
+import {Loader} from '../Loader';
+import {ActionSheet} from '../ActionSheet';
 
 type Props = {
     type: 'sendMoney' | 'requestMoney',
@@ -44,16 +44,16 @@ class Pages_ContactsList extends React.Component<Props, State> {
             mobileNum: null,
             URPayUserDetails: null,
             loadingURPayDetails: false,
-        }
+        };
     }
 
     close = () => {
         this.props.onClose();
-    }
+    };
 
     showFilterToggle = () => {
         this.setState({showFilter: !this.state.showFilter});
-    }
+    };
 
     onSearch = (value) => {
         if (!value) {
@@ -63,7 +63,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         const result = _.filter(this.props.ContactsList, (contact) => {
             const filterReg = new RegExp(`${value.toLowerCase()}`);
             return (filterReg.test(contact.fullName.toLowerCase()) || filterReg.test(contact.mobile));
-        })
+        });
 
         //check if the we search on a mobile app and it's not in our contact list and it matched 10 digits
         //then we have to call URPay to check if the mobile has a wallet
@@ -75,7 +75,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
             //We have to clear URPayUserDetails in not matching
             this.setState({filteredContacts: result, URPayUserDetails: null});
         }
-    }
+    };
 
     /**
      * search on consumer using mobile number
@@ -85,36 +85,36 @@ class Pages_ContactsList extends React.Component<Props, State> {
     searchOnURPay = async (mobile: string) => {
         try {
             this.setState({loadingURPayDetails: true});
-            const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: mobile});
+            const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: `+966${mobile.substring(1)}`});
             if (response.withError === true) {
                 const consumerDetails = {
-                    mobile: mobile
-                }
+                    mobile: mobile,
+                };
                 this.setState({URPayUserDetails: consumerDetails, loadingURPayDetails: false});
             } else {
                 const consumerDetails = {
                     name: this.props.i18n.language === Util.Constants.LANGUAGES.EN ? response.body.name.en : response.body.name.ar,
                     img: null,
-                    mobile: mobile
-                }
+                    mobile: mobile,
+                };
                 this.setState({URPayUserDetails: consumerDetails, loadingURPayDetails: false});
             }
         } catch (e) {
             this.props.SetToast(API.getErrorMessage(e.errorCode, e), 'danger');
             this.setState({loadingURPayDetails: false});
         }
-    }
+    };
 
     onScanQrPressed = () => {
         console.log('dddd');
-    }
+    };
 
     onContactClick = (item) => {
         if (!item) {
             return;
         }
         this.props.onContactSelect(item.id, item.mobile);
-    }
+    };
 
     renderItem = ({item}) => {
         return (
@@ -122,12 +122,12 @@ class Pages_ContactsList extends React.Component<Props, State> {
                 <SendMoney_Item name={item.fullName} type={item.mobile} img={item.img}
                                 rightIcons={[{icon: '', action: () => null}]}/>
             </TouchableOpacity>
-        )
-    }
+        );
+    };
 
     addNewBeneficiary = () => {
         this.props.navigation.push('addBeneficiary');
-    }
+    };
 
     render() {
         const {t, type} = this.props;
@@ -162,7 +162,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
                         {
                             this.state.URPayUserDetails !== null ?
                                 t('sendMoney.foundInURPay') :
-                                t("sendMoney.yourContacts")
+                                t('sendMoney.yourContacts')
                         }
                     </Text>
                     {
@@ -171,7 +171,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
                             onPress={this.onContactClick.bind(this, {
                                 id: this.state.URPayUserDetails.mobile,
                                 name: this.state.URPayUserDetails.name,
-                                mobile: this.state.URPayUserDetails.mobile
+                                mobile: this.state.URPayUserDetails.mobile,
                             })}>
                             <SendMoney_Item
                                 name={this.state.URPayUserDetails?.name || this.state.URPayUserDetails?.mobile}
@@ -215,8 +215,8 @@ class Pages_ContactsList extends React.Component<Props, State> {
 
 const mapActionToProps = (dispatch) => {
     return bindActionCreators({SetToast}, dispatch);
-}
+};
 const mapStateToProps = ({ContactsList}: ReducerTypes) => {
-    return ({ContactsList})
-}
-export default connect(mapStateToProps, mapActionToProps)(withTranslation()(Pages_ContactsList))
+    return ({ContactsList});
+};
+export default connect(mapStateToProps, mapActionToProps)(withTranslation()(Pages_ContactsList));

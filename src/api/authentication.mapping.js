@@ -32,11 +32,6 @@ class AuthenticationMapping {
 
     loginMappingReq(req: LoginReqType): any {
         return ({
-            // poi: {
-            //     poiNumber: Util.Functions.GetValue(req.poiNum),
-            //     poiType: req.poiNum ? Util.Functions.GetIDType(req.poiNum) : '',
-            // },
-            // mobileNumber: Util.Functions.GetValue(req.mobileNumber),
             passCode: req.passCode,
         });
     }

@@ -112,12 +112,16 @@ class Functions {
      * @constructor
      */
     async EnabledBio(username, password) {
-        await Keychain.setGenericPassword(username, password, {
-            accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
-            accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY,
-        });
-        await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO, 'true');
-        return Promise.resolve();
+        try {
+            await Keychain.setGenericPassword(username, password, {
+                accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
+                accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY,
+            });
+            await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO, 'true');
+            return Promise.resolve();
+        }catch (e){
+            return Promise.reject();
+        }
     }
 
     async ResetBio() {

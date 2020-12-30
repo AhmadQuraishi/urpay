@@ -36,7 +36,7 @@ class AuthenticationMapping {
         });
     }
 
-    loginMappingRes(res: APIResponseStructureType): { body: LoginResType | null } & APIResponseType {
+    loginMappingRes(res: APIResponseStructureType): any {
         const body = res.body;
         const header = res.header;
         const httpHeader = res.http_header;

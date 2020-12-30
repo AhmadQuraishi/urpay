@@ -13,14 +13,16 @@ class FormsValidations {
         mobile: this.mobileValidation,
         id: Yup.string().required('Please enter').test('format', 'Please Enter a valid id', (value) => {
             const result = Util.Functions.ValidateSaudiID(value);
-            console.log('result: ', result);
             return result !== -1;
         }),
     });
 
     registration = Yup.object().shape({
-        id: Yup.string().required('Please enter'),
-        mobile: Yup.string().required('Please enter'),
+        // id: Yup.string().required('Please enter').test('format', 'Please Enter a valid id', (value) => {
+        //     const result = Util.Functions.ValidateSaudiID(value);
+        //     return result !== -1;
+        // }),
+        mobile: this.mobileValidation,
     });
 
     KYC = Yup.object().shape({

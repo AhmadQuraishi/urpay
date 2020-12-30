@@ -30,7 +30,20 @@ class Constants {
 
     //used in wallet to wallet transfer call
     PAYMENT_TYPES = {
-        PAY: 'PAY',
+        PAY: 'PAY_WALLET',
+        PAY_WALLET: 'PAY_WALLET',
+        PAY_STATIC_QR: 'PAY_STATIC_QR',
+        PAY_DYNAMIC_QR: 'PAY_DYNAMIC_QR',
+        PAY_MOBILE: 'PAY_MOBILE',
+        CIN_CARD_VISA: 'CIN_CARD_VISA',
+        CIN_CARD_MASTER: 'CIN_CARD_MASTER',
+        CIN_CARD_MADA: 'CIN_CARD_MADA',
+        CIN_APPLEPAY: 'CIN_APPLEPAY',
+        COUT_SARIE: 'COUT_SARIE',
+        CONSUMER_MONEY_REQUEST: 'CONSUMER_MONEY_REQUEST',
+        MERCHANT_PAYMENT_REQUEST: 'MERCHANT_PAYMENT_REQUEST',
+        SEND_MONEY: 'SEND_MONEY',
+        COUT_BANK_ACCOUNT: 'COUT_BANK_ACCOUNT',
         PARTNER: 'PARTNER',
     };
 

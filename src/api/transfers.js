@@ -128,7 +128,7 @@ class Transfers extends TransfersMapping {
     }
 
     async transactionHistory(req: TransactionHistoryReqType): any {
-        const FUNCTION_URL = `v1/wallets/${req.walletNum}/transactions`;
+        const FUNCTION_URL = `v1/consumers/wallets/${req.walletNum}/transactions`;
         const requestData = this.transactionHistoryReq(req);
         const msgRqHdr: APIHeaderType = {};
 
@@ -145,7 +145,7 @@ class Transfers extends TransfersMapping {
     }
 
     async transactionDetails(req: TransactionDetailsReqType): any {
-        const FUNCTION_URL = `v1/wallets/transactions/${req.trxRefNum}`;
+        const FUNCTION_URL = `v1/consumers/wallets/transactions/${req.trxRefNum}`;
         const requestData = this.transactionDetailsReq(req);
         const msgRqHdr: APIHeaderType = {};
 

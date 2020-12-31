@@ -1,0 +1,24 @@
+// @flow
+import * as React from 'react';
+import {View} from 'react-native';
+import {BlurView} from '@react-native-community/blur';
+
+type Props = {
+    style: any,
+    type: 'light' | 'dark',
+    blurAmount: number,
+};
+export const BlurContainer = (props: Props) => {
+    return (
+        <BlurView
+            style={props.style}
+            blurType={props.type}
+            blurAmount={props.blurAmount}
+            reducedTransparencyFallbackColor={'white'}
+        />
+    );
+};
+BlurContainer.defaultProps = {
+    blurAmount: 10,
+    type: 'light',
+};

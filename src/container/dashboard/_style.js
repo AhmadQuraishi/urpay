@@ -1,18 +1,22 @@
 import * as React from 'react';
 import {StyleSheet, I18nManager} from 'react-native';
 import i18n from '../../i18next/i18n';
-import {AppStyles} from "../../App.style";
-import {Util} from "../../util";
+import {AppStyles} from '../../App.style';
+import {Util} from '../../util';
 
 const borderRadius = 15;
 const _style = StyleSheet.create({
-    mainContainer: {
-        position: 'absolute',
-        top: 0,
-        width: '100%',
-        height: 20,
-        zIndex: 10,
+    topSectionMainContainer: {
+        flexDirection: 'column',
+        padding: AppStyles.page_padding,
+        paddingTop: 60,
+        overflow: 'hidden',
     },
+    topSectionIconRow: {
+        backgroundColor: 'transparent',
+        flexDirection: 'row',
+    },
+
     spaceBetweenContainers: {
         marginBottom: 10,
     },
@@ -25,7 +29,7 @@ const _style = StyleSheet.create({
     lineSeparator: {
         width: '100%',
         height: 0.5,
-        backgroundColor: "rgba(255,255,255,0.2)"
+        backgroundColor: 'rgba(255,255,255,0.2)',
     },
     lastContainer: {
         height: '100%',
@@ -39,7 +43,7 @@ const _style = StyleSheet.create({
     cardContainer: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        flexWrap: 'wrap'
+        flexWrap: 'wrap',
     },
     pagePadding: {
         paddingLeft: AppStyles.page_padding,
@@ -51,7 +55,7 @@ const _style = StyleSheet.create({
         transform: [{rotateZ: I18nManager.isRTL ? '180deg' : '0'}],
         right: -55,
         top: 200,
-        zIndex: 10
+        zIndex: 10,
     },
 
     //===========
@@ -66,18 +70,18 @@ const _style = StyleSheet.create({
         paddingBottom: 40,
     },
     amountStyle: {
-        color: AppStyles.base_color_10
+        color: AppStyles.base_color_10,
     },
     balanceLabel: {
         textAlign: 'left',
-        color: AppStyles.supporting_color_5
+        color: AppStyles.supporting_color_5,
     },
     topUpButtContainer: {
-        alignItems: 'flex-end'
+        alignItems: 'flex-end',
     },
     topUpButt: {
         paddingLeft: 15,
-        paddingRight: 15
+        paddingRight: 15,
     },
     topUpButtFont: {
         fontSize: Util.Functions.FontSize(6),
@@ -100,11 +104,11 @@ const _style = StyleSheet.create({
     },
     loyaltyPointsContainer: {
         flexDirection: 'row',
-        alignItems: 'center'
+        alignItems: 'center',
     },
     loyaltyPointsText: {
         marginLeft: 5,
-        color: AppStyles.base_color_10
+        color: AppStyles.base_color_10,
     },
 
     //======== Savings ==============
@@ -117,16 +121,16 @@ const _style = StyleSheet.create({
     },
     savingTitle: {
         color: AppStyles.primary_color_2,
-        marginBottom: 5
+        marginBottom: 5,
     },
     savingSubTitle: {
-        color: AppStyles.content_heading_color_3
+        color: AppStyles.content_heading_color_3,
     },
     savingsIcon: {
-        position: 'absolute', right: 5, bottom: 0
-    }
+        position: 'absolute', right: 5, bottom: 0,
+    },
 
 
 });
 
-export default _style
+export default _style;

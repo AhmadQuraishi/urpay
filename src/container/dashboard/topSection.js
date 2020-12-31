@@ -1,0 +1,67 @@
+// @flow
+import * as React from 'react';
+import {Image, View} from 'react-native';
+import style from './_style';
+import {Button_Icon} from '../../components/Button.Icon';
+import {AppStyles} from '../../App.style';
+import {ProfilePicture} from '../../components/ProfilePicture';
+import {Util} from '../../util';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {useSelector} from 'react-redux';
+import {useTranslation} from 'react-i18next';
+import {Cards_BalanceCards} from '../../components/Cards.BalanceCards';
+import Button from '../../components/Button';
+
+type Props = {};
+export const Dashboard_TopSection = (props: Props) => {
+    const {i18n} = useTranslation();
+    const reduxState: ReducerTypes = useSelector(state => state);
+
+    const onTopSectionIconClicked = (action: string) => {
+
+    };
+
+    const getProfileName = () => {
+        const name = reduxState.UserDetails.consumerName[i18n.language];
+        if (name) {
+            return name;
+        } else {
+            return reduxState.UserDetails.consumerName['en'];
+        }
+    };
+    return (
+        <View>
+            <Image source={require('../../assets/img/dashboardTopSectionBG.png')} resizeMode={'cover'}
+                   style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%'}}/>
+            {/*icons section*/}
+            <View style={style.topSectionMainContainer}>
+                <View style={style.topSectionIconRow}>
+                    <View style={{flexDirection: 'row', marginLeft: 'auto'}}>
+                        <Button_Icon style={{padding: 5}} icon={'Profile'} size={20} color={AppStyles.base_color_10}
+                                     onPress={onTopSectionIconClicked.bind(this, 'profile')}/>
+                        <Button_Icon style={{padding: 5}} icon={'Notifications'} size={20}
+                                     color={AppStyles.base_color_10}
+                                     onPress={onTopSectionIconClicked.bind(this, 'notifications')}/>
+                    </View>
+                </View>
+                {/*profile section*/}
+                <View>
+                    <ProfilePicture profileName={getProfileName()}
+                                    profileNameTextStyle={{fontSize: Util.Functions.FontSize(7)}} imgSize={40}
+                                    profileNamePosition={'right'}/>
+                </View>
+                {/*balance section*/}
+                <View style={{marginTop: 10, marginBottom:50}}>
+                    <Cards_BalanceCards amt={20235.34} label={'Current Balance'} action={() => {
+                    }} actionText={'Add Money'}/>
+                </View>
+                {/*actions button section*/}
+                <View style={{flexDirection:'row', marginTop:15}}>
+                    <Button label={'xxx'} style={{maxWidth:120, marginRight:5}} action={props.action} type={'quaternary'}/>
+                    <Button label={'xxx'} style={{maxWidth:120, marginRight:5}} action={props.action} type={'quaternary'}/>
+                    <Button label={'xxx'} style={{maxWidth:120, marginRight:5}} action={props.action} type={'quaternary'}/>
+                </View>
+            </View>
+        </View>
+    );
+};

@@ -2,24 +2,24 @@ import React, {useState} from 'react';
 import {Modal, ScrollView, TouchableOpacity, View} from 'react-native';
 import {launchImageLibrary} from 'react-native-image-picker';
 import AsyncStorage from '@react-native-community/async-storage';
-import Axios from "axios";
-import {useTranslation} from "react-i18next";
-import {useDispatch, useSelector} from "react-redux";
+import Axios from 'axios';
+import {useTranslation} from 'react-i18next';
+import {useDispatch, useSelector} from 'react-redux';
 import style from './style';
 import API from '../../api';
 import Icon from '../../components/Icons';
 import {AppStyles} from '../../App.style';
-import {AppHeader} from "../../components/AppHeader";
-import {Util} from "../../util";
-import Text from "../../components/Text";
-import {Profile_OptionItem} from "./optionItem";
-import {ProfilePicture} from "../../components/ProfilePicture";
-import {QRModal} from "../../components/QRModal";
-import type {ReducerTypes} from "../../redux/redux.reducers";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import {Loader} from "../../components/Loader";
-import CustomToast from "../../components/customToast";
-import {Profile_ChangeBiometricStatus_Passcode} from "../profile.changeBiometricStatus.passcode";
+import {AppHeader} from '../../components/AppHeader';
+import {Util} from '../../util';
+import Text from '../../components/Text';
+import {Profile_OptionItem} from './optionItem';
+import {ProfilePicture} from '../../components/ProfilePicture';
+import {QRModal} from '../../components/QRModal';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {Loader} from '../../components/Loader';
+import CustomToast from '../../components/customToast';
+import {Profile_ChangeBiometricStatus_Passcode} from '../profile.changeBiometricStatus.passcode';
 
 const Profile = (props) => {
     const {navigation} = props;
@@ -32,7 +32,7 @@ const Profile = (props) => {
         allowNotifications: reduxState.UserDetails.allowPromotions,
         allowShowName: reduxState.UserDetails.showName,
         showProfilePic: reduxState.UserDetails.showProfilePic,
-        allowQRPaymentBeforeLogin: reduxState.UserDetails.allowQRCodePaymentBeforeLogin
+        allowQRPaymentBeforeLogin: reduxState.UserDetails.allowQRCodePaymentBeforeLogin,
     });
 
     const [isBioEnabled, setIsBioEnabled] = useState(false);
@@ -45,7 +45,7 @@ const Profile = (props) => {
             } else {
                 setIsBioEnabled(false);
             }
-        })
+        });
     }, [showAuth]);
 
     const ConfigProfile = [
@@ -116,11 +116,9 @@ const Profile = (props) => {
         switch (type) {
             case 'allowNotifications':
                 newSettings.allowNotifications = value;
-                setSettings(newSettings);
                 break;
             case 'allowShowName':
                 newSettings.allowShowName = value;
-                setSettings(newSettings);
                 break;
             case 'showProfilePic':
                 newSettings.showProfilePic = value;
@@ -137,30 +135,31 @@ const Profile = (props) => {
                 showProfilePicture: newSettings.showProfilePic,
                 showName: newSettings.allowShowName,
                 allowPushNotifications: newSettings.allowNotifications,
-                allowQRPaymentBeforeLogin: newSettings.allowQRPaymentBeforeLogin
-            })
+                allowQRPaymentBeforeLogin: newSettings.allowQRPaymentBeforeLogin,
+            });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 setLoader(false);
             } else {
                 await Util.SharedProcess.GetConsumerDetails(reduxState.UserDetails.consumerId);
+                setSettings(newSettings);
                 setLoader(false);
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             setLoader(false);
         }
-    }
+    };
 
     const toggleBio = async (value) => {
         if (value === false) {
-            await Util.Functions.ResetBio()
+            await Util.Functions.ResetBio();
             await AsyncStorage.removeItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO);
             setIsBioEnabled(false);
         } else {
             setShowAuth(true);
         }
-    }
+    };
 
     const goBack = React.useCallback(() => {
         props.navigation.goBack();
@@ -175,31 +174,31 @@ const Profile = (props) => {
             mediaType: 'photo',
             quality: 0.8,
             includeBase64: false,
-        }, onImageSelected)
+        }, onImageSelected);
     }, []);
 
-    const onImageSelected = React.useCallback(async(response) => {
+    const onImageSelected = React.useCallback(async (response) => {
         try {
             console.log(response.uri);
             const formData = new FormData();
             formData.append('files', {
                 uri: response.uri,
                 name: 'profile.png',
-                type: 'image/png'
+                type: 'image/png',
             });
             formData.append('refId', '5f7e9a73e9b13e001788bddc');
             formData.append('ref', 'promotion');
             formData.append('field', 'image');
-            formData.append('path','/sdlfkj')
+            formData.append('path', '/sdlfkj');
 
             const res = await Axios.post('https://alrajhi-wallet.herokuapp.com/upload', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
-                }
-            })
+                },
+            });
             console.log(res);
             dispatch(SetToast('Upload successfully', 'success'));
-        }catch (e){
+        } catch (e) {
             dispatch(SetToast('Error while Uploading Image', 'danger'));
             console.log(e);
         }
@@ -207,14 +206,15 @@ const Profile = (props) => {
     }, []);
     return (
         <>
-            <AppHeader headerText={t('profile.profile')} leftIcon={{icon: "Back", action: goBack}}/>
+            <AppHeader headerText={t('profile.profile')} leftIcon={{icon: 'Back', action: goBack}}/>
             <View style={{flex: 1}}>
                 <View style={style.header}>
-                    <ProfilePicture imgSize={70} showName={false} onClick={selectImg}/>
+                    <ProfilePicture imgSize={70} showName={false} onClick={selectImg} profileName={null}/>
                     <View style={style.nameRowContainer}>
                         <View style={{flex: 1}}/>
                         <View style={{flex: 2, alignItems: 'center'}}>
-                            <Text size={8} weight={"regular"} style={{color: AppStyles.base_color_10}}>
+                            <Text size={8} weight={'regular'}
+                                  style={{color: AppStyles.base_color_10, textAlign: 'center'}}>
                                 {reduxState.UserDetails.showingNameBasedOnLang}
                             </Text>
                         </View>
@@ -230,36 +230,36 @@ const Profile = (props) => {
                 <ScrollView showsVerticalScrollIndicator={false} style={[style.main]}
                             contentContainerStyle={style.mainContainer}>
                     <View style={{marginTop: 20}}>
-                        <Text size={3} weight={"light"} style={style.headers}>{t('profile.profile')}</Text>
+                        <Text size={3} weight={'light'} style={style.headers}>{t('profile.profile')}</Text>
                         {
                             ConfigProfile.map((data, index) => {
                                 return (
                                     <Profile_OptionItem key={index} isToggle={false} icon={data.icon} label={data.label}
-                                                        onPress={data.action}/>)
+                                                        onPress={data.action}/>);
                             })
                         }
                     </View>
                     <View style={{marginVertical: 10}}>
-                        <Text size={3} weight={"light"} style={style.headers}>{t('profile.privacy')}</Text>
+                        <Text size={3} weight={'light'} style={style.headers}>{t('profile.privacy')}</Text>
                         {
                             configPrivacy.map((data, index) => {
                                 return (
                                     <Profile_OptionItem key={index} icon={data.icon} isToggle={data.isToggle}
                                                         toggleValue={data.value} label={data.label}
                                                         onPress={data.action}/>
-                                )
+                                );
                             })
                         }
                     </View>
                     <View style={{marginVertical: 10}}>
-                        <Text size={3} weight={"light"} style={style.headers}>{t('profile.security')}</Text>
+                        <Text size={3} weight={'light'} style={style.headers}>{t('profile.security')}</Text>
                         {
                             configSecurity.map((data, index) => {
                                 return (
                                     <Profile_OptionItem key={index} icon={data.icon} isToggle={data.isToggle === true}
                                                         toggleValue={data.value} label={data.label}
                                                         onPress={data.action} subLabel={data.subText}/>
-                                )
+                                );
                             })
                         }
                     </View>
@@ -268,7 +268,7 @@ const Profile = (props) => {
             <Modal visible={showAuth} animationType={'slide'}>
                 <CustomToast>
                     <Profile_ChangeBiometricStatus_Passcode close={() => {
-                        setShowAuth(false)
+                        setShowAuth(false);
                     }}/>
                 </CustomToast>
             </Modal>

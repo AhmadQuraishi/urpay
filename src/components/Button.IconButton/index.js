@@ -2,9 +2,9 @@
 import * as React from 'react';
 import {View, TouchableOpacity} from 'react-native';
 import style from './style';
-import Icon from "../Icons";
-import {AppStyles} from "../../App.style";
-import Text from "../Text";
+import Icon from '../Icons';
+import {AppStyles} from '../../App.style';
+import Text from '../Text';
 
 
 type Props = {
@@ -26,5 +26,5 @@ export const Button_IconButton = (props: Props) => {
 
 Button_IconButton.defaultProps = {
     width: 150,
-    text: 'Please Enter'
-}
+    text: 'Please Enter',
+};

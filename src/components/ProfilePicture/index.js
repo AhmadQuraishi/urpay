@@ -10,7 +10,7 @@ import {Util} from "../../util";
 
 
 type Props = {
-    img: string,
+    img?: string,
     mainContainerStyle?: any,
     showName?: boolean,
     profileName: string | null,

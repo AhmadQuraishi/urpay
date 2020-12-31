@@ -136,20 +136,30 @@ export type TransactionHistoryResType = {
     transactions: {
         title: string,
         data: {
-            transactionReferenceNumber: string,
-            targetPartyId: string,
-            targetAccount: string,
-            targetLogo: string,
-            targetMobileNumber: string,
-            targetWalletDisplayName: string,
-            transactionType: string,
-            transactionAmount: {
-                amount: string,
-                currency: string
+            amount: {
+                currency: string,
+                value: number
             },
-            transactionSign: string,
-            transactionTimestamp: string,
-            timeFormat: string,
+            billNumber: number,
+            billerId: number,
+            cardSuffix: number,
+            counterpartIBAN: string,
+            counterpartMobileNumber: string,
+            counterpartPartyNameAr: string,
+            counterpartPartyNameEn: string,
+            feeAmount: {
+                currency: string,
+                value: number
+            },
+            parentTransactionReferenceNumber: number,
+            transactionDateAndTime: string,
+            transactionReferenceId: number,
+            transactionRequestType: string,
+            transactionType: string,
+            vatAmount: {
+                currency: string,
+                value: number
+            }
         }[]
     }[]
 }

@@ -1,15 +1,12 @@
 // @flow
 
-import AuthenticationMapping from './authentication.mapping';
 import ConsumerMngMapping from './consumerMng.mapping';
-import type {ConsumerOnBoardingReqType} from './authentication.types';
 import type {APIHeaderType} from '../util/types';
 import type {
     GetConsumerDetailsReqType,
     GetConsumerProfileDisplayDetailsReqType,
     UpdateProfileDetailsReqType,
 } from './consumerMng.types';
-import {Util} from '../util';
 import type {APIConstantsInterface} from './_constants.types';
 
 
@@ -66,7 +63,7 @@ class ConsumerMng extends ConsumerMngMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('post', {
+            const response = await this.CallAPI('put', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
             }, requestData, msgRqHdr);

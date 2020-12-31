@@ -118,6 +118,7 @@ class SharedProcess {
                         profilePic: consumerDetails.body.profilePic,
                         showName: consumerDetails.body.showName,
                         availableBalance: walletDetails.body.availableBalance,
+                        virtualIBAN: walletDetails.body.virtualIBAN,
                     }));
 
                     //store security key , device token & set IsDeviceLoggedIn as true in async storage
@@ -165,11 +166,37 @@ class SharedProcess {
                     jobCategory: consumerDetails.body.jobCategory,
                     profilePic: consumerDetails.body.profilePic,
                     showName: consumerDetails.body.showName,
+                    wallets: consumerDetails.body.wallets.map(wallet => ({
+                        type: wallet.type,
+                        id: wallet.id,
+                        tier: wallet.tierId,
+                        walletNum: wallet.id,
+                    })),
                 }));
             }
         } catch (e) {
             return Promise.reject(e);
         }
+    }
+
+    async GetWalletDetails(walletID: string) {
+        return new Promise(async (resolve, reject) => {
+            try {
+                const response = await API.API_Calls.WalletManage.getWalletDts({walletId: walletID});
+                if (response.withError === true) {
+                    reject(response);
+                    response.body.availableBalance;
+                    response.body.virtualIBAN;
+                } else {
+                    RootReducer.dispatch(SetUserDetails({
+                        availableBalance: response.body.availableBalance,
+                        status: response.body.status,
+                    }));
+                }
+            } catch (e) {
+                reject(e);
+            }
+        });
     }
 }
 

@@ -8,7 +8,8 @@ const style = StyleSheet.create({
     },
     userName: {
         color: AppStyles.base_color_10,
-        marginTop: 5
+        marginTop: 5,
+        textAlign:'center'
     },
 })
 

@@ -283,7 +283,6 @@ class TransfersMapping {
             dateTo: req.dateTo,
             type: req.type,
             sign: req.sign,
-
         });
 
     }
@@ -303,25 +302,37 @@ class TransfersMapping {
         }
 
         const list = body.transactions.map(item => ({
-            transactionReferenceNumber: item.transactionReferenceNumber,
-            targetPartyId: item.targetPartyId,
-            targetAccount: item.targetAccount,
-            targetLogo: item.targetLogo,
-            targetMobileNumber: item.targetMobileNumber,
-            targetWalletDisplayName: item.targetWalletDisplayName,
-            transactionType: item.transactionType,
-            transactionAmount: {
-                amount: item.transactionAmount.amount,
-                currency: item.transactionAmount.currency,
+            amount: {
+                currency: item.amount.currency,
+                value: item.amount.value,
             },
-            transactionSign: item.transactionSign,
-            transactionTimestamp: moment(item.transactionTimestamp, 'DD.MM.YYYY hh:mm'),
-            timeFormat: moment().diff(moment(item.transactionTimestamp, 'DD.MM.YYYY hh:mm'), 'days') > 0 ? moment(item.transactionTimestamp, 'DD.MM.YYYY hh:mm').format('HH:mm A') : moment(item.transactionTimestamp, 'DD.MM.YYYY hh:mm').fromNow(),
+            billNumber: item.billNumber,
+            billerId: item.billerId,
+            cardSuffix: item.cardSuffix,
+            counterpartIBAN: item.counterpartIBAN,
+            counterpartMobileNumber: item.counterpartMobileNumber,
+            counterpartPartyNameAr: item.counterpartPartyNameAr,
+            counterpartPartyNameEn: item.counterpartPartyNameEn,
+            feeAmount: {
+                currency: item.feeAmount.currency,
+                value: item.feeAmount.value,
+            },
+            parentTransactionReferenceNumber: item.parentTransactionReferenceNumber,
+            transactionDateAndTime: moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss'),
+            timeFormat: moment().diff(moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss'), 'days') > 0 ? moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss').format('HH:mm A') : moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss').fromNow(),
+            transactionReferenceId: item.transactionReferenceId,
+            transactionRequestType: item.transactionRequestType,
+            transactionType: item.transactionType,
+            vatAmount: {
+                currency: item.vatAmount.currency,
+                value: item.vatAmount.value,
+            },
+
         }));
 
         //group list by date only
         const groupedList = (_.groupBy(list, function (o) {
-            return o.transactionTimestamp.format('l');
+            return o.transactionDateAndTime.format('l');
         }));
         //sort list by date
         const myArray = Object.keys(groupedList).sort((a, b) => {

@@ -147,10 +147,10 @@ export const TransactionsList = (props: Props) => {
             <ListView_FlatListItemTransactional iconType={'text'} leftIcon={''}
                                                 onPress={navigateToDetails}
                                                 firstRow={{
-                                                    leftValue: item.targetWalletDisplayName,
+                                                    leftValue: item.counterpartPartyNameEn,
                                                     rightValue: {
-                                                        val: Util.Functions.MoneyFormat(item.transactionAmount.amount),
-                                                        currency: item.transactionAmount.currency,
+                                                        val: Util.Functions.MoneyFormat(item.amount.value),
+                                                        currency: item.amount.currency,
                                                     },
                                                 }}
                                                 secRow={{

@@ -53,6 +53,7 @@ export type UserDetailsType = {
     showName?: boolean,
     status?: string,
     profilePic?: string,
+    virtualIBAN?: string,
 
 }
 

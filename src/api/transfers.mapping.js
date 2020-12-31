@@ -283,7 +283,6 @@ class TransfersMapping {
             dateTo: req.dateTo,
             type: req.type,
             sign: req.sign,
-
         });
 
     }

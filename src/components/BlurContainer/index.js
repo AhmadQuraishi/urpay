@@ -15,7 +15,9 @@ export const BlurContainer = (props: Props) => {
             blurType={props.type}
             blurAmount={props.blurAmount}
             reducedTransparencyFallbackColor={'white'}
-        />
+        >
+            {props.children}
+        </BlurView>
     );
 };
 BlurContainer.defaultProps = {

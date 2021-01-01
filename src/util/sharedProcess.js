@@ -127,7 +127,6 @@ class SharedProcess {
                         refreshSecurityToken: response.body.refreshSecurityToken,
                     }));
                     await this.SaveLoggedInUserInLocalStorage({
-                        deviceToken: response.body.deviceToken,
                         isLoggedIn: true,
                         userName: {
                             ar: consumerDetails.body.name.ar,
@@ -138,7 +137,7 @@ class SharedProcess {
 
                     //navigate to
                     const {UserDetails} = RootReducer.getState();
-                    resolve({deviceId: response.body.deviceToken});
+                    resolve({});
                 }
             } catch (e) {
                 RootReducer.dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));

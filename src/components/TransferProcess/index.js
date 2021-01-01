@@ -226,7 +226,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             try {
                 const response = await API.API_Calls.MoneyRequest.moneyRequestValidate({
                     amount: parseFloat(amount),
-                    receiverMobileNumber: props.sendTo,
+                    receiverMobileNumber: `+966${props.sendTo.substring(1)}`,
                     requesterMobileNumber: reduxState.UserDetails.mobile,
                     requesterWalletNumber: reduxState.UserDetails.wallets[0].id,
                 });

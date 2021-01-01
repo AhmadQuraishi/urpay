@@ -223,24 +223,23 @@ class MoneyRequestMapping {
 
     }
 
-    async moneyRequestValidateReq(req: MoneyRequestValidateReqType): any {
+    moneyRequestValidateReq(req: MoneyRequestValidateReqType): any {
         return ({
             amount: {
-                currency: req.amount.currency,
-                value: req.amount.value,
+                currency: 'SAR',
+                value: req.amount,
             },
             receiverMobileNumber: req.receiverMobileNumber,
             requesterMobileNumber: req.requesterMobileNumber,
             requesterTerminalId: req.requesterTerminalId,
             requesterWalletNumber: req.requesterWalletNumber,
             transactionRequestType: 'CONSUMER_MONEY_REQUEST',
-
         });
 
 
     }
 
-    async moneyRequestValidateRes(res: any): { body: MoneyRequestValidateResType } & APIResponseType {
+    moneyRequestValidateRes(res: any): { body: MoneyRequestValidateResType } & APIResponseType {
 
         const header = res.header;
         const body = res.body;

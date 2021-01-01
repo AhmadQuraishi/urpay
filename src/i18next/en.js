@@ -38,6 +38,7 @@ export const en = {
         marketPlace: 'Market Place',
         cards: 'Cards',
         governmentPayment: 'Government Payment',
+        seeAll:'See All'
     },
     KYC: {
         KYC: 'KYC',

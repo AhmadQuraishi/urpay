@@ -15,7 +15,9 @@ export interface IndexInterface {
 
     callAPI(type: 'post' | 'put' | 'get', apiURL: { url: string, type: string }, body: any, header: APIHeaderType, params: any, config: any): any
 
-    setHeaderData(data: APIHeaderType): void,
+    setHeaderData(data: APIHeaderType): void;
+
+    clearHeaderData(): void;
 
     CONSTANTS: APIConstantsInterface,
 

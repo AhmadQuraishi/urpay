@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Image, View} from 'react-native';
+import {Image, View, ScrollView, TouchableOpacity} from 'react-native';
 import style from './_style';
 import {Button_Icon} from '../../components/Button.Icon';
 import {AppStyles} from '../../App.style';
@@ -11,6 +11,7 @@ import {useSelector} from 'react-redux';
 import {useTranslation} from 'react-i18next';
 import {Cards_BalanceCards} from '../../components/Cards.BalanceCards';
 import Button from '../../components/Button';
+import Icon from '../../components/Icons';
 
 type Props = {};
 export const Dashboard_TopSection = (props: Props) => {
@@ -29,6 +30,10 @@ export const Dashboard_TopSection = (props: Props) => {
             return reduxState.UserDetails.consumerName['en'];
         }
     };
+
+    const addMoney = React.useCallback(() => {
+        console.log('ssss');
+    }, []);
     return (
         <View>
             <Image source={require('../../assets/img/dashboardTopSectionBG.png')} resizeMode={'cover'}
@@ -51,17 +56,22 @@ export const Dashboard_TopSection = (props: Props) => {
                                     profileNamePosition={'right'}/>
                 </View>
                 {/*balance section*/}
-                <View style={{marginTop: 10, marginBottom:50}}>
-                    <Cards_BalanceCards amt={20235.34} label={'Current Balance'} action={() => {
-                    }} actionText={'Add Money'}/>
+                <View style={{marginTop: 10}}>
+                    <Cards_BalanceCards amt={reduxState.UserDetails.availableBalance} label={'Current Balance'}
+                                        action={addMoney} actionText={'Add Money'}/>
                 </View>
                 {/*actions button section*/}
-                <View style={{flexDirection:'row', marginTop:15}}>
-                    <Button label={'xxx'} style={{maxWidth:120, marginRight:5}} action={props.action} type={'quaternary'}/>
-                    <Button label={'xxx'} style={{maxWidth:120, marginRight:5}} action={props.action} type={'quaternary'}/>
-                    <Button label={'xxx'} style={{maxWidth:120, marginRight:5}} action={props.action} type={'quaternary'}/>
-                </View>
+                <ScrollView horizontal={true} style={{flexDirection: 'row', marginTop: 15, marginBottom: 15}}>
+                    <Button label={'Withdrawal'} style={style.topSectionButt} action={props.action}
+                            type={'quaternary'}/>
+                    <Button label={'Transfers'} style={style.topSectionButt} action={props.action} type={'quaternary'}/>
+                    <Button label={'xxx'} style={style.topSectionButt} action={props.action} type={'quaternary'}/>
+                </ScrollView>
             </View>
+            <TouchableOpacity
+                style={style.topSectionComponentPressIcon}>
+                <Icon name={'UpDownArrow'} width={25} height={25} fill={AppStyles.primary_color_2}/>
+            </TouchableOpacity>
         </View>
     );
 };

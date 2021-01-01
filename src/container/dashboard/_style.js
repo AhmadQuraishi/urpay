@@ -9,12 +9,57 @@ const _style = StyleSheet.create({
     topSectionMainContainer: {
         flexDirection: 'column',
         padding: AppStyles.page_padding,
-        paddingTop: 60,
+        paddingTop: 40,
         overflow: 'hidden',
     },
     topSectionIconRow: {
         backgroundColor: 'transparent',
         flexDirection: 'row',
+    },
+    topSectionButt: {
+        height: 35,
+        borderColor: `rgba(255, 255, 255, 0.3)`,
+        maxWidth: 120,
+        marginRight: 5,
+    },
+    topSectionComponentPressIcon: {
+        marginBottom: -20,
+        alignSelf: 'center',
+        backgroundColor: '#fff',
+        width: 40,
+        height: 40,
+        borderRadius: 20,
+        alignItems: 'center',
+        justifyContent: 'center',
+        shadowOffset: {width: 1, height: 1},
+        shadowOpacity: 0.2,
+        shadowColor: AppStyles.base_color_1,
+    },
+
+    headers: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        paddingHorizontal: AppStyles.page_padding,
+    },
+
+    marketPlaceContainer: {
+        backgroundColor: AppStyles.base_color_10,
+        paddingTop: AppStyles.page_padding + 10,
+        paddingBottom: AppStyles.page_padding,
+        paddingHorizontal: 0,
+        borderRadius: 0,
+    },
+    marketPlaceInsideContainer: {},
+    marketPlaceItem: {
+        width: 90,
+        paddingHorizontal: 10,
+        justifyContent: 'center',
+        alignItems: 'center',
+    },
+    marketPlaceItemBorder: {
+        height: 40,
+        width: 1,
+        backgroundColor: AppStyles.base_color_8,
     },
 
     spaceBetweenContainers: {
@@ -56,78 +101,6 @@ const _style = StyleSheet.create({
         right: -55,
         top: 200,
         zIndex: 10,
-    },
-
-    //===========
-
-    amountContainer: {
-        flexDirection: 'row',
-        justifyContent: 'space-between',
-        alignItems: 'flex-start',
-        paddingLeft: AppStyles.page_padding,
-        paddingRight: AppStyles.page_padding,
-        paddingTop: 10,
-        paddingBottom: 40,
-    },
-    amountStyle: {
-        color: AppStyles.base_color_10,
-    },
-    balanceLabel: {
-        textAlign: 'left',
-        color: AppStyles.supporting_color_5,
-    },
-    topUpButtContainer: {
-        alignItems: 'flex-end',
-    },
-    topUpButt: {
-        paddingLeft: 15,
-        paddingRight: 15,
-    },
-    topUpButtFont: {
-        fontSize: Util.Functions.FontSize(6),
-    },
-    //=========== Loyalty ============
-    loyaltyContainer: {
-        flexDirection: 'row',
-        backgroundColor: AppStyles.body_bg_color_2,
-        justifyContent: 'space-between',
-        alignItems: 'center',
-        paddingLeft: AppStyles.page_padding,
-        paddingRight: AppStyles.page_padding,
-        paddingTop: 20,
-        paddingBottom: 35,
-        borderTopLeftRadius: borderRadius,
-        borderTopRightRadius: borderRadius,
-    },
-    loyaltyLabel: {
-        color: AppStyles.base_color_10,
-    },
-    loyaltyPointsContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-    },
-    loyaltyPointsText: {
-        marginLeft: 5,
-        color: AppStyles.base_color_10,
-    },
-
-    //======== Savings ==============
-    savingsContainer: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        overflow: 'hidden',
-        paddingTop: 15,
-        paddingBottom: 15,
-    },
-    savingTitle: {
-        color: AppStyles.primary_color_2,
-        marginBottom: 5,
-    },
-    savingSubTitle: {
-        color: AppStyles.content_heading_color_3,
-    },
-    savingsIcon: {
-        position: 'absolute', right: 5, bottom: 0,
     },
 
 

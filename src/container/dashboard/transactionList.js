@@ -1,39 +1,49 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
-import _style from "./_style";
-import Text from "../../components/Text";
-import Cards_Transaction from "../../components/Cards.TranslistCard";
-import {AppStyles} from "../../App.style";
+import {ScrollView} from 'react-native';
+import {SliderModal_Expandable} from '../../components/SliderModal.Expandable';
+import {Dashboard_Headers} from './headers';
+import {ListView_FlatListItemTransactional} from '../../components/listView.FlatListItemTransactional';
+import {AppStyles} from '../../App.style';
 
 
 type Props = {};
 export const Dashboard_TransactionsList = (props: Props): * => {
+
+    const seeAllAction = React.useCallback(() => {
+
+    }, []);
+
+    const onTxnPressed = React.useCallback(() => {
+
+    }, []);
     return (
-        <View>
-            <Text size={5} weight={'regular'}
-                  style={{marginLeft: 5, paddingVertical: 5, color: AppStyles.base_color_1}}>
-                Transaction History
-            </Text>
-            <Cards_Transaction style={_style.spaceBetweenContainers}
-                               firstRow={{
-                                   leftValue: 'issue new card',
-                                   rightValue: '2020-10-06',
-                               }}
-                               secRow={{
-                                   leftLabel: 'Transactions',
-                                   leftValue: 'Destination',
-                                   rightValue: '-800 SAR',
-                               }}
-            />
-            <Cards_Transaction
-                firstRow={{leftValue: 'WU transfer', rightValue: '2020-10-05'}}
-                secRow={{
-                    leftLabel: 'Transactions',
-                    leftValue: 'Destination',
-                    rightValue: '-300 SAR',
-                }}
-            />
-        </View>
+        <SliderModal_Expandable showingHeight={140} blurBG={10} bgColor={'#fff'} bgOpacity={1}>
+            <Dashboard_Headers title={'Last Transaction'} seeAllAction={seeAllAction}/>
+            <ScrollView scrollEnabled={false}
+                        contentContainerStyle={{padding: AppStyles.page_padding, backgroundColor: 'transparent'}}>
+                <ListView_FlatListItemTransactional iconType={'text'} onPress={onTxnPressed}
+                                                    secRow={{leftValue: 'Testing', rightValue: '12-Aug-20'}}
+                                                    firstRow={{
+                                                        leftValue: 'Khaled Jabari',
+                                                        rightValue: {val: 23.34, currency: 'sar'},
+                                                    }} id={2}/>
+                <ListView_FlatListItemTransactional iconType={'text'} onPress={onTxnPressed}
+                                                    secRow={{leftValue: 'Testing', rightValue: '12-Aug-20'}}
+                                                    firstRow={{
+                                                        leftValue: 'Khaled Jabari',
+                                                        rightValue: {val: 23.34, currency: 'sar'},
+                                                    }}
+                                                    id={2}/>
+                <ListView_FlatListItemTransactional iconType={'text'} onPress={onTxnPressed}
+                                                    secRow={{leftValue: 'Testing', rightValue: '12-Aug-20'}}
+                                                    firstRow={{
+                                                        leftValue: 'Khaled Jabari',
+                                                        rightValue: {val: 23.34, currency: 'sar'},
+                                                    }}
+                                                    id={2}/>
+            </ScrollView>
+        </SliderModal_Expandable>
+
     );
 };

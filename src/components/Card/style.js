@@ -8,7 +8,7 @@ const style = StyleSheet.create({
         borderRadius: 10,
         padding: 10,
         width: "100%",
-        shadowColor: AppStyles.base_color_6,
+        shadowColor: AppStyles.base_color_1,
         shadowOffset: {
             width: 2,
             height: 2,

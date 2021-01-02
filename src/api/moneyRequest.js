@@ -25,7 +25,10 @@ class MoneyRequest extends MoneyRequestMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.moneyGiftFundTransferRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -39,7 +42,10 @@ class MoneyRequest extends MoneyRequestMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('put', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('put', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.moneyRequestUpdateRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -53,7 +59,10 @@ class MoneyRequest extends MoneyRequestMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('get', FUNCTION_URL, {}, msgRqHdr, requestData);
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.moneyRequestListInquiryRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -67,7 +76,10 @@ class MoneyRequest extends MoneyRequestMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('get', FUNCTION_URL, {}, msgRqHdr, requestData);
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.moneyRequestDetailsInquiryRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -81,7 +93,10 @@ class MoneyRequest extends MoneyRequestMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.moneyRequestValidateRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -95,7 +110,10 @@ class MoneyRequest extends MoneyRequestMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.moneyRequestCreateRes(response));
         } catch (e) {
             return Promise.reject(e);

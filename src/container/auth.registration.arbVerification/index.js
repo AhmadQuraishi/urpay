@@ -38,12 +38,7 @@ export const Registration_ARBVerification = (props: Props) => {
                 return;
             } else {
                 //store values in redux state
-                dispatch(SetLoginProcessDataAction({
-                    arbOTPEcho: response.body.otpEcho,
-                    arbOTPRef: response.body.otpReference
-                }));
-                navigation.push('Registration_ARBVerification_OTP');
-                props.close();
+                props.navigation.navigate('Auth_EnableBio');
             }
         } catch (e) {
             props.close();

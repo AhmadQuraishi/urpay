@@ -56,8 +56,7 @@ export const Dashboard = (props: Props): any => {
         }
     }, []);
 
-    const topupPressed = React.useCallback(
-        (upgrade: boolean) => {
+    const topupPressed = React.useCallback((upgrade: boolean) => {
             if (true) {
                 props.navigation.push('TopupList');
             } else {
@@ -172,7 +171,7 @@ export const Dashboard = (props: Props): any => {
                     <Text withAnimation={true} size={5} weight={'light'} style={[_style.userName, userNameAnimation]}>
                         {
                             reduxState.UserDetails.showingNameBasedOnLang
-                                ? `${t('dashboard.goodMorning')} ${reduxState.UserDetails.showingNameBasedOnLang}`
+                                ? `${t('dashboard.goodMorning')} ${reduxState.UserDetails.showingFirstNameBasedOnLang}`
                                 : t('dashboard.hello')
                         }
                     </Text>

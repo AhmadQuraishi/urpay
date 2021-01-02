@@ -19,7 +19,6 @@ export const SliderModal_Expandable = (props: Props) => {
     const [compHeight, setCompHeight] = React.useState(0);
     const [isSlideEnabled, setIsSlideEnabled] = React.useState(true);
     const _yTranslateAnimation = React.useRef(new Animated.Value(0)).current;
-    const [isOpening, setIsOpening] = React.useState(false);
 
     //used to track the movement
     const onMove = (): * => {
@@ -36,10 +35,6 @@ export const SliderModal_Expandable = (props: Props) => {
 
     //used to change the state
     const onStateChange = ({nativeEvent}): * => {
-        //enable blur effect as overlay
-        if (nativeEvent.state === State.ACTIVE) {
-            setIsOpening(true);
-        }
         if (nativeEvent.oldState === State.ACTIVE) {
             const openingThreshold = (compHeight * 0.3);
             //drag to top (open)
@@ -57,10 +52,7 @@ export const SliderModal_Expandable = (props: Props) => {
                     Animated.spring(_yTranslateAnimation, {
                         toValue: 0,
                         useNativeDriver: true,
-                    }).start(() => {
-                        //disable blur effect as overlay
-                        setIsOpening(false);
-                    });
+                    }).start();
                 }
             } else {
                 //drag to down (close)
@@ -71,8 +63,6 @@ export const SliderModal_Expandable = (props: Props) => {
                     useNativeDriver: true,
                 }).start(() => {
                     setIsSlideEnabled(true);
-                    //disable blur effect as overlay
-                    setIsOpening(false);
                 });
 
             }
@@ -85,11 +75,13 @@ export const SliderModal_Expandable = (props: Props) => {
         }
         setCompHeight(nativeEvent.layout.height);
     };
+
+    console.log(_yTranslateAnimation.__getValue());
     return (
         <>
             {
                 //check if the user is trying top open the modal and show blur effect
-                compHeight > 0 && isOpening === true &&
+                compHeight > 0 &&
                 <Animated.View style={{
                     position: 'absolute',
                     backgroundColor: 'transparent',
@@ -97,6 +89,13 @@ export const SliderModal_Expandable = (props: Props) => {
                     left: 0,
                     width: '100%',
                     height: '100%',
+                    transform: [{
+                        translateY: _yTranslateAnimation.interpolate({
+                            inputRange: [-2, 0],
+                            outputRange: [0, 500],
+                            extrapolate: 'clamp',
+                        }),
+                    }],
                     opacity: _yTranslateAnimation.interpolate({
                         inputRange: [-compHeight + props.showingHeight, 0],
                         outputRange: [1, 0],

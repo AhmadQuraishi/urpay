@@ -189,10 +189,11 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             try {
                 const response = await API.API_Calls.Transfers.walletToWalletValidation({
                     amt: parseFloat(amount),
-                    consumerId: parseInt(consumerId),
+                    consumerId: consumerId,
                     currency: 'SAR',
                     paymentType: Util.Constants.TRANSACTION_TYPES.PAY,
-                    targetWalletNum: parseInt(props.sendTo.id),
+                    sourceWalletNum: reduxState.UserDetails.wallets[0].id,
+                    targetWalletNum: props.sendTo,
                 });
 
                 if (response.withError === true) {
@@ -351,11 +352,11 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     response = await API.API_Calls.Transfers.walletToWalletExecution({
                         amt: parseFloat(enteredAmount),
                         currency: Util.Constants.CURRENCY,
-                        paymentDescription: '',
-                        paymentPurposeCode: '',
+                        paymentDescription: 'sss',
+                        paymentPurposeCode: '001',
                         paymentType: Util.Constants.TRANSACTION_TYPES.PAY,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
-                        targetWalletNum: parseInt(props.sendTo),
+                        targetWalletNum: props.sendTo,
                     });
                 } else if (props.transferType === 'requestMoney') {
                     //request money from mobile number

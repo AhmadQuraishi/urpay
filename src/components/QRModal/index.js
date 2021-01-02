@@ -41,7 +41,7 @@ export const QRModal = (props: Props) => {
 
 
     const getMyQRCode = async () => {
-        const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
+        const walletID = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.WALLET_ID)
         let userName = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME);
         console.log(userName);
         userName = JSON.parse(userName);
@@ -52,7 +52,7 @@ export const QRModal = (props: Props) => {
             TerminalLabel: '2334334',
             tranVATamount: '1.00',
             dynamic: false,
-            SAQRid: consumerId,
+            SAQRid: walletID,
             fixedFee: 50,
             ver: '010000',
             InstanceID: '01',

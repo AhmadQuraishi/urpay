@@ -38,7 +38,7 @@ VwIDAQAB
     CREDIT_CARD_TYPES = {VISA: 'VISA', MASTER: 'MASTER', MADA: 'MADA'};
 
     //used in wallet to wallet transfer call
-    PAYMENT_TYPES = {
+    TRANSACTION_TYPES = {
         PAY: 'PAY_WALLET',
         PAY_WALLET: 'PAY_WALLET',
         PAY_STATIC_QR: 'PAY_STATIC_QR',
@@ -192,6 +192,7 @@ VwIDAQAB
         QR: 'QR',
         WALLET_TO_WALLET: 'Wallet To Wallet',
         WALLET_TO_MERCHANT: 'Wallet To Merchant',
+
     };
 
 

@@ -1,14 +1,14 @@
 // @flow
-import type {APIResponseStructureType, APIResponseType} from "../util/types";
-import type {GetConsumerDetailsResType} from "./consumerMng.types";
+import type {APIResponseStructureType, APIResponseType} from '../util/types';
+import type {GetConsumerDetailsResType} from './consumerMng.types';
 import type {
     ConfirmCardTopUpReqType,
     ConfirmCardTopUpResType, ExecuteApplePayReqType, ExecuteApplePayResType,
     InitiateCardTopUpReqType,
     InitiateCardTopUpResType,
     ValidateCardTopUpReqType,
-    ValidateCardTopUpResType
-} from "./payments.types";
+    ValidateCardTopUpResType,
+} from './payments.types';
 
 class PaymentsMapping {
     validate: (res: APIResponseStructureType)=>*;
@@ -19,21 +19,25 @@ class PaymentsMapping {
 
 
     initiateCardTopUpReq(req: InitiateCardTopUpReqType): any {
+        //get expiry month & year from MM/YY format to be able to convert it to MM-YYYY format
+        const [month, year] = req.expiryDate.split('/');
         return ({
+            walletNumber: req.walletNum,
+            transactionRequestType: req.txnRequestType,
             amount: {
                 value: req.amt,
-                currency: req.currency
+                currency: req.currency,
             },
             cardNetwork: req.cardNetwork,
             cardInfo: {
                 cardNumber: req.cardNum,
                 cardHolderName: req.cardHolderName,
                 cvv2: req.cvv2,
-                expiryDate: req.expiryDate,
-                displayNumber: req.displayNumber,
-                type: req.type
-            }
-        })
+                expiryDate: `${month}-20${year}`,
+                cardSuffix: req.displayNumber,
+                type: req.type,
+            },
+        });
     }
 
     initiateCardTopUpRes(res: any): { body: InitiateCardTopUpResType } & APIResponseType {
@@ -46,8 +50,8 @@ class PaymentsMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
@@ -59,9 +63,9 @@ class PaymentsMapping {
                     require3DSecurity: body.secure3DFlg === true,
                     callBack3DSecurityURL: body.secure3DCallbackURL,
                     status: body.status,
-                }
+                },
             }
-        )
+        );
     }
 
 
@@ -69,10 +73,10 @@ class PaymentsMapping {
         return ({
             amount: {
                 value: req.amt,
-                currency: req.currency
+                currency: req.currency,
             },
             cardType: req.cardNetwork,
-        })
+        });
     }
 
     validateCardTopUpRes(res: any): { body: ValidateCardTopUpResType } & APIResponseType {
@@ -85,8 +89,8 @@ class PaymentsMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
@@ -96,15 +100,15 @@ class PaymentsMapping {
                     txnId: body.transactionId,
                     principleAmount: {
                         amt: body.fees.principleAmount.value,
-                        currency: body.fees.principleAmount.currency
+                        currency: body.fees.principleAmount.currency,
                     },
                     feeAmount: {amt: body.fees.feeAmount.value, currency: body.fees.feeAmount.currency},
                     vatAmount: {amt: body.fees.vatAmount.value, currency: body.fees.vatAmount.currency},
                     bankFeeAmount: {amt: body.fees.bankFeeAmount.value, currency: body.fees.bankFeeAmount.currency},
                     bankVATAmount: {amt: body.fees.bankVATAmount.value, currency: body.fees.bankVATAmount.currency},
-                }
+                },
             }
-        )
+        );
     }
 
     confirmCardTopUpReq(req: ConfirmCardTopUpReqType): any {
@@ -113,9 +117,9 @@ class PaymentsMapping {
             paymentReferenceNumber: req.paymentRefNum,
             amount: {
                 value: req.amt,
-                currency: req.currency
-            }
-        })
+                currency: req.currency,
+            },
+        });
     }
 
     confirmCardTopUpRes(res: any): { body: ConfirmCardTopUpResType } & APIResponseType {
@@ -128,18 +132,18 @@ class PaymentsMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
             {
                 withError: false,
                 body: {
-                    status: body.status
-                }
+                    status: body.status,
+                },
             }
-        )
+        );
     }
 
 
@@ -147,13 +151,13 @@ class PaymentsMapping {
         return ({
             amount: {
                 value: req.amt,
-                currency: req.currency
+                currency: req.currency,
             },
             transactionType: 'ApplePay',
             applePayToken: req.applePayToken,
             displayNumber: req.displayNumber,
-            cardType: req.cardType
-        })
+            cardType: req.cardType,
+        });
     }
 
     ExecuteApplePayRes(res: any): { body: ExecuteApplePayResType } & APIResponseType {
@@ -166,8 +170,8 @@ class PaymentsMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return (
@@ -175,11 +179,11 @@ class PaymentsMapping {
                 withError: false,
                 body: {
                     status: body.status,
-                    txnRefNum: body.transactionReferenceNumber
-                }
+                    txnRefNum: body.transactionReferenceNumber,
+                },
             }
-        )
+        );
     }
 }
 
-export default PaymentsMapping
+export default PaymentsMapping;

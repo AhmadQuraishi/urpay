@@ -14,7 +14,7 @@ import {SetLoginProcessDataAction} from '../redux/redux.actions/loginProcessActi
 
 class SharedProcess {
 
-    async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string }): Promise<any> {
+    async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string, walletId: string }): Promise<any> {
         const requestList = [];
         console.log('data.isL', data, data.isLoggedIn);
         if (data.deviceToken) {
@@ -32,6 +32,10 @@ class SharedProcess {
         }
         if (data.consumerId) {
             requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID, data.consumerId));
+        }
+
+        if (data.walletId) {
+            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.WALLET_ID, data.walletId));
         }
 
 
@@ -107,7 +111,12 @@ class SharedProcess {
                 } else {
                     RootReducer.dispatch(SetUserDetails({
                         consumerName: {en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar},
+                        consumerFirstName: {
+                            en: consumerDetails.body.firstName.en,
+                            ar: consumerDetails.body.firstName.ar,
+                        },
                         showingNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.name.en : consumerDetails.body.name.ar,
+                        showingFirstNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.firstName.en : consumerDetails.body.firstName.ar,
                         showProfilePic: consumerDetails.body.showProfilePic,
                         allowPromotions: consumerDetails.body.allowPromotions,
                         allowQRCodePaymentBeforeLogin: consumerDetails.body.allowQRCodePaymentBeforeLogin,
@@ -127,18 +136,18 @@ class SharedProcess {
                         refreshSecurityToken: response.body.refreshSecurityToken,
                     }));
                     await this.SaveLoggedInUserInLocalStorage({
-                        deviceToken: response.body.deviceToken,
                         isLoggedIn: true,
                         userName: {
-                            ar: consumerDetails.body.name.ar,
-                            en: consumerDetails.body.name.en,
+                            ar: consumerDetails.body.firstName.ar,
+                            en: consumerDetails.body.firstName.en,
                         },
                         consumerId: response.body.consumerId,
+                        walletId: response.body.wallets[0].id,
                     });
 
                     //navigate to
                     const {UserDetails} = RootReducer.getState();
-                    resolve({deviceId: response.body.deviceToken});
+                    resolve({});
                 }
             } catch (e) {
                 RootReducer.dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));

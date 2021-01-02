@@ -26,6 +26,7 @@ export type GetConsumerDetailsResType = {
     kycDate: string,
     mobile: string,
     name: { ar: string, en: string },
+    firstName: { ar: string, en: string },
     showName: boolean,
     status: string,
     profilePic: string,
@@ -48,6 +49,7 @@ export type UpdateProfileDetailsReqType = {
     allowPushNotifications: boolean,
     allowQRPaymentBeforeLogin: boolean,
     profilePicture: string,
+    preferredLanguage: string,
     showName: boolean,
     showProfilePicture?: boolean
 }

@@ -254,6 +254,23 @@ class Authentication extends AuthenticationMapping {
         }
     }
 
+    async refreshSessionToken(): any {
+        const FUNCTION_URL = `v1/tokens/refresh-session-token`;
+
+        const requestData = {};
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.AUTH,
+            }, {}, msgRqHdr);
+            return Promise.resolve(this.consumerRegisterDeviceRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
 
 }
 

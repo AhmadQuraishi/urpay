@@ -16,13 +16,16 @@ class Payments extends PaymentsMapping {
     }
 
     async initiateCardTopUp(req: InitiateCardTopUpReqType): any {
-        const FUNCTION_URL = `v1/wallets/${req.walletNum}/cards/top-up/initiate`;
+        const FUNCTION_URL = `v1/topups/card/initiate`;
 
         const requestData = this.initiateCardTopUpReq(req);
         const msgRqHdr: APIHeaderType = {}
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.initiateCardTopUpRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -36,7 +39,10 @@ class Payments extends PaymentsMapping {
         const msgRqHdr: APIHeaderType = {}
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.validateCardTopUpRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -50,7 +56,10 @@ class Payments extends PaymentsMapping {
         const msgRqHdr: APIHeaderType = {}
 
         try {
-            const response = await this.CallAPI('post', FUNCTION_URL, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.confirmCardTopUpRes(response));
         } catch (e) {
             return Promise.reject(e);

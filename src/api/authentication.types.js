@@ -196,3 +196,11 @@ export type ConsumerRegisterDeviceResType = {
     deviceToken: string,
     refreshDeviceToken: string,
 }
+
+export type RefreshSessionReqType = {
+
+}
+
+export type RefreshSessionResType ={
+
+}

@@ -14,7 +14,7 @@ import type {
     InitiateAbsherConsumerVerificationResType, InitiateARBConsumerVerificationReqType,
     InitiateARBConsumerVerificationResType,
     LoginReqType,
-    LoginResType,
+    LoginResType, RefreshSessionResType,
     ResendOTPReqType,
     ResendOTPResType,
     UpdateKYCReqType,
@@ -494,6 +494,29 @@ class AuthenticationMapping {
                 deviceToken: httpHeader.deviceToken,
                 refreshDeviceToken: httpHeader.refreshDeviceToken,
             },
+        });
+
+    }
+
+    //todo handle session timeout
+    refreshSessionToken(res: *): { body: RefreshSessionResType | null } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return ({
+            withError: false,
+            body: {},
         });
 
     }

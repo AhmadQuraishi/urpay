@@ -1,16 +1,16 @@
 // @flow
 
 import type {APIHeaderType} from '../util/types';
-import type {InitiateCardTopUpReqType} from './payments.types';
 import TransfersMapping from './transfers.mapping';
 import type {
     TransactionDetailsReqType,
     TransactionHistoryReqType,
     WalletToMerchantExecutionReqType,
-    WalletToMerchantValidationReqType, WalletToMobileExecutionReqType, WalletToMobileValidationReqType,
+    WalletToMerchantValidationReqType,
+    WalletToMobileExecutionReqType,
+    WalletToMobileValidationReqType,
     WalletToWalletValidationReqType,
 } from './transfers.types';
-import {Util} from '../util';
 import type {APIConstantsInterface} from './_constants.types';
 
 
@@ -19,7 +19,7 @@ class Transfers extends TransfersMapping {
     CallAPI: any;
     CONSTANTS: APIConstantsInterface;
 
-    constructor(validationFunction: any, callAPI: any, Constants): any {
+    constructor(validationFunction: any, callAPI: any, Constants: any): any {
         super(validationFunction);
         this.CallAPI = callAPI;
         this.CONSTANTS = Constants;

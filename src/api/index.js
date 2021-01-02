@@ -61,6 +61,13 @@ class API extends _APIErrorCodes {
     }
 
     /**
+     * clear header data. using when forgot device
+     */
+    clearHeaderData() {
+        this.headerData = {};
+    }
+
+    /**
      * used to extract values from the response header. so we can pass it back to the body
      * @param header
      * @returns {{}|{securityToken: *, otpToken: *, forceUpdate: *, sessionId: *, deviceToken: *}}
@@ -89,23 +96,25 @@ class API extends _APIErrorCodes {
 
         const URL = (() => {
             if (!apiURL.type) {
-                return {base: this.CONSTANTS.API_URLS.WALLET_CONSUMER_API, path: apiURL};
+                return {base: this.CONSTANTS.API_URLS.WALLET_CORE_API, path: apiURL};
             }
             switch (apiURL.type) {
                 case Constants.API_URL_TYPES.CONSUMER:
-                    return {base: this.CONSTANTS.API_URLS.WALLET_CONSUMER_API, path: apiURL.url};
+                    return {base: this.CONSTANTS.API_URLS.WALLET_CORE_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.OTP:
-                    return {base: this.CONSTANTS.API_URLS.WALLET_OTP_API, path: apiURL.url};
+                    return {base: this.CONSTANTS.API_URLS.WALLET_CORE_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.AUTH:
-                    return {base: this.CONSTANTS.API_URLS.WALLET_AUTH_API, path: apiURL.url};
+                    return {base: this.CONSTANTS.API_URLS.WALLET_CORE_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.WALLET:
-                    return {base: this.CONSTANTS.API_URLS.WALLET_WALLET_API, path: apiURL.url};
+                    return {base: this.CONSTANTS.API_URLS.WALLET_CORE_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.NOTIFICATIONS:
-                    return {base: this.CONSTANTS.API_URLS.WALLET_NOTIFICATIONS_API, path: apiURL.url};
+                    return {base: this.CONSTANTS.API_URLS.WALLET_CORE_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.TRANSFERS:
-                    return {base: this.CONSTANTS.API_URLS.WALLET_TRANSFERS_API, path: apiURL.url};
+                    return {base: this.CONSTANTS.API_URLS.WALLET_CORE_API, path: apiURL.url};
+                case Constants.API_URL_TYPES.TOP_UP:
+                    return {base: this.CONSTANTS.API_URLS.WALLET_TOPUP_API, path: apiURL.url};
                 default:
-                    return this.CONSTANTS.API_URLS.WALLET_CONSUMER_API;
+                    return this.CONSTANTS.API_URLS.WALLET_CORE_API;
             }
         })();
 
@@ -148,7 +157,7 @@ class API extends _APIErrorCodes {
                     return;
                 }
                 response.data.http_header = this.getValuesFromHeader(response.headers);
-                console.log('---- DATA ----\n',response.data);
+                console.log('---- DATA ----\n', response.data);
                 resolve(response.data);
             }, (e) => {
                 reject(this.getErrorCodeFromCatch(e));

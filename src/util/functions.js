@@ -5,6 +5,7 @@ import moment from 'moment';
 import Keychain from 'react-native-keychain';
 import CryptoJS from 'react-native-crypto-js';
 import {sha256} from 'react-native-sha256';
+import {RSA} from 'react-native-rsa-native';
 import Constants from './constants';
 import i18n from '../i18next/i18n';
 import {Util} from './index';
@@ -119,7 +120,7 @@ class Functions {
             });
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO, 'true');
             return Promise.resolve();
-        }catch (e){
+        } catch (e) {
             return Promise.reject();
         }
     }
@@ -172,13 +173,24 @@ class Functions {
     }
 
 
-    HashPassword = (password) => {
+    HashPassword:* = (password): * => {
         return new Promise((resolve, reject) => {
             sha256(password).then(hash => {
                 resolve(hash.toUpperCase());
             }).catch((e) => {
                 reject(e);
             });
+        });
+    };
+
+    RSAEncryption(text: string):* {
+        return new Promise(async (resolve, reject) => {
+            try {
+                const encryption = await RSA.encrypt(text, Constants.BE_DB_PUBLIC_KEY);
+                resolve(encryption);
+            } catch (e) {
+                reject(e);
+            }
         });
     };
 

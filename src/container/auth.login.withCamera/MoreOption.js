@@ -1,25 +1,23 @@
 // @flow
 import * as React from 'react';
-import {Modal, View, ScrollView, I18nManager} from 'react-native';
-import {useNavigation} from "@react-navigation/core";
-import RNRestart from 'react-native-restart';
-import {useDispatch} from "react-redux";
-import AsyncStorage from "@react-native-community/async-storage";
-import {Navigation_MoreNav} from "../../components/Navigation.moreNav";
-import {AppHeader} from "../../components/AppHeader";
-import {Navigation_MoreNav_Item} from "../../components/Navigation.moreNav/navItem";
-import {Util} from "../../util";
-import {ClearReducer} from "../../redux/redux.actions/clearRedcuers";
-import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
-import {useTranslation} from "react-i18next";
-import {initializeLang} from "../../i18next/i18n";
+import {Modal, ScrollView, View} from 'react-native';
+import {useNavigation} from '@react-navigation/core';
+import {useDispatch} from 'react-redux';
+import AsyncStorage from '@react-native-community/async-storage';
+import API from '../../api';
+import {AppHeader} from '../../components/AppHeader';
+import {Navigation_MoreNav_Item} from '../../components/Navigation.moreNav/navItem';
+import {Util} from '../../util';
+import {ClearReducer} from '../../redux/redux.actions/clearRedcuers';
+import {LOGIN_STATUS, SetLoginStatus} from '../../redux/redux.actions/setLoginStatus';
+import {useTranslation} from 'react-i18next';
 
 
 type Props = {
     show: boolean,
     close: ()=>void,
 };
-export const MoreOptions = (props: Props) => {
+export const MoreOptions = (props: Props): any => {
     const {t} = useTranslation();
     const dispatch = useDispatch();
     const navigation = useNavigation();
@@ -29,27 +27,28 @@ export const MoreOptions = (props: Props) => {
         await AsyncStorage.clear();
         await Util.Functions.ResetBio();
         dispatch(ClearReducer());
+        API.clearHeaderData();
         dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
         navigation.navigate('Registration');
-    }
+    };
 
     const changeLanguage = async (lang) => {
         Util.Functions.ChangeLanguage(lang);
-    }
+    };
 
     const options = React.useRef([
         {
             name: 'changeLanguage',
             label: t('general.changeLanguage'),
             icon: 'Language',
-            onPress: changeLanguage
+            onPress: changeLanguage,
         },
         {
             name: 'logout',
             label: t('loginWithCamera.forgetMe'),
             icon: 'Logout',
-            onPress: logout
-        }
+            onPress: logout,
+        },
     ]).current;
 
     return (
@@ -60,9 +59,9 @@ export const MoreOptions = (props: Props) => {
                     {
                         options.map((option, index) => {
                             return (
-                                <Navigation_MoreNav_Item key={index} name={index} index={index} onPress={option.onPress}
+                                <Navigation_MoreNav_Item key={index} name={index.toString()} index={index} onPress={option.onPress}
                                                          isFocused={false} iconName={option.icon} label={option.label}/>
-                            )
+                            );
                         })
                     }
                 </ScrollView>

@@ -27,7 +27,7 @@ class MoneyRequestMapping {
         this.validate = validateFun;
     }
 
-    async moneyGiftFundTransferReq(req: MoneyGiftFundTransferReqType): any {
+     moneyGiftFundTransferReq(req: MoneyGiftFundTransferReqType): any {
         return ({
             amount: {
                 currency: req.amount.currency,
@@ -41,7 +41,7 @@ class MoneyRequestMapping {
 
     }
 
-    async moneyGiftFundTransferRes(res: any): { body: MoneyGiftFundTransferResType } & APIResponseType {
+     moneyGiftFundTransferRes(res: any): { body: MoneyGiftFundTransferResType } & APIResponseType {
 
         const header = res.header;
         const body = res.body;
@@ -74,7 +74,7 @@ class MoneyRequestMapping {
 
     }
 
-    async moneyRequestUpdateReq(req: MoneyRequestUpdateReqType): any {
+     moneyRequestUpdateReq(req: MoneyRequestUpdateReqType): any {
         return ({
             moneyRequestId: req.moneyRequestId,
             moneyRequestUpdateDetails: {
@@ -87,7 +87,7 @@ class MoneyRequestMapping {
 
     }
 
-    async moneyRequestUpdateRes(res: any): { body: MoneyRequestUpdateResType } & APIResponseType {
+     moneyRequestUpdateRes(res: any): { body: MoneyRequestUpdateResType } & APIResponseType {
 
         const header = res.header;
         const body = res.body;
@@ -105,7 +105,7 @@ class MoneyRequestMapping {
 
     }
 
-    async moneyRequestListInquiryReq(req: MoneyRequestListInquiryReqType): any {
+     moneyRequestListInquiryReq(req: MoneyRequestListInquiryReqType): any {
         return ({
             onlyPending: req.onlyPending,
             requesterTerminalId: req?.requesterTerminalId,
@@ -116,7 +116,7 @@ class MoneyRequestMapping {
 
     }
 
-    async moneyRequestListInquiryRes(res): any {
+     moneyRequestListInquiryRes(res): any {
         const header = res.header;
         const body = res.body;
         const validate = this.validate(header);
@@ -169,7 +169,7 @@ class MoneyRequestMapping {
 
     }
 
-    async moneyRequestDetailsInquiryReq(req: MoneyRequestDetailsInquiryReqType): any {
+     moneyRequestDetailsInquiryReq(req: MoneyRequestDetailsInquiryReqType): any {
         return ({
             moneyRequestId: req.moneyRequestId,
 
@@ -178,7 +178,7 @@ class MoneyRequestMapping {
 
     }
 
-    async moneyRequestDetailsInquiryRes(res: any): { body: MoneyRequestDetailsInquiryResType } & APIResponseType {
+     moneyRequestDetailsInquiryRes(res: any): { body: MoneyRequestDetailsInquiryResType } & APIResponseType {
 
         const header = res.header;
         const body = res.body;
@@ -223,24 +223,23 @@ class MoneyRequestMapping {
 
     }
 
-    async moneyRequestValidateReq(req: MoneyRequestValidateReqType): any {
+    moneyRequestValidateReq(req: MoneyRequestValidateReqType): any {
         return ({
             amount: {
-                currency: req.amount.currency,
-                value: req.amount.value,
+                currency: 'SAR',
+                value: req.amount,
             },
             receiverMobileNumber: req.receiverMobileNumber,
             requesterMobileNumber: req.requesterMobileNumber,
             requesterTerminalId: req.requesterTerminalId,
             requesterWalletNumber: req.requesterWalletNumber,
             transactionRequestType: 'CONSUMER_MONEY_REQUEST',
-
         });
 
 
     }
 
-    async moneyRequestValidateRes(res: any): { body: MoneyRequestValidateResType } & APIResponseType {
+    moneyRequestValidateRes(res: any): { body: MoneyRequestValidateResType } & APIResponseType {
 
         const header = res.header;
         const body = res.body;
@@ -283,7 +282,7 @@ class MoneyRequestMapping {
     }
 
 
-    async moneyRequestCreateReq(req: MoneyRequestCreateReqType): any {
+     moneyRequestCreateReq(req: MoneyRequestCreateReqType): any {
         return ({
             requestId: req.requestId,
         });
@@ -291,7 +290,7 @@ class MoneyRequestMapping {
 
     }
 
-    async moneyRequestCreateRes(res: any): { body: MoneyRequestCreateResType } & APIResponseType {
+     moneyRequestCreateRes(res: any): { body: MoneyRequestCreateResType } & APIResponseType {
 
         const header = res.header;
         const body = res.body;

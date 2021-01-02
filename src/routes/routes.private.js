@@ -23,6 +23,7 @@ import {Requests_RequestList} from '../container/requests.requestsList';
 import {Notifications} from '../container/notifications';
 import {TransactionsList} from '../container/transactions.list';
 import {TransactionDetails} from '../container/transactions.details';
+import Registration_IDVerification from '../container/auth.registration.idVerification';
 
 
 const Tabs = createBottomTabNavigator();
@@ -42,6 +43,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'TopupSuccess'} component={Topup_Success}/>
             <StackNavigation.Screen name={'ProfileKYC'} component={Profile_KYC}/>
             <StackNavigation.Screen name={'Notification'} component={Notifications}/>
+            <StackNavigation.Screen name={'Verifications'} component={Registration_IDVerification}/>
         </StackNavigation.Navigator>
     );
 };
@@ -92,22 +94,22 @@ const PrivateRoutes = [
     {
         name: 'SendMoney',
         component: SendMoneyRoutes,
-        iconName: 'SendMoney2',
-        label: 'Send Money',
+        iconName: 'Cards',
+        label: 'Cards',
         visible: true,
     },
     {
         name: 'RequestMoney',
         component: RequestMoneyRoutes,
-        iconName: 'RequestMoney2',
-        label: 'Request Money',
+        iconName: 'PaymentsArrows',
+        label: 'Payments',
         visible: true,
     },
     {
         name: 'TransactionList',
         component: TransactionsListRoutes,
-        iconName: 'BillPayment2',
-        label: 'Transactions',
+        iconName: 'MarketPlace',
+        label: 'Marketplace',
         visible: true,
     },
 

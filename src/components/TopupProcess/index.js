@@ -1,20 +1,20 @@
 // @flow
 import * as React from 'react';
 import {Animated, Easing, View, I18nManager} from 'react-native';
-import {useDispatch, useSelector} from "react-redux";
-import {Util} from "../../util";
-import {AppStyles} from "../../App.style";
-import {SliderModal} from "../SliderModal";
-import {TopupProcess_ConfirmStep} from "./confirmStep";
-import {TopupProcess_SelectCard} from "./selectCard";
-import {Pages_AddCreditCard} from "../Pages.AddCreditCard";
-import type {CreditCardDetailsType} from "../../util/types";
-import {Loader} from "../Loader";
-import API from "../../api";
-import type {ReducerTypes} from "../../redux/redux.reducers";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import MicroSite from "../MicrositeWebView";
-import {useTranslation} from "react-i18next";
+import {useDispatch, useSelector} from 'react-redux';
+import {Util} from '../../util';
+import {AppStyles} from '../../App.style';
+import {SliderModal} from '../SliderModal';
+import {TopupProcess_ConfirmStep} from './confirmStep';
+import {TopupProcess_SelectCard} from './selectCard';
+import {Pages_AddCreditCard} from '../Pages.AddCreditCard';
+import type {CreditCardDetailsType} from '../../util/types';
+import {Loader} from '../Loader';
+import API from '../../api';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import MicroSite from '../MicrositeWebView';
+import {useTranslation} from 'react-i18next';
 
 type Props = {
     close: ()=>void,
@@ -64,14 +64,14 @@ export const TopupProcess = (props: Props) => {
         setTimeout(() => {
             setSubmitting(false);
         }, 200);
-    }
+    };
 
     const closeMicroSite = React.useCallback((isForcedClose: boolean, withError: boolean, paymentId) => {
         if (isForcedClose) {
             dispatch(SetToast(t('topUp.messages.2'), 'warning'));
         }
         setMicroSiteURL(null);
-    }, [])
+    }, []);
 
 
     /**
@@ -83,13 +83,19 @@ export const TopupProcess = (props: Props) => {
         const walletNumber = reduxState.UserDetails.wallets[0].id;
         setSubmitting(true);
         try {
+            const [cardNum, name, cvv] = await Promise.all([
+                Util.Functions.RSAEncryption(cardDetails.cardNumber),
+                Util.Functions.RSAEncryption(cardDetails.cardHolderName),
+                Util.Functions.RSAEncryption(cardDetails.cvv),
+            ]);
             var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
-                amt: props.amt,
-                cardHolderName: cardDetails.cardHolderName,
-                cardNum: cardDetails.cardNumber,
+                txnRequestType: Util.Constants.TRANSACTION_TYPES.CIN_CARD_VISA,
+                amt: parseFloat(props.amt),
+                cardHolderName: name,
+                cardNum: cardNum,
                 currency: 'SAR',
-                cvv2: cardDetails.cvv,
-                displayNumber: cardDetails.nickname,
+                cvv2: cvv,
+                displayNumber: cardDetails.cardNumber.substring(0,4),
                 type: Util.Constants.TOPUP_TYPES.CREDIT,
                 walletNum: walletNumber,
                 expiryDate: cardDetails.expiry,
@@ -99,7 +105,7 @@ export const TopupProcess = (props: Props) => {
 
             if (initiateResponse.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), 'danger'));
-                stopLoader()
+                stopLoader();
                 return Promise.reject();
             } else {
                 if (initiateResponse.body.require3DSecurity === false && initiateResponse.body.status === Util.Constants.PAYMENT_STATUSES.SUCCESS) {
@@ -116,11 +122,11 @@ export const TopupProcess = (props: Props) => {
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-            stopLoader()
+            stopLoader();
             return Promise.reject();
         }
 
-    }
+    };
 
     /**
      * this function will be used in case of 3D security, after coming back from micro site
@@ -131,22 +137,22 @@ export const TopupProcess = (props: Props) => {
         try {
             const confirmResponse = await API.API_Calls.Payments.confirmCardTopUp({
                 txnRefNum: initiateResponse.body.txnRefNum,
-                walletNum: walletNumber
-            })
+                walletNum: walletNumber,
+            });
             if (confirmResponse.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(confirmResponse.errorCode), 'danger'));
-                stopLoader()
+                stopLoader();
                 return;
             } else {
                 //redirect to the success page
-                stopLoader()
-                props.onSuccess()
+                stopLoader();
+                props.onSuccess();
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-            stopLoader()
+            stopLoader();
         }
-    }
+    };
 
 
     return (
@@ -158,14 +164,14 @@ export const TopupProcess = (props: Props) => {
                     flexDirection: 'row',
                     opacity: slideAnimation.interpolate({
                         inputRange: [1, 1.5, 2, 2.5, 3],
-                        outputRange: [1, 0.2, 1, 0.2, 1]
+                        outputRange: [1, 0.2, 1, 0.2, 1],
                     }),
                     transform: [{
                         translateX: slideAnimation.interpolate({
                             inputRange: [1, 2, 3],
-                            outputRange: [0, I18nManager.isRTL ? width : -width, I18nManager.isRTL ? width * 2 : -width * 2]
-                        })
-                    }]
+                            outputRange: [0, I18nManager.isRTL ? width : -width, I18nManager.isRTL ? width * 2 : -width * 2],
+                        }),
+                    }],
                 }}>
                 <View style={{width: width}}>
                     <TopupProcess_ConfirmStep onClose={onClose} addNewCardAction={updateSelectedPage.bind(this, 3)}
@@ -192,4 +198,4 @@ export const TopupProcess = (props: Props) => {
     );
 };
 
-TopupProcess.defaultProps = {}
+TopupProcess.defaultProps = {};

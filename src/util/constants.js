@@ -9,6 +9,15 @@ class Constants {
     constructor(): * {
     }
 
+    BE_DB_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA03BB/3FokXQPYDK1d6/T
+rvVR3UK11f3fuSdYJgU6gxI94UjdDNskPbkuQeudZgtwOYepqTyE2V1d47AHa63L
+nqifixPB8Ko3an5ipXtnC2AlJD9xUVZafI5rI1jtKnp1Mw+IGs6NHQ8fIHrvlGdQ
+XyBUmH8uup45yt4ruLadAUkWh1K4zQII4E2RFznmwhyVrEvC9z15535//h01wP66
+4oRZR9U+s1fnZfzbAmnUJEmv1Hx/F8SIovMQXYfSc6WKWjcP2HkBmbYo87C9ygvQ
+AYFhcnGWFY9a7AtMRROXC3eQe1hy3FcDPD/C2xSX7LJwYnOx6/uoMQWPGPNZrR6g
+VwIDAQAB
+-----END PUBLIC KEY-----`;
 
     PAYMENT_GW_PASS = 'I1cA#N89Y!cc#8q';
     PAYMENT_GW_KEY = '02736708588002736708588002736708';
@@ -29,7 +38,7 @@ class Constants {
     CREDIT_CARD_TYPES = {VISA: 'VISA', MASTER: 'MASTER', MADA: 'MADA'};
 
     //used in wallet to wallet transfer call
-    PAYMENT_TYPES = {
+    TRANSACTION_TYPES = {
         PAY: 'PAY_WALLET',
         PAY_WALLET: 'PAY_WALLET',
         PAY_STATIC_QR: 'PAY_STATIC_QR',
@@ -139,6 +148,7 @@ class Constants {
         BIO: 'bio',
         IS_FIRST_TIME_OPEN: 'isFirstTimeOpen',
         LANG: 'lang',
+        WALLET_ID: 'walletId',
     };
 
     APPLE_PAY_METHOD_DATA = [{
@@ -183,6 +193,7 @@ class Constants {
         QR: 'QR',
         WALLET_TO_WALLET: 'Wallet To Wallet',
         WALLET_TO_MERCHANT: 'Wallet To Merchant',
+
     };
 
 

@@ -26,6 +26,7 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                 //validate passcode if match the original passcode
                 if (passcode !== reduxState.LoginProcessStatues.passcode) {
                     reject();
+                    setSubmitting(false);
                     return;
                 }
 

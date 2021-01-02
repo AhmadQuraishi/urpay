@@ -1,6 +1,6 @@
 // @flow
-import type {APIResponseType, WalletTypes} from "../util/types";
-import type {LoginResType} from "./authentication.types";
+import type {APIResponseType, WalletTypes} from '../util/types';
+import type {LoginResType} from './authentication.types';
 
 export interface PaymentsInterface {
     initiateCardTopUp(req: InitiateCardTopUpReqType): Promise<{ body: InitiateCardTopUpResType } & APIResponseType>,
@@ -13,6 +13,7 @@ export interface PaymentsInterface {
 
 export type InitiateCardTopUpReqType = {
     walletNum: string,
+    txnRequestType: string,
     amt: number,
     currency: string,
     cardNetwork: string,

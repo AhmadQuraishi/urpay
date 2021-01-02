@@ -11,6 +11,7 @@ class Constants {
         WALLET_WALLET_API: 'http://34.246.12.93:14301/walletapp',
         WALLET_NOTIFICATIONS_API: 'http://34.246.12.93:14301/walletapp',
         WALLET_TRANSFERS_API: 'http://34.246.12.93:14301/walletapp',
+        WALLET_TOPUP_API:'http://34.246.12.93:14302/walletapppci'
     };
 
     NOTIFICATIONS_CLEAR_FUNCTIONS = {
@@ -26,6 +27,7 @@ class Constants {
         WALLET: 'wallet',
         NOTIFICATIONS: 'notifications',
         TRANSFERS: 'transfers',
+        TOP_UP:"top-up"
     };
     TRANSACTIONS_SIGNS = {
         DEBIT: 'debit',

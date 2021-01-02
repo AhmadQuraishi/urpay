@@ -107,7 +107,12 @@ class SharedProcess {
                 } else {
                     RootReducer.dispatch(SetUserDetails({
                         consumerName: {en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar},
+                        consumerFirstName: {
+                            en: consumerDetails.body.firstName.en,
+                            ar: consumerDetails.body.firstName.ar,
+                        },
                         showingNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.name.en : consumerDetails.body.name.ar,
+                        showingFirstNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.firstName.en : consumerDetails.body.firstName.ar,
                         showProfilePic: consumerDetails.body.showProfilePic,
                         allowPromotions: consumerDetails.body.allowPromotions,
                         allowQRCodePaymentBeforeLogin: consumerDetails.body.allowQRCodePaymentBeforeLogin,
@@ -129,8 +134,8 @@ class SharedProcess {
                     await this.SaveLoggedInUserInLocalStorage({
                         isLoggedIn: true,
                         userName: {
-                            ar: consumerDetails.body.name.ar,
-                            en: consumerDetails.body.name.en,
+                            ar: consumerDetails.body.firstName.ar,
+                            en: consumerDetails.body.firstName.en,
                         },
                         consumerId: response.body.consumerId,
                     });

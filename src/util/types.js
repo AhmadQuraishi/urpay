@@ -28,6 +28,8 @@ export interface FunctionsInterface {
 
     HashPassword(password: string): Promise<string>;
 
+    RSAEncryption(text: string): Promise<string>;
+
     GetHijriYearFromGregorian(gregorianDate: number | string): number;
 
     GetMothsList(): Array<{ label: string, value: number }>;

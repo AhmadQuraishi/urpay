@@ -27,7 +27,7 @@ class MoneyRequest extends MoneyRequestMapping {
         try {
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.moneyGiftFundTransferRes(response));
         } catch (e) {
@@ -44,7 +44,7 @@ class MoneyRequest extends MoneyRequestMapping {
         try {
             const response = await this.CallAPI('put', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.moneyRequestUpdateRes(response));
         } catch (e) {
@@ -61,7 +61,7 @@ class MoneyRequest extends MoneyRequestMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.moneyRequestListInquiryRes(response));
         } catch (e) {
@@ -78,7 +78,7 @@ class MoneyRequest extends MoneyRequestMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.moneyRequestDetailsInquiryRes(response));
         } catch (e) {
@@ -95,7 +95,7 @@ class MoneyRequest extends MoneyRequestMapping {
         try {
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.moneyRequestValidateRes(response));
         } catch (e) {
@@ -112,7 +112,7 @@ class MoneyRequest extends MoneyRequestMapping {
         try {
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.moneyRequestCreateRes(response));
         } catch (e) {

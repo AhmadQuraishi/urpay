@@ -83,16 +83,22 @@ export const TopupProcess = (props: Props) => {
         const walletNumber = reduxState.UserDetails.wallets[0].id;
         setSubmitting(true);
         try {
+            const [cardNum,name, cvv, exp] = await Promise.all([
+                Util.Functions.RSAEncryption(cardDetails.cardNumber),
+                Util.Functions.RSAEncryption(cardDetails.cardHolderName),
+                Util.Functions.RSAEncryption(cardDetails.cvv),
+                Util.Functions.RSAEncryption(cardDetails.expiry),
+            ])
             var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
                 amt: props.amt,
-                cardHolderName: cardDetails.cardHolderName,
-                cardNum: cardDetails.cardNumber,
+                cardHolderName: name,
+                cardNum: cardNum,
                 currency: 'SAR',
-                cvv2: cardDetails.cvv,
+                cvv2: cvv,
                 displayNumber: cardDetails.nickname,
                 type: Util.Constants.TOPUP_TYPES.CREDIT,
                 walletNum: walletNumber,
-                expiryDate: cardDetails.expiry,
+                expiryDate: exp,
                 cardNetwork: "VISA"
 
             });

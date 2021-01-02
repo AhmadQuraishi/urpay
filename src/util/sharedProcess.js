@@ -14,7 +14,7 @@ import {SetLoginProcessDataAction} from '../redux/redux.actions/loginProcessActi
 
 class SharedProcess {
 
-    async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string }): Promise<any> {
+    async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string, walletId: string }): Promise<any> {
         const requestList = [];
         console.log('data.isL', data, data.isLoggedIn);
         if (data.deviceToken) {
@@ -32,6 +32,10 @@ class SharedProcess {
         }
         if (data.consumerId) {
             requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID, data.consumerId));
+        }
+
+        if (data.walletId) {
+            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.WALLET_ID, data.walletId));
         }
 
 
@@ -138,6 +142,7 @@ class SharedProcess {
                             en: consumerDetails.body.firstName.en,
                         },
                         consumerId: response.body.consumerId,
+                        walletId: response.body.wallets[0].id,
                     });
 
                     //navigate to

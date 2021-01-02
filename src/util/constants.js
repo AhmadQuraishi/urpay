@@ -148,6 +148,7 @@ VwIDAQAB
         BIO: 'bio',
         IS_FIRST_TIME_OPEN: 'isFirstTimeOpen',
         LANG: 'lang',
+        WALLET_ID: 'walletId',
     };
 
     APPLE_PAY_METHOD_DATA = [{

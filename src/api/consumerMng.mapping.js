@@ -42,7 +42,7 @@ class ConsumerMngMapping {
                     kycDate: body.consumer.kycDate,
                     mobile: body.consumer.mobileNumber,
                     name: {ar: body.consumer.nameAr, en: body.consumer.nameEn},
-                    firstName: {ar: body.consumer.nameAr.split(' ')[0], en: body.consumer.nameEn.split(' ')[0]},
+                    firstName: {ar: body.consumer.nameAr?.split(' ')[0], en: body.consumer.nameEn?.split(' ')[0]},
                     profilePic: body.consumer.profilePicture,
                     showName: body.consumer.showName,
                     showProfilePic: body.consumer.showProfilePicture,

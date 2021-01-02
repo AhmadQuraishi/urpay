@@ -23,7 +23,7 @@ import {Profile_ChangeBiometricStatus_Passcode} from '../profile.changeBiometric
 
 const Profile = (props) => {
     const {navigation} = props;
-    const {t} = useTranslation();
+    const {t, i18n} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
     const [showQR, setShowQR] = React.useState(false);
@@ -134,6 +134,7 @@ const Profile = (props) => {
                 consumerId: reduxState.UserDetails.consumerId,
                 showProfilePicture: newSettings.showProfilePic,
                 showName: newSettings.allowShowName,
+                preferredLanguage: i18n.language.toUpperCase(),
                 allowPushNotifications: newSettings.allowNotifications,
                 allowQRPaymentBeforeLogin: newSettings.allowQRPaymentBeforeLogin,
             });

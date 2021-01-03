@@ -69,7 +69,9 @@ class Pages_ContactsList extends React.Component<Props, State> {
         //then we have to call URPay to check if the mobile has a wallet
         const checkMobileReg = new RegExp('^05[0-9]{8}$');
         if (checkMobileReg.test(value) === true && result.length === 0) {
-            this.searchOnURPay(value);
+            //add country code to mobile number
+            const mobileWidthCode = `${Util.Constants.COUNTRY_CODE}${value.substring(2)}`;
+            this.searchOnURPay(mobileWidthCode);
             this.setState({filteredContacts: result});
         } else {
             //We have to clear URPayUserDetails in not matching
@@ -85,7 +87,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
     searchOnURPay = async (mobile: string) => {
         try {
             this.setState({loadingURPayDetails: true});
-            const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: `+966${mobile.substring(1)}`});
+            const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: mobile});
             if (response.withError === true) {
                 const consumerDetails = {
                     mobile: mobile,

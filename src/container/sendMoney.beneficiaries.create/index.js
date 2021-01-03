@@ -7,6 +7,8 @@ import {Tabs} from '../../components/Tabs';
 import {LocalTransfer_URPay} from './local.urPay';
 import {AppStyles} from '../../App.style';
 import {LocalTransfer_OtherBanks} from './local.otherBanks';
+import {useDispatch} from 'react-redux';
+import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 
 type Props = {};
 export type Beneficiaries_SendMoney_Context_Type = {
@@ -16,6 +18,7 @@ export type Beneficiaries_SendMoney_Context_Type = {
 export const Beneficiaries_SendMoney_Context: Beneficiaries_SendMoney_Context_Type = React.createContext(null);
 export const Beneficiaries_SendMoney = (props: Props) => {
     const {t} = useTranslation();
+    const dispatch = useDispatch();
     const [selectedTransferType, setSelectedTransferType] = React.useState(0);
     const [selectedLocalTransferType, setSelectedLocalTransferType] = React.useState(0);
 
@@ -24,10 +27,18 @@ export const Beneficiaries_SendMoney = (props: Props) => {
     }, []);
 
     const changeSelectedTransferType = React.useCallback((itemIndex) => {
+        if (itemIndex === 1) {
+            dispatch(SetComingSoon(true));
+            return;
+        }
         setSelectedTransferType(itemIndex);
     }, []);
 
     const changeSelectedLocalTransferType = React.useCallback((itemIndex) => {
+        if (itemIndex === 1) {
+            dispatch(SetComingSoon(true));
+            return;
+        }
         setSelectedLocalTransferType(itemIndex);
     }, []);
 
@@ -36,7 +47,7 @@ export const Beneficiaries_SendMoney = (props: Props) => {
         <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
             <AppHeader leftIcon={{icon: 'Back', action: goBack}} headerText={t('beneficiaries.newTrans')}
                        style={{backgroundColor: AppStyles.body_bg_color_1}}>
-                <View style={{flex:1}}>
+                <View style={{flex: 1}}>
                     <Tabs type={1} activeTab={selectedTransferType} onPress={changeSelectedTransferType}
                           items={[t('beneficiaries.local'), t('beneficiaries.international')]}
                           color={AppStyles.base_color_10}/>

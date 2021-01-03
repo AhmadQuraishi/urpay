@@ -107,7 +107,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             if (props.transferType === 'toWallet') {
                 response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({walletNum: props.sendTo});
             } else {
-                response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: `+966${props.sendTo.substring(1)}`});
+                response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: props.sendTo});
             }
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -227,7 +227,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             try {
                 const response = await API.API_Calls.MoneyRequest.moneyRequestValidate({
                     amount: parseFloat(amount),
-                    receiverMobileNumber: `+966${props.sendTo.substring(1)}`,
+                    receiverMobileNumber: props.sendTo,
                     requesterMobileNumber: reduxState.UserDetails.mobile,
                     requesterWalletNumber: reduxState.UserDetails.wallets[0].id,
                 });
@@ -267,7 +267,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     currency: 'SAR',
                     paymentType: Util.Constants.TRANSACTION_TYPES.PAY_WALLET,
                     sourceWalletNum: reduxState.UserDetails.wallets[0].id,
-                    targetMobileNum: `${Util.Constants.COUNTRY_CODE}${props.sendTo.substring(2)}`,
+                    targetMobileNum: props.sendTo,
                 });
 
                 if (response.withError === true) {
@@ -378,7 +378,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         paymentPurposeCode: '001',
                         paymentType: Util.Constants.TRANSACTION_TYPES.PAY_WALLET,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
-                        targetMobileNum: `${Util.Constants.COUNTRY_CODE}${props.sendTo.substring(2)}`,
+                        targetMobileNum: props.sendTo,
                     });
                 }
                 if (response.withError === true) {

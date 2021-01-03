@@ -7,9 +7,12 @@ import Icon from '../../components/Icons';
 import Text from '../../components/Text';
 import {AppStyles} from '../../App.style';
 import Card from '../../components/Card';
+import {useDispatch} from 'react-redux';
+import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 
 type Props = {};
 export const Dashboard_MarketPlace = (props: Props): any => {
+    const dispatch = useDispatch();
     const list = [
         {
             label: 'Playstation Net',
@@ -33,7 +36,7 @@ export const Dashboard_MarketPlace = (props: Props): any => {
         },
     ];
     const seeAllAction = React.useCallback(() => {
-
+        dispatch(SetComingSoon(true));
     }, []);
 
     return (

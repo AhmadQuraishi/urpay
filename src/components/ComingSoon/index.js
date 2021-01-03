@@ -14,9 +14,7 @@ import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useDispatch, useSelector} from 'react-redux';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 
-type Props = {
-    onClose: ()=>void,
-};
+type Props = {};
 export const ComingSoon = (props: Props) => {
     const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);

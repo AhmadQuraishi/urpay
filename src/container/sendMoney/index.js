@@ -10,6 +10,12 @@ export const SendMoney = (props: Props) => {
     const [showEnterAmount, setShowEnterAmount] = React.useState(false);
     const selectedContactDetails = React.useRef({id: null, mobile: null});
 
+    React.useEffect(() => {
+        //todo clear input field
+        // props.navigation.addListener('blur',()=>{
+        // })
+    }, []);
+
     const onPageClose = React.useCallback(() => {
         props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
     }, []);

@@ -44,6 +44,8 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'ProfileKYC'} component={Profile_KYC}/>
             <StackNavigation.Screen name={'Notification'} component={Notifications}/>
             <StackNavigation.Screen name={'Verifications'} component={Registration_IDVerification}/>
+            <StackNavigation.Screen name={'SendMoney'} component={SendMoneyRoutes}/>
+            <StackNavigation.Screen name={'SendMoney_AddBeneficiary'} component={Beneficiaries_SendMoney}/>
         </StackNavigation.Navigator>
     );
 };

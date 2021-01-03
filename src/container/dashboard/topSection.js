@@ -7,19 +7,30 @@ import {AppStyles} from '../../App.style';
 import {ProfilePicture} from '../../components/ProfilePicture';
 import {Util} from '../../util';
 import type {ReducerTypes} from '../../redux/redux.reducers';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {useTranslation} from 'react-i18next';
 import {Cards_BalanceCards} from '../../components/Cards.BalanceCards';
 import Button from '../../components/Button';
 import Icon from '../../components/Icons';
+import {useNavigation} from '@react-navigation/core';
+import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 
 type Props = {};
-export const Dashboard_TopSection = (props: Props) => {
+export const Dashboard_TopSection = (props: Props): * => {
     const {i18n} = useTranslation();
+    const navigation = useNavigation();
+    const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
 
     const onTopSectionIconClicked = (action: string) => {
-
+        switch (action) {
+            case 'profile':
+                navigation.push('Profile');
+                break;
+            case 'notifications':
+                navigation.push('Notification');
+                break;
+        }
     };
 
     const getProfileName = () => {
@@ -27,13 +38,25 @@ export const Dashboard_TopSection = (props: Props) => {
         if (name) {
             return name;
         } else {
-            return reduxState.UserDetails.consumerName['en'];
+            return reduxState.UserDetails.consumerFirstName?.en;
         }
     };
 
     const addMoney = React.useCallback(() => {
-        console.log('ssss');
+        navigation.push('TopupList');
     }, []);
+
+    const tabsActions = (action: string) => {
+        switch (action) {
+            case 'withdraw':
+                dispatch(SetComingSoon(true));
+                break;
+            case 'transfers':
+                navigation.push('SendMoney');
+                break;
+        }
+    };
+
     return (
         <View>
             <Image source={require('../../assets/img/dashboardTopSectionBG.png')} resizeMode={'cover'}
@@ -62,10 +85,11 @@ export const Dashboard_TopSection = (props: Props) => {
                 </View>
                 {/*actions button section*/}
                 <ScrollView horizontal={true} style={{flexDirection: 'row', marginTop: 15, marginBottom: 15}}>
-                    <Button label={'Withdrawal'} style={style.topSectionButt} action={props.action}
+                    <Button label={'Withdrawal'} style={style.topSectionButt}
+                            action={tabsActions.bind(this, 'withdraw')}
                             type={'quaternary'}/>
-                    <Button label={'Transfers'} style={style.topSectionButt} action={props.action} type={'quaternary'}/>
-                    <Button label={'xxx'} style={style.topSectionButt} action={props.action} type={'quaternary'}/>
+                    <Button label={'Transfers'} style={style.topSectionButt}
+                            action={tabsActions.bind(this, 'transfers')} type={'quaternary'}/>
                 </ScrollView>
             </View>
             <TouchableOpacity

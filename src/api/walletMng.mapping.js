@@ -1,8 +1,8 @@
 // @flow
 
-import type {APIResponseType} from "./_types";
-import type {ExecuteApplePayResType} from "./payments.types";
-import type {GetTerminalDisplayResType, WalletManageResType} from "./walletMng.types";
+import type {APIResponseType} from './_types';
+import type {ExecuteApplePayResType} from './payments.types';
+import type {GetTerminalDisplayResType, GetTierDetailsReqType, WalletManageResType} from './walletMng.types';
 
 
 class WalletMngMapping {
@@ -22,8 +22,8 @@ class WalletMngMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return ({
@@ -42,14 +42,14 @@ class WalletMngMapping {
                 type: body.wallet.type,
                 valueDate: body.wallet.valueDate,
                 virtualIBAN: body.wallet.virtualIBAN,
-                walletNumber: body.wallet.walletNumber
-            }
-        })
+                walletNumber: body.wallet.walletNumber,
+            },
+        });
 
     }
 
     getTerminalDisplayReqMapping(req): any {
-        return ({})
+        return ({});
     }
 
     getTerminalDisplayResMapping(res: any): { body: GetTerminalDisplayResType } & APIResponseType {
@@ -62,8 +62,8 @@ class WalletMngMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null
-            })
+                body: null,
+            });
         }
 
         return ({
@@ -71,17 +71,56 @@ class WalletMngMapping {
             body: {
                 merchantName: {
                     en: body.merchantTerminal.merchantDisplayNameEn,
-                    ar: body.merchantTerminal.merchantDisplayNameEn
+                    ar: body.merchantTerminal.merchantDisplayNameEn,
                 },
                 logo: body.merchantTerminal.merchantLogo,
                 terminalName: {
                     en: body.merchantTerminal.terminalDisplayNameEn,
-                    ar: body.merchantTerminal.terminalDisplayNameAr
-                }
-            }
-        })
+                    ar: body.merchantTerminal.terminalDisplayNameAr,
+                },
+            },
+        });
     }
+
+    getTierDetailsReqMapping(req: GetTierDetailsReqType): * {
+        return ({});
+    };
+
+    getTierDetailsResMapping(res: *): * {
+        const body = res.body;
+        const headers = res.header;
+
+        const validate = this.validate(headers);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return ({
+            withError: false,
+            body: {
+                id: body.tier.id,
+                code: body.tier.code,
+                description: {en: body.tier.descriptionEn, ar: body.tier.descriptionAr},
+                allowedTransactionGroups: body.tier.allowedTransactionGroups.map(group => ({
+                    incomingMonthlyLimit: group.incomingMonthlyLimit,
+                    outgoingMonthlyLimit: group.outgoingMonthlyLimit,
+                    transactionGroupCode: group.transactionGroupCode,
+                })),
+                allowedTransactionRequestTypes: body.tier.allowedTransactionRequestTypes.map(type => ({
+                    maxTransactionAmountLimit: type.maxTransactionAmountLimit,
+                    minTransactionAmountLimit: type.minTransactionAmountLimit,
+                    transactionRequestTypeCode: type.transactionRequestTypeCode,
+                    transactionRequestTypeId: type.transactionRequestTypeId,
+                })),
+            },
+        });
+    };
 
 }
 
-export default WalletMngMapping
+export default WalletMngMapping;

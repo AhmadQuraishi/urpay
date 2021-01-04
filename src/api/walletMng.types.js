@@ -1,11 +1,13 @@
 // @flow
 
-import type {APIResponseType} from "../util/types";
+import type {APIResponseType} from '../util/types';
 
 export interface WalletManageInterface {
     getWalletDts(req: WalletManageReqType): Promise<{ body: WalletManageResType } & APIResponseType>,
 
     getTerminalDisplay(req: GetTerminalDisplayReqType): Promise<{ body: GetTerminalDisplayResType } & APIResponseType>,
+
+    getTierDetails(req: GetTierDetailsReqType): Promise<{ body: GetTierDetailsResType } & APIResponseType>
 
 }
 
@@ -40,4 +42,24 @@ export type GetTerminalDisplayResType = {
     merchantName: { en: string, ar: string },
     logo: string,
     terminalName: { en: string, ar: string }
+}
+
+export type GetTierDetailsReqType = {
+    tierId: string
+}
+export type GetTierDetailsResType = {
+    id: string,
+    code: string,
+    description: { en: string, ar: string },
+    allowedTransactionGroups: {
+        incomingMonthlyLimit: number,
+        outgoingMonthlyLimit: number,
+        transactionGroupCode: number
+    }[],
+    allowedTransactionRequestTypes: {
+        maxTransactionAmountLimit: number,
+        minTransactionAmountLimit: number,
+        transactionRequestTypeCode: string,
+        transactionRequestTypeId: number
+    }[]
 }

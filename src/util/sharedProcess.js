@@ -95,9 +95,10 @@ class SharedProcess {
             }
 
             try {
-                const [consumerDetails, walletDetails] = await Promise.all([
+                const [consumerDetails, walletDetails, tierDetails] = await Promise.all([
                     API.API_Calls.ConsumerMng.getConsumerDetails({consumerId: response.body.consumerId}),
                     API.API_Calls.WalletManage.getWalletDts({walletId: response.body.wallets[0].id}),
+                    API.API_Calls.WalletManage.getTierDetails({tierId: response.body.wallets[0].tier}),
                 ]);
 
                 if (consumerDetails.withError === true) {
@@ -128,6 +129,7 @@ class SharedProcess {
                         showName: consumerDetails.body.showName,
                         availableBalance: walletDetails.body.availableBalance,
                         virtualIBAN: walletDetails.body.virtualIBAN,
+                        tierDetails: tierDetails.body,
                     }));
 
                     //store security key , device token & set IsDeviceLoggedIn as true in async storage
@@ -200,6 +202,23 @@ class SharedProcess {
                     RootReducer.dispatch(SetUserDetails({
                         availableBalance: response.body.availableBalance,
                         status: response.body.status,
+                    }));
+                }
+            } catch (e) {
+                reject(e);
+            }
+        });
+    }
+
+    async GetTierDetails(tierId: string) {
+        return new Promise(async (resolve, reject) => {
+            try {
+                const response = await API.API_Calls.WalletManage.getTierDetails({tierId: tierId});
+                if (response.withError === true) {
+                    reject(response);
+                } else {
+                    RootReducer.dispatch(SetUserDetails({
+                        tierDetails: response.body,
                     }));
                 }
             } catch (e) {

@@ -1,17 +1,17 @@
 //@flow
-import React, {useEffect, useRef} from 'react'
+import React, {useEffect, useRef} from 'react';
 import {TextInput, View, Platform, KeyboardAvoidingView, Keyboard, TouchableWithoutFeedback} from 'react-native';
-import {style} from './style'
-import Text from '../Text'
-import {AppHeader} from '../AppHeader'
-import Button from '../Button'
-import {Util} from "../../util";
-import {Amount} from "../Amount";
-import FormBody from "../FormBody";
-import {ProgressBar} from "../ProgressBar";
-import {useTranslation} from "react-i18next";
-import {enter} from "react-native/Libraries/Utilities/ReactNativeTestTools";
-import Switcher from "../Switcher";
+import {style} from './style';
+import Text from '../Text';
+import {AppHeader} from '../AppHeader';
+import Button from '../Button';
+import {Util} from '../../util';
+import {Amount} from '../Amount';
+import FormBody from '../FormBody';
+import {ProgressBar} from '../ProgressBar';
+import {useTranslation} from 'react-i18next';
+import {enter} from 'react-native/Libraries/Utilities/ReactNativeTestTools';
+import Switcher from '../Switcher';
 
 type Props = {
     headerTitle: string,
@@ -22,16 +22,16 @@ type Props = {
     remaining: string,
     closeIcon: string,
     closeAction: ()=>void,
-    showIncludeFeesToggle:boolean,
-    action: (enteredAmt: string, formatedAmt: string, includeFees?:boolean | null) => void,
+    showIncludeFeesToggle: boolean,
+    action: (enteredAmt: string, formatedAmt: string, includeFees?: boolean | null) => void,
 };
 
 const Pages_EnterAmt = (props: Props) => {
     const {t} = useTranslation();
-    const textRef = useRef(null)
+    const textRef = useRef(null);
     const [amount, setAmount] = React.useState('00.00');
     const [inputFieldVal, setInputFieldVal] = React.useState();
-    const [includeFeesFlag, setIncludeFeesFlag]= React.useState(null);
+    const [includeFeesFlag, setIncludeFeesFlag] = React.useState(null);
     const amountToSend = React.useRef(0);
 
     const changingAmount = (value) => {
@@ -63,34 +63,36 @@ const Pages_EnterAmt = (props: Props) => {
     const calculateLimitProgress = (amt: string) => {
         let enteredAmt;
         if (amt) {
-            enteredAmt = amt.replace(",", "");
+            enteredAmt = amt.replace(',', '');
         } else {
-            enteredAmt = amount.replace(",", "");
+            enteredAmt = amount.replace(',', '');
         }
         enteredAmt = parseFloat(enteredAmt);
         const remaining = parseFloat(props.remaining);
         const max = props.max;
-        const percentage = ((enteredAmt + remaining) / max) * 100
+        const percentage = ((enteredAmt + remaining) / max) * 100;
 
         return ({
             percentage: percentage > 100 ? 100 : percentage,
-            reachMax: percentage > 100
-        })
-    }
+            reachMax: percentage > 100,
+        });
+    };
 
     /**
      * called when we change the switch
      * @type {function(*=): void}
      */
-    const onFeesChange = React.useCallback((value)=>{
-        setIncludeFeesFlag(value)
-    },[]);
+    const onFeesChange = React.useCallback((value) => {
+        setIncludeFeesFlag(value);
+    }, []);
 
     const onSubmit = React.useCallback(() => {
-        textRef.current.blur()
-        props.action(amountToSend.current, amount, includeFeesFlag)
+        textRef.current.blur();
+        props.action(amountToSend.current, amount, includeFeesFlag);
     }, [textRef, amount]);
 
+
+    console.log('-----', props.balance);
     return (
         <View style={style.container}>
             <AppHeader headerText={props.headerTitle} leftIcon={{icon: props.closeIcon, action: props.closeAction}}/>
@@ -100,16 +102,16 @@ const Pages_EnterAmt = (props: Props) => {
                 autoFocus={true}
                 ref={textRef}
                 blurOnSubmit={false}
-                keyboardType={Platform.OS == "android" ? "numeric" : "number-pad"}
+                keyboardType={Platform.OS == 'android' ? 'numeric' : 'number-pad'}
                 onChangeText={changingAmount}
             />
 
             <View style={style.moneyContainer}>
-                <Text size={6} weight={'regular'} style={{textAlign: "center"}}>
+                <Text size={6} weight={'regular'} style={{textAlign: 'center'}}>
                     {t('topUp.enterAmt')}
                 </Text>
                 <TouchableWithoutFeedback onPress={() => textRef.current.focus()}>
-                    <View style={{flexDirection: "row", justifyContent: "center", marginTop: 10}}>
+                    <View style={{flexDirection: 'row', justifyContent: 'center', marginTop: 10}}>
                         <Amount amount={amount} currency={'SAR'} amountStyle={{fontSize: Util.Functions.FontSize(15)}}/>
                     </View>
                 </TouchableWithoutFeedback>
@@ -137,7 +139,7 @@ const Pages_EnterAmt = (props: Props) => {
                                 {t('topUp.currentBalance')}
                             </Text>
 
-                            <Amount amount={Util.Functions.MoneyFormat(props.balacne)}
+                            <Amount amount={Util.Functions.MoneyFormat(parseFloat(props.balance))}
                                     amountStyle={{fontSize: Util.Functions.FontSize(4)}}
                                     currencyStyle={{fontSize: Util.Functions.FontSize(0)}} currency={'SAR'}/>
                         </View>
@@ -155,7 +157,7 @@ const Pages_EnterAmt = (props: Props) => {
                 }
                 <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={{flex: 1}}>
                     <View>
-                        <Button style={{marginTop: 20, width: "95%", alignSelf: "center"}} label={'submit'}
+                        <Button style={{marginTop: 20, width: '95%', alignSelf: 'center'}} label={'submit'}
                                 action={onSubmit}/>
                     </View>
                 </KeyboardAvoidingView>
@@ -167,8 +169,8 @@ const Pages_EnterAmt = (props: Props) => {
 
 Pages_EnterAmt.defaultProps = {
     headerTitle: 'Top UP',
-    currency: "SAR",
+    currency: 'SAR',
     showAccountInfo: true,
     closeIcon: 'Back',
-}
+};
 export default Pages_EnterAmt;

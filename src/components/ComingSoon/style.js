@@ -4,6 +4,7 @@ import {AppStyles} from '../../App.style';
 const style = StyleSheet.create({
     closeIcon: {
         position: 'absolute',
+        padding:5,
         zIndex: 5,
         top: AppStyles.page_padding + 5,
         right: AppStyles.page_padding + 5,

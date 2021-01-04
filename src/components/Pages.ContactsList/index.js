@@ -102,7 +102,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
                 this.setState({URPayUserDetails: consumerDetails, loadingURPayDetails: false});
             }
         } catch (e) {
-            this.props.SetToast(API.getErrorMessage(e.errorCode, e), 'danger');
+            // this.props.SetToast(API.getErrorMessage(e.errorCode, e), 'danger');
             this.setState({loadingURPayDetails: false});
         }
     };

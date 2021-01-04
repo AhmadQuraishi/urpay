@@ -271,7 +271,6 @@ class Authentication extends AuthenticationMapping {
         }
     }
 
-
 }
 
 export default Authentication;

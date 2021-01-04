@@ -15,6 +15,7 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
     const closeModal = React.useCallback(() => {
         setShowMoreMenu(false);
     }, [showMoreMenu]);
+
     const onPress = React.useCallback((index) => {
         const isFocused = state.index === index;
         const route = state.routes[index];
@@ -31,6 +32,7 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
             }
         }
     }, [state, navigation, descriptors]);
+
     return (
         <View style={[style.mainContainer, style.shadow, {height: hasNotch() ? 90 : 70}]}>
             {
@@ -49,7 +51,7 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                     backgroundColor: AppStyles.primary_color_2,
-                                    borderRadius: 45/2,
+                                    borderRadius: 45 / 2,
                                     marginTop: -10,
                                 }}>
                                     <Icon name={iconName}
@@ -58,7 +60,7 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
                                 </View>
                                 <Text size={2} weight={isFocused ? 'regular' : 'light'}
                                       style={[{
-                                          marginTop:5,
+                                          marginTop: 5,
                                           color: isFocused ? AppStyles.primary_color_2 : AppStyles.base_color_4,
                                           textAlign: 'center',
                                       }]}>
@@ -75,7 +77,7 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
                                       width={iconName === 'More' ? 24 : 30} height={30}/>
                                 <Text size={2} weight={isFocused ? 'regular' : 'light'}
                                       style={[{
-                                          marginTop:10,
+                                          marginTop: 10,
                                           color: isFocused ? AppStyles.primary_color_2 : AppStyles.base_color_4,
                                           textAlign: 'center',
                                       }]}>

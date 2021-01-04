@@ -94,7 +94,7 @@ export class Pages_IDVerification extends React.Component<Props, State> {
         return (
             <View style={{flex: 1}}>
                 <AppHeader headerText={'ID Verifications'} leftIcon={typeof this.props.close === 'function' ? {
-                    icon: 'back',
+                    icon: 'Back',
                     action: this.props.close
                 } : undefined}/>
                 <View style={style.subHeaderContainer}>

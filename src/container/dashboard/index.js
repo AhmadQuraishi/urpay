@@ -9,6 +9,7 @@ import {Dashboard_MarketPlace} from './marketPlace';
 import {Promotions} from '../../components/Promotions';
 import {Dashboard_Promotions} from './promotions';
 import {Dashboard_TransactionsList} from './transactionList';
+import {Dashboard_Tier} from './tier';
 
 type Props = {};
 export const Dashboard = (props: Props): any => {
@@ -20,6 +21,7 @@ export const Dashboard = (props: Props): any => {
             <ScrollView horizontal={false} pagingEnabled={false} bounces={false}
                         showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom: 140}}>
                 <Dashboard_TopSection/>
+                <Dashboard_Tier/>
                 <Dashboard_QuickTransfers/>
                 <Dashboard_MarketPlace/>
                 {/*<Dashboard_Promotions/>*/}

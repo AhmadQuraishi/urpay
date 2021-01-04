@@ -58,7 +58,7 @@ export const Dashboard_TopSection = (props: Props): * => {
     };
 
     return (
-        <View>
+        <View style={{marginBottom:30}}>
             <Image source={require('../../assets/img/dashboardTopSectionBG.png')} resizeMode={'cover'}
                    style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%'}}/>
             {/*icons section*/}

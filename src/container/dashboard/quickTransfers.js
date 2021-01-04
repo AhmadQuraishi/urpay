@@ -25,7 +25,7 @@ export const Dashboard_QuickTransfers = (props: Props) => {
         dispatch(SetComingSoon(true));
     };
     return (
-        <View style={{marginTop: 35}}>
+        <View style={{marginBottom:10}}>
             <Dashboard_Headers title={'Quick Transfers'} seeAllAction={seeAllAction}/>
             <QuickTransfers style={{paddingLeft: AppStyles.page_padding}} addAction={addNewAction}
                             data={[{id: '1', name: 'Ali Bashiti', action: onClick}, {

@@ -24,6 +24,7 @@ import {Notifications} from '../container/notifications';
 import {TransactionsList} from '../container/transactions.list';
 import {TransactionDetails} from '../container/transactions.details';
 import Registration_IDVerification from '../container/auth.registration.idVerification';
+import {Registration_AbsherVerification_OTP} from '../container/auth.registration.absherVerification.otp';
 
 
 const Tabs = createBottomTabNavigator();
@@ -47,6 +48,8 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'SendMoney'} component={SendMoneyRoutes}/>
             <StackNavigation.Screen name={'SendMoney_AddBeneficiary'} component={Beneficiaries_SendMoney}/>
             <StackNavigation.Screen name={'VerificationsList'} component={Registration_IDVerification}/>
+            <StackNavigation.Screen name={'Registration_AbsherVerification_OTP'}
+                                    component={Registration_AbsherVerification_OTP}/>
         </StackNavigation.Navigator>
     );
 };

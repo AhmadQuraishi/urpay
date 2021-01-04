@@ -41,16 +41,18 @@ export const SliderModal_Expandable = (props: Props) => {
             if (nativeEvent.translationY < 0) {
                 if (nativeEvent.translationY < -openingThreshold) {
                     setIsSlideEnabled(false);
-                    Animated.spring(_yTranslateAnimation, {
+                    Animated.timing(_yTranslateAnimation, {
                         toValue: -compHeight + props.showingHeight,
+                        duration:200,
                         useNativeDriver: true,
                     }).start(() => {
                         _yTranslateAnimation.extractOffset();
                         setIsSlideEnabled(true);
                     });
                 } else {
-                    Animated.spring(_yTranslateAnimation, {
+                    Animated.timing(_yTranslateAnimation, {
                         toValue: 0,
+                        duration:200,
                         useNativeDriver: true,
                     }).start();
                 }
@@ -58,8 +60,9 @@ export const SliderModal_Expandable = (props: Props) => {
                 //drag to down (close)
                 _yTranslateAnimation.flattenOffset();
                 setIsSlideEnabled(false);
-                Animated.spring(_yTranslateAnimation, {
+                Animated.timing(_yTranslateAnimation, {
                     toValue: 0,
+                    duration:200,
                     useNativeDriver: true,
                 }).start(() => {
                     setIsSlideEnabled(true);
@@ -76,7 +79,6 @@ export const SliderModal_Expandable = (props: Props) => {
         setCompHeight(nativeEvent.layout.height);
     };
 
-    console.log(_yTranslateAnimation.__getValue());
     return (
         <>
             {

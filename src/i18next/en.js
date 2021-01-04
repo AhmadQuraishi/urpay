@@ -38,7 +38,7 @@ export const en = {
         marketPlace: 'Market Place',
         cards: 'Cards',
         governmentPayment: 'Government Payment',
-        seeAll:'See All'
+        seeAll: 'See All',
     },
     KYC: {
         KYC: 'KYC',
@@ -175,6 +175,8 @@ export const en = {
             11: 'Verify your account using Absher to get full privilege',
             12: 'Please enter your date of birth',
             13: 'Your are verified successfully using Yakeen',
+            14: 'You are verified successfully',
+            15: 'Please verify your ID using one of below options'
         },
     },
     beneficiaries: {

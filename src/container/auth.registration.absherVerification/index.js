@@ -39,7 +39,7 @@ export const Registration_AbsherVerification = (props: Props) => {
                     absherOTPEcho: response.body.otpEcho,
                     absherOTPRef: response.body.otpReference
                 }));
-                navigation.push('Registration_AbsherVerification_OTP');
+                navigation.push('Registration_AbsherVerification_OTP',{onClose:props.close});
                 props.close();
             }
         } catch (e) {

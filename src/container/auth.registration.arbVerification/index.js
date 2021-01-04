@@ -37,9 +37,7 @@ export const Registration_ARBVerification = (props: Props) => {
                 props.close();
                 return;
             } else {
-                //store values in redux state
-                props.close();
-                props.navigation.navigate('Auth_EnableBio');
+                props.close(true);
             }
         } catch (e) {
             props.close();

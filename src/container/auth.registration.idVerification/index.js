@@ -1,14 +1,16 @@
 // @flow
 import * as React from 'react';
-import {bindActionCreators} from "redux";
-import {connect} from "react-redux";
-import type {OptionCardProps} from "../../components/Cards.OptionCard";
-import {Pages_IDVerification} from "../../components/Pages.IdVerificationOptions";
-import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
-import {withTranslation} from "react-i18next";
-import {Registration_AbsherVerification} from "../auth.registration.absherVerification";
-import Registration_YakeenVerification from "../auth.registration.yakeenVerification";
-import {Registration_ARBVerification} from "../auth.registration.arbVerification";
+import {bindActionCreators} from 'redux';
+import {connect} from 'react-redux';
+import type {OptionCardProps} from '../../components/Cards.OptionCard';
+import {Pages_IDVerification} from '../../components/Pages.IdVerificationOptions';
+import {LOGIN_STATUS, SetLoginStatus} from '../../redux/redux.actions/setLoginStatus';
+import {withTranslation} from 'react-i18next';
+import {Registration_AbsherVerification} from '../auth.registration.absherVerification';
+import Registration_YakeenVerification from '../auth.registration.yakeenVerification';
+import {Registration_ARBVerification} from '../auth.registration.arbVerification';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {SetToast} from '../../redux/redux.actions/setToast';
 
 
 type Props = {
@@ -27,50 +29,50 @@ class Registration_IDVerification extends React.Component<Props, State> {
         {
             primaryAction: {
                 label: this.props.t('authentication.verifyNow'),
-                action: this.verify.bind(this, 'arb')
+                action: this.verify.bind(this, 'arb'),
             },
             secondaryAction: {
                 label: this.props.t('authentication.no'),
-                action: this.notRajhiCustomer.bind(this, 'arb')
+                action: this.notRajhiCustomer.bind(this, 'arb'),
             },
             header: {text: this.props.t('authentication.messages.6')},
             subHeader: {text: this.props.t('authentication.messages.7')},
-            subTitle: {text: `${this.props.t('authentication.option')} 1`}
+            subTitle: {text: `${this.props.t('authentication.option')} 1`},
         },
         {
             primaryAction: {
                 label: this.props.t('authentication.verifyNow'),
-                action: this.verify.bind(this, 'absher')
+                action: this.verify.bind(this, 'absher'),
             },
             secondaryAction: {
                 label: this.props.t('authentication.no'),
-                action: this.notRajhiCustomer.bind(this, 'absher')
+                action: this.notRajhiCustomer.bind(this, 'absher'),
             },
             header: {text: this.props.t('authentication.messages.8')},
             subHeader: {text: this.props.t('authentication.messages.9')},
-            subTitle: {text: `${this.props.t('authentication.option')} 2`}
+            subTitle: {text: `${this.props.t('authentication.option')} 2`},
         },
         {
             primaryAction: {
                 label: this.props.t('authentication.verifyNow'),
-                action: this.verify.bind(this, 'yakeen')
+                action: this.verify.bind(this, 'yakeen'),
             },
             secondaryAction: {
                 label: this.props.t('authentication.no'),
-                action: this.notRajhiCustomer.bind(this, 'yakeen')
+                action: this.notRajhiCustomer.bind(this, 'yakeen'),
             },
             header: {text: this.props.t('authentication.messages.10')},
             subHeader: {text: this.props.t('authentication.messages.11')},
-            subTitle: {text: `${this.props.t('authentication.option')} 3`}
-        }
-    ]
+            subTitle: {text: `${this.props.t('authentication.option')} 3`},
+        },
+    ];
 
     constructor(props) {
         super(props);
         this.state = {
             activeOptionIndex: null,
-            verificationType: null
-        }
+            verificationType: null,
+        };
     }
 
     verify(type: 'arb' | 'absher' | 'yakeen') {
@@ -87,16 +89,41 @@ class Registration_IDVerification extends React.Component<Props, State> {
         }
     }
 
-    closeVerification(type: 'arb' | 'absher' | 'yakeen') {
+    closeVerification(type: 'arb' | 'absher' | 'yakeen', navigate: boolean) {
+        const {t} = this.props;
         switch (type) {
             case 'arb':
                 this.setState({verificationType: null});
+                if (navigate === true) {
+                    if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
+                        this.props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
+                    } else {
+                        this.props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
+                    }
+                    this.props.SetToast(t('authentication.messages.14'), 'success');
+                }
                 break;
             case 'absher':
                 this.setState({verificationType: null});
+                if (navigate === true) {
+                    if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
+                        this.props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
+                    } else {
+                        this.props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
+                    }
+                    this.props.SetToast(t('authentication.messages.14'), 'success');
+                }
                 break;
             case 'yakeen':
                 this.setState({verificationType: null});
+                if (navigate === true) {
+                    if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
+                        this.props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
+                    } else {
+                        this.props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
+                    }
+                    this.props.SetToast(t('authentication.messages.14'), 'success');
+                }
                 break;
         }
     }
@@ -106,11 +133,20 @@ class Registration_IDVerification extends React.Component<Props, State> {
     }
 
 
+    close = () => {
+        if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
+            return this.props.navigation.goBack;
+        } else {
+            return undefined;
+        }
+    };
+
     render() {
+        const {t} = this.props;
         return (
             <>
-                <Pages_IDVerification changeOptionMode={'any'}
-                                      pageHeaderText={'Please verify your ID using one of below options'}
+                <Pages_IDVerification changeOptionMode={'any'} close={this.close()}
+                                      pageHeaderText={t('authentication.messages.15')}
                                       options={this.setupCard}/>
                 {
                     this.state.verificationType === 'absher' &&
@@ -127,12 +163,17 @@ class Registration_IDVerification extends React.Component<Props, State> {
                                                   navigation={this.props.navigation}/>
                 }
             </>
-        )
+        );
     }
 };
 
-const mapActionToProps = (dispatch) => {
-    return bindActionCreators({SetLoginStatus: SetLoginStatus}, dispatch);
-}
 
-export default connect(null, mapActionToProps)(withTranslation()(Registration_IDVerification))
+const mapStateToProps = ({LoginStatus}: ReducerTypes) => {
+    return ({LoginStatus});
+};
+
+const mapActionToProps = (dispatch) => {
+    return bindActionCreators({SetLoginStatus: SetLoginStatus, SetToast}, dispatch);
+};
+
+export default connect(mapStateToProps, mapActionToProps)(withTranslation()(Registration_IDVerification));

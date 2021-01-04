@@ -56,6 +56,22 @@ export type UserDetailsType = {
     status?: string,
     profilePic?: string,
     virtualIBAN?: string,
+    tierDetails: {
+        id: string,
+        code: string,
+        description: { en: string, ar: string },
+        allowedTransactionGroups: {
+            incomingMonthlyLimit: number,
+            outgoingMonthlyLimit: number,
+            transactionGroupCode: number
+        }[],
+        allowedTransactionRequestTypes: {
+            maxTransactionAmountLimit: number,
+            minTransactionAmountLimit: number,
+            transactionRequestTypeCode: string,
+            transactionRequestTypeId: number
+        }[]
+    }
 
 }
 

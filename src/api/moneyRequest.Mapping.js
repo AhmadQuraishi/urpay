@@ -1,3 +1,5 @@
+// @flow
+
 import type {APIResponseStructureType, APIResponseType} from '../util/types';
 import moment from 'moment';
 import _ from 'lodash';

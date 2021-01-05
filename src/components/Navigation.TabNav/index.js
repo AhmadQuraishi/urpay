@@ -8,8 +8,11 @@ import {hasNotch} from 'react-native-device-info';
 import Text from '../Text';
 import {Navigation_MoreNav} from '../Navigation.moreNav';
 import {Navigation_PaymentsModal} from '../Navigation.PaymentsModal';
+import {useDispatch} from 'react-redux';
+import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 
 const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
+    const dispatch = useDispatch();
     const [showMoreMenu, setShowMoreMenu] = React.useState(false);
     const [showPaymentModal, setShowPaymentModal] = React.useState(false);
 
@@ -18,13 +21,19 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
         setShowMoreMenu(false);
     }, [showMoreMenu]);
 
-    const closePaymentModal = React.useCallback(()=>{
+    const closePaymentModal = React.useCallback(() => {
         setShowPaymentModal(false);
-    },[]);
+    }, []);
 
     const onPress = React.useCallback((index) => {
         const isFocused = state.index === index;
         const route = state.routes[index];
+
+        if (index === 1 || index === 3) {
+            dispatch(SetComingSoon(true));
+            return;
+        }
+
 
         if (route.name === 'MoreNav') {
             setShowMoreMenu(true);
@@ -100,7 +109,8 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
                 <Navigation_MoreNav state={state} navigation={navigation} descriptors={descriptors} close={closeModal}/>
             </Modal>
             <Modal visible={showPaymentModal} animationType={'fade'} transparent={true}>
-                <Navigation_PaymentsModal close={closePaymentModal}/>
+                <Navigation_PaymentsModal state={state} navigation={navigation} descriptors={descriptors}
+                                          close={closePaymentModal}/>
             </Modal>
         </View>
     );

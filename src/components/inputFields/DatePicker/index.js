@@ -54,11 +54,13 @@ export const DatePicker = (props: Props) => {
 
     const closeDatePicker = React.useCallback(() => {
         //todo validate dates. implement max and min validation
-        if (props.form) {
-            props.form.setFieldValue(props.field.name, moment(date));
-            props.form.setFieldTouched(props.field.name, true);
-        } else {
-            props.onChange(moment(date));
+        if (date) {
+            if (props.form) {
+                props.form.setFieldValue(props.field.name, moment(date));
+                props.form.setFieldTouched(props.field.name, true);
+            } else {
+                props.onChange(moment(date));
+            }
         }
         setShow(false);
     }, [date]);
@@ -102,7 +104,7 @@ export const DatePicker = (props: Props) => {
                             alignItems: 'center',
                         }, props.inputFieldStyle]}>
                             {
-                                date === null && !props.field?.value && !props.value?
+                                date === null && !props.field?.value && !props.value ?
                                     <Text
                                         style={[SharedStyles.selectInputField, {color: AppStyles.base_color_7}, props.inputFieldFontStyle]}>
                                         {props.placeholder}

@@ -47,7 +47,7 @@ export const Navigation_PaymentsModal = (props: Props) => {
 
     return (
         <BlurContainer type={'light'} blurAmount={5} style={{height: '100%', width: '100%'}}>
-            <SliderModal ref={modalRef} onClose={props.close} isModal={false} showClose={false} bgColor={'#fff'}
+            <SliderModal ref={modalRef} closeOnClickOutside={true} onClose={props.close} isModal={false} showClose={false} bgColor={'#fff'}
                          heightSizes={[430]}
                          selectedHeightIndex={1}>
                 <View style={style.menuContainer}>

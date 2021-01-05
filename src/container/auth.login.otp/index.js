@@ -41,7 +41,6 @@ export const Login_OTP = (props: Props): any => {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 } else {
                     //set OTP in reducer
-                    console.log('VALIDATE:', response.body.otpToken);
                     API.setHeaderData({otpToken: response.body.otpToken});
                     dispatch(SetLoginProcessDataAction({otp: OTP}));
                     props.navigation.navigate('Login_Passcode');
@@ -56,15 +55,32 @@ export const Login_OTP = (props: Props): any => {
         });
     }, []);
 
-    const goBack = React.useCallback(() => {
+    const resendAction = async () => {
+        try {
+            const response = await API.API_Calls.Authentication.resendOTP({
+                otpRef: reduxState.LoginProcessStatues.otpRef,
+                mobileNumber: reduxState.LoginProcessStatues.mobile,
+                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+            } else {
+                dispatch(SetToast(t('authentication.messages.16'), 'success'));
+            }
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+        }
+    };
+
+    const goBack = () => {
         props.navigation.goBack();
-    }, []);
+    };
 
     return (
         <View style={{flex: 1}}>
             <OTP navigation={props.navigation} title={t('authentication.verificationCode')}
                  message={t('authentication.messages.3')} close={goBack} onSubmit={onSubmit}
-                 route={props.route}/>
+                 route={props.route} resendAction={resendAction}/>
             <Loader visible={submitting}/>
         </View>
     );

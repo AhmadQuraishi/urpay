@@ -9,6 +9,7 @@ import Button from '../Button';
 import {ActionSheet} from '../ActionSheet';
 import {Amount} from '../Amount';
 import {Util} from '../../util';
+import {CircleIconView} from '../CircleIconView';
 
 type Props = {
     id: string | number,
@@ -23,30 +24,10 @@ type Props = {
 export const ListView_FlatListItemTransactional = (props: Props) => {
     return (
         <View style={style.item}>
-            <View style={style.item_image}>
-                {
-                    props.iconType === 'img' ?
-                        <Image source={{uri: props.leftIcon}} style={{width: '100%', height: '100%'}}/>
-                        :
-                        <View style={{
-                            width: '100%',
-                            height: '100%',
-                            backgroundColor: props.iconSettings.bg,
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                        }}>
-                            <Icon name={props.leftIcon} fill={props.iconSettings.iconColor} width={30}
-                                  height={30}
-                                  style={{position: props.iconType === 'text' ? 'absolute' : 'absolute'}}/>
-                            {
-                                props.iconType === 'text' &&
-                                <Text size={8} weight={'bold'} style={{color: props.iconSettings.iconColor}}>
-                                    {Util.Functions.GetCharsFromString(props.firstRow.leftValue)}
-                                </Text>
-                            }
-                        </View>
-                }
-            </View>
+            <CircleIconView type={props.iconType} icon={{name: props.leftIcon, color: props.iconSettings.iconColor}}
+                            size={40}
+                            label={props.firstRow.leftValue}
+                            bg={props.iconSettings.bg}/>
             <TouchableOpacity style={style.item_name} onPress={props.onPress?.bind(this, props.id)}>
                 <View style={style.rowStyle}>
                     <Text size={5} numberOfLines={1} weight={'bold'} style={{color: AppStyles.base_color_1}}>

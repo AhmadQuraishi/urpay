@@ -8,6 +8,7 @@ import {AppStyles} from '../../App.style';
 import Button from '../Button';
 import {ActionSheet} from '../ActionSheet';
 import {Util} from '../../util';
+import {CircleIconView} from '../CircleIconView';
 
 type Props = {
     id: string | number,
@@ -24,30 +25,10 @@ export const ListView_FlatListItemWithMoreMenu = (props: Props) => {
     return (
         <View style={style.mainContainer}>
             <View style={style.item}>
-                <View style={style.item_image}>
-                    {
-                        props.iconType === 'img' ?
-                            <Image source={{uri: props.leftIcon}} style={{width: '100%', height: '100%'}}/>
-                            :
-                            <View style={{
-                                width: '100%',
-                                height: '100%',
-                                backgroundColor: props.iconSettings.bg,
-                                alignItems: 'center',
-                                justifyContent: 'center',
-                            }}>
-                                <Icon name={props.leftIcon} fill={props.iconSettings.iconColor} width={30}
-                                      height={30}
-                                      style={{position: props.iconType === 'text' ? 'absolute' : 'relative'}}/>
-                                {
-                                    props.iconType === 'text' &&
-                                    <Text size={8} weight={'bold'} style={{color: AppStyles.base_color_10}}>
-                                        {Util.Functions.GetCharsFromString(props.title)}
-                                    </Text>
-                                }
-                            </View>
-                    }
-                </View>
+                <CircleIconView type={props.iconType} icon={{name: props.leftIcon, color: props.iconSettings.iconColor}}
+                                size={40}
+                                label={props.title}
+                                bg={props.iconSettings.bg}/>
                 <TouchableOpacity style={[style.item_name]} onPress={props.onPress?.bind(this, props.id)}>
                     <Text size={5} numberOfLines={1} weight={'regular'}
                           style={{color: AppStyles.base_color_1, marginBottom: 5}}>

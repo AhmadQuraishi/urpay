@@ -176,7 +176,8 @@ export const en = {
             12: 'Please enter your date of birth',
             13: 'Your are verified successfully using Yakeen',
             14: 'You are verified successfully',
-            15: 'Please verify your ID using one of below options'
+            15: 'Please verify your ID using one of below options',
+            16: 'OTP has been sent successfully',
         },
     },
     beneficiaries: {

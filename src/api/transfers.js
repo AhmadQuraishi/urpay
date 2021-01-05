@@ -141,7 +141,6 @@ class Transfers extends TransfersMapping {
         } catch (e) {
             return Promise.reject(e);
         }
-
     }
 
     async transactionDetails(req: TransactionDetailsReqType): any {
@@ -158,7 +157,6 @@ class Transfers extends TransfersMapping {
         } catch (e) {
             return Promise.reject(e);
         }
-
     }
 
 

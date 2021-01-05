@@ -301,34 +301,39 @@ class TransfersMapping {
             });
         }
 
-        const list = body.transactions.map(item => ({
-            amount: {
-                currency: item.amount.currency,
-                value: item.amount.value,
-            },
-            billNumber: item.billNumber,
-            billerId: item.billerId,
-            cardSuffix: item.cardSuffix,
-            counterpartIBAN: item.counterpartIBAN,
-            counterpartMobileNumber: item.counterpartMobileNumber,
-            counterpartPartyNameAr: item.counterpartPartyNameAr,
-            counterpartPartyNameEn: item.counterpartPartyNameEn,
-            feeAmount: {
-                currency: item.feeAmount.currency,
-                value: item.feeAmount.value,
-            },
-            parentTransactionReferenceNumber: item.parentTransactionReferenceNumber,
-            transactionDateAndTime: moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss'),
-            timeFormat: moment().diff(moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss'), 'days') > 0 ? moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss').format('HH:mm A') : moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss').fromNow(),
-            transactionReferenceId: item.transactionReferenceId,
-            transactionRequestType: item.transactionRequestType,
-            transactionType: item.transactionType,
-            vatAmount: {
-                currency: item.vatAmount.currency,
-                value: item.vatAmount.value,
-            },
+        var list;
+        if (validate === 'E430063') {
+            list = [];
+        } else {
+            list = body.transactions.map(item => ({
+                amount: {
+                    currency: item.amount.currency,
+                    value: item.amount.value,
+                },
+                billNumber: item.billNumber,
+                billerId: item.billerId,
+                cardSuffix: item.cardSuffix,
+                counterpartIBAN: item.counterpartIBAN,
+                counterpartMobileNumber: item.counterpartMobileNumber,
+                counterpartPartyNameAr: item.counterpartPartyNameAr,
+                counterpartPartyNameEn: item.counterpartPartyNameEn,
+                feeAmount: {
+                    currency: item.feeAmount.currency,
+                    value: item.feeAmount.value,
+                },
+                parentTransactionReferenceNumber: item.parentTransactionReferenceNumber,
+                transactionDateAndTime: moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss'),
+                timeFormat: moment().diff(moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss'), 'days') > 0 ? moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss').format('HH:mm A') : moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss').fromNow(),
+                transactionReferenceId: item.transactionReferenceId,
+                transactionRequestType: item.transactionRequestType,
+                transactionType: item.transactionType,
+                vatAmount: {
+                    currency: item.vatAmount.currency,
+                    value: item.vatAmount.value,
+                },
 
-        }));
+            }));
+        }
 
         //group list by date only
         const groupedList = (_.groupBy(list, function (o) {

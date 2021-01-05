@@ -95,11 +95,11 @@ export const TopupProcess = (props: Props) => {
                 cardNum: cardNum,
                 currency: 'SAR',
                 cvv2: cvv,
-                displayNumber: cardDetails.cardNumber.substring(0,4),
+                displayNumber: cardDetails.cardNumber.substring(0, 4),
                 type: Util.Constants.TOPUP_TYPES.CREDIT,
                 walletNum: walletNumber,
                 expiryDate: cardDetails.expiry,
-                cardNetwork: "VISA"
+                cardNetwork: 'VISA',
 
             });
 
@@ -116,7 +116,9 @@ export const TopupProcess = (props: Props) => {
                 } else if (initiateResponse.body.require3DSecurity === true) {
                     setSubmitting(false);
                     //return reject just to return the slider to original place
-                    setMicroSiteURL(initiateResponse.body.callBack3DSecurityURL);
+                    let microSiteURL = initiateResponse.body.callBack3DSecurityURL;
+                    microSiteURL = microSiteURL.replace(/amp;/g,"");
+                    setMicroSiteURL(microSiteURL);
                     return Promise.reject();
                 }
             }
@@ -158,6 +160,7 @@ export const TopupProcess = (props: Props) => {
     return (
         <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10} isModal={true}
                      heightSizes={[450, height * 0.85]} selectedHeightIndex={selectedHeightIndex}>
+            {/*this will animate let and right. The SliderModal will handle the animation top and downs */}
             <Animated.View
                 style={{
                     flex: 1,

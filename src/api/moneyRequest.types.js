@@ -3,17 +3,17 @@
 import type {APIResponseType} from '../util/types';
 
 export interface MoneyRequestInterface {
-    moneyGiftFundTransfer(req: MoneyGiftFundTransferReqType): Promise<{ body: MoneyGiftFundTransferResType } & APIResponseType>,
+    moneyGiftFundTransfer(req: MoneyGiftFundTransferReqType): Promise<{ body: MoneyGiftFundTransferResType } & APIResponseType>;
 
-    moneyRequestUpdate(req: MoneyRequestUpdateReqType): Promise<{ body: MoneyRequestUpdateResType } & APIResponseType>,
+    moneyRequestUpdate(req: MoneyRequestUpdateReqType): Promise<{ body: MoneyRequestUpdateResType } & APIResponseType>;
 
-    moneyRequestListInquiry(req: MoneyRequestListInquiryReqType): Promise<{ body: MoneyRequestListInquiryResType } & APIResponseType>,
+    moneyRequestListInquiry(req: MoneyRequestListInquiryReqType): Promise<{ body: MoneyRequestListInquiryResType } & APIResponseType>;
 
-    moneyRequestDetailsInquiry(req: MoneyRequestDetailsInquiryReqType): Promise<{ body: MoneyRequestDetailsInquiryResType } & APIResponseType>,
+    moneyRequestDetailsInquiry(req: MoneyRequestDetailsInquiryReqType): Promise<{ body: MoneyRequestDetailsInquiryResType } & APIResponseType>;
 
-    moneyRequestValidate(req: MoneyRequestValidateReqType): Promise<{ body: MoneyRequestValidateResType } & APIResponseType>,
+    moneyRequestValidate(req: MoneyRequestValidateReqType): Promise<{ body: MoneyRequestValidateResType } & APIResponseType>;
 
-    moneyRequestCreate(req: MoneyRequestCreateReqType): Promise<{ body: MoneyRequestCreateResType } & APIResponseType>,
+    moneyRequestCreate(req: MoneyRequestCreateReqType): Promise<{ body: MoneyRequestCreateResType } & APIResponseType>;
 
 }
 
@@ -75,7 +75,7 @@ export type MoneyRequestListInquiryResType = {
     moneyRequests: Array<{
         title: string,
         data: {
-            id:string,
+            id: string,
             amount: {
                 currency: string,
                 value: number

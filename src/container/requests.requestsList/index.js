@@ -65,7 +65,11 @@ export const Requests_RequestList = (props: Props) => {
                 setData(newData);
             }
         } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            if(e.errorCode === 'E430075'){
+                setData([]);
+            }else {
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            }
         }
     };
 

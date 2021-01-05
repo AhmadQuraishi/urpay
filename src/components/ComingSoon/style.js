@@ -12,7 +12,7 @@ const style = StyleSheet.create({
     bodyContainer: {
         flex: 1,
         alignItems: 'center',
-        justifyContent: 'center',
+        justifyContent: 'flex-start',
         padding: AppStyles.page_padding + 30,
     },
     titleText: {
@@ -25,6 +25,13 @@ const style = StyleSheet.create({
         color: AppStyles.base_color_10,
         textAlign: 'center',
     },
+    animationView:{
+        position: 'absolute',
+        width: 350,
+        height: 300,
+        right: -10,
+        bottom: -30
+    }
 });
 
 export default style;

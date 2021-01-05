@@ -7,14 +7,20 @@ import Icon from '../Icons';
 import {hasNotch} from 'react-native-device-info';
 import Text from '../Text';
 import {Navigation_MoreNav} from '../Navigation.moreNav';
+import {Navigation_PaymentsModal} from '../Navigation.PaymentsModal';
 
 const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
     const [showMoreMenu, setShowMoreMenu] = React.useState(false);
+    const [showPaymentModal, setShowPaymentModal] = React.useState(false);
 
 
     const closeModal = React.useCallback(() => {
         setShowMoreMenu(false);
     }, [showMoreMenu]);
+
+    const closePaymentModal = React.useCallback(()=>{
+        setShowPaymentModal(false);
+    },[]);
 
     const onPress = React.useCallback((index) => {
         const isFocused = state.index === index;
@@ -22,6 +28,8 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
 
         if (route.name === 'MoreNav') {
             setShowMoreMenu(true);
+        } else if (index === 2) {
+            setShowPaymentModal(true);
         } else {
             const event = navigation.emit({
                 type: 'tabPress',
@@ -90,6 +98,9 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
             }
             <Modal visible={showMoreMenu} animationType={'slide'}>
                 <Navigation_MoreNav state={state} navigation={navigation} descriptors={descriptors} close={closeModal}/>
+            </Modal>
+            <Modal visible={showPaymentModal} animationType={'fade'} transparent={true}>
+                <Navigation_PaymentsModal close={closePaymentModal}/>
             </Modal>
         </View>
     );

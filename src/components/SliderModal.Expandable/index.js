@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Animated, View} from 'react-native';
+import {Animated, View, TouchableWithoutFeedback, TouchableOpacity} from 'react-native';
 import style from './style';
 import {BlurContainer} from '../BlurContainer';
 import {PanGestureHandler, State} from 'react-native-gesture-handler';
@@ -43,7 +43,7 @@ export const SliderModal_Expandable = (props: Props) => {
                     setIsSlideEnabled(false);
                     Animated.timing(_yTranslateAnimation, {
                         toValue: -compHeight + props.showingHeight,
-                        duration:200,
+                        duration: 200,
                         useNativeDriver: true,
                     }).start(() => {
                         _yTranslateAnimation.extractOffset();
@@ -52,7 +52,7 @@ export const SliderModal_Expandable = (props: Props) => {
                 } else {
                     Animated.timing(_yTranslateAnimation, {
                         toValue: 0,
-                        duration:200,
+                        duration: 200,
                         useNativeDriver: true,
                     }).start();
                 }
@@ -62,7 +62,7 @@ export const SliderModal_Expandable = (props: Props) => {
                 setIsSlideEnabled(false);
                 Animated.timing(_yTranslateAnimation, {
                     toValue: 0,
-                    duration:200,
+                    duration: 200,
                     useNativeDriver: true,
                 }).start(() => {
                     setIsSlideEnabled(true);
@@ -79,37 +79,45 @@ export const SliderModal_Expandable = (props: Props) => {
         setCompHeight(nativeEvent.layout.height);
     };
 
+
+    const close = () => {
+        _yTranslateAnimation.flattenOffset();
+        setIsSlideEnabled(false);
+        Animated.timing(_yTranslateAnimation, {
+            toValue: 0,
+            duration: 200,
+            useNativeDriver: true,
+        }).start(() => {
+            setIsSlideEnabled(true);
+        });
+    };
+
+
     return (
         <>
             {
                 //check if the user is trying top open the modal and show blur effect
                 compHeight > 0 &&
-                <Animated.View style={{
-                    position: 'absolute',
-                    backgroundColor: 'transparent',
-                    top: 0,
-                    left: 0,
-                    width: '100%',
-                    height: '100%',
-                    transform: [{
-                        translateY: _yTranslateAnimation.interpolate({
-                            inputRange: [-2, 0],
-                            outputRange: [0, 500],
+                <TouchableWithoutFeedback onPress={close} style={{width: '100%', height: '100%'}}>
+                    <Animated.View style={[style.overlayContainer, {
+                        transform: [{
+                            translateY: _yTranslateAnimation.interpolate({
+                                inputRange: [-2, 0],
+                                outputRange: [0, 500],
+                                extrapolate: 'clamp',
+                            }),
+                        }],
+                        opacity: _yTranslateAnimation.interpolate({
+                            inputRange: [-compHeight + props.showingHeight, 0],
+                            outputRange: [1, 0],
                             extrapolate: 'clamp',
                         }),
-                    }],
-                    opacity: _yTranslateAnimation.interpolate({
-                        inputRange: [-compHeight + props.showingHeight, 0],
-                        outputRange: [1, 0],
-                        extrapolate: 'clamp',
-                    }),
-                }}>
-                    <BlurContainer style={{
-                        width: '100%',
-                        height: '100%',
-                    }} blurAmount={10}
-                                   type={'light'}/>
-                </Animated.View>
+                    }]}>
+                        <BlurContainer style={{width: '100%', height: '100%'}} blurAmount={5} type={'light'}>
+                            <View style={{width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.6)'}}/>
+                        </BlurContainer>
+                    </Animated.View>
+                </TouchableWithoutFeedback>
             }
             <PanGestureHandler onGestureEvent={isSlideEnabled === false ? undefined : onMove()}
                                onHandlerStateChange={onStateChange}>
@@ -124,10 +132,8 @@ export const SliderModal_Expandable = (props: Props) => {
                         }),
                     }],
                 }]}>
-                    <BlurContainer blurAmount={typeof props.blurBG === 'number' ? props.blurBG : 0}>
-                        <View style={style.topSliderBorder}/>
-                        {props.children}
-                    </BlurContainer>
+                    <View style={style.topSliderBorder}/>
+                    {props.children}
                 </Animated.View>
             </PanGestureHandler>
         </>

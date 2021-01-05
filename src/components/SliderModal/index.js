@@ -6,6 +6,7 @@ import {Util} from '../../util';
 import Text from '../Text';
 import {AppStyles} from '../../App.style';
 import Icon from '../Icons';
+import {BlurContainer} from '../BlurContainer';
 
 type Props = {
     onClose: ()=>void,
@@ -98,18 +99,22 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
     if (props.isModal === true) {
         return (
             <Modal visible={true} statusBarTranslucent={true} transparent={true} style={{flex: 1}}>
-                {
-                    renderContent()
-                }
+                <BlurContainer type={'light'} blurAmount={5} style={{width:'100%',height:'100%'}}>
+                    {
+                        renderContent()
+                    }
+                </BlurContainer>
             </Modal>
         );
     } else {
         return (
-            <View style={style.mainContainerNoModule}>
-                {
-                    renderContent()
-                }
-            </View>
+            <BlurContainer type={'light'} blurAmount={5} style={{height: '100%', width: '100%'}}>
+                <View style={style.mainContainerNoModule}>
+                    {
+                        renderContent()
+                    }
+                </View>
+            </BlurContainer>
         );
     }
 

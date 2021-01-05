@@ -35,7 +35,7 @@ const style = StyleSheet.create({
         backgroundColor: '#000',
         width: '100%',
         height: '100%',
-        position: 'absolute'
+        position: 'absolute',
     },
     headerContainer: {
         flexDirection: 'row',

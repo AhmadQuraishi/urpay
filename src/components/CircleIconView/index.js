@@ -44,14 +44,15 @@ export const CircleIconView = (props: Props): any => {
                         :
                         <>
                             {
-                                props.icon?.name &&
-                                <Icon name={props.icon.name} fill={props.icon.color} width={getIconSize()}
-                                      height={getIconSize()}
-                                      style={{position: props.type === 'text' ? 'absolute' : 'relative'}}/>
+                                props.icon?.name ?
+                                    <Icon name={props.icon.name} fill={props.icon.color} width={getIconSize()}
+                                          height={getIconSize()}
+                                          style={{position: props.type === 'text' ? 'absolute' : 'relative'}}/>
+                                    : null
                             }
                             {
                                 props.type === 'text' &&
-                                <Text size={props.size * 0.2} weight={'bold'} style={{color: AppStyles.base_color_10}}>
+                                <Text size={props.size * 0.2} weight={'bold'} style={{color: props.icon?.color}}>
                                     {Util.Functions.GetCharsFromString(props.label || '---')}
                                 </Text>
                             }

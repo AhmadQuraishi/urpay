@@ -1,6 +1,14 @@
 //@flow
 import React, {useEffect, useRef} from 'react';
-import {TextInput, View, Platform, KeyboardAvoidingView, Keyboard, TouchableWithoutFeedback} from 'react-native';
+import {
+    TextInput,
+    View,
+    Platform,
+    KeyboardAvoidingView,
+    Keyboard,
+    TouchableWithoutFeedback,
+    ScrollView,
+} from 'react-native';
 import {style} from './style';
 import Text from '../Text';
 import {AppHeader} from '../AppHeader';
@@ -12,6 +20,7 @@ import {ProgressBar} from '../ProgressBar';
 import {useTranslation} from 'react-i18next';
 import {enter} from 'react-native/Libraries/Utilities/ReactNativeTestTools';
 import Switcher from '../Switcher';
+import {SelectInput} from '../inputFields/SelectInput';
 
 type Props = {
     headerTitle: string,
@@ -23,6 +32,7 @@ type Props = {
     closeIcon: string,
     closeAction: ()=>void,
     showIncludeFeesToggle: boolean,
+    showPurposeOfTransfer: boolean,
     action: (enteredAmt: string, formatedAmt: string, includeFees?: boolean | null) => void,
 };
 
@@ -86,6 +96,10 @@ const Pages_EnterAmt = (props: Props) => {
         setIncludeFeesFlag(value);
     }, []);
 
+    const onPurposeChange = (type: '', value) => {
+        console.log('Type: ', type, value);
+    };
+
     const onSubmit = React.useCallback(() => {
         textRef.current.blur();
         props.action(amountToSend.current, amount, includeFeesFlag);
@@ -121,7 +135,7 @@ const Pages_EnterAmt = (props: Props) => {
                 <ProgressBar startColor={'red'} endColor={'blue'} percentage={`${calculateLimitProgress().percentage}%`}
                              style={{borderRadius: 0}}/>
             }
-            <View style={style.infoContainer}>
+            <ScrollView contentContainerStyle={style.infoContainer}>
                 {
                     props.showAccountInfo &&
                     <View>
@@ -155,13 +169,20 @@ const Pages_EnterAmt = (props: Props) => {
                         }
                     </View>
                 }
+                {/*{*/}
+                {/*    <SelectInput onCancel={() => {*/}
+                {/*    }} label={'Purpose Of Transfer'} onValueChange={onPurposeChange.bind(this, 'One')}*/}
+                {/*                 options={[*/}
+                {/*                     {label: 'AB', value: 'ab'}, {label: 'DD', value: 'cc'},*/}
+                {/*                 ]}/>*/}
+                {/*}*/}
                 <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={{flex: 1}}>
                     <View>
                         <Button style={{marginTop: 20, width: '95%', alignSelf: 'center'}} label={'submit'}
                                 action={onSubmit}/>
                     </View>
                 </KeyboardAvoidingView>
-            </View>
+            </ScrollView>
 
         </View>
     );

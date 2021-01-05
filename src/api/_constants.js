@@ -39,7 +39,7 @@ class Constants {
         REJECT: 'REJECT',
     };
     REQUEST_MONEY_LIST_USER_ROLE = {
-        RECEIVER: 'RECEIVE',
+        RECEIVER: 'RECEIVER',
         REQUESTER: 'REQUESTER',
     };
     REQUEST_MONEY_LIST_STATUSES = {

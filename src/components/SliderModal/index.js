@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Animated, Easing, Modal, TouchableOpacity, View} from 'react-native';
+import {Animated, Easing, Modal, TouchableOpacity, View, TouchableWithoutFeedback} from 'react-native';
 import style from './style';
 import {Util} from '../../util';
 import Text from '../Text';
@@ -11,6 +11,7 @@ type Props = {
     onClose: ()=>void,
     isModal: boolean,
     showClose?: boolean,
+    closeOnClickOutside: boolean,
     closeIconColor: string,
     title?: string,
     bgColor: string,
@@ -54,14 +55,16 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
 
     const renderContent = () => (
         <>
-            <Animated.View style={[style.overlay, {
-                opacity: animationVar.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [0, 0.6],
-                    extrapolate: 'clamp',
+            <TouchableWithoutFeedback onPress={props.closeOnClickOutside === true ? onClose : undefined}>
+                <Animated.View style={[style.overlay, {
+                    opacity: animationVar.interpolate({
+                        inputRange: [0, 1],
+                        outputRange: [0, 0.6],
+                        extrapolate: 'clamp',
 
-                }),
-            }]}/>
+                    }),
+                }]}/>
+            </TouchableWithoutFeedback>
             <Animated.View style={[style.mainContainer, {
                 width: width,
                 height: animationVar.interpolate({

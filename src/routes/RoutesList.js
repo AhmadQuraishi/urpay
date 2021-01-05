@@ -1,0 +1,22 @@
+// @flow
+
+
+export const PrivateRoutes = {
+    DASHBOARD: {
+        DASHBOARD: 'dashboard',
+        PROFILE: 'Profile',
+        TOP_UP_LIST: 'TopupList',
+        TOP_UP_ENTER_AMOUNT: 'TopupEnterAmount',
+        TOP_CARD_MANAGEMENT: 'TopupCardManage',
+        TOP_UP_SUCCESS: 'TopupSuccess',
+        PROFILE_KYC: 'ProfileKYC',
+        NOTIFICATIONS: 'Notification',
+        SEND_MONEY: 'SendMoney',
+        SEND_MONEY_ADD_BENEFICIARY: 'SendMoney_AddBeneficiary',
+        VERIFICATIONS_LIST: 'VerificationsList',
+        ABSHER_VERIFICATION_OTP: 'Registration_AbsherVerification_OTP',
+        REQUEST_MONEY: 'RequestMoney',
+
+    },
+};
+export const PublicRoutes = {};

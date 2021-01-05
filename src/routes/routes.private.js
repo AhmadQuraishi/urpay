@@ -5,7 +5,6 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createDrawerNavigator} from '@react-navigation/drawer';
 import {DrawerContent} from '../components/Navigation.DrawerNav/drawerContent';
 import TabNavigationContent from '../components/Navigation.TabNav';
-import {IsRajhiCustomer} from '../container/upgrade.isRajhiCustomer';
 
 import Profile from '../container/profile';
 import {TopupList} from '../container/topup.list';
@@ -36,7 +35,6 @@ const DashboardRoutes = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'dashboard'} component={Dashboard}/>
-            <StackNavigation.Screen name={'IsRajhiCustomer'} component={IsRajhiCustomer}/>
             <StackNavigation.Screen name={'Profile'} component={Profile}/>
             <StackNavigation.Screen name={'TopupList'} component={TopupList}/>
             <StackNavigation.Screen name={'TopupEnterAmount'} component={Topup_EnterAmount_V2}/>
@@ -44,7 +42,6 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'TopupSuccess'} component={Topup_Success}/>
             <StackNavigation.Screen name={'ProfileKYC'} component={Profile_KYC}/>
             <StackNavigation.Screen name={'Notification'} component={Notifications}/>
-            <StackNavigation.Screen name={'Verifications'} component={Registration_IDVerification}/>
             <StackNavigation.Screen name={'SendMoney'} component={SendMoneyRoutes}/>
             <StackNavigation.Screen name={'SendMoney_AddBeneficiary'} component={Beneficiaries_SendMoney}/>
             <StackNavigation.Screen name={'VerificationsList'} component={Registration_IDVerification}/>

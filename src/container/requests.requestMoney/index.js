@@ -23,7 +23,7 @@ export const RequestMoney = (props: Props) => {
     const onContactSelected = React.useCallback(async (id, mobile) => {
         try {
             setShowLoader(true);
-            const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: `+966${mobile.substring(1)}`});
+            const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: mobile});
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 setShowLoader(false);

@@ -1,3 +1,4 @@
+// @flow
 import MoneyRequestMapping from './moneyRequest.Mapping';
 import type {ValidateCardTopUpReqType} from './payments.types';
 import type {APIHeaderType} from '../util/types';
@@ -13,9 +14,10 @@ class MoneyRequest extends MoneyRequestMapping {
 
     CallAPI: any;
 
-    constructor(validationFunction: any, callAPI: any): any {
+    constructor(validationFunction: any, callAPI: any, Constants): any {
         super(validationFunction);
         this.CallAPI = callAPI;
+        this.CONSTANTS = Constants;
     }
 
     async moneyGiftFundTransfer(req: MoneyGiftFundTransferReqType): any {

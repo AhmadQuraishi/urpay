@@ -98,6 +98,10 @@ import ComingSoon from '../../assets/icons/64-coming-soon.svg';
 import UpDownArrow from '../../assets/icons/63-arrows.svg';
 import Playstation from '../../assets/icons/playstation.svg';
 import PaymentsArrows from '../../assets/icons/53-payment-arrow.svg';
+import SendMoney_Menu from '../../assets/icons/65-send-m.svg';
+import Request_Menu from '../../assets/icons/66-Request-m.svg';
+import Bill_Payment_Menu from '../../assets/icons/67-Bill-payment.svg';
+import Gov_Menu from '../../assets/icons/68-Govt-p.svg';
 import STC from '../../assets/icons/stc.svg';
 import {Util} from '../../util';
 import i18n from '../../i18next/i18n';
@@ -282,6 +286,18 @@ function Icon(props: Props): any {
                                 style={[style]}/>;
         case 'PaymentsArrows':
             return <PaymentsArrows {...props} width={width} height={height} fill={fill}
+                                   style={[style]}/>;
+        case 'SendMoney_Menu':
+            return <SendMoney_Menu {...props} width={width} height={height} fill={fill}
+                                   style={[style]}/>;
+        case 'Request_Menu':
+            return <Request_Menu {...props} width={width} height={height} fill={fill}
+                                   style={[style]}/>;
+        case 'Bill_Payment_Menu':
+            return <Bill_Payment_Menu {...props} width={width} height={height} fill={fill}
+                                   style={[style]}/>;
+        case 'Gov_Menu':
+            return <Gov_Menu {...props} width={width} height={height} fill={fill}
                                    style={[style]}/>;
 
         //=================================== LOTTIE ========================

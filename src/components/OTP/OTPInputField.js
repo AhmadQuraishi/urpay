@@ -8,11 +8,15 @@ import {AppStyles} from '../../App.style';
 export type Props = {
     count: number,
     animateOnClear: boolean,
-    resendAction?: ()=>vodi,
+    resendAction?: ()=>void,
     onSubmit: (value: string)=>Promise<*>
 }
 
-type States = {}
+type States = {
+    animationVariables: [],
+    passcode: string,
+    resending: boolean,
+}
 
 export class OTPInputField extends Component<Props, States> {
     static defaultProps: * = {
@@ -110,6 +114,12 @@ export class OTPInputField extends Component<Props, States> {
         }
     };
 
+    resendAction: * = async (): * => {
+        this.setState({resending: true});
+        await this.props.resendAction();
+        this.setState({resending: false});
+    };
+
     render() {
         return (
             <>
@@ -150,7 +160,7 @@ export class OTPInputField extends Component<Props, States> {
                 </TouchableWithoutFeedback>
                 {
                     typeof this.props.resendAction === 'function' &&
-                    <TouchableOpacity onPress={this.props.resendAction}>
+                    <TouchableOpacity onPress={this.resendAction}>
                         <Text style={{marginTop: 30, color: AppStyles.base_color_10, textAlign: 'center'}} size={8}>
                             Resend
                         </Text>

@@ -2,12 +2,12 @@
 import * as React from 'react';
 import {Animated, Dimensions, View} from 'react-native';
 import style from './style';
-import Text from "../Text";
-import {OTPInputField} from "./OTPInputField";
-import {AppHeader} from "../AppHeader";
-import {Loader} from "../Loader";
-import PageContainer from "../PageContainer";
-import {AppStyles} from "../../App.style";
+import Text from '../Text';
+import {OTPInputField} from './OTPInputField';
+import {AppHeader} from '../AppHeader';
+import {Loader} from '../Loader';
+import PageContainer from '../PageContainer';
+import {AppStyles} from '../../App.style';
 
 
 type OTPComponentType = {
@@ -16,6 +16,7 @@ type OTPComponentType = {
     submitting: boolean,
     onSubmit: (otp: string)=>Promise<{}>,
     animationStart: 'bottom' | 'right',
+    resendAction: ()=>void,
     close: ()=>void,
 }
 type State = {
@@ -40,7 +41,7 @@ class OTP extends React.Component<OTPComponentType, State> {
         super(props);
         this.state = {
             showOTPFields: false,
-        }
+        };
     }
 
 
@@ -49,7 +50,7 @@ class OTP extends React.Component<OTPComponentType, State> {
         Animated.timing(this._animationValue, {
             toValue: 1,
             duration: this._animationTime,
-            useNativeDriver: true
+            useNativeDriver: true,
         }).start(() => {
             this.setState({showOTPFields: true});
         });
@@ -61,7 +62,7 @@ class OTP extends React.Component<OTPComponentType, State> {
         Animated.timing(this._animationValue, {
             toValue: 0,
             duration: this._animationTime,
-            useNativeDriver: true
+            useNativeDriver: true,
         }).start(() => {
             this.props.close();
         });
@@ -71,7 +72,7 @@ class OTP extends React.Component<OTPComponentType, State> {
     render() {
         return (
             <>
-                <AppHeader headerText={""} leftIcon={{icon: "Back", action: this.close}}/>
+                <AppHeader headerText={''} leftIcon={{icon: 'Back', action: this.close}}/>
                 <PageContainer bgColor={AppStyles.primary_color_2}>
                     <View style={style.textContainer}>
                         <Text size={12} weight={'regular'} style={style.header}>{this.props.title}</Text>
@@ -83,7 +84,8 @@ class OTP extends React.Component<OTPComponentType, State> {
                         </Text>
                     </View>
                     {this.state.showOTPFields &&
-                    <OTPInputField onSubmit={this.props.onSubmit} count={4} ref={this.otpFieldsRef}/>}
+                    <OTPInputField onSubmit={this.props.onSubmit} count={4} resendAction={this.props.resendAction}
+                                   ref={this.otpFieldsRef}/>}
                 </PageContainer>
                 <Loader visible={this.props.submitting}/>
             </>
@@ -92,4 +94,4 @@ class OTP extends React.Component<OTPComponentType, State> {
 };
 
 
-export default OTP
+export default OTP;

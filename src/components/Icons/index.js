@@ -342,6 +342,10 @@ function Icon(props: Props): any {
             return (
                 <LottieView source={require('../../assets/icons/last_success.json')} speed={0.8} autoPlay loop={false}
                             style={style}/>);
+        case 'Animation_ComingSoon':
+            return (
+                <LottieView source={require('../../assets/icons/ComingSoon.json')} speed={1} autoPlay loop={true}
+                            style={style}/>);
 
 
         default:

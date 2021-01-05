@@ -144,7 +144,7 @@ export const TransactionsList = (props: Props) => {
 
     const itemRender = React.useCallback(({item}) => {
         return (
-            <ListView_FlatListItemTransactional iconType={'text'} leftIcon={''}
+            <ListView_FlatListItemTransactional iconType={'text'}
                                                 onPress={navigateToDetails}
                                                 firstRow={{
                                                     leftValue: item.counterpartPartyNameEn,

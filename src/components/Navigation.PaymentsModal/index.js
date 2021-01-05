@@ -9,11 +9,15 @@ import {SliderModal} from '../SliderModal';
 import {Button_Icon} from '../Button.Icon';
 import {AppStyles} from '../../App.style';
 import {Payment_Modal_Item} from './item';
+import {useNavigation} from '@react-navigation/core';
+import {PrivateRoutes} from '../../routes/RoutesList';
 
 type Props = {
+    state: any,
+    navigation: any,
     close: ()=>void,
 };
-export const Navigation_PaymentsModal = (props: Props) => {
+export const Navigation_PaymentsModal = (props: Props): * => {
     const modalRef = React.useRef();
     const animationRef = React.useRef(new Animated.Value(0)).current;
 
@@ -29,9 +33,19 @@ export const Navigation_PaymentsModal = (props: Props) => {
     }, []);
 
     const onClick = (type: string) => {
-        console.log('ss');
         switch (type) {
-            case '':
+            case 'send-money':
+                props.navigation.navigate(PrivateRoutes.DASHBOARD.SEND_MONEY);
+                onClose();
+                break;
+            case 'request-money':
+                props.navigation.navigate(PrivateRoutes.DASHBOARD.REQUEST_MONEY);
+                onClose();
+                break;
+            case 'bill-payment':
+                break;
+            case 'government-payment':
+                break;
         }
     };
 
@@ -46,36 +60,33 @@ export const Navigation_PaymentsModal = (props: Props) => {
     };
 
     return (
-        <BlurContainer type={'light'} blurAmount={5} style={{height: '100%', width: '100%'}}>
-            <SliderModal ref={modalRef} closeOnClickOutside={true} onClose={props.close} isModal={false} showClose={false} bgColor={'#fff'}
-                         heightSizes={[430]}
-                         selectedHeightIndex={1}>
-                <View style={style.menuContainer}>
-                    <View style={{flexDirection: 'column'}}>
-                        <Payment_Modal_Item icon={'SendMoney_Menu'} text={'Send Money'}
-                                            action={onClick.bind(this, 'send-money')}/>
-                        <Payment_Modal_Item icon={'Request_Menu'} text={'Request Money'}
-                                            action={onClick.bind(this, 'request-money')}/>
-                        <Payment_Modal_Item icon={'Bill_Payment_Menu'} text={'Bill Payment'}
-                                            action={onClick.bind(this, 'bill-payment')}/>
-                        <Payment_Modal_Item icon={'Gov_Menu'} text={'Government Payment'}
-                                            action={onClick.bind(this, 'government-payment')}/>
-                    </View>
-                    <Animated.View style={[
-                        style.closeIconContainer,
-                        {
-                            transform: [{scale: animationRef.interpolate({inputRange: [0, 1], outputRange: [0, 1]})}],
-                        },
-                    ]}>
-                        <Button_Icon
-                            style={style.closeIcon}
-                            icon={'Cancel'} color={AppStyles.base_color_10}
-                            size={15} onPress={onClose}/>
-                    </Animated.View>
+        <SliderModal ref={modalRef} closeOnClickOutside={true} onClose={props.close} isModal={false}
+                     showClose={false} bgColor={'#fff'}
+                     heightSizes={[430]}
+                     selectedHeightIndex={1}>
+            <View style={style.menuContainer}>
+                <View style={{flexDirection: 'column'}}>
+                    <Payment_Modal_Item icon={'SendMoney_Menu'} text={'Send Money'}
+                                        action={onClick.bind(this, 'send-money')}/>
+                    <Payment_Modal_Item icon={'Request_Menu'} text={'Request Money'}
+                                        action={onClick.bind(this, 'request-money')}/>
+                    <Payment_Modal_Item icon={'Bill_Payment_Menu'} text={'Bill Payment'}
+                                        action={onClick.bind(this, 'bill-payment')}/>
+                    <Payment_Modal_Item icon={'Gov_Menu'} text={'Government Payment'}
+                                        action={onClick.bind(this, 'government-payment')}/>
                 </View>
-
-
-            </SliderModal>
-        </BlurContainer>
+                <Animated.View style={[
+                    style.closeIconContainer,
+                    {
+                        transform: [{scale: animationRef.interpolate({inputRange: [0, 1], outputRange: [0, 1]})}],
+                    },
+                ]}>
+                    <Button_Icon
+                        style={style.closeIcon}
+                        icon={'Cancel'} color={AppStyles.base_color_10}
+                        size={15} onPress={onClose}/>
+                </Animated.View>
+            </View>
+        </SliderModal>
     );
 };

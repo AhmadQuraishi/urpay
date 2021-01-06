@@ -31,7 +31,7 @@ const style = StyleSheet.create({
         width: '70%'
     },
     inputField: {
-        display: 'none',
+        opacity:0
     },
     otpFields: {
         backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.base_color_10)},0.1)`,

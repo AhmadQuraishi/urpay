@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Animated, TextInput, TouchableWithoutFeedback} from 'react-native';
+import { Animated, Platform, TextInput, TouchableWithoutFeedback } from "react-native";
 import style from './style';
 
 
@@ -80,7 +80,14 @@ class PasscodeAnimationsFields extends React.Component<Props, State> {
     };
 
     inputPressed:* = () => {
-        this.inputRef.current.focus();
+        if(Platform.OS==="android"){
+            this.inputRef.current.blur();
+            setTimeout(()=>{
+                this.inputRef.current.focus();
+            },200);}
+        else{
+            this.inputRef.current.focus();
+        }
     }
 
     onSubmit:* = async (data) => {

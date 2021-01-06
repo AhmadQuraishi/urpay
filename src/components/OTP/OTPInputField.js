@@ -1,6 +1,6 @@
 // @flow
 import React, {Component, useState, useEffect, useRef, useImperativeHandle} from 'react';
-import {View, TextInput, Animated, TouchableWithoutFeedback, TouchableOpacity} from 'react-native';
+import {View, TextInput, Animated, TouchableWithoutFeedback, TouchableOpacity,Platform} from 'react-native';
 import style from './style';
 import Text from '../Text';
 import {AppStyles} from '../../App.style';
@@ -60,7 +60,9 @@ export class OTPInputField extends Component<Props, States> {
      * @param value
      * @returns {Promise<void>}
      */
-    onInputChange: * = async (value): * => {
+    onInputChange: * = async (somthong): * => {
+        const value =somthong
+        console.log("hrtr",value);
         const animationList = [];
         // loop over all fields views and create animation for each one based on the field status(active or not)
         for (let x = 0; x < this.props.count; x++) {
@@ -72,17 +74,23 @@ export class OTPInputField extends Component<Props, States> {
                 }),
             );
         }
-
+        console.log("hi")
         this.setState({passcode: value});
         if (value.length === this.props.count) {
             this.onSubmit(value);
         }
         //start the animation in parallel
         Animated.parallel(animationList).start();
+        console.log("hi2")
     };
 
     inputPressed: * = () => {
-        this.inputRef.current.focus();
+      if(Platform.OS==="android"){
+        this.inputRef.current.blur();
+        setTimeout(()=>{
+            this.inputRef.current.focus();
+        },200);}
+
     };
 
     onSubmit: * = async (data) => {
@@ -153,9 +161,13 @@ export class OTPInputField extends Component<Props, States> {
                         }
                         <TextInput ref={this.inputRef} caretHidden={true} maxLength={this.props.count}
                                    editable={true} value={this.state.passcode}
-                                   onChangeText={this.onInputChange} style={style.inputField}
+
+                                   onChangeText={this.onInputChange}
+                                   style={style.inputField}
                                    blurOnSubmit={false}
-                                   autoFocus={true} keyboardType={'numeric'}/>
+                                   autoFocus={true}
+                                   keyboardType={'numeric'}
+                        />
                     </Animated.View>
                 </TouchableWithoutFeedback>
                 {

@@ -96,6 +96,7 @@ class PasscodeAnimationsFields extends React.Component<Props, State> {
         } catch (e) {
             // will reject the promise in case we need to clear the fields.
             this.clearFields(true);
+
         }
     }
 

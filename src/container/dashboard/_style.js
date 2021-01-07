@@ -8,6 +8,7 @@ const borderRadius = 15;
 const _style = StyleSheet.create({
     topSectionMainContainer: {
         flexDirection: 'column',
+
         padding: AppStyles.page_padding,
         paddingTop: 40,
         overflow: 'hidden',

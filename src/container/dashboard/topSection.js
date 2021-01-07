@@ -58,7 +58,7 @@ export const Dashboard_TopSection = (props: Props): * => {
     };
 
     return (
-        <View style={{marginBottom:30}}>
+        <View style={{flex:1,marginBottom:30}}>
             <Image source={require('../../assets/img/dashboardTopSectionBG.png')} resizeMode={'cover'}
                    style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%'}}/>
             {/*icons section*/}
@@ -84,7 +84,19 @@ export const Dashboard_TopSection = (props: Props): * => {
                                         action={addMoney} actionText={'Add Money'}/>
                 </View>
                 {/*actions button section*/}
-                <ScrollView horizontal={true} style={{flexDirection: 'row', marginTop: 15, marginBottom: 15}}>
+                <ScrollView horizontal={true}
+                            showsVerticalScrollIndicator ={false}
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={{flexDirection: 'row', marginTop: 15, marginBottom: 15}}>
+                    <Button label={'Withdrawal'} style={style.topSectionButt}
+                            action={tabsActions.bind(this, 'withdraw')}
+                            type={'quaternary'}/>
+                    <Button label={'Withdrawal'} style={style.topSectionButt}
+                            action={tabsActions.bind(this, 'withdraw')}
+                            type={'quaternary'}/>
+                    <Button label={'Withdrawal'} style={style.topSectionButt}
+                            action={tabsActions.bind(this, 'withdraw')}
+                            type={'quaternary'}/>
                     <Button label={'Withdrawal'} style={style.topSectionButt}
                             action={tabsActions.bind(this, 'withdraw')}
                             type={'quaternary'}/>

@@ -2,13 +2,15 @@
 import * as React from 'react';
 import {View} from 'react-native';
 import {BlurView} from '@react-native-community/blur';
-
+import {Platform} from "react-native"
 type Props = {
     style: any,
     type: 'light' | 'dark',
     blurAmount: number,
 };
 export const BlurContainer = (props: Props) => {
+    if(Platform.OS ==="android"){return props.children}
+
     return (
         <BlurView
             style={props.style}

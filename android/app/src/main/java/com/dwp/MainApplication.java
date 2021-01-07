@@ -1,5 +1,6 @@
 package com.dwp;
-
+import android.os.Bundle;
+import android.view.View;
 import android.app.Application;
 import android.content.Context;
 import com.facebook.react.PackageList;
@@ -49,7 +50,11 @@ public class MainApplication extends Application implements ReactApplication {
     super.onCreate();
     SoLoader.init(this, /* native exopackage */ false);
     initializeFlipper(this, getReactNativeHost().getReactInstanceManager());
+
+
   }
+
+    
 
   /**
    * Loads Flipper in React Native templates. Call this in the onCreate method with something like

@@ -9,7 +9,13 @@ type Props = {
     blurAmount: number,
 };
 export const BlurContainer = (props: Props) => {
-    if(Platform.OS ==="android"){return props.children}
+    if(Platform.OS ==="android"){
+        return(
+          <View style={props.style}>
+              {props.children}
+          </View>
+        )
+    }
 
     return (
         <BlurView

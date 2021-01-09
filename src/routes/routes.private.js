@@ -135,8 +135,8 @@ const PrivateRoutes = [
     },
     {
         iconName: 'Cards2',
-        label: 'Cards',
-        component: DashboardRoutes,
+        label: 'Transactions List',
+        component: TransactionsListRoutes,
         name: 'Cards',
 
     },

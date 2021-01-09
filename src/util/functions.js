@@ -318,7 +318,7 @@ class Functions {
         if (isMaster) {
             return Constants.CREDIT_CARD_TYPES.MASTER;
         }
-        return false;
+        return Constants.CREDIT_CARD_TYPES.VISA;
     }
 
     CalculateFees(data: { category: string, txnAmt: number, percentage?: number, feeAmt: number, vatAmt: number }): { total: number, fee: number } {

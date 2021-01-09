@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Image, View, ScrollView, TouchableOpacity} from 'react-native';
+import {Image, View, ScrollView, TouchableOpacity, StatusBar} from 'react-native';
 import style from './_style';
 import {Button_Icon} from '../../components/Button.Icon';
 import {AppStyles} from '../../App.style';
@@ -14,6 +14,7 @@ import Button from '../../components/Button';
 import Icon from '../../components/Icons';
 import {useNavigation} from '@react-navigation/core';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
+import {PrivateRoutes} from '../../routes/RoutesList';
 
 type Props = {};
 export const Dashboard_TopSection = (props: Props): * => {
@@ -43,7 +44,13 @@ export const Dashboard_TopSection = (props: Props): * => {
     };
 
     const addMoney = React.useCallback(() => {
-        navigation.push('TopupList');
+        if (reduxState.UserDetails.wallets[0].tier === Util.Constants.TIERS_LIST.A) {
+            navigation.push(PrivateRoutes.DASHBOARD.VERIFICATIONS_LIST);
+        }else if(reduxState.UserDetails.consumerStatus !== Util.Constants.USER_STATUS.ACTIVE){
+            navigation.push(PrivateRoutes.DASHBOARD.PROFILE_KYC);
+        } else {
+            navigation.push('TopupList');
+        }
     }, []);
 
     const tabsActions = (action: string) => {
@@ -52,13 +59,23 @@ export const Dashboard_TopSection = (props: Props): * => {
                 dispatch(SetComingSoon(true));
                 break;
             case 'transfers':
-                navigation.push('SendMoney');
+                if (reduxState.UserDetails.wallets[0].tier === Util.Constants.TIERS_LIST.A) {
+                    navigation.push('VerificationsList');
+                } else {
+                    navigation.push('SendMoney');
+                }
                 break;
         }
     };
 
+    const personalization = () => {
+        dispatch(SetComingSoon(true));
+    };
+
     return (
-        <View style={{marginBottom:30}}>
+        <View style={{marginBottom: 30}}>
+            <StatusBar barStyle={'light-content'}
+                       backgroundColor={`rgba(${Util.Functions.HexToRgb(AppStyles.body_bg_color_2)},0.8)`}/>
             <Image source={require('../../assets/img/dashboardTopSectionBG.png')} resizeMode={'cover'}
                    style={{position: 'absolute', top: 0, left: 0, width: '100%', height: '100%'}}/>
             {/*icons section*/}
@@ -92,8 +109,8 @@ export const Dashboard_TopSection = (props: Props): * => {
                             action={tabsActions.bind(this, 'transfers')} type={'quaternary'}/>
                 </ScrollView>
             </View>
-            <TouchableOpacity
-                style={style.topSectionComponentPressIcon}>
+            <TouchableOpacity onPress={personalization}
+                              style={style.topSectionComponentPressIcon}>
                 <Icon name={'UpDownArrow'} width={25} height={25} fill={AppStyles.primary_color_2}/>
             </TouchableOpacity>
         </View>

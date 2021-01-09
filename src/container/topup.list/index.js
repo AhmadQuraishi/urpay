@@ -19,12 +19,12 @@ export const TopupList: * = (props: Props): * => {
     const {t} = useTranslation();
     const [showIBAN, setShowIBANK] = React.useState(false);
     const config = React.useRef([
-        {
-            id: Util.Constants.TOP_UP_OPTION_IDS.AL_RAJHI,
-            header: t('topUp.myAlrajhiAccount'),
-            description: t('topUp.myAlrajhiAccount_description'),
-            icons: [{name: 'Alrajhi'}]
-        },
+        // {
+        //     id: Util.Constants.TOP_UP_OPTION_IDS.AL_RAJHI,
+        //     header: t('topUp.myAlrajhiAccount'),
+        //     description: t('topUp.myAlrajhiAccount_description'),
+        //     icons: [{name: 'Alrajhi'}]
+        // },
             ...Platform.OS === 'ios' ?
             [{
                 id: Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY,

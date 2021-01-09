@@ -33,21 +33,39 @@ export type TransferProcessContextTypes = {
     amt: ?number,
     setLoader: (status: boolean)=>void,
     txnDetails: { txnAmt: number, vatAmt: number, feeAmt: number, total: number },
-    sendToDetails: { value1: string, value2: string }
-
+    sendToDetails: { value1: string, value2: string },
+    notURPayCustomer: boolean,
 }
+
 export const TransferProcessContext = React.createContext(null);
 export const TransferProcess = (props: TransferProcessPropsType): any => {
     const dispatch = useDispatch();
     const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
     const {i18n} = useTranslation();
+
+    //set txn details after the validate. this state will be shared on all components.(context)
     const [txnDetails, setTxnDetails] = React.useState(null);
+
+    //used to show confirmation page after the amount entered.
     const [enteredAmount, setEnteredAmount] = React.useState(props.amount);
+
+    //used to show enter amount component
     const [showEnterAmount, setShowEnterAmount] = React.useState(false);
+
+    //show loader while we calling txn API. it will block the screen
     const [submitting, setSubmitting] = React.useState(false);
+
+    //used to show the passcode in case it require the user to enter the passcode.
+    //ex: doing txn before login
     const [showPasscode, setShowPasscode] = React.useState(false);
+
+    //Used to show success message after success transaction
     const [showSuccess, setShowSuccess] = React.useState(false);
+
+    //will be set if consumer profile not found to show a message that we are going to send a message to the user
+    const [userNotFound, setUserNotFound] = React.useState(false);
+
     //This will be used in case of scanning consumer QR
     const [sendToDetails, setSendToDetails] = React.useState<{ value1: string, value2: string, value3?: string, value4?: string }>(null);
 
@@ -119,6 +137,14 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 });
             }
         } catch (e) {
+            setUserNotFound(true);
+            if (e.errorCode === '') {
+                setSendToDetails({
+                    value1: props.sendTo,
+                    value2: null,
+                });
+                setUserNotFound(true);
+            }
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
         }
     };
@@ -265,7 +291,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 const response = await API.API_Calls.Transfers.walletToMobileValidation({
                     amt: parseFloat(amount),
                     currency: 'SAR',
-                    paymentType: Util.Constants.TRANSACTION_TYPES.PAY_WALLET,
+                    paymentType: Util.Constants.TRANSACTION_TYPES.PAY_MOBILE,
                     sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                     targetMobileNum: props.sendTo,
                 });
@@ -404,6 +430,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 setLoader: setLoaderStatus,
                 txnDetails: txnDetails,
                 sendToDetails: sendToDetails,
+                notURPayCustomer: userNotFound,
             }}>
             {
                 //in case the user close this modal we are going to call parent close

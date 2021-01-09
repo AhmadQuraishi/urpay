@@ -21,6 +21,7 @@ import {useTranslation} from 'react-i18next';
 import {enter} from 'react-native/Libraries/Utilities/ReactNativeTestTools';
 import Switcher from '../Switcher';
 import {SelectInput} from '../inputFields/SelectInput';
+import {AppStyles} from '../../App.style';
 
 type Props = {
     headerTitle: string,
@@ -33,6 +34,10 @@ type Props = {
     closeAction: ()=>void,
     showIncludeFeesToggle: boolean,
     showPurposeOfTransfer: boolean,
+    /*this will be used in case we need to show a message.
+    ex:when we try to send a money for non URPay mobile
+    * */
+    message: string,
     action: (enteredAmt: string, formatedAmt: string, includeFees?: boolean | null) => void,
 };
 
@@ -169,6 +174,21 @@ const Pages_EnterAmt = (props: Props) => {
                         }
                     </View>
                 }
+                {
+                    props.message ?
+                        <View style={{
+                            borderRadius: 5,
+                            backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
+                            paddingVertical: 10,
+                            paddingHorizontal:5
+                        }}>
+                            <Text size={4} weight={'regular'}
+                                  style={{
+                                      textAlign: 'center',
+                                  }}>{props.message}</Text>
+                        </View>
+                        : null
+                }
                 {/*{*/}
                 {/*    <SelectInput onCancel={() => {*/}
                 {/*    }} label={'Purpose Of Transfer'} onValueChange={onPurposeChange.bind(this, 'One')}*/}
@@ -178,7 +198,7 @@ const Pages_EnterAmt = (props: Props) => {
                 {/*}*/}
                 <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={{flex: 1}}>
                     <View>
-                        <Button style={{marginTop: 20, width: '95%', alignSelf: 'center'}} label={'submit'}
+                        <Button style={style.butt} label={'submit'}
                                 action={onSubmit}/>
                     </View>
                 </KeyboardAvoidingView>

@@ -35,5 +35,11 @@ export const style = StyleSheet.create({
 
     },
 
+    butt:{
+        marginTop: 20,
+        width: '95%',
+        alignSelf: 'center'
+    }
+
 
 })

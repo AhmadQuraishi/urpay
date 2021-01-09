@@ -57,7 +57,16 @@ export const LocalTransfer_URPay = (props: Props) => {
                 }
             } catch (e) {
                 reject();
-                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+                //todo handle not found user or in-active
+                if (true) {
+                    Util.Functions.Alert(t('transfer.notUrPayCustomer'), t('transfer.messages.3'), '34', t('transfer.yes'), t('transfer.no'), (x, isSuccess) => {
+                        if (isSuccess) {
+                            setShowEnterAmt(true);
+                        }
+                    });
+                } else {
+                    dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+                }
             }
         });
     }, []);

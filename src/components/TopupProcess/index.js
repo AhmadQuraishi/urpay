@@ -15,6 +15,7 @@ import type {ReducerTypes} from '../../redux/redux.reducers';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import MicroSite from '../MicrositeWebView';
 import {useTranslation} from 'react-i18next';
+import CustomToast from '../customToast';
 
 type Props = {
     close: ()=>void,
@@ -74,6 +75,21 @@ export const TopupProcess = (props: Props) => {
     }, []);
 
 
+    const getTxnType = (cardNumber: string) => {
+        const type = Util.Functions.GetCreditCardType(cardNumber);
+        console.log('TYPE: ', type);
+        switch (type) {
+            case Util.Constants.CREDIT_CARD_TYPES.MASTER:
+                return Util.Constants.TRANSACTION_TYPES.CIN_CARD_MASTER;
+            case Util.Constants.CREDIT_CARD_TYPES.VISA:
+                return Util.Constants.TRANSACTION_TYPES.CIN_CARD_VISA;
+            case Util.Constants.CREDIT_CARD_TYPES.MADA:
+                return Util.Constants.TRANSACTION_TYPES.CIN_CARD_MADA;
+            default:
+                return false;
+        }
+    };
+
     /**
      * initiate the payment, in case of 2D will call props.onSuccess in case of 3D security will open the microsite
      * @param cardDetails
@@ -89,7 +105,7 @@ export const TopupProcess = (props: Props) => {
                 Util.Functions.RSAEncryption(cardDetails.cvv),
             ]);
             var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
-                txnRequestType: Util.Constants.TRANSACTION_TYPES.CIN_CARD_VISA,
+                txnRequestType: getTxnType(cardNum),
                 amt: parseFloat(props.amt),
                 cardHolderName: name,
                 cardNum: cardNum,
@@ -99,7 +115,7 @@ export const TopupProcess = (props: Props) => {
                 type: Util.Constants.TOPUP_TYPES.CREDIT,
                 walletNum: walletNumber,
                 expiryDate: cardDetails.expiry,
-                cardNetwork: 'VISA',
+                cardNetwork: Util.Functions.GetCreditCardType(cardNum),
 
             });
 
@@ -117,7 +133,7 @@ export const TopupProcess = (props: Props) => {
                     setSubmitting(false);
                     //return reject just to return the slider to original place
                     let microSiteURL = initiateResponse.body.callBack3DSecurityURL;
-                    microSiteURL = microSiteURL.replace(/amp;/g,"");
+                    microSiteURL = microSiteURL.replace(/amp;/g, '');
                     setMicroSiteURL(microSiteURL);
                     return Promise.reject();
                 }
@@ -160,43 +176,45 @@ export const TopupProcess = (props: Props) => {
     return (
         <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10} isModal={true}
                      heightSizes={[450, height * 0.85]} selectedHeightIndex={selectedHeightIndex}>
-            {/*this will animate let and right. The SliderModal will handle the animation top and downs */}
-            <Animated.View
-                style={{
-                    flex: 1,
-                    flexDirection: 'row',
-                    opacity: slideAnimation.interpolate({
-                        inputRange: [1, 1.5, 2, 2.5, 3],
-                        outputRange: [1, 0.2, 1, 0.2, 1],
-                    }),
-                    transform: [{
-                        translateX: slideAnimation.interpolate({
-                            inputRange: [1, 2, 3],
-                            outputRange: [0, I18nManager.isRTL ? width : -width, I18nManager.isRTL ? width * 2 : -width * 2],
+            <CustomToast isParent={false}>
+                {/*this will animate let and right. The SliderModal will handle the animation top and downs */}
+                <Animated.View
+                    style={{
+                        flex: 1,
+                        flexDirection: 'row',
+                        opacity: slideAnimation.interpolate({
+                            inputRange: [1, 1.5, 2, 2.5, 3],
+                            outputRange: [1, 0.2, 1, 0.2, 1],
                         }),
-                    }],
-                }}>
-                <View style={{width: width}}>
-                    <TopupProcess_ConfirmStep onClose={onClose} addNewCardAction={updateSelectedPage.bind(this, 3)}
-                                              amt={props.amt} onConfirm={submitPayment.bind(this, selectedCard)}
-                                              changeCard={updateSelectedPage.bind(this, 3)}
-                                              isConfirmDisabled={selectedCard === null}
-                                              selectedCardDetails={selectedCard}/>
-                </View>
-                <View style={{width: width}}>
-                    <TopupProcess_SelectCard goBack={updateSelectedPage.bind(this, 1)}
-                                             addCard={updateSelectedPage.bind(this, 3)}/>
-                </View>
-                <View style={{width: width}}>
-                    <Pages_AddCreditCard close={updateSelectedPage.bind(this, 1)} onSubmit={addNewCard}/>
-                </View>
-            </Animated.View>
-            {
-                submitting && <Loader visible={true}/>
-            }
-            {
-                microSiteURL !== null && <MicroSite url={microSiteURL} close={closeMicroSite}/>
-            }
+                        transform: [{
+                            translateX: slideAnimation.interpolate({
+                                inputRange: [1, 2, 3],
+                                outputRange: [0, I18nManager.isRTL ? width : -width, I18nManager.isRTL ? width * 2 : -width * 2],
+                            }),
+                        }],
+                    }}>
+                    <View style={{width: width}}>
+                        <TopupProcess_ConfirmStep onClose={onClose} addNewCardAction={updateSelectedPage.bind(this, 3)}
+                                                  amt={props.amt} onConfirm={submitPayment.bind(this, selectedCard)}
+                                                  changeCard={updateSelectedPage.bind(this, 3)}
+                                                  isConfirmDisabled={selectedCard === null}
+                                                  selectedCardDetails={selectedCard}/>
+                    </View>
+                    <View style={{width: width}}>
+                        <TopupProcess_SelectCard goBack={updateSelectedPage.bind(this, 1)}
+                                                 addCard={updateSelectedPage.bind(this, 3)}/>
+                    </View>
+                    <View style={{width: width}}>
+                        <Pages_AddCreditCard close={updateSelectedPage.bind(this, 1)} onSubmit={addNewCard}/>
+                    </View>
+                </Animated.View>
+                {
+                    submitting && <Loader visible={true}/>
+                }
+                {
+                    microSiteURL !== null && <MicroSite url={microSiteURL} close={closeMicroSite}/>
+                }
+            </CustomToast>
         </SliderModal>
     );
 };

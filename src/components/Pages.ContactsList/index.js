@@ -103,7 +103,14 @@ class Pages_ContactsList extends React.Component<Props, State> {
             }
         } catch (e) {
             // this.props.SetToast(API.getErrorMessage(e.errorCode, e), 'danger');
-            this.setState({loadingURPayDetails: false});
+            // this.setState({loadingURPayDetails: false});
+            const consumerDetails = {
+                name: '',
+                img: null,
+                mobile: mobile,
+            };
+            this.setState({URPayUserDetails: consumerDetails, loadingURPayDetails: false});
+
         }
     };
 

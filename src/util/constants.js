@@ -201,6 +201,11 @@ VwIDAQAB
         B: '4',
         C: '5',
     };
+    //todo check with BE what are expected statuses
+    USER_STATUS = {
+        ACTIVE: 'ACTIVE',
+        INACTIVE: 'INACTIVE',
+    };
 
 
 }

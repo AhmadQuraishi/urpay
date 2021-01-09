@@ -183,10 +183,11 @@ const Profile = (props) => {
             console.log(response.uri);
             const formData = new FormData();
             formData.append('files', {
-                uri: response.uri,
+                uri: Platform.OS === 'ios' ? response.uri.replace('file://', '/private') : response.uri,
                 name: 'profile.png',
                 type: 'image/png',
             });
+
             formData.append('refId', '5f7e9a73e9b13e001788bddc');
             formData.append('ref', 'promotion');
             formData.append('field', 'image');

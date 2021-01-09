@@ -5,16 +5,27 @@ import {QuickTransfers} from '../../components/QuickTransfers';
 import {AppStyles} from '../../App.style';
 import {Dashboard_Headers} from './headers';
 import {useNavigation} from '@react-navigation/core';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
+import {Util} from '../../util';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {PrivateRoutes} from '../../routes/RoutesList';
 
 type Props = {};
 export const Dashboard_QuickTransfers = (props: Props) => {
+    const reduxState: ReducerTypes = useSelector(state => state);
     const navigation = useNavigation();
     const dispatch = useDispatch();
 
     const addNewAction = () => {
-        navigation.push('SendMoney_AddBeneficiary');
+        if (reduxState.UserDetails.wallets[0].tier === Util.Constants.TIERS_LIST.A) {
+            navigation.push(PrivateRoutes.DASHBOARD.VERIFICATIONS_LIST);
+        } else if (reduxState.UserDetails.consumerStatus !== Util.Constants.USER_STATUS.ACTIVE) {
+            navigation.push(PrivateRoutes.DASHBOARD.PROFILE_KYC);
+        } else {
+            navigation.push('SendMoney_AddBeneficiary');
+        }
+
     };
 
     const onClick = (id) => {
@@ -25,7 +36,7 @@ export const Dashboard_QuickTransfers = (props: Props) => {
         dispatch(SetComingSoon(true));
     };
     return (
-        <View style={{marginBottom:10}}>
+        <View style={{marginBottom: 10}}>
             <Dashboard_Headers title={'Quick Transfers'} seeAllAction={seeAllAction}/>
             <QuickTransfers style={{paddingLeft: AppStyles.page_padding}} addAction={addNewAction}
                             data={[{id: '1', name: 'Ali Bashiti', action: onClick}, {

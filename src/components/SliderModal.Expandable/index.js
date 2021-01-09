@@ -14,7 +14,7 @@ type Props = {
     withShadow: boolean,
     onStateChange: (state: 'open' | 'close')=>void
 };
-export const SliderModal_Expandable = (props: Props) => {
+export const SliderModal_Expandable:* = React.forwardRef((props: Props, ref: any): * => {
     const modalRef = React.useRef(null);
     const [compHeight, setCompHeight] = React.useState(0);
     const [isSlideEnabled, setIsSlideEnabled] = React.useState(true);
@@ -92,6 +92,9 @@ export const SliderModal_Expandable = (props: Props) => {
         });
     };
 
+    React.useImperativeHandle(ref, () => ({
+        close: close
+    }));
 
     return (
         <>
@@ -138,4 +141,4 @@ export const SliderModal_Expandable = (props: Props) => {
             </PanGestureHandler>
         </>
     );
-};
+});

@@ -1,15 +1,15 @@
 // @flow
 import * as React from 'react';
 import API from '../../api';
-import Pages_KYC from "../../components/Pages.KYC";
-import {useDispatch, useSelector} from "react-redux";
-import type {ReducerTypes} from "../../redux/redux.reducers";
-import {Util} from "../../util";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import {useTranslation} from "react-i18next";
+import Pages_KYC from '../../components/Pages.KYC';
+import {useDispatch, useSelector} from 'react-redux';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {Util} from '../../util';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {useTranslation} from 'react-i18next';
 
 const Profile_KYC = (props) => {
-    const reduxState: ReducerTypes = useSelector(state => state)
+    const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
     const {t} = useTranslation();
     React.useEffect(() => {
@@ -31,21 +31,31 @@ const Profile_KYC = (props) => {
                     email: val.email,
                     basicIncomeSource: val.basicIncomeSource,
                     additionalIncomeSource: val.additionalIncomeSource,
-                    consumerId: reduxState.UserDetails.consumerId
+                    consumerId: reduxState.UserDetails.consumerId,
                 });
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     resolve();
                 } else {
-                    resolve();
                     dispatch(SetToast(t('KYC.messages.1'), 'success'));
-                    onCancel();
+
                 }
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
                 resolve();
+                return;
             }
-        })
+            try {
+                await Util.SharedProcess.GetConsumerDetails(reduxState.UserDetails.consumerId);
+                resolve();
+                onCancel();
+            } catch (e) {
+                //we are not going to show any error message in case the we are not able to get the consumer details
+                resolve();
+                onCancel();
+            }
+        });
+
     }, []);
 
     return (

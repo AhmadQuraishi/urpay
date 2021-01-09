@@ -8,11 +8,15 @@ import {hasNotch} from 'react-native-device-info';
 import Text from '../Text';
 import {Navigation_MoreNav} from '../Navigation.moreNav';
 import {Navigation_PaymentsModal} from '../Navigation.PaymentsModal';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {Util} from '../../util';
+import {PrivateRoutes} from '../../routes/RoutesList';
 
 const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
     const dispatch = useDispatch();
+    const reduxState: ReducerTypes = useSelector(state => state);
     const [showMoreMenu, setShowMoreMenu] = React.useState(false);
     const [showPaymentModal, setShowPaymentModal] = React.useState(false);
 
@@ -38,7 +42,14 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
         if (route.name === 'MoreNav') {
             setShowMoreMenu(true);
         } else if (index === 2) {
-            setShowPaymentModal(true);
+            //check if this is Payment
+            if (reduxState.UserDetails.wallets[0].tier === Util.Constants.TIERS_LIST.A) {
+                navigation.navigate(PrivateRoutes.DASHBOARD.VERIFICATIONS_LIST);
+            } else if (reduxState.UserDetails.consumerStatus !== Util.Constants.USER_STATUS.ACTIVE) {
+                navigation.navigate(PrivateRoutes.DASHBOARD.PROFILE_KYC);
+            } else {
+                setShowPaymentModal(true);
+            }
         } else {
             const event = navigation.emit({
                 type: 'tabPress',

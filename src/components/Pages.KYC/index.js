@@ -5,13 +5,15 @@ import {AppHeader} from '../AppHeader';
 import style from './style';
 import {Util} from '../../util';
 import InputField from '../inputFields/TextInputField';
-import {Form} from "../Form";
-import FormBody from "../FormBody";
-import {Field} from "formik";
-import {SelectInput} from "../inputFields/SelectInput";
-import {useTranslation} from "react-i18next";
-import Button from "../Button";
-import type {UpdateKYCReqType} from "../../api/authentication.types";
+import {Form} from '../Form';
+import FormBody from '../FormBody';
+import {Field} from 'formik';
+import {SelectInput} from '../inputFields/SelectInput';
+import {useTranslation} from 'react-i18next';
+import Button from '../Button';
+import type {UpdateKYCReqType} from '../../api/authentication.types';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {useSelector} from 'react-redux';
 
 type formFieldsType = UpdateKYCReqType & { consumerId: undefined }
 type Props = {
@@ -19,7 +21,8 @@ type Props = {
     onCancel: ()=>void,
 }
 const Pages_KYC = (props: Props): any => {
-    const {t} = useTranslation()
+    const reduxState:ReducerTypes = useSelector(state=>state);
+    const {t} = useTranslation();
 
 
     const onSubmit = React.useCallback(async (values, actions) => {
@@ -33,18 +36,18 @@ const Pages_KYC = (props: Props): any => {
                 headerText={t('KYC.KYC')}
                 rightIcon={[
                     {
-                        icon: t('KYC.cancel'), type: 'text', action: props.onCancel
+                        icon: t('KYC.cancel'), type: 'text', action: props.onCancel,
                     },
                 ]}
             />
             <Form initialValues={{
-                email: '',
+                email: reduxState.UserDetails.email,
                 basicIncomeSource: '',
                 additionalIncomeSource: '',
                 incomeRange: '',
                 employer: '',
-                jobCategory: '',
-                jobTitle: ''
+                jobCategory: reduxState.UserDetails.jobCategory,
+                jobTitle: '',
             }} onSubmit={onSubmit}
                   validateSchema={Util.FormValidations.KYC}>
                 {

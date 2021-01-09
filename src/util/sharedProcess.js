@@ -116,6 +116,8 @@ class SharedProcess {
                             en: consumerDetails.body.firstName.en,
                             ar: consumerDetails.body.firstName.ar,
                         },
+                        status: consumerDetails.body.status,
+                        consumerStatus: consumerDetails.body.status,
                         showingNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.name.en : consumerDetails.body.name.ar,
                         showingFirstNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.firstName.en : consumerDetails.body.firstName.ar,
                         showProfilePic: consumerDetails.body.showProfilePic,
@@ -168,6 +170,8 @@ class SharedProcess {
             } else {
                 RootReducer.dispatch(SetUserDetails({
                     consumerName: {en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar},
+                    consumerStatus: consumerDetails.body.status,
+                    status: consumerDetails.body.status,
                     showProfilePic: consumerDetails.body.showProfilePic,
                     allowPromotions: consumerDetails.body.allowPromotions,
                     allowQRCodePaymentBeforeLogin: consumerDetails.body.allowQRCodePaymentBeforeLogin,
@@ -184,6 +188,7 @@ class SharedProcess {
                         walletNum: wallet.id,
                     })),
                 }));
+                return Promise.resolve();
             }
         } catch (e) {
             return Promise.reject(e);

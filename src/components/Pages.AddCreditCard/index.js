@@ -1,18 +1,21 @@
 // @flow
 import * as React from 'react';
 import {TouchableOpacity, View} from 'react-native';
-import Text from "../Text";
-import Icon from "../Icons";
-import {AppStyles} from "../../App.style";
-import {Form} from "../Form";
-import FormBody from "../FormBody";
-import {Cards_CreditCard} from "../Cards.CreditCard";
-import {Field} from "formik";
-import InputField from "../inputFields/TextInputField";
-import Switcher from "../Switcher";
-import Button from "../Button";
-import {Util} from "../../util";
-import type {CreditCardDetailsType} from "../../util/types";
+import Text from '../Text';
+import Icon from '../Icons';
+import {AppStyles} from '../../App.style';
+import {Form} from '../Form';
+import FormBody from '../FormBody';
+import {Cards_CreditCard} from '../Cards.CreditCard';
+import {Field} from 'formik';
+import InputField from '../inputFields/TextInputField';
+import Switcher from '../Switcher';
+import Button from '../Button';
+import {Util} from '../../util';
+import type {CreditCardDetailsType} from '../../util/types';
+import {useDispatch} from 'react-redux';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {useTranslation} from 'react-i18next';
 
 
 type Props = {
@@ -20,8 +23,10 @@ type Props = {
     onSubmit: (values: CreditCardDetailsType)=>void,
 };
 export const Pages_AddCreditCard = (props: Props) => {
+    const dispatch = useDispatch();
+    const {t} = useTranslation();
     const [cardDetails, setCardDetails] = React.useState({num: '', name: ''});
-    expiryDateValue = "";
+    expiryDateValue = '';
 
     /**
      * format expiry date
@@ -32,7 +37,7 @@ export const Pages_AddCreditCard = (props: Props) => {
         const checkNumber = new RegExp('^[0-9]*\/*[0-9]{0,2}$', 'g');
         const isValidNumber = checkNumber.test(value.trim());
         if (isValidNumber === false) {
-            return this.expiryDateValue
+            return this.expiryDateValue;
         }
         const isRemoving = this.expiryDateValue.length > value.length;
 
@@ -41,15 +46,22 @@ export const Pages_AddCreditCard = (props: Props) => {
             return `${value}/`;
         } else if (value.length === 2 && isRemoving) {
             this.expiryDateValue = `${value.substring(0, 1)}`;
-            return `${value.substring(0, 1)}`
+            return `${value.substring(0, 1)}`;
         }
         this.expiryDateValue = value;
         return value;
     }, []);
 
     const onSubmit = (values) => {
-        props.onSubmit(values);
-    }
+        const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
+        if (cardType === false) {
+            dispatch(SetToast(t('topUp.messages.5'),'warning',false));
+            return Promise.resolve();
+        } else {
+            props.onSubmit(values);
+            return Promise.resolve();
+        }
+    };
 
     return (
         <View style={{flex: 1, borderTopRightRadius: 10, borderTopLeftRadius: 10, paddingBottom: 30}}>
@@ -61,7 +73,7 @@ export const Pages_AddCreditCard = (props: Props) => {
                 flexDirection: 'row',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                backgroundColor: '#fff'
+                backgroundColor: '#fff',
             }}>
                 <Text size={3}>Add New Card</Text>
                 <TouchableOpacity onPress={props.close}>
@@ -82,7 +94,7 @@ export const Pages_AddCreditCard = (props: Props) => {
                     ({handleSubmit, isSubmitting, values}) => {
                         return (
                             <FormBody handleKeyboard={true}>
-                                <Cards_CreditCard type={'VISA'} cardNum={values.cardNumber || 'XXXXXXXXXXXXXXXX'}
+                                <Cards_CreditCard cardNum={values.cardNumber || 'XXXXXXXXXXXXXXXX'}
                                                   userName={values.cardHolderName || 'ABCD'}/>
                                 <View style={{marginTop: 15, paddingBottom: 100}}>
                                     <Field name={'cardHolderName'} component={InputField} label={'Cardholder Name'}
@@ -104,7 +116,7 @@ export const Pages_AddCreditCard = (props: Props) => {
                                         justifyContent: 'space-between',
                                         alignItems: 'center',
                                         marginBottom: 10,
-                                        paddingRight: 10
+                                        paddingRight: 10,
                                     }}>
                                         <Text type={'label'}>Save this card for future</Text>
                                         <Field name={'saveCard'} component={Switcher}/>
@@ -116,7 +128,7 @@ export const Pages_AddCreditCard = (props: Props) => {
                                         justifyContent: 'space-between',
                                         alignItems: 'center',
                                         marginBottom: 10,
-                                        paddingRight: 10
+                                        paddingRight: 10,
                                     }}>
                                         <Text type={'label'}>Make it favorite</Text>
                                         <Field name={'isFav'} component={Switcher}/>
@@ -126,7 +138,7 @@ export const Pages_AddCreditCard = (props: Props) => {
 
                                 </View>
                             </FormBody>
-                        )
+                        );
                     }
                 }
             </Form>

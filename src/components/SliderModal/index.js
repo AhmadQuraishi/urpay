@@ -99,7 +99,7 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
     if (props.isModal === true) {
         return (
             <Modal visible={true} statusBarTranslucent={true} transparent={true} style={{flex: 1}}>
-                <BlurContainer type={'light'} blurAmount={5} style={{width:'100%',height:'100%'}}>
+                <BlurContainer type={'light'} blurAmount={5} style={{width: '100%', height: '100%'}}>
                     {
                         renderContent()
                     }
@@ -108,13 +108,13 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
         );
     } else {
         return (
-            <BlurContainer type={'light'} blurAmount={5} style={{height: '100%', width: '100%'}}>
-                <View style={style.mainContainerNoModule}>
+            <View style={style.mainContainerNoModule}>
+                <BlurContainer type={'light'} blurAmount={5} style={{height: '100%', width: '100%'}}>
                     {
                         renderContent()
                     }
-                </View>
-            </BlurContainer>
+                </BlurContainer>
+            </View>
         );
     }
 

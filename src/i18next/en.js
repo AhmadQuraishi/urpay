@@ -98,6 +98,7 @@ export const en = {
             2: 'User closed MicroSite',
             3: 'Add Money by one of the following methods:',
             4: 'Not able to generate Apple Pay Payment',
+            5: 'Card type is not supported',
         },
     },
     sendMoney: {
@@ -122,8 +123,13 @@ export const en = {
         vat: 'VAT',
         totalAmt: 'Total Amount',
         account: 'Account',
+        notUrPayCustomer: 'Confirmation',
+        yes: 'Yes',
+        no: 'No',
         messages: {
             1: 'Your transfer in the amount',
+            2: 'The recipient is not a URPay customer. The amount will be deducted from your wallet and reserved for 2 working days unless claimed by recipient.',
+            3: `The number entered doesn't belong to URPay customer. Would you like to proceed by sending a request`,
         },
     },
     successPage: {

@@ -122,7 +122,12 @@ class Pages_ContactsList extends React.Component<Props, State> {
         if (!item) {
             return;
         }
-        const mobile = `${Util.Constants.COUNTRY_CODE}${item.mobile.substring(2)}`;
+        let mobile;
+        if (item.mobile[0] === '+') {
+            mobile = item.mobile;
+        } else {
+            mobile`${Util.Constants.COUNTRY_CODE}${item.mobile.substring(2)}`;
+        }
         this.props.onContactSelect(item.id, mobile);
     };
 

@@ -165,6 +165,7 @@ export type TransactionHistoryResType = {
 }
 
 export type TransactionDetailsReqType = {
+    walletNumber: string,
     trxRefNum: string
 }
 

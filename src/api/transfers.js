@@ -144,7 +144,7 @@ class Transfers extends TransfersMapping {
     }
 
     async transactionDetails(req: TransactionDetailsReqType): any {
-        const FUNCTION_URL = `v1/consumers/wallets/transactions/${req.trxRefNum}`;
+        const FUNCTION_URL = `v1/consumers/wallets/${req.walletNumber}/transactions/${req.trxRefNum}`;
         const requestData = this.transactionDetailsReq(req);
         const msgRqHdr: APIHeaderType = {};
 

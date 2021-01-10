@@ -20,7 +20,7 @@ export const Dashboard = (props: Props): any => {
     return (
         <>
             <ScrollView horizontal={false} pagingEnabled={false} bounces={false}
-                        showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom: 140}}>
+                        showsVerticalScrollIndicator={false} contentContainerStyle={{paddingBottom: 200}}>
                 <Dashboard_TopSection/>
                 {
                     reduxState.UserDetails.wallets[0].tier !== Util.Constants.TIERS_LIST.C &&

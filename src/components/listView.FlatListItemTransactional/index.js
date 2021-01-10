@@ -17,11 +17,20 @@ type Props = {
     onPress: (id: string)=>void,
     iconSettings: { bg: string, iconColor: string },
     leftIcon: string,//this will be based on imgType
+    transactionType: string,//in constants
     firstRow: { leftValue: string, rightValue: { val: string, currency: string } },
     secRow: { leftValue: string, rightValue: String },
     actions: Array<{ label: string | (rowIndex: number)=>string, action: (rowIndex: number)=>void, type: 'primary' | 'secondary' | 'tertiary' | 'quaternary' }>
 };
 export const ListView_FlatListItemTransactional = (props: Props) => {
+
+    const getAmountStyle = () => {
+        if (props.transactionType === Util.Constants.TRANSACTION_TYPES.DEBIT) {
+            return {color: AppStyles.secondary_color_3};
+        } else {
+            return {color: AppStyles.base_color_1};
+        }
+    };
     return (
         <View style={style.item}>
             <CircleIconView type={props.iconType} icon={{name: props.leftIcon, color: props.iconSettings.iconColor}}
@@ -36,9 +45,9 @@ export const ListView_FlatListItemTransactional = (props: Props) => {
                     {
                         props.firstRow?.rightValue ?
                             <View>
-                                <Amount currencyStyle={Util.Constants.CURRENCY}
+                                <Amount currencyStyle={getAmountStyle()} amountStyle={getAmountStyle()}
                                         currency={props.firstRow.rightValue.currency || Util.Constants.CURRENCY}
-                                        amount={props.firstRow.rightValue.val}
+                                        amount={`${props.transactionType === Util.Constants.TRANSACTION_TYPES.DEBIT ? '-' : ''} ${props.firstRow.rightValue.val}`}
                                         amountSize={5} currencySize={1}/>
                             </View>
                             : null

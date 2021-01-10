@@ -8,6 +8,8 @@ import {TransferProcessContext} from "./index";
 import {Util} from "../../util";
 import {Pages_SuccessPage} from "../Pages.SuccessPage";
 import {useTranslation} from "react-i18next";
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {useSelector} from 'react-redux';
 
 
 type Props = {
@@ -15,10 +17,14 @@ type Props = {
 };
 export const TransferProcess_SuccessPage = (props: Props) => {
     const {t} = useTranslation();
+    const reduxState:ReducerTypes = useSelector(state=>state);
     const passCodeModalRef = React.useRef();
     const TransferProcess: TransferProcessContextTypes = React.useContext(TransferProcessContext);
     const {height} = Util.Functions.GetDeviceDimensions();
 
+    React.useEffect(()=>{
+        Util.SharedProcess.GetWalletDetails(reduxState.UserDetails.wallets[0].id);
+    },[]);
 
     const onClose = React.useCallback(() => {
         // passCodeModalRef.current.onClose();

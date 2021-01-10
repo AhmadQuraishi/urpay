@@ -282,7 +282,7 @@ class TransfersMapping {
             dateFrom: req.dateFrom,
             dateTo: req.dateTo,
             type: req.type,
-            sign: req.sign,
+            transactionType: req.sign,
         });
 
     }
@@ -323,7 +323,7 @@ class TransfersMapping {
                 },
                 parentTransactionReferenceNumber: item.parentTransactionReferenceNumber,
                 transactionDateAndTime: moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss'),
-                timeFormat: moment().diff(moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss'), 'days') > 0 ? moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss').format('HH:mm A') : moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss').fromNow(),
+                timeFormat: moment().diff(moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss'), 'days') > 0 ? moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss').format('hh:mm A') : moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss').fromNow(),
                 transactionReferenceId: item.transactionReferenceId,
                 transactionRequestType: item.transactionRequestType,
                 transactionType: item.transactionType,

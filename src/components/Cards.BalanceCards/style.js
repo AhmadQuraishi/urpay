@@ -5,18 +5,25 @@ import {AppStyles} from '../../App.style';
 const style = StyleSheet.create({
     mainContainer: {
         width: '100%',
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems:'center',
         borderRadius: 10,
-        // overflow: 'hidden',
-        backgroundColor: `rgba(0,0,0,0.4)`,
+        backgroundColor: `rgba(0, 0, 0, 0.4)`,
         borderColor: `rgba(${Util.Functions.HexToRgb('#fff')},0.7)`,
         borderWidth: 0.5,
-        shadowColor:'#000',
-        shadowOpacity:0.2,
-        shadowOffset:{width:0,height:2},
-        shadowRadius:5
+        shadowColor: '#000',
+        shadowOpacity: 0.2,
+        shadowOffset: {width: 0, height: 2},
+        shadowRadius: 5,
     },
     innerContainer: {
         flex: 1,
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: '100%',
+        height: '100%',
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
@@ -24,10 +31,10 @@ const style = StyleSheet.create({
     },
     color: {color: AppStyles.base_color_10},
     column: {
-        flexDirection: 'row',
+        flexDirection: 'column',
         paddingHorizontal: 10,
         paddingVertical: 10,
-        alignItems: 'center',
+        alignItems: 'flex-start',
     },
 });
 

@@ -23,33 +23,30 @@ export const Cards_BalanceCards = (props: Props) => {
     };
     return (
         <View style={style.mainContainer}>
-            <BlurContainer blurAmount={2} style={style.innerContainer}>
-                <View style={style.column}>
-                    <View>
-                        <View style={{flexDirection: 'row', alignItems: 'flex-end'}}>
-                            <Text size={8} weight={'bold'} style={{color: contentColor, marginRight: 8}}>SAR</Text>
-                            <Amount amount={`${formatAmt()[0]}.`} amountStyle={{color: contentColor}}
-                                    currencyStyle={{color: contentColor, marginLeft: -5}} currencySize={4}
-                                    amountSize={12}
-                                    currency={formatAmt()[1]}/>
-                        </View>
-                        <View>
-                            <Text size={4} style={{color: '#fff'}}>
-                                {props.label}
-                            </Text>
-                        </View>
-                    </View>
+            <BlurContainer blurAmount={2} style={style.innerContainer}/>
+            <View style={style.column}>
+                <View style={{flexDirection: 'row', alignItems: 'flex-end'}}>
+                    <Text size={8} weight={'bold'} style={{color: contentColor, marginRight: 8}}>SAR</Text>
+                    <Amount amount={`${formatAmt()[0]}.`} amountStyle={{color: contentColor}}
+                            currencyStyle={{color: contentColor, marginLeft: -5}} currencySize={4}
+                            amountSize={12}
+                            currency={formatAmt()[1]}/>
                 </View>
-                <View style={style.column}>
-                    <Button label={props.actionText}
-                            style={{
-                                maxWidth: 120,
-                                height: 35,
-                                borderColor: `rgba(255, 255, 255, 0.4)`,
-                            }}
-                            action={props.action} type={'quaternary'}/>
+                <View>
+                    <Text size={4} style={{color: '#fff'}}>
+                        {props.label}
+                    </Text>
                 </View>
-            </BlurContainer>
+            </View>
+            <View style={style.column}>
+                <Button label={props.actionText}
+                        style={{
+                            width: 120,
+                            height: 35,
+                            borderColor: `rgba(255, 255, 255, 0.4)`,
+                        }}
+                        action={props.action} type={'quaternary'}/>
+            </View>
         </View>
     );
 };

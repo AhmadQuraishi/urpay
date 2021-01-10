@@ -206,12 +206,11 @@ class SharedProcess {
                     response.body.virtualIBAN;
                 } else {
                     RootReducer.dispatch(SetUserDetails({
-                        availableBalance: response.body.availableBalance,
-                        status: response.body.status,
+                        availableBalance: response.body.availableBalance
                     }));
                 }
             } catch (e) {
-                reject(e);
+                resolve(e);
             }
         });
     }

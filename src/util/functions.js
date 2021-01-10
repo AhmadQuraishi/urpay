@@ -173,7 +173,7 @@ class Functions {
     }
 
 
-    HashPassword:* = (password): * => {
+    HashPassword: * = (password): * => {
         return new Promise((resolve, reject) => {
             sha256(password).then(hash => {
                 resolve(hash.toUpperCase());
@@ -183,7 +183,7 @@ class Functions {
         });
     };
 
-    RSAEncryption(text: string):* {
+    RSAEncryption(text: string): * {
         return new Promise(async (resolve, reject) => {
             try {
                 const encryption = await RSA.encrypt(text, Constants.BE_DB_PUBLIC_KEY);
@@ -765,7 +765,7 @@ class Functions {
         }
     }
 
-    GetTxnType(type: string) {
+    GetTxnType(type: string): string {
         switch (type) {
             case 'QR':
                 return 'QR';
@@ -773,6 +773,8 @@ class Functions {
                 return 'Wallet To Wallet';
             case 'WALLET_TO_MERCHANT':
                 return 'Wallet To Merchant';
+            case Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
+                return 'WALLET TO MOBILE';
             default:
                 return '---';
         }
@@ -793,6 +795,95 @@ class Functions {
             return `${name[0][0].toUpperCase()}`;
         }
     };
+
+    GetTransactionListData(txnData: any) {
+        /*
+        //first one is the default for non know types
+        ----Pay Wallet / PAY_MOBILE /SEND_MONEY
+            counterpartPartyNameAr - title
+            transactionRequestType - sub-title
+            LOGO - Text / IMG when available
+            transactionType: 'credit" amount in black 'debit' in red with minus
+            transactionDateAndTime: for date and time
+        ----PAY_STATIC_QR / PAY_DYNAMIC_QR
+            counterpartPartyNameAr - title
+            transactionRequestType - sub-title
+            LOGO - Text / IMG when available
+            transactionType: 'credit" amount in black 'debit' in red with minus
+            transactionDateAndTime: for date and time
+        ----CIN_CARD_VISA / CIN_CARD_MASTER / CIN_CARD_MADA /CIN_APPLEPAY
+            transactionRequestType - Title (from our translation  + cardSuffix)
+            "Add Money" - Static value
+            LOGO - Visa/master/mada/apple LOGO -- from our side
+            transactionType: 'credit" amount in black 'debit' in red with minus
+            transactionDateAndTime: for date and time
+        ----COUT_SARIE
+            counterpartPartyNameAr - title
+            transactionRequestType - sub-title
+            LOGO - TEXT
+            transactionType: 'credit" amount in black 'debit' in red with minus
+            transactionDateAndTime: for date and time
+        ----COUT_BANK_ACCOUNT:
+            counterpartIBAN - title
+            transactionRequestType - sub-title
+            LOGO - STATIC Icon
+            transactionType: 'credit" amount in black 'debit' in red with minus
+            transactionDateAndTime: for date and time
+         */
+        let showData: {
+            id: string,
+            title: string,
+            subTitle: string,
+            logoType: 'text' | 'icon' | 'img',
+            amount: string,
+            currency: string,
+            type: string,
+            dateTime: string
+        };
+        switch (txnData.transactionRequestType) {
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
+                showData = {
+                    id: txnData.transactionReferenceId,
+                    title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
+                    subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
+                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
+                    currency: txnData.amount.currency,
+                    logoType: 'text',
+                    type: txnData.transactionType,
+                    dateTime: txnData.timeFormat,
+                };
+                break;
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
+                showData = {
+                    id: txnData.transactionReferenceId,
+                    title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
+                    subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
+                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
+                    currency: txnData.amount.currency,
+                    logoType: 'text',
+                    type: txnData.transactionType,
+                    dateTime: txnData.timeFormat,
+                };
+                break;
+            default:
+                showData = {
+                    id: txnData.transactionReferenceId,
+                    title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
+                    subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
+                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
+                    currency: txnData.amount.currency,
+                    logoType: 'text',
+                    type: txnData.transactionType,
+                    dateTime: txnData.timeFormat,
+                };
+
+        }
+        return showData;
+    }
 
 }
 

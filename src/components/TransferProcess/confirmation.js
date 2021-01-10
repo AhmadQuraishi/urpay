@@ -80,7 +80,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                 }
                             </View>
                             {
-                                <Icon name={'LOGO'} width={30} height={30} fill={AppStyles.primary_color_2}/>
+                                <Icon name={'URPay'} width={35} height={35} fill={AppStyles.primary_color_2}/>
                             }
                         </View>
                         <View style={style.row}>
@@ -105,7 +105,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                 }
                             </View>
                             {
-                                <Icon name={'LOGO'} width={30} height={30} fill={AppStyles.primary_color_2}/>
+                                <Icon name={'URPay'} width={35} height={35} fill={AppStyles.primary_color_2}/>
                             }
                         </View>
                         <View style={[style.row, {borderBottomWidth: 0}]}>

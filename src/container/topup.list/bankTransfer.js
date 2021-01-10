@@ -35,7 +35,7 @@ export const TopupList_BankTransfer = (props: Props) => {
                     <View style={{flex: 1, padding: AppStyles.page_padding}}>
                         <MyIBANDetails logo={'AlrjahiLOGO'} name={getName()}
                                        iban={reduxState.UserDetails.virtualIBAN || '---'}
-                                       bankAccount={'234234'}/>
+                                       bankAccount={'-----'}/>
                     </View>
                 </SliderModal>
             </CustomToast>

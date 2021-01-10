@@ -190,10 +190,8 @@ const Profile = (props) => {
 
             formData.append('refId', '5f7e9a73e9b13e001788bddc');
             formData.append('ref', 'promotion');
-            formData.append('field', 'image');
-            formData.append('path', '/sdlfkj');
-
-            const res = await Axios.post('https://alrajhi-wallet.herokuapp.com/upload', formData, {
+            formData.append('field', 'user-photos');
+            const res = await Axios.post('http://176.98.33.78/content/upload', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                 },

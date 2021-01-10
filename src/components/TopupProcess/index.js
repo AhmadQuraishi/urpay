@@ -80,11 +80,11 @@ export const TopupProcess = (props: Props) => {
         console.log('TYPE: ', type);
         switch (type) {
             case Util.Constants.CREDIT_CARD_TYPES.MASTER:
-                return Util.Constants.TRANSACTION_TYPES.CIN_CARD_MASTER;
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER;
             case Util.Constants.CREDIT_CARD_TYPES.VISA:
-                return Util.Constants.TRANSACTION_TYPES.CIN_CARD_VISA;
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
             case Util.Constants.CREDIT_CARD_TYPES.MADA:
-                return Util.Constants.TRANSACTION_TYPES.CIN_CARD_MADA;
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA;
             default:
                 return false;
         }

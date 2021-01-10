@@ -180,7 +180,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     amt: parseFloat(amount),
                     consumerId: parseInt(consumerId),
                     currency: 'SAR',
-                    paymentType: Util.Constants.TRANSACTION_TYPES.PAY,
+                    paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY,
                     targetTerminalId: parseInt(props.sendTo.id),
                 });
 
@@ -217,7 +217,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     amt: parseFloat(amount),
                     consumerId: consumerId,
                     currency: 'SAR',
-                    paymentType: Util.Constants.TRANSACTION_TYPES.PAY,
+                    paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY,
                     sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                     targetWalletNum: props.sendTo,
                 });
@@ -291,7 +291,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 const response = await API.API_Calls.Transfers.walletToMobileValidation({
                     amt: parseFloat(amount),
                     currency: 'SAR',
-                    paymentType: Util.Constants.TRANSACTION_TYPES.PAY_MOBILE,
+                    paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
                     sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                     targetMobileNum: props.sendTo,
                 });
@@ -370,7 +370,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         currency: Util.Constants.CURRENCY,
                         paymentDescription: '',
                         paymentPurposeCode: '',
-                        paymentType: Util.Constants.TRANSACTION_TYPES.PAY,
+                        paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                         targetTerminalId: parseInt(props.sendTo),
                     });
@@ -380,7 +380,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         currency: Util.Constants.CURRENCY,
                         paymentDescription: 'sss',
                         paymentPurposeCode: '001',
-                        paymentType: Util.Constants.TRANSACTION_TYPES.PAY,
+                        paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                         targetWalletNum: props.sendTo,
                     });
@@ -402,7 +402,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         currency: Util.Constants.CURRENCY,
                         paymentDescription: '',
                         paymentPurposeCode: '001',
-                        paymentType: Util.Constants.TRANSACTION_TYPES.PAY_WALLET,
+                        paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                         targetMobileNum: props.sendTo,
                     });

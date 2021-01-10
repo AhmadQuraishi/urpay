@@ -59,6 +59,7 @@ export type LoginResType = {
     refreshSecurityToken: string,
     principleId: string,
     principleType: string,
+    sessionId: string,
 }
 
 export type GenerateOTPReqType = {
@@ -197,10 +198,6 @@ export type ConsumerRegisterDeviceResType = {
     refreshDeviceToken: string,
 }
 
-export type RefreshSessionReqType = {
+export type RefreshSessionReqType = {}
 
-}
-
-export type RefreshSessionResType ={
-
-}
+export type RefreshSessionResType = {}

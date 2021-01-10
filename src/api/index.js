@@ -34,7 +34,7 @@ class API extends _APIErrorCodes {
         const newHeader = {
             'X-Content-Type': 'application/json;charset=UTF-8',
             'X-Request-Id': uuid.v1(),
-            'X-Session-Id': '123456',
+            'X-Session-Id': this.headerData.sessionId,
             'X-Device-Token': data.deviceToken || this.headerData.deviceToken,
             'X-Device-Id': getUniqueId(),
             'X-Device-Name': deviceName,//take it from global. set in App.js

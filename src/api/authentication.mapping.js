@@ -73,6 +73,7 @@ class AuthenticationMapping {
                 securityToken: httpHeader.securityToken ? httpHeader.securityToken : '',
                 principleId: httpHeader.principleId,
                 principleType: httpHeader.principleType,
+                sessionId: httpHeader.sessionId,
             },
         });
 

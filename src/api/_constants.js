@@ -32,8 +32,8 @@ class Constants {
         TOP_UP: 'top-up',
     };
     TRANSACTIONS_SIGNS = {
-        DEBIT: 'debit',
-        CREDIT: 'credit',
+        DEBIT: 'DEBIT',
+        CREDIT: 'CREDIT',
     };
     REQUEST_MONEY_UPDATE_DETAILS_ACTIONS = {
         APPROVE: 'APPROVE',

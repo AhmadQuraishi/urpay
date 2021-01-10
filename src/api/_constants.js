@@ -1,17 +1,19 @@
 // @flow
+import Env from '../../env';
+
 class Constants {
     constructor(): * {
-    }
+    };
 
     API_URLS = {
-        WALLET_CORE_API: 'http://34.246.12.93:14301/walletapp',
-        WALLET_OTP_API: 'http://34.246.12.93:14301/walletapp',
-        WALLET_CONSUMER_API: 'http://34.246.12.93:14301/walletapp',
-        WALLET_AUTH_API: 'http://34.246.12.93:14301/walletapp',
-        WALLET_WALLET_API: 'http://34.246.12.93:14301/walletapp',
-        WALLET_NOTIFICATIONS_API: 'http://34.246.12.93:14301/walletapp',
-        WALLET_TRANSFERS_API: 'http://34.246.12.93:14301/walletapp',
-        WALLET_TOPUP_API:'http://34.246.12.93:14302/walletapppci'
+        WALLET_CORE_API: Env.base_url_1,
+        WALLET_OTP_API: Env.base_url_1,
+        WALLET_CONSUMER_API: Env.base_url_1,
+        WALLET_AUTH_API: Env.base_url_1,
+        WALLET_WALLET_API: Env.base_url_1,
+        WALLET_NOTIFICATIONS_API: Env.base_url_1,
+        WALLET_TRANSFERS_API: Env.base_url_1,
+        WALLET_TOPUP_API: Env.base_url_2,
     };
 
     NOTIFICATIONS_CLEAR_FUNCTIONS = {
@@ -27,7 +29,7 @@ class Constants {
         WALLET: 'wallet',
         NOTIFICATIONS: 'notifications',
         TRANSFERS: 'transfers',
-        TOP_UP:"top-up"
+        TOP_UP: 'top-up',
     };
     TRANSACTIONS_SIGNS = {
         DEBIT: 'debit',

@@ -6,13 +6,19 @@ import {SliderModal_Expandable} from '../../components/SliderModal.Expandable';
 import {Dashboard_Headers} from './headers';
 import {ListView_FlatListItemTransactional} from '../../components/listView.FlatListItemTransactional';
 import {AppStyles} from '../../App.style';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {Util} from '../../util';
+import {useNavigation} from '@react-navigation/core';
+import {PrivateRoutes} from '../../routes/RoutesList';
 
 
 type Props = {};
 export const Dashboard_TransactionsList = (props: Props): * => {
     const dispatch = useDispatch();
+    const reduxState: ReducerTypes = useSelector(state => state);
+    const navigation = useNavigation();
     const [txnList, setTxnList] = React.useState(null);
 
     React.useEffect(() => {
@@ -21,10 +27,18 @@ export const Dashboard_TransactionsList = (props: Props): * => {
 
     const getTransactionsList = async () => {
         try {
-            const response = await API.API_Calls.Transfers.transactionHistory({offset: 0, limit: 5});
+            const data = [];
+            const response = await API.API_Calls.Transfers.transactionHistory({
+                offset: 0,
+                limit: 5,
+                walletNum: reduxState.UserDetails.wallets[0].id,
+            });
             if (response.withError !== true) {
-                const txn = response.body.transactions.map(x => (x.data));
-                setTxnList(response.body.transactions);
+                for (let x = 0; x < response.body.transactions.length; x++) {
+                    const dataToMerge = response.body.transactions[x].data;
+                    data.push(...dataToMerge);
+                }
+                setTxnList(data);
             }
         } catch (e) {
             //todo we have to check if the error is empty list
@@ -32,11 +46,12 @@ export const Dashboard_TransactionsList = (props: Props): * => {
     };
 
     const seeAllAction = React.useCallback(() => {
-
+        console.log('presse');
+        navigation.push(PrivateRoutes.DASHBOARD.TRANSACTIONS_LIST);
     }, []);
 
-    const onTxnPressed = React.useCallback(() => {
-
+    const onTxnPressed = React.useCallback((id) => {
+        navigation.push(PrivateRoutes.DASHBOARD.TRANSACTION_DETAILS, {txnId: id});
     }, []);
 
     if (txnList === null) {
@@ -47,26 +62,28 @@ export const Dashboard_TransactionsList = (props: Props): * => {
             <Dashboard_Headers title={'Last Transaction'} seeAllAction={seeAllAction}/>
             <ScrollView scrollEnabled={false}
                         contentContainerStyle={{padding: AppStyles.page_padding, backgroundColor: 'transparent'}}>
-                <ListView_FlatListItemTransactional iconType={'text'} onPress={onTxnPressed}
-                                                    secRow={{leftValue: 'Testing', rightValue: '12-Aug-20'}}
-                                                    firstRow={{
-                                                        leftValue: 'Khaled Jabari',
-                                                        rightValue: {val: 23.34, currency: 'sar'},
-                                                    }} id={2}/>
-                <ListView_FlatListItemTransactional iconType={'text'} onPress={onTxnPressed}
-                                                    secRow={{leftValue: 'Testing', rightValue: '12-Aug-20'}}
-                                                    firstRow={{
-                                                        leftValue: 'Khaled Jabari',
-                                                        rightValue: {val: 23.34, currency: 'sar'},
-                                                    }}
-                                                    id={2}/>
-                <ListView_FlatListItemTransactional iconType={'text'} onPress={onTxnPressed}
-                                                    secRow={{leftValue: 'Testing', rightValue: '12-Aug-20'}}
-                                                    firstRow={{
-                                                        leftValue: 'Khaled Jabari',
-                                                        rightValue: {val: 23.34, currency: 'sar'},
-                                                    }}
-                                                    id={2}/>
+                {
+                    txnList.map(x => {
+                        const data = Util.Functions.GetTransactionListData(x);
+                        return (
+                            <ListView_FlatListItemTransactional id={data.id} iconType={data.logoType}
+                                                                onPress={onTxnPressed}
+                                                                transactionType={data.type}
+                                                                secRow={{
+                                                                    leftValue: data.subTitle,
+                                                                    rightValue: data.dateTime,
+                                                                }}
+                                                                firstRow={{
+                                                                    leftValue: data.title,
+                                                                    rightValue: {
+                                                                        val: data.amount,
+                                                                        currency: data.currency,
+                                                                    },
+                                                                }}/>
+                        );
+
+                    })
+                }
             </ScrollView>
         </SliderModal_Expandable>
 

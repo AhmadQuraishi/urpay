@@ -11,6 +11,7 @@ import {AppStyles} from '../../App.style';
 import {Payment_Modal_Item} from './item';
 import {useNavigation} from '@react-navigation/core';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import {useTranslation} from 'react-i18next';
 
 type Props = {
     state: any,
@@ -19,6 +20,7 @@ type Props = {
 };
 export const Navigation_PaymentsModal = (props: Props): * => {
     const modalRef = React.useRef();
+    const {t} = useTranslation();
     const animationRef = React.useRef(new Animated.Value(0)).current;
 
 
@@ -36,17 +38,19 @@ export const Navigation_PaymentsModal = (props: Props): * => {
         switch (type) {
             case 'send-money':
                 props.navigation.navigate(PrivateRoutes.DASHBOARD.SEND_MONEY);
-                onClose();
+                break;
+            case 'qr-payment':
+                props.navigation.navigate(PrivateRoutes.DASHBOARD.CAMERA_SCAN);
                 break;
             case 'request-money':
                 props.navigation.navigate(PrivateRoutes.DASHBOARD.REQUEST_MONEY);
-                onClose();
                 break;
             case 'bill-payment':
                 break;
             case 'government-payment':
                 break;
         }
+        onClose()
     };
 
     const onClose = () => {
@@ -62,18 +66,20 @@ export const Navigation_PaymentsModal = (props: Props): * => {
     return (
         <SliderModal ref={modalRef} closeOnClickOutside={true} onClose={props.close} isModal={false}
                      showClose={false} bgColor={'#fff'}
-                     heightSizes={[430]}
+                     heightSizes={[495]}
                      selectedHeightIndex={1}>
             <View style={style.menuContainer}>
                 <View style={{flexDirection: 'column'}}>
-                    <Payment_Modal_Item icon={'SendMoney_Menu'} text={'Send Money'}
+                    <Payment_Modal_Item icon={'SendMoney_Menu'} text={t('general.sendMoney')}
                                         action={onClick.bind(this, 'send-money')}/>
-                    <Payment_Modal_Item icon={'Request_Menu'} text={'Request Money'}
+                    <Payment_Modal_Item icon={'ScanQR'} text={t('general.scanQR')}
+                                        action={onClick.bind(this, 'qr-payment')}/>
+                    <Payment_Modal_Item icon={'Request_Menu'} text={t('general.requestMoney')}
                                         action={onClick.bind(this, 'request-money')}/>
-                    <Payment_Modal_Item icon={'Bill_Payment_Menu'} text={'Bill Payment'}
+                    <Payment_Modal_Item icon={'Bill_Payment_Menu'} text={t('general.billPayment')}
                                         action={onClick.bind(this, 'bill-payment')}/>
-                    <Payment_Modal_Item icon={'Gov_Menu'} text={'Government Payment'}
-                                        action={onClick.bind(this, 'government-payment')}/>
+                    <Payment_Modal_Item icon={'Gov_Menu'} text={t('general.governmentPayment')}
+                                        action={onClick.bind(this, 'government-payment')} withBorder={false}/>
                 </View>
                 <Animated.View style={[
                     style.closeIconContainer,

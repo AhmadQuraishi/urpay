@@ -14,7 +14,8 @@ type Props = {
 };
 export const Payment_Modal_Item = (props: Props): any => {
     return (
-        <TouchableOpacity style={style.menuItem} onPress={props.action}>
+        <TouchableOpacity style={[style.menuItem, {borderBottomWidth: props.withBorder === false ? 0 : 1}]}
+                          onPress={props.action}>
             <Icon name={props.icon} width={30} height={30} fill={AppStyles.base_color_5}/>
             <View>
                 <Text size={6} weight={'regular'}

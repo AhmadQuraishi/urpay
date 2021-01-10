@@ -16,7 +16,6 @@ const style = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         borderColor: AppStyles.base_color_9,
-        borderBottomWidth: 1,
         paddingVertical: 20,
         paddingHorizontal: 40,
     },

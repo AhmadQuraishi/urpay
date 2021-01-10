@@ -1,18 +1,21 @@
 // @flow
 import * as React from 'react';
 import {Modal} from 'react-native';
-import {Util} from "../../util";
-import {useDispatch} from "react-redux";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import {Pages_ScanQR} from "../../components/Pages.scanQR";
-import {QRModal} from "../../components/QRModal";
-import {TransferProcess} from "../../components/TransferProcess";
-import type {QRType} from "../../util/types";
+import {Util} from '../../util';
+import {useDispatch} from 'react-redux';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {Pages_ScanQR} from '../../components/Pages.scanQR';
+import {QRModal} from '../../components/QRModal';
+import {TransferProcess} from '../../components/TransferProcess';
+import type {QRType} from '../../util/types';
+import {AppHeader} from '../../components/AppHeader';
+import {useNavigation} from '@react-navigation/core';
 
 
 type Props = {};
 export const Dashboard_Camera = (props: Props): * => {
     const dispatch = useDispatch();
+    const navigation = useNavigation();
     const [showQR, setShowQR] = React.useState(false);
     const [enableQRScanning, setEnableQRScanning] = React.useState(true);
     const [txnDetails, setTxnDetails] = React.useState<null | QRType>(null);
@@ -47,9 +50,14 @@ export const Dashboard_Camera = (props: Props): * => {
         setEnableQRScanning(true);
     }, []);
 
+    const goBack = () => {
+        navigation.goBack();
+    };
 
     return (
         <Pages_ScanQR showQRCode={showQRToggle} scannedQRCode={QRCodeScanned} enableQRScanning={enableQRScanning}>
+            <AppHeader leftIcon={{icon: 'Back', action: goBack}}
+                       style={{position: 'absolute', top: 0, backgroundColor: 'transparent'}}/>
             {
                 showQR &&
                 <Modal visible={true} transparent={true}>

@@ -71,6 +71,9 @@ export const TransactionsList = (props: Props) => {
                 setData(newData);
             }
         } catch (e) {
+            if(e?.errorCode === 'E430063'){
+                setData([]);
+            }
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
         }
     };

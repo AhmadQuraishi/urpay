@@ -24,6 +24,7 @@ import {TransactionsList} from '../container/transactions.list';
 import {TransactionDetails} from '../container/transactions.details';
 import Registration_IDVerification from '../container/auth.registration.idVerification';
 import {Registration_AbsherVerification_OTP} from '../container/auth.registration.absherVerification.otp';
+import {Dashboard_Camera} from '../container/dashboard/camera';
 
 
 const Tabs = createBottomTabNavigator();
@@ -45,8 +46,12 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'SendMoney'} component={SendMoneyRoutes}/>
             <StackNavigation.Screen name={'SendMoney_AddBeneficiary'} component={Beneficiaries_SendMoney}/>
             <StackNavigation.Screen name={'VerificationsList'} component={Registration_IDVerification}/>
+            <StackNavigation.Screen name={'TransactionsList'} component={TransactionsListRoutes}/>
+            <StackNavigation.Screen name={'TransactionsDetails'} component={TransactionDetails}/>
+            <StackNavigation.Screen name={'CameraScan'} component={Dashboard_Camera}/>
             <StackNavigation.Screen name={'Registration_AbsherVerification_OTP'}
                                     component={Registration_AbsherVerification_OTP}/>
+
         </StackNavigation.Navigator>
     );
 };
@@ -134,7 +139,7 @@ const PrivateRoutes = [
 
     },
     {
-        iconName: 'Cards2',
+        iconName: 'Cards',
         label: 'Transactions List',
         component: TransactionsListRoutes,
         name: 'Cards',
@@ -153,12 +158,6 @@ const PrivateRoutes = [
         component: DashboardRoutes,
         name: 'CardsWithdraw',
 
-    },
-    {
-        iconName: 'Profile2',
-        label: 'Profile',
-        component: Profile,
-        name: 'Profile',
     },
     {
         iconName: 'Locator',

@@ -16,6 +16,9 @@ export const PrivateRoutes = {
         VERIFICATIONS_LIST: 'VerificationsList',
         ABSHER_VERIFICATION_OTP: 'Registration_AbsherVerification_OTP',
         REQUEST_MONEY: 'RequestMoney',
+        TRANSACTIONS_LIST: 'TransactionsList',
+        TRANSACTION_DETAILS: 'TransactionsDetails',
+        CAMERA_SCAN: 'CameraScan',
 
     },
 };

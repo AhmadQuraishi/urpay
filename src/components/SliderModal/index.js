@@ -93,6 +93,7 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
                 }
                 {props.children}
             </Animated.View>
+
         </>
     );
 

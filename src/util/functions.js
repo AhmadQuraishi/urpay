@@ -731,8 +731,10 @@ class Functions {
                 if (isSuccess) {
                     if (direction === 'rtl') {
                         await I18nManager.forceRTL(true);
+                        await I18nManager.allowRTL(true)
                     } else {
                         await I18nManager.forceRTL(false);
+                        await I18nManager.allowRTL(false)
                     }
                     RNRestart.Restart();
                 }

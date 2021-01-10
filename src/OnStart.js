@@ -23,13 +23,13 @@ export const OnStart = (props: Props) => {
     React.useEffect(() => {
         let pushNotificationVar;
         checkContactsPermission();
-        requestNotificationsUserPermission()
-            .then((result) => {
-                if (result === true) {
-                    pushNotificationVar = readNotificationMessage()
-                }
-            })
-        return pushNotificationVar;
+        // requestNotificationsUserPermission()
+        //     .then((result) => {
+        //         if (result === true) {
+        //             pushNotificationVar = readNotificationMessage()
+        //         }
+        //     })
+        // return pushNotificationVar;
     }, []);
 
     /**
@@ -47,15 +47,19 @@ export const OnStart = (props: Props) => {
             }
         } else {
             try {
-                const permissionResult: boolean = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_CONTACTS);
+                const permissionResult: boolean = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.READ_CONTACTS);
                 if (permissionResult === false) {
                     //todo show the specific message and title
-                    const requestPermissionResult = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.WRITE_CONTACTS);
+                    const requestPermissionResult = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.READ_CONTACTS);
+                   console.log("the premision ", requestPermissionResult)
                     if (requestPermissionResult === PermissionsAndroid.RESULTS.GRANTED) {
                         await getContactsList();
                     }
+                }else{
+                    await getContactsList();
                 }
             } catch (e) {
+                console.log(e);
                 Util.Functions.Logging(e);
             }
         }

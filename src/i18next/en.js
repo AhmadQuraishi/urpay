@@ -16,6 +16,11 @@ export const en = {
         changeLanguage: 'Change Language',
         comingSoon: 'Coming soon!',
         resend: 'Resend',
+        sendMoney: 'Send Money',
+        scanQR: 'QR Payment',
+        requestMoney: 'Request Money',
+        billPayment: 'Bill Payment',
+        governmentPayment: 'Government Payment',
         messages: {
             1: 'Please enter',
             2: 'Set your biometrics for easier future login',

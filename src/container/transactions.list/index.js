@@ -21,7 +21,7 @@ import {TransactionSearch} from './search';
 type Props = {};
 export const TransactionsList = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
-    const {t} = useTranslation();
+    const {t, i18n} = useTranslation();
     const [data, setData] = React.useState(null);
     const [selectedTabIndex, setSelectedTabIndex] = React.useState(0);
     const [showFilter, setShowFilter] = React.useState(false);
@@ -138,11 +138,11 @@ export const TransactionsList = (props: Props) => {
     }, [searchValues.current]);
 
     const navigateToDetails = React.useCallback((id) => {
-        console.log(id);
-        props.navigation.push('transactionDetails');
+        props.navigation.push('transactionDetails', {txnId: id});
     }, []);
 
     const itemRender = React.useCallback(({item}) => {
+        const showData = Util.Functions.GetTransactionListData(item);
         /*
         //first one is the default for non know types
         ----Pay Wallet / PAY_MOBILE /SEND_MONEY
@@ -175,26 +175,23 @@ export const TransactionsList = (props: Props) => {
             LOGO - STATIC Icon
             transactionType: 'credit" amount in black 'debit' in red with minus
             transactionDateAndTime: for date and time
-
-
-
-
-
          */
         return (
-            <ListView_FlatListItemTransactional iconType={'text'}
+            <ListView_FlatListItemTransactional id={showData.id}
+                                                iconType={showData.logoType}
                                                 onPress={navigateToDetails}
                                                 firstRow={{
-                                                    leftValue: item.counterpartPartyNameEn,
+                                                    leftValue: showData.title,
                                                     rightValue: {
-                                                        val: Util.Functions.MoneyFormat(item.amount.value),
-                                                        currency: item.amount.currency,
+                                                        val: showData.amount,
+                                                        currency: showData.currency,
                                                     },
                                                 }}
                                                 secRow={{
-                                                    leftValue: Util.Functions.GetTxnType(item.transactionType),
-                                                    rightValue: item.timeFormat,
+                                                    leftValue: showData.subTitle,
+                                                    rightValue: showData.dateTime,
                                                 }}
+                                                transactionType={showData.type}
                                                 iconSettings={{iconColor: 'blue', bg: AppStyles.base_color_8}}
             />
         );

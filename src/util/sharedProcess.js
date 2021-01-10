@@ -69,6 +69,7 @@ class SharedProcess {
                         securityToken: response.body.securityToken,
                         principleId: response.body.principleId,
                         principleType: response.body.principleType,
+                        sessionId: response.body.sessionId,
                     });
                     //set user details that coming from login api
                     RootReducer.dispatch(SetUserDetails({

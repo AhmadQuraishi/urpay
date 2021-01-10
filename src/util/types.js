@@ -69,11 +69,14 @@ export interface FunctionsInterface {
     GetTxnType(type: string): string;
 
     GetCharsFromString(string: string): string;
+
+    GetTransactionListData(txnData: any): { id: string, title: string, subTitle: string, logoType: 'text' | 'icon' | 'img', amount: string, currency: string, type: string, dateTime: string };
 }
 
 export type WalletTypes = 'C' | 'M';
 
 export type APIHeaderType = {
+    sessionId?:string,
     deviceToken?: string,
     lang?: 'EN' | 'AR',
     devPlatform?: 'Android' | 'IOS',

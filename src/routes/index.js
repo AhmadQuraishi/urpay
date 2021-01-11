@@ -31,13 +31,17 @@ const MainRoutes = (props) => {
                 AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN),
             ]);
 
+            let loginStatus;
             if (isDeviceLoggedIn === 'true') {
-                dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+                loginStatus = LOGIN_STATUS.DEVICE_LOGGED_IN;
                 //set device token in the header
                 API.setHeaderData({deviceToken: deviceToken});
             } else {
-                dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
+                loginStatus = LOGIN_STATUS.DEVICE_NOT_REGISTERED;
             }
+            setTimeout(() => {
+                dispatch(SetLoginStatus(loginStatus));
+            }, 3000);
         } catch (e) {
             Util.Functions.Logging(e, 'error');
         }

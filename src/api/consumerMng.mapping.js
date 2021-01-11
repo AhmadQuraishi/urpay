@@ -3,7 +3,10 @@ import type {APIResponseStructureType, APIResponseType, WalletTypes} from '../ut
 import type {
     GetConsumerDetailsResType,
     GetConsumerProfileDisplayDetailsReqType,
-    GetConsumerProfileDisplayDetailsResType, UpdateProfileDetailsReqType, UpdateProfileDetailsResType,
+    GetConsumerProfileDisplayDetailsResType,
+    GetWalletConsumedLimitReqType,
+    UpdateProfileDetailsReqType,
+    UpdateProfileDetailsResType,
 } from './consumerMng.types';
 
 class ConsumerMngMapping {
@@ -119,6 +122,39 @@ class ConsumerMngMapping {
             {
                 withError: false,
                 body: {},
+            }
+        );
+    }
+
+    getWalletConsumedLimitReq(req: GetWalletConsumedLimitReqType) {
+        return ({
+            walletNumber: req.walletId,
+            transactionRequestTypeId: req.transactionId,
+        });
+    }
+
+    getWalletConsumedLimitRes(res: *) {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: body.consumptions.map(x => ({
+                    incomingMonthlyConsumption: x.incomingMonthlyConsumption,
+                    outgoingMonthlyConsumption: x.outgoingMonthlyConsumption,
+                    transactionGroupId: x.transactionGroupId,
+                })),
             }
         );
     }

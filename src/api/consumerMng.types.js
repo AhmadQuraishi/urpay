@@ -7,6 +7,8 @@ export interface ConsumerMngInterface {
     getConsumerProfileDisplayDetails(req: GetConsumerProfileDisplayDetailsReqType): Promise<{ body: GetConsumerProfileDisplayDetailsResType } & APIResponseType>,
 
     updateProfileSettings(req: UpdateProfileDetailsReqType): Promise<{ body: UpdateProfileDetailsResType } & APIResponseType>,
+
+    getWalletConsumedLimit(req: GetWalletConsumedLimitReqType): Promise<{ body: GetWalletConsumedLimitResType } & APIResponseType>,
 }
 
 export type GetConsumerDetailsReqType = {
@@ -54,3 +56,14 @@ export type UpdateProfileDetailsReqType = {
     showProfilePicture?: boolean
 }
 export type UpdateProfileDetailsResType = {}
+
+export type GetWalletConsumedLimitReqType = {
+    walletId: string,
+    transactionId: string
+}
+
+export type GetWalletConsumedLimitResType = {
+    incomingMonthlyConsumption: number,
+    outgoingMonthlyConsumption: number,
+    transactionGroupId: string
+}[]

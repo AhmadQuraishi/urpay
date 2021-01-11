@@ -4,7 +4,7 @@ import ConsumerMngMapping from './consumerMng.mapping';
 import type {APIHeaderType} from '../util/types';
 import type {
     GetConsumerDetailsReqType,
-    GetConsumerProfileDisplayDetailsReqType,
+    GetConsumerProfileDisplayDetailsReqType, GetWalletConsumedLimitReqType,
     UpdateProfileDetailsReqType,
 } from './consumerMng.types';
 import type {APIConstantsInterface} from './_constants.types';
@@ -68,6 +68,23 @@ class ConsumerMng extends ConsumerMngMapping {
                 type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.updateProfileDetailsRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async getWalletConsumedLimit(req: GetWalletConsumedLimitReqType): any {
+        const FUNCTION_URL = `v1/wallets/${req.walletId}/limits`;
+
+        const requestData = this.getWalletConsumedLimitReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            },{}, msgRqHdr, requestData);
+            return Promise.resolve(this.getWalletConsumedLimitRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

@@ -169,7 +169,7 @@ export const TopupProcess = (props: Props) => {
             });
 
             if (initiateResponse.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), 'danger'));
+                dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), 'danger', false));
                 stopLoader();
                 return Promise.reject();
             } else {
@@ -177,7 +177,7 @@ export const TopupProcess = (props: Props) => {
                     stopLoader();
                     props.onSuccess();
                 } else if (initiateResponse.body.require3DSecurity === false && initiateResponse.body.status !== Util.Constants.PAYMENT_STATUSES.SUCCESS) {
-                    dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), 'danger'));
+                    dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), 'danger', false));
                 } else if (initiateResponse.body.require3DSecurity === true) {
                     setSubmitting(false);
                     //return reject just to return the slider to original place
@@ -190,7 +190,7 @@ export const TopupProcess = (props: Props) => {
                 }
             }
         } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger', false));
             stopLoader();
             return Promise.reject();
         }
@@ -212,8 +212,8 @@ export const TopupProcess = (props: Props) => {
                 currency: 'SAR',
                 walletNum: walletNumber,
             });
-            if (confirmResponse.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(confirmResponse.errorCode), 'danger'));
+            if (confirmResponse.withError === true || confirmResponse.body.status !== 'SUCCESS') {
+                dispatch(SetToast(API.getErrorMessage(confirmResponse.errorCode), 'danger', false));
                 stopLoader();
                 return;
             } else {
@@ -222,7 +222,7 @@ export const TopupProcess = (props: Props) => {
                 props.onSuccess();
             }
         } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger', false));
             stopLoader();
         }
     };
@@ -231,45 +231,43 @@ export const TopupProcess = (props: Props) => {
     return (
         <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10} isModal={true}
                      heightSizes={[450, height * 0.85]} selectedHeightIndex={selectedHeightIndex}>
-            <CustomToast isParent={false}>
-                {/*this will animate let and right. The SliderModal will handle the animation top and downs */}
-                <Animated.View
-                    style={{
-                        flex: 1,
-                        flexDirection: 'row',
-                        opacity: slideAnimation.interpolate({
-                            inputRange: [1, 1.5, 2, 2.5, 3],
-                            outputRange: [1, 0.2, 1, 0.2, 1],
+            {/*this will animate let and right. The SliderModal will handle the animation top and downs */}
+            <Animated.View
+                style={{
+                    flex: 1,
+                    flexDirection: 'row',
+                    opacity: slideAnimation.interpolate({
+                        inputRange: [1, 1.5, 2, 2.5, 3],
+                        outputRange: [1, 0.2, 1, 0.2, 1],
+                    }),
+                    transform: [{
+                        translateX: slideAnimation.interpolate({
+                            inputRange: [1, 2, 3],
+                            outputRange: [0, I18nManager.isRTL ? width : -width, I18nManager.isRTL ? width * 2 : -width * 2],
                         }),
-                        transform: [{
-                            translateX: slideAnimation.interpolate({
-                                inputRange: [1, 2, 3],
-                                outputRange: [0, I18nManager.isRTL ? width : -width, I18nManager.isRTL ? width * 2 : -width * 2],
-                            }),
-                        }],
-                    }}>
-                    <View style={{width: width}}>
-                        <TopupProcess_ConfirmStep onClose={onClose} addNewCardAction={updateSelectedPage.bind(this, 3)}
-                                                  amt={props.amt} onConfirm={submitPayment.bind(this, selectedCard)}
-                                                  changeCard={updateSelectedPage.bind(this, 3)} fees={validateData}
-                                                  isConfirmDisabled={selectedCard === null}
-                                                  selectedCardDetails={selectedCard}/>
-                    </View>
-                    <View style={{width: width}}>
-                        <TopupProcess_SelectCard goBack={updateSelectedPage.bind(this, 1)}
-                                                 addCard={updateSelectedPage.bind(this, 3)}/>
-                    </View>
-                    <View style={{width: width}}>
-                        <Pages_AddCreditCard close={updateSelectedPage.bind(this, 1)} onSubmit={addNewCard}/>
-                    </View>
-                </Animated.View>
-                {
-                    submitting && <Loader visible={true}/>
-                }
-                {
-                    microSiteURL !== null && <MicroSite url={microSiteURL} close={closeMicroSite}/>
-                }
-            </CustomToast>
+                    }],
+                }}>
+                <View style={{width: width}}>
+                    <TopupProcess_ConfirmStep onClose={onClose} addNewCardAction={updateSelectedPage.bind(this, 3)}
+                                              amt={props.amt} onConfirm={submitPayment.bind(this, selectedCard)}
+                                              changeCard={updateSelectedPage.bind(this, 3)} fees={validateData}
+                                              isConfirmDisabled={selectedCard === null}
+                                              selectedCardDetails={selectedCard}/>
+                </View>
+                <View style={{width: width}}>
+                    <TopupProcess_SelectCard goBack={updateSelectedPage.bind(this, 1)}
+                                             addCard={updateSelectedPage.bind(this, 3)}/>
+                </View>
+                <View style={{width: width}}>
+                    <Pages_AddCreditCard close={updateSelectedPage.bind(this, 1)} onSubmit={addNewCard}/>
+                </View>
+            </Animated.View>
+            {
+                submitting && <Loader visible={true}/>
+            }
+            {
+                microSiteURL !== null && <MicroSite url={microSiteURL} close={closeMicroSite}/>
+            }
         </SliderModal>
     );
 };

@@ -84,12 +84,10 @@ export const SliderModal_Expandable:* = React.forwardRef((props: Props, ref: any
         _yTranslateAnimation.flattenOffset();
         setIsSlideEnabled(false);
         Animated.timing(_yTranslateAnimation, {
-            toValue: 0,
-            duration: 200,
+            toValue: props.showingHeight,
+            duration: 250,
             useNativeDriver: true,
-        }).start(() => {
-            setIsSlideEnabled(true);
-        });
+        }).start();
     };
 
     React.useImperativeHandle(ref, () => ({
@@ -122,15 +120,17 @@ export const SliderModal_Expandable:* = React.forwardRef((props: Props, ref: any
                     </Animated.View>
                 </TouchableWithoutFeedback>
             }
+
             <PanGestureHandler onGestureEvent={isSlideEnabled === false ? undefined : onMove()}
                                onHandlerStateChange={onStateChange}>
                 <Animated.View ref={modalRef} onLayout={onLayoutReady} style={[style.mainContainer, {
+                    minHeight:props.showingHeight,
                     bottom: -compHeight + props.showingHeight,
                     backgroundColor: `rgba(${Util.Functions.HexToRgb(props.bgColor || '#000')}, ${props.bgOpacity || 0.2})`,
                     transform: [{
                         translateY: compHeight && _yTranslateAnimation.interpolate({
-                            inputRange: [-compHeight + (props.showingHeight - 2), compHeight - props.showingHeight],
-                            outputRange: [-compHeight + (props.showingHeight - 2), compHeight - props.showingHeight],
+                            inputRange: [-compHeight + (props.showingHeight - 2), compHeight],
+                            outputRange: [-compHeight + (props.showingHeight - 2), compHeight ],
                             extrapolate: 'clamp',
                         }),
                     }],

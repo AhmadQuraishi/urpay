@@ -7,6 +7,7 @@ import Text from '../Text';
 import {AppStyles} from '../../App.style';
 import Icon from '../Icons';
 import {BlurContainer} from '../BlurContainer';
+import CustomToast from '../customToast';
 
 type Props = {
     onClose: ()=>void,
@@ -82,7 +83,7 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
                             </Text>
                             {
                                 props.showClose &&
-                                <TouchableOpacity onPress={onClose} style={{padding: 10}}>
+                                <TouchableOpacity hitSlop={{left:5,right:5,top:5,bottom:5}} onPress={onClose} style={{padding: 10}}>
                                     <Icon fill={props.closeIconColor ? props.closeIconColor : AppStyles.base_color_10}
                                           name={'Cancel'} width={15}
                                           height={15}/>
@@ -99,11 +100,13 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
     if (props.isModal === true) {
         return (
             <Modal visible={true} statusBarTranslucent={true} transparent={true} style={{flex: 1}}>
-                <BlurContainer type={'light'} blurAmount={5} style={{width: '100%', height: '100%'}}>
-                    {
-                        renderContent()
-                    }
-                </BlurContainer>
+                <CustomToast isParent={false}>
+                    <BlurContainer type={'light'} blurAmount={5} style={{width: '100%', height: '100%'}}>
+                        {
+                            renderContent()
+                        }
+                    </BlurContainer>
+                </CustomToast>
             </Modal>
         );
     } else {

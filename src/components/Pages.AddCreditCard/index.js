@@ -111,28 +111,7 @@ export const Pages_AddCreditCard = (props: Props) => {
                                                keyboardType={'numeric'}
                                                placeholder={'XXX'} style={{marginBottom: 10, flex: 1}}/>
                                     </View>
-                                    <View style={{
-                                        flexDirection: 'row',
-                                        justifyContent: 'space-between',
-                                        alignItems: 'center',
-                                        marginBottom: 10,
-                                        paddingRight: 10,
-                                    }}>
-                                        <Text type={'label'}>Save this card for future</Text>
-                                        <Field name={'saveCard'} component={Switcher}/>
-                                    </View>
-                                    <Field name={'nickname'} component={InputField} label={'Nickname'}
-                                           placeholder={'Nickname'} style={{marginBottom: 10, flex: 1}}/>
-                                    <View style={{
-                                        flexDirection: 'row',
-                                        justifyContent: 'space-between',
-                                        alignItems: 'center',
-                                        marginBottom: 10,
-                                        paddingRight: 10,
-                                    }}>
-                                        <Text type={'label'}>Make it favorite</Text>
-                                        <Field name={'isFav'} component={Switcher}/>
-                                    </View>
+
                                     <Button label={'Submit'} action={handleSubmit} type={'primary'}
                                             style={{marginTop: 30, marginBottom: 30}}/>
 

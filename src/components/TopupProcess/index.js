@@ -135,8 +135,26 @@ export const TopupProcess = (props: Props) => {
                 Util.Functions.RSAEncryption(cardDetails.cardHolderName),
                 Util.Functions.RSAEncryption(cardDetails.cvv),
             ]);
+            const txnRequestType = Util.Functions.GetCreditCardType(cardDetails.cardNumber);
+
+            let requestType;
+            switch (txnRequestType) {
+                case Util.Constants.CREDIT_CARD_TYPES.MADA:
+                    requestType = Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA;
+                    break;
+                case Util.Constants.CREDIT_CARD_TYPES.VISA:
+                    requestType = Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
+                    break;
+                case Util.Constants.CREDIT_CARD_TYPES.MASTER:
+                    requestType = Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER;
+                    break;
+                default:
+                    requestType = Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
+                    break;
+            }
+
             var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
-                txnRequestType: getTxnType(cardNum),
+                txnRequestType: requestType,
                 amt: parseFloat(props.amt),
                 cardHolderName: name,
                 cardNum: cardNum,
@@ -146,7 +164,7 @@ export const TopupProcess = (props: Props) => {
                 type: Util.Constants.TOPUP_TYPES.CREDIT,
                 walletNum: walletNumber,
                 expiryDate: cardDetails.expiry,
-                cardNetwork: Util.Functions.GetCreditCardType(cardNum),
+                cardNetwork: Util.Functions.GetCreditCardType(cardDetails.cardNumber),
 
             });
 

@@ -46,7 +46,7 @@ export interface FunctionsInterface {
 
     DateTimeFormat(date: string, withTime: boolean, isRelative: boolean, lng: 'en' | 'ar'): string;
 
-    GetCreditCardType(card: string): string | false;
+    GetCreditCardType(card: string): string;
 
     CalculateFees(data: { category: string, txnAmt: number, percentage?: number, feeAmt: number, vatAmt: number }): { total: number, fee: number };
 

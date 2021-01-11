@@ -63,3 +63,4 @@ export type GetTierDetailsResType = {
         transactionRequestTypeId: number
     }[]
 }
+

@@ -43,15 +43,15 @@ export const Dashboard_TopSection = (props: Props): * => {
         }
     };
 
-    const addMoney = React.useCallback(() => {
+    const addMoney = () => {
         if (reduxState.UserDetails.wallets[0].tier === Util.Constants.TIERS_LIST.A) {
             navigation.push(PrivateRoutes.DASHBOARD.VERIFICATIONS_LIST);
-        }else if(reduxState.UserDetails.consumerStatus !== Util.Constants.USER_STATUS.ACTIVE){
+        } else if (reduxState.UserDetails.consumerStatus !== Util.Constants.USER_STATUS.ACTIVE) {
             navigation.push(PrivateRoutes.DASHBOARD.PROFILE_KYC);
         } else {
             navigation.push('TopupList');
         }
-    }, []);
+    };
 
     const tabsActions = (action: string) => {
         switch (action) {

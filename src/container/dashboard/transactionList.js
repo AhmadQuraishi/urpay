@@ -57,7 +57,8 @@ export const Dashboard_TransactionsList = (props: Props): * => {
         }, []);
 
         return (
-            <SliderModal_Expandable ref={modalRef} showingHeight={140} blurBG={10} bgColor={'#fff'} bgOpacity={1}>
+            <SliderModal_Expandable ref={modalRef} showingHeight={230} totalHeight={400} blurBG={10} bgColor={'#fff'}
+                                    bgOpacity={1}>
                 <Dashboard_Headers title={'Last Transaction'} seeAllAction={seeAllAction}/>
                 {
                     txnList === null ?

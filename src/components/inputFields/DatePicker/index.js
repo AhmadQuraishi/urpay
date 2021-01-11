@@ -136,6 +136,7 @@ export const DatePicker = (props: Props) => {
                         <DateTimePicker
                             value={date || props.initialDate}
                             mode={'date'}
+                            textColor={'#000'}
                             is24Hour={true}
                             display="spinner"
                             onChange={onChange}

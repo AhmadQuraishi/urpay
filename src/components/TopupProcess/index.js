@@ -16,6 +16,7 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import MicroSite from '../MicrositeWebView';
 import {useTranslation} from 'react-i18next';
 import CustomToast from '../customToast';
+import {getFirstInstallTime} from 'react-native-device-info';
 
 type Props = {
     close: ()=>void,
@@ -32,12 +33,41 @@ export const TopupProcess = (props: Props) => {
     const {width, height} = Util.Functions.GetDeviceDimensions();
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
+    const [validateData, setValidateData] = React.useState<{ fee: number, vat: number, total: number }>(null);
     const [microSiteURL, setMicroSiteURL] = React.useState(null);
+    const initiateResponseRef = React.useRef();
     const [submitting, setSubmitting] = React.useState(false);
     const [selectedHeightIndex, setSelectedHeightIndex] = React.useState(1);
     const [selectedCard, setSelectedCard] = React.useState(null);
     const slideAnimation = React.useRef(new Animated.Value(1)).current;
 
+
+    React.useEffect(() => {
+
+    }, []);
+
+
+    const validateTxn = async (cardType: CreditCardDetailsType) => {
+        try {
+            const response = await API.API_Calls.Payments.validateCardTopUp({
+                amt: props.amt,
+                cardNetwork: cardType,
+                currency: 'sar',
+                walletNum: reduxState.UserDetails.wallets[0].id,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+            } else {
+                const fees = response.body.bankFeeAmount + response.body.feeAmount;
+                const vat = response.body.vatAmount + response.body.bankVATAmount;
+                const total = response.body.principleAmount + fees + vat;
+                setValidateData({fee: fees, vat: vat, total: total});
+            }
+
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode)));
+        }
+    };
 
     const onClose = React.useCallback(() => {
         modalRef.current.onClose();
@@ -72,6 +102,7 @@ export const TopupProcess = (props: Props) => {
             dispatch(SetToast(t('topUp.messages.2'), 'warning'));
         }
         setMicroSiteURL(null);
+        confirmPayment();
     }, []);
 
 
@@ -135,6 +166,8 @@ export const TopupProcess = (props: Props) => {
                     let microSiteURL = initiateResponse.body.callBack3DSecurityURL;
                     microSiteURL = microSiteURL.replace(/amp;/g, '');
                     setMicroSiteURL(microSiteURL);
+                    //set the response in ref to be able to access it in confirm payment
+                    initiateResponseRef.current = initiateResponse;
                     return Promise.reject();
                 }
             }
@@ -151,10 +184,14 @@ export const TopupProcess = (props: Props) => {
      * @returns {Promise<void>}
      */
     const confirmPayment = async () => {
+        const walletNumber = reduxState.UserDetails.wallets[0].id;
         //todo we have to check with BE what other statuses we have to handle and what related messages
         try {
             const confirmResponse = await API.API_Calls.Payments.confirmCardTopUp({
-                txnRefNum: initiateResponse.body.txnRefNum,
+                txnRefNum: initiateResponseRef.current.body.txnRefNum,
+                paymentRefNum: initiateResponseRef.current.body.paymentRefNum,
+                amt: parseFloat(props.amt),
+                currency: 'SAR',
                 walletNum: walletNumber,
             });
             if (confirmResponse.withError === true) {
@@ -196,7 +233,7 @@ export const TopupProcess = (props: Props) => {
                     <View style={{width: width}}>
                         <TopupProcess_ConfirmStep onClose={onClose} addNewCardAction={updateSelectedPage.bind(this, 3)}
                                                   amt={props.amt} onConfirm={submitPayment.bind(this, selectedCard)}
-                                                  changeCard={updateSelectedPage.bind(this, 3)}
+                                                  changeCard={updateSelectedPage.bind(this, 3)} fees={validateData}
                                                   isConfirmDisabled={selectedCard === null}
                                                   selectedCardDetails={selectedCard}/>
                     </View>

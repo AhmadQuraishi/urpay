@@ -12,12 +12,14 @@ import type {ReducerTypes} from '../../redux/redux.reducers';
 import {Util} from '../../util';
 import {useNavigation} from '@react-navigation/core';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import {ActivityIndicator} from '../../components/ActivityIndicator';
 
 
 type Props = {};
 export const Dashboard_TransactionsList = (props: Props): * => {
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
+    const modalRef = React.useRef();
     const navigation = useNavigation();
     const [txnList, setTxnList] = React.useState(null);
 
@@ -41,12 +43,12 @@ export const Dashboard_TransactionsList = (props: Props): * => {
                 setTxnList(data);
             }
         } catch (e) {
+            modalRef.current.close();
             //todo we have to check if the error is empty list
         }
     };
 
     const seeAllAction = React.useCallback(() => {
-        console.log('presse');
         navigation.push(PrivateRoutes.DASHBOARD.TRANSACTIONS_LIST);
     }, []);
 
@@ -54,38 +56,45 @@ export const Dashboard_TransactionsList = (props: Props): * => {
         navigation.push(PrivateRoutes.DASHBOARD.TRANSACTION_DETAILS, {txnId: id});
     }, []);
 
-    if (txnList === null) {
-        return null;
-    }
     return (
-        <SliderModal_Expandable showingHeight={140} blurBG={10} bgColor={'#fff'} bgOpacity={1}>
+        <SliderModal_Expandable ref={modalRef} showingHeight={140} blurBG={10} bgColor={'#fff'} bgOpacity={1}>
             <Dashboard_Headers title={'Last Transaction'} seeAllAction={seeAllAction}/>
-            <ScrollView scrollEnabled={false}
-                        contentContainerStyle={{padding: AppStyles.page_padding, backgroundColor: 'transparent'}}>
-                {
-                    txnList.map(x => {
-                        const data = Util.Functions.GetTransactionListData(x);
-                        return (
-                            <ListView_FlatListItemTransactional id={data.id} iconType={data.logoType}
-                                                                onPress={onTxnPressed}
-                                                                transactionType={data.type}
-                                                                secRow={{
-                                                                    leftValue: data.subTitle,
-                                                                    rightValue: data.dateTime,
-                                                                }}
-                                                                firstRow={{
-                                                                    leftValue: data.title,
-                                                                    rightValue: {
-                                                                        val: data.amount,
-                                                                        currency: data.currency,
-                                                                    },
-                                                                }}/>
-                        );
+            {
+                txnList === null ?
+                    <ActivityIndicator style={{marginTop:20}}/> :
+                    <ScrollView scrollEnabled={false}
+                                contentContainerStyle={{
+                                    padding: AppStyles.page_padding,
+                                    backgroundColor: 'transparent',
+                                }}>
+                        {
+                            txnList.map(x => {
+                                const data = Util.Functions.GetTransactionListData(x);
+                                return (
+                                    <ListView_FlatListItemTransactional id={data.id}
+                                                                        iconType={data.logoType}
+                                                                        onPress={onTxnPressed}
+                                                                        transactionType={data.type}
+                                                                        secRow={{
+                                                                            leftValue: data.subTitle,
+                                                                            rightValue: data.dateTime,
+                                                                        }}
+                                                                        firstRow={{
+                                                                            leftValue: data.title,
+                                                                            rightValue: {
+                                                                                val: data.amount,
+                                                                                currency: data.currency,
+                                                                            },
+                                                                        }}/>
+                                );
 
-                    })
-                }
-            </ScrollView>
+                            })
+                        }
+                    </ScrollView>
+
+            }
         </SliderModal_Expandable>
 
     );
-};
+}
+;

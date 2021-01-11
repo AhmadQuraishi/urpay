@@ -9,25 +9,25 @@ import {
     TouchableWithoutFeedback,
     ScrollView,
 } from 'react-native';
+import _ from 'lodash';
 import {style} from './style';
+import API from '../../api';
 import Text from '../Text';
 import {AppHeader} from '../AppHeader';
 import Button from '../Button';
 import {Util} from '../../util';
 import {Amount} from '../Amount';
-import FormBody from '../FormBody';
 import {ProgressBar} from '../ProgressBar';
 import {useTranslation} from 'react-i18next';
-import {enter} from 'react-native/Libraries/Utilities/ReactNativeTestTools';
 import Switcher from '../Switcher';
-import {SelectInput} from '../inputFields/SelectInput';
 import {AppStyles} from '../../App.style';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {useSelector} from 'react-redux';
 
 type Props = {
     headerTitle: string,
     showAccountInfo?: boolean,
-    balance: string,
-    max: string,
+    txnType: string,
     currency: string,
     remaining: string,
     closeIcon: string,
@@ -43,11 +43,54 @@ type Props = {
 
 const Pages_EnterAmt = (props: Props) => {
     const {t} = useTranslation();
+    const reduxState: ReducerTypes = useSelector(state => state);
     const textRef = useRef(null);
     const [amount, setAmount] = React.useState('00.00');
     const [inputFieldVal, setInputFieldVal] = React.useState();
     const [includeFeesFlag, setIncludeFeesFlag] = React.useState(null);
+    const [loading, setLoader] = React.useState(false);
     const amountToSend = React.useRef(0);
+
+    React.useEffect(() => {
+        getConsumedLimit();
+    }, []);
+
+    /**
+     * Get consumed limit based on transaction
+     * @returns {Promise<void>}
+     */
+    const getConsumedLimit = async () => {
+        try {
+            setLoader(true);
+            const response = await API.API_Calls.ConsumerMng.getWalletConsumedLimit({
+                walletId: reduxState.UserDetails.wallets[0].id,
+                transactionId: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
+            });
+            if (response.withError === false) {
+                console.log(response.body);
+            } else {
+                Util.Functions.Logging(response.errorCode, 'error');
+            }
+            setLoader(false);
+        } catch (e) {
+            Util.Functions.Logging(e, 'info');
+            setLoader(false);
+        }
+    };
+
+    /**
+     * get transaction max limit based on transaction type
+     * @returns {number|*|number}
+     */
+    const getTxnLimitMax = () => {
+        const tierLimits = reduxState.UserDetails.tierDetails.allowedTransactionRequestTypes;
+        const txnLimitDetails = _.find(tierLimits, {transactionRequestTypeCode: props.txnType});
+        if (txnLimitDetails === undefined) {
+            return Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance);
+        } else {
+            return Util.Functions.MoneyFormat(txnLimitDetails.maxTransactionAmountLimit || 0);
+        }
+    };
 
     const changingAmount = (value) => {
         let leftValues;
@@ -65,7 +108,7 @@ const Pages_EnterAmt = (props: Props) => {
         }
         const limitCalc = calculateLimitProgress(leftValues + '.' + rightValues);
 
-        if (limitCalc.reachMax !== true) {
+        if (true) {
             setInputFieldVal(value);
             setAmount(leftValues + '.' + rightValues);
         }
@@ -83,8 +126,10 @@ const Pages_EnterAmt = (props: Props) => {
             enteredAmt = amount.replace(',', '');
         }
         enteredAmt = parseFloat(enteredAmt);
-        const remaining = parseFloat(props.remaining);
-        const max = props.max;
+
+        const balance = reduxState.UserDetails.availableBalance;
+        const remaining = parseFloat(balance);
+        const max = Util.Functions.MoneyFormatRemove(getTxnLimitMax());
         const percentage = ((enteredAmt + remaining) / max) * 100;
 
         return ({
@@ -111,7 +156,6 @@ const Pages_EnterAmt = (props: Props) => {
     }, [textRef, amount]);
 
 
-    console.log('-----', props.balance);
     return (
         <View style={style.container}>
             <AppHeader headerText={props.headerTitle} leftIcon={{icon: props.closeIcon, action: props.closeAction}}/>
@@ -136,11 +180,10 @@ const Pages_EnterAmt = (props: Props) => {
                 </TouchableWithoutFeedback>
             </View>
             {
-                typeof props.remaining !== 'undefined' &&
                 <ProgressBar startColor={'red'} endColor={'blue'} percentage={`${calculateLimitProgress().percentage}%`}
                              style={{borderRadius: 0}}/>
             }
-            <ScrollView contentContainerStyle={style.infoContainer}>
+            <ScrollView contentContainerStyle={style.infoContainer} keyboardShouldPersistTaps='handled'>
                 {
                     props.showAccountInfo &&
                     <View>
@@ -149,7 +192,7 @@ const Pages_EnterAmt = (props: Props) => {
                                 {t('topUp.remaining')}: {Util.Functions.MoneyFormat(props.remaining)}
                             </Text>
                             <Text size={4}>
-                                {t('topUp.max')}: {Util.Functions.MoneyFormat(props.max)}
+                                {t('topUp.max')}: {getTxnLimitMax()}
                             </Text>
                         </View>
                         <View style={style.row}>
@@ -158,9 +201,10 @@ const Pages_EnterAmt = (props: Props) => {
                                 {t('topUp.currentBalance')}
                             </Text>
 
-                            <Amount amount={Util.Functions.MoneyFormat(parseFloat(props.balance))}
-                                    amountStyle={{fontSize: Util.Functions.FontSize(4)}}
-                                    currencyStyle={{fontSize: Util.Functions.FontSize(0)}} currency={'SAR'}/>
+                            <Amount
+                                amount={Util.Functions.MoneyFormat(parseFloat(reduxState.UserDetails.availableBalance))}
+                                amountStyle={{fontSize: Util.Functions.FontSize(4)}}
+                                currencyStyle={{fontSize: Util.Functions.FontSize(0)}} currency={'SAR'}/>
                         </View>
                         {
                             props.showIncludeFeesToggle === true &&
@@ -180,7 +224,7 @@ const Pages_EnterAmt = (props: Props) => {
                             borderRadius: 5,
                             backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
                             paddingVertical: 10,
-                            paddingHorizontal:5
+                            paddingHorizontal: 5,
                         }}>
                             <Text size={4} weight={'regular'}
                                   style={{

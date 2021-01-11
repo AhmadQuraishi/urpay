@@ -1,6 +1,7 @@
 // @flow
 
 import AsyncStorage from '@react-native-community/async-storage';
+import messaging from '@react-native-firebase/messaging';
 import {RootReducer} from '../../App';
 import API from '../api';
 import {Util} from './index';
@@ -99,6 +100,14 @@ class SharedProcess {
             }
 
             try {
+                const FCMToken = await messaging().getToken();
+                if (FCMToken) {
+                    try {
+                        await API.API_Calls.Notifications.notificationTokenManage({pushNotificationToken: FCMToken});
+                    }catch (e){
+                        console.log(e);
+                    }
+                }
                 const [consumerDetails, walletDetails, tierDetails] = await Promise.all([
                     API.API_Calls.ConsumerMng.getConsumerDetails({consumerId: response.body.consumerId}),
                     API.API_Calls.WalletManage.getWalletDts({walletId: response.body.wallets[0].id}),
@@ -209,7 +218,7 @@ class SharedProcess {
                     response.body.virtualIBAN;
                 } else {
                     RootReducer.dispatch(SetUserDetails({
-                        availableBalance: response.body.availableBalance
+                        availableBalance: response.body.availableBalance,
                     }));
                 }
             } catch (e) {
@@ -236,7 +245,6 @@ class SharedProcess {
     }
 
 
-
     /**
      * Get Contacts List and save them in the reducer
      * @returns {Promise<void>}
@@ -247,18 +255,18 @@ class SharedProcess {
 
         for (let x = 0; x < contactsList.length; x++) {
             const contact = contactsList[x];
-            if (contact.givenName === "") {
+            if (contact.givenName === '') {
                 continue;
             }
             for (let y = 0; y < contact.phoneNumbers.length; y++) {
-                let phone = contact.phoneNumbers[y]
+                let phone = contact.phoneNumbers[y];
                 phone.number = phone.number.replace(/\s/g, '');
                 const index = y;
-                const allowedMobilesReg = new RegExp("^\\+9665[0-9]*|^9665[0-9]*|^009665[0-9]*|^05[0-9]*")
+                const allowedMobilesReg = new RegExp('^\\+9665[0-9]*|^9665[0-9]*|^009665[0-9]*|^05[0-9]*');
                 if (allowedMobilesReg.test(phone.number) === false) {
                     continue;
                 }
-                const middleName = contact.middleName ? contact.middleName[0] : "";
+                const middleName = contact.middleName ? contact.middleName[0] : '';
                 const letterThum = `${contact.givenName[0]} ${contact.familyName[0]}`;
                 const fullName = [contact.givenName];
                 if (contact.middleName) {
@@ -273,19 +281,19 @@ class SharedProcess {
                     firstName: contact.givenName,
                     lastName: contact.familyName,
                     middleName: middleName,
-                    fullName: fullName.join(" "),
+                    fullName: fullName.join(' '),
                     mobile: phone.number,
                     mobileLabel: phone.label,
                     email: contact.emailAddresses,
                     img: contact.thumbnailPath,
                     letterThum: letterThum,
-                })
+                });
             }
         }
         //sort by full Name
-        const result = _.sortBy(finalContacts, ["fullName"]);
+        const result = _.sortBy(finalContacts, ['fullName']);
         dispatch(SetContactsListAction(result));
-    }
+    };
 }
 
 module.exports = new SharedProcess();

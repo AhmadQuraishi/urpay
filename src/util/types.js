@@ -71,12 +71,14 @@ export interface FunctionsInterface {
     GetCharsFromString(string: string): string;
 
     GetTransactionListData(txnData: any): { id: string, title: string, subTitle: string, logoType: 'text' | 'icon' | 'img', amount: string, currency: string, type: string, dateTime: string };
+
+    CheckContactsPermission(askForPermission: boolean): Promise<boolean>
 }
 
 export type WalletTypes = 'C' | 'M';
 
 export type APIHeaderType = {
-    sessionId?:string,
+    sessionId?: string,
     deviceToken?: string,
     lang?: 'EN' | 'AR',
     devPlatform?: 'Android' | 'IOS',

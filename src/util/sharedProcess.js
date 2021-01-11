@@ -104,7 +104,7 @@ class SharedProcess {
                 if (FCMToken) {
                     try {
                         await API.API_Calls.Notifications.notificationTokenManage({pushNotificationToken: FCMToken});
-                    }catch (e){
+                    } catch (e) {
                         console.log(e);
                     }
                 }
@@ -196,9 +196,9 @@ class SharedProcess {
                     showName: consumerDetails.body.showName,
                     wallets: consumerDetails.body.wallets.map(wallet => ({
                         type: wallet.type,
-                        id: wallet.id,
+                        id: wallet.walletNum,
                         tier: wallet.tierId,
-                        walletNum: wallet.id,
+                        walletNum: wallet.walletNum,
                     })),
                 }));
                 return Promise.resolve();

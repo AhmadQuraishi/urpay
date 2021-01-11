@@ -778,7 +778,7 @@ class Functions {
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
                 return 'WALLET TO MOBILE';
             case Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
-                return 'MASTER CARD';
+                return 'Mastercard';
             case Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA:
                 return 'VISA';
             case Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
@@ -894,7 +894,7 @@ class Functions {
                 showData = {
                     id: txnData.transactionReferenceId,
                     title: `${this.GetTxnType(txnData.transactionRequestType)} (*${txnData.cardSuffix})`,
-                    subTitle: 'Add Money',
+                    subTitle: 'Add Money - Credit Card',
                     amount: Util.Functions.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
                     logoType: 'icon',

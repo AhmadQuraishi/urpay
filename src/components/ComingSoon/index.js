@@ -33,7 +33,7 @@ export const ComingSoon = (props: Props) => {
         <SliderModal ref={modalRef} onClose={onClosedFinished} isModal={true} closeOnClickOutside={true}
                      showClose={true} heightSizes={[350]}
                      selectedHeightIndex={1} titleContainerStyle={{backgroundColor: 'transparent'}}>
-            <TouchableOpacity onPress={onClose}
+            <TouchableOpacity onPress={onClose} hitSlop={{top:5,bottom:5,left:5,right:5}}
                               style={style.closeIcon}>
                 <Icon name={'Cancel'} width={20} height={20} fill={AppStyles.base_color_10}/>
             </TouchableOpacity>

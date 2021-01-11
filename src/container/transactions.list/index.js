@@ -31,7 +31,7 @@ export const TransactionsList = (props: Props) => {
     const searchValues = React.useRef<{ dateFrom: string, dateTo: string, txnType: string, sign: string }>({});
     const pageDetails = React.useRef<{ pageNumber: number, recordPerPage: number, numberOfRecords: null | number }>({
         pageNumber: 0,
-        recordPerPage: 10,
+        recordPerPage: 20,
         numberOfRecords: null,
     });
 
@@ -51,8 +51,8 @@ export const TransactionsList = (props: Props) => {
             }
             const response = await API.API_Calls.Transfers.transactionHistory({
                 walletNum: reduxState.UserDetails.wallets[0].id,
-                offset: pageNumber * 10,
-                limit: 10,
+                offset: pageNumber * pageDetails.current.recordPerPage,
+                limit: pageDetails.current.recordPerPage,
                 sign: searchValues.current.sign,
                 type: searchValues.current.txnType,
                 dateFrom: searchValues.current.dateFrom?.format('YYYY-MM-DD'),
@@ -72,7 +72,9 @@ export const TransactionsList = (props: Props) => {
             }
         } catch (e) {
             if (e?.errorCode === 'E430063') {
-                setData([]);
+                if(data === null) {
+                    setData([]);
+                }
             }else {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }

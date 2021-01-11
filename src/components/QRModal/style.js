@@ -24,6 +24,13 @@ const style = StyleSheet.create({
         flex: 1,
         alignItems: 'center',
         justifyContent: 'center',
+    },
+    logoContainer:{
+        position: 'absolute',
+        zIndex: 10,
+        backgroundColor: AppStyles.primary_color_2,
+        padding: 8,
+        borderRadius:30
     }
 })
 

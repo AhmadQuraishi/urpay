@@ -3,14 +3,14 @@ import * as React from 'react';
 import {View, Modal, TouchableOpacity, Animated, Easing} from 'react-native';
 import QRCode from 'react-native-qrcode-svg';
 import style from './style';
-import {Util} from "../../util";
-import Text from "../Text";
-import Icon from "../Icons";
-import {AppStyles} from "../../App.style";
-import {ProfilePicture} from "../ProfilePicture";
-import AsyncStorage from "@react-native-community/async-storage";
-import {SliderModal} from "../SliderModal";
-import {useTranslation} from "react-i18next";
+import {Util} from '../../util';
+import Text from '../Text';
+import Icon from '../Icons';
+import {AppStyles} from '../../App.style';
+import {ProfilePicture} from '../ProfilePicture';
+import AsyncStorage from '@react-native-community/async-storage';
+import {SliderModal} from '../SliderModal';
+import {useTranslation} from 'react-i18next';
 
 
 type Props = {
@@ -41,7 +41,7 @@ export const QRModal = (props: Props) => {
 
 
     const getMyQRCode = async () => {
-        const walletID = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.WALLET_ID)
+        const walletID = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.WALLET_ID);
         let userName = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME);
         console.log(userName);
         userName = JSON.parse(userName);
@@ -61,15 +61,15 @@ export const QRModal = (props: Props) => {
             transAmount: 15.75,
             merchantName: 'FALCON CAFE',
             merchantCity: 'RIYADH',
-            crc: 6304
+            crc: 6304,
         });
         setQRCodeComp({qr: qr, userName: userName});
     };
 
 
-
     return (
-        <SliderModal ref={modalRef} isModal={false} onClose={props.close} heightSizes={[modalHeight]}
+        <SliderModal ref={modalRef} closeOnClickOutside={true} isModal={false} onClose={props.close}
+                     heightSizes={[modalHeight]}
                      selectedHeightIndex={1}>
             <View style={{flex: 1}}>
                 <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
@@ -80,7 +80,10 @@ export const QRModal = (props: Props) => {
                                     profileName={props.userName || qrCodeComp?.userName}
                                     profileNameTextStyle={{color: AppStyles.base_color_1}}/>
 
-                    <View style={{flex: 1, justifyContent: 'center'}}>
+                    <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+                        <View style={style.logoContainer}>
+                            <Icon name={'URPay'} width={30} height={30} fill={'#fff'}/>
+                        </View>
                         {
                             qrCodeComp !== null &&
                             <QRCode

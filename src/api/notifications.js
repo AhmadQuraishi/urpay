@@ -68,22 +68,6 @@ class Notification extends NotificationMapping {
             return Promise.reject(e);
         }
     }
-
-    async notificationTokenUpdate(req: NotificationTokenManageReqType): any {
-        const FUNCTION_URL = `v1/notifications/notification-token/update`;
-        const requestData = this.notificationTokenUpdateReq(req);
-        const msgRqHdr: APIHeaderType = {};
-
-        try {
-            const response = await this.CallAPI('post', {
-                url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.NOTIFICATIONS,
-            }, {}, msgRqHdr, requestData);
-            return Promise.resolve(this.notificationTokenUpdateRes(response));
-        } catch (e) {
-            return Promise.reject(e);
-        }
-    }
 }
 
 export default Notification;

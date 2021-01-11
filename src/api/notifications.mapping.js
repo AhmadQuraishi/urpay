@@ -119,12 +119,11 @@ class NotificationMapping {
 
     notificationTokenManageReq(req: NotificationTokenManageReqType): any {
         return ({
-            userId: req.userId,
             pushNotificationToken: req.pushNotificationToken,
         });
     }
 
-    notificationTokenManageRes(res): any {
+    notificationTokenManageRes(res:*): any {
         const body = res.body;
         const header = res.header;
         const validate = this.validate(header);
@@ -145,33 +144,6 @@ class NotificationMapping {
         );
     }
 
-    notificationTokenUpdateReq(req: NotificationTokenManageReqType): any {
-        return ({
-            userId: req.userId,
-            pushNotificationToken: req.pushNotificationToken,
-        });
-    }
-
-    notificationTokenUpdateRes(res): any {
-        const body = res.body;
-        const header = res.header;
-        const validate = this.validate(header);
-        if (validate !== null) {
-            return ({
-                withError: true,
-                errorCode: validate,
-                body: null,
-            });
-        }
-
-
-        return (
-            {
-                withError: false,
-                body: {},
-            }
-        );
-    }
 
 }
 

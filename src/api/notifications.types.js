@@ -8,7 +8,6 @@ export interface NotificationInterface {
 
     notificationTokenManage(req: NotificationTokenManageReqType): Promise<{ body: NotificationTokenManageResType } & APIResponseType>,
 
-    notificationTokenUpdate(req: NotificationTokenUpdateReqType): Promise<{ body: NotificationTokenUpdateResType } & APIResponseType>,
 }
 
 export type NotificationRetainedReqType = {
@@ -55,15 +54,8 @@ export type NotificationManageResType = {}
 
 
 export type NotificationTokenManageReqType = {
-    userId: string,
     pushNotificationToken: string
 }
 
 export type NotificationTokenManageResType = {}
 
-export type NotificationTokenUpdateReqType = {
-    userId: string,
-    pushNotificationToken: string
-}
-
-export type NotificationTokenUpdateResType = {}

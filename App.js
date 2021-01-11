@@ -20,6 +20,7 @@ import {initializeLang} from "./src/i18next/i18n";
 import {ActivityIndicator} from "./src/components/ActivityIndicator";
 import {OnStart} from "./src/OnStart";
 import {Util} from "./src/util";
+import {I18nManager} from "react-native"
 import {ComingSoon} from './src/components/ComingSoon';
 
 
@@ -47,6 +48,7 @@ class App extends React.Component<{}, StatesTypes> {
             return response
         })
 
+
     }
 
 
@@ -59,7 +61,13 @@ class App extends React.Component<{}, StatesTypes> {
                 console.log(lang);
                 initializeLang(lang || 'en', () => {
                     this.setState({loadedLang: true});
+
                 });
+                if(I18nManager.isRTL&&(lang=="en"||lang==null)){
+                    console.log("it is working")
+                    Util.Functions.ChangeLanguage("EN",false)
+                };
+
             })
 
     }

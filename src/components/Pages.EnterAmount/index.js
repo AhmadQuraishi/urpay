@@ -45,6 +45,11 @@ const Pages_EnterAmt = (props: Props) => {
     const amountToSend = React.useRef(0);
 
     const changingAmount = (value) => {
+        const numberReg = new RegExp('^[0-9]+$');
+        const valid = numberReg.test(value);
+        if(valid === false){
+            return;
+        }
         let leftValues;
         let rightValues;
 
@@ -57,6 +62,7 @@ const Pages_EnterAmt = (props: Props) => {
             const newVal = '0000' + value;
             leftValues = newVal.slice(-4, -2);
             rightValues = newVal.slice(-2);
+
         }
         const limitCalc = calculateLimitProgress(leftValues + '.' + rightValues);
 

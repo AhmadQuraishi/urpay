@@ -714,7 +714,7 @@ class Functions {
         }
     }
 
-    async ChangeLanguage(lang) {
+    async ChangeLanguage(lang,withAlert=true) {
         try {
             //check the current language and toggle it to the other language.
             let language = await AsyncStorage.getItem(Constants.ASYNC_STORAGE_KEYS.LANG);
@@ -727,21 +727,32 @@ class Functions {
             const direction = this.GetLanguageDirection(language);
 
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, language);
-            this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', 'Yes', 'Cancel', async (id, isSuccess) => {
-                if (isSuccess) {
-                    if (direction === 'rtl') {
-                        await I18nManager.forceRTL(true);
-                        await I18nManager.allowRTL(true)
-                    } else {
-                        await I18nManager.forceRTL(false);
-                        await I18nManager.allowRTL(false)
-                    }
-                    RNRestart.Restart();
+
+            if(withAlert){
+                this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', 'Yes', 'Cancel', async (id, isSuccess) => {
+                    if (isSuccess) {
+                      await   this.ChangeDirection(direction)}
+
+
+                });}
+                else{
+                   await this.ChangeDirection(direction)
                 }
-            });
+
+
         } catch (e) {
             console.log(e);
         }
+    }
+    async ChangeDirection(direction){
+        if (direction === 'rtl') {
+            await I18nManager.forceRTL(true);
+            await I18nManager.allowRTL(true)
+        } else {
+            await I18nManager.forceRTL(false);
+            await I18nManager.allowRTL(false)
+        }
+        RNRestart.Restart();
     }
 
     FormatDateRelativeToToday(date: string): string {
@@ -788,11 +799,13 @@ class Functions {
      * @constructor
      */
     GetCharsFromString(string: string) {
-        const name = string.split(' ');
+        const name = string.trim().split(' ');
         if (name.length > 1) {
             return `${name[0][0].toUpperCase()}${name[name.length - 1][0].toUpperCase()}`;
-        } else {
+        } else if(name.length === 1) {
             return `${name[0][0].toUpperCase()}`;
+        }else{
+            return '---';
         }
     };
 

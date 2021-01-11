@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native';
+import {StyleSheet,Platform} from 'react-native';
 import {AppStyles} from '../../App.style';
 
 export const style = StyleSheet.create({
@@ -12,7 +12,9 @@ export const style = StyleSheet.create({
         left: 0,
         right: 0,
         bottom: 0,
-        zIndex: -1
+        zIndex: -1,
+        opacity:Platform.OS==='android'?0:1
+
     },
     row: {
         flexDirection: "row",

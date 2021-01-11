@@ -7,6 +7,7 @@ import {PanGestureHandler, State} from 'react-native-gesture-handler';
 import {Util} from '../../util';
 
 type Props = {
+    totalHeight: number,
     showingHeight: number,
     blurBG: number,
     bgColor: string,
@@ -15,9 +16,8 @@ type Props = {
     onStateChange: (state: 'open' | 'close')=>void
 };
 export const SliderModal_Expandable: * = React.forwardRef((props: Props, ref: any): * => {
-    const modalRef = React.useRef(null);
     let {height} = Util.Functions.GetDeviceDimensions();
-    const finalHeight = 300;
+    const finalHeight = props.totalHeight || 350;
     const [isSlideEnabled, setIsSlideEnabled] = React.useState(true);
     const _yTranslateAnimation = React.useRef(new Animated.Value(0)).current;
 
@@ -98,14 +98,13 @@ export const SliderModal_Expandable: * = React.forwardRef((props: Props, ref: an
 
     return (
         <>
-
             {/*//check if the user is trying top open the modal and show blur effect*/}
             <TouchableWithoutFeedback onPress={close} style={{width: '100%', height: '100%'}}>
                 <Animated.View style={[style.overlayContainer, {
                     transform: [{
                         translateY: _yTranslateAnimation.interpolate({
                             inputRange: [-2, 0],
-                            outputRange: [0, 500],
+                            outputRange: [0, height],
                             extrapolate: 'clamp',
                         }),
                     }],
@@ -124,13 +123,13 @@ export const SliderModal_Expandable: * = React.forwardRef((props: Props, ref: an
             <PanGestureHandler onGestureEvent={isSlideEnabled === false ? undefined : onMove()}
                                onHandlerStateChange={onStateChange}>
                 <Animated.View style={[style.mainContainer, {
-                    height: height - finalHeight,
-                    bottom: -(height - finalHeight) + props.showingHeight,
+                    height: height,
+                    top: height - (props.showingHeight),
                     backgroundColor: `rgba(${Util.Functions.HexToRgb(props.bgColor || '#000')}, ${props.bgOpacity || 0.2})`,
                     transform: [{
                         translateY: _yTranslateAnimation.interpolate({
-                            inputRange: [-300, 0, props.showingHeight],
-                            outputRange: [-300, 0, props.showingHeight],
+                            inputRange: [-finalHeight, 0, props.showingHeight],
+                            outputRange: [-finalHeight, 0, props.showingHeight],
                             extrapolate: 'clamp',
                         }),
                     }],

@@ -24,13 +24,9 @@ const Profile_KYC = (props) => {
         return new Promise(async (resolve) => {
             try {
                 const response = await API.API_Calls.Authentication.updateKYC({
-                    jobTitle: val.jobTitle,
                     jobCategory: val.jobCategory,
                     incomeRange: val.incomeRange,
-                    employer: val.employer,
                     email: val.email,
-                    basicIncomeSource: val.basicIncomeSource,
-                    additionalIncomeSource: val.additionalIncomeSource,
                     consumerId: reduxState.UserDetails.consumerId,
                 });
                 if (response.withError === true) {

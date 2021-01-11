@@ -39,8 +39,6 @@ export const TransferProcess_EnterAmt = (props: Props) => {
                             showAccountInfo={reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN}
                             action={props.onMoneyEntered}
                             showIncludeFeesToggle={props.showIncludeFeesSwitch}
-                            remaining={reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? 1000 : undefined}
-                            balance={reduxState.UserDetails.availableBalance} max={20000}
                             closeAction={closeTopUpModal}/>
         </SliderModal>
     );

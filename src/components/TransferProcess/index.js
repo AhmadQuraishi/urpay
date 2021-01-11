@@ -133,7 +133,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             } else {
                 setSendToDetails({
                     value1: i18n.language === 'ar' ? response.body.name?.ar : response.body.name?.en,
-                    value2: null,
+                    value2: props.sendTo,
                 });
             }
         } catch (e) {
@@ -141,7 +141,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             if (e.errorCode === '') {
                 setSendToDetails({
                     value1: props.sendTo,
-                    value2: null,
+                    value2: "---",
                 });
                 setUserNotFound(true);
             }

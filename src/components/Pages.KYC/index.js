@@ -21,7 +21,7 @@ type Props = {
     onCancel: ()=>void,
 }
 const Pages_KYC = (props: Props): any => {
-    const reduxState:ReducerTypes = useSelector(state=>state);
+    const reduxState: ReducerTypes = useSelector(state => state);
     const {t} = useTranslation();
 
 
@@ -42,12 +42,8 @@ const Pages_KYC = (props: Props): any => {
             />
             <Form initialValues={{
                 email: reduxState.UserDetails.email,
-                basicIncomeSource: '',
-                additionalIncomeSource: '',
-                incomeRange: '',
-                employer: '',
+                incomeRange: reduxState.UserDetails.incomeRange,
                 jobCategory: reduxState.UserDetails.jobCategory,
-                jobTitle: '',
             }} onSubmit={onSubmit}
                   validateSchema={Util.FormValidations.KYC}>
                 {
@@ -56,25 +52,12 @@ const Pages_KYC = (props: Props): any => {
                             <Field name={'email'} label={t('KYC.email')} keyboardType={'email-address'}
                                    placeholder={'abc@domain.com'}
                                    component={InputField} style={style.inputContainer} disabled={isSubmitting}/>
-                            <Field name={'basicIncomeSource'} label={t('KYC.basicIncomeSource')} component={SelectInput}
-                                   options={Util.Constants.BASIC_INCOME_SOURCE} style={style.inputContainer}
-                                   disabled={isSubmitting} placeholder={t('KYC.pleaseSelect')}/>
-                            <Field name={'additionalIncomeSource'} label={t('KYC.additionalIncomeSource')}
-                                   placeholder={t('KYC.pleaseEnter')} component={InputField}
-                                   style={style.inputContainer}
-                                   disabled={isSubmitting}/>
                             <Field name={'incomeRange'} label={t('KYC.incomeRange')} component={SelectInput}
                                    options={Util.Constants.INCOME_RANGE} style={style.inputContainer}
                                    disabled={isSubmitting} placeholder={t('KYC.pleaseSelect')}/>
-                            <Field name={'employer'} label={t('KYC.employer')} component={InputField}
-                                   disabled={isSubmitting} placeholder={t('KYC.pleaseEnter')}
-                                   style={style.inputContainer}/>
                             <Field name={'jobCategory'} label={t('KYC.jobCategory')} component={SelectInput}
                                    disabled={isSubmitting} placeholder={t('KYC.pleaseSelect')}
                                    options={Util.Constants.JOB_CATEGORIES} style={style.inputContainer}/>
-                            <Field name={'jobTitle'} label={t('KYC.jobTitle')}
-                                   placeholder={t('KYC.pleaseEnter')} component={InputField}
-                                   disabled={isSubmitting} style={style.inputContainer}/>
 
                             <Button
                                 label={t('KYC.submit')}

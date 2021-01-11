@@ -322,8 +322,8 @@ class TransfersMapping {
                     value: item.feeAmount.value,
                 },
                 parentTransactionReferenceNumber: item.parentTransactionReferenceNumber,
-                transactionDateAndTime: moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss'),
-                timeFormat: moment().diff(moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss'), 'days') > 0 ? moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss').format('hh:mm A') : moment(item.transactionDateAndTime, 'DD-MM-YYYY hh:mm:ss.sss').fromNow(),
+                transactionDateAndTime: moment(item.transactionDateAndTime),
+                timeFormat: moment().diff(moment(item.transactionDateAndTime), 'days') > 0 ? moment(item.transactionDateAndTime,).format('hh:mm A') : moment(item.transactionDateAndTime).fromNow(),
                 transactionReferenceId: item.transactionReferenceId,
                 transactionRequestType: item.transactionRequestType,
                 transactionType: item.transactionType,
@@ -349,7 +349,7 @@ class TransfersMapping {
         //format date and return it as title
         const finalList = myArray.map((element) => {
             const formattedDate = Util.Functions.FormatDateRelativeToToday(element);
-            return ({title: formattedDate, data: groupedList[element]});
+            return ({title: formattedDate, data: groupedList[element].reverse()});
         });
 
         return (

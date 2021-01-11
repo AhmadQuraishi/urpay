@@ -14,11 +14,13 @@ type Props = {
     withShadow: boolean,
     onStateChange: (state: 'open' | 'close')=>void
 };
-export const SliderModal_Expandable:* = React.forwardRef((props: Props, ref: any): * => {
+export const SliderModal_Expandable: * = React.forwardRef((props: Props, ref: any): * => {
     const modalRef = React.useRef(null);
-    const [compHeight, setCompHeight] = React.useState(0);
+    let {height} = Util.Functions.GetDeviceDimensions();
+    const finalHeight = 300;
     const [isSlideEnabled, setIsSlideEnabled] = React.useState(true);
     const _yTranslateAnimation = React.useRef(new Animated.Value(0)).current;
+
 
     //used to track the movement
     const onMove = (): * => {
@@ -29,20 +31,23 @@ export const SliderModal_Expandable:* = React.forwardRef((props: Props, ref: any
                         translationY: _yTranslateAnimation,
                     },
                 },
-            ], {useNativeDriver: true})
+            ], {
+                useNativeDriver: true,
+            })
         );
     };
 
     //used to change the state
     const onStateChange = ({nativeEvent}): * => {
         if (nativeEvent.oldState === State.ACTIVE) {
-            const openingThreshold = (compHeight * 0.3);
+            const openingThreshold = ((height - finalHeight) * 0.3);
             //drag to top (open)
             if (nativeEvent.translationY < 0) {
                 if (nativeEvent.translationY < -openingThreshold) {
                     setIsSlideEnabled(false);
+                    _yTranslateAnimation.flattenOffset();
                     Animated.timing(_yTranslateAnimation, {
-                        toValue: -compHeight + props.showingHeight,
+                        toValue: -finalHeight,
                         duration: 200,
                         useNativeDriver: true,
                     }).start(() => {
@@ -72,71 +77,68 @@ export const SliderModal_Expandable:* = React.forwardRef((props: Props, ref: any
         }
     };
 
-    const onLayoutReady = ({nativeEvent}) => {
-        if (compHeight > 0) {
-            return;
-        }
-        setCompHeight(nativeEvent.layout.height);
-    };
-
 
     const close = () => {
         _yTranslateAnimation.flattenOffset();
         setIsSlideEnabled(false);
         Animated.timing(_yTranslateAnimation, {
-            toValue: props.showingHeight,
+            toValue: 0,
             duration: 250,
             useNativeDriver: true,
-        }).start();
+        }).start(() => {
+            setIsSlideEnabled(true);
+        });
     };
 
     React.useImperativeHandle(ref, () => ({
-        close: close
+        close: close,
     }));
+
+    console.log(_yTranslateAnimation._value);
 
     return (
         <>
-            {
-                //check if the user is trying top open the modal and show blur effect
-                compHeight > 0 &&
-                <TouchableWithoutFeedback onPress={close} style={{width: '100%', height: '100%'}}>
-                    <Animated.View style={[style.overlayContainer, {
-                        transform: [{
-                            translateY: _yTranslateAnimation.interpolate({
-                                inputRange: [-2, 0],
-                                outputRange: [0, 500],
-                                extrapolate: 'clamp',
-                            }),
-                        }],
-                        opacity: _yTranslateAnimation.interpolate({
-                            inputRange: [-compHeight + props.showingHeight, 0],
-                            outputRange: [1, 0],
+
+            {/*//check if the user is trying top open the modal and show blur effect*/}
+            <TouchableWithoutFeedback onPress={close} style={{width: '100%', height: '100%'}}>
+                <Animated.View style={[style.overlayContainer, {
+                    transform: [{
+                        translateY: _yTranslateAnimation.interpolate({
+                            inputRange: [-2, 0],
+                            outputRange: [0, 500],
                             extrapolate: 'clamp',
                         }),
-                    }]}>
-                        <BlurContainer style={{width: '100%', height: '100%'}} blurAmount={5} type={'light'}>
-                            <View style={{width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.6)'}}/>
-                        </BlurContainer>
-                    </Animated.View>
-                </TouchableWithoutFeedback>
-            }
+                    }],
+                    opacity: _yTranslateAnimation.interpolate({
+                        inputRange: [-finalHeight, 0],
+                        outputRange: [1, 0],
+                        extrapolate: 'clamp',
+                    }),
+                }]}>
+                    <BlurContainer style={{width: '100%', height: '100%'}} blurAmount={5} type={'light'}>
+                        <View style={{width: '100%', height: '100%', backgroundColor: 'rgba(0,0,0,0.6)'}}/>
+                    </BlurContainer>
+                </Animated.View>
+            </TouchableWithoutFeedback>
 
             <PanGestureHandler onGestureEvent={isSlideEnabled === false ? undefined : onMove()}
                                onHandlerStateChange={onStateChange}>
-                <Animated.View ref={modalRef} onLayout={onLayoutReady} style={[style.mainContainer, {
-                    minHeight:props.showingHeight,
-                    bottom: -compHeight + props.showingHeight,
+                <Animated.View style={[style.mainContainer, {
+                    height: height - finalHeight,
+                    bottom: -(height - finalHeight) + props.showingHeight,
                     backgroundColor: `rgba(${Util.Functions.HexToRgb(props.bgColor || '#000')}, ${props.bgOpacity || 0.2})`,
                     transform: [{
-                        translateY: compHeight && _yTranslateAnimation.interpolate({
-                            inputRange: [-compHeight + (props.showingHeight - 2), compHeight],
-                            outputRange: [-compHeight + (props.showingHeight - 2), compHeight ],
+                        translateY: _yTranslateAnimation.interpolate({
+                            inputRange: [-300, 0, props.showingHeight],
+                            outputRange: [-300, 0, props.showingHeight],
                             extrapolate: 'clamp',
                         }),
                     }],
                 }]}>
                     <View style={style.topSliderBorder}/>
-                    {props.children}
+                    <View>
+                        {props.children}
+                    </View>
                 </Animated.View>
             </PanGestureHandler>
         </>

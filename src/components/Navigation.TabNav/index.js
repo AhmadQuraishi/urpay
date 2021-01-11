@@ -59,7 +59,7 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
                 navigation.navigate(route.name);
             }
         }
-    }, [state, navigation, descriptors]);
+    }, [state, navigation, descriptors,reduxState.UserDetails]);
 
     return (
         <View style={[style.mainContainer, style.shadow, {height: hasNotch() ? 90 : 70}]}>

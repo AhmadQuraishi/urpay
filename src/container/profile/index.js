@@ -20,6 +20,7 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import {Loader} from '../../components/Loader';
 import CustomToast from '../../components/customToast';
 import {Profile_ChangeBiometricStatus_Passcode} from '../profile.changeBiometricStatus.passcode';
+import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 
 const Profile = (props) => {
     const {navigation} = props;
@@ -57,7 +58,7 @@ const Profile = (props) => {
         {
             label: t('profile.myPreferences'),
             icon: 'Preferences',
-            action: () => console.log('clicked'),
+            action: () => dispatch(SetComingSoon(true)),
         },
     ];
 
@@ -99,14 +100,14 @@ const Profile = (props) => {
             subText: t('profile.enableBeforeLogin'),
             icon: 'QRPayment',
             value: false,
-            action: () => console.log('clicked'),
+            action: () => dispatch(SetComingSoon(true)),
         },
         {
             label: t('profile.nfcPayments'),
             subText: t('profile.enableBeforeLogin'),
             icon: 'NFC',
             value: false,
-            action: () => console.log('clicked'),
+            action: () => dispatch(SetComingSoon(true)),
         },
     ];
 
@@ -171,6 +172,8 @@ const Profile = (props) => {
     }, [showQR]);
 
     const selectImg = React.useCallback(() => {
+        dispatch(SetComingSoon(true));
+        return;
         launchImageLibrary({
             mediaType: 'photo',
             quality: 0.8,

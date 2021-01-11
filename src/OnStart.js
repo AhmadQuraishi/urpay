@@ -36,28 +36,9 @@ export const OnStart = (props: Props) => {
      * Get Contacts list and set them in the state
      */
     const checkContactsPermission = async () => {
-        if (Platform.OS === 'ios') {
-            const permissionResult = await Contacts.checkPermission();
-            if (permissionResult === 'undefined') {
-                //request permission and reload the function
-                await Contacts.requestPermission();
-                checkContactsPermission();
-            } else if (permissionResult === 'authorized') {
-                await getContactsList();
-            }
-        } else {
-            try {
-                const permissionResult: boolean = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_CONTACTS);
-                if (permissionResult === false) {
-                    //todo show the specific message and title
-                    const requestPermissionResult = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.WRITE_CONTACTS);
-                    if (requestPermissionResult === PermissionsAndroid.RESULTS.GRANTED) {
-                        await getContactsList();
-                    }
-                }
-            } catch (e) {
-                Util.Functions.Logging(e);
-            }
+        const isAuthorized =  await Util.Functions.CheckContactsPermission();
+        if(isAuthorized === true){
+            await getContactsList();
         }
     }
 

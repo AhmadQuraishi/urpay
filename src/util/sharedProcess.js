@@ -11,6 +11,9 @@ import type {GetConsumerDetailsResType} from '../api/consumerMng.types';
 import type {WalletManageResType} from '../api/walletMng.types';
 import {request} from 'react-native-permissions';
 import {SetLoginProcessDataAction} from '../redux/redux.actions/loginProcessActions';
+import Contacts from 'react-native-contacts';
+import _ from 'lodash';
+import {SetContactsListAction} from '../redux/redux.actions/setContactsList';
 
 class SharedProcess {
 
@@ -230,6 +233,58 @@ class SharedProcess {
                 reject(e);
             }
         });
+    }
+
+
+
+    /**
+     * Get Contacts List and save them in the reducer
+     * @returns {Promise<void>}
+     */
+    GetContactsList = async () => {
+        const finalContacts = [];
+        const contactsList = await Contacts.getAll();
+
+        for (let x = 0; x < contactsList.length; x++) {
+            const contact = contactsList[x];
+            if (contact.givenName === "") {
+                continue;
+            }
+            for (let y = 0; y < contact.phoneNumbers.length; y++) {
+                let phone = contact.phoneNumbers[y]
+                phone.number = phone.number.replace(/\s/g, '');
+                const index = y;
+                const allowedMobilesReg = new RegExp("^\\+9665[0-9]*|^9665[0-9]*|^009665[0-9]*|^05[0-9]*")
+                if (allowedMobilesReg.test(phone.number) === false) {
+                    continue;
+                }
+                const middleName = contact.middleName ? contact.middleName[0] : "";
+                const letterThum = `${contact.givenName[0]} ${contact.familyName[0]}`;
+                const fullName = [contact.givenName];
+                if (contact.middleName) {
+                    fullName.push(contact.middleName);
+                }
+                if (contact.familyName) {
+                    fullName.push(contact.familyName);
+                }
+
+                finalContacts.push({
+                    id: `${contact.recordID}-${index + 1}`,
+                    firstName: contact.givenName,
+                    lastName: contact.familyName,
+                    middleName: middleName,
+                    fullName: fullName.join(" "),
+                    mobile: phone.number,
+                    mobileLabel: phone.label,
+                    email: contact.emailAddresses,
+                    img: contact.thumbnailPath,
+                    letterThum: letterThum,
+                })
+            }
+        }
+        //sort by full Name
+        const result = _.sortBy(finalContacts, ["fullName"]);
+        dispatch(SetContactsListAction(result));
     }
 }
 

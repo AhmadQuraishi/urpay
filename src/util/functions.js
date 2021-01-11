@@ -1,6 +1,6 @@
 // @flow
 
-import {Dimensions, PixelRatio, Platform, I18nManager, Alert as ReactAlert} from 'react-native';
+import {Dimensions, PixelRatio, Platform, I18nManager, Alert as ReactAlert, PermissionsAndroid} from 'react-native';
 import moment from 'moment';
 import Keychain from 'react-native-keychain';
 import CryptoJS from 'react-native-crypto-js';
@@ -11,6 +11,7 @@ import i18n from '../i18next/i18n';
 import {Util} from './index';
 import AsyncStorage from '@react-native-community/async-storage';
 import RNRestart from 'react-native-restart';
+import Contacts from 'react-native-contacts';
 
 class Functions {
     constructor() {
@@ -883,6 +884,50 @@ class Functions {
 
         }
         return showData;
+    }
+
+    CheckContactsPermission(askForPermission: boolean=true) {
+        return new Promise(async (resolve) => {
+            //if the user passed false for askForPermission, then we just return the current status.
+            if (askForPermission === false) {
+                const isAuthorized = await Contacts.checkPermission();
+                if (isAuthorized === 'authorized') {
+                    resolve(true);
+                } else {
+                    resolve(false);
+                }
+                return;
+            }
+            if (Platform.OS === 'ios') {
+                const permissionResult = await Contacts.checkPermission();
+                if (permissionResult === 'undefined') {
+                    //request permission and reload the function
+                    await Contacts.requestPermission();
+                    this.CheckContactsPermission();
+                } else if (permissionResult === 'authorized') {
+                    resolve(true);
+                } else {
+                    resolve(false);
+                }
+            } else {
+                try {
+                    const permissionResult: boolean = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_CONTACTS);
+                    if (permissionResult === false) {
+                        //todo show the specific message and title
+                        const requestPermissionResult = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.WRITE_CONTACTS);
+                        if (requestPermissionResult === PermissionsAndroid.RESULTS.GRANTED) {
+                            resolve(true);
+                        } else {
+                            resolve(false);
+                        }
+                    } else {
+                        resolve(true);
+                    }
+                } catch (e) {
+                    Util.Functions.Logging(e);
+                }
+            }
+        });
     }
 
 }

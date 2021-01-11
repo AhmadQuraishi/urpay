@@ -86,9 +86,6 @@ export const Pages_AddCreditCard = (props: Props) => {
                 cardNumber: '',
                 expiry: '',
                 cvv: '',
-                saveCard: 'false',
-                nickname: '',
-                isFav: 'false',
             }} onSubmit={onSubmit} validateSchema={Util.FormValidations.addCard}>
                 {
                     ({handleSubmit, isSubmitting, values}) => {
@@ -96,7 +93,7 @@ export const Pages_AddCreditCard = (props: Props) => {
                             <FormBody handleKeyboard={true}>
                                 <Cards_CreditCard cardNum={values.cardNumber || 'XXXXXXXXXXXXXXXX'}
                                                   userName={values.cardHolderName || 'ABCD'}/>
-                                <View style={{marginTop: 15, paddingBottom: 100}}>
+                                <View style={{flex:1,marginTop: 15, paddingBottom: 100}}>
                                     <Field name={'cardHolderName'} component={InputField} label={'Cardholder Name'}
                                            placeholder={'Please Enter'} style={{marginBottom: 10}}/>
                                     <Field name={'cardNumber'} component={InputField} label={'Cardholder Number'}
@@ -112,9 +109,9 @@ export const Pages_AddCreditCard = (props: Props) => {
                                                placeholder={'XXX'} style={{marginBottom: 10, flex: 1}}/>
                                     </View>
 
-                                    <Button label={'Submit'} action={handleSubmit} type={'primary'}
+                                    <Button label={'Submit'} action={handleSubmit}  type={'primary'}
                                             style={{marginTop: 30, marginBottom: 30}}/>
-
+                                    <View style={{flex:1}}/>
                                 </View>
                             </FormBody>
                         );

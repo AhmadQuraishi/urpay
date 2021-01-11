@@ -58,7 +58,7 @@ class PaymentsMapping {
             {
                 withError: false,
                 body: {
-                    txnRefNum: body.transactionReferenceNumber,
+                    txnRefNum: body.transactionReferenceId,
                     paymentRefNum: body.paymentReferenceNumber,
                     require3DSecurity: body.secure3DFlg === true,
                     callBack3DSecurityURL: body.secure3DCallbackURL,
@@ -113,12 +113,13 @@ class PaymentsMapping {
 
     confirmCardTopUpReq(req: ConfirmCardTopUpReqType): any {
         return ({
-            transactionReferenceNumber: req.txnRefNum,
+            transactionReferenceId: req.txnRefNum,
             paymentReferenceNumber: req.paymentRefNum,
             amount: {
                 value: req.amt,
                 currency: req.currency,
             },
+            walletNumber:req.walletNum
         });
     }
 

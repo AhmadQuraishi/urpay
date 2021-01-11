@@ -2,7 +2,7 @@
 
 import type {APIHeaderType} from "../util/types";
 import PaymentsMapping from "./payments.mapping";
-import type {InitiateCardTopUpReqType, ValidateCardTopUpReqType} from "./payments.types";
+import type {ConfirmCardTopUpReqType, InitiateCardTopUpReqType, ValidateCardTopUpReqType} from './payments.types';
 
 
 class Payments extends PaymentsMapping {
@@ -49,8 +49,8 @@ class Payments extends PaymentsMapping {
         }
     }
 
-    async confirmCardTopUp(req: ValidateCardTopUpReqType): any {
-        const FUNCTION_URL = `v1/wallets/${req.walletNum}/cards/top-up/confirm`;
+    async confirmCardTopUp(req: ConfirmCardTopUpReqType): any {
+        const FUNCTION_URL = `v1/topups/card/confirm`;
 
         const requestData = this.confirmCardTopUpReq(req);
         const msgRqHdr: APIHeaderType = {}

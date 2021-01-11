@@ -71,10 +71,11 @@ export const TransactionsList = (props: Props) => {
                 setData(newData);
             }
         } catch (e) {
-            if(e?.errorCode === 'E430063'){
+            if (e?.errorCode === 'E430063') {
                 setData([]);
+            }else {
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
         }
     };
 
@@ -183,6 +184,11 @@ export const TransactionsList = (props: Props) => {
             <ListView_FlatListItemTransactional id={showData.id}
                                                 iconType={showData.logoType}
                                                 onPress={navigateToDetails}
+                                                leftIcon={showData.icon?.icon}
+                                                iconSettings={{
+                                                    bg: showData.icon?.bg,
+                                                    iconColor: showData.icon?.color,
+                                                }}
                                                 firstRow={{
                                                     leftValue: showData.title,
                                                     rightValue: {
@@ -195,7 +201,7 @@ export const TransactionsList = (props: Props) => {
                                                     rightValue: showData.dateTime,
                                                 }}
                                                 transactionType={showData.type}
-                                                iconSettings={{iconColor: 'blue', bg: AppStyles.base_color_8}}
+
             />
         );
     }, []);

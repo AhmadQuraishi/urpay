@@ -24,12 +24,13 @@ export const CircleIconView = (props: Props): any => {
             return props.size * 2;
         }
     };
+
     return (
         <View
             style={[style.mainContainer, {
                 width: props.size,
                 height: props.size,
-                shadowColor: props.bg || '#000',
+                shadowColor: props.bg ? props.bg === '#fff' || props.bg === '#ffffff' ? '#000' : props.bg : '#000',
             }, props.style]}>
             <View style={[style.insideContainer, {
                 width: props.size,

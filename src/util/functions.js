@@ -860,6 +860,7 @@ class Functions {
                     subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
                     amount: Util.Functions.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
+                    icon: {bg: AppStyles.primary_color_2, color: AppStyles.base_color_10},
                     logoType: 'text',
                     type: txnData.transactionType,
                     dateTime: txnData.timeFormat,
@@ -884,11 +885,11 @@ class Functions {
                 let icon: { icon: string, color: string, bg: string };
                 if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA) {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
-                }else if(txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER){
+                } else if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER) {
                     icon = {icon: 'Mastercard', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
-                }else if(txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA){
+                } else if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA) {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
-                }else{
+                } else {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_1, color: AppStyles.primary_color_2};
                 }
                 showData = {

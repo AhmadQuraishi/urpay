@@ -12,7 +12,7 @@ const style = StyleSheet.create({
         shadowOffset: {width: 0, height: -2},
         shadowOpacity: 0.2,
         shadowRadius: 5,
-        elevation: 1,
+        elevation: 5,
     },
     overlayContainer:{
         position: 'absolute',

@@ -4,14 +4,14 @@ class Constants {
     }
 
     API_URLS = {
-        WALLET_CORE_API: "http://192.168.43.183:8080",// 'http://34.246.12.93:14301/walletapp',
-        WALLET_OTP_API: "http://192.168.43.183:8080",//'http://34.246.12.93:14301/walletapp',
-        WALLET_CONSUMER_API: "http://192.168.43.183:8080",//'http://34.246.12.93:14301/walletapp',
-        WALLET_AUTH_API: "http://192.168.43.183:8080",//'http://34.246.12.93:14301/walletapp',
-        WALLET_WALLET_API: "http://192.168.43.183:8080",//'http://34.246.12.93:14301/walletapp',
-        WALLET_NOTIFICATIONS_API:"http://192.168.43.183:8080",// 'http://34.246.12.93:14301/walletapp',
-        WALLET_TRANSFERS_API: "http://192.168.43.183:8080",//'http://34.246.12.93:14301/walletapp',
-        WALLET_TOPUP_API:"http://192.168.43.183:8080",//'http://34.246.12.93:14302/walletapppci'
+        WALLET_CORE_API: "http://192.168.8.124:8080",// 'http://34.246.12.93:14301/walletapp',
+        WALLET_OTP_API: "http://192.168.8.124:8080",//'http://34.246.12.93:14301/walletapp',
+        WALLET_CONSUMER_API: "http://192.168.8.124:8080",//'http://34.246.12.93:14301/walletapp',
+        WALLET_AUTH_API: "http://192.168.8.124:8080",//'http://34.246.12.93:14301/walletapp',
+        WALLET_WALLET_API: "http://192.168.8.124:8080",//'http://34.246.12.93:14301/walletapp',
+        WALLET_NOTIFICATIONS_API:"http://192.168.8.124:8080",// 'http://34.246.12.93:14301/walletapp',
+        WALLET_TRANSFERS_API: "http://192.168.8.124:8080",//'http://34.246.12.93:14301/walletapp',
+        WALLET_TOPUP_API:"http://192.168.8.124:8080",//'http://34.246.12.93:14302/walletapppci'
     };
 
     NOTIFICATIONS_CLEAR_FUNCTIONS = {

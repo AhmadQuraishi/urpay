@@ -22,12 +22,9 @@ export const Dashboard_Promotions = (props: Props) => {
     }
   },[])
   const getPromo=async()=>{
-    console.log("entering2")
-    const promo =await axios.get("https://pwd-strapi.herokuapp.com/banners")
+    const promo =await axios.get("http://176.98.33.78/content/banners")
     const newProm= promo.data
-    console.log(newProm)
-    const therom =newProm.map(element=>({text_1:element.bannerText.body[0].en,text_2:element.bannerText.title[0].en,img:"https://pwd-strapi.herokuapp.com"+element.cover[0].url}))
-    console.log("hgfvdjvldjjdj",therom)
+    const therom =newProm.map(element=>({text_2:element.bannerText.body[0].en,text_1:element.bannerText.title[0].en,img:"http://176.98.33.78/content"+element.cover[0].url}))
     setPromo(therom)
 
 

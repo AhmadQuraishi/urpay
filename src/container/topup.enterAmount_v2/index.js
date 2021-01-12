@@ -79,6 +79,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
     }
 
     onClose = () => {
+        console.log("hif");
         this.props.navigation.goBack();
     }
 

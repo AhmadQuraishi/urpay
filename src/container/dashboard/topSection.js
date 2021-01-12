@@ -87,16 +87,7 @@ export const Dashboard_TopSection = (props: Props): * => {
                 <ScrollView horizontal={true}
                             showsVerticalScrollIndicator ={false}
                             showsHorizontalScrollIndicator={false}
-                            contentContainerStyle={{flexDirection: 'row', marginTop: 15, marginBottom: 15}}>
-                    <Button label={'Withdrawal'} style={style.topSectionButt}
-                            action={tabsActions.bind(this, 'withdraw')}
-                            type={'quaternary'}/>
-                    <Button label={'Withdrawal'} style={style.topSectionButt}
-                            action={tabsActions.bind(this, 'withdraw')}
-                            type={'quaternary'}/>
-                    <Button label={'Withdrawal'} style={style.topSectionButt}
-                            action={tabsActions.bind(this, 'withdraw')}
-                            type={'quaternary'}/>
+                            contentContainerStyle={{flexDirection: 'row', marginTop: 15, marginBottom: 15,width:'100%'}}>
                     <Button label={'Withdrawal'} style={style.topSectionButt}
                             action={tabsActions.bind(this, 'withdraw')}
                             type={'quaternary'}/>

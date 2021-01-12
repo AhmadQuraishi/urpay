@@ -4,12 +4,13 @@ import {AppStyles} from '../../App.style';
 export const style = StyleSheet.create({
     container: {
         flex: 1,
+        zIndex: 1,
         backgroundColor: AppStyles.body_bg_color_4,
     },
     textinput: {
         position: "absolute",
         top: 0,
-        left: 0,
+        left: -100,
         right: 0,
         bottom: 0,
         zIndex: -1,

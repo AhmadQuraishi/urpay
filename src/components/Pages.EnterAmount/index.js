@@ -47,7 +47,7 @@ const Pages_EnterAmt = (props: Props) => {
     const changingAmount = (value) => {
         const numberReg = new RegExp('^[0-9]+$');
         const valid = numberReg.test(value);
-        if(valid === false){
+        if(valid === false && value!== ""){
             return;
         }
         let leftValues;

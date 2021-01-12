@@ -105,15 +105,16 @@ const InputField = (props: InputFieldProps) => {
                     {props.label}
                 </Text>
             }
-            <View style={{justifyContent: 'center'}}>
+            <View style={[{justifyContent: 'center'},textInputStyle()]}>
                 <TextInput
                     value={fieldValue()}
                     onChangeText={handleText}
                     placeholder={props.placeholder}
-                    style={[textInputStyle(),props.inputFieldStyle]}
+                    style={[props.inputFieldStyle]}
                     placeholderTextColor={AppStyles.base_color_7}
                     onFocus={onFocus}
                     onBlur={onBlur}
+                    underlineColorAndroid={"transparent"}
                     multiline={props.multiline}
                     numberOfLines={props.numberOfLines}
                     secureTextEntry={props.type === 'password'}

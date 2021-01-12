@@ -40,10 +40,11 @@ export const SliderModal_Expandable: * = React.forwardRef((props: Props, ref: an
     //used to change the state
     const onStateChange = ({nativeEvent}): * => {
         if (nativeEvent.oldState === State.ACTIVE) {
+            console.log(nativeEvent);
             const openingThreshold = ((height - finalHeight) * 0.3);
             //drag to top (open)
             if (nativeEvent.translationY < 0) {
-                if (nativeEvent.translationY < -openingThreshold) {
+                if (nativeEvent.translationY < -openingThreshold || nativeEvent.velocityY < -500) {
                     setIsSlideEnabled(false);
                     _yTranslateAnimation.flattenOffset();
                     Animated.timing(_yTranslateAnimation, {

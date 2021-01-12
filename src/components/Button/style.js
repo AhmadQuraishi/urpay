@@ -39,7 +39,7 @@ const style = StyleSheet.create({
         shadowOffset: {width: 2, height: 2},
         shadowOpacity: 0,
         shadowRadius: 5,
-        elevation: 1
+
     },
     quaternaryContainer: {
         borderColor: '#fff',

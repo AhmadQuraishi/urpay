@@ -4,7 +4,6 @@ import {AppStyles} from '../../App.style';
 export const style = StyleSheet.create({
     container: {
         flex: 1,
-        zIndex: 1,
         backgroundColor: AppStyles.body_bg_color_4,
     },
     textinput: {

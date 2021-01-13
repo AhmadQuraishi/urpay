@@ -21,6 +21,12 @@ const style = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'space-between'
     },
+    rowSubHeaderColor: {
+        color: AppStyles.base_color_5
+    },
+    rowHeaderColor: {
+        color: AppStyles.base_color_1
+    },
     amount: {
         color: AppStyles.primary_color_1,
         fontSize: Util.Functions.FontSize(10)

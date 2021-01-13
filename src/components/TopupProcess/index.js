@@ -235,6 +235,7 @@ export const TopupProcess = (props: Props) => {
             <Animated.View
                 style={{
                     flex: 1,
+                    width: width * 3,
                     flexDirection: 'row',
                     opacity: slideAnimation.interpolate({
                         inputRange: [1, 1.5, 2, 2.5, 3],

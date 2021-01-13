@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {StyleSheet, I18nManager} from 'react-native';
+import {StyleSheet, I18nManager,Platform} from 'react-native';
 import i18n from '../../i18next/i18n';
 import {AppStyles} from '../../App.style';
 import {Util} from '../../util';
@@ -8,8 +8,9 @@ const borderRadius = 15;
 const _style = StyleSheet.create({
     topSectionMainContainer: {
         flexDirection: 'column',
+
         padding: AppStyles.page_padding,
-        paddingTop: 40,
+        paddingTop: Platform.OS==="android"?20:40,
         overflow: 'hidden',
     },
     topSectionIconRow: {

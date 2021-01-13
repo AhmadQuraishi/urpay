@@ -39,7 +39,7 @@ class API extends _APIErrorCodes {
             'X-Device-Id': getUniqueId(),
             'X-Device-Name': deviceName,//take it from global. set in App.js
             'X-Session-Language': data.lang || this.headerData.lang || 'EN',
-            'X-Device-Platform': Platform.OS === 'ios' ? 'IOS' : 'Android',
+            'X-Device-Platform': 'Android',
             'X-App-Version': getVersion(),
             'X-Latitude': data.lat || this.headerData.lat || '45',
             'X-Longitude': data.long || this.headerData.long || '456',

@@ -25,6 +25,7 @@ const style = StyleSheet.create({
         paddingLeft: AppStyles.page_padding,
         paddingRight: AppStyles.page_padding,
         height: header_height,
+
     },
     headerText: {
         color: AppStyles.base_color_10,

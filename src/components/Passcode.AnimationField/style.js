@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native';
+import {StyleSheet,Platform} from 'react-native';
 
 const style = StyleSheet.create({
     inputFieldMainContainer: {
@@ -10,7 +10,11 @@ const style = StyleSheet.create({
         width: 150,
     },
     inputField: {
-        display: 'none',
+
+        opacity:0,
+        position:Platform.OS==="android"?"absolute":"relative",
+        display:Platform.OS==="android"?"flex":"none"
+
     },
     passcode: {
         backgroundColor: "#fff",

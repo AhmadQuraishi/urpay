@@ -259,7 +259,7 @@ export const SelectInput = (props: Props) => {
                                                                 style={{backgroundColor: isAndroidOptionSelected(option.value) ? '#ddd' : null}}
                                                                 onPress={onSelect.bind(this, option.value)}>
                                                 <View style={style.androidPickerText}>
-                                                    <Text>{option.label}</Text>
+                                                    <Text size={5}>{option.label}</Text>
                                                 </View>
                                             </TouchableHighlight>
                                         );

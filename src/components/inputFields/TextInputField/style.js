@@ -13,7 +13,7 @@ const style = StyleSheet.create({
     mobileStartCodeTextAndroid: {
         position: 'absolute',
         marginLeft: 10,
-        zIndex: 2,
+        zIndex: 100,
         color: AppStyles.base_color_3
     },
 })

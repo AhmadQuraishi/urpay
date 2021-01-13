@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {StyleSheet, TouchableOpacity, View, Modal} from 'react-native';
+import {StyleSheet, TouchableOpacity, View, Modal,Platform} from 'react-native';
 import _ from 'lodash';
 import {AppStyles} from '../../App.style';
 import style from './style';
@@ -19,7 +19,13 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const [showMoreMenu, setShowMoreMenu] = React.useState(false);
     const [showPaymentModal, setShowPaymentModal] = React.useState(false);
+    const platformTabHandel=React.useCallback(()=>{
+        if(Platform.OS==="android"){
+            return 10
+        }
+        return 0
 
+    },[])
 
     const closeModal = React.useCallback(() => {
         setShowMoreMenu(false);
@@ -62,7 +68,7 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
     }, [state, navigation, descriptors,reduxState.UserDetails]);
 
     return (
-        <View style={[style.mainContainer, style.shadow, {height: hasNotch() ? 90 : 70}]}>
+        <View style={[style.mainContainer, style.shadow, {height: hasNotch() ? 90+platformTabHandel() : 70+platformTabHandel()}]}>
             {
                 state.routes.slice(0, 5).map((route, index) => {
                     const {options} = descriptors[route.key];

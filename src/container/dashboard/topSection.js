@@ -101,7 +101,10 @@ export const Dashboard_TopSection = (props: Props): * => {
                                         action={addMoney} actionText={'Add Money'}/>
                 </View>
                 {/*actions button section*/}
-                <ScrollView horizontal={true} style={{flexDirection: 'row', marginTop: 15, marginBottom: 15}}>
+                <ScrollView horizontal={true}
+                            showsVerticalScrollIndicator ={false}
+                            showsHorizontalScrollIndicator={false}
+                            contentContainerStyle={{flexDirection: 'row', marginTop: 15, marginBottom: 15,width:'100%'}}>
                     <Button label={'Withdrawal'} style={style.topSectionButt}
                             action={tabsActions.bind(this, 'withdraw')}
                             type={'quaternary'}/>

@@ -14,6 +14,7 @@ import InputField from '../../components/inputFields/TextInputField';
 import {useTranslation} from 'react-i18next';
 import Button from '../../components/Button';
 import {DatePicker} from '../../components/inputFields/DatePicker';
+import {Util} from '../../util';
 
 type Props = {
     initialValues: { dateFrom?: string, dateTo?: string, type?: string },
@@ -27,6 +28,15 @@ export const TransactionSearch = (props: Props) => {
     React.useEffect(() => {
 
     }, []);
+
+    const getTransactionsListTypes = () => {
+        return (
+            Object.keys(Util.Constants.TRANSACTION_REQUEST_TYPES).map(x => ({
+                label: t(`general.transactionRequestType.${x}`),
+                value: x,
+            }))
+        );
+    };
 
     const onClose = React.useCallback(() => {
         sliderRef.current.onClose();
@@ -71,10 +81,7 @@ export const TransactionSearch = (props: Props) => {
                                 <Field name={'type'} component={SelectInput}
                                        keyboardType={'numeric'}
                                        label={t('transactions.transactionType')} placeholder={t('transactions.select')}
-                                       options={[{value: 'first', label: 'first'}, {
-                                           value: 'second',
-                                           label: 'second',
-                                       }, {value: 'third', label: 'third'}]}
+                                       options={getTransactionsListTypes()}
                                        style={{marginBottom: 20}}/>
 
                                 <Text size={2} style={{color: AppStyles.base_color_5, marginBottom: 10}}>

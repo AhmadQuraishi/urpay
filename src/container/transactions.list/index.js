@@ -55,8 +55,8 @@ export const TransactionsList = (props: Props) => {
                 limit: pageDetails.current.recordPerPage,
                 sign: searchValues.current.sign,
                 type: searchValues.current.txnType,
-                dateFrom: searchValues.current.dateFrom?.format('YYYY-MM-DD'),
-                dateTo: searchValues.current.dateTo?.format('YYYY-MM-DD'),
+                dateFrom: searchValues.current.dateFrom?.format('DD/MM/YYYY'),
+                dateTo: searchValues.current.dateTo?.format('DD/MM/YYYY'),
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));

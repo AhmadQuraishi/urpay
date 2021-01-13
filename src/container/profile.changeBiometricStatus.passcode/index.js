@@ -23,8 +23,8 @@ export const Profile_ChangeBiometricStatus_Passcode = (props: Props) => {
         try {
             setSubmitting(true);
             await Util.SharedProcess.LoginProcess({passcode: passcode, lang: i18n.language});
-            const deviceID = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN);
-            await Util.Functions.EnabledBio(deviceID, passcode);
+            const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
+            await Util.Functions.EnabledBio(consumerId, passcode);
             setSubmitting(false);
             dispatch(SetToast('Bio metric has been enabled', 'success'));
             props.close();

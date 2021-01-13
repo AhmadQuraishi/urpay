@@ -28,10 +28,10 @@ export const Auth_EnableBiometrics = (props: Props) => {
     const enableBio = React.useCallback(async () => {
         //enable bio
         try {
-            const deviceToken = reduxState.LoginProcessStatues.deviceId;
+            const consumerId = reduxState.UserDetails.consumerId;
             const passcode = reduxState.LoginProcessStatues.passcode;
             //enable biometric
-            await Util.Functions.EnabledBio(deviceToken, passcode);
+            await Util.Functions.EnabledBio(consumerId, passcode);
             props.navigation.push('Auth_EnableNotification');
         } catch (e) {
             console.log(e)

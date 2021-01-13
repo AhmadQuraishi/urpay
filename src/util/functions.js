@@ -102,7 +102,7 @@ class Functions {
      * @constructor
      */
     async IsDeviceSupportBio(): boolean {
-        const result = await getSupportedBiometryType();
+        const result = await Keychain.getSupportedBiometryType();
         const supportedList = [Keychain.BIOMETRY_TYPE.FINGERPRINT, Keychain.BIOMETRY_TYPE.TOUCH_ID, Keychain.BIOMETRY_TYPE.FACE_ID];
         return supportedList.indexOf(result) > -1;
     }
@@ -123,7 +123,7 @@ class Functions {
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO, 'true');
             return Promise.resolve();
         } catch (e) {
-            return Promise.reject();
+            return Promise.reject(e);
         }
     }
 

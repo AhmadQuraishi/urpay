@@ -3,7 +3,6 @@
 import type {APIResponseType} from '../util/types';
 
 export interface MoneyRequestInterface {
-    moneyGiftFundTransfer(req: MoneyGiftFundTransferReqType): Promise<{ body: MoneyGiftFundTransferResType } & APIResponseType>;
 
     moneyRequestUpdate(req: MoneyRequestUpdateReqType): Promise<{ body: MoneyRequestUpdateResType } & APIResponseType>;
 
@@ -14,38 +13,6 @@ export interface MoneyRequestInterface {
     moneyRequestValidate(req: MoneyRequestValidateReqType): Promise<{ body: MoneyRequestValidateResType } & APIResponseType>;
 
     moneyRequestCreate(req: MoneyRequestCreateReqType): Promise<{ body: MoneyRequestCreateResType } & APIResponseType>;
-
-}
-
-
-export type MoneyGiftFundTransferReqType = {
-
-    amount: {
-        currency: string,
-        value: number
-    },
-    sourceWalletNumber: number,
-    targetMobileNumber: string,
-    transactionRequestType: string
-}
-
-
-export type MoneyGiftFundTransferResType = {
-
-    fees: Array<{
-        category: string,
-        feeAmount: {
-            currency: string,
-            value: number
-        },
-        percentage: number,
-        type: string,
-        vatAmount: {
-            currency: string,
-            value: 30
-        }
-    }>,
-    transactionReferenceId: string
 
 }
 
@@ -151,11 +118,9 @@ export type MoneyRequestValidateResType = {
     receiverNameEn: string
 }
 export type MoneyRequestCreateReqType = {
-    amount: {
-        currency: string,
-        value: number
-    },
-    receiveMobileNumber: string,
+    amount:number,
+    currency:string,
+    receiverMobileNumber: string,
     requesterMobileNumber: string,
     requesterTerminalId: number,
     requesterWalletNumber: number,

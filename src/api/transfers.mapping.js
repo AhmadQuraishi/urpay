@@ -1,6 +1,7 @@
 // @flow
 import type {APIResponseStructureType, APIResponseType} from '../util/types';
 import type {
+    MoneyGiftReqType,
     TransactionDetailsReqType, TransactionDetailsResType, TransactionHistoryReqType, TransactionHistoryResType,
     WalletToMerchantExecutionReqType,
     WalletToMerchantExecutionResType,
@@ -362,6 +363,43 @@ class TransfersMapping {
             }
         );
     }
+
+    moneyGiftReq(req: MoneyGiftReqType) {
+        return ({
+            amount: {
+                currency: req.currency,
+                value: req.amount,
+            },
+            sourceWalletNumber: req.sourceWalletNumber,
+            targetMobileNumber: req.targetMobileNumber,
+            transactionRequestType: req.transactionRequestType,
+        });
+    }
+
+    moneyGiftRes(res: *): * {
+        const body = res.body?.transaction;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    transactionReferenceId: res.transactionReferenceId,
+                },
+            }
+        );
+    }
+
 
     transactionDetailsReq(req: TransactionDetailsReqType): any {
         return ({

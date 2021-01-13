@@ -19,6 +19,8 @@ export interface TransfersInterface {
     transactionHistory(req: TransactionHistoryReqType): Promise<{ body: TransactionHistoryResType } & APIResponseType>,
 
     transactionDetails(req: TransactionDetailsReqType): Promise<{ body: TransactionDetailsResType } & APIResponseType>,
+
+    moneyGift(req: MoneyGiftReqType): Promise<{ body: MoneyGiftResType } & APIResponseType>,
 }
 
 export type WalletToWalletValidationReqType = {
@@ -164,13 +166,25 @@ export type TransactionHistoryResType = {
     }[]
 }
 
+export type MoneyGiftReqType = {
+    amount: number,
+    currency: string,
+    sourceWalletNumber: string,
+    targetMobileNumber: string,
+    transactionRequestType: string,
+}
+
+export type MoneyGiftResType = {
+    transactionReferenceId: string,
+}
+
 export type TransactionDetailsReqType = {
     walletNumber: string,
     trxRefNum: string
 }
 
 export type TransactionDetailsResType = {
-    amount: {value: number, currency: string},
+    amount: { value: number, currency: string },
     billNumber: string,
     billerId: string,
     cardSuffix: string,

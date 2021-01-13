@@ -143,6 +143,22 @@ class Transfers extends TransfersMapping {
         }
     }
 
+    async moneyGift(req: TransactionHistoryReqType): any {
+        const FUNCTION_URL = `v1/transfers/money-gift/initiate`;
+        const requestData = this.moneyGiftReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.moneyGiftRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
     async transactionDetails(req: TransactionDetailsReqType): any {
         const FUNCTION_URL = `v1/consumers/wallets/${req.walletNumber}/transactions/${req.trxRefNum}`;
         const requestData = this.transactionDetailsReq(req);

@@ -94,7 +94,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         const amount = Util.Functions.MoneyFormatRemove(formattedAmt);
         setEnteredAmount(amount);
         validateTxn(amount);
-    }, [txnDetails]);
+    }, [txnDetails, userNotFound]);
 
 
     const closePasscode = React.useCallback((closeUsingRef: boolean) => {
@@ -141,7 +141,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             if (e.errorCode === '') {
                 setSendToDetails({
                     value1: props.sendTo,
-                    value2: "---",
+                    value2: '---',
                 });
                 setUserNotFound(true);
             }
@@ -288,6 +288,15 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
         } else {
             try {
+                if (userNotFound === true) {
+                    setTxnDetails({
+                        txnAmt: amount,
+                        vatAmt: 0,
+                        feeAmt: 0,
+                        total: amount,
+                    });
+                    return;
+                }
                 const response = await API.API_Calls.Transfers.walletToMobileValidation({
                     amt: parseFloat(amount),
                     currency: 'SAR',
@@ -388,27 +397,39 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     //request money from mobile number
                     response = await API.API_Calls.MoneyRequest.moneyRequestCreate({
                         amount: parseFloat(enteredAmount),
-                        receiveMobileNumber: props.sendTo,
+                        currency: 'SAR',
+                        receiverMobileNumber: props.sendTo,
                         requesterMobileNumber: reduxState.UserDetails.mobile,
                         requesterWalletNumber: reduxState.UserDetails.wallets[0].id,
-                        transactionRequestType: '',
-                        transactionDescription: '',
+                        transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST,
+                        transactionPurpose: '001',
+                        transactionDescription: 'Testing',
 
                     });
                 } else {
                     //to mobile
-                    response = await API.API_Calls.Transfers.walletToMobileExecution({
-                        amt: parseFloat(enteredAmount),
-                        currency: Util.Constants.CURRENCY,
-                        paymentDescription: '',
-                        paymentPurposeCode: '001',
-                        paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
-                        sourceWalletNum: reduxState.UserDetails.wallets[0].id,
-                        targetMobileNum: props.sendTo,
-                    });
+                    if (userNotFound === true) {
+                        response = await API.API_Calls.Transfers.moneyGift({
+                            amount: parseFloat(enteredAmount),
+                            currency: 'SAR',
+                            transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY,
+                            targetMobileNumber: props.sendTo,
+                            sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
+                        });
+                    } else {
+                        response = await API.API_Calls.Transfers.walletToMobileExecution({
+                            amt: parseFloat(enteredAmount),
+                            currency: Util.Constants.CURRENCY,
+                            paymentDescription: '',
+                            paymentPurposeCode: '001',
+                            paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
+                            sourceWalletNum: reduxState.UserDetails.wallets[0].id,
+                            targetMobileNum: props.sendTo,
+                        });
+                    }
                 }
                 if (response.withError === true) {
-                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger', false));
                     setSubmitting(false);
                     return;
                 } else {
@@ -416,7 +437,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     setShowSuccess(true);
                 }
             } catch (e) {
-                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger', false));
                 setSubmitting(false);
             }
         });

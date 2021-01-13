@@ -20,22 +20,6 @@ class MoneyRequest extends MoneyRequestMapping {
         this.CONSTANTS = Constants;
     }
 
-    async moneyGiftFundTransfer(req: MoneyGiftFundTransferReqType): any {
-        const FUNCTION_URL = `v1/transfers/money-gift/initiate`;
-
-        const requestData = this.moneyGiftFundTransferRes(req);
-        const msgRqHdr: APIHeaderType = {};
-
-        try {
-            const response = await this.CallAPI('post', {
-                url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
-            }, requestData, msgRqHdr);
-            return Promise.resolve(this.moneyGiftFundTransferRes(response));
-        } catch (e) {
-            return Promise.reject(e);
-        }
-    }
 
     async moneyRequestUpdate(req: MoneyRequestUpdateReqType): any {
         const FUNCTION_URL = `v1/transfers/money-requests/${req.moneyRequestId}`;
@@ -111,6 +95,7 @@ class MoneyRequest extends MoneyRequestMapping {
         const requestData = this.moneyRequestCreateReq(req);
         const msgRqHdr: APIHeaderType = {};
 
+        console.log('---->',requestData);
         try {
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,

@@ -29,53 +29,6 @@ class MoneyRequestMapping {
         this.validate = validateFun;
     }
 
-     moneyGiftFundTransferReq(req: MoneyGiftFundTransferReqType): any {
-        return ({
-            amount: {
-                currency: req.amount.currency,
-                value: req.amount.value,
-            },
-            sourceWalletNumber: req.sourceWalletNumber,
-            targetMobileNumber: req.targetMobileNumber,
-            transactionRequestType: req.transactionRequestType,
-        });
-
-
-    }
-
-     moneyGiftFundTransferRes(res: any): { body: MoneyGiftFundTransferResType } & APIResponseType {
-
-        const header = res.header;
-        const body = res.body;
-        const validate = this.validate(header);
-        if (validate !== null) {
-            return ({
-                withError: true,
-                errorCode: validate,
-                body: null,
-            });
-        }
-        return ({
-            body: {
-                fees: body.fees.map(element => ({
-                    category: element.category,
-                    feeAmount: {
-                        currency: element.feeAmount.currency,
-                        value: element.feeAmount.value,
-                        percentage: element.percentage,
-                    },
-                    type: element.type,
-                    vatAmount: {
-                        currency: element.vatAmount.currency,
-                        value: element.vatAmount.value,
-                    },
-                })),
-                transactionReferenceId: body.transactionReferenceId,
-            },
-        });
-
-    }
-
      moneyRequestUpdateReq(req: MoneyRequestUpdateReqType): any {
         return ({
             moneyRequestId: req.moneyRequestId,
@@ -286,14 +239,23 @@ class MoneyRequestMapping {
 
      moneyRequestCreateReq(req: MoneyRequestCreateReqType): any {
         return ({
-            requestId: req.requestId,
+            amount: {
+                currency: req.currency,
+                value: req.amount,
+            },
+            receiverMobileNumber: req.receiverMobileNumber,
+            requesterMobileNumber: req.requesterMobileNumber,
+            requesterTerminalId: req.requesterTerminalId,
+            requesterWalletNumber: req.requesterWalletNumber,
+            transactionDescription: req.transactionDescription,
+            transactionPurpose: req.transactionPurpose,
+            transactionRequestType: req.transactionRequestType,
         });
 
 
     }
 
      moneyRequestCreateRes(res: any): { body: MoneyRequestCreateResType } & APIResponseType {
-
         const header = res.header;
         const body = res.body;
         const validate = this.validate(header);
@@ -307,17 +269,7 @@ class MoneyRequestMapping {
         return ({
                 withError: false,
                 body: {
-                    amount: {
-                        currency: body.amount.currency,
-                        value: body.amount.currency,
-                    },
-                    receiveMobileNumber: body.receiveMobileNumber,
-                    requesterMobileNumber: body.requesterMobileNumber,
-                    requesterTerminalId: body.requesterTerminalId,
-                    requesterWalletNumber: body.requesterWalletNumber,
-                    transactionDescription: body.transactionDescription,
-                    transactionPurpose: body.transactionPurpose,
-                    transactionRequestType: body.transactionRequestType,
+                    requestId: body.requestId,
                 },
             }
         );

@@ -716,7 +716,7 @@ class Functions {
         }
     }
 
-    async ChangeLanguage(lang,withAlert=true) {
+    async ChangeLanguage(lang, withAlert = true) {
         try {
             //check the current language and toggle it to the other language.
             let language = await AsyncStorage.getItem(Constants.ASYNC_STORAGE_KEYS.LANG);
@@ -730,29 +730,31 @@ class Functions {
 
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, language);
 
-            if(withAlert){
+            if (withAlert) {
                 this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', 'Yes', 'Cancel', async (id, isSuccess) => {
                     if (isSuccess) {
-                      await   this.ChangeDirection(direction)}
+                        await this.ChangeDirection(direction);
+                    }
 
 
-                });}
-                else{
-                   await this.ChangeDirection(direction)
-                }
+                });
+            } else {
+                await this.ChangeDirection(direction);
+            }
 
 
         } catch (e) {
             console.log(e);
         }
     }
-    async ChangeDirection(direction){
+
+    async ChangeDirection(direction) {
         if (direction === 'rtl') {
             await I18nManager.forceRTL(true);
-            await I18nManager.allowRTL(true)
+            await I18nManager.allowRTL(true);
         } else {
             await I18nManager.forceRTL(false);
-            await I18nManager.allowRTL(false)
+            await I18nManager.allowRTL(false);
         }
         RNRestart.Restart();
     }
@@ -812,9 +814,9 @@ class Functions {
         const name = string.trim().split(' ');
         if (name.length > 1) {
             return `${name[0][0].toUpperCase()}${name[name.length - 1][0].toUpperCase()}`;
-        } else if(name.length === 1) {
+        } else if (name.length === 1) {
             return `${name[0][0].toUpperCase()}`;
-        }else{
+        } else {
             return '---';
         }
     };
@@ -1008,30 +1010,31 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
+                const dateTimeFormat = txnData.transactionDateAndTime.format(Util.Constants.DATE_FORMAT);
+                const txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
+                const txnType = i18n.t(`transactions.${txnData.transactionType}`);
+                const receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 finalData = {
-                    id: txnData.transactionReferenceId,
-                    title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
-                    subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
-                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
-                    currency: txnData.amount.currency,
-                    icon: {bg: AppStyles.primary_color_2, color: AppStyles.base_color_10},
-                    logoType: 'text',
-                    type: txnData.transactionType,
-                    dateTime: txnData.timeFormat,
+                    topContainer: [
+                        {key1: 'Type', value1: txnReqType, key2: 'Category', value2: txnType},
+                        {
+                            key1: 'Reference',
+                            value1: txnData.transactionReferenceId,
+                            key2: 'Date',
+                            value2: dateTimeFormat,
+                        },
+                        {
+                            key1: receiverSenderLabel,
+                            value1: txnData.counterpartPartyNameEn,
+                            key2: `Amount in ${txnData.amount.currency}`,
+                            value2: txnData.amount.value,
+                        },
+                    ],
                 };
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
-                finalData = {
-                    id: txnData.transactionReferenceId,
-                    title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
-                    subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
-                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
-                    currency: txnData.amount.currency,
-                    logoType: 'text',
-                    type: txnData.transactionType,
-                    dateTime: txnData.timeFormat,
-                };
+                finalData = {};
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
@@ -1046,29 +1049,10 @@ class Functions {
                 } else {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_1, color: AppStyles.primary_color_2};
                 }
-                finalData = {
-                    id: txnData.transactionReferenceId,
-                    title: `${this.GetTxnType(txnData.transactionRequestType)} (*${txnData.cardSuffix})`,
-                    subTitle: 'Add Money - Credit Card',
-                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
-                    currency: txnData.amount.currency,
-                    logoType: 'icon',
-                    icon: icon,
-                    type: txnData.transactionType,
-                    dateTime: txnData.timeFormat,
-                };
+                finalData = {};
                 break;
             default:
-                finalData = {
-                    id: txnData.transactionReferenceId,
-                    title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
-                    subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
-                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
-                    currency: txnData.amount.currency,
-                    logoType: 'text',
-                    type: txnData.transactionType,
-                    dateTime: txnData.timeFormat,
-                };
+                finalData = {};
 
         }
         return finalData;
@@ -1099,10 +1083,10 @@ class Functions {
                 }
             } else {
                 try {
-                    const permissionResult: boolean = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.WRITE_CONTACTS);
+                    const permissionResult: boolean = await PermissionsAndroid.check(PermissionsAndroid.PERMISSIONS.READ_CONTACTS);
                     if (permissionResult === false) {
                         //todo show the specific message and title
-                        const requestPermissionResult = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.WRITE_CONTACTS);
+                        const requestPermissionResult = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.READ_CONTACTS);
                         if (requestPermissionResult === PermissionsAndroid.RESULTS.GRANTED) {
                             resolve(true);
                         } else {

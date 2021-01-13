@@ -920,6 +920,145 @@ class Functions {
         return showData;
     }
 
+
+    GetTransactionDetailsData(txnData: any) {
+        /*
+        //first one is the default for non know types
+
+        ----Pay Wallet / PAY_MOBILE /SEND_MONEY/PAY_STATIC_QR / PAY_DYNAMIC_QR
+            type: transactionRequestType - FE mapping
+            Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
+            Reference: transactionReferenceId
+            date: transactionDateAndTime
+            Receiver/Sender (this will be changed based on "transactionType": counterpartPartyNameEn/AR
+            Amount In (Currency -> will be taken from the response): transaction.amount
+            -------------------------------------------
+            Receiver/Sender Mobile (this will be changed based on transactionType. we are showing mobile using "counterpartMobileNumber")
+            Fee Amount: "feeAmount"
+            Vat Amount: "vatAmount"
+            -----------------------
+            Actions: Share
+
+        ----CIN_CARD_VISA / CIN_CARD_MASTER / CIN_CARD_MADA /CIN_APPLEPAY
+            type: Add Money - Static
+            Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
+            Reference: transactionReferenceId
+            date: transactionDateAndTime
+            Method: transactionRequestType (this is from FE to translate)
+            Amount In (Currency -> will be taken from the response): transaction.amount
+            -------------------------------------------
+            Card Ending with: cardSuffix
+            Fee Amount: "feeAmount"
+            Vat Amount: "vatAmount"
+            -----------------------
+            Actions: <No Actions>
+
+        ----COUT_SARIE
+            type: transactionRequestType - FE mapping
+            Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
+            Reference: transactionReferenceId
+            date: transactionDateAndTime
+            Receiver/Sender (this will be changed based on "transactionType": counterpartPartyNameEn/AR
+            Amount In (Currency -> will be taken from the response): transaction.amount
+            -------------------------------------------
+            Receiver/Sender IBAN: counterpartIBAN
+            Fee Amount: "feeAmount"
+            Vat Amount: "vatAmount"
+            -----------------------
+            Actions: Share
+
+        ----COUT_BANK_ACCOUNT:
+            type: transactionRequestType - FE mapping
+            Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
+            Reference: transactionReferenceId
+            date: transactionDateAndTime
+            Receiver/Sender (this will be changed based on "transactionType": counterpartPartyNameEn/AR
+            Amount In (Currency -> will be taken from the response): transaction.amount
+            -------------------------------------------
+            Receiver/Sender IBAN: counterpartIBAN
+            Fee Amount: "feeAmount"
+            Vat Amount: "vatAmount"
+            -----------------------
+            Actions: Share
+
+         */
+
+        let finalData: {
+            topContainer: { key1: string, value1: string, key2: string, value2: string }[],
+            bottomContainer: { key1: string, value1: string, key2: string, value2: string }[],
+            transactionType: string,
+        };
+        switch (txnData.transactionRequestType) {
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
+                finalData = {
+                    id: txnData.transactionReferenceId,
+                    title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
+                    subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
+                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
+                    currency: txnData.amount.currency,
+                    icon: {bg: AppStyles.primary_color_2, color: AppStyles.base_color_10},
+                    logoType: 'text',
+                    type: txnData.transactionType,
+                    dateTime: txnData.timeFormat,
+                };
+                break;
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
+                finalData = {
+                    id: txnData.transactionReferenceId,
+                    title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
+                    subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
+                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
+                    currency: txnData.amount.currency,
+                    logoType: 'text',
+                    type: txnData.transactionType,
+                    dateTime: txnData.timeFormat,
+                };
+                break;
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
+                let icon: { icon: string, color: string, bg: string };
+                if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA) {
+                    icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
+                } else if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER) {
+                    icon = {icon: 'Mastercard', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
+                } else if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA) {
+                    icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
+                } else {
+                    icon = {icon: 'Visa', bg: AppStyles.base_color_1, color: AppStyles.primary_color_2};
+                }
+                finalData = {
+                    id: txnData.transactionReferenceId,
+                    title: `${this.GetTxnType(txnData.transactionRequestType)} (*${txnData.cardSuffix})`,
+                    subTitle: 'Add Money - Credit Card',
+                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
+                    currency: txnData.amount.currency,
+                    logoType: 'icon',
+                    icon: icon,
+                    type: txnData.transactionType,
+                    dateTime: txnData.timeFormat,
+                };
+                break;
+            default:
+                finalData = {
+                    id: txnData.transactionReferenceId,
+                    title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
+                    subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
+                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
+                    currency: txnData.amount.currency,
+                    logoType: 'text',
+                    type: txnData.transactionType,
+                    dateTime: txnData.timeFormat,
+                };
+
+        }
+        return finalData;
+    }
+
     CheckContactsPermission(askForPermission: boolean = true) {
         return new Promise(async (resolve) => {
             //if the user passed false for askForPermission, then we just return the current status.

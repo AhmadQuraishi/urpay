@@ -13,62 +13,65 @@ import {Util} from '../../util';
 import {useNavigation} from '@react-navigation/core';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
+import {EmptyView} from '../../components/ListView/emptyView';
 
 
 type Props = {};
 export const Dashboard_TransactionsList = (props: Props): * => {
-        const dispatch = useDispatch();
-        const reduxState: ReducerTypes = useSelector(state => state);
-        const modalRef = React.useRef();
-        const navigation = useNavigation();
-        const [txnList, setTxnList] = React.useState(null);
+    const dispatch = useDispatch();
+    const reduxState: ReducerTypes = useSelector(state => state);
+    const modalRef = React.useRef();
+    const navigation = useNavigation();
+    const [txnList, setTxnList] = React.useState(null);
 
-        React.useEffect(() => {
-            getTransactionsList();
-        }, []);
+    React.useEffect(() => {
+        getTransactionsList();
+    }, []);
 
-        const getTransactionsList = async () => {
-            try {
-                const data = [];
-                const response = await API.API_Calls.Transfers.transactionHistory({
-                    offset: 0,
-                    limit: 5,
-                    walletNum: reduxState.UserDetails.wallets[0].id,
-                });
-                if (response.withError !== true) {
-                    for (let x = 0; x < response.body.transactions.length; x++) {
-                        const dataToMerge = response.body.transactions[x].data;
-                        data.push(...dataToMerge);
-                    }
-                    setTxnList(data);
+    const getTransactionsList = async () => {
+        try {
+            const data = [];
+            const response = await API.API_Calls.Transfers.transactionHistory({
+                offset: 0,
+                limit: 5,
+                walletNum: reduxState.UserDetails.wallets[0].id,
+            });
+            if (response.withError !== true) {
+                for (let x = 0; x < response.body.transactions.length; x++) {
+                    const dataToMerge = response.body.transactions[x].data;
+                    data.push(...dataToMerge);
                 }
-            } catch (e) {
-                modalRef.current.close();
-                //todo we have to check if the error is empty list
+                setTxnList(data);
             }
-        };
+        } catch (e) {
+            setTxnList([]);
+            modalRef.current.close();
+            //todo we have to check if the error is empty list
+        }
+    };
 
-        const seeAllAction = React.useCallback(() => {
-            navigation.push(PrivateRoutes.DASHBOARD.TRANSACTIONS_LIST);
-        }, []);
+    const seeAllAction = React.useCallback(() => {
+        navigation.push(PrivateRoutes.DASHBOARD.TRANSACTIONS_LIST);
+    }, []);
 
-        const onTxnPressed = React.useCallback((id) => {
-            navigation.push(PrivateRoutes.DASHBOARD.TRANSACTION_DETAILS, {txnId: id});
-        }, []);
+    const onTxnPressed = React.useCallback((id) => {
+        navigation.push(PrivateRoutes.DASHBOARD.TRANSACTION_DETAILS, {txnId: id});
+    }, []);
 
-        return (
-            <SliderModal_Expandable ref={modalRef} showingHeight={230} totalHeight={400} blurBG={10} bgColor={'#fff'}
-                                    bgOpacity={1}>
-                <Dashboard_Headers title={'Last Transaction'} seeAllAction={seeAllAction}/>
-                {
-                    txnList === null ?
-                        <ActivityIndicator style={{marginTop: 20}}/> :
-                        <ScrollView scrollEnabled={false}
-                                    contentContainerStyle={{
-                                        padding: AppStyles.page_padding,
-                                        backgroundColor: 'transparent',
-                                    }}>
-                            {
+    return (
+        <SliderModal_Expandable ref={modalRef} showingHeight={230} totalHeight={400} blurBG={10} bgColor={'#fff'}
+                                bgOpacity={1}>
+            <Dashboard_Headers title={'Last Transaction'} seeAllAction={seeAllAction}/>
+            {
+                txnList === null ?
+                    <ActivityIndicator style={{marginTop: 20}}/> :
+                    <ScrollView scrollEnabled={false}
+                                contentContainerStyle={{
+                                    padding: AppStyles.page_padding,
+                                    backgroundColor: 'transparent',
+                                }}>
+                        {
+                            txnList && txnList.length ?
                                 txnList.map(x => {
                                     const data = Util.Functions.GetTransactionListData(x);
                                     return (
@@ -95,12 +98,13 @@ export const Dashboard_TransactionsList = (props: Props): * => {
                                     );
 
                                 })
-                            }
-                        </ScrollView>
+                                : <EmptyView/>
+                        }
+                    </ScrollView>
 
-                }
-            </SliderModal_Expandable>
+            }
+        </SliderModal_Expandable>
 
-        );
-    }
+    );
+};
 ;

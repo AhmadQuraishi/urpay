@@ -72,6 +72,12 @@ export interface FunctionsInterface {
 
     GetTransactionListData(txnData: any): { id: string, title: string, subTitle: string, logoType: 'text' | 'icon' | 'img', icon: { icon: string, bg: string, color: string }, amount: string, currency: string, type: string, dateTime: string };
 
+    GetTransactionDetailsData(txnData: any): {
+        topContainer: { key1: string, value1: string, key2: string, value2: string }[],
+        bottomContainer: { key1: string, value1: string, key2: string, value2: string }[],
+        transactionType: string,
+    };
+
     CheckContactsPermission(askForPermission: boolean): Promise<boolean>
 }
 

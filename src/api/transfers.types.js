@@ -170,43 +170,26 @@ export type TransactionDetailsReqType = {
 }
 
 export type TransactionDetailsResType = {
-    transactionReferenceNumber: string,
-    transactionDescription: string,
+    amount: {value: number, currency: string},
+    billNumber: string,
+    billerId: string,
+    cardSuffix: string,
+    counterpartIBAN: string,
+    counterpartMobileNumber: string,
+    counterpartPartyNameAr: string,
+    counterpartPartyNameEn: string,
+    feeAmount: {
+        value: number,
+        currency: string,
+    },
+    parentTransactionReferenceNumber: string,
+    transactionDateAndTime: string,
+    transactionReferenceId: string,
+    transactionRequestType: string,
     transactionType: string,
-    transactionSign: string,
-    transactionAmount: {
-        amount: string,
-        currency: string
+    vatAmount: {
+        value: number,
+        currency: string,
     },
-    transactionFees: {
-        principleAmount: {
-            amount: string,
-            currency: string
-        },
-        feeAmount: {
-            amount: string,
-            currency: string
-        },
-        vatAmount: {
-            amount: string,
-            currency: string
-        },
-        bankFeeAmount: {
-            amount: string,
-            currency: string
-        },
-        bankVATAmount: {
-            amount: string,
-            currency: string
-        }
-    },
-    parentTransactionId: string,
-    counterpartyMobileNumber: string,
-    counterpartyAccount: string,
-    counterpartyAccountType: string,
-    transactionTimeStamp: Date,
-    initiatorName: string,
-    receiverName: string,
-    cardNumber: string
 }
 

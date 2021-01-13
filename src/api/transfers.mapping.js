@@ -323,7 +323,7 @@ class TransfersMapping {
                 },
                 parentTransactionReferenceNumber: item.parentTransactionReferenceNumber,
                 transactionDateAndTime: moment(item.transactionDateAndTime),
-                timeFormat: moment().diff(moment(item.transactionDateAndTime), 'days') > 0 ? moment(item.transactionDateAndTime,).format('hh:mm A') : moment(item.transactionDateAndTime).fromNow(),
+                timeFormat: moment().diff(moment(item.transactionDateAndTime), 'days') > 0 ? moment(item.transactionDateAndTime).format('hh:mm A') : moment(item.transactionDateAndTime).fromNow(),
                 transactionReferenceId: item.transactionReferenceId,
                 transactionRequestType: item.transactionRequestType,
                 transactionType: item.transactionType,
@@ -371,8 +371,8 @@ class TransfersMapping {
 
     }
 
-    transactionDetailsRes(res): any {
-        const body = res.body;
+    transactionDetailsRes(res: any): any {
+        const body = res.body?.transaction;
         const header = res.header;
 
         const validate = this.validate(header);
@@ -385,49 +385,31 @@ class TransfersMapping {
             });
         }
 
-
         return (
             {
                 withError: false,
                 body: {
-                    transactionReferenceNumber: body.transactionReferenceNumber,
-                    transactionDescription: body.transactionDescription,
+                    amount: {value: body.amount.value, currency: body.amount.currency},
+                    billNumber: body.billNumber,
+                    billerId: body.billerId,
+                    cardSuffix: body.cardSuffix,
+                    counterpartIBAN: body.counterpartIBAN,
+                    counterpartMobileNumber: body.counterpartMobileNumber,
+                    counterpartPartyNameAr: body.counterpartPartyNameAr,
+                    counterpartPartyNameEn: body.counterpartPartyNameEn,
+                    feeAmount: {
+                        value: body.feeAmount.value,
+                        currency: body.feeAmount.currency,
+                    },
+                    parentTransactionReferenceNumber: body.parentTransactionReferenceNumber,
+                    transactionDateAndTime: moment(body.transactionDateAndTime),
+                    transactionReferenceId: body.transactionReferenceId,
+                    transactionRequestType: body.transactionRequestType,
                     transactionType: body.transactionType,
-                    transactionSign: body.transactionSign,
-                    transactionAmount: {
-                        amount: body.transactionAmount.amount,
-                        currency: body.transactionAmount.currency,
+                    vatAmount: {
+                        value: body.vatAmount.value,
+                        currency: body.vatAmount.currency,
                     },
-                    transactionFees: {
-                        principleAmount: {
-                            amount: body.transactionFees.principleAmount.amount,
-                            currency: body.transactionFees.principleAmount.currency,
-                        },
-                        feeAmount: {
-                            amount: body.transactionFees.feeAmount.amount,
-                            currency: body.transactionFees.feeAmount.currency,
-                        },
-                        vatAmount: {
-                            amount: body.transactionFees.vatAmount.amount,
-                            currency: body.transactionFees.vatAmount.currency,
-                        },
-                        bankFeeAmount: {
-                            amount: body.transactionFees.bankFeeAmount.amount,
-                            currency: body.transactionFees.bankFeeAmount.currency,
-                        },
-                        bankVATAmount: {
-                            amount: body.transactionFees.bankVATAmount.amount,
-                            currency: body.transactionFees.bankVATAmount.currency,
-                        },
-                    },
-                    parentTransactionId: body.parentTransactionId,
-                    counterpartyMobileNumber: body.counterpartyMobileNumber,
-                    counterpartyAccount: body.counterpartyAccount,
-                    counterpartyAccountType: body.counterpartyAccountType,
-                    transactionTimeStamp: body.transactionTimeStamp,
-                    initiatorName: body.initiatorName,
-                    receiverName: body.receiverName,
-                    cardNumber: body.cardNumber,
                 },
             }
         );

@@ -37,6 +37,10 @@ VwIDAQAB
     //used to show the right icon
     CREDIT_CARD_TYPES = {VISA: 'VISA', MASTER: 'MASTER', MADA: 'MADA'};
 
+    DATE_FORMAT = `DD/MM/YYYY`;
+    TIME_FORMAT = `hh:mm A`;
+    DATE_TIME_FORMAT = `${this.DATE_FORMAT} ${this.TIME_FORMAT}`
+
     //used in wallet to wallet transfer call
     TRANSACTION_REQUEST_TYPES = {
         PAY: 'PAY_WALLET',

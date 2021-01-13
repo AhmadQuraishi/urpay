@@ -49,7 +49,7 @@ export const SliderModal_Expandable: * = React.forwardRef((props: Props, ref: an
                     _yTranslateAnimation.flattenOffset();
                     Animated.timing(_yTranslateAnimation, {
                         toValue: -finalHeight,
-                        duration: 200,
+                        duration: 100,
                         useNativeDriver: true,
                     }).start(() => {
                         _yTranslateAnimation.extractOffset();
@@ -58,7 +58,7 @@ export const SliderModal_Expandable: * = React.forwardRef((props: Props, ref: an
                 } else {
                     Animated.timing(_yTranslateAnimation, {
                         toValue: 0,
-                        duration: 200,
+                        duration: 100,
                         useNativeDriver: true,
                     }).start();
                 }
@@ -68,7 +68,7 @@ export const SliderModal_Expandable: * = React.forwardRef((props: Props, ref: an
                 setIsSlideEnabled(false);
                 Animated.timing(_yTranslateAnimation, {
                     toValue: 0,
-                    duration: 200,
+                    duration: 100,
                     useNativeDriver: true,
                 }).start(() => {
                     setIsSlideEnabled(true);

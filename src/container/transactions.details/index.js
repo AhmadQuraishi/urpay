@@ -11,6 +11,8 @@ import {Pages_TransactionalDetails} from '../../components/Pages.TransactionalDe
 import {useDispatch, useSelector} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import type {ReducerTypes} from '../../redux/redux.reducers';
+import {Util} from '../../util';
+import {ActivityIndicator} from '../../components/ActivityIndicator';
 
 type Props = {
     topContainerData: { key: string, value: string }[],
@@ -37,10 +39,14 @@ export const TransactionDetails = (props: Props) => {
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
-                setData(response.body);
+                console.log('RESPS: ');
+                const mapping = Util.Functions.GetTransactionDetailsData(response.body);
+                console.log("Mapping:", mapping);
+                setData(mapping);
             }
         } catch (e) {
-            setData({});
+            // setData({});
+            console.log(e);
             dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
         }
     };
@@ -63,9 +69,12 @@ export const TransactionDetails = (props: Props) => {
 
     };
 
+    if(data === null){
+        return <ActivityIndicator/>
+    }
     return (
         <Pages_TransactionalDetails pageTitle={t('transactions.txnDetails')} onGoBack={goBack}
-                                    topContainerRowsData={topContainer}
+                                    topContainerRowsData={data.topContainer}
                                     actionsList={[
                                         {label: 'Refund', icon: 'Profile', action: action},
                                         {label: 'Refund', icon: 'Profile', action: action},

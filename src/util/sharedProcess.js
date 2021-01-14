@@ -48,6 +48,7 @@ class SharedProcess {
     }
 
     async LoginProcess(req: { passcode: string, lang: string, otpToken?: string, mobileNum?: string, poiNum?: string }): Promise<{ deviceId: string }> {
+        console.log("here is lagn",req.lang);
         return new Promise(async (resolve, reject) => {
             try {
                 if (req.mobileNum) {

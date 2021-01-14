@@ -68,7 +68,7 @@ export const QRModal = (props: Props) => {
 
 
     return (
-        <SliderModal ref={modalRef} closeOnClickOutside={true} isModal={false} onClose={props.close}
+        <SliderModal ref={modalRef} closeOnClickOutside={true} isModal={true} onClose={props.close}
                      heightSizes={[modalHeight]}
                      selectedHeightIndex={1}>
             <View style={{flex: 1}}>

@@ -9,7 +9,7 @@ const style = StyleSheet.create({
         minHeight: '20%',
         paddingTop: 20,
         paddingBottom: 40,
-        backgroundColor: AppStyles.body_bg_color_1,
+        backgroundColor: 'transparent',
     },
     row: {
         flexDirection: 'row',

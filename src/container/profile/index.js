@@ -21,6 +21,7 @@ import {Loader} from '../../components/Loader';
 import CustomToast from '../../components/customToast';
 import {Profile_ChangeBiometricStatus_Passcode} from '../profile.changeBiometricStatus.passcode';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
+import {GradientContainer} from '../../components/GradientContainer';
 
 const Profile = (props) => {
     const {navigation} = props;
@@ -172,8 +173,8 @@ const Profile = (props) => {
     }, [showQR]);
 
     const selectImg = React.useCallback(() => {
-        dispatch(SetComingSoon(true));
-        return;
+        // dispatch(SetComingSoon(true));
+        // return;
         launchImageLibrary({
             mediaType: 'photo',
             quality: 0.8,
@@ -191,15 +192,16 @@ const Profile = (props) => {
                 type: 'image/png',
             });
 
-            formData.append('refId', '5f7e9a73e9b13e001788bddc');
-            formData.append('ref', 'promotion');
-            formData.append('field', 'user-photos');
-            const res = await Axios.post('http://176.98.33.78/content/upload', formData, {
+            formData.append('refId', '600007aab6aa6500177bcb73');
+            formData.append('ref', 'user-photo');
+            formData.append('field', 'picture');
+            const res = await Axios.post('https://pwd-strapi.herokuapp.com/upload', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                 },
             });
-            console.log(res);
+            console.log(res.data[0]?.formats);
+            console.log(res.data?.formats);
             dispatch(SetToast('Upload successfully', 'success'));
         } catch (e) {
             dispatch(SetToast('Error while Uploading Image', 'danger'));
@@ -208,9 +210,9 @@ const Profile = (props) => {
 
     }, []);
     return (
-        <>
-            <AppHeader headerText={t('profile.profile')} leftIcon={{icon: 'Back', action: goBack}}/>
-            <View style={{flex: 1}}>
+        <View style={{flex: 1}}>
+            <GradientContainer colors={AppStyles.gradiant_color_1}>
+                <AppHeader headerText={t('profile.profile')} style={{backgroundColor:'transparent'}} leftIcon={{icon: 'Back', action: goBack}}/>
                 <View style={style.header}>
                     <ProfilePicture imgSize={70} showName={false} onClick={selectImg} profileName={null}/>
                     <View style={style.nameRowContainer}>
@@ -230,44 +232,44 @@ const Profile = (props) => {
                         </TouchableOpacity>
                     </View>
                 </View>
-                <ScrollView showsVerticalScrollIndicator={false} style={[style.main]}
-                            contentContainerStyle={style.mainContainer}>
-                    <View style={{marginTop: 20}}>
-                        <Text size={3} weight={'light'} style={style.headers}>{t('profile.profile')}</Text>
-                        {
-                            ConfigProfile.map((data, index) => {
-                                return (
-                                    <Profile_OptionItem key={index} isToggle={false} icon={data.icon} label={data.label}
-                                                        onPress={data.action}/>);
-                            })
-                        }
-                    </View>
-                    <View style={{marginVertical: 10}}>
-                        <Text size={3} weight={'light'} style={style.headers}>{t('profile.privacy')}</Text>
-                        {
-                            configPrivacy.map((data, index) => {
-                                return (
-                                    <Profile_OptionItem key={index} icon={data.icon} isToggle={data.isToggle}
-                                                        toggleValue={data.value} label={data.label}
-                                                        onPress={data.action}/>
-                                );
-                            })
-                        }
-                    </View>
-                    <View style={{marginVertical: 10}}>
-                        <Text size={3} weight={'light'} style={style.headers}>{t('profile.security')}</Text>
-                        {
-                            configSecurity.map((data, index) => {
-                                return (
-                                    <Profile_OptionItem key={index} icon={data.icon} isToggle={data.isToggle === true}
-                                                        toggleValue={data.value} label={data.label}
-                                                        onPress={data.action} subLabel={data.subText}/>
-                                );
-                            })
-                        }
-                    </View>
-                </ScrollView>
-            </View>
+            </GradientContainer>
+            <ScrollView showsVerticalScrollIndicator={false} style={[style.main]}
+                        contentContainerStyle={style.mainContainer}>
+                <View style={{marginTop: 20}}>
+                    <Text size={3} weight={'light'} style={style.headers}>{t('profile.profile')}</Text>
+                    {
+                        ConfigProfile.map((data, index) => {
+                            return (
+                                <Profile_OptionItem key={index} isToggle={false} icon={data.icon} label={data.label}
+                                                    onPress={data.action}/>);
+                        })
+                    }
+                </View>
+                <View style={{marginVertical: 10}}>
+                    <Text size={3} weight={'light'} style={style.headers}>{t('profile.privacy')}</Text>
+                    {
+                        configPrivacy.map((data, index) => {
+                            return (
+                                <Profile_OptionItem key={index} icon={data.icon} isToggle={data.isToggle}
+                                                    toggleValue={data.value} label={data.label}
+                                                    onPress={data.action}/>
+                            );
+                        })
+                    }
+                </View>
+                <View style={{marginVertical: 10}}>
+                    <Text size={3} weight={'light'} style={style.headers}>{t('profile.security')}</Text>
+                    {
+                        configSecurity.map((data, index) => {
+                            return (
+                                <Profile_OptionItem key={index} icon={data.icon} isToggle={data.isToggle === true}
+                                                    toggleValue={data.value} label={data.label}
+                                                    onPress={data.action} subLabel={data.subText}/>
+                            );
+                        })
+                    }
+                </View>
+            </ScrollView>
             <Modal visible={showAuth} animationType={'slide'}>
                 <CustomToast>
                     <Profile_ChangeBiometricStatus_Passcode close={() => {
@@ -283,7 +285,7 @@ const Profile = (props) => {
                 </Modal>
             }
             <Loader visible={loading}/>
-        </>
+        </View>
     );
 };
 

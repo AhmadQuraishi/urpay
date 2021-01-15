@@ -2,12 +2,13 @@
 import * as React from 'react';
 import {Animated, Dimensions, View} from 'react-native';
 import style from './style';
-import Text from "../Text";
-import {AppHeader} from "../AppHeader";
-import {Loader} from "../Loader";
-import PasscodeAnimationsFields from "../Passcode.AnimationField";
-import {AppStyles} from "../../App.style";
-import PageContainer from "../PageContainer";
+import Text from '../Text';
+import {AppHeader} from '../AppHeader';
+import {Loader} from '../Loader';
+import PasscodeAnimationsFields from '../Passcode.AnimationField';
+import {AppStyles} from '../../App.style';
+import PageContainer from '../PageContainer';
+import {GradientContainer} from '../GradientContainer';
 
 
 export type Props = {
@@ -24,8 +25,8 @@ type State = {
 
 
 class Passcode extends React.Component<Props, State> {
-    static defaultProps:* = {
-        animationStart: 'right'
+    static defaultProps: * = {
+        animationStart: 'right',
     };
     _screenWidth = Dimensions.get('window').width;
     _screenHeight = Dimensions.get('window').height;
@@ -34,11 +35,11 @@ class Passcode extends React.Component<Props, State> {
 
     _inputField = React.createRef();
 
-    constructor(props:Props) {
+    constructor(props: Props) {
         super(props);
         this.state = {
             showOTPFields: false,
-        }
+        };
     }
 
 
@@ -47,44 +48,45 @@ class Passcode extends React.Component<Props, State> {
         Animated.timing(this._animationValue, {
             toValue: 1,
             duration: this._animationTime,
-            useNativeDriver: true
+            useNativeDriver: true,
         }).start(() => {
             this.setState({showOTPFields: true});
         });
     }
 
 
-    close:* = () => {
+    close: * = () => {
         this.setState({showOTPFields: false});
         Animated.timing(this._animationValue, {
             toValue: 0,
             duration: this._animationTime,
-            useNativeDriver: true
+            useNativeDriver: true,
         }).start(() => {
             this.props.close();
         });
     };
 
 
-
     render() {
         return (
-            <>
-                <AppHeader headerText={""} leftIcon={{icon: "Back", action: this.close}}/>
-                <PageContainer bgColor={AppStyles.body_bg_color_1}>
+            <GradientContainer colors={AppStyles.gradiant_color_1} style={{flex: 1}}>
+                <AppHeader headerText={''} leftIcon={{icon: 'Back', action: this.close}}
+                           style={{backgroundColor: 'transparent'}}/>
+                <PageContainer>
                     <View style={style.textContainer}>
                         <Text size={12} weight={'regular'} style={style.header}>{this.props.title}</Text>
                         <Text size={5} weight={'regular'} type={'normal'} style={[style.message]}>
                             {this.props.message}
                         </Text>
                     </View>
-                    {this.state.showOTPFields && <PasscodeAnimationsFields ref={this._inputField}  onSubmit={this.props.onSubmit}/>}
+                    {this.state.showOTPFields &&
+                    <PasscodeAnimationsFields ref={this._inputField} onSubmit={this.props.onSubmit}/>}
                 </PageContainer>
                 <Loader visible={this.props.submitting}/>
-            </>
+            </GradientContainer>
         );
     };
 };
 
 
-export default Passcode
+export default Passcode;

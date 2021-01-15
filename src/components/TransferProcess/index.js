@@ -471,7 +471,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
             {
                 showSuccess === true &&
-                <TransferProcess_SuccessPage close={props.close.bind(this, true)}/>
+                <TransferProcess_SuccessPage close={props.close.bind(this, true)} />
             }
             {
                 submitting === true && <Loader visible={true}/>

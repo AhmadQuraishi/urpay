@@ -1,13 +1,13 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
-import {SliderModal} from "../SliderModal";
-import {AppStyles} from "../../App.style";
-import type {TransferProcessContextTypes} from "./index";
-import {TransferProcessContext} from "./index";
-import {Util} from "../../util";
-import {Pages_SuccessPage} from "../Pages.SuccessPage";
-import {useTranslation} from "react-i18next";
+import {SliderModal} from '../SliderModal';
+import {AppStyles} from '../../App.style';
+import type {TransferProcessContextTypes} from './index';
+import {TransferProcessContext} from './index';
+import {Util} from '../../util';
+import {Pages_SuccessPage} from '../Pages.SuccessPage';
+import {useTranslation} from 'react-i18next';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useSelector} from 'react-redux';
 
@@ -17,23 +17,28 @@ type Props = {
 };
 export const TransferProcess_SuccessPage = (props: Props) => {
     const {t} = useTranslation();
-    const reduxState:ReducerTypes = useSelector(state=>state);
+    const reduxState: ReducerTypes = useSelector(state => state);
     const passCodeModalRef = React.useRef();
     const TransferProcess: TransferProcessContextTypes = React.useContext(TransferProcessContext);
     const {height} = Util.Functions.GetDeviceDimensions();
 
-    React.useEffect(()=>{
+    React.useEffect(() => {
         Util.SharedProcess.GetWalletDetails(reduxState.UserDetails.wallets[0].id);
-    },[]);
+    }, []);
 
     const onClose = React.useCallback(() => {
         // passCodeModalRef.current.onClose();
     }, []);
+
+    const share = () => {
+        Util.Functions.Share('Shared Success');
+    };
     return (
         <SliderModal ref={passCodeModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
             <Pages_SuccessPage amt={Util.Functions.MoneyFormat(TransferProcess.txnDetails.total)}
-                               closeAction={props.close}
+                               closeAction={props.close} type={'transfer'}
+                               actionButton={{label: t('transfer.share'), action: share}}
                                message={t('transfer.messages.1')}/>
         </SliderModal>
     );

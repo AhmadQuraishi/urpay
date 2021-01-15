@@ -8,6 +8,8 @@ export interface PaymentsInterface {
     validateCardTopUp(req: ValidateCardTopUpReqType): Promise<{ body: ValidateCardTopUpResType } & APIResponseType>,
 
     confirmCardTopUp(req: ConfirmCardTopUpReqType): Promise<{ body: ConfirmCardTopUpResType } & APIResponseType>,
+
+    executeApplePay(req: ExecuteApplePayReqType): Promise<{ body: ExecuteApplePayResType } & APIResponseType>,
 }
 
 
@@ -69,6 +71,7 @@ export type ExecuteApplePayReqType = {
     currency: string,
     applePayToken: string,
     displayNumber: string,
+    transactionRequestType:string,
     cardType: string
 }
 

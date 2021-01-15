@@ -119,7 +119,7 @@ class PaymentsMapping {
                 value: req.amt,
                 currency: req.currency,
             },
-            walletNumber:req.walletNum
+            walletNumber: req.walletNum,
         });
     }
 
@@ -148,7 +148,7 @@ class PaymentsMapping {
     }
 
 
-    ExecuteApplePayReq(req: ExecuteApplePayReqType): any {
+    executeApplePayReq(req: ExecuteApplePayReqType): any {
         return ({
             amount: {
                 value: req.amt,
@@ -157,11 +157,12 @@ class PaymentsMapping {
             transactionType: 'ApplePay',
             applePayToken: req.applePayToken,
             displayNumber: req.displayNumber,
+            transactionRequestType: req.transactionRequestType,
             cardType: req.cardType,
         });
     }
 
-    ExecuteApplePayRes(res: any): { body: ExecuteApplePayResType } & APIResponseType {
+    executeApplePayRes(res: any): { body: ExecuteApplePayResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
 

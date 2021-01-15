@@ -8,6 +8,7 @@ import {AppHeader} from '../AppHeader';
 import {Loader} from '../Loader';
 import PageContainer from '../PageContainer';
 import {AppStyles} from '../../App.style';
+import {GradientContainer} from '../GradientContainer';
 
 
 type OTPComponentType = {
@@ -71,9 +72,10 @@ class OTP extends React.Component<OTPComponentType, State> {
 
     render() {
         return (
-            <>
-                <AppHeader headerText={''} leftIcon={{icon: 'Back', action: this.close}}/>
-                <PageContainer bgColor={AppStyles.primary_color_2}>
+            <GradientContainer colors={AppStyles.gradiant_color_1} style={{flex: 1}}>
+                <AppHeader headerText={''} leftIcon={{icon: 'Back', action: this.close}}
+                           style={{backgroundColor: 'transparent'}}/>
+                <PageContainer>
                     <View style={style.textContainer}>
                         <Text size={12} weight={'regular'} style={style.header}>{this.props.title}</Text>
                         <Text size={5} weight={'regular'}
@@ -88,7 +90,7 @@ class OTP extends React.Component<OTPComponentType, State> {
                                    ref={this.otpFieldsRef}/>}
                 </PageContainer>
                 <Loader visible={this.props.submitting}/>
-            </>
+            </GradientContainer>
         );
     };
 };

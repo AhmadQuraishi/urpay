@@ -79,6 +79,8 @@ export interface FunctionsInterface {
     };
 
     CheckContactsPermission(askForPermission: boolean): Promise<boolean>
+
+    Share(message: string): void,
 }
 
 export type WalletTypes = 'C' | 'M';

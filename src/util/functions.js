@@ -1,6 +1,14 @@
 // @flow
 
-import {Dimensions, PixelRatio, Platform, I18nManager, Alert as ReactAlert, PermissionsAndroid} from 'react-native';
+import {
+    Dimensions,
+    PixelRatio,
+    Platform,
+    I18nManager,
+    Alert as ReactAlert,
+    PermissionsAndroid,
+    Share as ReactShare,
+} from 'react-native';
 import moment from 'moment';
 import Keychain from 'react-native-keychain';
 import CryptoJS from 'react-native-crypto-js';
@@ -1099,6 +1107,12 @@ class Functions {
                     Util.Functions.Logging(e);
                 }
             }
+        });
+    }
+
+    Share(message: string) {
+        ReactShare.share({
+            message: message,
         });
     }
 

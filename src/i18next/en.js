@@ -116,6 +116,13 @@ export const en = {
         receiverName: 'Receiver Name',
         iban: 'IBAN',
         bankAccountNumber: 'Bank Account Number',
+        noCardAvailable: 'No Card Available',
+        sadad:'SADAD',
+        sadad_description:'Fund your wallet using your preferred bank through the SADAD service.',
+        loyaltyCashback: 'Loyalty Cashback',
+        loyaltyCashback_description:'Fund your wallet by redeeming your loyalty points.',
+        voucher:'Voucher',
+        voucher_description: 'Fund your wallet using a gift voucher.',
         messages: {
             1: 'Your topUp in the amount',
             2: 'User closed MicroSite',
@@ -149,6 +156,7 @@ export const en = {
         notUrPayCustomer: 'Confirmation',
         yes: 'Yes',
         no: 'No',
+        share: 'Share',
         messages: {
             1: 'Your transfer in the amount',
             2: 'The recipient is not a URPay customer. The amount will be deducted from your wallet and reserved for 2 working days unless claimed by recipient.',
@@ -269,7 +277,7 @@ export const en = {
         income: 'Income',
         expense: 'Expense',
         txnDetails: 'Transaction Details',
-        sender:'Sender',
+        sender: 'Sender',
         receiver: 'Receiver',
     },
 };

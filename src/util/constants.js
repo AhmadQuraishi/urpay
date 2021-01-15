@@ -175,6 +175,7 @@ VwIDAQAB
         APPLE_PAY: 'apple-pay',
         DEBIT_CREDIT_CARD: 'debit-credit-card',
         BANK_TRANSFER: 'bank-transfer',
+        SADAD: 'sadad'
     };
 
     LANGUAGES = {

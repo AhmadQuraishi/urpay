@@ -102,6 +102,7 @@ import SendMoney_Menu from '../../assets/icons/65-send-m.svg';
 import Request_Menu from '../../assets/icons/66-Request-m.svg';
 import Bill_Payment_Menu from '../../assets/icons/67-Bill-payment.svg';
 import Gov_Menu from '../../assets/icons/68-Govt-p.svg';
+import SADAD from '../../assets/icons/brands_logo_sadad.svg';
 import STC from '../../assets/icons/stc.svg';
 import {Util} from '../../util';
 import i18n from '../../i18next/i18n';
@@ -299,6 +300,9 @@ function Icon(props: Props): any {
         case 'Gov_Menu':
             return <Gov_Menu {...props} width={width} height={height} fill={fill}
                                    style={[style]}/>;
+        case 'SADAD':
+            return <SADAD {...props} width={width} height={height} fill={fill}
+                             style={[style]}/>;
 
         //=================================== LOTTIE ========================
         case 'Animation_Profile':
@@ -345,6 +349,10 @@ function Icon(props: Props): any {
         case 'Animation_ComingSoon':
             return (
                 <LottieView source={require('../../assets/icons/ComingSoon.json')} speed={1} autoPlay loop={true}
+                            style={style}/>);
+        case 'Animation_TransactionSuccess':
+            return (
+                <LottieView source={require('../../assets/icons/16395-success.json')} speed={1} autoPlay loop={false}
                             style={style}/>);
 
 

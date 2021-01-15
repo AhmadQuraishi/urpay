@@ -7,7 +7,7 @@ import UserDetails from './userDetails';
 import LoginStatus from './loginStatus';
 import LoginProcessData from './loginProcessData';
 import type {
-    ContactsListType,
+    ContactsListType, IsTabsShowingType,
     LoginProcessDataType,
     LoginStatusType,
     ShowComingSoonType,
@@ -15,6 +15,7 @@ import type {
 } from '../types';
 import ContactsList from './contactsList';
 import ShowComingSoon from './showComingSoon';
+import IsTabsShowing from './IsTabsShowing';
 
 
 export type ReducerTypes = {
@@ -22,7 +23,8 @@ export type ReducerTypes = {
     LoginProcessStatues: LoginProcessDataType,
     LoginStatus: LoginStatusType,
     ContactsList: ContactsListType,
-    ShowComingSoon: ShowComingSoonType
+    ShowComingSoon: ShowComingSoonType,
+    IsTabsShowing: IsTabsShowingType
 
 }
 
@@ -33,6 +35,7 @@ const appReducer: ReducerTypes = combineReducers({
     LoginProcessStatues: LoginProcessData,
     ContactsList: ContactsList,
     ShowComingSoon: ShowComingSoon,
+    IsTabsShowing: IsTabsShowing,
 });
 
 const RootReducer = (state, action) => {

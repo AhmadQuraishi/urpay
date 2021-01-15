@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {StyleSheet, TouchableOpacity, View, Modal,Platform} from 'react-native';
+import {Easing, TouchableOpacity, View, Modal, Platform, Animated} from 'react-native';
 import _ from 'lodash';
 import {AppStyles} from '../../App.style';
 import style from './style';
@@ -14,18 +14,33 @@ import type {ReducerTypes} from '../../redux/redux.reducers';
 import {Util} from '../../util';
 import {PrivateRoutes} from '../../routes/RoutesList';
 
+
 const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
     const [showMoreMenu, setShowMoreMenu] = React.useState(false);
     const [showPaymentModal, setShowPaymentModal] = React.useState(false);
-    const platformTabHandel=React.useCallback(()=>{
-        if(Platform.OS==="android"){
-            return 10
-        }
-        return 0
+    const tabHeight = React.useRef(AppStyles.tabs_height).current;
+    const animationRef = React.useRef(new Animated.Value(0)).current;
 
-    },[])
+    React.useEffect(() => {
+        if (reduxState.IsTabsShowing === true) {
+            Animated.timing(animationRef, {
+                toValue: 0,
+                duration: 250,
+                easing:Easing.ease,
+                useNativeDriver: true,
+            }).start();
+        } else {
+            Animated.timing(animationRef, {
+                toValue: 1,
+                duration: 250,
+                easing:Easing.ease,
+                useNativeDriver: true,
+            }).start();
+        }
+    }, [reduxState.IsTabsShowing]);
+
 
     const closeModal = React.useCallback(() => {
         setShowMoreMenu(false);
@@ -65,10 +80,13 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
                 navigation.navigate(route.name);
             }
         }
-    }, [state, navigation, descriptors,reduxState.UserDetails]);
+    }, [state, navigation, descriptors, reduxState.UserDetails]);
 
     return (
-        <View style={[style.mainContainer, style.shadow, {height: hasNotch() ? 90+platformTabHandel() : 70+platformTabHandel()}]}>
+        <Animated.View
+            style={[style.mainContainer, {
+                transform: [{translateY: animationRef.interpolate({inputRange: [0, 1], outputRange: [0, tabHeight]})}],
+            }, style.shadow, {height: tabHeight}]}>
             {
                 state.routes.slice(0, 5).map((route, index) => {
                     const {options} = descriptors[route.key];
@@ -129,7 +147,7 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
                 <Navigation_PaymentsModal state={state} navigation={navigation} descriptors={descriptors}
                                           close={closePaymentModal}/>
             </Modal>
-        </View>
+        </Animated.View>
     );
 };
 

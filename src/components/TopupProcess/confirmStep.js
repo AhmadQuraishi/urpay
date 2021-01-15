@@ -58,7 +58,7 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                     <View>
                         <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_1, marginBottom: 5}}>
                             {
-                                props.selectedCardDetails === null ? 'No Card Available' : props.selectedCardDetails.cardHolderName
+                                props.selectedCardDetails === null ? t('topUp.noCardAvailable') : props.selectedCardDetails.cardHolderName
                             }
                         </Text>
                         {

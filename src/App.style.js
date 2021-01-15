@@ -1,11 +1,17 @@
 // @flow
 
 import * as React from 'react';
-import {StyleSheet} from 'react-native';
-import {color} from "react-native-reanimated";
-import {Util} from "./util";
+import {Platform, StyleSheet} from 'react-native';
+import {color} from 'react-native-reanimated';
+import {Util} from './util';
 import {hasNotch} from 'react-native-device-info';
 
+const platformTabHandel = () => {
+    if (Platform.OS === 'android') {
+        return 10;
+    }
+    return 0;
+};
 
 class AppStyles {
 
@@ -51,18 +57,18 @@ class AppStyles {
     body_bg_color_7 = '#2a3036';
     body_bg_color_8 = '#000000';
 
-    gradiant_color_1 = ['#0c1256', '#142e8c'];
+    gradiant_color_1 = ['#6f0091', '#1445b9'];
     gradiant_color_2 = ['#6f0091', '#f02b3a'];
     gradiant_color_3 = ['#e00000', '#fdb725'];
     gradiant_color_4 = ['#198300', '#5de000'];
-    gradiant_color_5 = ['#1445b9', '#47c7ec']
-
+    gradiant_color_5 = ['#1445b9', '#47c7ec'];
 
 
     disabled_opacity: number = 0.5;
     header_height = hasNotch() ? 90 : 60;
     page_padding = 15;
     card_border_radius = 10;
+    tabs_height = hasNotch() ? 90 + platformTabHandel() : 70 + platformTabHandel()
 
     constructor(colors: Object) {
 
@@ -70,8 +76,7 @@ class AppStyles {
 
     setColors(colors: Object) {
 
-        this.isYouth = false
-
+        this.isYouth = false;
     }
 }
 

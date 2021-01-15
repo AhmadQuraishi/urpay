@@ -36,12 +36,30 @@ export const TopupList: * = (props: Props): * => {
             id: Util.Constants.TOP_UP_OPTION_IDS.DEBIT_CREDIT_CARD,
             header: t('topUp.cards'),
             description: t('topUp.cards_description'),
-            icons: [{name: 'Visa', color: '#071e74'}, {name: 'Mastercard'}]
+            icons: [{name: 'Visa', color: '#071e74'}, {name: 'Mastercard'},{name:'MADA'}]
         },
         {
             id: Util.Constants.TOP_UP_OPTION_IDS.BANK_TRANSFER,
             header: t('topUp.bankTransfer'),
             description: t('topUp.bankTransfer_description'),
+            icons: [{}]
+        },
+        {
+            id: Util.Constants.TOP_UP_OPTION_IDS.SADAD,
+            header: t('topUp.sadad'),
+            description: t('topUp.sadad_description'),
+            icons: [{name: 'SADAD', color: '#071e74'}]
+        },
+        {
+            id: Util.Constants.TOP_UP_OPTION_IDS.SADAD,
+            header: t('topUp.loyaltyCashback'),
+            description: t('topUp.loyaltyCashback_description'),
+            icons: [{}]
+        },
+        {
+            id: Util.Constants.TOP_UP_OPTION_IDS.SADAD,
+            header: t('topUp.voucher'),
+            description: t('topUp.voucher_description'),
             icons: [{}]
         }
     ]).current;

@@ -233,7 +233,7 @@ export const SelectInput = (props: Props) => {
                             alignItems: 'center',
                         }, props.inputFieldStyle]}>
                             <Text style={[SharedStyles.selectInputField, props.inputFieldFontStyle]}>
-                                {props.field ? props.field.value : props.value}
+                                {props.field ? getSelectedValue(props.field.value) : getSelectedValue(props.selectedValue)}
                             </Text>
                             <Icon name={'DownArrow'} width={10} height={10} fill={AppStyles.base_color_1}
                                   style={{marginRight: 5}}/>

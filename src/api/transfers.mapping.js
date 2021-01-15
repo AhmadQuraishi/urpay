@@ -350,7 +350,7 @@ class TransfersMapping {
         //format date and return it as title
         const finalList = myArray.map((element) => {
             const formattedDate = Util.Functions.FormatDateRelativeToToday(element);
-            return ({title: formattedDate, data: groupedList[element].reverse()});
+            return ({title: formattedDate, data: groupedList[element]});
         });
 
         return (

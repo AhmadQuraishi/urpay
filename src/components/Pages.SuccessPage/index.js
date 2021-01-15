@@ -15,6 +15,7 @@ import {AppHeader} from '../AppHeader';
 type Props = {
     amt: ?string,
     closeAction: ()=>void,
+    type: 'topUp' | 'transfer',
     message: string,
     actionButton?: { label: string, action: ()=>void },
 };
@@ -29,7 +30,13 @@ export const Pages_SuccessPage = (props: Props): any => {
                            style={{backgroundColor: 'transparent'}}/>
             }
             <View style={style.animationIcon}>
-                <Icon name={'Animation_Payment_Success'}/>
+                {
+                    props.type === 'transfer' ?
+                        <Icon name={'Animation_TransactionSuccess'}/>
+                        :
+                        <Icon name={'Animation_Payment_Success'}/>
+                }
+
             </View>
             <Text size={9} weight={'bold'} style={style.bigText}>
                 {

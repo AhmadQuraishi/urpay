@@ -19,6 +19,7 @@ export const Dashboard = (props: Props): any => {
     const currentOffset = React.useRef(0);
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
+    const [refreshing, setRefreshing] = React.useState(false);
     //used to show and hide txn list
     const modalRef = React.useRef();
     // const dispatch =
@@ -29,9 +30,16 @@ export const Dashboard = (props: Props): any => {
         }, 2000);
     }, []);
 
-    const onRefresh = React.useCallback(() => {
-
-    }, []);
+    const onRefresh = async () => {
+        try {
+            //todo check with business if we have to show an error message in case of not able to get data while refreshing
+            setRefreshing(true);
+            await Util.SharedProcess.GetWalletDetails(reduxState.UserDetails.wallets[0].id);
+            setRefreshing(false);
+        } catch (e) {
+            setRefreshing(false);
+        }
+    };
 
     const handleScroll = ({nativeEvent}) => {
         const {layoutMeasurement, contentOffset, contentSize} = nativeEvent;
@@ -75,9 +83,14 @@ export const Dashboard = (props: Props): any => {
         <>
             <ScrollView horizontal={false} pagingEnabled={false} bounces={true} scrollEventThrottle={16}
                         onScroll={handleScroll}
-                // refreshControl={<RefreshControl tintColor={"#fff"} colors={['#fff']} refreshing={true} onRefresh={onRefresh}/>}
+                        refreshControl={<RefreshControl style={{backgroundColor: AppStyles.body_bg_color_1}}
+                                                        tintColor={'#fff'} colors={['#fff']} refreshing={refreshing}
+                                                        onRefresh={onRefresh}/>}
                         showsVerticalScrollIndicator={false}
-                        contentContainerStyle={{paddingBottom: 200 + AppStyles.tabs_height}}>
+                        contentContainerStyle={{
+                            paddingBottom: 200 + AppStyles.tabs_height,
+                            backgroundColor: AppStyles.body_bg_color_4,
+                        }}>
                 <Dashboard_TopSection/>
                 {
                     reduxState.UserDetails.wallets[0].tier !== Util.Constants.TIERS_LIST.C &&

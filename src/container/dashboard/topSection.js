@@ -82,8 +82,6 @@ export const Dashboard_TopSection = (props: Props): * => {
             <View style={style.topSectionMainContainer}>
                 <View style={style.topSectionIconRow}>
                     <View style={{flexDirection: 'row', marginLeft: 'auto'}}>
-                        <Button_Icon style={{padding: 5}} icon={'Profile'} size={20} color={AppStyles.base_color_10}
-                                     onPress={onTopSectionIconClicked.bind(this, 'profile')}/>
                         <Button_Icon style={{padding: 5}} icon={'Notifications'} size={20}
                                      color={AppStyles.base_color_10}
                                      onPress={onTopSectionIconClicked.bind(this, 'notifications')}/>
@@ -92,6 +90,7 @@ export const Dashboard_TopSection = (props: Props): * => {
                 {/*profile section*/}
                 <View>
                     <ProfilePicture profileName={getProfileName()}
+                                    onClick={onTopSectionIconClicked.bind(this, 'profile')}
                                     profileNameTextStyle={{fontSize: Util.Functions.FontSize(7)}} imgSize={40}
                                     profileNamePosition={'right'}/>
                 </View>
@@ -102,9 +101,14 @@ export const Dashboard_TopSection = (props: Props): * => {
                 </View>
                 {/*actions button section*/}
                 <ScrollView horizontal={true}
-                            showsVerticalScrollIndicator ={false}
+                            showsVerticalScrollIndicator={false}
                             showsHorizontalScrollIndicator={false}
-                            contentContainerStyle={{flexDirection: 'row', marginTop: 15, marginBottom: 15,width:'100%'}}>
+                            contentContainerStyle={{
+                                flexDirection: 'row',
+                                marginTop: 15,
+                                marginBottom: 15,
+                                width: '100%',
+                            }}>
                     <Button label={'Withdrawal'} style={style.topSectionButt}
                             action={tabsActions.bind(this, 'withdraw')}
                             type={'quaternary'}/>

@@ -74,10 +74,10 @@ export const Dashboard_TransactionsList = (props: Props): * => {
                                 }}>
                         {
                             txnList && txnList.length ?
-                                txnList.map(x => {
+                                txnList.map((x,index) => {
                                     const data = Util.Functions.GetTransactionListData(x);
                                     return (
-                                        <ListView_FlatListItemTransactional id={data.id}
+                                        <ListView_FlatListItemTransactional key={`${data.id}_${index}`} id={data.id}
                                                                             iconType={data.logoType}
                                                                             leftIcon={data.icon?.icon}
                                                                             iconSettings={{

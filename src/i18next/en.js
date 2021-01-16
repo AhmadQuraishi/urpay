@@ -117,11 +117,11 @@ export const en = {
         iban: 'IBAN',
         bankAccountNumber: 'Bank Account Number',
         noCardAvailable: 'No Card Available',
-        sadad:'SADAD',
-        sadad_description:'Fund your wallet using your preferred bank through the SADAD service.',
+        sadad: 'SADAD',
+        sadad_description: 'Fund your wallet using your preferred bank through the SADAD service.',
         loyaltyCashback: 'Loyalty Cashback',
-        loyaltyCashback_description:'Fund your wallet by redeeming your loyalty points.',
-        voucher:'Voucher',
+        loyaltyCashback_description: 'Fund your wallet by redeeming your loyalty points.',
+        voucher: 'Voucher',
         voucher_description: 'Fund your wallet using a gift voucher.',
         messages: {
             1: 'Your topUp in the amount',
@@ -215,6 +215,7 @@ export const en = {
             14: 'You are verified successfully',
             15: 'Please verify your ID using one of below options',
             16: 'OTP has been sent successfully',
+            17: 'Not able to get update consumer information',
         },
     },
     beneficiaries: {

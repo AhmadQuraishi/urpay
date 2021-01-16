@@ -221,8 +221,9 @@ class SharedProcess {
                         availableBalance: response.body.availableBalance,
                     }));
                 }
+                resolve();
             } catch (e) {
-                resolve(e);
+                reject(e);
             }
         });
     }

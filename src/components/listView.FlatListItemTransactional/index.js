@@ -57,9 +57,18 @@ export const ListView_FlatListItemTransactional = (props: Props) => {
                 <View style={[style.rowStyle, {marginBottom: props.actions?.length ? 10 : 0}]}>
                     {
                         props.secRow ?
-                            <Text size={3} weight={'light'} style={{color: AppStyles.base_color_4, flex: 1}}>
+                            <Text size={3} numberOfLines={1} weight={'light'} style={{color: AppStyles.base_color_4, flex: 1}}>
                                 {props.secRow?.leftValue}
                             </Text>
+                            : null
+                    }
+                    {
+                        props.secRow?.rightValue ?
+                            <View style={{marginLeft: 'auto'}}>
+                                <Text size={3} numberOfLines={1} weight={'light'} style={{color: AppStyles.base_color_5}}>
+                                    {props.secRow?.rightValue}
+                                </Text>
+                            </View>
                             : null
                     }
                 </View>
@@ -78,15 +87,7 @@ export const ListView_FlatListItemTransactional = (props: Props) => {
                             }
                         </View>
                     }
-                    {
-                        props.secRow?.rightValue ?
-                            <View style={{marginLeft: 'auto'}}>
-                                <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
-                                    {props.secRow?.rightValue}
-                                </Text>
-                            </View>
-                            : null
-                    }
+
                 </View>
             </TouchableOpacity>
         </View>

@@ -19,25 +19,52 @@ export const Dashboard = (props: Props): any => {
     const currentOffset = React.useRef(0);
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
+    //used to show and hide txn list
+    const modalRef = React.useRef();
     // const dispatch =
+
+    React.useEffect(() => {
+        setTimeout(() => {
+
+        }, 2000);
+    }, []);
 
     const onRefresh = React.useCallback(() => {
 
     }, []);
 
     const handleScroll = ({nativeEvent}) => {
-        const scrollPosition = nativeEvent.contentOffset.y;
+        const {layoutMeasurement, contentOffset, contentSize} = nativeEvent;
+        const scrollPosition = contentOffset.y;
+        const reachedToTheEnd = layoutMeasurement.height + contentOffset.y >=
+            contentSize.height - 0;
+
+
+        //check if we reached to the top or to the bottom
+        if (scrollPosition < 0 || reachedToTheEnd) {
+            return;
+        }
         //go up
         if (scrollPosition > currentOffset.current) {
-            if (nativeEvent.contentOffset.y > currentOffset.current + 20) {
-                dispatch(SetIsTabsShowing(false));
+            if (nativeEvent.contentOffset.y > currentOffset.current + 40) {
+                if (reduxState.IsTabsShowing === false) {
+                    modalRef.current.close();
+                } else {
+                    dispatch(SetIsTabsShowing(false));
+                }
+                currentOffset.current = scrollPosition;
             }
         } else {
             //go down
-            dispatch(SetIsTabsShowing(true));
+            if (nativeEvent.contentOffset.y < currentOffset.current - 40) {
+                if (reduxState.IsTabsShowing === true) {
+                    modalRef.current.open();
+                } else {
+                    dispatch(SetIsTabsShowing(true));
+                }
+                currentOffset.current = scrollPosition;
+            }
         }
-
-        console.log(nativeEvent.contentOffset.y);
     };
 
     return (
@@ -56,7 +83,7 @@ export const Dashboard = (props: Props): any => {
                 <Dashboard_MarketPlace/>
                 {/*<Dashboard_Promotions/>*/}
             </ScrollView>
-            <Dashboard_TransactionsList/>
+            <Dashboard_TransactionsList modalRef={modalRef}/>
         </>
     );
 };

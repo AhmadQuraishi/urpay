@@ -16,7 +16,9 @@ import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {EmptyView} from '../../components/ListView/emptyView';
 
 
-type Props = {};
+type Props = {
+    modalRef?: any,
+};
 export const Dashboard_TransactionsList = (props: Props): * => {
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
@@ -45,7 +47,7 @@ export const Dashboard_TransactionsList = (props: Props): * => {
             }
         } catch (e) {
             setTxnList([]);
-            modalRef.current.close();
+            props.modalRef.current.close();
             //todo we have to check if the error is empty list
         }
     };
@@ -59,7 +61,7 @@ export const Dashboard_TransactionsList = (props: Props): * => {
     }, []);
 
     return (
-        <SliderModal_Expandable ref={modalRef} showingHeight={230} totalHeight={400} blurBG={10} bgColor={'#fff'}
+        <SliderModal_Expandable ref={props.modalRef} showingHeight={230} totalHeight={400} blurBG={10} bgColor={'#fff'}
                                 bgOpacity={1}>
             <Dashboard_Headers title={'Last Transaction'} seeAllAction={seeAllAction}/>
             {

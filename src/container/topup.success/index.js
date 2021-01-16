@@ -15,8 +15,12 @@ export const Topup_Success = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const {params} = props.route;
 
-    React.useEffect(() => {
-        Util.SharedProcess.GetWalletDetails(reduxState.UserDetails.wallets[0].id);
+    React.useEffect(async () => {
+        try {
+            await Util.SharedProcess.GetWalletDetails(reduxState.UserDetails.wallets[0].id);
+        } catch (e) {
+
+        }
     }, []);
     const goDashboard = () => {
         props.navigation.navigate('dashboard');

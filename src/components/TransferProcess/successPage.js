@@ -22,8 +22,12 @@ export const TransferProcess_SuccessPage = (props: Props) => {
     const TransferProcess: TransferProcessContextTypes = React.useContext(TransferProcessContext);
     const {height} = Util.Functions.GetDeviceDimensions();
 
-    React.useEffect(() => {
-        Util.SharedProcess.GetWalletDetails(reduxState.UserDetails.wallets[0].id);
+    React.useEffect(async() => {
+        try {
+            await Util.SharedProcess.GetWalletDetails(reduxState.UserDetails.wallets[0].id);
+        } catch (e) {
+
+        }
     }, []);
 
     const onClose = React.useCallback(() => {

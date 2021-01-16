@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {ScrollView, RefreshControl} from 'react-native';
+import {View, ScrollView, RefreshControl} from 'react-native';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useDispatch, useSelector} from 'react-redux';
 import {Dashboard_TopSection} from './topSection';
@@ -41,12 +41,16 @@ export const Dashboard = (props: Props): any => {
 
 
         //check if we reached to the top or to the bottom
-        if (scrollPosition < 0 || reachedToTheEnd) {
+        if (scrollPosition <= 0) {
+            dispatch(SetIsTabsShowing(true));
+            modalRef.current.open();
+            return;
+        } else if (reachedToTheEnd) {
             return;
         }
         //go up
         if (scrollPosition > currentOffset.current) {
-            if (nativeEvent.contentOffset.y > currentOffset.current + 40) {
+            if (nativeEvent.contentOffset.y > currentOffset.current + 30) {
                 if (reduxState.IsTabsShowing === false) {
                     modalRef.current.close();
                 } else {
@@ -56,7 +60,7 @@ export const Dashboard = (props: Props): any => {
             }
         } else {
             //go down
-            if (nativeEvent.contentOffset.y < currentOffset.current - 40) {
+            if (nativeEvent.contentOffset.y < currentOffset.current - 30) {
                 if (reduxState.IsTabsShowing === true) {
                     modalRef.current.open();
                 } else {

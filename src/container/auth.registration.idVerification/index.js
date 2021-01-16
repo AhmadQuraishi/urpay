@@ -11,6 +11,7 @@ import Registration_YakeenVerification from '../auth.registration.yakeenVerifica
 import {Registration_ARBVerification} from '../auth.registration.arbVerification';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {SetToast} from '../../redux/redux.actions/setToast';
+import {Util} from '../../util';
 
 
 type Props = {
@@ -89,7 +90,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
         }
     }
 
-    closeVerification(type: 'arb' | 'absher' | 'yakeen', navigate: boolean) {
+    async closeVerification(type: 'arb' | 'absher' | 'yakeen', navigate: boolean) {
         const {t} = this.props;
         switch (type) {
             case 'arb':
@@ -101,6 +102,11 @@ class Registration_IDVerification extends React.Component<Props, State> {
                         this.props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
                     }
                     this.props.SetToast(t('authentication.messages.14'), 'success');
+                    try{
+                        await Util.SharedProcess.GetConsumerDetails(this.props.UserDetails.consumerId);
+                    }catch (e){
+                        this.props.SetToast(t('authentication.messages.17'), 'warning');
+                    }
                 }
                 break;
             case 'absher':
@@ -168,8 +174,8 @@ class Registration_IDVerification extends React.Component<Props, State> {
 };
 
 
-const mapStateToProps = ({LoginStatus}: ReducerTypes) => {
-    return ({LoginStatus});
+const mapStateToProps = ({LoginStatus, UserDetails}: ReducerTypes) => {
+    return ({LoginStatus,UserDetails});
 };
 
 const mapActionToProps = (dispatch) => {

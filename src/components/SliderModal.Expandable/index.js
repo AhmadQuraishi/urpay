@@ -81,7 +81,27 @@ export const SliderModal_Expandable: * = React.forwardRef((props: Props, ref: an
 
     const close = () => {
         _yTranslateAnimation.flattenOffset();
-        setIsSlideEnabled(false);
+        Animated.timing(_yTranslateAnimation, {
+            toValue: 0,
+            duration: 250,
+            useNativeDriver: true,
+        }).start(() => {
+            setIsSlideEnabled(true);
+        });
+    };
+
+    const closeFromParent = () => {
+        _yTranslateAnimation.flattenOffset();
+        Animated.timing(_yTranslateAnimation, {
+            toValue: props.showingHeight,
+            duration: 250,
+            useNativeDriver: true,
+        }).start(() => {
+            setIsSlideEnabled(true);
+        });
+    };
+    const openFromParent = () => {
+        _yTranslateAnimation.flattenOffset();
         Animated.timing(_yTranslateAnimation, {
             toValue: 0,
             duration: 250,
@@ -92,10 +112,9 @@ export const SliderModal_Expandable: * = React.forwardRef((props: Props, ref: an
     };
 
     React.useImperativeHandle(ref, () => ({
-        close: close,
+        close: closeFromParent,
+        open: openFromParent,
     }));
-
-    console.log(_yTranslateAnimation._value);
 
     return (
         <>

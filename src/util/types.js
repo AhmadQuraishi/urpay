@@ -78,9 +78,11 @@ export interface FunctionsInterface {
         transactionType: string,
     };
 
-    CheckContactsPermission(askForPermission: boolean): Promise<boolean>
+    CheckContactsPermission(askForPermission: boolean): Promise<boolean>;
 
-    Share(message: string): void,
+    Share(message: string): void;
+
+    RenderCardTypeIcon(cardNum: string, size: number, fill?: string): React.Node;
 }
 
 export type WalletTypes = 'C' | 'M';

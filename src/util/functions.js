@@ -21,6 +21,8 @@ import AsyncStorage from '@react-native-community/async-storage';
 import RNRestart from 'react-native-restart';
 import Contacts from 'react-native-contacts';
 import {AppStyles} from '../App.style';
+import Icon from '../components/Icons';
+import React from 'react';
 
 class Functions {
     constructor() {
@@ -1115,6 +1117,24 @@ class Functions {
             message: message,
         });
     }
+
+    RenderCardTypeIcon = (cardNum: string, size: number = 40, fill?: string = '#fff') => {
+        const type: string = this.GetCreditCardType(cardNum);
+
+        switch (type) {
+            case Util.Constants.CREDIT_CARD_TYPES.MADA:
+                return <Icon name={'MADA'} width={size} height={size} fill={fill}/>;
+            case Util.Constants.CREDIT_CARD_TYPES.VISA:
+                return (
+                    <Icon name={'Visa'} width={size} height={size} fill={fill}/>
+                );
+            case Util.Constants.CREDIT_CARD_TYPES.MASTER:
+                return (
+                    <Icon name={'Mastercard'} width={size} height={size} fill={fill}/>
+                );
+        }
+        return null;
+    };
 
 }
 

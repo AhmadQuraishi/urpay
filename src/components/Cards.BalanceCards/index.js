@@ -33,7 +33,7 @@ export const Cards_BalanceCards = (props: Props) => {
                             currency={formatAmt()[1]}/>
                 </View>
                 <View>
-                    <Text size={4} style={{color: '#fff'}}>
+                    <Text weight={'light'} size={3} style={{color: '#fff'}}>
                         {props.label}
                     </Text>
                 </View>

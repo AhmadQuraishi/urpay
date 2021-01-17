@@ -65,7 +65,7 @@ export const Navigation_MoreNav = (props: Props): any => {
                 })
             }
             <Navigation_MoreNav_Item index={-1} onPress={changeLanguage}
-                                     label={t('changeLanguage')}
+                                     label={t('general.changeLanguage')}
                                      route={{}} isFocused={false} iconName={'Language'}/>
             <Navigation_MoreNav_Item index={-1} onPress={logout}
                                      label={t('general.logout')}

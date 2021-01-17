@@ -16,6 +16,7 @@ import WalletManage from './walletMng';
 import Notification from './notifications';
 import {Util} from '../util';
 import MoneyRequest from './moneyRequest';
+import HelpCenter from './helpCenter';
 
 
 class API extends _APIErrorCodes {
@@ -174,6 +175,7 @@ class API extends _APIErrorCodes {
         WalletManage: new WalletManage(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         Notifications: new Notification(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         MoneyRequest: new MoneyRequest(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
+        HelpCenter: new HelpCenter(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
     };
 }
 

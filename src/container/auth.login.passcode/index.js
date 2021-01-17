@@ -37,6 +37,7 @@ export const Login_Passcode = (props: Props) => {
 
                 if (registerDeviceResponse.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(registerDeviceResponse.errorCode), 'danger'));
+                    reject();
                     setSubmitting(false);
                     return;
                 } else {
@@ -50,6 +51,7 @@ export const Login_Passcode = (props: Props) => {
                 }
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+                reject();
                 setSubmitting(false);
                 return;
             }
@@ -67,6 +69,7 @@ export const Login_Passcode = (props: Props) => {
                 props.navigation.navigate('Auth_EnableBio');
                 resolve();
             } catch (e) {
+                reject();
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
                 setSubmitting(false);
             }

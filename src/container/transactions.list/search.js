@@ -44,14 +44,14 @@ export const TransactionSearch = (props: Props) => {
 
 
     const onSubmit = React.useCallback((values, actions) => {
-        sliderRef.current.onClose();
         actions.setSubmitting(false);
         props.onSearch(values);
+        sliderRef.current.onClose();
     }, []);
 
     const clearAll = React.useCallback(() => {
-        sliderRef.current.onClose();
         props.onSearch({});
+        sliderRef.current.onClose();
     }, []);
     return (
         <SliderModal

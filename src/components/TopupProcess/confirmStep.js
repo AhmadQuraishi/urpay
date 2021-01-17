@@ -29,6 +29,21 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
         props.onClose();
     }, []);
 
+
+    const renderCardType = (cardNum) => {
+        const icon = Util.Functions.RenderCardTypeIcon(cardNum, 30, '#000');
+        if (icon) {
+            return (
+                <View style={{marginRight:10}}>
+                    {icon}
+                </View>
+            );
+
+        } else {
+            return null;
+        }
+    };
+
     return (
         <>
             <View style={style.padding}>
@@ -74,7 +89,10 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                                 <Icon name={'AddCircle'} width={40} height={40} fill={AppStyles.primary_color_2}/>
                                 :
                                 <>
-                                    <Icon name={'Visa'} width={30} height={30} fill={'black'} style={{marginRight: 5}}/>
+                                    {
+                                        renderCardType(props.selectedCardDetails.cardNumber)
+                                    }
+                                    {/*<Icon name={'Visa'} width={30} height={30} fill={'black'} style={{marginRight: 5}}/>*/}
                                     <Icon name={'RightArrow'} width={15} height={15} fill={'black'}/>
                                 </>
                         }

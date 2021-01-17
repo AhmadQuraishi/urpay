@@ -2,11 +2,11 @@
 import * as React from 'react';
 import {TouchableWithoutFeedback, View} from 'react-native';
 import style from './style';
-import LinearGradient from "react-native-linear-gradient";
-import {AppStyles} from "../../App.style";
-import Icon from "../Icons";
-import Text from "../Text";
-import {Util} from "../../util";
+import LinearGradient from 'react-native-linear-gradient';
+import {AppStyles} from '../../App.style';
+import Icon from '../Icons';
+import Text from '../Text';
+import {Util} from '../../util';
 
 
 type Props = {
@@ -19,25 +19,20 @@ export const Cards_CreditCard = (props: Props) => {
 
     const renderCardType = () => {
         const {cardNum} = props;
-        const type: string = Util.Functions.GetCreditCardType(cardNum);
-
-        switch (type) {
-            case Util.Constants.CREDIT_CARD_TYPES.MADA:
-                return  <Icon name={'MADA'} width={40} height={40} style={{position: 'absolute', top: 0, right: 10}}
-                              fill={'#fff'}/>
-            case Util.Constants.CREDIT_CARD_TYPES.VISA:
-                return (
-                    <Icon name={'Visa'} width={40} height={40} style={{position: 'absolute', top: 0, right: 10}}
-                          fill={'#fff'}/>
-                )
-            case Util.Constants.CREDIT_CARD_TYPES.MASTER:
-                return (
-                    <Icon name={'Mastercard'} width={40} height={40} style={{position: 'absolute', top: 0, right: 10}}
-                          fill={'#fff'}/>
-                )
+        const icon = Util.Functions.RenderCardTypeIcon(cardNum);
+        if (icon) {
+            return (
+                <View style={{position: 'absolute', top: 0, right: 10}}>
+                    {
+                        icon
+                    }
+                </View>
+            );
+        } else {
+            return null;
         }
-        return null
-    }
+    };
+
     return (
         <View style={[style.cardContainer, props.style]}>
             <LinearGradient colors={props.bgColor || AppStyles.gradiant_color_1} start={{x: 0, y: 1}} end={{x: 1, y: 0}}
@@ -59,9 +54,9 @@ export const Cards_CreditCard = (props: Props) => {
                         {
                             props.cardNum.split('').map((num, index) => {
                                 if ((index + 1) % 4 === 0) {
-                                    return num + " "
+                                    return num + ' ';
                                 }
-                                return num
+                                return num;
                             })
                         }
                     </Text>
@@ -76,5 +71,5 @@ export const Cards_CreditCard = (props: Props) => {
 
 Cards_CreditCard.defaultProps = {
     userName: 'User Name',
-    cardNum: '4111 1111 1111 1111'
-}
+    cardNum: '4111 1111 1111 1111',
+};

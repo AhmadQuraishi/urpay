@@ -66,6 +66,7 @@ const Pages_EnterAmt = (props: Props) => {
                 walletId: reduxState.UserDetails.wallets[0].id,
                 transactionId: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
             });
+
             if (response.withError === false) {
                 console.log(response.body);
             } else {

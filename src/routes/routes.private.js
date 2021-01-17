@@ -25,6 +25,7 @@ import {TransactionDetails} from '../container/transactions.details';
 import Registration_IDVerification from '../container/auth.registration.idVerification';
 import {Registration_AbsherVerification_OTP} from '../container/auth.registration.absherVerification.otp';
 import {Dashboard_Camera} from '../container/dashboard/camera';
+import HelpCenter from '../container/helpCenter';
 
 
 const Tabs = createBottomTabNavigator();
@@ -55,6 +56,14 @@ const DashboardRoutes = () => {
         </StackNavigation.Navigator>
     );
 };
+
+const HelpAndSupport = ()=>{
+    return (
+        <StackNavigation.Navigator headerMode={'none'}>
+            <StackNavigation.Screen name={'HelpCenter'} component={HelpCenter}/>
+        </StackNavigation.Navigator>
+    );
+}
 
 const SendMoneyRoutes = () => {
     return (
@@ -167,8 +176,8 @@ const PrivateRoutes = [
     },
     {
         iconName: 'Help',
-        label: 'Help and Support',
-        component: DashboardRoutes,
+        label: 'Help & Support',
+        component: HelpAndSupport,
         name: 'Help',
 
     },

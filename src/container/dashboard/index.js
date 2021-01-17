@@ -54,6 +54,8 @@ export const Dashboard = (props: Props): any => {
             modalRef.current.open();
             return;
         } else if (reachedToTheEnd) {
+            dispatch(SetIsTabsShowing(false));
+            modalRef.current.close();
             return;
         }
         //go up

@@ -78,4 +78,4 @@ export type UserDetailsType = {
 export type IsTabsShowingType = boolean;
 
 
-export type ContactsListType = Array<{ fullName: string, firstName: string, middleName?: string, lastName?: string, letterThum: string, mobile: string, mobileLabel: string, email: Array<string>, img: string }>
+export type ContactsListType = Array<{ fullName: string, firstName: string, middleName?: string, lastName?: string, letterThum: string, mobile: string, mobileLabel: string, email: Array<string>, img: string, isURPay?: boolean }>

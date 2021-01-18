@@ -22,7 +22,7 @@ export const en = {
         billPayment: 'Bill Payment',
         governmentPayment: 'Government Payment',
         noRecordFound: 'No Record Found',
-        biometricLogin:'Login to URPay',
+        biometricLogin: 'Login to URPay',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',
@@ -50,6 +50,7 @@ export const en = {
             7: 'Copied to clipboard',
             8: 'Are you sure you want to change the language. The application will restart',
             9: 'We are working hard to deliver exciting new features.',
+            10: 'No records found in this list',
         },
     },
     dashboard: {

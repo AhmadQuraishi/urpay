@@ -98,7 +98,7 @@ export const Login_WithCamera = (props: Props): * => {
             setSubmitting(true);
             const cred = await Util.Functions.BioAuthentication({
                 accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
-                authenticationPrompt: {title: 'Scan QR Code'},
+                authenticationPrompt: {title: t('general.biometricLogin')},
                 accessible: Keychain.ACCESSIBLE.ALWAYS,
                 authenticationType: Keychain.AUTHENTICATION_TYPE.BIOMETRICS,
             });

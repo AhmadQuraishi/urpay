@@ -2,9 +2,11 @@
 import * as React from 'react';
 import {View, Platform, AppState} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
+import AsyncStorage from '@react-native-community/async-storage';
 import messaging from '@react-native-firebase/messaging';
 import _ from 'lodash';
 import Contacts from 'react-native-contacts';
+import API from './api';
 import type {ReducerTypes} from './redux/redux.reducers';
 import {SetContactsListAction} from './redux/redux.actions/setContactsList';
 import {Util} from './util';
@@ -35,10 +37,14 @@ export const OnStart = (props: Props) => {
     }, []);
 
     React.useEffect(() => {
-        AppState.addListener('appStateDidChange', handleAppStateChange);
-        return (() => {
-            AppState.removeEventListener('appStateDidChange', handleAppStateChange);
-        });
+        try {
+            AppState.addListener('appStateDidChange', handleAppStateChange);
+            return (() => {
+                AppState.removeEventListener('appStateDidChange', handleAppStateChange);
+            });
+        } catch (e) {
+            console.log(e);
+        }
     }, []);
 
     /**
@@ -122,14 +128,38 @@ export const OnStart = (props: Props) => {
                 });
             }
         }
-        //sort by full Name
+
+        //get all mobile numbers from contacts
         const mobilesNumber = finalContacts.map(x => x.mobile);
-        try{
-
-        }catch (e){
-
+        //get urPay mobile stored locally
+        let localURPayMobiles = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.URPAY_CONTACTS_MOBILE);
+        /*parse it to javascript array it will return Array<string>; ['+966....',...]
+        * if there is no localMobiles will return empty array*/
+        if (localURPayMobiles) {
+            localURPayMobiles = JSON.parse(localURPayMobiles);
+        } else {
+            localURPayMobiles = [];
         }
-        const result = _.sortBy(finalContacts, ['fullName']);
+
+        let finalURPayContactsList = localURPayMobiles;
+        try {
+            const diffList = _.filter(mobilesNumber, x => localURPayMobiles.indexOf(x) === -1);
+            const response = await API.API_Calls.General.consumerContactsFilter({mobileContacts: diffList});
+            /*set current local urPayMobiles as the final and then will check the response if it succeed
+             then will concatinate*/
+            if (response.withError === false) {
+                finalURPayContactsList = _.concat(response.body.activeMobileContacts, localURPayMobiles);
+            }
+        } catch (e) {
+            console.log(e);
+        }
+        //sort by full Name
+
+        const result = _.sortBy(finalContacts, (x) => {
+            //add isURPay flag
+            x.isURPay = finalURPayContactsList.indexOf(x.mobile) > -1;
+            return x.fullName;
+        });
         dispatch(SetContactsListAction(result));
     };
 

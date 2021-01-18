@@ -41,7 +41,7 @@ class Functions {
         if (Platform.OS === 'ios') {
             return Math.round(PixelRatio.roundToNearestPixel(newSize));
         } else {
-            return Math.round(PixelRatio.roundToNearestPixel(newSize)) - 0;
+            return Math.round(PixelRatio.roundToNearestPixel(newSize)) - 2;
         }
     }
 
@@ -1135,6 +1135,10 @@ class Functions {
         }
         return null;
     };
+
+    IsIOS(){
+        return(Platform.OS === 'ios')
+    }
 
 }
 

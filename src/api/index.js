@@ -17,6 +17,7 @@ import Notification from './notifications';
 import {Util} from '../util';
 import MoneyRequest from './moneyRequest';
 import HelpCenter from './helpCenter';
+import General from './general';
 
 
 class API extends _APIErrorCodes {
@@ -114,6 +115,8 @@ class API extends _APIErrorCodes {
                     return {base: this.CONSTANTS.API_URLS.WALLET_CORE_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.TOP_UP:
                     return {base: this.CONSTANTS.API_URLS.WALLET_TOPUP_API, path: apiURL.url};
+                case Constants.API_URL_TYPES.GENERAL:
+                    return {base: this.CONSTANTS.API_URLS.WALLET_TOPUP_API, path: apiURL.url};
                 default:
                     return this.CONSTANTS.API_URLS.WALLET_CORE_API;
             }
@@ -176,6 +179,7 @@ class API extends _APIErrorCodes {
         Notifications: new Notification(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         MoneyRequest: new MoneyRequest(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         HelpCenter: new HelpCenter(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
+        General: new General(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
     };
 }
 

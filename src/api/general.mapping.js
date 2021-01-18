@@ -18,8 +18,8 @@ class GeneralMapping {
     }
 
     ConsumerContactsFilterRes(res: *): { body: ConsumerContactsFilterResType } & APIResponseType {
-        const header = res.header;
         const body = res.body;
+        const header = res.header;
         const validate = this.validate(header);
         if (validate !== null) {
             return ({
@@ -31,7 +31,7 @@ class GeneralMapping {
         return ({
             withError: false,
             body: {
-                activeMobileContacts: res.activeMobileContacts,
+                activeMobileContacts: body.activeMobileContacts,
             },
         });
     }

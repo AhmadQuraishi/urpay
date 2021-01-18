@@ -4,6 +4,7 @@ import type {APIHeaderType} from '../util/types';
 import type {APIConstantsInterface} from './_constants.types';
 import type {getMostViewedReqType} from './helpCenter.types'
 import GeneralMapping from './general.mapping';
+import type {ConsumerContactsFilterReqType} from './general.types';
 
 
 class General extends GeneralMapping {
@@ -17,16 +18,16 @@ class General extends GeneralMapping {
     }
 
 
-    async getMostViewed(params:getMostViewedReqType): Promise<*> {
-        const FUNCTION_URL = `short-texts/normalFinder?`;
-        const requestData = {}
+    async consumerContactsFilter(req:ConsumerContactsFilterReqType): Promise<> {
+        const FUNCTION_URL = `v1/consumers/mobiles/filter`;
+        const requestData = this.ConsumerContactsFilterReq(req);
         const msgRqHdr: * = {}
         try {
-            const response = await this.CallAPI('get',{
+            const response = await this.CallAPI('post',{
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.HELP_CENTER,
-            },requestData, msgRqHdr,params);
-            return Promise.resolve(this.getMostViewedRes(response));
+                type: this.CONSTANTS.API_URL_TYPES.GENERAL,
+            },requestData, msgRqHdr);
+            return Promise.resolve(this.ConsumerContactsFilterRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

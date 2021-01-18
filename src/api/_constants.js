@@ -14,6 +14,7 @@ class Constants {
         WALLET_NOTIFICATIONS_API: Env.base_url_1,
         WALLET_TRANSFERS_API: Env.base_url_1,
         WALLET_TOPUP_API: Env.base_url_2,
+        WALLET_GENERAL_API: Env.base_url_2,
     };
 
     NOTIFICATIONS_CLEAR_FUNCTIONS = {
@@ -30,6 +31,7 @@ class Constants {
         NOTIFICATIONS: 'notifications',
         TRANSFERS: 'transfers',
         TOP_UP: 'top-up',
+        GENERAL: 'general',
     };
     TRANSACTIONS_SIGNS = {
         DEBIT: 'DEBIT',

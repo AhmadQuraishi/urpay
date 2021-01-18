@@ -27,6 +27,7 @@ export interface APIConstantsInterface {
         NOTIFICATIONS: string,
         TRANSFERS: string,
         TOP_UP: string,
+        GENERAL: string,
     },
     TRANSACTIONS_SIGNS: {
         DEBIT: string,

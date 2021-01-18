@@ -10,6 +10,7 @@ import {Pages_SuccessPage} from '../Pages.SuccessPage';
 import {useTranslation} from 'react-i18next';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useSelector} from 'react-redux';
+import Button from '../Button';
 
 
 type Props = {
@@ -22,13 +23,17 @@ export const TransferProcess_SuccessPage = (props: Props) => {
     const TransferProcess: TransferProcessContextTypes = React.useContext(TransferProcessContext);
     const {height} = Util.Functions.GetDeviceDimensions();
 
-    React.useEffect(async() => {
+    React.useEffect(() => {
+        getWalletDetails();
+    }, []);
+
+    const getWalletDetails = async () => {
         try {
             await Util.SharedProcess.GetWalletDetails(reduxState.UserDetails.wallets[0].id);
         } catch (e) {
 
         }
-    }, []);
+    };
 
     const onClose = React.useCallback(() => {
         // passCodeModalRef.current.onClose();
@@ -37,6 +42,7 @@ export const TransferProcess_SuccessPage = (props: Props) => {
     const share = () => {
         Util.Functions.Share('Shared Success');
     };
+
     return (
         <SliderModal ref={passCodeModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[height]} selectedHeightIndex={1} isModal={false}>

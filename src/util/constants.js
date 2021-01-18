@@ -159,6 +159,7 @@ VwIDAQAB
         LANG: 'lang',
         WALLET_ID: 'walletId',
         SHOW_TOUR: 'show-tour',
+        URPAY_CONTACTS_MOBILE: 'urpay-contacts',
     };
 
     APPLE_PAY_METHOD_DATA = [{

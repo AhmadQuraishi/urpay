@@ -4,6 +4,7 @@ import {View, TextInput, Animated, TouchableWithoutFeedback, TouchableOpacity,Pl
 import style from './style';
 import Text from '../Text';
 import {AppStyles} from '../../App.style';
+import {OTP_ResendAction} from './resendAction';
 
 export type Props = {
     count: number,
@@ -172,11 +173,7 @@ export class OTPInputField extends Component<Props, States> {
                 </TouchableWithoutFeedback>
                 {
                     typeof this.props.resendAction === 'function' &&
-                    <TouchableOpacity onPress={this.resendAction}>
-                        <Text style={{marginTop: 30, color: AppStyles.base_color_10, textAlign: 'center'}} size={8}>
-                            Resend
-                        </Text>
-                    </TouchableOpacity>
+                        <OTP_ResendAction action={this.resendAction}/>
                 }
             </>
         );

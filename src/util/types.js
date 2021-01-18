@@ -83,6 +83,8 @@ export interface FunctionsInterface {
     Share(message: string): void;
 
     RenderCardTypeIcon(cardNum: string, size: number, fill?: string): React.Node;
+
+    IsIOS(): boolean;
 }
 
 export type WalletTypes = 'C' | 'M';

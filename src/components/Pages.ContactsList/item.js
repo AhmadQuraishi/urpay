@@ -49,9 +49,9 @@ export const SendMoney_Item = (props: Props) => {
             </View>
             <View style={style.item_leftIconsContainer}>
                 {/*<ActionSheet iconWidth={15}  actions={[{label:'Send Money', action:this.onScanQrPressed}, {label:'Invite', action:this.onScanQrPressed}]}/>*/}
-                {/*<Icon name={'URPay'} width={30} height={30} fill={AppStyles.primary_color_2}/>*/}
-                {/*<Button label={'Invite'} action={() => {*/}
-                {/*}} type={'tertiary'} style={style.actionButt}/>*/}
+                <Icon name={'URPay'} width={30} height={30} fill={AppStyles.primary_color_2}/>
+                <Button label={'Invite'} action={() => {
+                }} type={'tertiary'} style={style.actionButt}/>
             </View>
         </View>
     );

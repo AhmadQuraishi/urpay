@@ -76,8 +76,9 @@ const style = StyleSheet.create({
     },
     actionButt: {
         width: 80,
+        height:30,
         borderWidth: 1,
-        borderColor: AppStyles.base_color_1,
+        borderColor: AppStyles.base_color_2,
         marginRight: 5
     }
 });

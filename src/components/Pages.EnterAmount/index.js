@@ -32,6 +32,7 @@ type Props = {
     remaining: string,
     closeIcon: string,
     closeAction: ()=>void,
+    decimalFormatted: boolean,
     showIncludeFeesToggle: boolean,
     showPurposeOfTransfer: boolean,
     /*this will be used in case we need to show a message.
@@ -45,7 +46,7 @@ const Pages_EnterAmt = (props: Props) => {
     const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
     const textRef = useRef(null);
-    const [amount, setAmount] = React.useState('00.00');
+    const [amount, setAmount] = React.useState('0.00');
     const [inputFieldVal, setInputFieldVal] = React.useState();
     const [includeFeesFlag, setIncludeFeesFlag] = React.useState(null);
     const [loading, setLoader] = React.useState(false);
@@ -94,11 +95,19 @@ const Pages_EnterAmt = (props: Props) => {
     };
 
     const changingAmount = (value) => {
-        const numberReg = new RegExp('^[0-9]+$');
+        console.log(value);
+        const numberReg = new RegExp('^\\d*\\.?\\d*$');
         const valid = numberReg.test(value);
-        if(valid === false && value!== ""){
+
+        if (valid === false && value !== '') {
             return;
         }
+        if(props.decimalFormatted === false){
+            setInputFieldVal(value);
+            setAmount(value);
+            return;
+        }
+
         let leftValues;
         let rightValues;
 
@@ -172,7 +181,7 @@ const Pages_EnterAmt = (props: Props) => {
                 autoFocus={true}
                 ref={textRef}
                 blurOnSubmit={false}
-                keyboardType={Platform.OS == 'android' ? 'numeric' : 'number-pad'}
+                keyboardType={Platform.OS == 'android' ? 'numeric' : 'numeric'}
                 onChangeText={changingAmount}
             />
 
@@ -264,5 +273,6 @@ Pages_EnterAmt.defaultProps = {
     currency: 'SAR',
     showAccountInfo: true,
     closeIcon: 'Back',
+    decimalFormatted: true,
 };
 export default Pages_EnterAmt;

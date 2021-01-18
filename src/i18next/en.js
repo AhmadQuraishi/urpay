@@ -22,6 +22,7 @@ export const en = {
         billPayment: 'Bill Payment',
         governmentPayment: 'Government Payment',
         noRecordFound: 'No Record Found',
+        biometricLogin:'Login to URPay',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',
@@ -198,6 +199,7 @@ export const en = {
         absherVerification: 'Absher Verification',
         arbVerification: 'ARB Verification',
         dateOfBirth: 'Date of Birth',
+        resend: 'Resend',
         messages: {
             1: 'You don\'t have an account?',
             2: 'User is not registered',

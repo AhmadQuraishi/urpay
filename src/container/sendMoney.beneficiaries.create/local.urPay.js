@@ -76,32 +76,33 @@ export const LocalTransfer_URPay = (props: Props) => {
     }
 
     return (
-        <View style={{flex: 1}}>
-            <Form enableReinitialize={true} initialValues={initialValues}
-                  validateSchema={Util.FormValidations.localURPay} onSubmit={onSubmit}>
-                {
-                    ({handleSubmit, isSubmitting}) => (
-                        <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
-                            <Field name={'mobile'} placeholder={''} type={'number'} keyboardType={'phone-pad'}
-                                   label={'Mobile'} component={InputField}/>
-                            <Button label={t('beneficiaries.next')} action={handleSubmit}
-                                    loading={isSubmitting} shape={'round'}
-                                    type={'primary'}
-                                    style={{width: '100%', marginTop: 50}}
-                                    disabled={isSubmitting}/>
-                        </FormBody>
-                    )
-                }
-            </Form>
+        <>
+            <View style={{flex: 1}}>
+                <Form enableReinitialize={true} initialValues={initialValues}
+                      validateSchema={Util.FormValidations.localURPay} onSubmit={onSubmit}>
+                    {
+                        ({handleSubmit, isSubmitting}) => (
+                            <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
+                                <Field name={'mobile'} placeholder={''} type={'number'} keyboardType={'phone-pad'}
+                                       label={'Mobile'} component={InputField}/>
+                                <Button label={t('beneficiaries.next')} action={handleSubmit}
+                                        loading={isSubmitting} shape={'round'}
+                                        type={'primary'}
+                                        style={{width: '100%', marginTop: 50}}
+                                        disabled={isSubmitting}/>
+                            </FormBody>
+                        )
+                    }
+                </Form>
+
+            </View>
             {
                 showEnterAmt &&
-                <Modal visible={showEnterAmt} transparent={true}>
-                    <TransferProcess transferType={'toMobile'}
-                                     amount={null}
-                                     sendTo={userMobileNumber.current}
-                                     close={closeTxn}/>
-                </Modal>
+                <TransferProcess transferType={'toMobile'}
+                                 amount={null}
+                                 sendTo={userMobileNumber.current}
+                                 close={closeTxn}/>
             }
-        </View>
+        </>
     );
 };

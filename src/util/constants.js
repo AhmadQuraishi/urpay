@@ -39,7 +39,7 @@ VwIDAQAB
 
     DATE_FORMAT = `DD/MM/YYYY`;
     TIME_FORMAT = `hh:mm A`;
-    DATE_TIME_FORMAT = `${this.DATE_FORMAT} ${this.TIME_FORMAT}`
+    DATE_TIME_FORMAT = `${this.DATE_FORMAT} ${this.TIME_FORMAT}`;
 
     //used in wallet to wallet transfer call
     TRANSACTION_REQUEST_TYPES = {
@@ -158,6 +158,7 @@ VwIDAQAB
         IS_FIRST_TIME_OPEN: 'isFirstTimeOpen',
         LANG: 'lang',
         WALLET_ID: 'walletId',
+        SHOW_TOUR: 'show-tour',
     };
 
     APPLE_PAY_METHOD_DATA = [{
@@ -175,7 +176,7 @@ VwIDAQAB
         APPLE_PAY: 'apple-pay',
         DEBIT_CREDIT_CARD: 'debit-credit-card',
         BANK_TRANSFER: 'bank-transfer',
-        SADAD: 'sadad'
+        SADAD: 'sadad',
     };
 
     LANGUAGES = {

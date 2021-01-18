@@ -7,9 +7,15 @@ import type {FunctionsInterface} from "./types";
 
 
 const Func: FunctionsInterface = new Functions();
-module.exports.Util = {
-    Constants: Constants,
-    Functions: Func,
-    SharedProcess: SharedProcess,
-    FormValidations: FormValidations,
+
+class Ut{
+    Constants= Constants;
+    Functions= Func;
+    SharedProcess= SharedProcess;
+    FormValidations= FormValidations
 }
+
+export const Util = new Ut();
+
+
+

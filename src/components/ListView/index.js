@@ -15,6 +15,7 @@ type Props = {
 export const ListView = (props: Props) => {
     const [isRefreshing, setIsRefreshing] = React.useState(false);
     const [isLoadingMore, setIsLoadingMore] = React.useState(false);
+    const isLoadingMoreRef = React.useRef(false);
 
 
     /**
@@ -32,12 +33,14 @@ export const ListView = (props: Props) => {
      * @returns {Promise<void>}
      */
     const onLoadMore = React.useCallback(async () => {
-        if (isLoadingMore === true) {
+        if (isLoadingMoreRef.current === true) {
             return;
         }
+        isLoadingMoreRef.current = true;
         setIsLoadingMore(true);
         await props.onLoadMore();
         setIsLoadingMore(false);
+        isLoadingMoreRef.current = false;
     }, [isLoadingMore]);
 
     const LoadingIndicator = React.useCallback(() => {

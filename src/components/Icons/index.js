@@ -293,16 +293,16 @@ function Icon(props: Props): any {
                                    style={[style]}/>;
         case 'Request_Menu':
             return <Request_Menu {...props} width={width} height={height} fill={fill}
-                                   style={[style]}/>;
+                                 style={[style]}/>;
         case 'Bill_Payment_Menu':
             return <Bill_Payment_Menu {...props} width={width} height={height} fill={fill}
-                                   style={[style]}/>;
+                                      style={[style]}/>;
         case 'Gov_Menu':
             return <Gov_Menu {...props} width={width} height={height} fill={fill}
-                                   style={[style]}/>;
+                             style={[style]}/>;
         case 'SADAD':
             return <SADAD {...props} width={width} height={height} fill={fill}
-                             style={[style]}/>;
+                          style={[style]}/>;
 
         //=================================== LOTTIE ========================
         case 'Animation_Profile':
@@ -353,6 +353,11 @@ function Icon(props: Props): any {
         case 'Animation_TransactionSuccess':
             return (
                 <LottieView source={require('../../assets/icons/16395-success.json')} speed={1} autoPlay loop={false}
+                            style={style}/>);
+        case 'Animation_EmptyTxnView':
+            return (
+                <LottieView source={require('../../assets/icons/43634-card-two-line-item.json')}  speed={1} autoPlay
+                            loop={true}
                             style={style}/>);
 
 

@@ -207,3 +207,33 @@ export type TransactionDetailsResType = {
     },
 }
 
+export type WalletToBankReqType = {
+    amount:number,
+    currency:string,
+    sourceWalletNumber:string,
+}
+
+export type TransactionDetailsResType = {
+    amount: { value: number, currency: string },
+    billNumber: string,
+    billerId: string,
+    cardSuffix: string,
+    counterpartIBAN: string,
+    counterpartMobileNumber: string,
+    counterpartPartyNameAr: string,
+    counterpartPartyNameEn: string,
+    feeAmount: {
+        value: number,
+        currency: string,
+    },
+    parentTransactionReferenceNumber: string,
+    transactionDateAndTime: string,
+    transactionReferenceId: string,
+    transactionRequestType: string,
+    transactionType: string,
+    vatAmount: {
+        value: number,
+        currency: string,
+    },
+}
+

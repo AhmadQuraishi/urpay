@@ -17,6 +17,8 @@ export const Auth_EnableBiometrics = (props: Props) => {
     const dispatch = useDispatch();
     const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
+
+
     const skip = React.useCallback(async () => {
         try {
             props.navigation.push('Auth_EnableNotification');

@@ -16,6 +16,7 @@ import type {CreditCardDetailsType} from '../../util/types';
 import {useDispatch} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {useTranslation} from 'react-i18next';
+import {Button_Icon} from '../Button.Icon';
 
 
 type Props = {
@@ -75,10 +76,8 @@ export const Pages_AddCreditCard = (props: Props) => {
                 justifyContent: 'space-between',
                 backgroundColor: '#fff',
             }}>
-                <Text size={3}>Add New Card</Text>
-                <TouchableOpacity onPress={props.close}>
-                    <Icon name={'Cancel'} height={12} width={12} fill={AppStyles.base_color_1}/>
-                </TouchableOpacity>
+                <Text size={4}>Add New Card</Text>
+                <Button_Icon icon={'Cancel'} color={AppStyles.base_color_1} size={14} onPress={props.close}/>
             </View>
 
             <Form initialValues={{

@@ -15,6 +15,7 @@ import {TransferProcess_EnterAmt} from './enterAmt';
 import {useTranslation} from 'react-i18next';
 import {LOGIN_STATUS} from '../../redux/redux.actions/setLoginStatus';
 import {enter} from 'react-native/Libraries/Utilities/ReactNativeTestTools';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 
 export type TransferProcessPropsType = {
@@ -83,6 +84,14 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         } else {
             getConsumerDisplayView();
         }
+
+
+        setTimeout(() => {
+            dispatch(SetIsTabsShowing(false));
+        }, 1000);
+        return (() => {
+            dispatch(SetIsTabsShowing(true));
+        });
     }, []);
 
 
@@ -284,7 +293,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     total: calculation.total,
                 });
             } catch (e) {
-                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger', false));
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
         } else {
             try {
@@ -429,7 +438,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     }
                 }
                 if (response.withError === true) {
-                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger', false));
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     setSubmitting(false);
                     return;
                 } else {
@@ -471,7 +480,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
             {
                 showSuccess === true &&
-                <TransferProcess_SuccessPage close={props.close.bind(this, true)} />
+                <TransferProcess_SuccessPage close={props.close.bind(this, true)}/>
             }
             {
                 submitting === true && <Loader visible={true}/>

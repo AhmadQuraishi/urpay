@@ -169,7 +169,7 @@ export const TopupProcess = (props: Props) => {
             });
 
             if (initiateResponse.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), 'danger', false));
+                dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), 'danger'));
                 stopLoader();
                 return Promise.reject();
             } else {
@@ -177,7 +177,7 @@ export const TopupProcess = (props: Props) => {
                     stopLoader();
                     props.onSuccess();
                 } else if (initiateResponse.body.require3DSecurity === false && initiateResponse.body.status !== Util.Constants.PAYMENT_STATUSES.SUCCESS) {
-                    dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), 'danger', false));
+                    dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), 'danger'));
                 } else if (initiateResponse.body.require3DSecurity === true) {
                     setSubmitting(false);
                     //return reject just to return the slider to original place
@@ -190,7 +190,7 @@ export const TopupProcess = (props: Props) => {
                 }
             }
         } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger', false));
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             stopLoader();
             return Promise.reject();
         }
@@ -213,7 +213,7 @@ export const TopupProcess = (props: Props) => {
                 walletNum: walletNumber,
             });
             if (confirmResponse.withError === true || confirmResponse.body.status !== 'SUCCESS') {
-                dispatch(SetToast(API.getErrorMessage(confirmResponse.errorCode), 'danger', false));
+                dispatch(SetToast(API.getErrorMessage(confirmResponse.errorCode), 'danger'));
                 stopLoader();
                 return;
             } else {
@@ -222,14 +222,15 @@ export const TopupProcess = (props: Props) => {
                 props.onSuccess();
             }
         } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger', false));
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             stopLoader();
         }
     };
 
 
     return (
-        <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10} isModal={true}
+        <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10}
+                     isModal={false}
                      heightSizes={[450, height * 0.85]} selectedHeightIndex={selectedHeightIndex}>
             {/*this will animate let and right. The SliderModal will handle the animation top and downs */}
             <Animated.View

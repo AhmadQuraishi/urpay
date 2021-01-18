@@ -25,6 +25,7 @@ export const MoreOptions = (props: Props): any => {
 
     const logout = async () => {
         await AsyncStorage.clear();
+        await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SHOW_TOUR, 'false');
         await Util.Functions.ResetBio();
         dispatch(ClearReducer());
         API.clearHeaderData();

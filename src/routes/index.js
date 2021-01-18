@@ -18,6 +18,7 @@ import type {ReducerTypes} from '../redux/redux.reducers';
 const MainRoutes = (props) => {
     const reduxState: ReducerTypes = useSelector((state) => state);
     const dispatch = useDispatch();
+    const showTourStatus = React.useRef(null);
 
     React.useEffect(() => {
         getAsyncStorageData();
@@ -26,12 +27,14 @@ const MainRoutes = (props) => {
 
     const getAsyncStorageData = async () => {
         try {
-            const [isDeviceLoggedIn, deviceToken] = await Promise.all([
+            const [isDeviceLoggedIn, deviceToken, showTourFlag] = await Promise.all([
                 AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.IS_LOGGED_IN),
                 AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN),
+                AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.SHOW_TOUR),
             ]);
 
             let loginStatus;
+            showTourStatus.current = showTourFlag;
             if (isDeviceLoggedIn === 'true') {
                 loginStatus = LOGIN_STATUS.DEVICE_LOGGED_IN;
                 //set device token in the header
@@ -63,7 +66,11 @@ const MainRoutes = (props) => {
 
     const initialRoute = (loginStat) => {
         if (loginStat === LOGIN_STATUS.DEVICE_NOT_REGISTERED) {
-            return 'Tour';
+            if (showTourStatus.current === 'false') {
+                return 'Registration';
+            } else {
+                return 'Tour';
+            }
         }
         if (loginStat === LOGIN_STATUS.DEVICE_LOGGED_IN) {
             return 'LoginWithCamera';

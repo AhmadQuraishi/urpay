@@ -10,6 +10,7 @@ import {TransferProcess} from '../../components/TransferProcess';
 import type {QRType} from '../../util/types';
 import {AppHeader} from '../../components/AppHeader';
 import {useNavigation} from '@react-navigation/core';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 
 type Props = {};
@@ -19,6 +20,13 @@ export const Dashboard_Camera = (props: Props): * => {
     const [showQR, setShowQR] = React.useState(false);
     const [enableQRScanning, setEnableQRScanning] = React.useState(true);
     const [txnDetails, setTxnDetails] = React.useState<null | QRType>(null);
+
+    React.useEffect(()=>{
+        // dispatch(SetIsTabsShowing(false));
+        // return(()=>{
+        //     dispatch(SetIsTabsShowing(true));
+        // })
+    },[]);
 
     const showQRToggle = React.useCallback(() => {
         setShowQR(!showQR);
@@ -66,12 +74,10 @@ export const Dashboard_Camera = (props: Props): * => {
             }
             {
                 txnDetails !== null &&
-                <Modal visible={true} transparent={true}>
-                    <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toWallet'}
-                                     amount={txnDetails.dynamic ? parseFloat(txnDetails.transAmount) : null}
-                                     sendTo={txnDetails.to === 'merchant' ? txnDetails.additionalData.TerminalLabel : txnDetails?.templateContent?.SAQRid}
-                                     close={closeTransferModal}/>
-                </Modal>
+                <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toWallet'}
+                                 amount={txnDetails.dynamic ? parseFloat(txnDetails.transAmount) : null}
+                                 sendTo={txnDetails.to === 'merchant' ? txnDetails.additionalData.TerminalLabel : txnDetails?.templateContent?.SAQRid}
+                                 close={closeTransferModal}/>
             }
         </Pages_ScanQR>
     );

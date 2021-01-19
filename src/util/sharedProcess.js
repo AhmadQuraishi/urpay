@@ -48,7 +48,6 @@ class SharedProcess {
     }
 
     async LoginProcess(req: { passcode: string, lang: string, otpToken?: string, mobileNum?: string, poiNum?: string }): Promise<{ deviceId: string }> {
-        console.log("here is lagn",req.lang);
         return new Promise(async (resolve, reject) => {
             try {
                 if (req.mobileNum) {
@@ -239,6 +238,7 @@ class SharedProcess {
                     RootReducer.dispatch(SetUserDetails({
                         tierDetails: response.body,
                     }));
+                    resolve();
                 }
             } catch (e) {
                 reject(e);
@@ -294,7 +294,37 @@ class SharedProcess {
         }
         //sort by full Name
         const result = _.sortBy(finalContacts, ['fullName']);
-        dispatch(SetContactsListAction(result));
+        RootReducer.dispatch(SetContactsListAction(result));
+    };
+
+    IsARBVerification = async (consumerId: string) => {
+        return new Promise(async (resolve) => {
+            try {
+                const response = await API.API_Calls.Authentication.initiateARBConsumerVerification({
+                    consumerId: consumerId,
+                });
+                // response.body.
+                if (response.withError === true) {
+                    resolve(false);
+                    return;
+                } else {
+                    if (response.body.isVerified === true) {
+                        await Promise.all([
+                            this.GetConsumerDetails(consumerId),
+                            this.GetTierDetails(Util.Constants.TIERS_LIST.C),
+                        ]);
+                        resolve(true);
+                    } else {
+                        resolve(false);
+                    }
+                }
+            } catch (e) {
+                console.log(e);
+                resolve(false);
+            }
+        });
+
+
     };
 }
 

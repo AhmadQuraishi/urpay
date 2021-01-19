@@ -153,7 +153,7 @@ export const Login_WithCamera = (props: Props): * => {
                         </TouchableOpacity>
                     </AppHeader>
                     <ProfilePicture mainContainerStyle={style.profileImgContainer} profileName={userDisplayName}/>
-                    <Button type={'quaternary'} label={'Login'} loading={false} action={onLogin}
+                    <Button type={'quaternary'} label={t('authentication.login')} loading={false} action={onLogin}
                             style={style.loginButt}/>
                 </>
             </Pages_ScanQR>

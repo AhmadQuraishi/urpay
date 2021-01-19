@@ -81,7 +81,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         const checkMobileReg = new RegExp('^05[0-9]{8}$');
         if (checkMobileReg.test(value) === true && result.length === 0) {
             //add country code to mobile number
-            const mobileWidthCode = `${Util.Constants.COUNTRY_CODE}${value.substring(2)}`;
+            const mobileWidthCode = `${Util.Constants.COUNTRY_CODE}${value.substring(1)}`;
             this.searchOnURPay(mobileWidthCode);
             this.setState({filteredContacts: result});
         } else {

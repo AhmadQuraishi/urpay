@@ -741,7 +741,7 @@ class Functions {
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, language);
 
             if (withAlert) {
-                this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', i18n.t('general.yes'),i18n.t('general.cancel') , async (id, isSuccess) => {
+                this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', i18n.t('general.yes'), i18n.t('general.cancel'), async (id, isSuccess) => {
                     if (isSuccess) {
                         await this.ChangeDirection(direction);
                     }
@@ -1011,7 +1011,7 @@ class Functions {
         let finalData: {
             topContainer: { key1: string, value1: string, key2: string, value2: string }[],
             bottomContainer: { key1: string, value1: string, key2: string, value2: string }[],
-            transactionType: string,
+            actionsList: string[],
         };
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
@@ -1022,11 +1022,12 @@ class Functions {
                 const txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 const txnType = i18n.t(`transactions.${txnData.transactionType}`);
                 const receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                const receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 finalData = {
                     topContainer: [
                         {key1: 'Type', value1: txnReqType, key2: 'Category', value2: txnType},
                         {
-                            key1: 'Reference',
+                            key1: 'Reference Number',
                             value1: txnData.transactionReferenceId,
                             key2: 'Date',
                             value2: dateTimeFormat,
@@ -1038,6 +1039,21 @@ class Functions {
                             value2: txnData.amount.value,
                         },
                     ],
+                    bottomContainer: [
+                        {
+                            key1: receiverSenderBottomContainerLabel,
+                            value1: txnData.counterpartMobileNumber,
+                            key2: '',
+                            value2: '',
+                        },
+                        {
+                            key1: `Fees in ${txnData.feeAmount.currency}`,
+                            value1: this.MoneyFormat(txnData.feeAmount.value),
+                            key2: `Vat in ${txnData.feeAmount.currency}`,
+                            value2: this.MoneyFormat(txnData.vatAmount.value),
+                        },
+                    ],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE],
                 };
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
@@ -1134,8 +1150,8 @@ class Functions {
         return null;
     };
 
-    IsIOS(){
-        return(Platform.OS === 'ios')
+    IsIOS() {
+        return (Platform.OS === 'ios');
     }
 
 }

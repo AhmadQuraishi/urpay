@@ -14,6 +14,7 @@ import {useNavigation} from '@react-navigation/core';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {EmptyView} from '../../components/ListView/emptyView';
+import {useTranslation} from 'react-i18next';
 
 
 type Props = {
@@ -21,6 +22,7 @@ type Props = {
 };
 export const Dashboard_TransactionsList = (props: Props): * => {
     const dispatch = useDispatch();
+    const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
     const modalRef = React.useRef();
     const navigation = useNavigation();
@@ -63,7 +65,7 @@ export const Dashboard_TransactionsList = (props: Props): * => {
     return (
         <SliderModal_Expandable ref={props.modalRef} showingHeight={230} totalHeight={400} blurBG={10} bgColor={'#fff'}
                                 bgOpacity={1}>
-            <Dashboard_Headers title={'Last Transaction'} seeAllAction={seeAllAction}/>
+            <Dashboard_Headers title={t('dashboard.lastTxn')} seeAllAction={seeAllAction}/>
             {
                 txnList === null ?
                     <ActivityIndicator style={{marginTop: 20}}/> :

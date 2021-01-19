@@ -18,7 +18,7 @@ import {PrivateRoutes} from '../../routes/RoutesList';
 
 type Props = {};
 export const Dashboard_TopSection = (props: Props): * => {
-    const {i18n} = useTranslation();
+    const {i18n, t} = useTranslation();
     const navigation = useNavigation();
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
@@ -96,8 +96,9 @@ export const Dashboard_TopSection = (props: Props): * => {
                 </View>
                 {/*balance section*/}
                 <View style={{marginTop: 10}}>
-                    <Cards_BalanceCards amt={reduxState.UserDetails.availableBalance} label={'Current Balance'}
-                                        action={addMoney} actionText={'Add Money'}/>
+                    <Cards_BalanceCards amt={reduxState.UserDetails.availableBalance}
+                                        label={t('dashboard.currentBalance')}
+                                        action={addMoney} actionText={t('dashboard.addAmount')}/>
                 </View>
                 {/*actions button section*/}
                 <ScrollView horizontal={true}
@@ -109,10 +110,10 @@ export const Dashboard_TopSection = (props: Props): * => {
                                 marginBottom: 15,
                                 width: '100%',
                             }}>
-                    <Button label={'Withdrawal'} style={style.topSectionButt}
+                    <Button label={t('dashboard.withdrawal')} style={style.topSectionButt}
                             action={tabsActions.bind(this, 'withdraw')}
                             type={'quaternary'}/>
-                    <Button label={'Transfers'} style={style.topSectionButt}
+                    <Button label={t('dashboard.transfers')} style={style.topSectionButt}
                             action={tabsActions.bind(this, 'transfers')} type={'quaternary'}/>
                 </ScrollView>
             </View>

@@ -9,10 +9,12 @@ import {AppStyles} from '../../App.style';
 import Card from '../../components/Card';
 import {useDispatch} from 'react-redux';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
+import {useTranslation} from 'react-i18next';
 
 type Props = {};
 export const Dashboard_MarketPlace = (props: Props): any => {
     const dispatch = useDispatch();
+    const {t} = useTranslation();
     const list = [
         {
             label: 'Playstation Net',
@@ -41,7 +43,7 @@ export const Dashboard_MarketPlace = (props: Props): any => {
 
     return (
         <Card style={style.marketPlaceContainer}>
-            <Dashboard_Headers title={'Marketplace'} seeAllAction={seeAllAction}/>
+            <Dashboard_Headers title={t('dashboard.marketPlace')} seeAllAction={seeAllAction}/>
             <ScrollView horizontal={true} showsHorizontalScrollIndicator={false}
                         contentContainerStyle={{marginTop: 20}}>
                 {

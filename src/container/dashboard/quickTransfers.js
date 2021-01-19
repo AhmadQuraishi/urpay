@@ -10,9 +10,11 @@ import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 import {Util} from '../../util';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import {useTranslation} from 'react-i18next';
 
 type Props = {};
 export const Dashboard_QuickTransfers = (props: Props) => {
+    const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
     const navigation = useNavigation();
     const dispatch = useDispatch();
@@ -37,7 +39,7 @@ export const Dashboard_QuickTransfers = (props: Props) => {
     };
     return (
         <View style={{marginBottom: 10}}>
-            <Dashboard_Headers title={'Quick Transfers'} seeAllAction={seeAllAction}/>
+            <Dashboard_Headers title={t('dashboard.quickTransfer')} seeAllAction={seeAllAction}/>
             <QuickTransfers style={{paddingLeft: AppStyles.page_padding}} addAction={addNewAction}
                             data={[{id: '1', name: 'Ali Bashiti', action: onClick}, {
                                 id: '1',

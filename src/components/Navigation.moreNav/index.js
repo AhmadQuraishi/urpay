@@ -51,7 +51,7 @@ export const Navigation_MoreNav = (props: Props): any => {
     return (
         <View style={style.container}>
             {/* <StatusBar backgroundColor={'white'} barStyle={'light-content'} /> */}
-            <AppHeader headerText={'More'} leftIcon={{icon: 'Cancel', action: props.close}}/>
+            <AppHeader headerText={t('general.more')} leftIcon={{icon: 'Cancel', action: props.close}}/>
             {
                 props.state.routes.slice(5).map((route, index) => {
                     const {options} = props.descriptors[route.key];

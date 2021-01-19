@@ -304,7 +304,7 @@ class Functions {
     };
 
     ValidateMobile(number: ?number, country: 'SA' = 'SA') {
-        const mobileReg = new RegExp('^[0-9]{8}$');
+        const mobileReg = new RegExp('^[0-9]{10}$');
         return mobileReg.test(number);
     }
 
@@ -741,7 +741,7 @@ class Functions {
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, language);
 
             if (withAlert) {
-                this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', 'Yes', 'Cancel', async (id, isSuccess) => {
+                this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', i18n.t('general.yes'),i18n.t('general.cancel') , async (id, isSuccess) => {
                     if (isSuccess) {
                         await this.ChangeDirection(direction);
                     }
@@ -761,10 +761,8 @@ class Functions {
     async ChangeDirection(direction) {
         if (direction === 'rtl') {
             await I18nManager.forceRTL(true);
-            await I18nManager.allowRTL(true);
         } else {
             await I18nManager.forceRTL(false);
-            await I18nManager.allowRTL(false);
         }
         RNRestart.Restart();
     }

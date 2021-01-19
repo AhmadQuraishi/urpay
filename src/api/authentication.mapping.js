@@ -218,8 +218,7 @@ class AuthenticationMapping {
             {
                 withError: false,
                 body: {
-                    otpReference: body.otpReference,
-                    otpEcho: body.otpEcho,
+                    isVerified: body.status === '001',
                 },
             }
         );

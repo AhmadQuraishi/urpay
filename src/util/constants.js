@@ -26,7 +26,7 @@ VwIDAQAB
     PAYMENT_HOST_URL = 'https://securepayments.alrajhibank.com.sa/pg/payment/hosted.htm';
 
     MOBILE_START_CODE = '05';
-    COUNTRY_CODE = '+9665';
+    COUNTRY_CODE = '+966';
     CURRENCY = 'SAR';
 
     NATIONAL_ID_TYPE = 'NAT';

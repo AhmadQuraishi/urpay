@@ -42,7 +42,7 @@ export const Registration = (props: Props) => {
      */
     const onSubmit = React.useCallback(async (values, actions) => {
         //get mobile number and concatenate with '05';
-        const mobile = Util.Constants.COUNTRY_CODE + values.mobile;
+        const mobile = Util.Constants.COUNTRY_CODE + values.mobile.substring(1);
 
         //check if the user is registered
         try {
@@ -109,7 +109,7 @@ export const Registration = (props: Props) => {
                         ({handleSubmit, isSubmitting}) => (
                             <FormBody>
                                 <Field name={'mobile'} component={InputField} keyboardType={'phone-pad'}
-                                       label={i18n.t('authentication.mobile')} placeholder={'XXXXXXXX'}
+                                       label={i18n.t('authentication.mobile')} placeholder={'05XXXXXX'}
                                        style={{marginBottom: 20}}/>
                                 <Field name={'id'} component={InputField} keyboardType={'numeric'}
                                        label={i18n.t('authentication.id')} placeholder={i18n.t('general.messages.1')}

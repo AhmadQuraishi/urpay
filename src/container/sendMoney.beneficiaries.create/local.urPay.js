@@ -43,7 +43,7 @@ export const LocalTransfer_URPay = (props: Props) => {
 
     const onSubmit = React.useCallback((values: { mobile: string }) => {
         return new Promise(async (resolve, reject) => {
-            userMobileNumber.current = `${Util.Constants.COUNTRY_CODE}${values.mobile}`;
+            userMobileNumber.current = `${Util.Constants.COUNTRY_CODE}${values.mobile.substring(1)}`;
             try {
                 //check if the user has URPay account
                 const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: userMobileNumber.current});
@@ -83,8 +83,8 @@ export const LocalTransfer_URPay = (props: Props) => {
                     {
                         ({handleSubmit, isSubmitting}) => (
                             <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
-                                <Field name={'mobile'} placeholder={''} type={'number'} keyboardType={'phone-pad'}
-                                       label={'Mobile'} component={InputField}/>
+                                <Field name={'mobile'} placeholder={'05XXXXXX'} type={'number'} keyboardType={'phone-pad'}
+                                       label={t('general.mobile')} component={InputField}/>
                                 <Button label={t('beneficiaries.next')} action={handleSubmit}
                                         loading={isSubmitting} shape={'round'}
                                         type={'primary'}

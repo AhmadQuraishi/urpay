@@ -102,9 +102,15 @@ const Pages_EnterAmt = (props: Props) => {
         if (valid === false && value !== '') {
             return;
         }
+        if(value === ""){
+            setInputFieldVal("")
+            setAmount("0.00");
+            return;
+        }
         if(props.decimalFormatted === false){
+            amountToSend.current = value;
             setInputFieldVal(value);
-            setAmount(value);
+            setAmount(Util.Functions.MoneyFormat(value));
             return;
         }
 
@@ -273,6 +279,6 @@ Pages_EnterAmt.defaultProps = {
     currency: 'SAR',
     showAccountInfo: true,
     closeIcon: 'Back',
-    decimalFormatted: true,
+    decimalFormatted: false,
 };
 export default Pages_EnterAmt;

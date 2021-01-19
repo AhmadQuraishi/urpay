@@ -1,6 +1,6 @@
 // @flow
 import React, {Component} from 'react';
-import {Text as ReactText, Animated} from 'react-native';
+import {Text as ReactText, Animated, I18nManager} from 'react-native';
 import style from './style';
 import {AppStyles} from '../../App.style';
 import {Util} from '../../util';
@@ -35,19 +35,27 @@ class Text extends Component<Props> {
         }
     }
 
+    getFontFamily() {
+        if (I18nManager.isRTL === true) {
+            return style.arabicFontFamily;
+        } else {
+            return null;
+        }
+    }
+
     render() {
         const {style, size, ...rest} = this.props;
         if (this.props.withAnimation) {
             return (
                 <Animated.Text {...rest}
-                               style={[{textAlign: 'center'}, this.fontWeight(), ...style.length ? style : [style], {fontSize: Util.Functions.FontSize(size)}]}>
+                               style={[this.getFontFamily(), {textAlign: 'center'}, this.fontWeight(), ...style.length ? style : [style], {fontSize: Util.Functions.FontSize(size)}]}>
                     {this.props.children}
                 </Animated.Text>
             );
         } else {
             return (
                 <ReactText {...rest} numberOfLines={this.props.numberOfLines}
-                           style={[{textAlign: 'left'}, this.fontWeight(), {fontSize: Util.Functions.FontSize(size)}, ...style && style.length ? style : [style]]}>
+                           style={[this.getFontFamily(), {textAlign: 'left'}, this.fontWeight(), {fontSize: Util.Functions.FontSize(size)}, ...style && style.length ? style : [style]]}>
                     {this.props.children}
                 </ReactText>
             );

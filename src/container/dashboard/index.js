@@ -20,6 +20,7 @@ export const Dashboard = (props: Props): any => {
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
     const [refreshing, setRefreshing] = React.useState(false);
+    const disableTxnModalSlider = React.useRef(false);
     //used to show and hide txn list
     const modalRef = React.useRef();
     // const dispatch =
@@ -41,28 +42,45 @@ export const Dashboard = (props: Props): any => {
         }
     };
 
+    /**
+     * used to check if the transaction list is empty, if yes then we are not going to show it in
+     * scroll
+     * @param isEmpty
+     */
+    const transactionsListStatus = (isEmpty: booelan) => {
+        console.log('---->', isEmpty);
+        if (isEmpty === false) {
+            disableTxnModalSlider.current = true;
+        }
+    };
+
     const handleScroll = ({nativeEvent}) => {
         const {layoutMeasurement, contentOffset, contentSize} = nativeEvent;
         const scrollPosition = contentOffset.y;
         const reachedToTheEnd = layoutMeasurement.height + contentOffset.y >=
             contentSize.height - 0;
 
-
         //check if we reached to the top or to the bottom
         if (scrollPosition <= 0) {
             dispatch(SetIsTabsShowing(true));
-            modalRef.current.open();
+            if (disableTxnModalSlider.current === false) {
+                modalRef.current.open();
+            }
             return;
         } else if (reachedToTheEnd) {
             dispatch(SetIsTabsShowing(false));
-            modalRef.current.close();
+            if (disableTxnModalSlider.current === false) {
+                modalRef.current.close();
+            }
             return;
         }
         //go up
         if (scrollPosition > currentOffset.current) {
             if (nativeEvent.contentOffset.y > currentOffset.current + 30) {
                 if (reduxState.IsTabsShowing === false) {
-                    modalRef.current.close();
+                    if (disableTxnModalSlider.current === false) {
+                        modalRef.current.close();
+                    }
                 } else {
                     dispatch(SetIsTabsShowing(false));
                 }
@@ -72,7 +90,9 @@ export const Dashboard = (props: Props): any => {
             //go down
             if (nativeEvent.contentOffset.y < currentOffset.current - 30) {
                 if (reduxState.IsTabsShowing === true) {
-                    modalRef.current.open();
+                    if (disableTxnModalSlider.current === false) {
+                        modalRef.current.open();
+                    }
                 } else {
                     dispatch(SetIsTabsShowing(true));
                 }
@@ -102,7 +122,7 @@ export const Dashboard = (props: Props): any => {
                 <Dashboard_MarketPlace/>
                 {/*<Dashboard_Promotions/>*/}
             </ScrollView>
-            <Dashboard_TransactionsList modalRef={modalRef}/>
+            <Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>
         </>
     );
 };

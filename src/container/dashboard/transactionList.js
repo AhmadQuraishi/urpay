@@ -19,6 +19,7 @@ import {useTranslation} from 'react-i18next';
 
 type Props = {
     modalRef?: any,
+    txnListStatus: (empty: boolean)=>void,//used to let parent know if we have transactions
 };
 export const Dashboard_TransactionsList = (props: Props): * => {
     const dispatch = useDispatch();
@@ -50,6 +51,7 @@ export const Dashboard_TransactionsList = (props: Props): * => {
         } catch (e) {
             setTxnList([]);
             props.modalRef.current.close();
+            props.txnListStatus(false);
             //todo we have to check if the error is empty list
         }
     };
@@ -76,7 +78,7 @@ export const Dashboard_TransactionsList = (props: Props): * => {
                                 }}>
                         {
                             txnList && txnList.length ?
-                                txnList.map((x,index) => {
+                                txnList.map((x, index) => {
                                     const data = Util.Functions.GetTransactionListData(x);
                                     return (
                                         <ListView_FlatListItemTransactional key={`${data.id}_${index}`} id={data.id}

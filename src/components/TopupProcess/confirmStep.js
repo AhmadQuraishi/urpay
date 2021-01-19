@@ -34,7 +34,7 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
         const icon = Util.Functions.RenderCardTypeIcon(cardNum, 30, '#000');
         if (icon) {
             return (
-                <View style={{marginRight:10}}>
+                <View style={{marginRight: 10}}>
                     {icon}
                 </View>
             );
@@ -167,8 +167,10 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                                 currencyStyle={style.currency}/>
                     </View>
                 </View>
-                <ConfirmSlider placeholder={'Testing'} onConfirm={props.onConfirm}
-                               isDisabled={props.isConfirmDisabled === true}/>
+                <View style={{width: '90%', alignSelf: 'center'}}>
+                    <ConfirmSlider placeholder={'Testing'} onConfirm={props.onConfirm}
+                                   isDisabled={props.isConfirmDisabled === true}/>
+                </View>
             </View>
         </>
     );

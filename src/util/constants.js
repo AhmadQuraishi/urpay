@@ -212,6 +212,10 @@ VwIDAQAB
         INACTIVE: 'INACTIVE',
     };
 
+    ACTIONS_LIST = {
+        SHARE: 'SHARE',
+    };
+
 
 }
 

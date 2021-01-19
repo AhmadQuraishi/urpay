@@ -36,6 +36,7 @@ export const en = {
         cashWithdraw: 'Cash With Draw',
         locator: 'Locator',
         help_support: 'Help & Support',
+        share: 'Share',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',

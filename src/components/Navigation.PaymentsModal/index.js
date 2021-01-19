@@ -64,9 +64,9 @@ export const Navigation_PaymentsModal = (props: Props): * => {
     };
 
     return (
-        <SliderModal ref={modalRef} closeOnClickOutside={true} onClose={props.close} isModal={false}
+        <SliderModal ref={modalRef}  closeOnClickOutside={true} onClose={props.close} isModal={false}
                      showClose={false} bgColor={'#fff'}
-                     heightSizes={[495]}
+                     heightSizes={[550]}
                      selectedHeightIndex={1}>
             <View style={style.menuContainer}>
                 <View style={{flexDirection: 'column'}}>

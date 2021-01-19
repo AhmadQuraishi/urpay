@@ -27,15 +27,15 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
         if (reduxState.IsTabsShowing === true) {
             Animated.timing(animationRef, {
                 toValue: 0,
-                duration: 250,
-                easing:Easing.ease,
+                duration: 150,
+                easing: Easing.ease,
                 useNativeDriver: true,
             }).start();
         } else {
             Animated.timing(animationRef, {
                 toValue: 1,
-                duration: 250,
-                easing:Easing.ease,
+                duration: 150,
+                easing: Easing.ease,
                 useNativeDriver: true,
             }).start();
         }

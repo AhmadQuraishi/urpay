@@ -100,8 +100,7 @@ export const Registration = (props: Props) => {
 
     return (
         <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
-            <AppHeader headerText={'Get Started'} bgColor={'color_1'}
-                       rightIcon={[{icon: 'Cancel', type: 'text', action: goBack}]}/>
+            <AppHeader headerText={'Get Started'} bgColor={'color_1'}/>
             <>
                 <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}
                       validateSchema={Util.FormValidations.registration}>

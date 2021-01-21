@@ -3,7 +3,7 @@ import {AppStyles} from '../../App.style';
 import {Util} from '../../util';
 
 //used for top section
-const borderColor = `rgba(${Util.Functions.HexToRgb(AppStyles.base_color_10)},0.3)`;
+const borderColor = `rgba(${Util.Functions.HexToRgb(AppStyles.base_color_10)},0.1)`;
 //used for bottom section
 const borderColor2 = `rgba(${Util.Functions.HexToRgb(AppStyles.base_color_8)},1)`;
 const style = StyleSheet.create({
@@ -36,7 +36,7 @@ const style = StyleSheet.create({
     columnTwo: {
         flex: 1,
         flexBasis: '50%',
-        paddingLeft: 5,
+        paddingLeft: 10,
     },
 
     lastRow: {
@@ -44,12 +44,15 @@ const style = StyleSheet.create({
     },
     actionsContainer: {
         flexDirection: 'row',
-        justifyContent: 'space-around',
+        justifyContent: 'center',
+        alignItems: 'center',
+        alignSelf: 'center',
         shadowOffset: {width: 0, height: 0},
+        minWidth: 100,
         shadowRadius: 5,
         shadowOpacity: 1,
         shadowColor: `rgba(0, 0, 0, 0.3)`,
-        elevation: 1,
+        elevation: 5,
         marginHorizontal: AppStyles.page_padding,
         borderRadius: 60 / 2,
         height: 60,
@@ -58,6 +61,7 @@ const style = StyleSheet.create({
     },
 
     actionContainer: {
+        marginHorizontal: 10,
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',
@@ -72,13 +76,13 @@ const style = StyleSheet.create({
         paddingBottom: 50,
     },
 
-    bottomRowContainer:{
+    bottomRowContainer: {
         flexDirection: 'row',
         borderBottomWidth: 1,
         borderBottomColor: borderColor2,
         paddingBottom: 10,
         marginBottom: 10,
-    }
+    },
 
 });
 

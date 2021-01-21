@@ -8,6 +8,7 @@ import {AppStyles} from '../../App.style';
 import {useTranslation} from 'react-i18next';
 import Icon from '../Icons';
 import {ActivityIndicator} from '../ActivityIndicator';
+import {GradientContainer} from '../GradientContainer';
 
 type Props = {
     pageTitle: string,
@@ -19,7 +20,7 @@ type Props = {
 export const Pages_TransactionalDetails = (props: Props) => {
     const {t} = useTranslation();
     return (
-        <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
+        <View style={{flex: 1}}>
             <AppHeader headerText={props.pageTitle} leftIcon={{icon: 'Back', action: props.onGoBack}}/>
             {
                 !props.topContainerRowsData ?

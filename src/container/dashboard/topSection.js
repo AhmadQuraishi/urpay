@@ -101,21 +101,21 @@ export const Dashboard_TopSection = (props: Props): * => {
                                         action={addMoney} actionText={t('dashboard.addAmount')}/>
                 </View>
                 {/*actions button section*/}
-                <ScrollView horizontal={true}
-                            showsVerticalScrollIndicator={false}
-                            showsHorizontalScrollIndicator={false}
-                            contentContainerStyle={{
-                                flexDirection: 'row',
-                                marginTop: 15,
-                                marginBottom: 15,
-                                width: '100%',
-                            }}>
-                    <Button label={t('dashboard.withdrawal')} style={style.topSectionButt}
-                            action={tabsActions.bind(this, 'withdraw')}
-                            type={'quaternary'}/>
-                    <Button label={t('dashboard.transfers')} style={style.topSectionButt}
-                            action={tabsActions.bind(this, 'transfers')} type={'quaternary'}/>
-                </ScrollView>
+                {/*<ScrollView horizontal={true}*/}
+                {/*            showsVerticalScrollIndicator={false}*/}
+                {/*            showsHorizontalScrollIndicator={false}*/}
+                {/*            contentContainerStyle={{*/}
+                {/*                flexDirection: 'row',*/}
+                {/*                marginTop: 15,*/}
+                {/*                marginBottom: 15,*/}
+                {/*                width: '100%',*/}
+                {/*            }}>*/}
+                {/*    <Button label={t('dashboard.withdrawal')} style={style.topSectionButt}*/}
+                {/*            action={tabsActions.bind(this, 'withdraw')}*/}
+                {/*            type={'quaternary'}/>*/}
+                {/*    <Button label={t('dashboard.transfers')} style={style.topSectionButt}*/}
+                {/*            action={tabsActions.bind(this, 'transfers')} type={'quaternary'}/>*/}
+                {/*</ScrollView>*/}
             </View>
             <TouchableOpacity onPress={personalization}
                               style={style.topSectionComponentPressIcon}>

@@ -40,6 +40,7 @@ type Props = {
     * */
     message: string,
     action: (enteredAmt: string, formatedAmt: string, includeFees?: boolean | null) => void,
+    disableButton: boolean,
 };
 
 const Pages_EnterAmt = (props: Props) => {
@@ -102,12 +103,12 @@ const Pages_EnterAmt = (props: Props) => {
         if (valid === false && value !== '') {
             return;
         }
-        if(value === ""){
-            setInputFieldVal("")
-            setAmount("0.00");
+        if (value === '') {
+            setInputFieldVal('');
+            setAmount('0.00');
             return;
         }
-        if(props.decimalFormatted === false){
+        if (props.decimalFormatted === false) {
             amountToSend.current = value;
             setInputFieldVal(value);
             setAmount(Util.Functions.MoneyFormat(value));
@@ -265,7 +266,7 @@ const Pages_EnterAmt = (props: Props) => {
                 <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={{flex: 1}}>
                     <View>
                         <Button style={style.butt} label={'submit'}
-                                action={onSubmit}/>
+                                action={onSubmit} disabled={props.disableButton}/>
                     </View>
                 </KeyboardAvoidingView>
             </ScrollView>
@@ -280,5 +281,6 @@ Pages_EnterAmt.defaultProps = {
     showAccountInfo: true,
     closeIcon: 'Back',
     decimalFormatted: false,
+    disableButton: false,
 };
 export default Pages_EnterAmt;

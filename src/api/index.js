@@ -38,9 +38,9 @@ class API extends _APIErrorCodes {
             'X-Session-Id': this.headerData.sessionId,
             'X-Device-Token': data.deviceToken || this.headerData.deviceToken,
             'X-Device-Id': getUniqueId(),
-            'X-Device-Name': deviceName,//take it from global. set in App.js
+            'X-Device-Name': deviceName.replace(/[^a-zA-Z ]/g, ''),//take it from global. set in App.js
             'X-Session-Language': data.lang || this.headerData.lang || 'EN',
-            'X-Device-Platform': 'Android',
+            'X-Device-Platform': Platform.OS === 'ios' ? 'IOS' : 'Android',
             'X-App-Version': getVersion(),
             'X-Latitude': data.lat || this.headerData.lat || '45',
             'X-Longitude': data.long || this.headerData.long || '456',

@@ -130,7 +130,12 @@ export const Registration_ConfirmPasscode = (props: Props) => {
             setSubmitting(false);
             if (isVerified === true) {
                 dispatch(SetToast(t('authentication.messages.18'), 'success'));
-                props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
+                const isBioSupported = await Util.Functions.IsDeviceSupportBio();
+                if (isBioSupported) {
+                    props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
+                } else {
+                    props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableNotification'}]});
+                }
             } else {
                 props.navigation.navigate('Registration_SelectVerificationType');
             }

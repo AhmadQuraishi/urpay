@@ -44,7 +44,8 @@ export const Registration = (props: Props) => {
         //get mobile number and concatenate with '05';
         const mobile = Util.Constants.COUNTRY_CODE + values.mobile.substring(1);
 
-        //check if the user is registered
+        //check if the user is registered and based on that we will redirect the user
+        let isURPayUser: boolean;
         try {
             //check if the user is registered in
             const result = await API.API_Calls.Authentication.preLogin({
@@ -58,9 +59,9 @@ export const Registration = (props: Props) => {
                 actions.setSubmitting(false);
                 return;
             } else if (result.body.isRegistered === true) {
-                dispatch(SetToast(t('authentication.messages.5'), 'warning'));
-                actions.setSubmitting(false);
-                return;
+                isURPayUser = true;
+            } else {
+                isURPayUser = false;
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
@@ -72,7 +73,9 @@ export const Registration = (props: Props) => {
         try {
             const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: mobile,
-                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION,
+                purpose: isURPayUser === true ?
+                    Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE
+                    : Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION,
             });
 
             if (response.withError === true) {
@@ -90,7 +93,11 @@ export const Registration = (props: Props) => {
                     otpToken: response.body.OTPToken,
                 }));
                 API.setHeaderData({otpToken: response.body.OTPToken});
-                props.navigation.push('Registration_OTP');
+                if (isURPayUser === false) {
+                    props.navigation.push('Registration_OTP');
+                } else {
+                    props.navigation.push('Login_OTP');
+                }
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
@@ -118,11 +125,6 @@ export const Registration = (props: Props) => {
                                         type={'primary'}
                                         style={{width: '100%', marginTop: 50}}
                                         disabled={isSubmitting}/>
-                                <Text size={4} weight={'regular'} style={style.haveAccountText}
-                                      onPress={navigateToLogin}>
-                                    Already have an account? <Text size={4} weight={'regular'} style={style.loginText}>SIGN
-                                    IN</Text>
-                                </Text>
                             </FormBody>
                         )
                     }

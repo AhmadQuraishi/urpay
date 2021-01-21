@@ -47,6 +47,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
         this.props.SetIsTabsShowing(true);
     }
 
+
     setAmountAction = async (value, formattedAmt) => {
         //get topUpOptionId from the params
         const {topUpOptionId} = this.props.route.params;

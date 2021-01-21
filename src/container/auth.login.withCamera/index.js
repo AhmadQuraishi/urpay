@@ -145,7 +145,8 @@ export const Login_WithCamera = (props: Props): * => {
 
     return (
         <>
-            <Pages_ScanQR style={{flex:1}} showQRCode={showQRToggle} scannedQRCode={QRCodeScanned} enableQRScanning={enableQRScanning}>
+            <Pages_ScanQR style={{flex: 1}} showQRCode={showQRToggle} scannedQRCode={QRCodeScanned}
+                          enableQRScanning={enableQRScanning}>
                 <>
                     <AppHeader style={{position: 'absolute', top: 0, left: 0, zIndex: 100}}>
                         <TouchableOpacity style={style.sideNavIconContainer} onPress={onMenuToggle}>
@@ -153,7 +154,8 @@ export const Login_WithCamera = (props: Props): * => {
                         </TouchableOpacity>
                     </AppHeader>
                     <ProfilePicture mainContainerStyle={style.profileImgContainer} profileName={userDisplayName}/>
-                    <Button type={'quaternary'} label={t('authentication.login')} loading={false} action={onLogin}
+                    <Button type={'quaternary'} label={t('authentication.login')} disabled={submitting}
+                            loading={submitting} action={onLogin}
                             style={style.loginButt}/>
                 </>
             </Pages_ScanQR>

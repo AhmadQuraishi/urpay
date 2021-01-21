@@ -123,7 +123,7 @@ export const Registration = (props: Props) => {
                                 <Button label={i18n.t('authentication.next')} action={handleSubmit}
                                         loading={isSubmitting} shape={'round'}
                                         type={'primary'}
-                                        style={{width: '100%', marginTop: 50}}
+                                        style={{width: '100%', marginTop: 20}}
                                         disabled={isSubmitting}/>
                             </FormBody>
                         )

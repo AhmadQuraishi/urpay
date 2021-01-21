@@ -9,6 +9,7 @@ import Text from '../../Text';
 import Icon from '../../Icons';
 import {AppStyles} from '../../../App.style';
 import {useTranslation} from 'react-i18next';
+import {Util} from '../../../util';
 
 type Props = {
     label: string,
@@ -41,6 +42,7 @@ export const DatePicker = (props: Props) => {
 
     const onChange = (event, selectedDate) => {
         const currentDate = selectedDate || date;
+        console.log('----->', selectedDate);
         setDate(currentDate);
     };
 
@@ -124,15 +126,29 @@ export const DatePicker = (props: Props) => {
                 }
             </View>
             {
+                Util.Functions.IsIOS() ?
+                    <Modal visible={show} transparent={true} animationType={'fade'}>
+                        <View style={style.iosPickerModal}/>
+                        <View style={style.iosPicker}>
+                            <TouchableOpacity onPress={closeDatePicker} style={style.cancelContainer}>
+                                <Text size={5} style={style.cancelLabel}>
+                                    {t('general.done')}
+                                </Text>
+                            </TouchableOpacity>
+                            <DateTimePicker
+                                value={date || props.initialDate}
+                                mode={'date'}
+                                textColor={'#000'}
+                                is24Hour={true}
+                                display="spinner"
+                                onChange={onChange}
+                                style={{flex: 1}}
+                            />
+                        </View>
+                    </Modal>
+                    :
+                    show ?
 
-                <Modal visible={show} transparent={true} animationType={'fade'}>
-                    <View style={style.iosPickerModal}/>
-                    <View style={style.iosPicker}>
-                        <TouchableOpacity onPress={closeDatePicker} style={style.cancelContainer}>
-                            <Text size={5} style={style.cancelLabel}>
-                                {t('general.done')}
-                            </Text>
-                        </TouchableOpacity>
                         <DateTimePicker
                             value={date || props.initialDate}
                             mode={'date'}
@@ -142,8 +158,8 @@ export const DatePicker = (props: Props) => {
                             onChange={onChange}
                             style={{flex: 1}}
                         />
-                    </View>
-                </Modal>
+                        : null
+
             }
         </>
     );

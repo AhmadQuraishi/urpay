@@ -72,19 +72,28 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
 
 
     React.useEffect(() => {
+        initialCheck();
+    }, []);
+
+
+    const initialCheck = async () => {
         if (props.amount !== null) {
+            //amount sent from the parent - ex: Dynamic QR code
             setEnteredAmount(props.amount);
+            if (props.transferType === 'toMerchant') {
+                await getMerchantDisplayView();
+            } else {
+                await getConsumerDisplayView();
+            }
             validateTxn(props.amount);
         } else {
             setShowEnterAmount(true);
+            if (props.transferType === 'toMerchant') {
+                await getMerchantDisplayView();
+            } else {
+                await getConsumerDisplayView();
+            }
         }
-
-        if (props.transferType === 'toMerchant') {
-            getMerchantDisplayView();
-        } else {
-            getConsumerDisplayView();
-        }
-
 
         setTimeout(() => {
             dispatch(SetIsTabsShowing(false));
@@ -92,7 +101,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         return (() => {
             dispatch(SetIsTabsShowing(true));
         });
-    }, []);
+    };
 
 
     const setLoaderStatus = React.useCallback((status: boolean) => {
@@ -138,6 +147,11 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                setUserNotFound(true);
+                setSendToDetails({
+                    value1: props.sendTo,
+                    value2: '---',
+                });
                 return;
             } else {
                 setSendToDetails({
@@ -147,14 +161,15 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
         } catch (e) {
             setUserNotFound(true);
-            if (e.errorCode === '') {
+            if (['E430037', 'E430038'].indexOf(e.errorCode) > -1) {
                 setSendToDetails({
                     value1: props.sendTo,
                     value2: '---',
                 });
                 setUserNotFound(true);
+            } else {
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
         }
     };
 
@@ -187,10 +202,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             try {
                 const response = await API.API_Calls.Transfers.walletToMerchantValidation({
                     amt: parseFloat(amount),
-                    consumerId: parseInt(consumerId),
+                    consumerId: consumerId,
                     currency: 'SAR',
-                    paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY,
-                    targetTerminalId: parseInt(props.sendTo.id),
+                    paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
+                    targetTerminalId: props.sendTo,
                 });
 
                 if (response.withError === true) {

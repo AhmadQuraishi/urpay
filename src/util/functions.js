@@ -1013,16 +1013,18 @@ class Functions {
             bottomContainer: { key1: string, value1: string, key2: string, value2: string }[],
             actionsList: string[],
         };
+
+        let dateTimeFormat, txnReqType, txnType, receiverSenderLabel, receiverSenderBottomContainerLabel;
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
-                const dateTimeFormat = txnData.transactionDateAndTime.format(Util.Constants.DATE_FORMAT);
-                const txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
-                const txnType = i18n.t(`transactions.${txnData.transactionType}`);
-                const receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
-                const receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                dateTimeFormat = txnData.transactionDateAndTime.format(Util.Constants.DATE_FORMAT);
+                txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
+                txnType = i18n.t(`transactions.${txnData.transactionType}`);
+                receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 finalData = {
                     topContainer: [
                         {key1: 'Type', value1: txnReqType, key2: 'Category', value2: txnType},
@@ -1063,17 +1065,58 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
-                let icon: { icon: string, color: string, bg: string };
-                if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA) {
-                    icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
-                } else if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER) {
-                    icon = {icon: 'Mastercard', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
-                } else if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA) {
-                    icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
-                } else {
-                    icon = {icon: 'Visa', bg: AppStyles.base_color_1, color: AppStyles.primary_color_2};
-                }
-                finalData = {};
+                /**
+                 * type: Add Money - Static
+                 Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
+                 Reference: transactionReferenceId
+                 date: transactionDateAndTime
+                 Method: transactionRequestType (this is from FE to translate)
+                 Amount In (Currency -> will be taken from the response): transaction.amount
+                 -------------------------------------------
+                 Card Ending with: cardSuffix
+                 Fee Amount: "feeAmount"
+                 Vat Amount: "vatAmount"
+                 -----------------------
+                 Actions: <No Actions>
+                 */
+
+                dateTimeFormat = txnData.transactionDateAndTime.format(Util.Constants.DATE_FORMAT);
+                txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
+                txnType = i18n.t(`transactions.${txnData.transactionType}`);
+                receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                finalData = {
+                    topContainer: [
+                        {key1: 'Type', value1: 'Add Money', key2: 'Category', value2: txnType},
+                        {
+                            key1: 'Reference Number',
+                            value1: txnData.transactionReferenceId,
+                            key2: 'Date',
+                            value2: dateTimeFormat,
+                        },
+                        {
+                            key1: 'Method',
+                            value1: txnData.counterpartPartyNameEn,
+                            key2: `Amount in ${txnData.amount.currency}`,
+                            value2: txnData.amount.value,
+                        },
+                    ],
+                    bottomContainer: [
+                        {
+                            key1: receiverSenderBottomContainerLabel,
+                            value1: txnData.counterpartMobileNumber,
+                            key2: '',
+                            value2: '',
+                        },
+                        {
+                            key1: `Fees in ${txnData.feeAmount.currency}`,
+                            value1: this.MoneyFormat(txnData.feeAmount.value),
+                            key2: `Vat in ${txnData.feeAmount.currency}`,
+                            value2: this.MoneyFormat(txnData.vatAmount.value),
+                        },
+                    ],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE],
+                };
                 break;
             default:
                 finalData = {};

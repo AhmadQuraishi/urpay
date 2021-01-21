@@ -223,7 +223,7 @@ export const TransactionsList = (props: Props) => {
                           color={AppStyles.base_color_10}/>
                 </View>
             </AppHeader>
-            <View style={{padding: AppStyles.page_padding}}>
+            <View style={{padding: AppStyles.page_padding, paddingBottom:100}}>
                 {
                     /*show the list*/
                     props.data === null ? <ActivityIndicator/> :

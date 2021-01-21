@@ -75,7 +75,7 @@ export const Dashboard_Camera = (props: Props): * => {
             {
                 txnDetails !== null &&
                 <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toWallet'}
-                                 amount={txnDetails.dynamic ? parseFloat(txnDetails.transAmount) : null}
+                                 amount={txnDetails.PointofInitiationMethod === '12' ? parseFloat(txnDetails.transAmount) : null}
                                  sendTo={txnDetails.to === 'merchant' ? txnDetails.additionalData.TerminalLabel : txnDetails?.templateContent?.SAQRid}
                                  close={closeTransferModal}/>
             }

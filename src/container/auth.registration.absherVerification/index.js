@@ -32,6 +32,7 @@ export const Registration_AbsherVerification = (props: Props) => {
             // response.body.
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                props.close();
                 return;
             } else {
                 //store values in redux state

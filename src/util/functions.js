@@ -81,9 +81,9 @@ class Functions {
 
     GetIDType(ID: string): any {
         if (ID.substring(0, 1) === '2') {
-            return Constants.IQAMA_ID_TYPE;
+            return Constants.POI_TYPES.IQAMA;
         } else {
-            return Constants.NATIONAL_ID_TYPE;
+            return Constants.POI_TYPES.NATION_ID;
         }
     }
 

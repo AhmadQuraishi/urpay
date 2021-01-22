@@ -134,6 +134,7 @@ class SharedProcess {
                         showingNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.name.en : consumerDetails.body.name.ar,
                         showingFirstNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.firstName.en : consumerDetails.body.firstName.ar,
                         showProfilePic: consumerDetails.body.showProfilePic,
+                        poiNumber: consumerDetails.body.poiNumber,
                         allowPromotions: consumerDetails.body.allowPromotions,
                         allowQRCodePaymentBeforeLogin: consumerDetails.body.allowQRCodePaymentBeforeLogin,
                         incomeRange: consumerDetails.body.incomeRange,

@@ -38,6 +38,7 @@ export type UserDetailsType = {
     showingFirstNameBasedOnLang?: string,
     availableBalance?: number,
     consumerStatus?: string,
+    poiNumber: string,
     mobile?: string,
     wallets?: { id: string, type: WalletTypes, tier: string, walletNum: string }[],
     kycStatus?: string,

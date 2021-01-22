@@ -16,7 +16,10 @@ type InputFieldProps = {
     styleType: 1 | 2 | 3 | 4,
     multiline?: boolean,
     numberOfLines?: number,
-    fieldFormatter?: (value: string)=>string,
+    /*it will return if the field is valid and the formatted string,
+    in case of invalid(false) we don't have to update currentInputValue
+    */
+    fieldFormatter?: (value: string)=>string | false,
     placeholder: String,
     onChange?: (value: string) => void,
     onFocusOut: (name: string)=>void,
@@ -35,6 +38,7 @@ type InputFieldProps = {
 const InputField = (props: InputFieldProps) => {
 
     const [isFocused, handleFocus] = useState(false);
+    const currentInputValue = React.useRef('');
 
     const onBlur = React.useCallback((e) => {
         if (props.form) {
@@ -57,11 +61,24 @@ const InputField = (props: InputFieldProps) => {
 
     const handleText = React.useCallback((newValue) => {
         const hasFormat = typeof props.fieldFormatter === 'function';
-        if (props.form) {
-            props.form.handleChange(props.field.name)(hasFormat ? props.fieldFormatter(newValue) : newValue);
+        let formattedValue;
+        //check if we have formatted function
+        if (hasFormat) {
+            formattedValue = props.fieldFormatter(newValue, currentInputValue.current);
+            //check if the input value is correct if not return the previous value;
+            if (formattedValue === false) {
+                return currentInputValue.current;
+            }
         } else {
-            props.onChange(hasFormat ? props.fieldFormatter(newValue) : newValue);
+            formattedValue = newValue;
         }
+
+        if (props.form) {
+            props.form.handleChange(props.field.name)(formattedValue);
+        } else {
+            props.onChange(formattedValue);
+        }
+        currentInputValue.current = newValue;
     }, [props.fieldFormatter]);
 
     const isFieldDisabled = React.useCallback(() => {
@@ -88,13 +105,7 @@ const InputField = (props: InputFieldProps) => {
     };
 
     const fieldValue = () => {
-        if (typeof props.fieldFormatter === 'function') {
-            return (
-                props.field ? props.fieldFormatter(props.field.value) : props.fieldFormatter(props.value)
-            );
-        } else {
-            return (props.field ? props.field.value : props.value);
-        }
+        return (props.field ? props.field.value : props.value);
     };
 
     return (

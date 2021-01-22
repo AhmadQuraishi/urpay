@@ -31,6 +31,10 @@ class FormsValidations {
         jobCategory: Yup.string().required('Please enter'),
     });
 
+    yakeen = Yup.object().shape({
+        date: Yup.string().required('Please enter'),
+    });
+
     addCard = Yup.object().shape({
         cardHolderName: Yup.string().required('Please enter'),
         cardNumber: Yup.string().min(13).max(16).required('Please enter'),
@@ -57,6 +61,7 @@ class FormsValidations {
     requestMoney = Yup.object().shape({
         comment: Yup.string().required('Please enter'),
     });
+
 
 }
 

@@ -106,7 +106,9 @@ export const Dashboard = (props: Props): any => {
             <ScrollView horizontal={false} pagingEnabled={false} bounces={true} scrollEventThrottle={16}
                         onScroll={handleScroll}
                         refreshControl={<RefreshControl style={{backgroundColor: AppStyles.body_bg_color_1}}
-                                                        tintColor={'#fff'} colors={['#fff']} refreshing={refreshing}
+                                                        tintColor={Util.Functions.IsIOS() ? '#fff' : AppStyles.primary_color_2}
+                                                        colors={[Util.Functions.IsIOS() ? '#fff' : AppStyles.primary_color_2]}
+                                                        refreshing={refreshing}
                                                         onRefresh={onRefresh}/>}
                         showsVerticalScrollIndicator={false}
                         contentContainerStyle={{

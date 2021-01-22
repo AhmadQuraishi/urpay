@@ -23,6 +23,7 @@ import Switcher from '../Switcher';
 import {AppStyles} from '../../App.style';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useSelector} from 'react-redux';
+import {LOGIN_STATUS} from '../../redux/redux.actions/setLoginStatus';
 
 type Props = {
     headerTitle: string,
@@ -86,6 +87,9 @@ const Pages_EnterAmt = (props: Props) => {
      * @returns {number|*|number}
      */
     const getTxnLimitMax = () => {
+        if (reduxState.LoginStatus !== LOGIN_STATUS.USER_LOGGED_IN) {
+            return 0;
+        }
         const tierLimits = reduxState.UserDetails.tierDetails.allowedTransactionRequestTypes;
         const txnLimitDetails = _.find(tierLimits, {transactionRequestTypeCode: props.txnType});
         if (txnLimitDetails === undefined) {
@@ -96,7 +100,6 @@ const Pages_EnterAmt = (props: Props) => {
     };
 
     const changingAmount = (value) => {
-        console.log(value);
         const numberReg = new RegExp('^\\d*\\.?\\d*$');
         const valid = numberReg.test(value);
 
@@ -129,7 +132,7 @@ const Pages_EnterAmt = (props: Props) => {
             rightValues = newVal.slice(-2);
 
         }
-        const limitCalc = calculateLimitProgress(leftValues + '.' + rightValues);
+
 
         if (true) {
             setInputFieldVal(value);
@@ -203,6 +206,7 @@ const Pages_EnterAmt = (props: Props) => {
                 </TouchableWithoutFeedback>
             </View>
             {
+                props.showAccountInfo &&
                 <ProgressBar startColor={'red'} endColor={'blue'} percentage={`${calculateLimitProgress().percentage}%`}
                              style={{borderRadius: 0}}/>
             }

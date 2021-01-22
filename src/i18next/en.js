@@ -220,6 +220,7 @@ export const en = {
         absherVerification: 'Absher Verification',
         arbVerification: 'ARB Verification',
         dateOfBirth: 'Date of Birth',
+        expiryDate: 'Expiry Date',
         resend: 'Resend',
         messages: {
             1: 'You don\'t have an account?',
@@ -240,6 +241,7 @@ export const en = {
             16: 'OTP has been sent successfully',
             17: 'Not able to get update consumer information',
             18: 'You have been verified as an AlRajhi Bank customer',
+            19: 'Please enter your iqama expiry date',
         },
     },
     beneficiaries: {

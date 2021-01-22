@@ -160,13 +160,18 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 });
             }
         } catch (e) {
-            setUserNotFound(true);
             if (['E430037', 'E430038'].indexOf(e.errorCode) > -1) {
                 setSendToDetails({
                     value1: props.sendTo,
                     value2: '---',
                 });
                 setUserNotFound(true);
+            }else if(['E200986'].indexOf(e.errorCode) > -1){
+                //handle scan qr code from outside, user not logged in
+                setSendToDetails({
+                    value1: props.sendTo,
+                    value2: '---',
+                });
             } else {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }

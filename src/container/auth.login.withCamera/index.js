@@ -26,154 +26,155 @@ import type {QRType} from '../../util/types';
 
 type Props = {};
 export const Login_WithCamera = (props: Props): * => {
-    const dispatch = useDispatch();
-    const {t, i18n} = useTranslation();
-    const [showQR, setShowQR] = React.useState(false);
-    const [isPasscodeVisible, setIsPasscodeVisible] = React.useState(false);
-    const [enableQRScanning, setEnableQRScanning] = React.useState(true);
-    const [showMoreOptions, setShowMoreOptions] = React.useState(false);
-    const [submitting, setSubmitting] = React.useState(false);
-    const [userDisplayName, setUserDisplayName] = React.useState(null);
-    const [txnDetails, setTxnDetails] = React.useState<null | QRType>(null);
+        const dispatch = useDispatch();
+        const {t, i18n} = useTranslation();
+        const [showQR, setShowQR] = React.useState(false);
+        const [isPasscodeVisible, setIsPasscodeVisible] = React.useState(false);
+        const [enableQRScanning, setEnableQRScanning] = React.useState(true);
+        const [showMoreOptions, setShowMoreOptions] = React.useState(false);
+        const [submitting, setSubmitting] = React.useState(false);
+        const [userDisplayName, setUserDisplayName] = React.useState(null);
+        const [txnDetails, setTxnDetails] = React.useState<null | QRType>(null);
 
 
-    React.useEffect(() => {
-        AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME)
-            .then(name => {
-                if (name) {
-                    const {en, ar} = JSON.parse(name);
-                    if (i18n.language === 'en') {
-                        setUserDisplayName(en);
+        React.useEffect(() => {
+            AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME)
+                .then(name => {
+                    if (name) {
+                        const {en, ar} = JSON.parse(name);
+                        if (i18n.language === 'en') {
+                            setUserDisplayName(en);
+                        } else {
+                            setUserDisplayName(ar);
+                        }
                     } else {
-                        setUserDisplayName(ar);
+                        setUserDisplayName(t('loginWithCamera.helloThere'));
                     }
-                } else {
-                    setUserDisplayName(t('loginWithCamera.helloThere'));
-                }
-            });
-    }, []);
+                });
+        }, []);
 
-    const onMenuToggle = React.useCallback(async () => {
-        setShowMoreOptions(!showMoreOptions);
-    }, [showMoreOptions]);
+        const onMenuToggle = React.useCallback(async () => {
+            setShowMoreOptions(!showMoreOptions);
+        }, [showMoreOptions]);
 
-    const closePasscodeModal = () => {
-        setIsPasscodeVisible(false);
-    };
+        const closePasscodeModal = () => {
+            setIsPasscodeVisible(false);
+        };
 
-    const showQRToggle = React.useCallback(() => {
-        setShowQR(!showQR);
-    }, [showQR]);
+        const showQRToggle = React.useCallback(() => {
+            setShowQR(!showQR);
+        }, [showQR]);
 
-    /**
-     * QR code scanned and we get the code. we are going to stop scanning until we validate the code
-     * @type {function(*=): void}
-     */
-    const QRCodeScanned = React.useCallback((code) => {
-        //read QR DATA
+        /**
+         * QR code scanned and we get the code. we are going to stop scanning until we validate the code
+         * @type {function(*=): void}
+         */
+        const QRCodeScanned = React.useCallback((code) => {
+            //read QR DATA
 
-        //close my qr code in case its open
-        setShowQR(false);
-        const result = Util.Functions.GetDataFromQR(code);
-        if (result) {
-            setTxnDetails(result);
-        } else {
-            dispatch(SetToast(t('general.messages.6'), 'warning'));
-            setEnableQRScanning(true);
-        }
-    }, []);
-
-    /**
-     * Close transfer pop-up that appear when we scan the QR code
-     * @type {function(): void}
-     */
-    const closeTransferModal = React.useCallback(() => {
-        setTxnDetails(null);
-        setEnableQRScanning(true);
-    }, []);
-
-    const onLogin = React.useCallback(async () => {
-        let deviceId, password;
-        try {
-            setSubmitting(true);
-            const cred = await Util.Functions.BioAuthentication({
-                accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
-                authenticationPrompt: {title: t('general.biometricLogin')},
-                accessible: Keychain.ACCESSIBLE.ALWAYS,
-                authenticationType: Keychain.AUTHENTICATION_TYPE.BIOMETRICS,
-            });
-
-            if (cred) {
-                deviceId = cred.username;
-                password = cred.password;
+            //close my qr code in case its open
+            setShowQR(false);
+            const result = Util.Functions.GetDataFromQR(code);
+            if (result) {
+                setTxnDetails(result);
             } else {
-                setSubmitting(false);
-                setIsPasscodeVisible(true);
-                return;
+                dispatch(SetToast(t('general.messages.6'), 'warning'));
+                setEnableQRScanning(true);
             }
-        } catch (e) {
-            setSubmitting(false);
-            switch (e.code) {
-                case '-128':
-                    setIsPasscodeVisible(true);
-                    break;
-                case '-25293':
-                    setIsPasscodeVisible(true);
-                    console.log('user entered fingerprint multip times');
-                    break;
-            }
-            //stop processing
-            return;
-        }
-        //user has been authenticated using biometric
-        if (deviceId && password) {
+        }, []);
+
+        /**
+         * Close transfer pop-up that appear when we scan the QR code
+         * @type {function(): void}
+         */
+        const closeTransferModal = React.useCallback(() => {
+            setTxnDetails(null);
+            setEnableQRScanning(true);
+        }, []);
+
+        const onLogin = React.useCallback(async () => {
+            let deviceId, password;
             try {
                 setSubmitting(true);
-                await Util.SharedProcess.LoginProcess({passcode: password, lang: i18n.language});
-                setSubmitting(false);
-                dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
+                const cred = await Util.Functions.BioAuthentication({
+                    accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
+                    authenticationPrompt: {title: t('general.biometricLogin')},
+                    accessible: Keychain.ACCESSIBLE.ALWAYS,
+                    authenticationType: Keychain.AUTHENTICATION_TYPE.BIOMETRICS,
+                });
+
+                if (cred) {
+                    deviceId = cred.username;
+                    password = cred.password;
+                } else {
+                    setSubmitting(false);
+                    setIsPasscodeVisible(true);
+                    return;
+                }
             } catch (e) {
                 setSubmitting(false);
-                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+                switch (e.code) {
+                    case '-128':
+                        setIsPasscodeVisible(true);
+                        break;
+                    case '-25293':
+                        setIsPasscodeVisible(true);
+                        console.log('user entered fingerprint multip times');
+                        break;
+                }
+                //stop processing
+                return;
             }
-        } else {
-            dispatch(SetToast(API.getErrorMessage(''), 'danger'));
-            setSubmitting(false);
-        }
-    }, []);
+            //user has been authenticated using biometric
+            if (deviceId && password) {
+                try {
+                    setSubmitting(true);
+                    await Util.SharedProcess.LoginProcess({passcode: password, lang: i18n.language});
+                    setSubmitting(false);
+                    dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
+                } catch (e) {
+                    setSubmitting(false);
+                    dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+                }
+            } else {
+                dispatch(SetToast(API.getErrorMessage(''), 'danger'));
+                setSubmitting(false);
+            }
+        }, []);
 
 
-    return (
-        <>
-            <Pages_ScanQR style={{flex: 1}} showQRCode={showQRToggle} scannedQRCode={QRCodeScanned}
-                          enableQRScanning={enableQRScanning}>
-                <>
-                    <AppHeader style={{position: 'absolute', top: 0, left: 0, zIndex: 100}}>
-                        <TouchableOpacity style={style.sideNavIconContainer} onPress={onMenuToggle}>
-                            <Icon name={'side-menu'} width={30} height={30} fill={'#fff'}/>
-                        </TouchableOpacity>
-                    </AppHeader>
-                    <ProfilePicture mainContainerStyle={style.profileImgContainer} profileName={userDisplayName}/>
-                    <Button type={'quaternary'} label={t('authentication.login')} disabled={submitting}
-                            loading={submitting} action={onLogin}
-                            style={style.loginButt}/>
-                </>
-            </Pages_ScanQR>
-            <Loader visible={submitting}/>
-            <Modal visible={isPasscodeVisible} animationType={'slide'}>
-                <CustomToast>
-                    <Login_WithCamera_Passcode close={closePasscodeModal}/>
-                </CustomToast>
-            </Modal>
-            {showQR && <QRModal close={showQRToggle}/>}
-            <MoreOptions show={showMoreOptions} close={onMenuToggle}/>
-            {
-                txnDetails !== null &&
-                <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toWallet'}
-                                 amount={txnDetails.dynamic ? parseFloat(txnDetails.transAmount) : null}
-                                 sendTo={txnDetails.to === 'merchant' ? txnDetails.additionalData.TerminalLabel : txnDetails?.templateContent?.SAQRid}
-                                 close={closeTransferModal}/>
-            }
-        </>
-    );
-};
+        return (
+            <>
+                <Pages_ScanQR style={{flex: 1}} showQRCode={showQRToggle} scannedQRCode={QRCodeScanned}
+                              enableQRScanning={enableQRScanning}>
+                    <>
+                        <AppHeader style={{position: 'absolute', top: 0, left: 0, zIndex: 100}}>
+                            <TouchableOpacity style={style.sideNavIconContainer} onPress={onMenuToggle}>
+                                <Icon name={'side-menu'} width={30} height={30} fill={'#fff'}/>
+                            </TouchableOpacity>
+                        </AppHeader>
+                        <ProfilePicture mainContainerStyle={style.profileImgContainer} profileName={userDisplayName}/>
+                        <Button type={'quaternary'} label={t('authentication.login')} disabled={submitting}
+                                loading={submitting} action={onLogin}
+                                style={style.loginButt}/>
+                    </>
+                </Pages_ScanQR>
+                <Loader visible={submitting}/>
+                <Modal visible={isPasscodeVisible} animationType={'slide'}>
+                    <CustomToast>
+                        <Login_WithCamera_Passcode close={closePasscodeModal}/>
+                    </CustomToast>
+                </Modal>
+                {showQR && <QRModal close={showQRToggle}/>}
+                <MoreOptions show={showMoreOptions} close={onMenuToggle}/>
+                {
+                    txnDetails !== null &&
+                    <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toWallet'}
+                                     amount={txnDetails.dynamic ? parseFloat(txnDetails.transAmount) : null}
+                                     sendTo={txnDetails.to === 'merchant' ? txnDetails.additionalData.TerminalLabel : txnDetails?.templateContent?.SAQRid}
+                                     close={closeTransferModal}/>
+                }
+            </>
+        );
+    }
+;

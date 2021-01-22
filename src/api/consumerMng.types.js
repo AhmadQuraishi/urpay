@@ -27,6 +27,7 @@ export type GetConsumerDetailsResType = {
     jobCategory: string,
     kycDate: string,
     mobile: string,
+    poiNumber: string,
     name: { ar: string, en: string },
     firstName: { ar: string, en: string },
     showName: boolean,

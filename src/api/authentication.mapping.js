@@ -282,7 +282,9 @@ class AuthenticationMapping {
 
     executeYakeenConsumerVerificationReq(req: ExecuteYakeenConsumerVerificationReqType) {
         return ({
+            consumerId: req.consumerId,
             dateOfBirth: req.dateOfBirth,
+            idExpiryDate: req.idExpiryDate,
         });
     }
 

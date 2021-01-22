@@ -163,7 +163,8 @@ export type ConfirmARBConsumerVerificationResType = {
 
 export type ExecuteYakeenConsumerVerificationReqType = {
     consumerId: string,
-    dateOfBirth: string
+    dateOfBirth?: string,
+    idExpiryDate?: string,
 }
 
 

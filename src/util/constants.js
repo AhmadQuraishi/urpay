@@ -29,8 +29,12 @@ VwIDAQAB
     COUNTRY_CODE = '+966';
     CURRENCY = 'SAR';
 
-    NATIONAL_ID_TYPE = 'NAT';
-    IQAMA_ID_TYPE = 'IQA';
+
+    POI_TYPES = {
+        NATION_ID: 'NAT',
+        IQAMA: 'IQA',
+
+    };
 
     TOPUP_TYPES = {CREDIT: 'Credit', DEBIT: 'Debit'};
 

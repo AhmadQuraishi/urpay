@@ -102,9 +102,9 @@ class Registration_IDVerification extends React.Component<Props, State> {
                         this.props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
                     }
                     this.props.SetToast(t('authentication.messages.14'), 'success');
-                    try{
+                    try {
                         await Util.SharedProcess.GetConsumerDetails(this.props.UserDetails.consumerId);
-                    }catch (e){
+                    } catch (e) {
                         this.props.SetToast(t('authentication.messages.17'), 'warning');
                     }
                 }
@@ -129,6 +129,11 @@ class Registration_IDVerification extends React.Component<Props, State> {
                         this.props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
                     }
                     this.props.SetToast(t('authentication.messages.14'), 'success');
+                    try {
+                        await Util.SharedProcess.GetConsumerDetails(this.props.UserDetails.consumerId);
+                    } catch (e) {
+                        this.props.SetToast(t('authentication.messages.17'), 'warning');
+                    }
                 }
                 break;
         }
@@ -175,7 +180,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
 
 
 const mapStateToProps = ({LoginStatus, UserDetails}: ReducerTypes) => {
-    return ({LoginStatus,UserDetails});
+    return ({LoginStatus, UserDetails});
 };
 
 const mapActionToProps = (dispatch) => {

@@ -82,7 +82,7 @@ export const TransactionsList = (props: Props) => {
     };
 
 
-    const onLoadMore = React.useCallback(async () => {
+    const onLoadMore = async () => {
         return new Promise(async (resolve) => {
             const {numberOfRecords, pageNumber, recordPerPage} = pageDetails.current;
             if ((pageNumber * recordPerPage) >= numberOfRecords) {
@@ -95,16 +95,16 @@ export const TransactionsList = (props: Props) => {
             }
         });
 
-    }, [pageDetails, data]);
+    };
 
-    const onRefresh = React.useCallback(async () => {
+    const onRefresh = async () => {
         return new Promise(async (resolve) => {
             //get list and start from page 0
             await callAPI(0);
             pageDetails.current = {...pageDetails.current, pageNumber: 0};
             resolve();
         });
-    }, []);
+    }
 
 
     /**

@@ -51,7 +51,7 @@ class FormsValidations {
             }
             return true;
         }).required('Please enter'),
-        cvv: Yup.string().min(3, 'Enter correct cvv').max(3, 'Enter correct cvv').required('Please enter'),
+        cvv: Yup.string().min(3, 'Enter correct cvv').max(4, 'Enter correct cvv').required('Please enter'),
     });
 
     localURPay = Yup.object().shape({

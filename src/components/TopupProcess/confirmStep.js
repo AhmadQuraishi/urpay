@@ -98,7 +98,7 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                         }
                     </View>
                 </TouchableOpacity>
-                <View style={style.row}>
+                <View style={[style.row,{borderBottomWidth:0}]}>
                     <View>
                         <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_1, marginBottom: 5}}>
                             {t('topUp.availableIn')}

@@ -20,7 +20,7 @@ type Props = {
 export const Pages_TransactionalDetails = (props: Props) => {
     const {t} = useTranslation();
     return (
-        <View style={{flex: 1}}>
+        <View style={{flex: 1, backgroundColor:AppStyles.body_bg_color_4}}>
             <AppHeader headerText={props.pageTitle} leftIcon={{icon: 'Back', action: props.onGoBack}}/>
             {
                 !props.topContainerRowsData ?
@@ -39,7 +39,7 @@ export const Pages_TransactionalDetails = (props: Props) => {
                                                     {item?.key1}
                                                 </Text>
                                                 <Text size={4} weight={'bold'} style={{color: AppStyles.base_color_10}}>
-                                                    {item?.value1}
+                                                    {item?.value1 || '---'}
                                                 </Text>
                                             </View>
                                         </View>
@@ -50,7 +50,7 @@ export const Pages_TransactionalDetails = (props: Props) => {
                                                     {item?.key2}
                                                 </Text>
                                                 <Text size={4} weight={'bold'} style={{color: AppStyles.base_color_10}}>
-                                                    {item?.value2}
+                                                    {item?.value2 || '---'}
                                                 </Text>
                                             </View>
                                         </View>
@@ -85,7 +85,7 @@ export const Pages_TransactionalDetails = (props: Props) => {
                                                 </Text>
                                                 <Text size={4} weight={'regular'}
                                                       style={{color: AppStyles.base_color_1}}>
-                                                    {item?.value1}
+                                                    {item?.value1 || '---'}
                                                 </Text>
                                             </View>
                                         </View>
@@ -97,7 +97,7 @@ export const Pages_TransactionalDetails = (props: Props) => {
                                                 </Text>
                                                 <Text size={4} weight={'regular'}
                                                       style={{color: AppStyles.base_color_1}}>
-                                                    {item?.value2}
+                                                    {item?.value2 || '---'}
                                                 </Text>
                                             </View>
                                         </View>

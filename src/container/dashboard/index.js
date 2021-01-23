@@ -26,9 +26,7 @@ export const Dashboard = (props: Props): any => {
     // const dispatch =
 
     React.useEffect(() => {
-        setTimeout(() => {
-
-        }, 2000);
+        dispatch(SetIsTabsShowing(true));
     }, []);
 
     const onRefresh = async () => {
@@ -62,13 +60,11 @@ export const Dashboard = (props: Props): any => {
 
         //check if we reached to the top or to the bottom
         if (scrollPosition <= 0) {
-            dispatch(SetIsTabsShowing(true));
             if (disableTxnModalSlider.current === false) {
                 modalRef.current.open();
             }
             return;
         } else if (reachedToTheEnd) {
-            dispatch(SetIsTabsShowing(false));
             if (disableTxnModalSlider.current === false) {
                 modalRef.current.close();
             }
@@ -77,24 +73,16 @@ export const Dashboard = (props: Props): any => {
         //go up
         if (scrollPosition > currentOffset.current) {
             if (nativeEvent.contentOffset.y > currentOffset.current + 30) {
-                if (reduxState.IsTabsShowing === false) {
-                    if (disableTxnModalSlider.current === false) {
-                        modalRef.current.close();
-                    }
-                } else {
-                    dispatch(SetIsTabsShowing(false));
+                if (disableTxnModalSlider.current === false) {
+                    modalRef.current.close();
                 }
                 currentOffset.current = scrollPosition;
             }
         } else {
             //go down
             if (nativeEvent.contentOffset.y < currentOffset.current - 30) {
-                if (reduxState.IsTabsShowing === true) {
-                    if (disableTxnModalSlider.current === false) {
-                        modalRef.current.open();
-                    }
-                } else {
-                    dispatch(SetIsTabsShowing(true));
+                if (disableTxnModalSlider.current === false) {
+                    modalRef.current.open();
                 }
                 currentOffset.current = scrollPosition;
             }

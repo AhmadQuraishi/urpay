@@ -7,7 +7,7 @@ import {
     I18nManager,
     Alert as ReactAlert,
     PermissionsAndroid,
-    Share as ReactShare,
+    Share as ReactShare, Animated,
 } from 'react-native';
 import moment from 'moment';
 import Keychain from 'react-native-keychain';
@@ -127,7 +127,7 @@ class Functions {
     async EnabledBio(username, password) {
         try {
             await Keychain.setGenericPassword(username, password, {
-                accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
+                accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_CURRENT_SET,
                 accessible: Keychain.ACCESSIBLE.ALWAYS_THIS_DEVICE_ONLY,
             });
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO, 'true');
@@ -260,10 +260,14 @@ class Functions {
 
 
     Alert(header: string, message: string, id: string | number, successButtText: string, failureButtText: string, action: (id: any, isSuccess: boolean) => void) {
-        ReactAlert.alert(header, message, [
-            {text: successButtText, onPress: action.bind(this, id, true)},
-            {text: failureButtText, onPress: action.bind(this, id, false)},
-        ], {cancelable: false});
+        const buttons = [];
+        if (successButtText) {
+            buttons.push({text: successButtText, onPress: action.bind(this, id, true)});
+        }
+        if (failureButtText) {
+            buttons.push({text: failureButtText, onPress: action.bind(this, id, false)});
+        }
+        ReactAlert.alert(header, message, buttons, {cancelable: false});
     };
 
     /**
@@ -1014,17 +1018,18 @@ class Functions {
             actionsList: string[],
         };
 
-        let dateTimeFormat, txnReqType, txnType, receiverSenderLabel, receiverSenderBottomContainerLabel;
+        let dateTimeFormat, txnReqType, txnType, receiverSenderLabel, receiverSenderBottomContainerLabel, isExpense;
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
-                dateTimeFormat = txnData.transactionDateAndTime.format(Util.Constants.DATE_FORMAT);
+                dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
                 receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
                     topContainer: [
                         {key1: 'Type', value1: txnReqType, key2: 'Category', value2: txnType},
@@ -1038,7 +1043,7 @@ class Functions {
                             key1: receiverSenderLabel,
                             value1: txnData.counterpartPartyNameEn,
                             key2: `Amount in ${txnData.amount.currency}`,
-                            value2: txnData.amount.value,
+                            value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
                         },
                     ],
                     bottomContainer: [
@@ -1046,7 +1051,7 @@ class Functions {
                             key1: receiverSenderBottomContainerLabel,
                             value1: txnData.counterpartMobileNumber,
                             key2: '',
-                            value2: '',
+                            value2: ' ',
                         },
                         {
                             key1: `Fees in ${txnData.feeAmount.currency}`,
@@ -1060,34 +1065,56 @@ class Functions {
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
-                finalData = {};
+                dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
+                txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
+                txnType = i18n.t(`transactions.${txnData.transactionType}`);
+                receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
+                finalData = {
+                    topContainer: [
+                        {key1: 'Type', value1: txnReqType, key2: 'Category', value2: txnType},
+                        {
+                            key1: 'Reference Number',
+                            value1: txnData.transactionReferenceId,
+                            key2: 'Date',
+                            value2: dateTimeFormat,
+                        },
+                        {
+                            key1: receiverSenderLabel,
+                            value1: txnData.counterpartPartyNameEn,
+                            key2: `Amount in ${txnData.amount.currency}`,
+                            value2: isExpense ? '- ' : '' + this.MoneyFormat(txnData.amount.value),
+                        },
+                    ],
+                    bottomContainer: [
+                        {
+                            key1: receiverSenderBottomContainerLabel,
+                            value1: txnData.counterpartMobileNumber,
+                            key2: '',
+                            value2: ' ',
+                        },
+                        {
+                            key1: `Fees in ${txnData.feeAmount.currency}`,
+                            value1: this.MoneyFormat(txnData.feeAmount.value),
+                            key2: `Vat in ${txnData.feeAmount.currency}`,
+                            value2: this.MoneyFormat(txnData.vatAmount.value),
+                        },
+                    ],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE],
+                };
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
-                /**
-                 * type: Add Money - Static
-                 Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
-                 Reference: transactionReferenceId
-                 date: transactionDateAndTime
-                 Method: transactionRequestType (this is from FE to translate)
-                 Amount In (Currency -> will be taken from the response): transaction.amount
-                 -------------------------------------------
-                 Card Ending with: cardSuffix
-                 Fee Amount: "feeAmount"
-                 Vat Amount: "vatAmount"
-                 -----------------------
-                 Actions: <No Actions>
-                 */
-
-                dateTimeFormat = txnData.transactionDateAndTime.format(Util.Constants.DATE_FORMAT);
+                dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
                 receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 finalData = {
                     topContainer: [
-                        {key1: 'Type', value1: 'Add Money', key2: 'Category', value2: txnType},
+                        {key1: 'Type', value1: i18n.t('transactions.addMoney'), key2: 'Category', value2: txnType},
                         {
                             key1: 'Reference Number',
                             value1: txnData.transactionReferenceId,
@@ -1096,17 +1123,17 @@ class Functions {
                         },
                         {
                             key1: 'Method',
-                            value1: txnData.counterpartPartyNameEn,
+                            value1: txnReqType,
                             key2: `Amount in ${txnData.amount.currency}`,
-                            value2: txnData.amount.value,
+                            value2: this.MoneyFormat(txnData.amount.value),
                         },
                     ],
                     bottomContainer: [
                         {
-                            key1: receiverSenderBottomContainerLabel,
-                            value1: txnData.counterpartMobileNumber,
+                            key1: i18n.t('transactions.cardEndingWith'),
+                            value1: `*${txnData.cardSuffix}`,
                             key2: '',
-                            value2: '',
+                            value2: ' ',
                         },
                         {
                             key1: `Fees in ${txnData.feeAmount.currency}`,
@@ -1195,6 +1222,15 @@ class Functions {
 
     IsIOS() {
         return (Platform.OS === 'ios');
+    }
+
+    ShakeAnimation = (animationVar)=>{
+        animationVar.setValue(0);
+        Animated.loop(Animated.timing(animationVar, {
+            toValue: 1,
+            duration: 250,
+            useNativeDriver: true,
+        }), {iterations: 2}).start();
     }
 
 }

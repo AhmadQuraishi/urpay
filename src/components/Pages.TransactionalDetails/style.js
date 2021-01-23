@@ -8,7 +8,6 @@ const borderColor = `rgba(${Util.Functions.HexToRgb(AppStyles.base_color_10)},0.
 const borderColor2 = `rgba(${Util.Functions.HexToRgb(AppStyles.base_color_8)},1)`;
 const style = StyleSheet.create({
     topContainer: {
-        backgroundColor: AppStyles.body_bg_color_1,
         padding: AppStyles.page_padding,
         flexDirection: 'row',
         flexWrap: 'wrap',

@@ -19,94 +19,107 @@ type Props = {
 };
 export const Pages_TransactionalDetails = (props: Props) => {
     const {t} = useTranslation();
+
+    if (!props.topContainerRowsData) {
+        return (
+            <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
+                <GradientContainer colors={AppStyles.gradiant_color_1}>
+                    <AppHeader headerText={props.pageTitle} leftIcon={{icon: 'Back', action: props.onGoBack}}
+                               style={{backgroundColor: 'transparent'}}/>
+                </GradientContainer>
+                <ActivityIndicator/>
+            </View>
+        );
+    }
     return (
-        <View style={{flex: 1, backgroundColor:AppStyles.body_bg_color_4}}>
-            <AppHeader headerText={props.pageTitle} leftIcon={{icon: 'Back', action: props.onGoBack}}/>
-            {
-                !props.topContainerRowsData ?
-                    <ActivityIndicator/>
-                    :
-                    <>
-                        <View style={style.topContainer}>
-                            {
-                                props.topContainerRowsData.map((item, index) => (
-                                    <View
-                                        style={[style.rowContainer, props.topContainerRowsData.length === index + 1 ? style.lastRow : null]}>
-                                        <View style={style.columnOne}>
-                                            <View style={[style.itemContainer]}>
-                                                <Text size={3} weight={'regular'}
-                                                      style={{color: AppStyles.base_color_10, marginBottom: 3}}>
-                                                    {item?.key1}
-                                                </Text>
-                                                <Text size={4} weight={'bold'} style={{color: AppStyles.base_color_10}}>
-                                                    {item?.value1 || '---'}
-                                                </Text>
-                                            </View>
-                                        </View>
-                                        <View style={style.columnTwo}>
-                                            <View style={[style.itemContainer]}>
-                                                <Text size={3} weight={'regular'}
-                                                      style={{color: AppStyles.base_color_10, marginBottom: 3}}>
-                                                    {item?.key2}
-                                                </Text>
-                                                <Text size={4} weight={'bold'} style={{color: AppStyles.base_color_10}}>
-                                                    {item?.value2 || '---'}
-                                                </Text>
-                                            </View>
-                                        </View>
+        <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
+            <GradientContainer colors={AppStyles.gradiant_color_1}>
+                <AppHeader headerText={props.pageTitle} leftIcon={{icon: 'Back', action: props.onGoBack}}
+                           style={{backgroundColor: 'transparent'}}/>
+                <View style={style.topContainer}>
+                    {
+                        props.topContainerRowsData.map((item, index) => (
+                            <View
+                                style={[style.rowContainer, props.topContainerRowsData.length === index + 1 ? style.lastRow : null]}>
+                                <View style={style.columnOne}>
+                                    <View style={[style.itemContainer]}>
+                                        <Text size={3} weight={'regular'}
+                                              style={{color: AppStyles.base_color_10, marginBottom: 3}}>
+                                            {item?.key1}
+                                        </Text>
+                                        <Text size={4} weight={'bold'}
+                                              style={{color: AppStyles.base_color_10}}>
+                                            {item?.value1 || '---'}
+                                        </Text>
                                     </View>
-                                ))
-                            }
-                        </View>
-                        <View style={style.actionsContainer}>
-                            {
-                                props.actionsList.map((action, index) => (
-                                    <TouchableOpacity key={index} onPress={action.action} style={style.actionContainer}>
-                                        <Icon name={action.icon} width={20} height={20} fill={AppStyles.base_color_2}/>
-                                        <Text weight={'regular'} size={5}
-                                              style={{
-                                                  color: AppStyles.base_color_2,
-                                                  marginTop: 2,
-                                              }}>{action.label}</Text>
-                                    </TouchableOpacity>
-                                ))
-                            }
-                        </View>
-                        <View style={style.bottomContainer}>
-                            {
-                                props.bottomContainerRowsData.map((item, index) => (
-                                    <View
-                                        style={[style.bottomRowContainer, props.bottomContainerRowsData.length === index + 1 ? style.lastRow : null]}>
-                                        <View style={style.columnOne}>
-                                            <View style={[style.itemContainer]}>
-                                                <Text size={3} weight={'regular'}
-                                                      style={{color: AppStyles.base_color_5, marginBottom: 3}}>
-                                                    {item?.key1}
-                                                </Text>
-                                                <Text size={4} weight={'regular'}
-                                                      style={{color: AppStyles.base_color_1}}>
-                                                    {item?.value1 || '---'}
-                                                </Text>
-                                            </View>
-                                        </View>
-                                        <View style={style.columnTwo}>
-                                            <View style={[style.itemContainer]}>
-                                                <Text size={3} weight={'regular'}
-                                                      style={{color: AppStyles.base_color_5, marginBottom: 3}}>
-                                                    {item?.key2}
-                                                </Text>
-                                                <Text size={4} weight={'regular'}
-                                                      style={{color: AppStyles.base_color_1}}>
-                                                    {item?.value2 || '---'}
-                                                </Text>
-                                            </View>
-                                        </View>
+                                </View>
+                                <View style={style.columnTwo}>
+                                    <View style={[style.itemContainer]}>
+                                        <Text size={3} weight={'regular'}
+                                              style={{color: AppStyles.base_color_10, marginBottom: 3}}>
+                                            {item?.key2}
+                                        </Text>
+                                        <Text size={4} weight={'bold'}
+                                              style={{color: AppStyles.base_color_10}}>
+                                            {item?.value2 || '---'}
+                                        </Text>
                                     </View>
-                                ))
-                            }
+                                </View>
+                            </View>
+                        ))
+                    }
+                </View>
+            </GradientContainer>
+            <View style={style.actionsContainer}>
+                {
+                    props.actionsList.map((action, index) => (
+                        <TouchableOpacity key={index} onPress={action.action}
+                                          style={style.actionContainer}>
+                            <Icon name={action.icon} width={20} height={20}
+                                  fill={AppStyles.base_color_2}/>
+                            <Text weight={'regular'} size={5}
+                                  style={{
+                                      color: AppStyles.base_color_2,
+                                      marginTop: 2,
+                                  }}>{action.label}</Text>
+                        </TouchableOpacity>
+                    ))
+                }
+            </View>
+            <View style={style.bottomContainer}>
+                {
+                    props.bottomContainerRowsData.map((item, index) => (
+                        <View
+                            style={[style.bottomRowContainer, props.bottomContainerRowsData.length === index + 1 ? style.lastRow : null]}>
+                            <View style={style.columnOne}>
+                                <View style={[style.itemContainer]}>
+                                    <Text size={3} weight={'regular'}
+                                          style={{color: AppStyles.base_color_5, marginBottom: 3}}>
+                                        {item?.key1}
+                                    </Text>
+                                    <Text size={4} weight={'regular'}
+                                          style={{color: AppStyles.base_color_1}}>
+                                        {item?.value1 || '---'}
+                                    </Text>
+                                </View>
+                            </View>
+                            <View style={style.columnTwo}>
+                                <View style={[style.itemContainer]}>
+                                    <Text size={3} weight={'regular'}
+                                          style={{color: AppStyles.base_color_5, marginBottom: 3}}>
+                                        {item?.key2}
+                                    </Text>
+                                    <Text size={4} weight={'regular'}
+                                          style={{color: AppStyles.base_color_1}}>
+                                        {item?.value2 || '---'}
+                                    </Text>
+                                </View>
+                            </View>
                         </View>
-                    </>
-            }
+                    ))
+                }
+            </View>
+
         </View>
     );
 };

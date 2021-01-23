@@ -166,7 +166,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     value2: '---',
                 });
                 setUserNotFound(true);
-            }else if(['E200986'].indexOf(e.errorCode) > -1){
+            } else if (['E200986'].indexOf(e.errorCode) > -1) {
                 //handle scan qr code from outside, user not logged in
                 setSendToDetails({
                     value1: props.sendTo,
@@ -382,6 +382,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         return Promise.reject();
     };
 
+
     //submit transaction
     //this api will be called eigth from "confirm" function or directly if the user is not logged in
     const onSubmit = async (password: string) => {
@@ -486,7 +487,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 //in case the user close this modal we are going to call parent close
                 showEnterAmount === true &&
                 <TransferProcess_EnterAmt headerTitle={t('general.newTrans')} onMoneyEntered={onMoneyEntered}
-                                          close={props.close}
+                                          close={props.close} txnType={props.transferType}
                                           showIncludeFeesSwitch={props.transferType === 'toBeneficiary'}/>
             }
             {

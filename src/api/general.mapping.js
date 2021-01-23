@@ -1,0 +1,47 @@
+// @flow
+
+import {Util} from '../util';
+import type {
+    ConfirmAbsherConsumerVerificationReqType,
+    ConsumerOnBoardingReqType,
+    ConsumerOnBoardingResType,
+    ConsumerPreLoginReqType,
+    ConsumerPreLoginResType, ConsumerRegisterDeviceReqType, ConsumerRegisterDeviceResType,
+    ExecuteYakeenConsumerVerificationReqType,
+    ExecuteYakeenConsumerVerificationResType,
+    GenerateOTPReqType,
+    GenerateOTPResType, InitiateAbsherConsumerVerificationReqType,
+    InitiateAbsherConsumerVerificationResType, InitiateARBConsumerVerificationReqType,
+    InitiateARBConsumerVerificationResType,
+    LoginReqType,
+    LoginResType, RefreshSessionResType,
+    ResendOTPReqType,
+    ResendOTPResType,
+    UpdateKYCReqType,
+    ValidateOTPReqType,
+    ValidateOTPResType,
+} from './authentication.types';
+import type {APIResponseHeaderType, APIResponseStructureType, APIResponseType} from '../util/types';
+
+class GeneralMapping {
+    validate: (res: APIResponseStructureType)=>*;
+
+    constructor(validateFun: any) {
+        this.validate = validateFun;
+    }
+
+    getPromotionsListReq(req) {
+
+    }
+
+    getPromotionsListRes(res) {
+        return res.map(elm => ({
+            text_2: elm.bannerText.body[0].en,
+            text_1: elm.bannerText.title[0].en,
+            img: 'http://176.98.33.78/content' + element.cover[0].url,
+        }));
+    }
+
+}
+
+export default GeneralMapping;

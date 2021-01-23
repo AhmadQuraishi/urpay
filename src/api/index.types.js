@@ -9,6 +9,7 @@ import type {APIHeaderType} from '../util/types';
 import type {NotificationInterface} from './notifications.types';
 import type {APIConstantsInterface} from './_constants.types';
 import type {MoneyRequestInterface} from './moneyRequest.types';
+import type {GeneralInterface} from './general.types';
 
 export interface IndexInterface {
     getErrorMessage(error?: string, e?: any): string,
@@ -28,6 +29,7 @@ export interface IndexInterface {
         Transfers: TransfersInterface,
         WalletManage: WalletManageInterface,
         Notifications: NotificationInterface
-        MoneyRequest: MoneyRequestInterface
+        MoneyRequest: MoneyRequestInterface,
+        General: GeneralInterface
     }
 }

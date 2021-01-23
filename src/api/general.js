@@ -1,0 +1,39 @@
+// @flow
+
+import type {APIHeaderType} from '../util/types';
+import type {GetConsumerDetailsReqType} from './consumerMng.types';
+import type {APIConstantsInterface} from './_constants.types';
+import GeneralMapping from './general.mapping';
+import type {GetPromotionsListReqType} from './general.types';
+
+
+class General extends GeneralMapping {
+
+    CallAPI: any;
+    CONSTANTS: APIConstantsInterface;
+
+    constructor(validationFunction: any, callAPI: any, Constants): any {
+        super(validationFunction);
+        this.CallAPI = callAPI;
+        this.CONSTANTS = Constants;
+    }
+
+    async getPromotionsList(req: GetPromotionsListReqType): any {
+        const FUNCTION_URL = `content/banners`;
+
+        const requestData = this.getPromotionsListReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.STRAPI,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getPromotionsListRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+}
+
+export default General;

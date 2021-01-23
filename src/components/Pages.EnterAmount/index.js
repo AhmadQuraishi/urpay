@@ -4,6 +4,7 @@ import {
     TextInput,
     View,
     Platform,
+    Animated,
     KeyboardAvoidingView,
     Keyboard,
     TouchableWithoutFeedback,
@@ -52,10 +53,14 @@ const Pages_EnterAmt = (props: Props) => {
     const [inputFieldVal, setInputFieldVal] = React.useState();
     const [includeFeesFlag, setIncludeFeesFlag] = React.useState(null);
     const [loading, setLoader] = React.useState(false);
+    const [consumedLimit, setConsumedLimit] = React.useState(0);
+    const [txnMaxLimit, setTxnMaxLimit] = React.useState(0);
     const amountToSend = React.useRef(0);
+    const shakeAnimation = React.useRef(new Animated.Value(0)).current;
 
     React.useEffect(() => {
         getConsumedLimit();
+        getTxnLimitMax();
     }, []);
 
     /**
@@ -65,15 +70,19 @@ const Pages_EnterAmt = (props: Props) => {
     const getConsumedLimit = async () => {
         try {
             setLoader(true);
-            const response = await API.API_Calls.ConsumerMng.getWalletConsumedLimit({
-                walletId: reduxState.UserDetails.wallets[0].id,
-                transactionId: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
-            });
+            const tierLimits = reduxState.UserDetails.tierDetails.allowedTransactionRequestTypes;
+            const txnLimitDetails = _.find(tierLimits, {transactionRequestTypeCode: props.txnType});
+            if (txnLimitDetails !== undefined) {
+                const response = await API.API_Calls.ConsumerMng.getWalletConsumedLimit({
+                    walletId: reduxState.UserDetails.wallets[0].id,
+                    transactionId: txnLimitDetails.transactionRequestTypeId,
+                });
 
-            if (response.withError === false) {
-                console.log(response.body);
-            } else {
-                Util.Functions.Logging(response.errorCode, 'error');
+                if (response.withError === false) {
+                    setConsumedLimit(response.body.length ? response.body[0].outgoingMonthlyConsumption : 0);
+                } else {
+                    setConsumedLimit(0);
+                }
             }
             setLoader(false);
         } catch (e) {
@@ -93,9 +102,9 @@ const Pages_EnterAmt = (props: Props) => {
         const tierLimits = reduxState.UserDetails.tierDetails.allowedTransactionRequestTypes;
         const txnLimitDetails = _.find(tierLimits, {transactionRequestTypeCode: props.txnType});
         if (txnLimitDetails === undefined) {
-            return Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance);
+            setTxnMaxLimit(reduxState.UserDetails.availableBalance);
         } else {
-            return Util.Functions.MoneyFormat(txnLimitDetails.maxTransactionAmountLimit || 0);
+            setTxnMaxLimit(txnLimitDetails.maxTransactionAmountLimit || 0);
         }
     };
 
@@ -111,10 +120,16 @@ const Pages_EnterAmt = (props: Props) => {
             setAmount('0.00');
             return;
         }
+
+
         if (props.decimalFormatted === false) {
             amountToSend.current = value;
-            setInputFieldVal(value);
-            setAmount(Util.Functions.MoneyFormat(value));
+            if (calculateLimitProgress(value).reachMax === false) {
+                setInputFieldVal(value);
+                setAmount(Util.Functions.MoneyFormat(value));
+            } else {
+                Util.Functions.ShakeAnimation(shakeAnimation);
+            }
             return;
         }
 
@@ -134,7 +149,7 @@ const Pages_EnterAmt = (props: Props) => {
         }
 
 
-        if (true) {
+        if (calculateLimitProgress().reachMax === false) {
             setInputFieldVal(value);
             setAmount(leftValues + '.' + rightValues);
         }
@@ -154,8 +169,8 @@ const Pages_EnterAmt = (props: Props) => {
         enteredAmt = parseFloat(enteredAmt);
 
         const balance = reduxState.UserDetails.availableBalance;
-        const remaining = parseFloat(balance);
-        const max = Util.Functions.MoneyFormatRemove(getTxnLimitMax());
+        const remaining = parseFloat(consumedLimit);
+        const max = txnMaxLimit;
         const percentage = ((enteredAmt + remaining) / max) * 100;
 
         return ({
@@ -177,6 +192,9 @@ const Pages_EnterAmt = (props: Props) => {
     };
 
     const onSubmit = React.useCallback(() => {
+        if (amount <= 0) {
+            return;
+        }
         textRef.current.blur();
         props.action(amountToSend.current, amount, includeFeesFlag);
     }, [textRef, amount]);
@@ -200,9 +218,16 @@ const Pages_EnterAmt = (props: Props) => {
                     {t('topUp.enterAmt')}
                 </Text>
                 <TouchableWithoutFeedback onPress={() => textRef.current.focus()}>
-                    <View style={{flexDirection: 'row', justifyContent: 'center', marginTop: 10}}>
+                    <Animated.View style={{
+                        flexDirection: 'row', justifyContent: 'center', marginTop: 10, transform: [{
+                            translateX: shakeAnimation.interpolate({
+                                inputRange: [0, 0.33, 0.66, 1],
+                                outputRange: [0, -20, 20, 0],
+                            }),
+                        }],
+                    }}>
                         <Amount amount={amount} currency={'SAR'} amountStyle={{fontSize: Util.Functions.FontSize(15)}}/>
-                    </View>
+                    </Animated.View>
                 </TouchableWithoutFeedback>
             </View>
             {
@@ -216,10 +241,10 @@ const Pages_EnterAmt = (props: Props) => {
                     <View>
                         <View style={style.row}>
                             <Text size={4}>
-                                {t('topUp.remaining')}: {Util.Functions.MoneyFormat(props.remaining)}
+                                {t('topUp.remaining')}: {Util.Functions.MoneyFormat(txnMaxLimit - consumedLimit)}
                             </Text>
                             <Text size={4}>
-                                {t('topUp.max')}: {getTxnLimitMax()}
+                                {t('topUp.max')}: {Util.Functions.MoneyFormat(txnMaxLimit)}
                             </Text>
                         </View>
                         <View style={style.row}>

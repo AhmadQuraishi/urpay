@@ -4,6 +4,7 @@ export const en = {
         id: 'ID',
         cancel: 'Cancel',
         yes: 'Yes',
+        ok: 'Ok',
         enableBiometric: 'Enable Biometrics\n(Face ID / Fingerprint)',
         allowNotifications: 'Allow Push Notifications',
         scanQRCode: 'Scan QR Code',
@@ -222,6 +223,7 @@ export const en = {
         dateOfBirth: 'Date of Birth',
         expiryDate: 'Expiry Date',
         resend: 'Resend',
+        enableBio: 'Enable Biometric',
         messages: {
             1: 'You don\'t have an account?',
             2: 'User is not registered',
@@ -242,6 +244,7 @@ export const en = {
             17: 'Not able to get update consumer information',
             18: 'You have been verified as an AlRajhi Bank customer',
             19: 'Please enter your iqama expiry date',
+            20: 'Biometric is disabled on this device. Please enable the biometric from settings to be able to use this feature',
         },
     },
     beneficiaries: {
@@ -306,5 +309,7 @@ export const en = {
         txnDetails: 'Transaction Details',
         sender: 'Sender',
         receiver: 'Receiver',
+        addMoney: 'Add Money',
+        cardEndingWith: 'Card Ending With',
     },
 };

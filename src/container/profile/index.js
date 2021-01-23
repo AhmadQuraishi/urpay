@@ -115,6 +115,8 @@ const Profile = (props) => {
 
     const setSettingsItem = async (type: string, value) => {
         let newSettings = {...settings};
+        //will be used to reset to the old values in case of failur request
+        const oldValues = {...settings};
         switch (type) {
             case 'allowNotifications':
                 newSettings.allowNotifications = value;
@@ -132,6 +134,7 @@ const Profile = (props) => {
 
         try {
             setLoader(true);
+            setSettings(newSettings);
             const response = await API.API_Calls.ConsumerMng.updateProfileSettings({
                 consumerId: reduxState.UserDetails.consumerId,
                 showProfilePicture: newSettings.showProfilePic,
@@ -143,9 +146,9 @@ const Profile = (props) => {
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 setLoader(false);
+                setSettings(oldValues);
             } else {
                 await Util.SharedProcess.GetConsumerDetails(reduxState.UserDetails.consumerId);
-                setSettings(newSettings);
                 setLoader(false);
             }
         } catch (e) {
@@ -160,7 +163,13 @@ const Profile = (props) => {
             await AsyncStorage.removeItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO);
             setIsBioEnabled(false);
         } else {
-            setShowAuth(true);
+            const isBioEnabled = await Util.Functions.IsDeviceSupportBio();
+            if (isBioEnabled === false) {
+                Util.Functions.Alert(t('authentication.enableBio'), t('authentication.messages.20'), '3', t('general.ok'), null, (x, isOk) => {
+                });
+            } else {
+                setShowAuth(true);
+            }
         }
     };
 
@@ -186,16 +195,16 @@ const Profile = (props) => {
         try {
             console.log(response.uri);
             const formData = new FormData();
-            formData.append('files', {
+            formData.append('files.photo', {
                 uri: Platform.OS === 'ios' ? response.uri.replace('file://', '/private') : response.uri,
                 name: 'profile.png',
                 type: 'image/png',
-            });
+            }, 'Profile');
 
-            formData.append('refId', '600007aab6aa6500177bcb73');
-            formData.append('ref', 'user-photo');
-            formData.append('field', 'picture');
-            const res = await Axios.post('https://pwd-strapi.herokuapp.com/upload', formData, {
+            // formData.append('refId', '600007aab6aa6500177bcb73');
+            // formData.append('ref', 'user-photo');
+            // formData.append('field', 'picture');
+            const res = await Axios.post('https://strapi-second-test.herokuapp.com/user-photos', formData, {
                 headers: {
                     'Content-Type': 'multipart/form-data',
                 },
@@ -209,10 +218,12 @@ const Profile = (props) => {
         }
 
     }, []);
+
     return (
         <View style={{flex: 1}}>
             <GradientContainer colors={AppStyles.gradiant_color_1}>
-                <AppHeader headerText={t('profile.profile')} style={{backgroundColor:'transparent'}} leftIcon={{icon: 'Back', action: goBack}}/>
+                <AppHeader headerText={t('profile.profile')} style={{backgroundColor: 'transparent'}}
+                           leftIcon={{icon: 'Back', action: goBack}}/>
                 <View style={style.header}>
                     <ProfilePicture imgSize={70} showName={false} onClick={selectImg} profileName={null}/>
                     <View style={style.nameRowContainer}>

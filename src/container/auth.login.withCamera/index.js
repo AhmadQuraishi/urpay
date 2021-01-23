@@ -96,14 +96,16 @@ export const Login_WithCamera = (props: Props): * => {
             let deviceId, password;
             try {
                 setSubmitting(true);
+                const isBioEnabled = await Util.Functions.IsDeviceSupportBio();
                 const cred = await Util.Functions.BioAuthentication({
-                    accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_ANY,
+                    accessControl: Keychain.ACCESS_CONTROL.BIOMETRY_CURRENT_SET,
                     authenticationPrompt: {title: t('general.biometricLogin')},
-                    accessible: Keychain.ACCESSIBLE.ALWAYS,
+                    accessible: Keychain.ACCESSIBLE.WHEN_UNLOCKED,
                     authenticationType: Keychain.AUTHENTICATION_TYPE.BIOMETRICS,
                 });
 
-                if (cred) {
+
+                if (cred && isBioEnabled) {
                     deviceId = cred.username;
                     password = cred.password;
                 } else {

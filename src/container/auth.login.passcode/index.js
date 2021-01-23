@@ -32,7 +32,7 @@ export const Login_Passcode = (props: Props) => {
                 var registerDeviceResponse = await API.API_Calls.Authentication.consumerRegisterDevice({
                     passcode: passcode,
                     mobile: reduxState.LoginProcessStatues.mobile,
-                    poiNum: reduxState.LoginProcessStatues.poiNumber
+                    poiNum: reduxState.LoginProcessStatues.poiNumber,
                 });
 
                 if (registerDeviceResponse.withError === true) {
@@ -66,7 +66,12 @@ export const Login_Passcode = (props: Props) => {
                 }));
                 setSubmitting(false);
                 //navigate to
-                props.navigation.navigate('Auth_EnableBio');
+                const isBioSupported = await Util.Functions.IsDeviceSupportBio();
+                if (isBioSupported) {
+                    props.navigation.navigate('Auth_EnableBio');
+                } else {
+                    props.navigation.navigate('Auth_EnableNotification');
+                }
                 resolve();
             } catch (e) {
                 reject();

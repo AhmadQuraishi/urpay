@@ -34,7 +34,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
             },
             secondaryAction: {
                 label: this.props.t('authentication.no'),
-                action: this.notRajhiCustomer.bind(this, 'arb'),
+                action: this.notCustomerOf.bind(this, 'arb'),
             },
             header: {text: this.props.t('authentication.messages.6')},
             subHeader: {text: this.props.t('authentication.messages.7')},
@@ -47,7 +47,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
             },
             secondaryAction: {
                 label: this.props.t('authentication.no'),
-                action: this.notRajhiCustomer.bind(this, 'absher'),
+                action: this.notCustomerOf.bind(this, 'absher'),
             },
             header: {text: this.props.t('authentication.messages.8')},
             subHeader: {text: this.props.t('authentication.messages.9')},
@@ -61,7 +61,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
                 },
                 secondaryAction: {
                     label: this.props.t('authentication.no'),
-                    action: this.notRajhiCustomer.bind(this, 'yakeen'),
+                    action: this.notCustomerOf.bind(this, 'yakeen'),
                 },
                 header: {text: this.props.t('authentication.messages.10')},
                 subHeader: {text: this.props.t('authentication.messages.11')},
@@ -137,8 +137,32 @@ class Registration_IDVerification extends React.Component<Props, State> {
         }
     }
 
-    notRajhiCustomer() {
-        this.setState({activeOptionIndex: 1});
+    notCustomerOf(type) {
+        switch (type) {
+            case'arb':
+                this.setState({activeOptionIndex: 1});
+                break;
+            case 'absher':
+                if (this.props.UserDetails.wallets[0].tier === Util.Constants.TIERS_LIST.B) {
+                    if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
+                        this.props.navigation.goBack();
+                    } else {
+                        this.props.SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN);
+                    }
+                } else {
+                    this.setState({activeOptionIndex: 2});
+                }
+                break;
+            case 'yakeen':
+                if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
+                    this.props.navigation.goBack();
+                } else {
+                    this.setState({activeOptionIndex: 3});
+                }
+                break;
+
+        }
+
     }
 
 
@@ -154,9 +178,9 @@ class Registration_IDVerification extends React.Component<Props, State> {
         const {t} = this.props;
         return (
             <>
-                <Pages_IDVerification changeOptionMode={'any'} close={this.close()}
+                <Pages_IDVerification changeOptionMode={'in-order'} close={this.close()}
                                       pageHeaderText={t('authentication.messages.15')}
-                                      options={this.setupCard}/>
+                                      options={this.setupCard} activeOption={this.state.activeOptionIndex}/>
                 {
                     this.state.verificationType === 'absher' &&
                     <Registration_AbsherVerification close={this.closeVerification.bind(this, 'absher')}/>

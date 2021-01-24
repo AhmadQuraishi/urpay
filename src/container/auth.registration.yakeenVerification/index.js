@@ -79,7 +79,7 @@ class Registration_YakeenVerification extends React.Component<Props, States> {
                 this.props.SetToast(t('authentication.messages.13'), 'success');
                 //stop loader and unmount component
                 this.setState({submitting: false}, () => {
-                    this.props.close();
+                    this.props.close(true);
                 });
             }
 

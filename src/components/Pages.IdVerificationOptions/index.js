@@ -124,11 +124,11 @@ export class Pages_IDVerification extends React.Component<Props, State> {
                                                       type: 'secondary',
                                                       isDisabled: this.state.activeCardIndex !== index
                                                   }}
-                                                  // secondaryAction={{
-                                                  //     label: option.secondaryAction.label,
-                                                  //     action: option.secondaryAction.action,
-                                                  //     isDisabled: this.state.activeCardIndex !== index
-                                                  // }}
+                                                  secondaryAction={{
+                                                      label: option.secondaryAction.label,
+                                                      action: option.secondaryAction.action,
+                                                      isDisabled: this.state.activeCardIndex !== index
+                                                  }}
                                                   bgColor={AppStyles.gradiant_color_1}/>
                             )
                         })

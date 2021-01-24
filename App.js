@@ -56,7 +56,7 @@ class App extends React.Component<{}, StatesTypes> {
             return response;
         }, async (error) => {
             //check if another user logged in using same user name
-            if (['E200986'].indexOf(error.response.data.header.status.code) > -1) {
+            if (['E200986'].indexOf(error?.response?.data?.header?.status?.code) > -1) {
                 RootReducer.dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
                 // await AsyncStorage.clear();
                 // await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SHOW_TOUR, 'false');

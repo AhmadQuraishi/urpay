@@ -21,19 +21,19 @@ type Props = {};
 export const LocalTransfer_OtherBanks = (props: Props) => {
     const Beneficiaries_SendMoney_States: Beneficiaries_SendMoney_Context_Type = React.useContext(Beneficiaries_SendMoney_Context);
     const [showEnterAmt, setShowEnterAmt] = React.useState(false);
-    const [initialValues, setInitialValues] = React.useState({iban: '', fullName: '', relationShip: ''});
-    const userMobileNumber = React.useRef(null);
+    const [initialValues, setInitialValues] = React.useState({iban: '', fullName: ''});
+    const beneficiaryDetails = React.useRef<{ iban: string, fullName: string }>(null);
     const {t} = useTranslation();
     const dispatch = useDispatch();
 
     React.useEffect(() => {
         return (() => {
-            userMobileNumber.current = null;
+            beneficiaryDetails.current = null;
         });
     });
 
     const closeTxn = React.useCallback((isFinished) => {
-        userMobileNumber.current = null;
+        beneficiaryDetails.current = null;
         setShowEnterAmt(false);
         //check if the transaction finished
         if (isFinished) {
@@ -42,23 +42,11 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
         }
     }, []);
 
-    const onSubmit = React.useCallback((values: { mobile: string }) => {
+    const onSubmit = React.useCallback((values: { iban: string, fullName: string, }) => {
         return new Promise(async (resolve, reject) => {
-            userMobileNumber.current = `${Util.Constants.COUNTRY_CODE}${values.mobile}`;
-            try {
-                //check if the user has URPay account
-                const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: userMobileNumber.current});
-                if (response.withError) {
-                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                    reject();
-                    return;
-                } else {
-                    setShowEnterAmt(true);
-                    resolve();
-                }
-            } catch (e) {
-                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-            }
+            resolve();
+            beneficiaryDetails.current = {iban: values.iban, fullName: values.fullName};
+            setShowEnterAmt(true);
         });
     }, []);
 
@@ -69,7 +57,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
     return (
         <>
             <Form enableReinitialize={true} initialValues={initialValues}
-                  validateSchema={Util.FormValidations.localURPay} onSubmit={onSubmit}>
+                  validateSchema={Util.FormValidations.walletToBank} onSubmit={onSubmit}>
                 {
                     ({handleSubmit, isSubmitting}) => (
                         <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
@@ -81,11 +69,11 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                                    keyboardType={'default'}
                                    label={t('beneficiaries.fullName')} style={style.fieldStyle} component={InputField}/>
 
-                            <Field name={'relationShip'} placeholder={t('general.messages.1')} type={'text'}
-                                   keyboardType={'default'}
-                                   label={t('beneficiaries.relationsShip')} style={style.fieldStyle}
-                                   component={SelectInput}
-                                   options={[{label: 'dddd', value: 2}, {label: 'Testing', value: 1}]}/>
+                            {/*<Field name={'relationShip'} placeholder={t('general.messages.1')} type={'text'}*/}
+                            {/*       keyboardType={'default'}*/}
+                            {/*       label={t('beneficiaries.relationsShip')} style={style.fieldStyle}*/}
+                            {/*       component={SelectInput}*/}
+                            {/*       options={[{label: 'dddd', value: 2}, {label: 'Testing', value: 1}]}/>*/}
 
                             <Button label={t('beneficiaries.next')} action={handleSubmit}
                                     loading={isSubmitting} shape={'round'}
@@ -99,9 +87,9 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
             {
                 showEnterAmt &&
                 <Modal visible={showEnterAmt} transparent={true}>
-                    <TransferProcess transferType={'toMobile'}
+                    <TransferProcess transferType={'toBeneficiary'}
                                      amount={null}
-                                     sendTo={userMobileNumber.current}
+                                     sendTo={beneficiaryDetails.current}
                                      close={closeTxn}/>
                 </Modal>
             }

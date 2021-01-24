@@ -21,6 +21,10 @@ export interface TransfersInterface {
     transactionDetails(req: TransactionDetailsReqType): Promise<{ body: TransactionDetailsResType } & APIResponseType>,
 
     moneyGift(req: MoneyGiftReqType): Promise<{ body: MoneyGiftResType } & APIResponseType>,
+
+    walletToBankValidation(req: WalletToBankValidateReqType): Promise<{ body: WalletToBankValidateResType } & APIResponseType>,
+
+    walletToBankExecute(req: WalletToBankExecuteReqType): Promise<{ body: WalletToBankExecuteResType } & APIResponseType>,
 }
 
 export type WalletToWalletValidationReqType = {
@@ -207,33 +211,39 @@ export type TransactionDetailsResType = {
     },
 }
 
-export type WalletToBankReqType = {
-    amount:number,
-    currency:string,
-    sourceWalletNumber:string,
+export type WalletToBankValidateReqType = {
+    amount: number,
+    currency: string,
+    sourceWalletNumber: string,
+    targetAdhocBeneficiaryFullName: string,
+    targetAdhocBeneficiaryIBAN: string,
+    transactionRequestType: string,
 }
 
-export type TransactionDetailsResType = {
-    amount: { value: number, currency: string },
-    billNumber: string,
-    billerId: string,
-    cardSuffix: string,
-    counterpartIBAN: string,
-    counterpartMobileNumber: string,
-    counterpartPartyNameAr: string,
-    counterpartPartyNameEn: string,
-    feeAmount: {
-        value: number,
-        currency: string,
-    },
-    parentTransactionReferenceNumber: string,
-    transactionDateAndTime: string,
-    transactionReferenceId: string,
+export type WalletToBankValidateResType = {
+    feeCategory: string,
+    feeAmt: { value: number, currency: string },
+    percentage?: number,
+    paymentType: string,
+    vatAmt: { value: number, currency: string }
+}[]
+
+export type WalletToBankExecuteReqType = {
+    amount: number,
+    currency: string,
+    sourceWalletNumber: string,
+    targetAdhocBeneficiaryFullName: string,
+    targetAdhocBeneficiaryIBAN: string,
     transactionRequestType: string,
-    transactionType: string,
-    vatAmount: {
-        value: number,
-        currency: string,
-    },
+    targetAdhocBeneficiaryBankCode: string,
+    transactionDescription: string,
+    transactionPurpose: string,
 }
+
+export type WalletToBankExecuteResType = {
+    txnRef: string,
+    bankTxnId: string,
+    transactionStatus: string,
+}
+
 

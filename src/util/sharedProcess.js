@@ -18,7 +18,7 @@ import {SetContactsListAction} from '../redux/redux.actions/setContactsList';
 
 class SharedProcess {
 
-    async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string, walletId: string }): Promise<any> {
+    async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string, walletId: string, profilePic: string }): Promise<any> {
         const requestList = [];
         console.log('data.isL', data, data.isLoggedIn);
         if (data.deviceToken) {
@@ -38,6 +38,10 @@ class SharedProcess {
             requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID, data.consumerId));
         }
 
+        if (data.profilePic) {
+            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.IMG, data.profilePic));
+        }
+
         if (data.walletId) {
             requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.WALLET_ID, data.walletId));
         }
@@ -48,7 +52,6 @@ class SharedProcess {
     }
 
     async LoginProcess(req: { passcode: string, lang: string, otpToken?: string, mobileNum?: string, poiNum?: string }): Promise<{ deviceId: string }> {
-        console.log("here is lagn",req.lang);
         return new Promise(async (resolve, reject) => {
             try {
                 if (req.mobileNum) {
@@ -135,6 +138,7 @@ class SharedProcess {
                         showingNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.name.en : consumerDetails.body.name.ar,
                         showingFirstNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.firstName.en : consumerDetails.body.firstName.ar,
                         showProfilePic: consumerDetails.body.showProfilePic,
+                        poiNumber: consumerDetails.body.poiNumber,
                         allowPromotions: consumerDetails.body.allowPromotions,
                         allowQRCodePaymentBeforeLogin: consumerDetails.body.allowQRCodePaymentBeforeLogin,
                         incomeRange: consumerDetails.body.incomeRange,
@@ -155,6 +159,7 @@ class SharedProcess {
                     }));
                     await this.SaveLoggedInUserInLocalStorage({
                         isLoggedIn: true,
+                        profilePic: consumerDetails.body.profilePic ? consumerDetails.body.profilePic : null,
                         userName: {
                             ar: consumerDetails.body.firstName.ar,
                             en: consumerDetails.body.firstName.en,
@@ -239,6 +244,7 @@ class SharedProcess {
                     RootReducer.dispatch(SetUserDetails({
                         tierDetails: response.body,
                     }));
+                    resolve();
                 }
             } catch (e) {
                 reject(e);
@@ -294,7 +300,37 @@ class SharedProcess {
         }
         //sort by full Name
         const result = _.sortBy(finalContacts, ['fullName']);
-        dispatch(SetContactsListAction(result));
+        RootReducer.dispatch(SetContactsListAction(result));
+    };
+
+    IsARBVerification = async (consumerId: string) => {
+        return new Promise(async (resolve) => {
+            try {
+                const response = await API.API_Calls.Authentication.initiateARBConsumerVerification({
+                    consumerId: consumerId,
+                });
+                // response.body.
+                if (response.withError === true) {
+                    resolve(false);
+                    return;
+                } else {
+                    if (response.body.isVerified === true) {
+                        await Promise.all([
+                            this.GetConsumerDetails(consumerId),
+                            this.GetTierDetails(Util.Constants.TIERS_LIST.C),
+                        ]);
+                        resolve(true);
+                    } else {
+                        resolve(false);
+                    }
+                }
+            } catch (e) {
+                console.log(e);
+                resolve(false);
+            }
+        });
+
+
     };
 }
 

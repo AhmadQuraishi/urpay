@@ -2,15 +2,16 @@
 import * as React from 'react';
 import {View, Modal} from 'react-native';
 import API from '../../api';
-import {Pages_DateSelection} from "../../components/Pages.DateSelection";
-import {useTranslation, withTranslation} from "react-i18next";
-import type {ReducerTypes} from "../../redux/redux.reducers";
-import {useDispatch, useSelector, connect} from "react-redux";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import {useNavigation} from "@react-navigation/core";
-import {LOGIN_STATUS, SetLoginStatus} from "../../redux/redux.actions/setLoginStatus";
-import {Loader} from "../../components/Loader";
-import {bindActionCreators} from "redux";
+import {Pages_DateSelection} from '../../components/Pages.DateSelection';
+import {useTranslation, withTranslation} from 'react-i18next';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {useDispatch, useSelector, connect} from 'react-redux';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {useNavigation} from '@react-navigation/core';
+import {LOGIN_STATUS, SetLoginStatus} from '../../redux/redux.actions/setLoginStatus';
+import {Loader} from '../../components/Loader';
+import {bindActionCreators} from 'redux';
+import {Util} from '../../util';
 
 
 type Props = {
@@ -28,8 +29,8 @@ class Registration_YakeenVerification extends React.Component<Props, States> {
         super(props);
         this.state = {
             submitting: false,
-            isVisible: false
-        }
+            isVisible: false,
+        };
     }
 
     componentDidMount(): * {
@@ -42,33 +43,43 @@ class Registration_YakeenVerification extends React.Component<Props, States> {
 
         //unmount the component from parent
         setTimeout(() => {
-            this.props.close()
+            this.props.close();
         }, 200);
-    }
+    };
 
     onSubmit = async (values) => {
-        const {t} = this.props;
+        const {t,UserDetails} = this.props;
         //close the modal first
-        const dateOfBirth = `${values.year}-${values.month}`;
+        this.setState({isVisible: false});
+        const year = values.date.substring(6);
+        const month = values.date.substring(3, 5);
+        const day = values.date.substring(0, 2);
+        const idType = Util.Functions.GetIDType(UserDetails.poiNumber);
+        const sendData = {
+            consumerId: UserDetails.consumerId,
+        };
+
+        if (idType === Util.Constants.POI_TYPES.NATION_ID) {
+            sendData.idExpiryDate = `${year}-${month}-${day}`;
+        } else {
+            sendData.dateOfBirth = `${year}-${month}-${day}`;
+        }
 
         try {
             this.setState({submitting: true});
-            const response = await API.API_Calls.Authentication.executeYakeenConsumerVerification({
-                consumerId: this.props.UserDetails.consumerId,
-                dateOfBirth: dateOfBirth
-            });
+            const response = await API.API_Calls.Authentication.executeYakeenConsumerVerification(sendData);
 
             if (response.withError === true) {
-                this.props.SetToast(API.getErrorMessage(response.errorCode), 'danger')
+                this.props.SetToast(API.getErrorMessage(response.errorCode), 'danger');
                 //stop loader and unmount component
                 this.setState({submitting: false}, () => {
                     this.props.close();
                 });
             } else {
                 this.props.SetToast(t('authentication.messages.13'), 'success');
-                //stop loader and navigate to dashboard
-                this.setState({submitting: false, isVisible: false}, () => {
-                    this.props.navigation.navigate('Auth_EnableBio');
+                //stop loader and unmount component
+                this.setState({submitting: false}, () => {
+                    this.props.close();
                 });
             }
 
@@ -81,16 +92,26 @@ class Registration_YakeenVerification extends React.Component<Props, States> {
         }
 
 
-    }
+    };
 
     render() {
-        const {t} = this.props;
+        const {t, UserDetails} = this.props;
+        const type = Util.Functions.GetIDType(UserDetails.poiNumber);
+        let headerText = '';
+        let messageText = '';
+        if (type === Util.Constants.POI_TYPES.IQAMA) {
+            headerText = t('authentication.dateOfBirth');
+            messageText = t('authentication.messages.12');
+        } else {
+            headerText = t('authentication.expiryDate');
+            messageText = t('authentication.messages.19');
+        }
         return (
             <>
                 <Modal visible={this.state.isVisible} animationType={'slide'}>
-                    <Pages_DateSelection pageHeader={t('authentication.dateOfBirth')} dateType={'gregorian'}
-                                         message={t('authentication.messages.12')}
-                                         includeDay={false} onClose={this.onClose} onSubmit={this.onSubmit}/>
+                    <Pages_DateSelection pageHeader={headerText}
+                                         message={messageText}
+                                         onClose={this.onClose} onSubmit={this.onSubmit}/>
                 </Modal>
                 <Loader visible={this.state.submitting}/>
             </>
@@ -101,10 +122,10 @@ class Registration_YakeenVerification extends React.Component<Props, States> {
 
 const mapActionToProps = (dispatch) => {
     return bindActionCreators({SetToast, SetLoginStatus}, dispatch);
-}
+};
 
 const mapStateToProps = ({UserDetails}: ReducerTypes) => {
-    return ({UserDetails})
-}
+    return ({UserDetails});
+};
 
-export default connect(mapStateToProps, mapActionToProps)(withTranslation()(Registration_YakeenVerification))
+export default connect(mapStateToProps, mapActionToProps)(withTranslation()(Registration_YakeenVerification));

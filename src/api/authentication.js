@@ -154,7 +154,7 @@ class Authentication extends AuthenticationMapping {
     async executeYakeenConsumerVerification(req: ExecuteYakeenConsumerVerificationReqType): any {
         const FUNCTION_URL = `v1/consumers/id-verification/yakeen`;
 
-        const requestData = this.confirmARBConsumerVerificationReq(req);
+        const requestData = this.executeYakeenConsumerVerificationReq(req);
         const msgRqHdr: APIHeaderType = {};
 
         try {
@@ -162,7 +162,7 @@ class Authentication extends AuthenticationMapping {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.AUTH,
             }, requestData, msgRqHdr);
-            return Promise.resolve(this.confirmARBConsumerVerificationRes(response));
+            return Promise.resolve(this.executeYakeenConsumerVerificationRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

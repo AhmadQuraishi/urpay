@@ -2,7 +2,12 @@
 
 import type {APIResponseType} from './_types';
 import type {ExecuteApplePayResType} from './payments.types';
-import type {GetTerminalDisplayResType, GetTierDetailsReqType, WalletManageResType} from './walletMng.types';
+import type {
+    GetTerminalDisplayReqType,
+    GetTerminalDisplayResType,
+    GetTierDetailsReqType,
+    WalletManageResType,
+} from './walletMng.types';
 
 
 class WalletMngMapping {
@@ -48,8 +53,10 @@ class WalletMngMapping {
 
     }
 
-    getTerminalDisplayReqMapping(req): any {
-        return ({});
+    getTerminalDisplayReqMapping(req: GetTerminalDisplayReqType): any {
+        return ({
+            terminalId:req.terminalId
+        });
     }
 
     getTerminalDisplayResMapping(res: any): { body: GetTerminalDisplayResType } & APIResponseType {

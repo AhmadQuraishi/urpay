@@ -3,6 +3,7 @@ import {Dashboard} from '../container/dashboard';
 import {createStackNavigator} from '@react-navigation/stack';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import {createDrawerNavigator} from '@react-navigation/drawer';
+import i18n from '../i18next/i18n';
 import {DrawerContent} from '../components/Navigation.DrawerNav/drawerContent';
 import TabNavigationContent from '../components/Navigation.TabNav';
 
@@ -57,13 +58,13 @@ const DashboardRoutes = () => {
     );
 };
 
-const HelpAndSupport = ()=>{
+const HelpAndSupport = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'HelpCenter'} component={HelpCenter}/>
         </StackNavigation.Navigator>
     );
-}
+};
 
 const SendMoneyRoutes = () => {
     return (
@@ -100,33 +101,33 @@ const RequestsList = () => {
 };
 
 
-const PrivateRoutes = [
+const PrivateRoutes = () => ([
     {
         name: 'Dashboard',
         component: DashboardRoutes,
         iconName: 'Home',
-        label: 'Home',
+        label: i18n.t('general.home'),
         visible: true,
     },
     {
         name: 'SendMoney',
         component: SendMoneyRoutes,
         iconName: 'Cards',
-        label: 'Cards',
+        label: i18n.t('general.cards'),
         visible: true,
     },
     {
         name: 'RequestMoney',
         component: RequestMoneyRoutes,
         iconName: 'PaymentsArrows',
-        label: 'Payments',
+        label: i18n.t('general.payments'),
         visible: true,
     },
     {
         name: 'TransactionList',
         component: TransactionsListRoutes,
         iconName: 'MarketPlace',
-        label: 'Marketplace',
+        label: i18n.t('general.marketPlace'),
         visible: true,
     },
 
@@ -134,7 +135,7 @@ const PrivateRoutes = [
     //---
     {
         iconName: 'More',
-        label: 'More',
+        label: i18n.t('general.more'),
         component: Navigation_MoreNav,
         name: 'MoreNav',
 
@@ -142,46 +143,46 @@ const PrivateRoutes = [
 
     {
         iconName: 'GovPayment2',
-        label: 'Requests List',
+        label: i18n.t('general.requestList'),
         component: RequestsList,
         name: 'RequestsList',
 
     },
     {
         iconName: 'Cards',
-        label: 'Transactions List',
+        label: i18n.t('general.transactionsList'),
         component: TransactionsListRoutes,
         name: 'Cards',
 
     },
     {
         iconName: 'Accounts',
-        label: 'Accounts',
+        label: i18n.t('general.accounts'),
         component: DashboardRoutes,
         name: 'Accounts',
 
     },
     {
         iconName: 'CardsWithdraw',
-        label: 'Cash Withdrawal',
+        label: i18n.t('general.cashWithdraw'),
         component: DashboardRoutes,
         name: 'CardsWithdraw',
 
     },
-    {
-        iconName: 'Locator',
-        label: 'Locator',
-        component: DashboardRoutes,
-        name: 'Locator',
-    },
+    // {
+    //     iconName: 'Locator',
+    //     label: i18n.t('general.locator'),
+    //     component: DashboardRoutes,
+    //     name: 'Locator',
+    // },
     {
         iconName: 'Help',
-        label: 'Help & Support',
+        label: i18n.t('general.help_support'),
         component: HelpAndSupport,
         name: 'Help',
 
     },
-];
+]);
 
 //===================== RENDER NAVIGATION COMPONENT ========================
 const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
@@ -191,7 +192,7 @@ const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
             <Tabs.Navigator tabBar={props => <TabNavigationContent {...props}/>}>
 
                 {
-                    PrivateRoutes.map((route, index) => {
+                    PrivateRoutes().map((route, index) => {
                         return (
                             <Tabs.Screen key={route.name} name={route.name}
                                          options={{tabBarIcon: route.iconName, tabBarLabel: route.label}}
@@ -205,7 +206,7 @@ const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
         return (
             <Drawer.Navigator drawerContent={props => (<DrawerContent {...props}/>)}>
                 {
-                    PrivateRoutes.map((route, index) => {
+                    PrivateRoutes().map((route, index) => {
                         return (
                             <Drawer.Screen key={route.name} name={route.name} component={route.component}/>
                         );

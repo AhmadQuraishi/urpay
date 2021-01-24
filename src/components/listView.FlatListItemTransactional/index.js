@@ -39,7 +39,7 @@ export const ListView_FlatListItemTransactional = (props: Props) => {
                             bg={props.iconSettings.bg}/>
             <TouchableOpacity style={style.item_name} onPress={props.onPress?.bind(this, props.id)}>
                 <View style={style.rowStyle}>
-                    <Text size={5} numberOfLines={1} weight={'bold'} style={{color: AppStyles.base_color_1}}>
+                    <Text size={5} numberOfLines={1} weight={'bold'} style={{color: AppStyles.base_color_1, flex: 1}}>
                         {props.firstRow?.leftValue}
                     </Text>
                     {

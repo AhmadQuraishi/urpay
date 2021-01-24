@@ -11,6 +11,7 @@ export interface APIConstantsInterface {
         WALLET_NOTIFICATIONS_API: string,
         WALLET_TRANSFERS_API: string,
         WALLET_TOPUP_API: string,
+        STRAPI_API: string,
     };
 
     NOTIFICATIONS_CLEAR_FUNCTIONS: {
@@ -27,6 +28,7 @@ export interface APIConstantsInterface {
         NOTIFICATIONS: string,
         TRANSFERS: string,
         TOP_UP: string,
+        STRAPI: string,
     },
     TRANSACTIONS_SIGNS: {
         DEBIT: string,

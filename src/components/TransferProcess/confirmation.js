@@ -68,10 +68,15 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                       style={[style.rowSubHeaderColor, {marginBottom: 10}]}>
                                     {t('transfer.sendMoneyTo')}
                                 </Text>
-                                <Text size={5} weight={'regular'}
-                                      style={[style.rowHeaderColor, {marginVertical: 5}]}>
-                                    {transferProcessContext.sendToDetails?.value1}
-                                </Text>
+                                {
+                                    transferProcessContext.sendToDetails === null ?
+                                        <ActivityIndicator size={'small'}/>
+                                        :
+                                        <Text size={5} weight={'regular'}
+                                              style={[style.rowHeaderColor, {marginVertical: 5}]}>
+                                            {transferProcessContext.sendToDetails?.value1}
+                                        </Text>
+                                }
                                 {
                                     transferProcessContext.sendToDetails?.value2 !== null &&
                                     <Text size={2} weight={'regular'} style={[style.rowSubHeaderColor]}>
@@ -163,8 +168,10 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                 currencyStyle={style.currency}/>
                                         </View>
                                     </View>
-                                    <ConfirmSlider placeholder={'Testing'} onConfirm={props.onConfirm}
-                                                   isDisabled={props.isConfirmDisabled === true}/>
+                                    <View style={{width:'90%', alignSelf:'center'}}>
+                                        <ConfirmSlider placeholder={'Testing'} onConfirm={props.onConfirm}
+                                                       isDisabled={props.isConfirmDisabled === true}/>
+                                    </View>
                                 </>
                         }
                     </View>

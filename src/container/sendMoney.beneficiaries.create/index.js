@@ -35,10 +35,6 @@ export const Beneficiaries_SendMoney = (props: Props) => {
     }, []);
 
     const changeSelectedLocalTransferType = React.useCallback((itemIndex) => {
-        if (itemIndex === 1) {
-            dispatch(SetComingSoon(true));
-            return;
-        }
         setSelectedLocalTransferType(itemIndex);
     }, []);
 

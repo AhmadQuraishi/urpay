@@ -17,7 +17,7 @@ import {bindActionCreators} from 'redux';
 import {Util} from '../../util';
 import {Loader} from '../Loader';
 import {ActionSheet} from '../ActionSheet';
-import Animated from "react-native-reanimated";
+import Animated from 'react-native-reanimated';
 
 type Props = {
     type: 'sendMoney' | 'requestMoney',
@@ -52,7 +52,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         const isAuthorized = await Util.Functions.CheckContactsPermission(false);
         if (isAuthorized === false) {
             const authorized = await Util.Functions.CheckContactsPermission(true);
-            if(authorized === true){
+            if (authorized === true) {
 
             }
         }
@@ -72,7 +72,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         }
 
         const result = _.filter(this.props.ContactsList, (contact) => {
-            const filterReg = new RegExp(`${value.toLowerCase()}`);
+            const filterReg = new RegExp(`${value.replace(/[^a-zA-Z0-9 ]/g, '').toLowerCase()}`);
             return (filterReg.test(contact.fullName.toLowerCase()) || filterReg.test(contact.mobile));
         });
 
@@ -81,7 +81,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         const checkMobileReg = new RegExp('^05[0-9]{8}$');
         if (checkMobileReg.test(value) === true && result.length === 0) {
             //add country code to mobile number
-            const mobileWidthCode = `${Util.Constants.COUNTRY_CODE}${value.substring(2)}`;
+            const mobileWidthCode = `${Util.Constants.COUNTRY_CODE}${value.substring(1)}`;
             this.searchOnURPay(mobileWidthCode);
             this.setState({filteredContacts: result});
         } else {
@@ -137,7 +137,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         if (item.mobile[0] === '+') {
             mobile = item.mobile;
         } else {
-            mobile = `${Util.Constants.COUNTRY_CODE}${item.mobile.substring(2)}`;
+            mobile = `${Util.Constants.COUNTRY_CODE}${item.mobile.substring(1)}`;
         }
         this.props.onContactSelect(item.id, mobile);
     };

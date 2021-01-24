@@ -162,6 +162,7 @@ class AuthenticationMapping {
     initiateAbsherConsumerVerificationRes(res: APIResponseStructureType): APIResponseType & { body: InitiateAbsherConsumerVerificationResType } {
         const body = res.body;
         const header = res.header;
+        const httpHeader = res.http_header;
 
         const validate = this.validate(header);
 
@@ -177,8 +178,8 @@ class AuthenticationMapping {
             {
                 withError: false,
                 body: {
-                    otpReference: res.otpReference,
-                    otpEcho: res.otpEcho,
+                    otpReference: body.otpReference,
+                    otpEcho: body.otpEcho,
                 },
             }
         );
@@ -218,8 +219,7 @@ class AuthenticationMapping {
             {
                 withError: false,
                 body: {
-                    otpReference: body.otpReference,
-                    otpEcho: body.otpEcho,
+                    isVerified: body.status === '001',
                 },
             }
         );
@@ -283,7 +283,9 @@ class AuthenticationMapping {
 
     executeYakeenConsumerVerificationReq(req: ExecuteYakeenConsumerVerificationReqType) {
         return ({
+            consumerId: req.consumerId,
             dateOfBirth: req.dateOfBirth,
+            idExpiryDate: req.idExpiryDate,
         });
     }
 

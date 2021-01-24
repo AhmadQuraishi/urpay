@@ -44,7 +44,7 @@ export const Login = (props: Props): any => {
 
     const onSubmit: any = async (values: { mobile: string, id: string }, actions) => {
         //get mobile number and concatenate with '05';
-        const mobile = Util.Constants.COUNTRY_CODE + values.mobile;
+        const mobile = Util.Constants.COUNTRY_CODE + values.mobile.substring(1);
 
         //check if the user is registered
         try {
@@ -111,7 +111,7 @@ export const Login = (props: Props): any => {
                     ({handleSubmit, isSubmitting}) => (
                         <FormBody>
                             <Field name={'mobile'} component={InputField} keyboardType={'phone-pad'}
-                                   label={t('general.mobile')} placeholder={'XXXXXXXX'} style={{marginBottom: 20}}/>
+                                   label={t('general.mobile')} placeholder={'05XXXXXX'} style={{marginBottom: 20}}/>
                             <Field name={'id'} component={InputField} keyboardType={'numeric'}
                                    label={t('general.id')} placeholder={t('general.messages.1')}/>
 

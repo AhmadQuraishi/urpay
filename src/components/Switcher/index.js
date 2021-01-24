@@ -1,7 +1,7 @@
 // @flow
 import React, {useEffect} from 'react';
-import {Switch, StyleSheet} from 'react-native'
-import {AppStyles} from "../../App.style";
+import {Switch, StyleSheet} from 'react-native';
+import {AppStyles} from '../../App.style';
 
 
 type Props = {
@@ -15,21 +15,21 @@ type Props = {
 
 
 const Switcher = (props: Props) => {
-    const {style, value} = props
+    const {style, value} = props;
 
 
-    const onChange = React.useCallback((value) => {
+    const onChange = (value) => {
         if (props.form) {
-            props.form.handleChange(props.field.name)(value === true?'true':'false');
+            props.form.handleChange(props.field.name)(value === true ? 'true' : 'false');
         } else {
             props.upperFunction(value);
         }
-    }, []);
+    };
 
 
-    const currentValue = ()=>{
-        return (props.field ? props.field.value === 'true' : props.value)
-    }
+    const currentValue = () => {
+        return (props.field ? props.field.value === 'true' : props.value);
+    };
     return (
         <Switch
             style={[style, styles.switch]}
@@ -38,12 +38,12 @@ const Switcher = (props: Props) => {
             ios_backgroundColor={AppStyles.base_color_7}
             onValueChange={onChange}
             value={currentValue()}
-        />)
-}
+        />);
+};
 Switcher.defaultProps = {
     style: {},
     value: false,
-    upperFunction: (value) => console.log(value)
+    upperFunction: (value) => console.log(value),
 };
 
 
@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     switch: {
         transform: [
             {scale: 1},
-        ]
-    }
-})
+        ],
+    },
+});
 export default Switcher;

@@ -14,14 +14,17 @@ import {createStore} from 'redux';
 import AsyncStorage from '@react-native-community/async-storage';
 import {getDeviceName} from 'react-native-device-info';
 import Reducers from './src/redux/redux.reducers';
-import CustomToast from "./src/components/customToast";
-import MainRoutes from "./src/routes";
-import {initializeLang} from "./src/i18next/i18n";
-import {ActivityIndicator} from "./src/components/ActivityIndicator";
-import {OnStart} from "./src/OnStart";
-import {Util} from "./src/util";
-import {I18nManager} from "react-native"
+import CustomToast from './src/components/customToast';
+import MainRoutes from './src/routes';
+import {initializeLang} from './src/i18next/i18n';
+import {ActivityIndicator} from './src/components/ActivityIndicator';
+import {OnStart} from './src/OnStart';
+import {Util} from './src/util';
+import {I18nManager} from 'react-native';
 import {ComingSoon} from './src/components/ComingSoon';
+import {LOGIN_STATUS, SetLoginStatus} from './src/redux/redux.actions/setLoginStatus';
+import {ClearReducer} from './src/redux/redux.actions/clearRedcuers';
+import API from './src/api';
 
 
 export const RootReducer = createStore(Reducers);
@@ -36,17 +39,37 @@ class App extends React.Component<{}, StatesTypes> {
         this.state = {
             isLoggedIn: null,
             loadedLang: false,
-        }
+        };
 
         axios.interceptors.request.use(request => {
-            console.log('Starting Request', JSON.stringify(request))
-            return request
-        })
+            console.log('Starting Request', JSON.stringify(request));
+            return request;
+        });
 
         axios.interceptors.response.use(response => {
             console.log('Response:', response);
-            return response
-        })
+            return response;
+        });
+
+        // check if the session timed out
+        axios.interceptors.response.use((response) => {
+            return response;
+        }, async (error) => {
+            //check if another user logged in using same user name
+            if (['E200986'].indexOf(error?.response?.data?.header?.status?.code) > -1) {
+                RootReducer.dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+                // await AsyncStorage.clear();
+                // await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SHOW_TOUR, 'false');
+                // await Util.Functions.ResetBio();
+                // RootReducer.dispatch(ClearReducer());
+                // API.clearHeaderData();
+                // RootReducer.dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
+
+                return Promise.reject(error);
+            } else {
+                return Promise.reject(error);
+            }
+        });
 
 
     }
@@ -63,19 +86,19 @@ class App extends React.Component<{}, StatesTypes> {
                     this.setState({loadedLang: true});
 
                 });
-                if(I18nManager.isRTL&&(lang=="en"||lang==null)){
-                    console.log("it is working")
-                    Util.Functions.ChangeLanguage("EN",false)
-                };
+                if (I18nManager.isRTL && (lang == 'en' || lang == null)) {
+                    console.log('it is working');
+                    Util.Functions.ChangeLanguage('EN', false);
+                }
 
-            })
+            });
 
     }
 
 
     render() {
         if (this.state.loadedLang === false) {
-            return <ActivityIndicator/>
+            return <ActivityIndicator/>;
         }
         return (
             <Provider store={RootReducer}>
@@ -86,7 +109,7 @@ class App extends React.Component<{}, StatesTypes> {
                     </OnStart>
                 </CustomToast>
             </Provider>
-        )
+        );
     }
 };
 

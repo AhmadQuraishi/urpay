@@ -13,6 +13,7 @@ import {Loader} from '../../components/Loader';
 import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
 import AsyncStorage from '@react-native-community/async-storage';
 import {Util} from '../../util';
+import {PublicRoutes} from '../../routes/RoutesList';
 
 
 type Props = {
@@ -32,7 +33,7 @@ export const Login_Passcode = (props: Props) => {
                 var registerDeviceResponse = await API.API_Calls.Authentication.consumerRegisterDevice({
                     passcode: passcode,
                     mobile: reduxState.LoginProcessStatues.mobile,
-                    poiNum: reduxState.LoginProcessStatues.poiNumber
+                    poiNum: reduxState.LoginProcessStatues.poiNumber,
                 });
 
                 if (registerDeviceResponse.withError === true) {
@@ -66,7 +67,12 @@ export const Login_Passcode = (props: Props) => {
                 }));
                 setSubmitting(false);
                 //navigate to
-                props.navigation.navigate('Auth_EnableBio');
+                const isBioSupported = await Util.Functions.IsDeviceSupportBio();
+                if (isBioSupported) {
+                    props.navigation.navigate('Auth_EnableBio');
+                } else {
+                    props.navigation.navigate('Auth_EnableNotification');
+                }
                 resolve();
             } catch (e) {
                 reject();
@@ -79,7 +85,7 @@ export const Login_Passcode = (props: Props) => {
 
     const close = () => {
         //if the user clicks on back we will redirect to login page
-        props.navigation.navigate('Login');
+        props.navigation.navigate(PublicRoutes.AUTHENTICATION.REGISTRATION);
     };
 
     return (

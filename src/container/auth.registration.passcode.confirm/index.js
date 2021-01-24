@@ -99,7 +99,7 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                     API.setHeaderData({deviceToken: registerDeviceResponse.body.deviceToken});
 
                     //set device id in login process state to be used in biometric linking
-                    dispatch(SetLoginProcessDataAction({deviceId:registerDeviceResponse.body.deviceToken}));
+                    dispatch(SetLoginProcessDataAction({deviceId: registerDeviceResponse.body.deviceToken}));
                 }
             } catch (e) {
                 setSubmitting(false);
@@ -116,13 +116,28 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                 dispatch(SetLoginProcessDataAction({
                     passcode: passcode,
                 }));
-                setSubmitting(false);
-                //navigate to
-                props.navigation.navigate('Registration_SelectVerificationType');
                 resolve();
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
                 setSubmitting(false);
+                return;
+            }
+
+            /*call ARB verification and check the response if the response is true that mean the user is verified
+            * and we have to redirect to Notification & biometric page directly without asking for
+            *  other type of verification*/
+            const isVerified = await Util.SharedProcess.IsARBVerification(response.body.consumerId);
+            setSubmitting(false);
+            if (isVerified === true) {
+                dispatch(SetToast(t('authentication.messages.18'), 'success'));
+                const isBioSupported = await Util.Functions.IsDeviceSupportBio();
+                if (isBioSupported) {
+                    props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
+                } else {
+                    props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableNotification'}]});
+                }
+            } else {
+                props.navigation.navigate('Registration_SelectVerificationType');
             }
         });
     }, []);

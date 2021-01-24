@@ -15,6 +15,7 @@ import {useTranslation} from 'react-i18next';
 
 type Props = {
     close: ()=>void,
+    txnType: string,
     onMoneyEntered: (amount: string, formattedAmt: string, includeFees?: boolean)=>void,
     showIncludeFeesSwitch: boolean,
     headerTitle: string,
@@ -31,13 +32,30 @@ export const TransferProcess_EnterAmt = (props: Props) => {
         topUpModalRef.current.onClose();
     }, []);
 
+    /*
+    used to get txn type. used in enter amount to get txn consumed limit
+     */
+    const getTxnType = () => {
+        switch (props.transferType) {
+            case 'toMobile':
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY;
+            case 'toMerchant':
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY;
+            case 'toWallet':
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY;
+            default:
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY;
+        }
+    };
+
+
     return (
         <SliderModal ref={topUpModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
-            <Pages_EnterAmt headerTitle={props.headerTitle}
+            <Pages_EnterAmt headerTitle={props.headerTitle} txnType={getTxnType()}
                             message={TransferProcess.notURPayCustomer ? t('transfer.messages.2') : null}
                             showAccountInfo={reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN}
-                            action={props.onMoneyEntered}
+                            action={props.onMoneyEntered} disableButton={TransferProcess.sendToDetails === null}
                             showIncludeFeesToggle={props.showIncludeFeesSwitch}
                             closeAction={closeTopUpModal}/>
         </SliderModal>

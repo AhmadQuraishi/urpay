@@ -34,6 +34,7 @@ const Profile = (props) => {
         allowNotifications: reduxState.UserDetails.allowPromotions,
         allowShowName: reduxState.UserDetails.showName,
         showProfilePic: reduxState.UserDetails.showProfilePic,
+        profilePic: reduxState.UserDetails.profilePic,
         allowQRPaymentBeforeLogin: reduxState.UserDetails.allowQRCodePaymentBeforeLogin,
     });
 
@@ -115,6 +116,8 @@ const Profile = (props) => {
 
     const setSettingsItem = async (type: string, value) => {
         let newSettings = {...settings};
+        //will be used to reset to the old values in case of failur request
+        const oldValues = {...settings};
         switch (type) {
             case 'allowNotifications':
                 newSettings.allowNotifications = value;
@@ -128,24 +131,28 @@ const Profile = (props) => {
             case 'allowQRPaymentBeforeLogin':
                 newSettings.allowQRPaymentBeforeLogin = value;
                 break;
+            case 'profilePic':
+                newSettings.profilePic = value;
         }
 
         try {
             setLoader(true);
+            setSettings(newSettings);
             const response = await API.API_Calls.ConsumerMng.updateProfileSettings({
                 consumerId: reduxState.UserDetails.consumerId,
                 showProfilePicture: newSettings.showProfilePic,
                 showName: newSettings.allowShowName,
                 preferredLanguage: i18n.language.toUpperCase(),
+                profilePicture: newSettings.profilePic,
                 allowPushNotifications: newSettings.allowNotifications,
                 allowQRPaymentBeforeLogin: newSettings.allowQRPaymentBeforeLogin,
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 setLoader(false);
+                setSettings(oldValues);
             } else {
                 await Util.SharedProcess.GetConsumerDetails(reduxState.UserDetails.consumerId);
-                setSettings(newSettings);
                 setLoader(false);
             }
         } catch (e) {
@@ -160,7 +167,13 @@ const Profile = (props) => {
             await AsyncStorage.removeItem(Util.Constants.ASYNC_STORAGE_KEYS.BIO);
             setIsBioEnabled(false);
         } else {
-            setShowAuth(true);
+            const isBioEnabled = await Util.Functions.IsDeviceSupportBio();
+            if (isBioEnabled === false) {
+                Util.Functions.Alert(t('authentication.enableBio'), t('authentication.messages.20'), '3', t('general.ok'), null, (x, isOk) => {
+                });
+            } else {
+                setShowAuth(true);
+            }
         }
     };
 
@@ -182,39 +195,46 @@ const Profile = (props) => {
         }, onImageSelected);
     }, []);
 
-    const onImageSelected = React.useCallback(async (response) => {
+    const onImageSelected = async (response) => {
         try {
-            console.log(response.uri);
+            console.log(response);
+            setLoader(true);
             const formData = new FormData();
             formData.append('files', {
                 uri: Platform.OS === 'ios' ? response.uri.replace('file://', '/private') : response.uri,
                 name: 'profile.png',
                 type: 'image/png',
             });
+            formData.append('userId', reduxState.UserDetails.consumerId);
 
-            formData.append('refId', '600007aab6aa6500177bcb73');
-            formData.append('ref', 'user-photo');
-            formData.append('field', 'picture');
-            const res = await Axios.post('https://pwd-strapi.herokuapp.com/upload', formData, {
-                headers: {
-                    'Content-Type': 'multipart/form-data',
-                },
-            });
-            console.log(res.data[0]?.formats);
-            console.log(res.data?.formats);
+            const uploadResponse = await API.API_Calls.General.updateProfileImg(formData);
+            setSettingsItem('profilePic', `${uploadResponse.hash}${uploadResponse.ext}`);
+            setLoader(false);
             dispatch(SetToast('Upload successfully', 'success'));
         } catch (e) {
+            setLoader(false);
             dispatch(SetToast('Error while Uploading Image', 'danger'));
             console.log(e);
         }
 
-    }, []);
+    };
+
+    const readProfileImg = (img) => {
+        if (img) {
+            return Util.Functions.GetProfileImageURI(img, 'small');
+        } else {
+            return null;
+        }
+    };
+
     return (
         <View style={{flex: 1}}>
             <GradientContainer colors={AppStyles.gradiant_color_1}>
-                <AppHeader headerText={t('profile.profile')} style={{backgroundColor:'transparent'}} leftIcon={{icon: 'Back', action: goBack}}/>
+                <AppHeader headerText={t('profile.profile')} style={{backgroundColor: 'transparent'}}
+                           leftIcon={{icon: 'Back', action: goBack}}/>
                 <View style={style.header}>
-                    <ProfilePicture imgSize={70} showName={false} onClick={selectImg} profileName={null}/>
+                    <ProfilePicture imgSize={70} showName={false} onClick={selectImg} profileName={null}
+                                    img={readProfileImg(settings.profilePic)}/>
                     <View style={style.nameRowContainer}>
                         <View style={{flex: 1}}/>
                         <View style={{flex: 2, alignItems: 'center'}}>

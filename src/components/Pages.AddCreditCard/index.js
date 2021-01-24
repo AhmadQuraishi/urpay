@@ -27,36 +27,32 @@ export const Pages_AddCreditCard = (props: Props) => {
     const dispatch = useDispatch();
     const {t} = useTranslation();
     const [cardDetails, setCardDetails] = React.useState({num: '', name: ''});
-    expiryDateValue = '';
 
     /**
      * format expiry date
      * @type {function(*): (*|string)}
      */
-    const expiryDateFormatter = React.useCallback((value) => {
+    const expiryDateFormatter = React.useCallback((value, prevValue) => {
         //validate date format
         const checkNumber = new RegExp('^[0-9]*\/*[0-9]{0,2}$', 'g');
         const isValidNumber = checkNumber.test(value.trim());
         if (isValidNumber === false) {
-            return this.expiryDateValue;
+            return false;
         }
-        const isRemoving = this.expiryDateValue.length > value.length;
+        const isRemoving = prevValue.length > value.length;
 
         if (value.length === 2 && !isRemoving) {
-            this.expiryDateValue = `${value}/`;
             return `${value}/`;
         } else if (value.length === 2 && isRemoving) {
-            this.expiryDateValue = `${value.substring(0, 1)}`;
             return `${value.substring(0, 1)}`;
         }
-        this.expiryDateValue = value;
         return value;
     }, []);
 
     const onSubmit = (values) => {
         const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
         if (cardType === false) {
-            dispatch(SetToast(t('topUp.messages.5'),'warning',false));
+            dispatch(SetToast(t('topUp.messages.5'), 'warning', false));
             return Promise.resolve();
         } else {
             props.onSubmit(values);
@@ -89,28 +85,28 @@ export const Pages_AddCreditCard = (props: Props) => {
                 {
                     ({handleSubmit, isSubmitting, values}) => {
                         return (
-                            <FormBody handleKeyboard={true}>
+                            <FormBody handleKeyboard={true} >
                                 <Cards_CreditCard cardNum={values.cardNumber || 'XXXXXXXXXXXXXXXX'}
                                                   userName={values.cardHolderName || 'ABCD'}/>
-                                <View style={{flex:1,marginTop: 15, paddingBottom: 100}}>
+                                <View style={{flex: 1, marginTop: 15, paddingBottom: 100}}>
                                     <Field name={'cardHolderName'} component={InputField} label={'Cardholder Name'}
                                            placeholder={'Please Enter'} style={{marginBottom: 10}}/>
                                     <Field name={'cardNumber'} component={InputField} label={'Cardholder Number'}
                                            placeholder={'XXXX XXXX XXXX XXXX'} style={{marginBottom: 10}}
-                                           keyboardType={'numeric'}/>
+                                           keyboardType={'numeric'} maxLength={16}/>
                                     <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
                                         <Field name={'expiry'} component={InputField} label={'Expiry Date'}
-                                               fieldFormatter={expiryDateFormatter}
+                                               fieldFormatter={expiryDateFormatter} maxLength={5}
                                                placeholder={'MM / YY'} keyboardType={'numeric'}
                                                style={{marginBottom: 10, flex: 1.5, marginRight: 5}}/>
                                         <Field name={'cvv'} component={InputField} label={'CVV'}
-                                               keyboardType={'numeric'}
+                                               keyboardType={'numeric'} maxLength={4}
                                                placeholder={'XXX'} style={{marginBottom: 10, flex: 1}}/>
                                     </View>
 
-                                    <Button label={'Submit'} action={handleSubmit}  type={'primary'}
+                                    <Button label={'Submit'} action={handleSubmit} type={'primary'}
                                             style={{marginTop: 30, marginBottom: 30}}/>
-                                    <View style={{flex:1}}/>
+                                    <View style={{flex: 1}}/>
                                 </View>
                             </FormBody>
                         );

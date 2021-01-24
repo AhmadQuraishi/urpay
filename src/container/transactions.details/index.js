@@ -14,16 +14,16 @@ import type {ReducerTypes} from '../../redux/redux.reducers';
 import {Util} from '../../util';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 
-type Props = {
-    topContainerData: { key: string, value: string }[],
-    actionsList: { label: string, icon: string, action: ()=>void }[],
-    bottomContainerData: { key: string, value: string }[]
+type Props = null | {
+    topContainer: { key1: string, value1: string, key2: string, value2: string }[],
+    bottomContainer: { key1: string, value1: string, key2: string, value2: string }[],
+    actionsList: string[],
 };
-export const TransactionDetails = (props: Props) => {
+export const TransactionDetails = (props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const {t} = useTranslation();
     const dispatch = useDispatch();
-    const [data, setData] = React.useState(null);
+    const [data, setData] = React.useState<Props>(null);
 
     React.useEffect(() => {
         const params = props.route.params;
@@ -41,7 +41,7 @@ export const TransactionDetails = (props: Props) => {
             } else {
                 console.log('RESPS: ');
                 const mapping = Util.Functions.GetTransactionDetailsData(response.body);
-                console.log("Mapping:", mapping);
+                console.log('Mapping:', mapping);
                 setData(mapping);
             }
         } catch (e) {
@@ -54,31 +54,29 @@ export const TransactionDetails = (props: Props) => {
     const goBack = React.useCallback(() => {
         props.navigation.goBack();
     }, []);
-    const topContainer = [
-        {key1: 'Type', value1: 'Remittance to account', key2: 'Status', value2: 'Completed'},
-        {key1: 'Type', value1: 'Remittance to account', key2: 'Status', value2: 'Completed'},
-        {key1: 'Type', value1: 'Remittance to account', key2: 'Amount in SAR', value2: '10,000.00'},
-    ];
-    const bottomContainer = [
-        {key1: 'Type', value1: 'Remittance to account', key2: '', value2: ''},
-        {key1: 'Type', value1: 'Remittance to account', key2: 'Status', value2: 'Completed'},
-        {key1: 'Type', value1: 'Remittance to account', key2: 'Amount in SAR', value2: '10,000.00'},
-    ];
 
-    const action = () => {
-
+    const share = () => {
+        Util.Functions.Share('TXN Details');
+    };
+    const actionsList = () => {
+        if (data === null) {
+            return [];
+        }
+        return data.actionsList.map(action => {
+            if (action === Util.Constants.ACTIONS_LIST.SHARE) {
+                return ({
+                    label: t('general.share'),
+                    icon: 'Share',
+                    action: share,
+                });
+            }
+        });
     };
 
-    if(data === null){
-        return <ActivityIndicator/>
-    }
     return (
         <Pages_TransactionalDetails pageTitle={t('transactions.txnDetails')} onGoBack={goBack}
-                                    topContainerRowsData={data.topContainer}
-                                    actionsList={[
-                                        {label: 'Refund', icon: 'Profile', action: action},
-                                        {label: 'Refund', icon: 'Profile', action: action},
-                                    ]}
-                                    bottomContainerRowsData={bottomContainer}/>
+                                    topContainerRowsData={data?.topContainer}
+                                    actionsList={actionsList()}
+                                    bottomContainerRowsData={data?.bottomContainer}/>
     );
 };

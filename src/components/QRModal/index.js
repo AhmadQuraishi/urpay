@@ -71,7 +71,7 @@ export const QRModal = (props: Props) => {
         <SliderModal ref={modalRef} closeOnClickOutside={true} isModal={true} onClose={props.close}
                      heightSizes={[modalHeight]}
                      selectedHeightIndex={1}>
-            <View style={{flex: 1}}>
+            <View style={{height:400}}>
                 <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
                     <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>
                 </TouchableOpacity>

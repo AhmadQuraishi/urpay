@@ -30,12 +30,12 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
             Animated.timing(animationVar, {
                 duration: 300,
                 toValue: 0,
-                useNativeDriver: false,
+                useNativeDriver: true,
             }).start();
         } else {
             Animated.spring(animationVar, {
-                toValue: props.selectedHeightIndex,
-                useNativeDriver: false,
+                toValue: -props.heightSizes[props.selectedHeightIndex - 1],
+                useNativeDriver: true,
             }).start();
         }
     }, [props.selectedHeightIndex]);
@@ -45,11 +45,12 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
         Animated.timing(animationVar, {
             duration: 300,
             toValue: 0,
-            useNativeDriver: false,
+            useNativeDriver: true,
         }).start(() => {
             props.onClose();
         });
     }, []);
+
 
     React.useImperativeHandle(ref, () => ({
         onClose: onClose,
@@ -57,11 +58,12 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
 
     const renderContent = () => (
         <>
+
             <TouchableWithoutFeedback onPress={props.closeOnClickOutside === true ? onClose : undefined}>
                 <Animated.View style={[style.overlay, {
                     opacity: animationVar.interpolate({
-                        inputRange: [0, 1],
-                        outputRange: [0, 0.6],
+                        inputRange: [-props.heightSizes[props.selectedHeightIndex - 1], 0],
+                        outputRange: [0.6, 0],
                         extrapolate: 'clamp',
 
                     }),
@@ -69,11 +71,10 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
             </TouchableWithoutFeedback>
             <Animated.View style={[style.mainContainer, {
                 width: width,
-                height: animationVar.interpolate({
-                    inputRange: [0, ...props.heightSizes.map((h, index) => (index + 1))],
-                    outputRange: [0, ...props.heightSizes.map((h, index) => (h))],
-                }),
+                height: height,
+                top: height,
                 backgroundColor: props.bgColor,
+                transform: [{translateY: animationVar}],
             }]}>
                 {
                     typeof props.title !== 'undefined' ?
@@ -83,7 +84,8 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
                             </Text>
                             {
                                 props.showClose &&
-                                <TouchableOpacity hitSlop={{left:5,right:5,top:5,bottom:5}} onPress={onClose} style={{padding: 10}}>
+                                <TouchableOpacity hitSlop={{left: 5, right: 5, top: 5, bottom: 5}} onPress={onClose}
+                                                  style={{padding: 10}}>
                                     <Icon fill={props.closeIconColor ? props.closeIconColor : AppStyles.base_color_10}
                                           name={'Cancel'} width={15}
                                           height={15}/>

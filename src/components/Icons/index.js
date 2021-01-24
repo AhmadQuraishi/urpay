@@ -326,7 +326,7 @@ function Icon(props: Props): any {
                             loop style={style}/>);
         case 'Animation_Notifications':
             return (
-                <LottieView source={require('../../assets/icons/24841-bell-notification.json')} speed={0.5} autoPlay
+                <LottieView source={require('../../assets/icons/animation_notification.json')} speed={1} autoPlay
                             loop
                             style={style}/>);
         case 'Animation_Payment_Success':

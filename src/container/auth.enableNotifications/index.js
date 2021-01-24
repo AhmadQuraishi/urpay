@@ -22,12 +22,12 @@ export const Auth_EnableNotifications = (props: Props) => {
     }, []);
 
     const enableNotifications = React.useCallback(() => {
-        //dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
+        dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
     }, []);
     return (
         <Pages_StepPage icon={'Animation_Notifications'} withSkip={true} skipText={'Skip'} close={skip}
                         title={t('general.allowNotifications')}
                         description={t('general.messages.4')}
-                        actions={[{label: 'Enable', type: 'primary', style: {}, action: enableNotifications}]}/>
+                        actions={[{label: t('general.enable'), type: 'primary', style: {}, action: enableNotifications}]}/>
     );
 };

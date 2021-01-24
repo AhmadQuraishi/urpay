@@ -38,7 +38,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
         //check if the transaction finished
         if (isFinished) {
             //todo check why the field is not cleared
-            setInitialValues({mobile: ''})
+            props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
         }
     }, []);
 

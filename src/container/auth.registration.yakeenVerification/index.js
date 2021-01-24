@@ -60,9 +60,9 @@ class Registration_YakeenVerification extends React.Component<Props, States> {
         };
 
         if (idType === Util.Constants.POI_TYPES.NATION_ID) {
-            sendData.dateOfBirth = `${year}-${month}-${day}`;
-        } else {
             sendData.idExpiryDate = `${year}-${month}-${day}`;
+        } else {
+            sendData.dateOfBirth = `${year}-${month}-${day}`;
         }
 
         try {
@@ -99,7 +99,7 @@ class Registration_YakeenVerification extends React.Component<Props, States> {
         const type = Util.Functions.GetIDType(UserDetails.poiNumber);
         let headerText = '';
         let messageText = '';
-        if (type === Util.Constants.POI_TYPES.NATION_ID) {
+        if (type === Util.Constants.POI_TYPES.IQAMA) {
             headerText = t('authentication.dateOfBirth');
             messageText = t('authentication.messages.12');
         } else {

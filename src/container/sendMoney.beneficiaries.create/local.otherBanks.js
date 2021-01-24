@@ -3,25 +3,25 @@ import * as React from 'react';
 import {Modal, View} from 'react-native';
 import style from './style';
 import API from '../../api';
-import FormBody from "../../components/FormBody";
-import {Form} from "../../components/Form";
-import {Beneficiaries_SendMoney_Context} from "./index";
-import {Field} from "formik";
-import InputField from "../../components/inputFields/TextInputField";
-import Button from "../../components/Button";
-import {useTranslation} from "react-i18next";
-import {Util} from "../../util";
-import {useDispatch} from "react-redux";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import {TransferProcess} from "../../components/TransferProcess";
-import type {Beneficiaries_SendMoney_Context_Type} from "./index";
-import {SelectInput} from "../../components/inputFields/SelectInput";
+import FormBody from '../../components/FormBody';
+import {Form} from '../../components/Form';
+import {Beneficiaries_SendMoney_Context} from './index';
+import {Field} from 'formik';
+import InputField from '../../components/inputFields/TextInputField';
+import Button from '../../components/Button';
+import {useTranslation} from 'react-i18next';
+import {Util} from '../../util';
+import {useDispatch} from 'react-redux';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {TransferProcess} from '../../components/TransferProcess';
+import type {Beneficiaries_SendMoney_Context_Type} from './index';
+import {SelectInput} from '../../components/inputFields/SelectInput';
 
 type Props = {};
 export const LocalTransfer_OtherBanks = (props: Props) => {
     const Beneficiaries_SendMoney_States: Beneficiaries_SendMoney_Context_Type = React.useContext(Beneficiaries_SendMoney_Context);
     const [showEnterAmt, setShowEnterAmt] = React.useState(false);
-    const [initialValues, setInitialValues] = React.useState({iban: "", fullName: "", relationShip: ""});
+    const [initialValues, setInitialValues] = React.useState({iban: '', fullName: '', relationShip: ''});
     const userMobileNumber = React.useRef(null);
     const {t} = useTranslation();
     const dispatch = useDispatch();
@@ -29,8 +29,8 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
     React.useEffect(() => {
         return (() => {
             userMobileNumber.current = null;
-        })
-    })
+        });
+    });
 
     const closeTxn = React.useCallback((isFinished) => {
         userMobileNumber.current = null;
@@ -38,7 +38,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
         //check if the transaction finished
         if (isFinished) {
             //todo check why the field is not cleared
-            setInitialValues({mobile: ''})
+            setInitialValues({mobile: ''});
         }
     }, []);
 
@@ -50,7 +50,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                 const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: userMobileNumber.current});
                 if (response.withError) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                    reject()
+                    reject();
                     return;
                 } else {
                     setShowEnterAmt(true);
@@ -59,11 +59,11 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
-        })
+        });
     }, []);
 
     if (Beneficiaries_SendMoney_States.selectedTransferType !== 0 || Beneficiaries_SendMoney_States.selectedLocalTransferType !== 1) {
-        return null
+        return null;
     }
 
     return (

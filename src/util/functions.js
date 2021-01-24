@@ -14,6 +14,7 @@ import Keychain from 'react-native-keychain';
 import CryptoJS from 'react-native-crypto-js';
 import {sha256} from 'react-native-sha256';
 import {RSA} from 'react-native-rsa-native';
+import API from '../api';
 import Constants from './constants';
 import i18n from '../i18next/i18n';
 import {Util} from './index';
@@ -1224,14 +1225,18 @@ class Functions {
         return (Platform.OS === 'ios');
     }
 
-    ShakeAnimation = (animationVar)=>{
+    ShakeAnimation = (animationVar) => {
         animationVar.setValue(0);
         Animated.loop(Animated.timing(animationVar, {
             toValue: 1,
             duration: 250,
             useNativeDriver: true,
         }), {iterations: 2}).start();
-    }
+    };
+
+    GetProfileImageURI = (imgName, size: 'small' | 'medium' = 'small') => {
+        return (`${API.CONSTANTS.API_URLS.STRAPI_API}/uploads/${size}_${imgName}?${new Date()}`);
+    };
 
 }
 

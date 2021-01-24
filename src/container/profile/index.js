@@ -34,6 +34,7 @@ const Profile = (props) => {
         allowNotifications: reduxState.UserDetails.allowPromotions,
         allowShowName: reduxState.UserDetails.showName,
         showProfilePic: reduxState.UserDetails.showProfilePic,
+        profilePic: reduxState.UserDetails.profilePic,
         allowQRPaymentBeforeLogin: reduxState.UserDetails.allowQRCodePaymentBeforeLogin,
     });
 
@@ -130,6 +131,8 @@ const Profile = (props) => {
             case 'allowQRPaymentBeforeLogin':
                 newSettings.allowQRPaymentBeforeLogin = value;
                 break;
+            case 'profilePic':
+                newSettings.profilePic = value;
         }
 
         try {
@@ -140,6 +143,7 @@ const Profile = (props) => {
                 showProfilePicture: newSettings.showProfilePic,
                 showName: newSettings.allowShowName,
                 preferredLanguage: i18n.language.toUpperCase(),
+                profilePicture: newSettings.profilePic,
                 allowPushNotifications: newSettings.allowNotifications,
                 allowQRPaymentBeforeLogin: newSettings.allowQRPaymentBeforeLogin,
             });
@@ -191,33 +195,37 @@ const Profile = (props) => {
         }, onImageSelected);
     }, []);
 
-    const onImageSelected = React.useCallback(async (response) => {
+    const onImageSelected = async (response) => {
         try {
-            console.log(response.uri);
+            console.log(response);
+            setLoader(true);
             const formData = new FormData();
-            formData.append('files.photo', {
+            formData.append('files', {
                 uri: Platform.OS === 'ios' ? response.uri.replace('file://', '/private') : response.uri,
                 name: 'profile.png',
                 type: 'image/png',
-            }, 'Profile');
-
-            // formData.append('refId', '600007aab6aa6500177bcb73');
-            // formData.append('ref', 'user-photo');
-            // formData.append('field', 'picture');
-            const res = await Axios.post('https://strapi-second-test.herokuapp.com/user-photos', formData, {
-                headers: {
-                    'Content-Type': 'multipart/form-data',
-                },
             });
-            console.log(res.data[0]?.formats);
-            console.log(res.data?.formats);
+            formData.append('userId', '23234234');
+
+            const uploadResponse = await API.API_Calls.General.updateProfileImg(formData);
+            setSettingsItem('profilePic', `${uploadResponse.hash}${uploadResponse.ext}`);
+            setLoader(false);
             dispatch(SetToast('Upload successfully', 'success'));
         } catch (e) {
+            setLoader(false);
             dispatch(SetToast('Error while Uploading Image', 'danger'));
             console.log(e);
         }
 
-    }, []);
+    };
+
+    const readProfileImg = (img) => {
+        if (img) {
+            return Util.Functions.GetProfileImageURI(img, 'small');
+        } else {
+            return null;
+        }
+    };
 
     return (
         <View style={{flex: 1}}>
@@ -225,7 +233,8 @@ const Profile = (props) => {
                 <AppHeader headerText={t('profile.profile')} style={{backgroundColor: 'transparent'}}
                            leftIcon={{icon: 'Back', action: goBack}}/>
                 <View style={style.header}>
-                    <ProfilePicture imgSize={70} showName={false} onClick={selectImg} profileName={null}/>
+                    <ProfilePicture imgSize={70} showName={false} onClick={selectImg} profileName={null}
+                                    img={readProfileImg(settings.profilePic)}/>
                     <View style={style.nameRowContainer}>
                         <View style={{flex: 1}}/>
                         <View style={{flex: 2, alignItems: 'center'}}>

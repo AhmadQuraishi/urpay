@@ -31,7 +31,7 @@ class GeneralMapping {
     }
 
     getPromotionsListReq(req) {
-
+        return req;
     }
 
     getPromotionsListRes(res) {
@@ -40,6 +40,14 @@ class GeneralMapping {
             text_1: elm.bannerText.title[0].en,
             img: 'http://176.98.33.78/content' + element.cover[0].url,
         }));
+    }
+
+    updateProfileImgReq(req) {
+        return req;
+    }
+
+    updateProfileImgRes(res) {
+        return res;
     }
 
 }

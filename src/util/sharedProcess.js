@@ -18,7 +18,7 @@ import {SetContactsListAction} from '../redux/redux.actions/setContactsList';
 
 class SharedProcess {
 
-    async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string, walletId: string }): Promise<any> {
+    async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string, walletId: string, profilePic: string }): Promise<any> {
         const requestList = [];
         console.log('data.isL', data, data.isLoggedIn);
         if (data.deviceToken) {
@@ -36,6 +36,10 @@ class SharedProcess {
         }
         if (data.consumerId) {
             requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID, data.consumerId));
+        }
+
+        if (data.profilePic) {
+            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.IMG, data.profilePic));
         }
 
         if (data.walletId) {
@@ -155,6 +159,7 @@ class SharedProcess {
                     }));
                     await this.SaveLoggedInUserInLocalStorage({
                         isLoggedIn: true,
+                        profilePic: consumerDetails.body.profilePic ? consumerDetails.body.profilePic : null,
                         userName: {
                             ar: consumerDetails.body.firstName.ar,
                             en: consumerDetails.body.firstName.en,

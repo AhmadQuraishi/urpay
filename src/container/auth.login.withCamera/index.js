@@ -35,23 +35,38 @@ export const Login_WithCamera = (props: Props): * => {
         const [submitting, setSubmitting] = React.useState(false);
         const [userDisplayName, setUserDisplayName] = React.useState(null);
         const [txnDetails, setTxnDetails] = React.useState<null | QRType>(null);
+        const [profileImg, setProfileImg] = React.useState(null);
 
 
         React.useEffect(() => {
-            AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME)
-                .then(name => {
-                    if (name) {
-                        const {en, ar} = JSON.parse(name);
-                        if (i18n.language === 'en') {
-                            setUserDisplayName(en);
-                        } else {
-                            setUserDisplayName(ar);
-                        }
-                    } else {
-                        setUserDisplayName(t('loginWithCamera.helloThere'));
-                    }
-                });
+            getDetailsFromLocalStorage();
         }, []);
+
+        const getDetailsFromLocalStorage = async () => {
+            try {
+                const [name, img] = await Promise.all([
+                    AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME),
+                    AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.IMG),
+                ]);
+
+                if (name) {
+                    const {en, ar} = JSON.parse(name);
+                    if (i18n.language === 'en') {
+                        setUserDisplayName(en);
+                    } else {
+                        setUserDisplayName(ar);
+                    }
+                } else {
+                    setUserDisplayName(t('loginWithCamera.helloThere'));
+                }
+
+                //set Image after getting it from local storage
+                setProfileImg(img);
+            } catch (e) {
+                console.log(e);
+            }
+
+        };
 
         const onMenuToggle = React.useCallback(async () => {
             setShowMoreOptions(!showMoreOptions);
@@ -145,6 +160,15 @@ export const Login_WithCamera = (props: Props): * => {
         }, []);
 
 
+        const getProfileImg = (img) => {
+            console.log('---->', img);
+            if (img) {
+                return Util.Functions.GetProfileImageURI(img, 'small');
+            } else {
+                return null;
+            }
+        };
+
         return (
             <>
                 <Pages_ScanQR style={{flex: 1}} showQRCode={showQRToggle} scannedQRCode={QRCodeScanned}
@@ -155,7 +179,8 @@ export const Login_WithCamera = (props: Props): * => {
                                 <Icon name={'side-menu'} width={30} height={30} fill={'#fff'}/>
                             </TouchableOpacity>
                         </AppHeader>
-                        <ProfilePicture mainContainerStyle={style.profileImgContainer} profileName={userDisplayName}/>
+                        <ProfilePicture mainContainerStyle={style.profileImgContainer} profileName={userDisplayName}
+                                        img={getProfileImg(profileImg)}/>
                         <Button type={'quaternary'} label={t('authentication.login')} disabled={submitting}
                                 loading={submitting} action={onLogin}
                                 style={style.loginButt}/>

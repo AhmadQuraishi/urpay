@@ -87,6 +87,8 @@ export interface FunctionsInterface {
     IsIOS(): boolean;
 
     ShakeAnimation(animationVar: any): void,
+
+    GetProfileImageURI(imgName: string, size: 'small' | 'medium'): string
 }
 
 export type WalletTypes = 'C' | 'M';

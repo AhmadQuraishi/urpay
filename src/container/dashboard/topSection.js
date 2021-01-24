@@ -35,10 +35,18 @@ export const Dashboard_TopSection = (props: Props): * => {
     };
 
     const getProfileName = () => {
-        if(reduxState.UserDetails.consumerName && reduxState?.UserDetails?.consumerName[i18n.language]){
+        if (reduxState.UserDetails.consumerName && reduxState?.UserDetails?.consumerName[i18n.language]) {
             return reduxState?.UserDetails?.consumerName[i18n.language];
-        }else{
+        } else {
             return reduxState?.UserDetails?.consumerFirstName?.en;
+        }
+    };
+
+    const getProfileImg = () => {
+        if (reduxState.UserDetails.profilePic) {
+            return Util.Functions.GetProfileImageURI(reduxState.UserDetails.profilePic, 'small');
+        } else {
+            return null;
         }
     };
 
@@ -91,7 +99,7 @@ export const Dashboard_TopSection = (props: Props): * => {
                     <ProfilePicture profileName={getProfileName()}
                                     onClick={onTopSectionIconClicked.bind(this, 'profile')}
                                     profileNameTextStyle={{fontSize: Util.Functions.FontSize(7)}} imgSize={40}
-                                    profileNamePosition={'right'}/>
+                                    profileNamePosition={'right'} img={getProfileImg()}/>
                 </View>
                 {/*balance section*/}
                 <View style={{marginTop: 10}}>

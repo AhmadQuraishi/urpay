@@ -4,7 +4,7 @@ import type {APIHeaderType} from '../util/types';
 import type {GetConsumerDetailsReqType} from './consumerMng.types';
 import type {APIConstantsInterface} from './_constants.types';
 import GeneralMapping from './general.mapping';
-import type {GetPromotionsListReqType} from './general.types';
+import type {GetPromotionsListReqType, UpdateProfileImgReqType} from './general.types';
 
 
 class General extends GeneralMapping {
@@ -30,6 +30,23 @@ class General extends GeneralMapping {
                 type: this.CONSTANTS.API_URL_TYPES.STRAPI,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.getPromotionsListRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async updateProfileImg(req: UpdateProfileImgReqType): any {
+        const FUNCTION_URL = `user-photos/uplodePhoto`;
+
+        const requestData = this.updateProfileImgReq(req);
+        const msgRqHdr: APIHeaderType = {'Content-Type': 'multipart/form-data'};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.STRAPI,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.updateProfileImgRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

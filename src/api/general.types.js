@@ -3,6 +3,9 @@ import type {APIResponseType, WalletTypes} from '../util/types';
 import {GetConsumerDetailsResType} from './consumerMng.types';
 
 export interface GeneralInterface {
+
+    consumerContactsFilter(req: ConsumerContactsFilterReqType): Promise<{ body: ConsumerContactsFilterResType } & APIResponseType>
+
     getPromotionsList(req: GetPromotionsListReqType): Promise<{ body: GetPromotionsListResType } & APIResponseType>
 
     updateProfileImg(req: UpdateProfileImgReqType): Promise<{ body: UpdateProfileImgResType } & APIResponseType>

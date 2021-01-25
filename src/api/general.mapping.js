@@ -30,13 +30,13 @@ class GeneralMapping {
         this.validate = validateFun;
     }
 
-    ConsumerContactsFilterReq(req: ConsumerContactsFilterReqType) {
+    consumerContactsFilterReq(req: ConsumerContactsFilterReqType) {
         return ({
             mobileContacts: req.mobileContacts,
         });
     }
 
-    ConsumerContactsFilterRes(res: *): { body: ConsumerContactsFilterResType } & APIResponseType {
+    consumerContactsFilterRes(res: *): { body: ConsumerContactsFilterResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
         const validate = this.validate(header);

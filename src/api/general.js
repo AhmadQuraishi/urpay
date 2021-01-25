@@ -21,14 +21,14 @@ class General extends GeneralMapping {
 
     async consumerContactsFilter(req:ConsumerContactsFilterReqType): Promise<> {
         const FUNCTION_URL = `v1/consumers/mobiles/filter`;
-        const requestData = this.ConsumerContactsFilterReq(req);
+        const requestData = this.consumerContactsFilterReq(req);
         const msgRqHdr: * = {}
         try {
             const response = await this.CallAPI('post',{
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.GENERAL,
             },requestData, msgRqHdr);
-            return Promise.resolve(this.ConsumerContactsFilterRes(response));
+            return Promise.resolve(this.consumerContactsFilterRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

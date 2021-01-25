@@ -17,13 +17,22 @@ import {TransferProcess} from '../../components/TransferProcess';
 import type {Beneficiaries_SendMoney_Context_Type} from './index';
 import {SelectInput} from '../../components/inputFields/SelectInput';
 import {useNavigation} from '@react-navigation/core';
+import Switcher from '../../components/inputFields/Switcher';
+import Text from '../../components/Text';
 
 type Props = {};
 export const LocalTransfer_OtherBanks = (props: Props) => {
     const Beneficiaries_SendMoney_States: Beneficiaries_SendMoney_Context_Type = React.useContext(Beneficiaries_SendMoney_Context);
     const navigation = useNavigation();
     const [showEnterAmt, setShowEnterAmt] = React.useState(false);
-    const [initialValues, setInitialValues] = React.useState({iban: '', fullName: ''});
+    const [initialValues, setInitialValues] = React.useState({
+        bankCode: '',
+        iban: '',
+        fullName: '',
+        bankCode: '',
+        nickname: '',
+        isSaved: 'false',
+    });
     const [banksList, setBanksList] = React.useState(null);
     const beneficiaryDetails = React.useRef<{ iban: string, fullName: string }>(null);
     const {t, i18n} = useTranslation();
@@ -67,7 +76,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
         }
     }, []);
 
-    const onSubmit = React.useCallback((values: { iban: string, fullName: string, bankCode: string, bankName?: string }) => {
+    const onSubmit = React.useCallback((values: { iban: string, fullName: string, bankCode: string, bankName?: string, nickname: string, isSaved: stirng }) => {
         return new Promise(async (resolve, reject) => {
             resolve();
             beneficiaryDetails.current = {
@@ -85,33 +94,59 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
 
     return (
         <>
-            <Form enableReinitialize={true} initialValues={initialValues}
+            <Form enableReinitialize={false} initialValues={initialValues}
                   validateSchema={Util.FormValidations.walletToBank} onSubmit={onSubmit}>
                 {
-                    ({handleSubmit, isSubmitting}) => (
+                    ({handleSubmit, isSubmitting, values}) => (
                         <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
                             <Field name={'bankCode'} placeholder={'Please Select'} type={'searchable'}
                                    keyboardType={'numeric'} style={style.fieldStyle} disabled={banksList === null}
-                                   label={'IBAN'} component={SelectInput} options={banksList}/>
+                                   label={t('beneficiaries.bankCode')} component={SelectInput} options={banksList}/>
                             <Field name={'iban'} placeholder={'XXXX XXXX XXXX XXXX'} type={'number'}
                                    keyboardType={'numeric'} style={style.fieldStyle}
-                                   label={'IBAN'} component={InputField}/>
+                                   label={t('beneficiaries.iban')} component={InputField}/>
 
                             <Field name={'fullName'} placeholder={t('beneficiaries.messages.1')} type={'text'}
                                    keyboardType={'default'}
                                    label={t('beneficiaries.fullName')} style={style.fieldStyle} component={InputField}/>
+                            <View style={{flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between'}}>
+                                <Text size={4}>
+                                    Save this recipient
+                                </Text>
+                                <Field name={'isSaved'} placeholder={t('beneficiaries.messages.1')} type={'text'}
+                                       keyboardType={'default'}
+                                       label={'Save this recipient'} style={style.fieldStyle} component={Switcher}/>
+                            </View>
+                            {
+                                values.isSaved === 'true' &&
+                                <Field name={'nickname'} placeholder={t('beneficiaries.nickname')} type={'text'}
+                                       keyboardType={'default'}
+                                       label={t('beneficiaries.nickname')} style={style.fieldStyle}
+                                       component={InputField}/>
+                            }
 
-                            {/*<Field name={'relationShip'} placeholder={t('general.messages.1')} type={'text'}*/}
-                            {/*       keyboardType={'default'}*/}
-                            {/*       label={t('beneficiaries.relationsShip')} style={style.fieldStyle}*/}
-                            {/*       component={SelectInput}*/}
-                            {/*       options={[{label: 'dddd', value: 2}, {label: 'Testing', value: 1}]}/>*/}
+                            {
+                                values.isSaved === 'true' ?
+                                    <>
+                                        <Button label={t('beneficiaries.saveAndSend')} action={handleSubmit}
+                                                loading={isSubmitting} shape={'round'}
+                                                type={'primary'}
+                                                style={{width: '100%', marginTop: 30}}
+                                                disabled={isSubmitting}/>
+                                        <Button label={t('beneficiaries.saveAndexit')} action={handleSubmit}
+                                                loading={isSubmitting} shape={'round'}
+                                                type={'tertiary'}
+                                                style={{width: '100%', marginTop: 10}}
+                                                disabled={isSubmitting}/>
+                                    </>
+                                    :
+                                    <Button label={t('beneficiaries.next')} action={handleSubmit}
+                                            loading={isSubmitting} shape={'round'}
+                                            type={'primary'}
+                                            style={{width: '100%', marginTop: 30}}
+                                            disabled={isSubmitting}/>
+                            }
 
-                            <Button label={t('beneficiaries.next')} action={handleSubmit}
-                                    loading={isSubmitting} shape={'round'}
-                                    type={'primary'}
-                                    style={{width: '100%', marginTop: 50}}
-                                    disabled={isSubmitting}/>
                         </FormBody>
                     )
                 }

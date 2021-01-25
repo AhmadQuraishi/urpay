@@ -59,8 +59,18 @@ class FormsValidations {
     });
 
     walletToBank = Yup.object().shape({
+        bankCode: Yup.string().required('Please select'),
         iban: Yup.string().required('Please enter'),
         fullName: Yup.string().required('Please enter'),
+        fullName: Yup.string().required('Please enter'),
+        nickname: Yup.string().test('match', 'Please enter', function (value) {
+            console.log(this.parent);
+            if(this.parent.isSaved === "true"){
+                return value !== undefined
+            }else{
+                return true
+            }
+        }),
     });
 
     requestMoney = Yup.object().shape({

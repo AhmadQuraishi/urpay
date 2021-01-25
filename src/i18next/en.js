@@ -256,6 +256,11 @@ export const en = {
         pleaseEnter: 'Please Enter',
         relationsShip: 'Relationship',
         fullName: 'Full Name',
+        nickname: 'Nickname',
+        bankCode: 'Bank Code',
+        iban: 'IBAN',
+        saveAndSend: 'Save & Send',
+        saveAndexit: 'Save & Exit',
         messages: {
             1: 'Enter full name',
         },

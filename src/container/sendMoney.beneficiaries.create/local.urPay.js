@@ -15,9 +15,11 @@ import {useDispatch} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {TransferProcess} from '../../components/TransferProcess';
 import type {Beneficiaries_SendMoney_Context_Type} from './index';
+import {useNavigation} from '@react-navigation/core';
 
 type Props = {};
 export const LocalTransfer_URPay = (props: Props) => {
+    const navigation = useNavigation();
     const Beneficiaries_SendMoney_States: Beneficiaries_SendMoney_Context_Type = React.useContext(Beneficiaries_SendMoney_Context);
     const [showEnterAmt, setShowEnterAmt] = React.useState(false);
     const [initialValues, setInitialValues] = React.useState({mobile: ''});
@@ -37,7 +39,7 @@ export const LocalTransfer_URPay = (props: Props) => {
         //check if the transaction finished
         if (isFinished) {
             //todo check why the field is not cleared
-            props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
+            navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
         }
     }, []);
 

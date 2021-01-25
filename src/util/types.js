@@ -85,6 +85,12 @@ export interface FunctionsInterface {
     RenderCardTypeIcon(cardNum: string, size: number, fill?: string): React.Node;
 
     IsIOS(): boolean;
+
+    ShakeAnimation(animationVar: any): void,
+
+    GetProfileImageURI(imgName: string, size: 'small' | 'medium'): string
+
+    GetNameBgColor(name: string): string,
 }
 
 export type WalletTypes = 'C' | 'M';

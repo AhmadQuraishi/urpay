@@ -26,11 +26,12 @@ const MicroSite = (props: MicroSiteProps) => {
             return true
         }
     };
+
     return (
         <Modal visible={true} statusBarTranslucent={true}>
             <View style={{flex: 1}}>
                 <AppHeader headerText={''} leftIcon={{icon: 'Back', action: props.close.bind(this, true)}}/>
-                <WebView source={{uri: props.url}} onShouldStartLoadWithRequest={getParams}
+                <WebView source={{uri: props.url}} onNavigationStateChange={getParams}
                          scrollEnabled={true} useWebKit={true}/>
             </View>
         </Modal>

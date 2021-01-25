@@ -149,10 +149,10 @@ class Transfers extends TransfersMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('get', {
+            const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
-            }, {}, msgRqHdr, requestData);
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.moneyGiftRes(response));
         } catch (e) {
             return Promise.reject(e);

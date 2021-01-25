@@ -19,7 +19,16 @@ export const PrivateRoutes = {
         TRANSACTIONS_LIST: 'TransactionsList',
         TRANSACTION_DETAILS: 'TransactionsDetails',
         CAMERA_SCAN: 'CameraScan',
-
     },
 };
-export const PublicRoutes = {};
+export const PublicRoutes = {
+    AUTHENTICATION:{
+        LOGIN:'Login',
+        LOGIN_OTP:'Login_OTP',
+        LOGIN_PASSCODE:'Login_Passcode',
+        REGISTRATION:'Registration',
+        REGISTRATION_OTP:'Registration_OTP',
+        REGISTRATION_PASSCODE:'Registration_Passcode',
+        REGISTRATION_PASSCODE_CONFIRM:'Registration_ConfirmPasscode',
+    }
+};

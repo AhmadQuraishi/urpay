@@ -38,6 +38,7 @@ const style = StyleSheet.create({
     },
     mainContainer:{
         paddingLeft: 25,
+        paddingBottom:100
     },
     headers: {
         color: AppStyles.base_color_6,

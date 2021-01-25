@@ -47,7 +47,7 @@ export const Pages_ScanQR = (props: Props) => {
                     <Icon name={'MyQR'} width={30} height={30} fill={'#fff'} style={style.showQRCodeIcon}/>
                     <View style={{alignItems: 'center'}}>
                         <Icon name={'ArrowUp'} width={15} height={15} fill={'#fff'}/>
-                        <Text size={3} weight={'light'} style={style.showQRCodeLabel}>Show My QR Code</Text>
+                        <Text size={3} weight={'light'} style={style.showQRCodeLabel}>{t('general.showMyQrCode')}</Text>
                     </View>
                 </View>
             </TouchableOpacity>

@@ -20,14 +20,16 @@ export const Dashboard = (props: Props): any => {
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
     const [refreshing, setRefreshing] = React.useState(false);
+    const disableTxnModalSlider = React.useRef(false);
     //used to show and hide txn list
     const modalRef = React.useRef();
     // const dispatch =
 
     React.useEffect(() => {
-        setTimeout(() => {
-
-        }, 2000);
+        const unsubscribe = props.navigation.addListener('focus', () => {
+            dispatch(SetIsTabsShowing(true));
+        });
+        return unsubscribe;
     }, []);
 
     const onRefresh = async () => {
@@ -41,40 +43,49 @@ export const Dashboard = (props: Props): any => {
         }
     };
 
+    /**
+     * used to check if the transaction list is empty, if yes then we are not going to show it in
+     * scroll
+     * @param isEmpty
+     */
+    const transactionsListStatus = (isEmpty: booelan) => {
+        console.log('---->', isEmpty);
+        if (isEmpty === false) {
+            disableTxnModalSlider.current = true;
+        }
+    };
+
     const handleScroll = ({nativeEvent}) => {
         const {layoutMeasurement, contentOffset, contentSize} = nativeEvent;
         const scrollPosition = contentOffset.y;
         const reachedToTheEnd = layoutMeasurement.height + contentOffset.y >=
             contentSize.height - 0;
 
-
         //check if we reached to the top or to the bottom
         if (scrollPosition <= 0) {
-            dispatch(SetIsTabsShowing(true));
-            modalRef.current.open();
+            if (disableTxnModalSlider.current === false) {
+                modalRef.current.open();
+            }
             return;
         } else if (reachedToTheEnd) {
-            dispatch(SetIsTabsShowing(false));
-            modalRef.current.close();
+            if (disableTxnModalSlider.current === false) {
+                modalRef.current.close();
+            }
             return;
         }
         //go up
         if (scrollPosition > currentOffset.current) {
             if (nativeEvent.contentOffset.y > currentOffset.current + 30) {
-                if (reduxState.IsTabsShowing === false) {
+                if (disableTxnModalSlider.current === false) {
                     modalRef.current.close();
-                } else {
-                    dispatch(SetIsTabsShowing(false));
                 }
                 currentOffset.current = scrollPosition;
             }
         } else {
             //go down
             if (nativeEvent.contentOffset.y < currentOffset.current - 30) {
-                if (reduxState.IsTabsShowing === true) {
+                if (disableTxnModalSlider.current === false) {
                     modalRef.current.open();
-                } else {
-                    dispatch(SetIsTabsShowing(true));
                 }
                 currentOffset.current = scrollPosition;
             }
@@ -86,7 +97,9 @@ export const Dashboard = (props: Props): any => {
             <ScrollView horizontal={false} pagingEnabled={false} bounces={true} scrollEventThrottle={16}
                         onScroll={handleScroll}
                         refreshControl={<RefreshControl style={{backgroundColor: AppStyles.body_bg_color_1}}
-                                                        tintColor={'#fff'} colors={['#fff']} refreshing={refreshing}
+                                                        tintColor={Util.Functions.IsIOS() ? '#fff' : AppStyles.primary_color_2}
+                                                        colors={[Util.Functions.IsIOS() ? '#fff' : AppStyles.primary_color_2]}
+                                                        refreshing={refreshing}
                                                         onRefresh={onRefresh}/>}
                         showsVerticalScrollIndicator={false}
                         contentContainerStyle={{
@@ -102,7 +115,7 @@ export const Dashboard = (props: Props): any => {
                 <Dashboard_MarketPlace/>
                 {/*<Dashboard_Promotions/>*/}
             </ScrollView>
-            <Dashboard_TransactionsList modalRef={modalRef}/>
+            <Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>
         </>
     );
 };

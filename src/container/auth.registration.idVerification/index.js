@@ -34,7 +34,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
             },
             secondaryAction: {
                 label: this.props.t('authentication.no'),
-                action: this.notRajhiCustomer.bind(this, 'arb'),
+                action: this.notCustomerOf.bind(this, 'arb'),
             },
             header: {text: this.props.t('authentication.messages.6')},
             subHeader: {text: this.props.t('authentication.messages.7')},
@@ -47,25 +47,27 @@ class Registration_IDVerification extends React.Component<Props, State> {
             },
             secondaryAction: {
                 label: this.props.t('authentication.no'),
-                action: this.notRajhiCustomer.bind(this, 'absher'),
+                action: this.notCustomerOf.bind(this, 'absher'),
             },
             header: {text: this.props.t('authentication.messages.8')},
             subHeader: {text: this.props.t('authentication.messages.9')},
             subTitle: {text: `${this.props.t('authentication.option')} 2`},
         },
-        {
-            primaryAction: {
-                label: this.props.t('authentication.verifyNow'),
-                action: this.verify.bind(this, 'yakeen'),
+        ...this.props.UserDetails.wallets[0].tier === Util.Constants.TIERS_LIST.B ? [] : [
+            {
+                primaryAction: {
+                    label: this.props.t('authentication.verifyNow'),
+                    action: this.verify.bind(this, 'yakeen'),
+                },
+                secondaryAction: {
+                    label: this.props.t('authentication.no'),
+                    action: this.notCustomerOf.bind(this, 'yakeen'),
+                },
+                header: {text: this.props.t('authentication.messages.10')},
+                subHeader: {text: this.props.t('authentication.messages.11')},
+                subTitle: {text: `${this.props.t('authentication.option')} 3`},
             },
-            secondaryAction: {
-                label: this.props.t('authentication.no'),
-                action: this.notRajhiCustomer.bind(this, 'yakeen'),
-            },
-            header: {text: this.props.t('authentication.messages.10')},
-            subHeader: {text: this.props.t('authentication.messages.11')},
-            subTitle: {text: `${this.props.t('authentication.option')} 3`},
-        },
+        ],
     ];
 
     constructor(props) {
@@ -92,50 +94,75 @@ class Registration_IDVerification extends React.Component<Props, State> {
 
     async closeVerification(type: 'arb' | 'absher' | 'yakeen', navigate: boolean) {
         const {t} = this.props;
+        let isVerified = false;
         switch (type) {
             case 'arb':
                 this.setState({verificationType: null});
                 if (navigate === true) {
-                    if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
-                        this.props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
-                    } else {
-                        this.props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
-                    }
-                    this.props.SetToast(t('authentication.messages.14'), 'success');
-                    try{
-                        await Util.SharedProcess.GetConsumerDetails(this.props.UserDetails.consumerId);
-                    }catch (e){
-                        this.props.SetToast(t('authentication.messages.17'), 'warning');
-                    }
+                    isVerified = true;
                 }
                 break;
             case 'absher':
                 this.setState({verificationType: null});
                 if (navigate === true) {
-                    if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
-                        this.props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
-                    } else {
-                        this.props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
-                    }
-                    this.props.SetToast(t('authentication.messages.14'), 'success');
+                    isVerified = true;
                 }
                 break;
             case 'yakeen':
                 this.setState({verificationType: null});
                 if (navigate === true) {
-                    if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
-                        this.props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
-                    } else {
-                        this.props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
-                    }
-                    this.props.SetToast(t('authentication.messages.14'), 'success');
+                    isVerified = true;
                 }
                 break;
         }
+
+        if (isVerified === true) {
+            try {
+                await Util.SharedProcess.GetConsumerDetails(this.props.UserDetails.consumerId);
+            } catch (e) {
+                this.props.SetToast(t('authentication.messages.17'), 'warning');
+            }
+
+            if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
+                this.props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
+            } else {
+                const isBioSupported = await Util.Functions.IsDeviceSupportBio();
+                if (isBioSupported) {
+                    this.props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
+                } else {
+                    this.props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableNotification'}]});
+                }
+            }
+            this.props.SetToast(t('authentication.messages.14'), 'success');
+        }
     }
 
-    notRajhiCustomer() {
-        this.setState({activeOptionIndex: 1});
+    notCustomerOf(type) {
+        switch (type) {
+            case'arb':
+                this.setState({activeOptionIndex: 1});
+                break;
+            case 'absher':
+                if (this.props.UserDetails.wallets[0].tier === Util.Constants.TIERS_LIST.B) {
+                    if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
+                        this.props.navigation.goBack();
+                    } else {
+                        this.props.SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN);
+                    }
+                } else {
+                    this.setState({activeOptionIndex: 2});
+                }
+                break;
+            case 'yakeen':
+                if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
+                    this.props.navigation.goBack();
+                } else {
+                    this.setState({activeOptionIndex: 3});
+                }
+                break;
+
+        }
+
     }
 
 
@@ -151,9 +178,9 @@ class Registration_IDVerification extends React.Component<Props, State> {
         const {t} = this.props;
         return (
             <>
-                <Pages_IDVerification changeOptionMode={'any'} close={this.close()}
+                <Pages_IDVerification changeOptionMode={'in-order'} close={this.close()}
                                       pageHeaderText={t('authentication.messages.15')}
-                                      options={this.setupCard}/>
+                                      options={this.setupCard} activeOption={this.state.activeOptionIndex}/>
                 {
                     this.state.verificationType === 'absher' &&
                     <Registration_AbsherVerification close={this.closeVerification.bind(this, 'absher')}/>
@@ -175,7 +202,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
 
 
 const mapStateToProps = ({LoginStatus, UserDetails}: ReducerTypes) => {
-    return ({LoginStatus,UserDetails});
+    return ({LoginStatus, UserDetails});
 };
 
 const mapActionToProps = (dispatch) => {

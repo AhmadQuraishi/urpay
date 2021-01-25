@@ -4,11 +4,12 @@ import type {APIHeaderType} from '../util/types';
 import type {APIConstantsInterface} from './_constants.types';
 import type {getMostViewedReqType} from './helpCenter.types'
 import GeneralMapping from './general.mapping';
-import type {ConsumerContactsFilterReqType} from './general.types';
+import type {ConsumerContactsFilterReqType,UpdateProfileImgReqType} from './general.types';
 
 
 class General extends GeneralMapping {
 
+    CallAPI: any;
     CONSTANTS: APIConstantsInterface;
 
     constructor(validationFunction: any, callAPI: any, Constants): any {
@@ -33,7 +34,39 @@ class General extends GeneralMapping {
         }
     }
 
+    async getPromotionsList(req: GetPromotionsListReqType): any {
+        const FUNCTION_URL = `content/banners`;
 
+        const requestData = this.getPromotionsListReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.STRAPI,
+            }, {}, msgRqHdr, requestData, {headers: msgRqHdr});
+            return Promise.resolve(this.getPromotionsListRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async updateProfileImg(req: UpdateProfileImgReqType): any {
+        const FUNCTION_URL = `user-photos/uplodePhoto`;
+
+        const requestData = this.updateProfileImgReq(req);
+        const msgRqHdr: APIHeaderType = {'Content-Type': 'multipart/form-data'};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.STRAPI,
+            }, requestData, msgRqHdr,{}, {headers: msgRqHdr});
+            return Promise.resolve(this.updateProfileImgRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
 
 }
 export default General

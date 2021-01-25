@@ -14,13 +14,16 @@ import {useNavigation} from '@react-navigation/core';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {EmptyView} from '../../components/ListView/emptyView';
+import {useTranslation} from 'react-i18next';
 
 
 type Props = {
     modalRef?: any,
+    txnListStatus: (empty: boolean)=>void,//used to let parent know if we have transactions
 };
 export const Dashboard_TransactionsList = (props: Props): * => {
     const dispatch = useDispatch();
+    const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
     const modalRef = React.useRef();
     const navigation = useNavigation();
@@ -48,6 +51,7 @@ export const Dashboard_TransactionsList = (props: Props): * => {
         } catch (e) {
             setTxnList([]);
             props.modalRef.current.close();
+            props.txnListStatus(false);
             //todo we have to check if the error is empty list
         }
     };
@@ -63,7 +67,7 @@ export const Dashboard_TransactionsList = (props: Props): * => {
     return (
         <SliderModal_Expandable ref={props.modalRef} showingHeight={230} totalHeight={400} blurBG={10} bgColor={'#fff'}
                                 bgOpacity={1}>
-            <Dashboard_Headers title={'Last Transaction'} seeAllAction={seeAllAction}/>
+            <Dashboard_Headers title={t('dashboard.lastTxn')} seeAllAction={seeAllAction}/>
             {
                 txnList === null ?
                     <ActivityIndicator style={{marginTop: 20}}/> :
@@ -74,7 +78,7 @@ export const Dashboard_TransactionsList = (props: Props): * => {
                                 }}>
                         {
                             txnList && txnList.length ?
-                                txnList.map((x,index) => {
+                                txnList.map((x, index) => {
                                     const data = Util.Functions.GetTransactionListData(x);
                                     return (
                                         <ListView_FlatListItemTransactional key={`${data.id}_${index}`} id={data.id}

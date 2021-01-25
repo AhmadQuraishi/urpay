@@ -32,7 +32,7 @@ export const ListView = (props: Props) => {
      * call load more and wait until we got the response to stop the loader
      * @returns {Promise<void>}
      */
-    const onLoadMore = React.useCallback(async () => {
+    const onLoadMore = async () => {
         if (isLoadingMoreRef.current === true) {
             return;
         }
@@ -41,7 +41,7 @@ export const ListView = (props: Props) => {
         await props.onLoadMore();
         setIsLoadingMore(false);
         isLoadingMoreRef.current = false;
-    }, [isLoadingMore]);
+    };
 
     const LoadingIndicator = React.useCallback(() => {
         return (<ActivityIndicator/>);

@@ -39,9 +39,9 @@ class API extends _APIErrorCodes {
             'X-Session-Id': this.headerData.sessionId,
             'X-Device-Token': data.deviceToken || this.headerData.deviceToken,
             'X-Device-Id': getUniqueId(),
-            'X-Device-Name': deviceName,//take it from global. set in App.js
+            'X-Device-Name': deviceName.replace(/[^a-zA-Z ]/g, ''),//take it from global. set in App.js
             'X-Session-Language': data.lang || this.headerData.lang || 'EN',
-            'X-Device-Platform': 'Android',
+            'X-Device-Platform': Platform.OS === 'ios' ? 'IOS' : 'Android',
             'X-App-Version': getVersion(),
             'X-Latitude': data.lat || this.headerData.lat || '45',
             'X-Longitude': data.long || this.headerData.long || '456',
@@ -115,6 +115,8 @@ class API extends _APIErrorCodes {
                     return {base: this.CONSTANTS.API_URLS.WALLET_CORE_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.TOP_UP:
                     return {base: this.CONSTANTS.API_URLS.WALLET_TOPUP_API, path: apiURL.url};
+                case Constants.API_URL_TYPES.STRAPI:
+                    return {base: this.CONSTANTS.API_URLS.STRAPI_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.GENERAL:
                     return {base: this.CONSTANTS.API_URLS.WALLET_TOPUP_API, path: apiURL.url};
                 default:

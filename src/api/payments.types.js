@@ -70,8 +70,11 @@ export type ExecuteApplePayReqType = {
     amt: number,
     currency: string,
     applePayToken: string,
+    paymentData:string,
     displayNumber: string,
     transactionRequestType:string,
+    cardSuffix:string,
+    cardNetwork:string,
     cardType: string
 }
 

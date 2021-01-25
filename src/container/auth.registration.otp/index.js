@@ -55,6 +55,24 @@ export const Registration_OTP = (props: Props) => {
         });
     }, []);
 
+
+    const resendAction = async () => {
+        try {
+            const response = await API.API_Calls.Authentication.resendOTP({
+                otpRef: reduxState.LoginProcessStatues.otpRef,
+                mobileNumber: reduxState.LoginProcessStatues.mobile,
+                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+            } else {
+                dispatch(SetToast(t('authentication.messages.16'), 'success'));
+            }
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+        }
+    };
+
     const goBack = React.useCallback(() => {
         props.navigation.goBack();
     }, []);
@@ -62,6 +80,7 @@ export const Registration_OTP = (props: Props) => {
     return (
         <View style={{flex: 1}}>
             <OTP navigation={props.navigation} title={t('authentication.verificationCode')}
+                 resendAction={resendAction}
                  message={t('authentication.messages.3')} close={goBack} onSubmit={onSubmit}
                  route={props.route}/>
             <Loader visible={submitting}/>

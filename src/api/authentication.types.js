@@ -130,6 +130,7 @@ export type InitiateAbsherConsumerVerificationReqType = {
 export type InitiateAbsherConsumerVerificationResType = {
     otpReference: string,
     otpEcho: string
+    otpToken:string,
 }
 
 export type ConfirmAbsherConsumerVerificationReqType = {
@@ -147,8 +148,7 @@ export type InitiateARBConsumerVerificationReqType = {
     consumerId: string,
 }
 export type InitiateARBConsumerVerificationResType = {
-    otpReference: string,
-    otpEcho: string
+    isVerified: boolean
 }
 
 export type ConfirmARBConsumerVerificationReqType = {
@@ -164,7 +164,8 @@ export type ConfirmARBConsumerVerificationResType = {
 
 export type ExecuteYakeenConsumerVerificationReqType = {
     consumerId: string,
-    dateOfBirth: string
+    dateOfBirth?: string,
+    idExpiryDate?: string,
 }
 
 

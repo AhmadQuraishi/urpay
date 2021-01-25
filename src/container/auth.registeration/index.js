@@ -42,9 +42,10 @@ export const Registration = (props: Props) => {
      */
     const onSubmit = React.useCallback(async (values, actions) => {
         //get mobile number and concatenate with '05';
-        const mobile = Util.Constants.COUNTRY_CODE + values.mobile;
+        const mobile = Util.Constants.COUNTRY_CODE + values.mobile.substring(1);
 
-        //check if the user is registered
+        //check if the user is registered and based on that we will redirect the user
+        let isURPayUser: boolean;
         try {
             //check if the user is registered in
             const result = await API.API_Calls.Authentication.preLogin({
@@ -58,9 +59,9 @@ export const Registration = (props: Props) => {
                 actions.setSubmitting(false);
                 return;
             } else if (result.body.isRegistered === true) {
-                dispatch(SetToast(t('authentication.messages.5'), 'warning'));
-                actions.setSubmitting(false);
-                return;
+                isURPayUser = true;
+            } else {
+                isURPayUser = false;
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
@@ -72,7 +73,9 @@ export const Registration = (props: Props) => {
         try {
             const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: mobile,
-                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION,
+                purpose: isURPayUser === true ?
+                    Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE
+                    : Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION,
             });
 
             if (response.withError === true) {
@@ -90,7 +93,11 @@ export const Registration = (props: Props) => {
                     otpToken: response.body.OTPToken,
                 }));
                 API.setHeaderData({otpToken: response.body.OTPToken});
-                props.navigation.push('Registration_OTP');
+                if (isURPayUser === false) {
+                    props.navigation.push('Registration_OTP');
+                } else {
+                    props.navigation.push('Login_OTP');
+                }
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
@@ -100,8 +107,7 @@ export const Registration = (props: Props) => {
 
     return (
         <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
-            <AppHeader headerText={'Get Started'} bgColor={'color_1'}
-                       rightIcon={[{icon: 'Cancel', type: 'text', action: goBack}]}/>
+            <AppHeader headerText={'Get Started'} bgColor={'color_1'}/>
             <>
                 <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}
                       validateSchema={Util.FormValidations.registration}>
@@ -109,7 +115,7 @@ export const Registration = (props: Props) => {
                         ({handleSubmit, isSubmitting}) => (
                             <FormBody>
                                 <Field name={'mobile'} component={InputField} keyboardType={'phone-pad'}
-                                       label={i18n.t('authentication.mobile')} placeholder={'XXXXXXXX'}
+                                       label={i18n.t('authentication.mobile')} placeholder={'05XXXXXX'}
                                        style={{marginBottom: 20}}/>
                                 <Field name={'id'} component={InputField} keyboardType={'numeric'}
                                        label={i18n.t('authentication.id')} placeholder={i18n.t('general.messages.1')}
@@ -117,13 +123,8 @@ export const Registration = (props: Props) => {
                                 <Button label={i18n.t('authentication.next')} action={handleSubmit}
                                         loading={isSubmitting} shape={'round'}
                                         type={'primary'}
-                                        style={{width: '100%', marginTop: 50}}
+                                        style={{width: '100%', marginTop: 20}}
                                         disabled={isSubmitting}/>
-                                <Text size={4} weight={'regular'} style={style.haveAccountText}
-                                      onPress={navigateToLogin}>
-                                    Already have an account? <Text size={4} weight={'regular'} style={style.loginText}>SIGN
-                                    IN</Text>
-                                </Text>
                             </FormBody>
                         )
                     }

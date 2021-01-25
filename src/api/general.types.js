@@ -1,16 +1,26 @@
 // @flow
-
-import type {APIResponseType} from '../util/types';
-
-
-//======================== Class Interface ==============================
+import type {APIResponseType, WalletTypes} from '../util/types';
+import {GetConsumerDetailsResType} from './consumerMng.types';
 
 export interface GeneralInterface {
-    consumerContactsFilter(req: ConsumerContactsFilterReqType): Promise<{ body: ConsumerContactsFilterResType } & APIResponseType>,
-};
+    getPromotionsList(req: GetPromotionsListReqType): Promise<{ body: GetPromotionsListResType } & APIResponseType>
 
+    updateProfileImg(req: UpdateProfileImgReqType): Promise<{ body: UpdateProfileImgResType } & APIResponseType>
+}
 
-//========================================================================
+export type GetPromotionsListReqType = {}
+
+export type GetPromotionsListResType = {
+    text_1: string,
+    text_2: string,
+    img: string
+}[]
+
+export type UpdateProfileImgReqType = {
+    formData: any
+}
+
+export type UpdateProfileImgResType = {}
 
 
 export type ConsumerContactsFilterReqType = {
@@ -19,3 +29,4 @@ export type ConsumerContactsFilterReqType = {
 export type ConsumerContactsFilterResType = {
     activeMobileContacts: string[]
 }
+

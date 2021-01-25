@@ -149,16 +149,38 @@ class PaymentsMapping {
 
 
     executeApplePayReq(req: ExecuteApplePayReqType): any {
+        let cardType;
+        switch (req.cardType) {
+            case '0':
+                cardType = 'Unknown';
+                break;
+            case '1':
+                cardType = 'Debit';
+                break;
+            case '2':
+                cardType = 'Credit';
+                break;
+            case '3':
+                cardType = 'Prepaid';
+                break;
+            case '4':
+                cardType = 'Store';
+                break;
+            default:
+                cardType = 'Unknown';
+        }
         return ({
             amount: {
                 value: req.amt,
                 currency: req.currency,
             },
-            transactionType: 'ApplePay',
-            applePayToken: req.applePayToken,
-            displayNumber: req.displayNumber,
+            walletNumber: req.walletNum,
             transactionRequestType: req.transactionRequestType,
-            cardType: req.cardType,
+            applePayToken: req.applePayToken,
+            paymentData: req.paymentData,
+            cardSuffix: req.cardSuffix,
+            cardType: cardType,
+            cardNetwork: req.cardNetwork,
         });
     }
 

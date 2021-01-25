@@ -15,9 +15,11 @@ import {useDispatch} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {TransferProcess} from '../../components/TransferProcess';
 import type {Beneficiaries_SendMoney_Context_Type} from './index';
+import {useNavigation} from '@react-navigation/core';
 
 type Props = {};
 export const LocalTransfer_URPay = (props: Props) => {
+    const navigation = useNavigation();
     const Beneficiaries_SendMoney_States: Beneficiaries_SendMoney_Context_Type = React.useContext(Beneficiaries_SendMoney_Context);
     const [showEnterAmt, setShowEnterAmt] = React.useState(false);
     const [initialValues, setInitialValues] = React.useState({mobile: ''});
@@ -37,13 +39,13 @@ export const LocalTransfer_URPay = (props: Props) => {
         //check if the transaction finished
         if (isFinished) {
             //todo check why the field is not cleared
-            setInitialValues({mobile: ''});
+            navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
         }
     }, []);
 
     const onSubmit = React.useCallback((values: { mobile: string }) => {
         return new Promise(async (resolve, reject) => {
-            userMobileNumber.current = `${Util.Constants.COUNTRY_CODE}${values.mobile}`;
+            userMobileNumber.current = `${Util.Constants.COUNTRY_CODE}${values.mobile.substring(1)}`;
             try {
                 //check if the user has URPay account
                 const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: userMobileNumber.current});
@@ -76,32 +78,34 @@ export const LocalTransfer_URPay = (props: Props) => {
     }
 
     return (
-        <View style={{flex: 1}}>
-            <Form enableReinitialize={true} initialValues={initialValues}
-                  validateSchema={Util.FormValidations.localURPay} onSubmit={onSubmit}>
-                {
-                    ({handleSubmit, isSubmitting}) => (
-                        <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
-                            <Field name={'mobile'} placeholder={''} type={'number'} keyboardType={'phone-pad'}
-                                   label={'Mobile'} component={InputField}/>
-                            <Button label={t('beneficiaries.next')} action={handleSubmit}
-                                    loading={isSubmitting} shape={'round'}
-                                    type={'primary'}
-                                    style={{width: '100%', marginTop: 50}}
-                                    disabled={isSubmitting}/>
-                        </FormBody>
-                    )
-                }
-            </Form>
+        <>
+            <View style={{flex: 1}}>
+                <Form enableReinitialize={true} initialValues={initialValues}
+                      validateSchema={Util.FormValidations.localURPay} onSubmit={onSubmit}>
+                    {
+                        ({handleSubmit, isSubmitting}) => (
+                            <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
+                                <Field name={'mobile'} placeholder={'05XXXXXX'} type={'number'}
+                                       keyboardType={'phone-pad'}
+                                       label={t('general.mobile')} component={InputField}/>
+                                <Button label={t('beneficiaries.next')} action={handleSubmit}
+                                        loading={isSubmitting} shape={'round'}
+                                        type={'primary'}
+                                        style={{width: '100%', marginTop: 50}}
+                                        disabled={isSubmitting}/>
+                            </FormBody>
+                        )
+                    }
+                </Form>
+
+            </View>
             {
                 showEnterAmt &&
-                <Modal visible={showEnterAmt} transparent={true}>
-                    <TransferProcess transferType={'toMobile'}
-                                     amount={null}
-                                     sendTo={userMobileNumber.current}
-                                     close={closeTxn}/>
-                </Modal>
+                <TransferProcess transferType={'toMobile'}
+                                 amount={null}
+                                 sendTo={userMobileNumber.current}
+                                 close={closeTxn}/>
             }
-        </View>
+        </>
     );
 };

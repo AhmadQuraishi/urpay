@@ -50,7 +50,7 @@ export const Navigation_PaymentsModal = (props: Props): * => {
             case 'government-payment':
                 break;
         }
-        onClose()
+        onClose();
     };
 
     const onClose = () => {
@@ -64,35 +64,37 @@ export const Navigation_PaymentsModal = (props: Props): * => {
     };
 
     return (
-        <SliderModal ref={modalRef} closeOnClickOutside={true} onClose={props.close} isModal={false}
-                     showClose={false} bgColor={'#fff'}
-                     heightSizes={[495]}
-                     selectedHeightIndex={1}>
-            <View style={style.menuContainer}>
-                <View style={{flexDirection: 'column'}}>
-                    <Payment_Modal_Item icon={'SendMoney_Menu'} text={t('general.sendMoney')}
-                                        action={onClick.bind(this, 'send-money')}/>
-                    <Payment_Modal_Item icon={'ScanQR'} text={t('general.scanQR')}
-                                        action={onClick.bind(this, 'qr-payment')}/>
-                    <Payment_Modal_Item icon={'Request_Menu'} text={t('general.requestMoney')}
-                                        action={onClick.bind(this, 'request-money')}/>
-                    <Payment_Modal_Item icon={'Bill_Payment_Menu'} text={t('general.billPayment')}
-                                        action={onClick.bind(this, 'bill-payment')}/>
-                    <Payment_Modal_Item icon={'Gov_Menu'} text={t('general.governmentPayment')}
-                                        action={onClick.bind(this, 'government-payment')} withBorder={false}/>
+        <>
+            <SliderModal ref={modalRef} closeOnClickOutside={true} onClose={props.close} isModal={false}
+                         showClose={false} bgColor={'#fff'}
+                         heightSizes={[520]}
+                         selectedHeightIndex={1}>
+                <View style={style.menuContainer}>
+                    <View style={{flexDirection: 'column'}}>
+                        <Payment_Modal_Item icon={'SendMoney_Menu'} text={t('general.sendMoney')}
+                                            action={onClick.bind(this, 'send-money')}/>
+                        <Payment_Modal_Item icon={'ScanQR'} text={t('general.scanQR')}
+                                            action={onClick.bind(this, 'qr-payment')}/>
+                        <Payment_Modal_Item icon={'Request_Menu'} text={t('general.requestMoney')}
+                                            action={onClick.bind(this, 'request-money')}/>
+                        <Payment_Modal_Item icon={'Bill_Payment_Menu'} text={t('general.billPayment')}
+                                            action={onClick.bind(this, 'bill-payment')}/>
+                        <Payment_Modal_Item icon={'Gov_Menu'} text={t('general.governmentPayment')}
+                                            action={onClick.bind(this, 'government-payment')} withBorder={false}/>
+                    </View>
                 </View>
-                <Animated.View style={[
-                    style.closeIconContainer,
-                    {
-                        transform: [{scale: animationRef.interpolate({inputRange: [0, 1], outputRange: [0, 1]})}],
-                    },
-                ]}>
-                    <Button_Icon
-                        style={style.closeIcon}
-                        icon={'Cancel'} color={AppStyles.base_color_10}
-                        size={15} onPress={onClose}/>
-                </Animated.View>
-            </View>
-        </SliderModal>
+            </SliderModal>
+            <Animated.View style={[
+                style.closeIconContainer,
+                {
+                    transform: [{scale: animationRef.interpolate({inputRange: [0, 1], outputRange: [0, 1]})}],
+                },
+            ]}>
+                <Button_Icon
+                    style={style.closeIcon}
+                    icon={'Cancel'} color={AppStyles.base_color_10}
+                    size={15} onPress={onClose}/>
+            </Animated.View>
+        </>
     );
 };

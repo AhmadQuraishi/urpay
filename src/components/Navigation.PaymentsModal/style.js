@@ -12,6 +12,9 @@ const style = StyleSheet.create({
         paddingTop: 15,
         zIndex: 100,
     },
+    ciroFontLineHeight:{
+        lineHeight:20
+    },
     menuItem: {
         flexDirection: 'row',
         alignItems: 'center',

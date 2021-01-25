@@ -1,10 +1,10 @@
-import {StyleSheet} from 'react-native';
-import {AppStyles} from "../../App.style";
-import {Util} from "../../util";
+import {StyleSheet, I18nManager} from 'react-native';
+import {AppStyles} from '../../App.style';
+import {Util} from '../../util';
 
 const style = StyleSheet.create({
     mainContainer: {
-        flexDirection: 'row'
+        flexDirection: I18nManager.isRTL === false ? 'row' : 'row-reverse',
     },
     amount: {
         color: AppStyles.base_color_1,
@@ -12,7 +12,7 @@ const style = StyleSheet.create({
     },
     currency: {
         color: AppStyles.base_color_1,
-    }
+    },
 });
 
-export default style
+export default style;

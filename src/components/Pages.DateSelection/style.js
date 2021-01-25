@@ -1,26 +1,32 @@
 import {StyleSheet} from 'react-native';
-import {AppStyles} from "../../App.style";
-import {Util} from "../../util";
+import {AppStyles} from '../../App.style';
+import {Util} from '../../util';
 
 
 const style = StyleSheet.create({
     mainContainer: {
-        padding: AppStyles.page_padding,
-        paddingTop: 50,
-        alignItems: 'center',
+        flex: 1,
+        paddingTop: 30,
         backgroundColor: AppStyles.body_bg_color_4,
-        flex: 1
     },
     message: {
-        color: AppStyles.base_color_3
+        color: AppStyles.base_color_3,
+        marginBottom: 20,
+    },
+    formBodyContainer: {
+        flex: 1,
+        flexDirection: 'column',
+        alignItems: 'center',
+        paddingHorizontal: 30,
+        marginBottom: 20,
     },
     inputStyle: {
         backgroundColor: 'transparent',
     },
     textStyle: {
         fontSize: Util.Functions.FontSize(20),
-        textAlign:'center'
-    }
-})
+        textAlign: 'center',
+    },
+});
 
-export default style
+export default style;

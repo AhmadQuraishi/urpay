@@ -1,4 +1,4 @@
-import {StyleSheet} from 'react-native';
+import {StyleSheet, I18nManager} from 'react-native';
 import {Util} from '../../util';
 import {AppStyles} from '../../App.style';
 
@@ -7,7 +7,7 @@ const style = StyleSheet.create({
         width: '100%',
         flexDirection: 'row',
         justifyContent: 'space-between',
-        alignItems:'center',
+        alignItems: 'center',
         borderRadius: 10,
         backgroundColor: `rgba(0, 0, 0, 0.4)`,
         borderColor: `rgba(${Util.Functions.HexToRgb('#fff')},0.7)`,
@@ -16,6 +16,10 @@ const style = StyleSheet.create({
         shadowOpacity: 0.2,
         shadowOffset: {width: 0, height: 2},
         shadowRadius: 5,
+    },
+    amountContainer: {
+        flexDirection: I18nManager.isRTL === false ? 'row' : 'row-reverse',
+        alignItems: 'flex-end',
     },
     innerContainer: {
         flex: 1,

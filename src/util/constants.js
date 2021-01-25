@@ -26,11 +26,15 @@ VwIDAQAB
     PAYMENT_HOST_URL = 'https://securepayments.alrajhibank.com.sa/pg/payment/hosted.htm';
 
     MOBILE_START_CODE = '05';
-    COUNTRY_CODE = '+9665';
+    COUNTRY_CODE = '+966';
     CURRENCY = 'SAR';
 
-    NATIONAL_ID_TYPE = 'NAT';
-    IQAMA_ID_TYPE = 'IQA';
+
+    POI_TYPES = {
+        NATION_ID: 'NAT',
+        IQAMA: 'IQA',
+
+    };
 
     TOPUP_TYPES = {CREDIT: 'Credit', DEBIT: 'Debit'};
 
@@ -211,6 +215,10 @@ VwIDAQAB
     USER_STATUS = {
         ACTIVE: 'ACTIVE',
         INACTIVE: 'INACTIVE',
+    };
+
+    ACTIONS_LIST = {
+        SHARE: 'SHARE',
     };
 
 

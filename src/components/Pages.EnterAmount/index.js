@@ -20,7 +20,7 @@ import {Util} from '../../util';
 import {Amount} from '../Amount';
 import {ProgressBar} from '../ProgressBar';
 import {useTranslation} from 'react-i18next';
-import Switcher from '../Switcher';
+import Switcher from '../inputFields/Switcher';
 import {AppStyles} from '../../App.style';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useSelector} from 'react-redux';

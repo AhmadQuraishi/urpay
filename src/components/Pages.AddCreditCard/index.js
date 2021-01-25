@@ -9,7 +9,7 @@ import FormBody from '../FormBody';
 import {Cards_CreditCard} from '../Cards.CreditCard';
 import {Field} from 'formik';
 import InputField from '../inputFields/TextInputField';
-import Switcher from '../Switcher';
+import Switcher from '../inputFields/Switcher';
 import Button from '../Button';
 import {Util} from '../../util';
 import type {CreditCardDetailsType} from '../../util/types';

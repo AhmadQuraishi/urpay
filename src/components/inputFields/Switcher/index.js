@@ -1,7 +1,7 @@
 // @flow
 import React, {useEffect} from 'react';
 import {Switch, StyleSheet} from 'react-native';
-import {AppStyles} from '../../App.style';
+import {AppStyles} from '../../../App.style';
 
 
 type Props = {

@@ -14,6 +14,7 @@ type Props = {
     name: string,
     type: string,
     img?: string,
+    isUrPay: boolean,
     rightIcons: Array<{ icon: string, action: string }>,
 
 };
@@ -25,7 +26,8 @@ export const SendMoney_Item = (props: Props) => {
 
     return (
         <View style={style.item}>
-            <CircleIconView type={props.img ? 'img' : 'text'} icon={props.img ? {name: props.img} : {color:'#fff'}} size={40}
+            <CircleIconView type={props.img ? 'img' : 'text'} icon={props.img ? {name: props.img} : {color: '#fff'}}
+                            size={40}
                             bg={Util.Functions.GetNameBgColor(props.name)}
                             label={props.name}/>
             <View style={style.item_name}>
@@ -42,9 +44,15 @@ export const SendMoney_Item = (props: Props) => {
             </View>
             <View style={style.item_leftIconsContainer}>
                 {/*<ActionSheet iconWidth={15}  actions={[{label:'Send Money', action:this.onScanQrPressed}, {label:'Invite', action:this.onScanQrPressed}]}/>*/}
-                <Icon name={'URPay'} width={30} height={30} fill={AppStyles.primary_color_2}/>
-                <Button label={'Invite'} action={() => {
-                }} type={'tertiary'} style={style.actionButt}/>
+                {
+                    props.isUrPay === true &&
+                    <Icon name={'URPay'} width={30} height={30} fill={AppStyles.primary_color_2}/>
+                }
+                {
+                    props.isUrPay === false &&
+                    <Button label={'Invite'} action={() => {
+                    }} type={'tertiary'} style={style.actionButt}/>
+                }
             </View>
         </View>
     );

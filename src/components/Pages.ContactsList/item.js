@@ -8,6 +8,7 @@ import Icon from '../Icons';
 import Button from '../Button';
 import {ActionSheet} from '../ActionSheet';
 import {Util} from '../../util';
+import {CircleIconView} from '../CircleIconView';
 
 type Props = {
     name: string,
@@ -24,17 +25,9 @@ export const SendMoney_Item = (props: Props) => {
 
     return (
         <View style={style.item}>
-            <View style={style.item_nameCircle}>
-                {
-                    props.img ? <Image source={{uri: props.img}} style={{width: '100%', height: '100%'}}/>
-                        :
-                        <>
-                            <Icon name={'Pattern'} width={100} height={100} style={style.item_nameCircle_pattern}/>
-                            <Text size={8} weight={'bold'}
-                                  style={{color: AppStyles.base_color_10}}>{getNameChar()}</Text>
-                        </>
-                }
-            </View>
+            <CircleIconView type={props.img ? 'img' : 'text'} icon={props.img ? {name: props.img} : {color:'#fff'}} size={40}
+                            bg={Util.Functions.GetNameBgColor(props.name)}
+                            label={props.name}/>
             <View style={style.item_name}>
                 <Text size={5} numberOfLines={1} weight={'regular'} style={{color: AppStyles.base_color_1}}>
                     {props.name}

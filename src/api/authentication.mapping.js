@@ -180,6 +180,7 @@ class AuthenticationMapping {
                 body: {
                     otpReference: body.otpReference,
                     otpEcho: body.otpEcho,
+                    otpToken: httpHeader.otpToken,
                 },
             }
         );

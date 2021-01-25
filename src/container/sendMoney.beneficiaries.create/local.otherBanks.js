@@ -39,6 +39,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
         if (isFinished) {
             //todo check why the field is not cleared
             setInitialValues({mobile: ''});
+            props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
         }
     }, []);
 

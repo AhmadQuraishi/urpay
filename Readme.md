@@ -15,3 +15,115 @@ lang | string | selected language
 show-tour | boolean | check if we have to show the tour
 
 
+#Change for applePay lib react-native-payments
+
+#Change on applePay
+``` 
+- (void)handleUserAccept:(PKPayment *_Nonnull)payment
+  paymentToken:(NSString *_Nullable)token
+  {
+  NSString *transactionId = payment.token.transactionIdentifier;
+  NSString *paymentData = [[NSString alloc] initWithData:payment.token.paymentData encoding:NSUTF8StringEncoding];
+
+  NSString *cardDisplayName; +++
+  NSString *cardType; +++
+  NSString *cardNetwork; +++
+  if (@available(iOS 9.0, *)) {+++
+  cardDisplayName =  payment.token.paymentMethod.displayName;+++
+  cardType =  [NSString stringWithFormat:@"%lu", (unsigned long)payment.token.paymentMethod.type];+++
+  cardNetwork =  payment.token.paymentMethod.network;+++
+  }+++
+
+
+    NSMutableDictionary *paymentResponse = [[NSMutableDictionary alloc]initWithCapacity:5];
+    [paymentResponse setObject:transactionId forKey:@"transactionIdentifier"];
+    [paymentResponse setObject:paymentData forKey:@"paymentData"];
+    [paymentResponse setObject:cardDisplayName forKey:@"cardDisplayName"];+++
+    [paymentResponse setObject:cardType forKey:@"cardType"];+++
+    [paymentResponse setObject:cardNetwork forKey:@"cardNetwork"];+++
+
+    if (token) {
+        [paymentResponse setObject:token forKey:@"paymentToken"];
+    }
+    
+
+    if (payment.billingContact) {
+        paymentResponse[@"billingContact"] = [self contactToString:payment.billingContact];
+    }
+   
+    if (payment.shippingContact) {
+        paymentResponse[@"shippingContact"] = [self contactToString:payment.shippingContact];
+    }
+    
+    if (payment.billingContact) {
+        paymentResponse[@"billingContact"] = [self contactToString:payment.billingContact];
+    }
+   
+    if (payment.shippingContact) {
+        paymentResponse[@"shippingContact"] = [self contactToString:payment.shippingContact];
+    }
+    
+    [self.bridge.eventDispatcher sendDeviceEventWithName:@"NativePayments:onuseraccept"
+                                                    body:paymentResponse
+     ];
+}
+
+- (void)handleGatewayError:(NSError *_Nonnull)error
+  {
+  [self.bridge.eventDispatcher sendDeviceEventWithName:@"NativePayments:ongatewayerror"
+  body: @{
+  @"error": [error localizedDescription]
+  }
+  ];
+  }
+
+@end
+```
+
+```
+_getPlatformDetailsIOS(details: PaymentDetailsIOSRaw): PaymentDetailsIOS {
+        const {
+            paymentData: serializedPaymentData,
+            billingContact: serializedBillingContact,
+            shippingContact: serializedShippingContact,
+            paymentToken,
+            transactionIdentifier,
+        } = details;
+
+        const isSimulator = transactionIdentifier === 'Simulated Identifier';
+
+        let billingContact = null;
+        let shippingContact = null;
+
+        if (serializedBillingContact && serializedBillingContact !== '') {
+            try {
+                billingContact = JSON.parse(serializedBillingContact);
+            } catch (e) {
+            }
+        }
+
+        if (serializedShippingContact && serializedShippingContact !== '') {
+            try {
+                shippingContact = JSON.parse(serializedShippingContact);
+            } catch (e) {
+            }
+        }
+        
+        return {
+            paymentData: isSimulator ? null : JSON.parse(serializedPaymentData),
+            +++
+            paymentMethod: {type: details.cardType, name: details.cardDisplayName, network: details.cardNetwork},
+            billingContact,
+            shippingContact,
+            paymentToken,
+            transactionIdentifier,
+        };
+    }
+```
+```
+PKPaymentMethodTypeUnknown  = 0,
+PKPaymentMethodTypeDebit    = 1,
+PKPaymentMethodTypeCredit   = 2,
+PKPaymentMethodTypePrepaid  = 3,
+PKPaymentMethodTypeStore    = 4
+```

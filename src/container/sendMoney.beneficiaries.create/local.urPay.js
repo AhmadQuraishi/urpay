@@ -37,7 +37,7 @@ export const LocalTransfer_URPay = (props: Props) => {
         //check if the transaction finished
         if (isFinished) {
             //todo check why the field is not cleared
-            setInitialValues({mobile: ''});
+            props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
         }
     }, []);
 
@@ -83,7 +83,8 @@ export const LocalTransfer_URPay = (props: Props) => {
                     {
                         ({handleSubmit, isSubmitting}) => (
                             <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
-                                <Field name={'mobile'} placeholder={'05XXXXXX'} type={'number'} keyboardType={'phone-pad'}
+                                <Field name={'mobile'} placeholder={'05XXXXXX'} type={'number'}
+                                       keyboardType={'phone-pad'}
                                        label={t('general.mobile')} component={InputField}/>
                                 <Button label={t('beneficiaries.next')} action={handleSubmit}
                                         loading={isSubmitting} shape={'round'}

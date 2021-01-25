@@ -26,7 +26,10 @@ export const Dashboard = (props: Props): any => {
     // const dispatch =
 
     React.useEffect(() => {
-        dispatch(SetIsTabsShowing(true));
+        const unsubscribe = props.navigation.addListener('focus', () => {
+            dispatch(SetIsTabsShowing(true));
+        });
+        return unsubscribe;
     }, []);
 
     const onRefresh = async () => {

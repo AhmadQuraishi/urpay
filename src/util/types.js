@@ -89,6 +89,8 @@ export interface FunctionsInterface {
     ShakeAnimation(animationVar: any): void,
 
     GetProfileImageURI(imgName: string, size: 'small' | 'medium'): string
+
+    GetNameBgColor(name: string): string,
 }
 
 export type WalletTypes = 'C' | 'M';

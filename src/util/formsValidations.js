@@ -58,6 +58,11 @@ class FormsValidations {
         mobile: this.mobileValidation,
     });
 
+    walletToBank = Yup.object().shape({
+        iban: Yup.string().required('Please enter'),
+        fullName: Yup.string().required('Please enter'),
+    });
+
     requestMoney = Yup.object().shape({
         comment: Yup.string().required('Please enter'),
     });

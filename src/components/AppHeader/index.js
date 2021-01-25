@@ -35,7 +35,8 @@ export const AppHeader = (props: Props): any => {
                 style={mainStyles}>
                 {
                     typeof props.leftIcon !== 'undefined' ?
-                        <TouchableOpacity style={[{flex: 1}]} hitSlop={{left:5,top:5,right:5,bottom:5}} onPress={props.leftIcon.action}>
+                        <TouchableOpacity style={[{flex: 1}]} hitSlop={{left: 5, top: 5, right: 5, bottom: 5}}
+                                          onPress={props.leftIcon.action}>
                             <Icon name={props.leftIcon.icon} width={20} height={20} fill={AppStyles.base_color_10}/>
                         </TouchableOpacity>
                         : <View style={{flex: 1}}/>

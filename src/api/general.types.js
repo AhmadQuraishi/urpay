@@ -9,6 +9,8 @@ export interface GeneralInterface {
     getPromotionsList(req: GetPromotionsListReqType): Promise<{ body: GetPromotionsListResType } & APIResponseType>
 
     updateProfileImg(req: UpdateProfileImgReqType): Promise<{ body: UpdateProfileImgResType } & APIResponseType>
+
+    getBanksList(req: GetBanksListReqType): Promise<{ body: GetBanksListResType } & APIResponseType>
 }
 
 export type GetPromotionsListReqType = {}
@@ -24,6 +26,14 @@ export type UpdateProfileImgReqType = {
 }
 
 export type UpdateProfileImgResType = {}
+
+export type GetBanksListReqType = {}
+export type GetBanksListResType = {
+    code: string,
+    id: string,
+    nameAr: string,
+    nameEn: string
+}[];
 
 
 export type ConsumerContactsFilterReqType = {

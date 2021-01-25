@@ -17,15 +17,15 @@ import {LOGIN_STATUS} from '../../redux/redux.actions/setLoginStatus';
 import {enter} from 'react-native/Libraries/Utilities/ReactNativeTestTools';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
-
+export type TransferTypes = 'toWallet' | 'toMobile' | 'toMerchant' | 'toBeneficiary' | 'requestMoney';
 export type TransferProcessPropsType = {
-    transferType: 'toWallet' | 'toMobile' | 'toMerchant' | 'toBeneficiary' | 'requestMoney',
+    transferType: transferTypes,
     /*
     terminalId in case of merchant
     consumer wallet id in case of wallet
     mobile number in case of toMobile
      */
-    sendTo: string | { iban: string, fullName: string, relationShip: string },
+    sendTo: string | { iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string },
     amount: number | null,
     close: (isFinished: boolean)=>void,//used to know if the process is finished successfully
 };
@@ -90,6 +90,11 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             setShowEnterAmount(true);
             if (props.transferType === 'toMerchant') {
                 await getMerchantDisplayView();
+            } else if (props.transferType === 'toBeneficiary') {
+                setSendToDetails({
+                    value1: props.sendTo.fullName,
+                    value2: props.sendTo.iban,
+                });
             } else {
                 await getConsumerDisplayView();
             }
@@ -108,11 +113,11 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         setSubmitting(status);
     }, []);
 
-    const onMoneyEntered = React.useCallback((enteredValue, formattedAmt, includeFees) => {
+    const onMoneyEntered = (enteredValue, formattedAmt, includeFees) => {
         const amount = Util.Functions.MoneyFormatRemove(formattedAmt);
         setEnteredAmount(amount);
         validateTxn(amount);
-    }, [txnDetails, userNotFound]);
+    };
 
 
     const closePasscode = React.useCallback((closeUsingRef: boolean) => {
@@ -315,6 +320,45 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
+        } else if (props.transferType === 'toBeneficiary') {
+            try {
+                const response = await API.API_Calls.Transfers.walletToBankValidation({
+                    amount: parseFloat(amount),
+                    currency: 'SAR',
+                    sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
+                    targetAdhocBeneficiaryFullName: props.sendTo.fullName,
+                    targetAdhocBeneficiaryIBAN: props.sendTo.iban,
+                    transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.COUT_SARIE,
+                });
+
+                if (response.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                    return;
+                }
+
+                const txnAmt = amount;
+                const txnVat = response.body[0].vatAmt.value;
+                const feeCategory = response.body[0].feeCategory;
+                const feePercentage = response.body[0].percentage;
+                const txnFee = response.body[0].feeAmt.value;
+                //get total and correct fee amount
+                const calculation = Util.Functions.CalculateFees({
+                    category: feeCategory,
+                    percentage: feePercentage,
+                    txnAmt: txnAmt,
+                    vatAmt: txnVat,
+                    feeAmt: txnFee,
+                });
+
+                setTxnDetails({
+                    txnAmt: txnAmt,
+                    vatAmt: txnVat,
+                    feeAmt: calculation.fee,
+                    total: calculation.total,
+                });
+            } catch (e) {
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            }
         } else {
             try {
                 if (userNotFound === true) {
@@ -435,6 +479,19 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         transactionPurpose: '001',
                         transactionDescription: 'Testing',
 
+                    });
+                } else if (props.transferType === 'toBeneficiary') {
+                    //request money from mobile number
+                    response = await API.API_Calls.Transfers.walletToBankExecute({
+                        amount: parseFloat(enteredAmount),
+                        currency: 'SAR',
+                        targetAdhocBeneficiaryIBAN: props.sendTo.iban,
+                        targetAdhocBeneficiaryFullName: props.sendTo.fullName,
+                        targetAdhocBeneficiaryBankCode: props.sendTo.bankCode,
+                        sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
+                        transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.COUT_SARIE,
+                        transactionPurpose: '001',
+                        transactionDescription: '',
                     });
                 } else {
                     //to mobile

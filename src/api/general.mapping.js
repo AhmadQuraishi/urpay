@@ -75,6 +75,33 @@ class GeneralMapping {
         return res;
     }
 
+    getBanksListReq(req) {
+        return req;
+    }
+
+    getBanksListRes(res) {
+        const header = res.header;
+        const body = res.body;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+                withError: false,
+                body: body.banks.map(x => ({
+                        code: x.code,
+                        id: x.id,
+                        nameAr: x.nameAr,
+                        nameEn: x.nameEn,
+                    }),
+                ),
+            }
+        );
+    }
 }
 
 export default GeneralMapping;

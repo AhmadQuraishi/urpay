@@ -1,10 +1,11 @@
 // @flow
-import HelpCenterMapping from "./helpCenter.mapping";
+import HelpCenterMapping from './helpCenter.mapping';
 import type {APIHeaderType} from '../util/types';
+import type {GetConsumerDetailsReqType} from './consumerMng.types';
 import type {APIConstantsInterface} from './_constants.types';
-import type {getMostViewedReqType} from './helpCenter.types'
+import type {getMostViewedReqType} from './helpCenter.types';
 import GeneralMapping from './general.mapping';
-import type {ConsumerContactsFilterReqType,UpdateProfileImgReqType} from './general.types';
+import type {GetBanksListReqType, GetPromotionsListReqType, UpdateProfileImgReqType} from './general.types';
 
 
 class General extends GeneralMapping {
@@ -19,15 +20,15 @@ class General extends GeneralMapping {
     }
 
 
-    async consumerContactsFilter(req:ConsumerContactsFilterReqType): Promise<> {
+    async consumerContactsFilter(req: ConsumerContactsFilterReqType): Promise<> {
         const FUNCTION_URL = `v1/consumers/mobiles/filter`;
         const requestData = this.consumerContactsFilterReq(req);
-        const msgRqHdr: * = {}
+        const msgRqHdr: * = {};
         try {
-            const response = await this.CallAPI('post',{
+            const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.GENERAL,
-            },requestData, msgRqHdr);
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.consumerContactsFilterRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -61,14 +62,30 @@ class General extends GeneralMapping {
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.STRAPI,
-            }, requestData, msgRqHdr,{}, {headers: msgRqHdr});
+            }, requestData, msgRqHdr, {}, {headers: msgRqHdr});
             return Promise.resolve(this.updateProfileImgRes(response));
         } catch (e) {
             return Promise.reject(e);
         }
     }
 
+    async getBanksList(req: GetBanksListReqType): any {
+        const FUNCTION_URL = `v1/banks`;
+
+        const requestData = this.getBanksListReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getBanksListRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
 }
-export default General
 
-
+export default General;

@@ -3,76 +3,96 @@ import * as React from 'react';
 import {Modal, View} from 'react-native';
 import style from './style';
 import API from '../../api';
-import FormBody from "../../components/FormBody";
-import {Form} from "../../components/Form";
-import {Beneficiaries_SendMoney_Context} from "./index";
-import {Field} from "formik";
-import InputField from "../../components/inputFields/TextInputField";
-import Button from "../../components/Button";
-import {useTranslation} from "react-i18next";
-import {Util} from "../../util";
-import {useDispatch} from "react-redux";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import {TransferProcess} from "../../components/TransferProcess";
-import type {Beneficiaries_SendMoney_Context_Type} from "./index";
-import {SelectInput} from "../../components/inputFields/SelectInput";
+import FormBody from '../../components/FormBody';
+import {Form} from '../../components/Form';
+import {Beneficiaries_SendMoney_Context} from './index';
+import {Field} from 'formik';
+import InputField from '../../components/inputFields/TextInputField';
+import Button from '../../components/Button';
+import {useTranslation} from 'react-i18next';
+import {Util} from '../../util';
+import {useDispatch} from 'react-redux';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {TransferProcess} from '../../components/TransferProcess';
+import type {Beneficiaries_SendMoney_Context_Type} from './index';
+import {SelectInput} from '../../components/inputFields/SelectInput';
+import {useNavigation} from '@react-navigation/core';
 
 type Props = {};
 export const LocalTransfer_OtherBanks = (props: Props) => {
     const Beneficiaries_SendMoney_States: Beneficiaries_SendMoney_Context_Type = React.useContext(Beneficiaries_SendMoney_Context);
+    const navigation = useNavigation();
     const [showEnterAmt, setShowEnterAmt] = React.useState(false);
-    const [initialValues, setInitialValues] = React.useState({iban: "", fullName: "", relationShip: ""});
-    const userMobileNumber = React.useRef(null);
-    const {t} = useTranslation();
+    const [initialValues, setInitialValues] = React.useState({iban: '', fullName: ''});
+    const [banksList, setBanksList] = React.useState(null);
+    const beneficiaryDetails = React.useRef<{ iban: string, fullName: string }>(null);
+    const {t, i18n} = useTranslation();
     const dispatch = useDispatch();
 
     React.useEffect(() => {
+        getBanksList();
         return (() => {
-            userMobileNumber.current = null;
-        })
-    })
+            beneficiaryDetails.current = null;
+        });
+    }, []);
+
+
+    const getBanksList = async () => {
+        try {
+            const response = await API.API_Calls.General.getBanksList();
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'warning'));
+                return;
+            }
+
+            const list = response.body.map(x => {
+                const label = i18n.language === 'ar' ? x.nameAr : x.nameEn;
+                const value = x.code;
+                return {label, value};
+            });
+            setBanksList(list);
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(response.errorCode), 'warning'));
+        }
+    };
 
     const closeTxn = React.useCallback((isFinished) => {
-        userMobileNumber.current = null;
+        beneficiaryDetails.current = null;
         setShowEnterAmt(false);
         //check if the transaction finished
         if (isFinished) {
             //todo check why the field is not cleared
-            props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
+            setInitialValues({mobile: ''});
+            navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
         }
     }, []);
 
-    const onSubmit = React.useCallback((values: { mobile: string }) => {
+    const onSubmit = React.useCallback((values: { iban: string, fullName: string, bankCode: string, bankName?: string }) => {
         return new Promise(async (resolve, reject) => {
-            userMobileNumber.current = `${Util.Constants.COUNTRY_CODE}${values.mobile}`;
-            try {
-                //check if the user has URPay account
-                const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: userMobileNumber.current});
-                if (response.withError) {
-                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                    reject()
-                    return;
-                } else {
-                    setShowEnterAmt(true);
-                    resolve();
-                }
-            } catch (e) {
-                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-            }
-        })
+            resolve();
+            beneficiaryDetails.current = {
+                iban: values.iban,
+                fullName: values.fullName,
+                bankCode: values.bankCode,
+            };
+            setShowEnterAmt(true);
+        });
     }, []);
 
     if (Beneficiaries_SendMoney_States.selectedTransferType !== 0 || Beneficiaries_SendMoney_States.selectedLocalTransferType !== 1) {
-        return null
+        return null;
     }
 
     return (
         <>
             <Form enableReinitialize={true} initialValues={initialValues}
-                  validateSchema={Util.FormValidations.localURPay} onSubmit={onSubmit}>
+                  validateSchema={Util.FormValidations.walletToBank} onSubmit={onSubmit}>
                 {
                     ({handleSubmit, isSubmitting}) => (
                         <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
+                            <Field name={'bankCode'} placeholder={'Please Select'} type={'searchable'}
+                                   keyboardType={'numeric'} style={style.fieldStyle} disabled={banksList === null}
+                                   label={'IBAN'} component={SelectInput} options={banksList}/>
                             <Field name={'iban'} placeholder={'XXXX XXXX XXXX XXXX'} type={'number'}
                                    keyboardType={'numeric'} style={style.fieldStyle}
                                    label={'IBAN'} component={InputField}/>
@@ -81,11 +101,11 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                                    keyboardType={'default'}
                                    label={t('beneficiaries.fullName')} style={style.fieldStyle} component={InputField}/>
 
-                            <Field name={'relationShip'} placeholder={t('general.messages.1')} type={'text'}
-                                   keyboardType={'default'}
-                                   label={t('beneficiaries.relationsShip')} style={style.fieldStyle}
-                                   component={SelectInput}
-                                   options={[{label: 'dddd', value: 2}, {label: 'Testing', value: 1}]}/>
+                            {/*<Field name={'relationShip'} placeholder={t('general.messages.1')} type={'text'}*/}
+                            {/*       keyboardType={'default'}*/}
+                            {/*       label={t('beneficiaries.relationsShip')} style={style.fieldStyle}*/}
+                            {/*       component={SelectInput}*/}
+                            {/*       options={[{label: 'dddd', value: 2}, {label: 'Testing', value: 1}]}/>*/}
 
                             <Button label={t('beneficiaries.next')} action={handleSubmit}
                                     loading={isSubmitting} shape={'round'}
@@ -99,9 +119,9 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
             {
                 showEnterAmt &&
                 <Modal visible={showEnterAmt} transparent={true}>
-                    <TransferProcess transferType={'toMobile'}
+                    <TransferProcess transferType={'toBeneficiary'}
                                      amount={null}
-                                     sendTo={userMobileNumber.current}
+                                     sendTo={beneficiaryDetails.current}
                                      close={closeTxn}/>
                 </Modal>
             }

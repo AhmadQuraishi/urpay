@@ -17,7 +17,7 @@ import {Util} from '../../util';
 import {AppStyles} from '../../App.style';
 import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
 import {useTranslation} from 'react-i18next';
-import AsyncStorage from "@react-native-community/async-storage";
+
 
 
 type Props = {
@@ -42,8 +42,6 @@ export const Registration = (props: Props) => {
      * @type {function(*, *): Promise<undefined>}
      */
     const onSubmit = React.useCallback(async (values, actions) => {
-
-        AsyncStorage.setItem('expired','false');
         //get mobile number and concatenate with '05';
         const mobile = Util.Constants.COUNTRY_CODE + values.mobile.substring(1);
 

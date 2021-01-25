@@ -17,15 +17,15 @@ import {LOGIN_STATUS} from '../../redux/redux.actions/setLoginStatus';
 import {enter} from 'react-native/Libraries/Utilities/ReactNativeTestTools';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
-
+export type TransferTypes = 'toWallet' | 'toMobile' | 'toMerchant' | 'toBeneficiary' | 'requestMoney';
 export type TransferProcessPropsType = {
-    transferType: 'toWallet' | 'toMobile' | 'toMerchant' | 'toBeneficiary' | 'requestMoney',
+    transferType: transferTypes,
     /*
     terminalId in case of merchant
     consumer wallet id in case of wallet
     mobile number in case of toMobile
      */
-    sendTo: string | { iban: string, fullName: string, relationShip: string },
+    sendTo: string | { iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string },
     amount: number | null,
     close: (isFinished: boolean)=>void,//used to know if the process is finished successfully
 };
@@ -487,10 +487,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         currency: 'SAR',
                         targetAdhocBeneficiaryIBAN: props.sendTo.iban,
                         targetAdhocBeneficiaryFullName: props.sendTo.fullName,
-                        targetAdhocBeneficiaryBankCode: '',
+                        targetAdhocBeneficiaryBankCode: props.sendTo.bankCode,
                         sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
                         transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.COUT_SARIE,
-                        transactionPurpose: 'dd',
+                        transactionPurpose: '001',
                         transactionDescription: '',
                     });
                 } else {

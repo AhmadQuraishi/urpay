@@ -4,7 +4,7 @@ import type {APIHeaderType} from '../util/types';
 import type {GetConsumerDetailsReqType} from './consumerMng.types';
 import type {APIConstantsInterface} from './_constants.types';
 import GeneralMapping from './general.mapping';
-import type {GetPromotionsListReqType, UpdateProfileImgReqType} from './general.types';
+import type {GetBanksListReqType, GetPromotionsListReqType, UpdateProfileImgReqType} from './general.types';
 
 
 class General extends GeneralMapping {
@@ -47,6 +47,23 @@ class General extends GeneralMapping {
                 type: this.CONSTANTS.API_URL_TYPES.STRAPI,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.updateProfileImgRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async getBanksList(req: GetBanksListReqType): any {
+        const FUNCTION_URL = `v1/banks`;
+
+        const requestData = this.getBanksListReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getBanksListRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

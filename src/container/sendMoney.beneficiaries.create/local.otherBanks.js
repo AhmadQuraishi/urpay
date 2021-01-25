@@ -22,15 +22,37 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
     const Beneficiaries_SendMoney_States: Beneficiaries_SendMoney_Context_Type = React.useContext(Beneficiaries_SendMoney_Context);
     const [showEnterAmt, setShowEnterAmt] = React.useState(false);
     const [initialValues, setInitialValues] = React.useState({iban: '', fullName: ''});
+    const [banksList, setBanksList] = React.useState(null);
     const beneficiaryDetails = React.useRef<{ iban: string, fullName: string }>(null);
-    const {t} = useTranslation();
+    const {t, i18n} = useTranslation();
     const dispatch = useDispatch();
 
     React.useEffect(() => {
+        getBanksList();
         return (() => {
             beneficiaryDetails.current = null;
         });
-    });
+    }, []);
+
+
+    const getBanksList = async () => {
+        try {
+            const response = await API.API_Calls.General.getBanksList();
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'warning'));
+                return;
+            }
+
+            const list = response.body.map(x => {
+                const label = i18n.language === 'ar' ? x.nameAr : x.nameEn;
+                const value = x.code;
+                return {label, value};
+            });
+            setBanksList(list);
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(response.errorCode), 'warning'));
+        }
+    };
 
     const closeTxn = React.useCallback((isFinished) => {
         beneficiaryDetails.current = null;
@@ -43,10 +65,14 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
         }
     }, []);
 
-    const onSubmit = React.useCallback((values: { iban: string, fullName: string, }) => {
+    const onSubmit = React.useCallback((values: { iban: string, fullName: string, bankCode: string, bankName?: string }) => {
         return new Promise(async (resolve, reject) => {
             resolve();
-            beneficiaryDetails.current = {iban: values.iban, fullName: values.fullName};
+            beneficiaryDetails.current = {
+                iban: values.iban,
+                fullName: values.fullName,
+                bankCode: values.bankCode,
+            };
             setShowEnterAmt(true);
         });
     }, []);
@@ -62,6 +88,9 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                 {
                     ({handleSubmit, isSubmitting}) => (
                         <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
+                            <Field name={'bankCode'} placeholder={'Please Select'} type={'searchable'}
+                                   keyboardType={'numeric'} style={style.fieldStyle} disabled={banksList === null}
+                                   label={'IBAN'} component={SelectInput} options={banksList}/>
                             <Field name={'iban'} placeholder={'XXXX XXXX XXXX XXXX'} type={'number'}
                                    keyboardType={'numeric'} style={style.fieldStyle}
                                    label={'IBAN'} component={InputField}/>

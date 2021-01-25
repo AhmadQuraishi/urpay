@@ -102,7 +102,8 @@ class Carousel extends React.Component<Props, State> {
                     <ScrollView disableIntervalMomentum={true} pagingEnabled={true} horizontal={true}
                                 scrollEventThrottle={16} showsHorizontalScrollIndicator={false}
                                 directionalLockEnabled={true} onScrollEndDrag={this.onScrollEnd}
-                                onScroll={this.onScroll}>
+                                onScroll={this.onScroll}
+                    >
                         {
                             this.props.data.map((dt, index) => {
                                 return (

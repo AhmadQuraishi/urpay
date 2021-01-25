@@ -5,7 +5,7 @@ import style from "./style";
 import Icon from "../../components/Icons";
 import {AppStyles} from "../../App.style";
 import Text from "../../components/Text";
-import Switcher from "../../components/Switcher";
+import Switcher from "../../components/inputFields/Switcher";
 
 
 type Props = {

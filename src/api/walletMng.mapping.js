@@ -78,7 +78,7 @@ class WalletMngMapping {
             body: {
                 merchantName: {
                     en: body.merchantTerminal.merchantDisplayNameEn,
-                    ar: body.merchantTerminal.merchantDisplayNameEn,
+                    ar: body.merchantTerminal.merchantDisplayNameAr,
                 },
                 logo: body.merchantTerminal.merchantLogo,
                 terminalName: {

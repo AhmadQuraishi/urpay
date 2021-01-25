@@ -811,6 +811,10 @@ class Functions {
                 return 'VISA';
             case Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
                 return 'MADA';
+            case Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
+                return i18n.t('general.transactionRequestType.PAY_DYNAMIC_QR');
+            case Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
+                return i18n.t('general.transactionRequestType.PAY_STATIC_QR');
             default:
                 return '---';
         }
@@ -887,8 +891,8 @@ class Functions {
                 showData = {
                     id: txnData.transactionReferenceId,
                     title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
-                    subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
-                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
+                    subTitle: this.GetTxnType(txnData.transactionRequestType),
+                    amount: this.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
                     icon: {bg: AppStyles.primary_color_2, color: AppStyles.base_color_10},
                     logoType: 'text',
@@ -898,11 +902,12 @@ class Functions {
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
+                console.log('---->', txnData);
                 showData = {
                     id: txnData.transactionReferenceId,
                     title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
-                    subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
-                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
+                    subTitle: this.GetTxnType(txnData.transactionRequestType),
+                    amount: this.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
                     logoType: 'text',
                     type: txnData.transactionType,

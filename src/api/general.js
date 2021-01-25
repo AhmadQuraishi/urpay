@@ -28,7 +28,7 @@ class General extends GeneralMapping {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.STRAPI,
-            }, {}, msgRqHdr, requestData);
+            }, {}, msgRqHdr, requestData, {headers: msgRqHdr});
             return Promise.resolve(this.getPromotionsListRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -45,7 +45,7 @@ class General extends GeneralMapping {
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.STRAPI,
-            }, requestData, msgRqHdr);
+            }, requestData, msgRqHdr,{}, {headers: msgRqHdr});
             return Promise.resolve(this.updateProfileImgRes(response));
         } catch (e) {
             return Promise.reject(e);

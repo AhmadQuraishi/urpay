@@ -130,6 +130,7 @@ export type InitiateAbsherConsumerVerificationReqType = {
 export type InitiateAbsherConsumerVerificationResType = {
     otpReference: string,
     otpEcho: string
+    otpToken:string,
 }
 
 export type ConfirmAbsherConsumerVerificationReqType = {

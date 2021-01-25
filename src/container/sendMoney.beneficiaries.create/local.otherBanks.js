@@ -16,10 +16,12 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import {TransferProcess} from '../../components/TransferProcess';
 import type {Beneficiaries_SendMoney_Context_Type} from './index';
 import {SelectInput} from '../../components/inputFields/SelectInput';
+import {useNavigation} from '@react-navigation/core';
 
 type Props = {};
 export const LocalTransfer_OtherBanks = (props: Props) => {
     const Beneficiaries_SendMoney_States: Beneficiaries_SendMoney_Context_Type = React.useContext(Beneficiaries_SendMoney_Context);
+    const navigation = useNavigation();
     const [showEnterAmt, setShowEnterAmt] = React.useState(false);
     const [initialValues, setInitialValues] = React.useState({iban: '', fullName: ''});
     const [banksList, setBanksList] = React.useState(null);
@@ -61,7 +63,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
         if (isFinished) {
             //todo check why the field is not cleared
             setInitialValues({mobile: ''});
-            props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
+            navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
         }
     }, []);
 

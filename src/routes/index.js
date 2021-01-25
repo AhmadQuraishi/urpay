@@ -1,7 +1,7 @@
 // @flow
 
 import * as React from 'react';
-import {Platform} from 'react-native';
+import {Platform,PanResponder,View} from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
 import PublicNavigation from './routes.public';
 import {NavigationContainer} from '@react-navigation/native';
@@ -14,16 +14,46 @@ import {Util} from '../util';
 import {Topup_Success} from '../container/topup.success';
 import {ComingSoon} from '../components/ComingSoon';
 import type {ReducerTypes} from '../redux/redux.reducers';
+import { RootReducer } from "../../App";
 
 const MainRoutes = (props) => {
     const reduxState: ReducerTypes = useSelector((state) => state);
     const dispatch = useDispatch();
     const showTourStatus = React.useRef(null);
+    let timerId = false
+
 
     React.useEffect(() => {
         getAsyncStorageData();
         //that mean the user is logged in before
     }, []);
+
+    React.useEffect(() => {
+
+            resetInactivityTimeout();
+        //that mean the user is logged in before
+    }, [reduxState.LoginStatus]);
+
+    const logout =()=>{
+    dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+    }
+
+    const panResponder =
+      PanResponder.create({
+          onStartShouldSetPanResponder:()=>{ resetInactivityTimeout()},
+          onStartShouldSetPanResponderCapture: () =>resetInactivityTimeout() ,
+
+      })
+
+
+    const resetInactivityTimeout = () => {
+        if (reduxState.LoginStatus ==LOGIN_STATUS.USER_LOGGED_IN) {
+            console.log("the status", LOGIN_STATUS.USER_LOGGED_IN);
+            timerId = setTimeout(() => {
+                logout()
+            }, 60000*5)
+        }
+    }
 
     const getAsyncStorageData = async () => {
         try {
@@ -81,7 +111,7 @@ const MainRoutes = (props) => {
         return <Splashscreen/>;
     } else {
         return (
-            <>
+            <View style={{ flex: 1 }} {...panResponder.panHandlers}>
                 <NavigationContainer>
                     {
                         reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? navigationType('tab')
@@ -89,7 +119,7 @@ const MainRoutes = (props) => {
                     }
                 </NavigationContainer>
                 {reduxState.ShowComingSoon && <ComingSoon/>}
-            </>
+            </View>
         );
     }
 };

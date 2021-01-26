@@ -38,7 +38,7 @@ export const OnStart = (props: Props) => {
     const checkContactsPermission = async () => {
         const isAuthorized =  await Util.Functions.CheckContactsPermission();
         if(isAuthorized === true){
-            await Util.SharedProcess.GetContactsList()
+            await getContactsList();
         }
     }
 

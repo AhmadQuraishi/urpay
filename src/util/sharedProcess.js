@@ -258,49 +258,95 @@ class SharedProcess {
      * @returns {Promise<void>}
      */
     GetContactsList = async () => {
-        const finalContacts = [];
-        const contactsList = await Contacts.getAll();
+        return new Promise(async (resolve, reject) => {
 
-        for (let x = 0; x < contactsList.length; x++) {
-            const contact = contactsList[x];
-            if (contact.givenName === '') {
-                continue;
-            }
-            for (let y = 0; y < contact.phoneNumbers.length; y++) {
-                let phone = contact.phoneNumbers[y];
-                phone.number = phone.number.replace(/\s/g, '');
-                const index = y;
-                const allowedMobilesReg = new RegExp('^\\+9665[0-9]*|^9665[0-9]*|^009665[0-9]*|^05[0-9]*');
-                if (allowedMobilesReg.test(phone.number) === false) {
+
+            const finalContacts = [];
+            const contactsList = await Contacts.getAll();
+
+            for (let x = 0; x < contactsList.length; x++) {
+                const contact = contactsList[x];
+                if (contact.givenName === '') {
                     continue;
                 }
-                const middleName = contact.middleName ? contact.middleName[0] : '';
-                const letterThum = `${contact.givenName[0]} ${contact.familyName[0]}`;
-                const fullName = [contact.givenName];
-                if (contact.middleName) {
-                    fullName.push(contact.middleName);
-                }
-                if (contact.familyName) {
-                    fullName.push(contact.familyName);
-                }
+                for (let y = 0; y < contact.phoneNumbers.length; y++) {
+                    let phone = contact.phoneNumbers[y];
+                    phone.number = phone.number.replace(/\s/g, '');
+                    const index = y;
+                    const allowedMobilesReg = new RegExp('^\\+9665[0-9]*|^9665[0-9]*|^009665[0-9]*|^05[0-9]*');
+                    if (allowedMobilesReg.test(phone.number) === false) {
+                        continue;
+                    }
 
-                finalContacts.push({
-                    id: `${contact.recordID}-${index + 1}`,
-                    firstName: contact.givenName,
-                    lastName: contact.familyName,
-                    middleName: middleName,
-                    fullName: fullName.join(' '),
-                    mobile: phone.number,
-                    mobileLabel: phone.label,
-                    email: contact.emailAddresses,
-                    img: contact.thumbnailPath,
-                    letterThum: letterThum,
-                });
+
+                    //handle all cases for mobile number to convert them to +9665 format
+                    if (new RegExp('^9665[0-9]*').test(phone.number)) {
+                        phone.number = '+' + phone.number;
+                    } else if (new RegExp('^009665[0-9]*').test(phone.number)) {
+                        phone.number = '+' + phone.number.substring(2);
+                    } else if (new RegExp('^05[0-9]*').test(phone.number)) {
+                        phone.number = '+966' + phone.number.substring(1);
+                    }
+                    //========================================================================
+
+                    const middleName = contact.middleName ? contact.middleName[0] : '';
+                    const letterThum = `${contact.givenName[0]} ${contact.familyName[0]}`;
+                    const fullName = [contact.givenName];
+                    if (contact.middleName) {
+                        fullName.push(contact.middleName);
+                    }
+                    if (contact.familyName) {
+                        fullName.push(contact.familyName);
+                    }
+
+                    finalContacts.push({
+                        id: `${contact.recordID}-${index + 1}`,
+                        firstName: contact.givenName,
+                        lastName: contact.familyName,
+                        middleName: middleName,
+                        fullName: fullName.join(' '),
+                        mobile: phone.number,
+                        mobileLabel: phone.label,
+                        email: contact.emailAddresses,
+                        img: contact.thumbnailPath,
+                        letterThum: letterThum,
+                    });
+                }
             }
-        }
-        //sort by full Name
-        const result = _.sortBy(finalContacts, ['fullName']);
-        RootReducer.dispatch(SetContactsListAction(result));
+            //get all mobile numbers from contacts
+            const mobilesNumber = finalContacts.map(x => x.mobile);
+            //get urPay mobile stored locally
+            let localURPayMobiles = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.URPAY_CONTACTS_MOBILE);
+            /*parse it to javascript array it will return Array<string>; ['+966....',...]
+            * if there is no localMobiles will return empty array*/
+            if (localURPayMobiles) {
+                localURPayMobiles = JSON.parse(localURPayMobiles);
+            } else {
+                localURPayMobiles = [];
+            }
+
+            let finalURPayContactsList = localURPayMobiles;
+            try {
+                const diffList = _.filter(mobilesNumber, x => localURPayMobiles.indexOf(x) === -1);
+                const response = await API.API_Calls.General.consumerContactsFilter({mobileContacts: diffList});
+                /*set current local urPayMobiles as the final and then will check the response if it succeed
+                 then will concatinate*/
+                if (response.withError === false) {
+                    finalURPayContactsList = _.concat(response.body.activeMobileContacts, localURPayMobiles);
+                }
+            } catch (e) {
+                console.log(e);
+            }
+            //sort by full Name
+
+            const result = _.sortBy(finalContacts, (x) => {
+                //add isURPay flag
+                x.isURPay = finalURPayContactsList.indexOf(x.mobile) > -1;
+                return x.fullName;
+            });
+            RootReducer.dispatch(SetContactsListAction(result));
+            resolve();
+        });
     };
 
     IsARBVerification = async (consumerId: string) => {

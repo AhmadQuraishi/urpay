@@ -14,6 +14,7 @@ export const SendMoney = (props: Props) => {
         //todo clear input field
         // props.navigation.addListener('blur',()=>{
         // })
+
     }, []);
 
     const onPageClose = React.useCallback(() => {

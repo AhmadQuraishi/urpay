@@ -4,6 +4,10 @@ import type {APIResponseType, WalletTypes} from '../util/types';
 export interface BeneficiariesInterface {
     getBeneficiaries(req: GetBeneficiariesReqType): Promise<{ body: GetBeneficiariesResType } & APIResponseType>,
 
+    createBeneficiary(req: GetBeneficiariesReqType): Promise<{ body: CreateBeneficiaryResType } & APIResponseType>,
+
+    deleteBeneficiary(req: DeleteBeneficiaryReqType): Promise<{ body: DeleteBeneficiaryResType } & APIResponseType>,
+
 
 }
 
@@ -32,4 +36,43 @@ export type GetBeneficiariesResType = {
         userId: string
     }
 }
+
+export type CreateBeneficiaryReqType = {
+    accountHolderName: string,
+    bankId: string,
+    branchCode: string,
+    branchName: string,
+    iban: string,
+    mobile: string,
+    nickName: string,
+    relationship: string,
+    type: string
+}
+
+export type CreateBeneficiaryResType = {
+    id: string
+}
+
+
+export type DeleteBeneficiaryReqType = {
+    id: string
+}
+
+export type DeleteBeneficiaryResType = {}
+
+export type ValidateBeneficiaryReqType = {
+    accountHolderName: string,
+    bankId: string,
+    branchCode: string,
+    branchName: string,
+    iban: string,
+    mobile: string,
+    nickName: string,
+    relationship: string,
+    type: string
+}
+
+export type ValidateBeneficiaryResType = {}
+
+
 

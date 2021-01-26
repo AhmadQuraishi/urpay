@@ -8,7 +8,12 @@ import type {
     UpdateProfileDetailsReqType,
 } from './consumerMng.types';
 import type {APIConstantsInterface} from './_constants.types';
-import type {GetBeneficiariesReqType} from './beneficiaries.types';
+import type {
+    CreateBeneficiaryReqType,
+    DeleteBeneficiaryReqType,
+    GetBeneficiariesReqType,
+    ValidateBeneficiaryReqType,
+} from './beneficiaries.types';
 import BeneficiariesMapping from './beneficiaries.mapping';
 
 
@@ -32,13 +37,65 @@ class Beneficiaries extends BeneficiariesMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.getBeneficiariesRes(response));
         } catch (e) {
             return Promise.reject(e);
         }
     }
+
+    async createBeneficiary(req: CreateBeneficiaryReqType): any {
+        const FUNCTION_URL = `v1/beneficiaries`;
+
+        const requestData = this.createBeneficiaryReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.createBeneficiaryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async deleteBeneficiary(req: DeleteBeneficiaryReqType): any {
+        const FUNCTION_URL = `v1/beneficiaries`;
+
+        const requestData = this.deleteBeneficiaryReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('delete', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.deleteBeneficiaryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async validateBeneficiary(req: ValidateBeneficiaryReqType): any {
+        const FUNCTION_URL = `v1/beneficiaries/validate`;
+
+        const requestData = this.validateBeneficiaryReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.validateBeneficiaryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
 
 }
 

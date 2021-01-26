@@ -1,14 +1,11 @@
 // @flow
-import type {APIResponseStructureType, APIResponseType, WalletTypes} from '../util/types';
+import type {APIResponseStructureType, APIResponseType} from '../util/types';
 import type {
-    GetConsumerDetailsResType,
-    GetConsumerProfileDisplayDetailsReqType,
-    GetConsumerProfileDisplayDetailsResType,
-    GetWalletConsumedLimitReqType,
-    UpdateProfileDetailsReqType,
-    UpdateProfileDetailsResType,
-} from './consumerMng.types';
-import type {GetBeneficiariesResType} from './beneficiaries.types';
+    CreateBeneficiaryReqType,
+    CreateBeneficiaryResType,
+    DeleteBeneficiaryReqType, DeleteBeneficiaryResType,
+    GetBeneficiariesResType, ValidateBeneficiaryReqType, ValidateBeneficiaryResType,
+} from './beneficiaries.types';
 
 class BeneficiariesMapping {
     validate: (res: APIResponseStructureType)=>*;
@@ -60,6 +57,109 @@ class BeneficiariesMapping {
                         });
                     }),
                 },
+            }
+        );
+    }
+
+
+    createBeneficiaryReq(req: CreateBeneficiaryReqType): * {
+        return {
+            accountHolderName: req.accountHolderName,
+            bankId: req.bankId,
+            branchCode: req.branchCode,
+            branchName: req.branchName,
+            iban: req.iban,
+            mobile: req.mobile,
+            nickName: req.nickName,
+            relationship: req.relationship,
+            type: req.type,
+        };
+    }
+
+    createBeneficiaryRes(res: any): { body: CreateBeneficiaryResType | null } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    id: body.beneficiaryId,
+                },
+            }
+        );
+    }
+
+    deleteBeneficiaryReq(req: DeleteBeneficiaryReqType): * {
+        return {
+            beneficiaryId: req.id,
+        };
+    }
+
+    deleteBeneficiaryRes(res: any): { body: DeleteBeneficiaryResType | null } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {},
+            }
+        );
+    }
+
+    validateBeneficiaryReq(req: ValidateBeneficiaryReqType): * {
+        return {
+            accountHolderName: req.accountHolderName,
+            bankId: req.bankId,
+            branchCode: req.branchCode,
+            branchName: req.branchName,
+            iban: req.iban,
+            mobile: req.mobile,
+            nickName: req.nickName,
+            relationship: req.relationship,
+            type: req.type,
+        };
+    }
+
+    validateBeneficiaryRes(res: any): { body: ValidateBeneficiaryResType | null } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {},
             }
         );
     }

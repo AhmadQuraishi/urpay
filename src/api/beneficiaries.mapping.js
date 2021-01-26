@@ -19,10 +19,10 @@ class BeneficiariesMapping {
 
 
     getBeneficiariesReq(req: any) {
-
+        return req;
     }
 
-    getBeneficiariesRes(res: any): { body: GetBeneficiariesResType } & APIResponseType {
+    getBeneficiariesRes(res: any): { body: GetBeneficiariesResType | null } & APIResponseType {
         const body = res.body;
         const header = res.header;
 
@@ -39,7 +39,27 @@ class BeneficiariesMapping {
         return (
             {
                 withError: false,
-                body:,
+                body: {
+                    count: body.count,
+                    beneficiariesList: body.beneficiaries.map(x => {
+                        return ({
+                            accountHolderName: x.accountHolderName,
+                            bankCode: x.bankCode,
+                            bankName: x.bankName,
+                            branchCode: x.branchCode,
+                            branchName: x.branchName,
+                            iban: x.iban,
+                            id: x.id,
+                            mobile: x.mobile,
+                            nickName: x.nickName,
+                            partyId: x.partyId,
+                            relationship: x.relationship,
+                            status: x.status,
+                            type: x.type,
+                            userId: x.userId,
+                        });
+                    }),
+                },
             }
         );
     }

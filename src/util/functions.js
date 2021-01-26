@@ -1253,6 +1253,11 @@ class Functions {
         return 'hsl(' + h + ', ' + 50 + '%, ' + 40 + '%)';
     };
 
+    ValidIBAN = (ibanValue: string) => {
+        const iban = require('./ibanValidation');
+        return iban.isValid(ibanValue);
+    };
+
 }
 
 

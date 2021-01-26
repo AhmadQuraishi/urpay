@@ -91,6 +91,8 @@ export interface FunctionsInterface {
     GetProfileImageURI(imgName: string, size: 'small' | 'medium'): string
 
     GetNameBgColor(name: string): string,
+
+    ValidIBAN(iban: string): boolean,
 }
 
 export type WalletTypes = 'C' | 'M';

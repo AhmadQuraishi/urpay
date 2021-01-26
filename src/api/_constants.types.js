@@ -50,4 +50,8 @@ export interface APIConstantsInterface {
         REJECTED: string,
         REQUESTED: string,
     };
+
+    BENEFICIARIES_TYPE: {
+        LOCAL: string,
+    }
 }

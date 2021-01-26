@@ -79,7 +79,11 @@ const Pages_EnterAmt = (props: Props) => {
                 });
 
                 if (response.withError === false) {
-                    setConsumedLimit(response.body.length ? response.body[0].outgoingMonthlyConsumption : 0);
+                    if (props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA) {
+                        setConsumedLimit(response.body.length ? response.body[0].incomingMonthlyConsumption : 0);
+                    } else {
+                        setConsumedLimit(response.body.length ? response.body[0].outgoingMonthlyConsumption : 0);
+                    }
                 } else {
                     setConsumedLimit(0);
                 }

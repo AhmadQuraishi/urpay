@@ -12,6 +12,7 @@ export const en = {
         logout: 'Logout',
         done: 'Done',
         helloThere: 'Hello There!',
+        hala: 'Hala',
         sar: 'SAR',
         urPay: 'UR Pay',
         newTrans: 'New Transfer',
@@ -39,7 +40,7 @@ export const en = {
         help_support: 'Help & Support',
         share: 'Share',
         contactPermission: 'Access to Contacts',
-        settings:'Settings',
+        settings: 'Settings',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',

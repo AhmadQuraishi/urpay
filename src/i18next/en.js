@@ -38,6 +38,8 @@ export const en = {
         locator: 'Locator',
         help_support: 'Help & Support',
         share: 'Share',
+        contactPermission: 'Access to Contacts',
+        settings:'Settings',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',
@@ -66,6 +68,7 @@ export const en = {
             8: 'Are you sure you want to change the language. The application will restart',
             9: 'We are working hard to deliver exciting new features.',
             10: 'No records found in this list',
+            11: 'Enable access to your contacts for a better experience with friends',
         },
     },
     dashboard: {

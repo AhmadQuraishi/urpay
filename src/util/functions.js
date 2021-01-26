@@ -7,7 +7,7 @@ import {
     I18nManager,
     Alert as ReactAlert,
     PermissionsAndroid,
-    Share as ReactShare, Animated,
+    Share as ReactShare, Animated, Linking,
 } from 'react-native';
 import moment from 'moment';
 import Keychain from 'react-native-keychain';
@@ -262,11 +262,11 @@ class Functions {
 
     Alert(header: string, message: string, id: string | number, successButtText: string, failureButtText: string, action: (id: any, isSuccess: boolean) => void) {
         const buttons = [];
-        if (successButtText) {
-            buttons.push({text: successButtText, onPress: action.bind(this, id, true)});
-        }
         if (failureButtText) {
             buttons.push({text: failureButtText, onPress: action.bind(this, id, false)});
+        }
+        if (successButtText) {
+            buttons.push({text: successButtText, onPress: action.bind(this, id, true)});
         }
         ReactAlert.alert(header, message, buttons, {cancelable: false});
     };
@@ -1179,6 +1179,14 @@ class Functions {
                 } else if (permissionResult === 'authorized') {
                     resolve(true);
                 } else {
+                    if (askForPermission === true) {
+                        this.Alert(i18n.t('general.contactPermission'), i18n.t('general.messages.11'), '33', i18n.t('general.settings'), i18n.t('general.cancel'), async (id, isSuccess) => {
+                            if (isSuccess === true) {
+                                await Linking.openSettings();
+                            }
+                        });
+
+                    }
                     resolve(false);
                 }
             } else {
@@ -1197,6 +1205,7 @@ class Functions {
                     }
                 } catch (e) {
                     Util.Functions.Logging(e);
+                    resolve(false);
                 }
             }
         });

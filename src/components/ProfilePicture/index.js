@@ -49,7 +49,7 @@ export const ProfilePicture = (props: Props): any => {
 
             {
                 props.showName &&
-                <Text size={2}
+                <Text size={2} numberOfLines={1}
                       style={[style.userName, props.profileNamePosition === 'right' ? style.userNameRowView : null, props.profileNameTextStyle]}>
                     {props.profileName ? props.profileName : t('general.helloThere')}
                 </Text>

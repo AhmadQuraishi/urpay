@@ -52,12 +52,10 @@ export const RequestMoney = (props: Props) => {
                                 navigation={props.navigation} type={'requestMoney'}/>
             {
                 showEnterAmount &&
-                <Modal visible={showEnterAmount} transparent={true}>
-                    <TransferProcess transferType={'requestMoney'}
-                                     amount={null}
-                                     sendTo={selectedContactDetails.current.mobile}
-                                     close={closeTransferProcess}/>
-                </Modal>
+                <TransferProcess transferType={'requestMoney'}
+                                 amount={null}
+                                 sendTo={selectedContactDetails.current.mobile}
+                                 close={closeTransferProcess}/>
             }
             <Loader visible={showLoader}/>
         </>

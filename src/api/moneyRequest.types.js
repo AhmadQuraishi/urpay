@@ -35,8 +35,9 @@ export type MoneyRequestUpdateResType = {
 export type MoneyRequestListInquiryReqType = {
     onlyPending: boolean,
     requesterTerminalId?: string,
-    requestUserRole: string
-
+    requestUserRole: string,
+    limit: number,
+    offset: number,
 }
 export type MoneyRequestListInquiryResType = {
     moneyRequests: Array<{
@@ -118,8 +119,8 @@ export type MoneyRequestValidateResType = {
     receiverNameEn: string
 }
 export type MoneyRequestCreateReqType = {
-    amount:number,
-    currency:string,
+    amount: number,
+    currency: string,
     receiverMobileNumber: string,
     requesterMobileNumber: string,
     requesterTerminalId: number,

@@ -70,6 +70,7 @@ export const ListView = (props: Props) => {
             <SectionList
                 sections={props.data}
                 renderSectionHeader={sectionHeader}
+                contentContainerStyle={{paddingBottom:100}}
                 stickySectionHeadersEnabled={false}
                 renderItem={props.renderComponent}
                 onEndReached={onLoadMore}
@@ -86,6 +87,7 @@ export const ListView = (props: Props) => {
         return (
             <FlatList
                 data={props.data}
+                contentContainerStyle={{paddingBottom: 100}}
                 renderItem={props.renderComponent}
                 onEndReached={onLoadMore}
                 onEndReachedThreshold={0.1}

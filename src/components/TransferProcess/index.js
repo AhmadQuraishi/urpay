@@ -477,7 +477,14 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         });
     };
 
-
+ const appHeaderRender=React.useCallback(()=>{
+     switch(props.transferType){
+         case "requestMoney":
+           return "general.newMoneyReq"
+         default:
+             return "general.newTrans"
+     }
+ },[])
     return (
         <TransferProcessContext.Provider
             value={{
@@ -490,7 +497,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             {
                 //in case the user close this modal we are going to call parent close
                 showEnterAmount === true &&
-                <TransferProcess_EnterAmt headerTitle={t('general.newTrans')} onMoneyEntered={onMoneyEntered}
+                <TransferProcess_EnterAmt headerTitle={t(appHeaderRender())} onMoneyEntered={onMoneyEntered}
                                           close={props.close} txnType={props.transferType}
                                           showIncludeFeesSwitch={props.transferType === 'toBeneficiary'}/>
             }
@@ -505,7 +512,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
             {
                 showSuccess === true &&
-                <TransferProcess_SuccessPage close={props.close.bind(this, true)}/>
+                <TransferProcess_SuccessPage   transferType={props.transferType} close={props.close.bind(this, true)}/>
             }
             {
                 submitting === true && <Loader visible={true}/>

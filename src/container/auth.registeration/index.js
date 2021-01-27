@@ -19,6 +19,7 @@ import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessA
 import {useTranslation} from 'react-i18next';
 
 
+
 type Props = {
     navigation: any,
     route: any,

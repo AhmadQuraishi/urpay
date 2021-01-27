@@ -26,7 +26,7 @@ import Registration_IDVerification from '../container/auth.registration.idVerifi
 import {Registration_AbsherVerification_OTP} from '../container/auth.registration.absherVerification.otp';
 import {Dashboard_Camera} from '../container/dashboard/camera';
 import HelpCenter from '../container/helpCenter';
-
+import {View} from "react-native"
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -199,6 +199,7 @@ const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
                         );
                     })
                 }
+
             </Tabs.Navigator>
         );
     } else {

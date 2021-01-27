@@ -16,6 +16,7 @@ export const en = {
         sar: 'SAR',
         urPay: 'UR Pay',
         newTrans: 'New Transfer',
+        newMoneyReq: 'New Money Request',
         changeLanguage: 'Change Language',
         comingSoon: 'Coming soon!',
         resend: 'Resend',
@@ -168,11 +169,14 @@ export const en = {
         foundInURPay: 'URPAY CUSTOMER',
         notFoundInURPay: 'INVITE OR SEND MONEY',
     },
+
     transfer: {
         confirm: 'Confirm',
         payment: 'Payment',
         sendMoneyTo: 'Send Money To',
+        requestMoneyFrom:"Request Money From",
         from: 'From',
+        to:"TO",
         selectedAccount: 'Selected Account',
         availableIn: 'Available In',
         instant: 'Instant',
@@ -195,6 +199,7 @@ export const en = {
             1: 'Your transfer in the amount',
             2: 'The recipient is not a URPay customer. The amount will be deducted from your wallet and reserved for 2 working days unless claimed by recipient.',
             3: `The number entered doesn't belong to URPay customer. Would you like to proceed by sending a request`,
+            4: 'Your money request in the amount',
         },
     },
     successPage: {

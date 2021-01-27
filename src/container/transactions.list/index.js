@@ -151,7 +151,7 @@ export const TransactionsList = (props: Props) => {
                 break;
             case 'yesterday':
                 dateFrom = moment().subtract(1, 'days');
-                dateTo = moment().format('DD/MM/YYYY');
+                dateTo = moment();
                 break;
             case 'last7Dasy':
                 dateFrom = moment().subtract(7, 'days');

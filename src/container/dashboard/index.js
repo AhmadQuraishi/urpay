@@ -49,7 +49,6 @@ export const Dashboard = (props: Props): any => {
      * @param isEmpty
      */
     const transactionsListStatus = (isEmpty: booelan) => {
-        console.log('---->', isEmpty);
         if (isEmpty === false) {
             disableTxnModalSlider.current = true;
         }

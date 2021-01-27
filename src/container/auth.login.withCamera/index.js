@@ -161,7 +161,6 @@ export const Login_WithCamera = (props: Props): * => {
 
 
         const getProfileImg = (img) => {
-            console.log('---->', img);
             if (img) {
                 return Util.Functions.GetProfileImageURI(img, 'small');
             } else {

@@ -70,6 +70,7 @@ export const en = {
             9: 'We are working hard to deliver exciting new features.',
             10: 'No records found in this list',
             11: 'Enable access to your contacts for a better experience with friends',
+            12: 'The session has been expired',
         },
     },
     dashboard: {
@@ -318,7 +319,9 @@ export const en = {
         expense: 'Expense',
         txnDetails: 'Transaction Details',
         sender: 'Sender',
+        senderMobile: 'Sender Mobile',
         receiver: 'Receiver',
+        receiverMobile: 'Receiver Mobile',
         addMoney: 'Add Money',
         cardEndingWith: 'Card Ending With',
     },

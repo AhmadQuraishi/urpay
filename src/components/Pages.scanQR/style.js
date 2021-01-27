@@ -5,10 +5,12 @@ import {AppStyles} from "../../App.style";
 
 const style = StyleSheet.create({
     mainContainer: {
+        flex:1,
         justifyContent: 'center',
         alignItems: 'center'
     },
     overlay: {
+        flex: 1,
         position: 'absolute',
         width: '100%',
         height: '100%',

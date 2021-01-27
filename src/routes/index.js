@@ -15,7 +15,7 @@ import {Topup_Success} from '../container/topup.success';
 import {ComingSoon} from '../components/ComingSoon';
 import type {ReducerTypes} from '../redux/redux.reducers';
 import { RootReducer } from "../../App";
-
+import BackgroundTimer from 'react-native-background-timer';
 const MainRoutes = (props) => {
     const reduxState: ReducerTypes = useSelector((state) => state);
     const dispatch = useDispatch();
@@ -24,13 +24,17 @@ const MainRoutes = (props) => {
 
 
     React.useEffect(() => {
+
         getAsyncStorageData();
+
         //that mean the user is logged in before
     }, []);
 
     React.useEffect(() => {
+        if(Platform.OS=="android"){
+        BackgroundTimer.clearTimeout(timerId);}
+        resetInactivityTimeout()
 
-            resetInactivityTimeout();
         //that mean the user is logged in before
     }, [reduxState.LoginStatus]);
 
@@ -48,12 +52,39 @@ const MainRoutes = (props) => {
 
     const resetInactivityTimeout = () => {
         if (reduxState.LoginStatus ==LOGIN_STATUS.USER_LOGGED_IN) {
-            console.log("the status", LOGIN_STATUS.USER_LOGGED_IN);
-            timerId = setTimeout(() => {
-                logout()
-            }, 60000*5)
+            if(Platform.OS =="android"){
+
+                BackgroundTimer.clearTimeout(timerId);
+                timerId = BackgroundTimer.setTimeout(() => {
+                    // this will be executed once after 10 seconds
+                    // even when app is the the background
+
+                    logout()
+                }, 300000);
+
+// Cancel the timeout if necessary
+
+            }
+            else{
+
+                BackgroundTimer.start();
+                BackgroundTimer.clearTimeout(timerId);
+                timerId = BackgroundTimer.setTimeout(() => {
+                    // this will be executed once after 10 seconds
+                    // even when app is the the background
+
+                    console.log('tac');
+                    logout()
+                }, 300000);
+                BackgroundTimer.stop();
+            }
+            }
+//rest of code will be performing for iOS on background too
+
+
+
         }
-    }
+
 
     const getAsyncStorageData = async () => {
         try {
@@ -108,8 +139,8 @@ const MainRoutes = (props) => {
     };
 
     if (reduxState.LoginStatus === null) {
-        return <Splashscreen/>;
-    } else {
+        return <Splashscreen/>;}
+    else {
         return (
             <View style={{ flex: 1 }} {...panResponder.panHandlers}>
                 <NavigationContainer>
@@ -121,7 +152,7 @@ const MainRoutes = (props) => {
                 {reduxState.ShowComingSoon && <ComingSoon/>}
             </View>
         );
-    }
-};
+
+}};
 
 export default MainRoutes;

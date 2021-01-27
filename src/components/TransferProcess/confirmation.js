@@ -35,7 +35,22 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
     const onClose = React.useCallback(() => {
         confirmModalRef.current.onClose();
     }, []);
-
+    const firstPart=React.useCallback(()=>{
+        switch(props.transferType){
+            case "requestMoney":
+                return "transfer.requestMoneyFrom"
+            default:
+                return 'transfer.sendMoneyTo'
+        }
+    },[props.transferType])
+    const secondParticipator =React.useCallback(()=>{
+        switch(props.transferType){
+            case "requestMoney":
+                return "transfer.to"
+            default:
+                return 'transfer.from'
+        }
+    },[props.transferType])
 
     return (
         <SliderModal ref={confirmModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
@@ -66,7 +81,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                             <View>
                                 <Text size={2} weight={'light'}
                                       style={[style.rowSubHeaderColor, {marginBottom: 10}]}>
-                                    {t('transfer.sendMoneyTo')}
+                                    {t(firstPart())}
                                 </Text>
                                 {
                                     transferProcessContext.sendToDetails === null ?

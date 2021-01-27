@@ -16,8 +16,9 @@ const style = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         alignSelf: 'center',
-        marginTop: 20,
+        marginTop: 30,
         width: "80%",
+        flexWrap:"wrap"
     },
     title: {
         color: AppStyles.primary_color_2,
@@ -26,7 +27,8 @@ const style = StyleSheet.create({
     },
     subTitle: {
         color: AppStyles.base_color_3,
-        textAlign: 'center'
+        textAlign: 'center',
+        fontSize:18
     },
     indicatorContainer: {
         flexDirection: 'row',
@@ -37,7 +39,7 @@ const style = StyleSheet.create({
     },
     getStartedButt: {
         width: "80%",
-        marginTop:50
+        marginTop:30
     },
 
 })

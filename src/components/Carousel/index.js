@@ -97,68 +97,72 @@ class Carousel extends React.Component<Props, State> {
 
     render() {
         return (
-            <View style={style.mainPageContainer}>
-                <View style={[{height: this._deviceHeight * 0.7}]}>
-                    <ScrollView disableIntervalMomentum={true} pagingEnabled={true} horizontal={true}
-                                scrollEventThrottle={16} showsHorizontalScrollIndicator={false}
-                                directionalLockEnabled={true} onScrollEndDrag={this.onScrollEnd}
-                                onScroll={this.onScroll}
-                    >
-                        {
-                            this.props.data.map((dt, index) => {
-                                return (
-                                    <View style={{flexDirection: 'column'}}
-                                          key={index}>
-                                        <View style={{
-                                            width: this._deviceWidth,
-                                            flex: 1,
-                                            justifyContent: 'center',
-                                            alignItems: 'center',
-                                            overflow: 'hidden'
-                                        }}>
+          <View style={style.mainPageContainer}>
+              <View style={[{height: this._deviceHeight * 0.75}]}>
+                  <ScrollView disableIntervalMomentum={true} pagingEnabled={true} horizontal={true}
+                              scrollEventThrottle={16} showsHorizontalScrollIndicator={false}
+                              directionalLockEnabled={true} onScrollEndDrag={this.onScrollEnd}
+                              decelerationRate={0.5}
+                              onScroll={this.onScroll}>
+                      {
+                          this.props.data.map((dt, index) => {
+                              return (
+                                <View style={{flexDirection: 'column'}}
+                                      key={index}>
+                                    <View style={{
+                                        width: this._deviceWidth,
+                                        flex: 1,
+                                        justifyContent: 'center',
+                                        alignItems: 'center',
+                                        overflow: 'hidden',
+                                        alignSelf:"center"
+                                    }}>
 
-                                            <Image source={require('../../assets/img/sliderBG.png')}
-                                                   resizeMode={'cover'}
-                                                   style={[{
-                                                       width: this._deviceWidth + 100,
-                                                       position: 'absolute',
-                                                       top: 30,
-                                                   }, index % 2 === 0 ? {left: -100} : {
-                                                       right: -100,
-                                                       transform: [{rotate: '300deg'}]
-                                                   }]}/>
+                                        <Image source={require('../../assets/img/sliderBG.png')}
+                                               resizeMode={'cover'}
+                                               style={[{
+                                                   width: this._deviceWidth + 100,
+                                                   position: 'absolute',
+                                                   top: 30,
+                                               }, index % 2 === 0 ? {left: -100} : {
+                                                   right: -100,
+                                                   transform: [{rotate: '300deg'}]
+                                               }]}/>
+                                        <View style={{ justifyContent: 'space-between',flex:1}}>
                                             <Image source={dt.img}
-                                                   style={{height: 250, width: 250, left: 10, alignSelf: 'center'}}
+                                                   style={{height: 250, width: 250, left: 10, alignSelf: 'center', marginTop: 120,}}
                                                    resizeMode={'contain'}/>
+                                            <View style={style.textContainer}>
+                                                <Text size={9} weight={'bold'} style={style.title}>{dt.title}</Text>
+                                                <Text size={7} weight={'regular'} style={style.subTitle}>{dt.subTitle}</Text>
+                                            </View>
 
                                         </View>
-                                        <View style={style.textContainer}>
-                                            <Text size={9} weight={'bold'} style={style.title}>{dt.title}</Text>
-                                            <Text size={7} weight={'regular'} style={style.subTitle}>{dt.subTitle}</Text>
-                                        </View>
+
                                     </View>
-                                );
-                            })
-                        }
-                    </ScrollView>
-                </View>
-                <View style={style.indicatorContainer}>
-                    {
-                        this.props.data.map((x, index) => {
-                            return (
-                                <Animated.View key={index} style={{
-                                    width: this.animationEffect(index),
-                                    height: 5,
-                                    borderRadius: 6,
-                                    backgroundColor: this.props.indicatorColor,
-                                    opacity: this.animationEffectColor(index),
-                                    marginLeft: 3,
-                                }}/>);
-                        })
-                    }
-                </View>
-                <Button label={'Get Started'} action={this.props.action} style={style.getStartedButt} type={"primary"}/>
-            </View>
+                                </View>
+                              );
+                          })
+                      }
+                  </ScrollView>
+              </View>
+              <View style={style.indicatorContainer}>
+                  {
+                      this.props.data.map((x, index) => {
+                          return (
+                            <Animated.View key={index} style={{
+                                width: this.animationEffect(index),
+                                height: 5,
+                                borderRadius: 6,
+                                backgroundColor: this.props.indicatorColor,
+                                opacity: this.animationEffectColor(index),
+                                marginLeft: 3,
+                            }}/>);
+                      })
+                  }
+              </View>
+              <Button label={'Get Started'} action={this.props.action} style={style.getStartedButt} type={"primary"}/>
+          </View>
         );
     };
 };

@@ -104,14 +104,14 @@ class SharedProcess {
             }
 
             try {
-                const FCMToken = await messaging().getToken();
-                if (FCMToken) {
-                    try {
-                        await API.API_Calls.Notifications.notificationTokenManage({pushNotificationToken: FCMToken});
-                    } catch (e) {
-                        console.log(e);
-                    }
-                }
+                // const FCMToken = await messaging().getToken();
+                // if (FCMToken) {
+                //     try {
+                //         await API.API_Calls.Notifications.notificationTokenManage({pushNotificationToken: FCMToken});
+                //     } catch (e) {
+                //         console.log(e);
+                //     }
+                // }
                 const [consumerDetails, walletDetails, tierDetails] = await Promise.all([
                     API.API_Calls.ConsumerMng.getConsumerDetails({consumerId: response.body.consumerId}),
                     API.API_Calls.WalletManage.getWalletDts({walletId: response.body.wallets[0].id}),

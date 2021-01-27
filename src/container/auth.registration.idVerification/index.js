@@ -137,7 +137,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
         }
     }
 
-    notCustomerOf(type) {
+    async notCustomerOf(type) {
         switch (type) {
             case'arb':
                 this.setState({activeOptionIndex: 1});
@@ -157,7 +157,12 @@ class Registration_IDVerification extends React.Component<Props, State> {
                 if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
                     this.props.navigation.goBack();
                 } else {
-                    this.setState({activeOptionIndex: 3});
+                    const isBioSupported = await Util.Functions.IsDeviceSupportBio();
+                    if (isBioSupported) {
+                        this.props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
+                    } else {
+                        this.props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableNotification'}]});
+                    }
                 }
                 break;
 

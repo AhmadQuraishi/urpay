@@ -26,7 +26,6 @@ export const RadioButton = (props: Props) => {
     };
 
     const fieldValue = () => {
-        console.log('-----VALUE: ', props.field);
         return (props.field ? props.field.value : props.value);
     };
     return (

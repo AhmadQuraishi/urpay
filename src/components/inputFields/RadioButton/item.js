@@ -27,7 +27,7 @@ export const RadioButton_Item = (props: Props): * => {
     }, [props.isSelected]);
 
     return (
-        <TouchableWithoutFeedback onPress={props.onPress.bind(this, props.id)}>
+        <TouchableWithoutFeedback onPress={props.onPress.bind(this, props.id)} hitSlop={{top:10,bottom:10}}>
             <View style={{flexDirection: 'row', alignItems: 'center', marginBottom: 15}}>
                 <View style={[style.mainItemContainer, {
                     height: mainSize,

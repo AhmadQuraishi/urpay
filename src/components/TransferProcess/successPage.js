@@ -48,7 +48,11 @@ export const TransferProcess_SuccessPage = (props: Props) => {
                      heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
             <Pages_SuccessPage amt={Util.Functions.MoneyFormat(TransferProcess.txnDetails.total)}
                                closeAction={props.close} type={'transfer'}
-                               actionButton={{label: t('transfer.share'), action: share}}
+                               actionButton={[
+                                   {label: t('transfer.share'), action: share}, {
+                                       label: t('transfer.done'),
+                                       action: props.close,
+                                   }]}
                                message={t('transfer.messages.1')}/>
         </SliderModal>
     );

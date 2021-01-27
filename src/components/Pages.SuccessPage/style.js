@@ -1,6 +1,6 @@
 import {StyleSheet, Dimensions} from 'react-native';
-import {AppStyles} from "../../App.style";
-import {Util} from "../../util";
+import {AppStyles} from '../../App.style';
+import {Util} from '../../util';
 
 const style = StyleSheet.create({
     mainContainer: {
@@ -23,14 +23,14 @@ const style = StyleSheet.create({
         backgroundColor: '#fff',
         width: 30,
         height: 5,
-        borderRadius:5,
-        marginTop:20,
-        marginBottom:20
+        borderRadius: 5,
+        marginTop: 20,
+        marginBottom: 20,
     },
     backButt: {
         width: '100%',
-        marginTop: 100,
-    }
+        marginBottom: 20,
+    },
 
 });
 export default style;

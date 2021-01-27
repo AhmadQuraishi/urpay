@@ -25,27 +25,7 @@ export const Auth_EnableNotifications = (props: Props) => {
     }, []);
 
     const enableNotifications = React.useCallback(async() => {
-        try{
-        const response = await API.API_Calls.ConsumerMng.updateProfileSettings({
-            consumerId: reduxState.UserDetails.consumerId,
-            showProfilePicture: reduxState.UserDetails.showProfilePic,
-            showName: reduxState.UserDetails.showName,
-            preferredLanguage: i18n.language.toUpperCase(),
-            profilePicture: reduxState.UserDetails.profilePic,
-            allowPushNotifications: true,
-            allowQRPaymentBeforeLogin: reduxState.UserDetails.allowQRCodePaymentBeforeLogin,
-        });
-        if (response.withError === true) {
-            dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-        }
-         else {
-            await Util.SharedProcess.GetConsumerDetails(reduxState.UserDetails.consumerId);
 
-        }
-    } catch (e) {
-        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-
-    }
         dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
     }, []);
     return (

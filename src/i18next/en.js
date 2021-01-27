@@ -184,6 +184,12 @@ export const en = {
         yes: 'Yes',
         no: 'No',
         share: 'Share',
+        done: 'Done',
+        all: 'All',
+        today: 'Today',
+        yesterday: 'Yesterday',
+        last7Days: 'Last 7 days',
+        dateRange: 'Date Range',
         messages: {
             1: 'Your transfer in the amount',
             2: 'The recipient is not a URPay customer. The amount will be deducted from your wallet and reserved for 2 working days unless claimed by recipient.',

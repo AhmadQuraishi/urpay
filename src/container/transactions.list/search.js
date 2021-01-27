@@ -18,7 +18,7 @@ import {Util} from '../../util';
 import {RadioButton} from '../../components/inputFields/RadioButton';
 
 
-export type SearchValuesType = { dateFrom?: string, dateTo?: string, type?: string, selectedDateType: 'today' | 'yesterday' | 'last7Dasy' | 'dateRange' };
+export type SearchValuesType = { dateFrom?: string, dateTo?: string, type?: string, selectedDateType: 'today' | 'yesterday' | 'last7Dasy' | 'dateRange', sign: string, };
 type Props = {
     initialValues: SearchValuesType,
     onClose: ()=>void,
@@ -32,13 +32,48 @@ export const TransactionSearch = (props: Props) => {
 
     }, []);
 
+    /**
+     * Get transaction type based on the sign, all/credit/debit
+     */
     const getTransactionsListTypes = () => {
-        return (
-            Object.keys(Util.Constants.TRANSACTION_REQUEST_TYPES).map(x => ({
-                label: t(`general.transactionRequestType.${x}`),
-                value: x,
-            }))
-        );
+
+        let list;
+        switch (props.initialValues.sign) {
+            case Util.Constants.TRANSACTION_TYPES.CREDIT:
+                list = [
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
+                ];
+                break;
+            case Util.Constants.TRANSACTION_TYPES.DEBIT:
+                list = [
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
+                ];
+                break;
+            default:
+                list = [
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
+                ];
+
+        }
+        return (list.map(x => ({
+            label: t(`general.transactionRequestType.${x}`),
+            value: x,
+        })));
     };
 
     const onClose = React.useCallback(() => {
@@ -56,6 +91,7 @@ export const TransactionSearch = (props: Props) => {
         props.onSearch({});
         sliderRef.current.onClose();
     }, []);
+
 
     return (
         <SliderModal

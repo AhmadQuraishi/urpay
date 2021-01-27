@@ -177,6 +177,16 @@ class SharedProcess {
                 reject(e);
                 return;
             }
+
+            try {
+                const contactEnabled = await Util.Functions.CheckContactsPermission(false);
+                if (contactEnabled === true) {
+                    this.GetContactsList();
+                }
+            }catch (e){
+                console.log(e);
+            }
+
         });
     }
 
@@ -259,8 +269,6 @@ class SharedProcess {
      */
     GetContactsList = async () => {
         return new Promise(async (resolve, reject) => {
-
-
             const finalContacts = [];
             const contactsList = await Contacts.getAll();
 

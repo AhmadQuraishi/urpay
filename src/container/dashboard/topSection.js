@@ -35,7 +35,7 @@ export const Dashboard_TopSection = (props: Props): * => {
     };
 
     const getProfileName = () => {
-        if (reduxState.UserDetails.consumerName) {
+        if (reduxState.UserDetails.consumerFirstName && reduxState.UserDetails.consumerFirstName?.en) {
             if (reduxState.UserDetails.consumerName && reduxState?.UserDetails?.consumerFirstName[i18n.language]) {
                 return `${t('general.hala')} ${reduxState?.UserDetails?.consumerFirstName[i18n.language]}`;
             } else {

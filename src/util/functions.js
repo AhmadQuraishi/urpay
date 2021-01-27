@@ -7,7 +7,7 @@ import {
     I18nManager,
     Alert as ReactAlert,
     PermissionsAndroid,
-    Share as ReactShare, Animated,
+    Share as ReactShare, Animated, Linking,
 } from 'react-native';
 import moment from 'moment';
 import Keychain from 'react-native-keychain';
@@ -262,11 +262,11 @@ class Functions {
 
     Alert(header: string, message: string, id: string | number, successButtText: string, failureButtText: string, action: (id: any, isSuccess: boolean) => void) {
         const buttons = [];
-        if (successButtText) {
-            buttons.push({text: successButtText, onPress: action.bind(this, id, true)});
-        }
         if (failureButtText) {
             buttons.push({text: failureButtText, onPress: action.bind(this, id, false)});
+        }
+        if (successButtText) {
+            buttons.push({text: successButtText, onPress: action.bind(this, id, true)});
         }
         ReactAlert.alert(header, message, buttons, {cancelable: false});
     };
@@ -811,6 +811,10 @@ class Functions {
                 return 'VISA';
             case Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
                 return 'MADA';
+            case Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
+                return i18n.t('general.transactionRequestType.PAY_DYNAMIC_QR');
+            case Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
+                return i18n.t('general.transactionRequestType.PAY_STATIC_QR');
             default:
                 return '---';
         }
@@ -887,8 +891,8 @@ class Functions {
                 showData = {
                     id: txnData.transactionReferenceId,
                     title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
-                    subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
-                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
+                    subTitle: this.GetTxnType(txnData.transactionRequestType),
+                    amount: this.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
                     icon: {bg: AppStyles.primary_color_2, color: AppStyles.base_color_10},
                     logoType: 'text',
@@ -898,11 +902,12 @@ class Functions {
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
+                console.log('---->', txnData);
                 showData = {
                     id: txnData.transactionReferenceId,
                     title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
-                    subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
-                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
+                    subTitle: this.GetTxnType(txnData.transactionRequestType),
+                    amount: this.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
                     logoType: 'text',
                     type: txnData.transactionType,
@@ -1174,6 +1179,14 @@ class Functions {
                 } else if (permissionResult === 'authorized') {
                     resolve(true);
                 } else {
+                    if (askForPermission === true) {
+                        this.Alert(i18n.t('general.contactPermission'), i18n.t('general.messages.11'), '33', i18n.t('general.settings'), i18n.t('general.cancel'), async (id, isSuccess) => {
+                            if (isSuccess === true) {
+                                await Linking.openSettings();
+                            }
+                        });
+
+                    }
                     resolve(false);
                 }
             } else {
@@ -1192,6 +1205,7 @@ class Functions {
                     }
                 } catch (e) {
                     Util.Functions.Logging(e);
+                    resolve(false);
                 }
             }
         });

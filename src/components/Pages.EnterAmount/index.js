@@ -20,7 +20,7 @@ import {Util} from '../../util';
 import {Amount} from '../Amount';
 import {ProgressBar} from '../ProgressBar';
 import {useTranslation} from 'react-i18next';
-import Switcher from '../Switcher';
+import Switcher from '../inputFields/Switcher';
 import {AppStyles} from '../../App.style';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useSelector} from 'react-redux';
@@ -79,7 +79,11 @@ const Pages_EnterAmt = (props: Props) => {
                 });
 
                 if (response.withError === false) {
-                    setConsumedLimit(response.body.length ? response.body[0].outgoingMonthlyConsumption : 0);
+                    if (props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA) {
+                        setConsumedLimit(response.body.length ? response.body[0].incomingMonthlyConsumption : 0);
+                    } else {
+                        setConsumedLimit(response.body.length ? response.body[0].outgoingMonthlyConsumption : 0);
+                    }
                 } else {
                     setConsumedLimit(0);
                 }

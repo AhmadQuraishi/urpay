@@ -63,8 +63,8 @@ export const SelectInput = (props: Props) => {
         if (props.form) {
             const found = _.find(props.options, {value: value});
             if (found) {
-                props.form.setFieldValue(props.field.name, value);
                 props.form.setFieldTouched(props.field.name, true);
+                props.form.setFieldValue(props.field.name, value);
             }
         } else {
             props.onValueChange(value);

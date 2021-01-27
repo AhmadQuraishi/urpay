@@ -171,7 +171,7 @@ class PaymentsMapping {
         }
         return ({
             amount: {
-                value: req.amt,
+                value: parseFloat(req.amt),
                 currency: req.currency,
             },
             walletNumber: req.walletNum,

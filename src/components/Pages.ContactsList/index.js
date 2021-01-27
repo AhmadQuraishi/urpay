@@ -136,6 +136,8 @@ class Pages_ContactsList extends React.Component<Props, State> {
         let mobile;
         if (item.mobile[0] === '+') {
             mobile = item.mobile;
+        } else if (item.mobile.substring(0, 2) === '00') {
+            mobile = `+${item.mobile.substring(2)}`;
         } else {
             mobile = `${Util.Constants.COUNTRY_CODE}${item.mobile.substring(1)}`;
         }

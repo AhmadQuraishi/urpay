@@ -109,7 +109,7 @@ const PrivateRoutes = () => ([
         visible: true,
     },
     {
-        name: 'SendMoney',
+        name: 'Cards2',
         component: SendMoneyRoutes,
         iconName: 'Cards',
         label: i18n.t('general.cards'),

@@ -155,7 +155,7 @@ export const Requests_RequestList = (props: Props) => {
             );
         } else if (isIncomingTabSelected === false && itemStatus === API.CONSTANTS.REQUEST_MONEY_LIST_STATUSES.REQUESTED) {
             actionsList.push(
-                {label: t('requests.cancel'), action: manageRequest.bind(this, item.id, 'cancel'), type: 'tertiary'},
+                {label: t('requests.cancelButt'), action: manageRequest.bind(this, item.id, 'cancel'), type: 'tertiary'},
             );
         }
 

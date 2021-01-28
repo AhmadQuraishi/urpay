@@ -141,7 +141,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
     renderItem = ({item}) => {
         return (
             <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                <SendMoney_Item name={item.fullName} type={item.mobile} img={item.img}
+                <SendMoney_Item name={item.fullName} secondRow={item.mobile} img={item.img}
                                 rightIcons={[{icon: '', action: () => null}]}/>
             </TouchableOpacity>
         );

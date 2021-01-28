@@ -2,11 +2,11 @@
 import * as React from 'react';
 import {View, TouchableOpacity, Vibration} from 'react-native';
 import style from './style';
-import {RNCamera} from "react-native-camera";
-import Icon from "../Icons";
-import Text from "../Text";
-import {Util} from "../../util";
-import {useTranslation} from "react-i18next";
+import {RNCamera} from 'react-native-camera';
+import Icon from '../Icons';
+import Text from '../Text';
+import {Util} from '../../util';
+import {useTranslation} from 'react-i18next';
 
 type Props = {
     scannedQRCode: (code: string)=>void,
@@ -29,13 +29,14 @@ export const Pages_ScanQR = (props: Props) => {
         }
     }, [props.enableQRScanning]);
     return (
-        <View style={[style.mainContainer,props.style]}>
+        <View style={[style.mainContainer, props.style]}>
             <RNCamera captureAudio={false} barCodeTypes={[RNCamera.Constants.BarCodeType.qr]}
                       style={{width: '100%', height: '100%'}} onBarCodeRead={onScan}/>
             <View style={style.overlay}/>
             <Icon name={'Scanning'} width={300} height={300} fill={'rgba(255,255,255,0.5)'}
                   style={{position: 'absolute'}}/>
             <View style={style.centerIcon}>
+                <Icon name={'Animation_Scanning'} fill={'#fff'} style={{width:'100%', height:'100%', position:'absolute'}}/>
                 <View style={{width: 30, height: 30}}>
                     <Icon name={'ScanQR'} fill={'#fff'}/>
                 </View>

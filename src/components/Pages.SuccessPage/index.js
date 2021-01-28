@@ -68,7 +68,7 @@ export const Pages_SuccessPage = (props: Props): any => {
                 {
                     props.actionButton && props.actionButton.map((butt, index) => {
                         return (
-                            <Button label={butt.label} type={'quaternary'} loading={false}
+                            <Button label={butt.label} type={'primary'} loading={false}
                                     action={butt.action}
                                     style={[style.backButt, {marginTop: index === 0 ? 100 : 0}]}
                                     fontStyle={{color: AppStyles.primary_color_2}}/>

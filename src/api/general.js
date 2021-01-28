@@ -36,7 +36,7 @@ class General extends GeneralMapping {
     }
 
     async getPromotionsList(req: GetPromotionsListReqType): any {
-        const FUNCTION_URL = `content/banners`;
+        const FUNCTION_URL = `banners`;
 
         const requestData = this.getPromotionsListReq(req);
         const msgRqHdr: APIHeaderType = {};

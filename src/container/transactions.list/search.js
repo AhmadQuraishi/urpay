@@ -15,9 +15,12 @@ import {useTranslation} from 'react-i18next';
 import Button from '../../components/Button';
 import {DatePicker} from '../../components/inputFields/DatePicker';
 import {Util} from '../../util';
+import {RadioButton} from '../../components/inputFields/RadioButton';
 
+
+export type SearchValuesType = { dateFrom?: string, dateTo?: string, type?: string, selectedDateType: 'today' | 'yesterday' | 'last7Dasy' | 'dateRange', sign: string, };
 type Props = {
-    initialValues: { dateFrom?: string, dateTo?: string, type?: string },
+    initialValues: SearchValuesType,
     onClose: ()=>void,
     onSearch: ()=>void,
 };
@@ -29,13 +32,48 @@ export const TransactionSearch = (props: Props) => {
 
     }, []);
 
+    /**
+     * Get transaction type based on the sign, all/credit/debit
+     */
     const getTransactionsListTypes = () => {
-        return (
-            Object.keys(Util.Constants.TRANSACTION_REQUEST_TYPES).map(x => ({
-                label: t(`general.transactionRequestType.${x}`),
-                value: x,
-            }))
-        );
+
+        let list;
+        switch (props.initialValues.sign) {
+            case Util.Constants.TRANSACTION_TYPES.CREDIT:
+                list = [
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
+                ];
+                break;
+            case Util.Constants.TRANSACTION_TYPES.DEBIT:
+                list = [
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
+                ];
+                break;
+            default:
+                list = [
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
+                ];
+
+        }
+        return (list.map(x => ({
+            label: t(`general.transactionRequestType.${x}`),
+            value: x,
+        })));
     };
 
     const onClose = React.useCallback(() => {
@@ -53,11 +91,13 @@ export const TransactionSearch = (props: Props) => {
         props.onSearch({});
         sliderRef.current.onClose();
     }, []);
+
+
     return (
         <SliderModal
             ref={sliderRef}
             isModal={true}
-            heightSizes={[400]}
+            heightSizes={[560]}
             selectedHeightIndex={1}
             onClose={props.onClose}
             bgColor={AppStyles.base_color_10}>
@@ -75,7 +115,7 @@ export const TransactionSearch = (props: Props) => {
                   onSubmit={onSubmit}
             >
                 {
-                    ({handleSubmit, isSubmitting, resetForm}) => (
+                    ({handleSubmit, isSubmitting, resetForm, values}) => (
                         <FormBody backgroundColor={AppStyles.base_color_10} handleKeyboard={true}>
                             <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
                                 <Field name={'type'} component={SelectInput}
@@ -84,27 +124,42 @@ export const TransactionSearch = (props: Props) => {
                                        options={getTransactionsListTypes()}
                                        style={{marginBottom: 20}}/>
 
-                                <Text size={2} style={{color: AppStyles.base_color_5, marginBottom: 10}}>
-                                    {t('transactions.dateRange')}
-                                </Text>
-                                <View style={{
-                                    flexDirection: 'row',
-                                    alignItems: 'center',
-                                    justifyContent: 'space-between',
-                                    marginBottom: 20,
-                                }}>
-                                    <Field name={'dateFrom'} component={DatePicker}
-                                           label={'From'} placeholder={'dd-mm-yyyy'}
-                                           style={{flex: 1, marginRight: 5}}/>
 
+                                <View style={{paddingLeft: 2}}>
+                                    <Text size={2} style={{color: AppStyles.base_color_5, marginBottom: 10}}>
+                                        {t('transactions.dateRange')}
+                                    </Text>
 
-                                    <Field name={'dateTo'} component={DatePicker}
-                                           label={'To'} placeholder={'dd-mm-yyyy'}
+                                    <Field name={'selectedDateType'} component={RadioButton} size={20}
+                                           options={[
+                                               {label: t('transfer.today'), value: 'today'},
+                                               {label: t('transfer.yesterday'), value: 'yesterday'},
+                                               {label: t('transfer.last7Days'), value: 'last7Dasy'},
+                                               {label: t('transfer.dateRange'), value: 'dateRange'},
+                                           ]}
                                            style={{flex: 1, marginLeft: 5}}/>
-                                    <View style={{marginTop: 20, marginLeft: 5}}>
-                                        <Icon fill={AppStyles.base_color_4} name={'Calender'} width={20} height={20}
-                                              style={{marginTop: 8}}/>
-                                    </View>
+                                    {
+                                        values.selectedDateType === 'dateRange' &&
+                                        <View style={{
+                                            flexDirection: 'row',
+                                            alignItems: 'center',
+                                            justifyContent: 'space-between',
+                                            marginBottom: 20,
+                                        }}>
+                                            <Field name={'dateFrom'} component={DatePicker}
+                                                   label={'From'} placeholder={'dd-mm-yyyy'}
+                                                   style={{flex: 1, marginRight: 5}}/>
+
+                                            <Field name={'dateTo'} component={DatePicker}
+                                                   label={'To'} placeholder={'dd-mm-yyyy'}
+                                                   style={{flex: 1, marginLeft: 5}}/>
+                                            <View style={{marginTop: 20, marginLeft: 5}}>
+                                                <Icon fill={AppStyles.base_color_4} name={'Calender'} width={20}
+                                                      height={20}
+                                                      style={{marginTop: 8}}/>
+                                            </View>
+                                        </View>
+                                    }
                                 </View>
                                 <View style={{flexDirection: 'row', justifyContent: 'space-around', marginTop: 20}}>
                                     <Button label={t('transactions.clearAll')} action={clearAll}

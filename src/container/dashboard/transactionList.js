@@ -61,6 +61,7 @@ export const Dashboard_TransactionsList = (props: Props): * => {
     }, []);
 
     const onTxnPressed = React.useCallback((id) => {
+        props.modalRef.current.returnToInitial();
         navigation.push(PrivateRoutes.DASHBOARD.TRANSACTION_DETAILS, {txnId: id});
     }, []);
 

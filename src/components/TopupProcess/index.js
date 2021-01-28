@@ -231,7 +231,7 @@ export const TopupProcess = (props: Props) => {
     return (
         <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10}
                      isModal={false}
-                     heightSizes={[430, height * 0.85]} selectedHeightIndex={selectedHeightIndex}>
+                     heightSizes={[430, height * 0.90]} selectedHeightIndex={selectedHeightIndex}>
             {/*this will animate let and right. The SliderModal will handle the animation top and downs */}
             <Animated.View
                 style={{

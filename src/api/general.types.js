@@ -18,6 +18,8 @@ export type GetPromotionsListReqType = {}
 export type GetPromotionsListResType = {
     text_1: string,
     text_2: string,
+    text_1_color:string,
+    text_2_color:string,
     img: string
 }[]
 

@@ -1,7 +1,7 @@
 // @flow
 
 import * as React from 'react';
-import {Platform} from 'react-native';
+import {Platform, PanResponder, View, AppState} from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
 import PublicNavigation from './routes.public';
 import {NavigationContainer} from '@react-navigation/native';
@@ -14,16 +14,100 @@ import {Util} from '../util';
 import {Topup_Success} from '../container/topup.success';
 import {ComingSoon} from '../components/ComingSoon';
 import type {ReducerTypes} from '../redux/redux.reducers';
+import {RootReducer} from '../../App';
+import BackgroundTimer from 'react-native-background-timer';
 
 const MainRoutes = (props) => {
     const reduxState: ReducerTypes = useSelector((state) => state);
     const dispatch = useDispatch();
     const showTourStatus = React.useRef(null);
+    const appState = React.useRef(AppState.currentState);
+    const isLoggedOut = React.useRef(false);
+    let timerId = false;
+
 
     React.useEffect(() => {
         getAsyncStorageData();
+        // AppState.addEventListener('change', _handleAppStateChange);
+
+        // return () => {
+        //     AppState.removeEventListener('change', _handleAppStateChange);
+        // };
         //that mean the user is logged in before
     }, []);
+
+
+    React.useEffect(() => {
+        // if (Platform.OS == 'android') {
+        //     BackgroundTimer.clearTimeout(timerId);
+        // }
+        // resetInactivityTimeout();
+
+        //that mean the user is logged in before
+    }, [reduxState.LoginStatus]);
+
+    const _handleAppStateChange = (nextAppState) => {
+        if (
+            appState.current.match(/inactive|background/) &&
+            nextAppState === 'active') {
+            console.log('App has come to the foreground!');
+            if (isLoggedOut.current === true) {
+                dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+            }
+
+        }
+        appState.current = nextAppState;
+        isLoggedOut.current = false;
+
+    };
+
+    const logout = () => {
+        isLoggedOut.current = true;
+    };
+
+    const panResponder =
+        PanResponder.create({
+            onStartShouldSetPanResponder: () => {
+                resetInactivityTimeout();
+            },
+            onStartShouldSetPanResponderCapture: () => resetInactivityTimeout(),
+
+        });
+
+
+    const resetInactivityTimeout = () => {
+        if (reduxState.LoginStatus == LOGIN_STATUS.USER_LOGGED_IN) {
+            if (Platform.OS == 'android') {
+
+                BackgroundTimer.clearTimeout(timerId);
+                timerId = BackgroundTimer.setTimeout(() => {
+                    // this will be executed once after 10 seconds
+                    // even when app is the the background
+                    dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+                    logout();
+                }, 5 * 60 * 1000);
+
+// Cancel the timeout if necessary
+
+            } else {
+
+                BackgroundTimer.start();
+                BackgroundTimer.clearTimeout(timerId);
+                timerId = BackgroundTimer.setTimeout(() => {
+                    // this will be executed once after 10 seconds
+                    // even when app is the the background
+                    dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+                    console.log('tac');
+                    logout();
+                }, 5 * 60 * 1000);
+                BackgroundTimer.stop();
+            }
+        }
+//rest of code will be performing for iOS on background too
+
+
+    };
+
 
     const getAsyncStorageData = async () => {
         try {
@@ -81,7 +165,7 @@ const MainRoutes = (props) => {
         return <Splashscreen/>;
     } else {
         return (
-            <>
+            <View style={{flex: 1}}>
                 <NavigationContainer>
                     {
                         reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? navigationType('tab')
@@ -89,8 +173,9 @@ const MainRoutes = (props) => {
                     }
                 </NavigationContainer>
                 {reduxState.ShowComingSoon && <ComingSoon/>}
-            </>
+            </View>
         );
+
     }
 };
 

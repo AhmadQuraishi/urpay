@@ -31,12 +31,9 @@ class MoneyRequestMapping {
 
     moneyRequestUpdateReq(req: MoneyRequestUpdateReqType): any {
         return ({
-            moneyRequestId: req.moneyRequestId,
-            moneyRequestUpdateDetails: {
-                action: req.moneyRequestUpdateDetails.action,
-                receiverComments: req.moneyRequestUpdateDetails.receiverComments,
-                sourceWalletNumber: req.moneyRequestUpdateDetails.sourceWalletNumber,
-            },
+            action: req.moneyRequestUpdateDetails.action,
+            receiverComments: req.moneyRequestUpdateDetails.receiverComments,
+            sourceWalletNumber: req.moneyRequestUpdateDetails.sourceWalletNumber,
         });
 
 

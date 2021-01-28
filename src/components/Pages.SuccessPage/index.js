@@ -17,7 +17,7 @@ type Props = {
     closeAction: ()=>void,
     type: 'topUp' | 'transfer',
     message: string,
-    actionButton?: { label: string, action: ()=>void },
+    actionButton?: { label: string, action: ()=>void }[],
 };
 export const Pages_SuccessPage = (props: Props): any => {
     const {t} = useTranslation();
@@ -49,10 +49,13 @@ export const Pages_SuccessPage = (props: Props): any => {
 
             </Text>
             {
-                props.actionButton &&
-                <Button label={props.actionButton.label} type={'quaternary'} loading={false}
-                        action={props.actionButton.action}
-                        style={style.backButt}/>
+                props.actionButton && props.actionButton.map((butt, index) => {
+                    return (
+                        <Button label={butt.label} type={'quaternary'} loading={false}
+                                action={butt.action}
+                                style={[style.backButt, {marginTop: index === 0 ? 100 : 0}]}/>
+                    );
+                })
             }
         </GradientContainer>
     );

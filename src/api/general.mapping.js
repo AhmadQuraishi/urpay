@@ -35,10 +35,13 @@ class GeneralMapping {
     }
 
     getPromotionsListRes(res) {
+        console.log('YYYY');
         return res.map(elm => ({
             text_2: elm.bannerText.body[0].en,
             text_1: elm.bannerText.title[0].en,
-            img: 'http://176.98.33.78/content' + element.cover[0].url,
+            text_1_color: elm.TitleColor,
+            text_2_color: elm.bodyColor,
+            img: 'http://176.98.33.78/content' + elm.cover[0].url,
         }));
     }
 

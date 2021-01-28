@@ -35,10 +35,14 @@ export const Dashboard_TopSection = (props: Props): * => {
     };
 
     const getProfileName = () => {
-        if (reduxState.UserDetails.consumerName && reduxState?.UserDetails?.consumerName[i18n.language]) {
-            return reduxState?.UserDetails?.consumerName[i18n.language];
+        if (reduxState.UserDetails.consumerFirstName && reduxState.UserDetails.consumerFirstName?.en) {
+            if (reduxState.UserDetails.consumerName && reduxState?.UserDetails?.consumerFirstName[i18n.language]) {
+                return `${t('general.hala')} ${reduxState?.UserDetails?.consumerFirstName[i18n.language]}`;
+            } else {
+                return `${t('general.hala')} ${reduxState?.UserDetails?.consumerFirstName?.en}`;
+            }
         } else {
-            return reduxState?.UserDetails?.consumerFirstName?.en;
+            return t('general.helloThere');
         }
     };
 

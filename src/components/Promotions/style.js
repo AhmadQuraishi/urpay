@@ -30,15 +30,8 @@ const style = StyleSheet.create({
         justifyContent:'center',
         //alignItems:'center'
     },
-    text_1: {
-        color: AppStyles.font_white,
-        fontSize: Util.Functions.FontSize(15),
-        fontWeight:"700",
-    },
+
     text_2: {
-        color: AppStyles.font_white,
-        fontSize: Util.Functions.FontSize(10),
-        fontWeight:"700",
         marginTop: 5,
         width:200,
     }

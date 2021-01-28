@@ -35,6 +35,7 @@ const _style = StyleSheet.create({
         shadowOffset: {width: 1, height: 1},
         shadowOpacity: 0.2,
         shadowColor: AppStyles.base_color_1,
+        elevation:5,
     },
 
     headers: {

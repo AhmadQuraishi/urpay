@@ -1,6 +1,7 @@
 // @flow
 import * as React from 'react';
 import {TouchableOpacity, View} from 'react-native';
+import moment from 'moment';
 import {AppStyles} from '../../App.style';
 import {AppHeader} from '../../components/AppHeader';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
@@ -17,6 +18,7 @@ import {Util} from '../../util';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {Tabs} from '../../components/Tabs';
 import {TransactionSearch} from './search';
+import type {SearchValuesType} from './search';
 
 type Props = {};
 export const TransactionsList = (props: Props) => {
@@ -28,7 +30,7 @@ export const TransactionsList = (props: Props) => {
     const dispatch = useDispatch();
     //used to show the loader over the page(on clear all for example)
     const [isLoaderShowing, setIsLoaderShowing] = React.useState(false);
-    const searchValues = React.useRef<{ dateFrom: string, dateTo: string, txnType: string, sign: string }>({});
+    const searchValues = React.useRef<SearchValuesType>({});
     const pageDetails = React.useRef<{ pageNumber: number, recordPerPage: number, numberOfRecords: null | number }>({
         pageNumber: 0,
         recordPerPage: 20,
@@ -49,6 +51,8 @@ export const TransactionsList = (props: Props) => {
             if (pageNumber === 0) {
                 setData(null);
             }
+
+
             const response = await API.API_Calls.Transfers.transactionHistory({
                 walletNum: reduxState.UserDetails.wallets[0].id,
                 offset: pageNumber * pageDetails.current.recordPerPage,
@@ -72,10 +76,10 @@ export const TransactionsList = (props: Props) => {
             }
         } catch (e) {
             if (e?.errorCode === 'E430063') {
-                if(data === null) {
+                if (data === null) {
                     setData([]);
                 }
-            }else {
+            } else {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
         }
@@ -104,7 +108,7 @@ export const TransactionsList = (props: Props) => {
             pageDetails.current = {...pageDetails.current, pageNumber: 0};
             resolve();
         });
-    }
+    };
 
 
     /**
@@ -116,19 +120,21 @@ export const TransactionsList = (props: Props) => {
             switch (selectedIndex) {
                 case 0:
                     //all transaction
-                    searchValues.current.sign = undefined;
+                    searchValues.current={};
                     await callAPI(0);
                     break;
                 case 1:
+                    searchValues.current={};
                     searchValues.current.sign = API.CONSTANTS.TRANSACTIONS_SIGNS.CREDIT;
                     await callAPI(0);
                     break;
                 case 2:
+                    searchValues.current={};
                     searchValues.current.sign = API.CONSTANTS.TRANSACTIONS_SIGNS.DEBIT;
                     await callAPI(0);
                     break;
                 default:
-                    searchValues.current.sign = undefined;
+                    searchValues.current={};
                     await callAPI(0);
 
             }
@@ -136,9 +142,30 @@ export const TransactionsList = (props: Props) => {
         }
     }, [selectedTabIndex]);
 
-    const onSearch = React.useCallback(async (values: { dateFrom?: string, dateTo?: string, type?: string }) => {
-        searchValues.current.dateTo = values.dateTo;
-        searchValues.current.dateFrom = values.dateFrom;
+    const onSearch = React.useCallback(async (values: SearchValuesType) => {
+        let dateFrom, dateTo;
+        switch (values.selectedDateType) {
+            case 'today':
+                dateFrom = moment();
+                dateTo = moment();
+                break;
+            case 'yesterday':
+                dateFrom = moment().subtract(1, 'days');
+                dateTo = moment();
+                break;
+            case 'last7Dasy':
+                dateFrom = moment().subtract(7, 'days');
+                dateTo = moment();
+                break;
+            case 'dateRange':
+                dateFrom = values.dateFrom;
+                dateTo = values.dateTo;
+                break;
+        }
+
+        searchValues.current.selectedDateType = values.selectedDateType;
+        searchValues.current.dateTo = dateTo;
+        searchValues.current.dateFrom = dateFrom;
         searchValues.current.txnType = values.type;
         await callAPI(0);
     }, [searchValues.current]);
@@ -149,39 +176,6 @@ export const TransactionsList = (props: Props) => {
 
     const itemRender = React.useCallback(({item}) => {
         const showData = Util.Functions.GetTransactionListData(item);
-        /*
-        //first one is the default for non know types
-        ----Pay Wallet / PAY_MOBILE /SEND_MONEY
-            counterpartPartyNameAr - title
-            transactionRequestType - sub-title
-            LOGO - Text / IMG when available
-            transactionType: 'credit" amount in black 'debit' in red with minus
-            transactionDateAndTime: for date and time
-        ----PAY_STATIC_QR / PAY_DYNAMIC_QR
-            counterpartPartyNameAr - title
-            transactionRequestType - sub-title
-            LOGO - Text / IMG when available
-            transactionType: 'credit" amount in black 'debit' in red with minus
-            transactionDateAndTime: for date and time
-        ----CIN_CARD_VISA / CIN_CARD_MASTER / CIN_CARD_MADA /CIN_APPLEPAY
-            transactionRequestType - Title (from our translation  + cardSuffix)
-            "Add Money" - Static value
-            LOGO - Visa/master/mada/apple LOGO -- from our side
-            transactionType: 'credit" amount in black 'debit' in red with minus
-            transactionDateAndTime: for date and time
-        ----COUT_SARIE
-            counterpartPartyNameAr - title
-            transactionRequestType - sub-title
-            LOGO - TEXT
-            transactionType: 'credit" amount in black 'debit' in red with minus
-            transactionDateAndTime: for date and time
-        ----COUT_BANK_ACCOUNT:
-            counterpartIBAN - title
-            transactionRequestType - sub-title
-            LOGO - STATIC Icon
-            transactionType: 'credit" amount in black 'debit' in red with minus
-            transactionDateAndTime: for date and time
-         */
         return (
             <ListView_FlatListItemTransactional id={showData.id}
                                                 iconType={showData.logoType}
@@ -223,7 +217,7 @@ export const TransactionsList = (props: Props) => {
                           color={AppStyles.base_color_10}/>
                 </View>
             </AppHeader>
-            <View style={{padding: AppStyles.page_padding, paddingBottom:100}}>
+            <View style={{padding: AppStyles.page_padding}}>
                 {
                     /*show the list*/
                     props.data === null ? <ActivityIndicator/> :
@@ -237,6 +231,8 @@ export const TransactionsList = (props: Props) => {
                 <TransactionSearch
                     initialValues={
                         {
+                            sign:searchValues.current.sign,
+                            selectedDateType: searchValues.current.selectedDateType,
                             dateFrom: searchValues.current.dateFrom,
                             dateTo: searchValues.current.dateTo,
                             type: searchValues.current.txnType,

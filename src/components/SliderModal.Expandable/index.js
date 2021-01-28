@@ -114,6 +114,7 @@ export const SliderModal_Expandable: * = React.forwardRef((props: Props, ref: an
     React.useImperativeHandle(ref, () => ({
         close: closeFromParent,
         open: openFromParent,
+        returnToInitial: close,
     }));
 
     return (

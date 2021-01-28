@@ -18,10 +18,10 @@ class FormsValidations {
     });
 
     registration = Yup.object().shape({
-        // id: Yup.string().required('Please enter').test('format', 'Please Enter a valid id', (value) => {
-        //     const result = Util.Functions.ValidateSaudiID(value);
-        //     return result !== -1;
-        // }),
+        id: Yup.string().required('Please enter').test('format', 'Please Enter a valid id', (value) => {
+            const result = Util.Functions.ValidateSaudiID(value);
+            return result !== -1;
+        }),
         mobile: this.mobileValidation,
     });
 

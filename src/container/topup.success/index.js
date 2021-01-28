@@ -32,6 +32,6 @@ export const Topup_Success = (props: Props) => {
     };
     return (
         <Pages_SuccessPage amt={params.amt} showClose={false} message={t('topUp.messages.1')}
-                           actionButton={{label: 'Go To Dashboard', action: goDashboard}}/>
+                           actionButton={[{label: 'Go To Dashboard', action: goDashboard}]}/>
     );
 };

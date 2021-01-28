@@ -49,7 +49,6 @@ export const Dashboard = (props: Props): any => {
      * @param isEmpty
      */
     const transactionsListStatus = (isEmpty: booelan) => {
-        console.log('---->', isEmpty);
         if (isEmpty === false) {
             disableTxnModalSlider.current = true;
         }
@@ -113,7 +112,7 @@ export const Dashboard = (props: Props): any => {
                 }
                 <Dashboard_QuickTransfers/>
                 <Dashboard_MarketPlace/>
-                {/*<Dashboard_Promotions/>*/}
+                <Dashboard_Promotions/>
             </ScrollView>
             <Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>
         </>

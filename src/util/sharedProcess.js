@@ -171,6 +171,11 @@ class SharedProcess {
                     //navigate to
                     const {UserDetails} = RootReducer.getState();
                     resolve({});
+
+                    const isAuthorized = Util.Functions.CheckContactsPermission(false);
+                    if (isAuthorized) {
+                        this.GetContactsList;
+                    }
                 }
             } catch (e) {
                 RootReducer.dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -258,49 +263,58 @@ class SharedProcess {
      * @returns {Promise<void>}
      */
     GetContactsList = async () => {
-        const finalContacts = [];
-        const contactsList = await Contacts.getAll();
+        return new Promise(async (resolve) => {
+            try {
+                const finalContacts = [];
+                const contactsList = await Contacts.getAll();
 
-        for (let x = 0; x < contactsList.length; x++) {
-            const contact = contactsList[x];
-            if (contact.givenName === '') {
-                continue;
-            }
-            for (let y = 0; y < contact.phoneNumbers.length; y++) {
-                let phone = contact.phoneNumbers[y];
-                phone.number = phone.number.replace(/\s/g, '');
-                const index = y;
-                const allowedMobilesReg = new RegExp('^\\+9665[0-9]*|^9665[0-9]*|^009665[0-9]*|^05[0-9]*');
-                if (allowedMobilesReg.test(phone.number) === false) {
-                    continue;
-                }
-                const middleName = contact.middleName ? contact.middleName[0] : '';
-                const letterThum = `${contact.givenName[0]} ${contact.familyName[0]}`;
-                const fullName = [contact.givenName];
-                if (contact.middleName) {
-                    fullName.push(contact.middleName);
-                }
-                if (contact.familyName) {
-                    fullName.push(contact.familyName);
-                }
+                for (let x = 0; x < contactsList.length; x++) {
+                    const contact = contactsList[x];
+                    if (contact.givenName === '') {
+                        continue;
+                    }
+                    for (let y = 0; y < contact.phoneNumbers.length; y++) {
+                        let phone = contact.phoneNumbers[y];
+                        phone.number = phone.number.replace(/\s/g, '');
+                        const index = y;
+                        const allowedMobilesReg = new RegExp('^\\+9665[0-9]*|^9665[0-9]*|^009665[0-9]*|^05[0-9]*');
+                        if (allowedMobilesReg.test(phone.number) === false) {
+                            continue;
+                        }
+                        const middleName = contact.middleName ? contact.middleName[0] : '';
+                        const letterThum = `${contact.givenName[0]} ${contact.familyName[0]}`;
+                        const fullName = [contact.givenName];
+                        if (contact.middleName) {
+                            fullName.push(contact.middleName);
+                        }
+                        if (contact.familyName) {
+                            fullName.push(contact.familyName);
+                        }
 
-                finalContacts.push({
-                    id: `${contact.recordID}-${index + 1}`,
-                    firstName: contact.givenName,
-                    lastName: contact.familyName,
-                    middleName: middleName,
-                    fullName: fullName.join(' '),
-                    mobile: phone.number,
-                    mobileLabel: phone.label,
-                    email: contact.emailAddresses,
-                    img: contact.thumbnailPath,
-                    letterThum: letterThum,
-                });
+                        finalContacts.push({
+                            id: `${contact.recordID}-${index + 1}`,
+                            firstName: contact.givenName,
+                            lastName: contact.familyName,
+                            middleName: middleName,
+                            fullName: fullName.join(' '),
+                            mobile: phone.number,
+                            mobileLabel: phone.label,
+                            email: contact.emailAddresses,
+                            img: contact.thumbnailPath,
+                            letterThum: letterThum,
+                        });
+                    }
+                }
+                //sort by full Name
+                const result = _.sortBy(finalContacts, ['fullName']);
+                RootReducer.dispatch(SetContactsListAction(result));
+                resolve();
+            } catch (e) {
+                resolve();
+                console.log(e);
             }
-        }
-        //sort by full Name
-        const result = _.sortBy(finalContacts, ['fullName']);
-        RootReducer.dispatch(SetContactsListAction(result));
+        });
+
     };
 
     IsARBVerification = async (consumerId: string) => {

@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Modal} from 'react-native';
+import {Modal,View} from 'react-native';
 import {Util} from '../../util';
 import {useDispatch} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
@@ -63,7 +63,8 @@ export const Dashboard_Camera = (props: Props): * => {
     };
 
     return (
-        <Pages_ScanQR showQRCode={showQRToggle} scannedQRCode={QRCodeScanned} enableQRScanning={enableQRScanning}>
+
+        <Pages_ScanQR style={{flex: 1}} showQRCode={showQRToggle} scannedQRCode={QRCodeScanned} enableQRScanning={enableQRScanning}>
             <AppHeader leftIcon={{icon: 'Back', action: goBack}}
                        style={{position: 'absolute', top: 0, backgroundColor: 'transparent'}}/>
             {
@@ -80,5 +81,6 @@ export const Dashboard_Camera = (props: Props): * => {
                                  close={closeTransferModal}/>
             }
         </Pages_ScanQR>
+
     );
 };

@@ -15,7 +15,7 @@ export const Dashboard_Headers = (props: Props): any => {
     const {t} = useTranslation();
     return (
         <View style={[style.headers, props.style]}>
-            <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_1}}>{props.title}</Text>
+            <Text size={5} weight={'bold'} style={{color: AppStyles.base_color_1}}>{props.title}</Text>
             {
                 typeof props.seeAllAction === 'function' &&
                 <TouchableOpacity onPress={props.seeAllAction}>

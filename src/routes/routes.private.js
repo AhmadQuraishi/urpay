@@ -27,7 +27,7 @@ import Registration_IDVerification from '../container/auth.registration.idVerifi
 import {Registration_AbsherVerification_OTP} from '../container/auth.registration.absherVerification.otp';
 import {Dashboard_Camera} from '../container/dashboard/camera';
 import HelpCenter from '../container/helpCenter';
-
+import {Cards} from '../container/cards';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -84,6 +84,17 @@ const TransactionsListRoutes = () => {
     );
 };
 
+
+const CardsListRoutes = () => {
+    return (
+        <StackNavigation.Navigator headerMode={'none'}>
+            <StackNavigation.Screen name={'Cards'} component={Cards}/>
+            {/*<StackNavigation.Screen name={'transactionDetails'} component={TransactionDetails}/>*/}
+        </StackNavigation.Navigator>
+    );
+};
+
+
 const RequestMoneyRoutes = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
@@ -110,8 +121,8 @@ const PrivateRoutes = () => ([
         visible: true,
     },
     {
-        name: 'SendMoney',
-        component: SendMoneyRoutes,
+        name: 'Cards',
+        component: CardsListRoutes,
         iconName: 'Cards',
         label: i18n.t('general.cards'),
         visible: true,
@@ -136,7 +147,7 @@ const PrivateRoutes = () => ([
     {
         iconName: 'More',
         label: i18n.t('general.more'),
-        component: Navigation_MoreNav,
+        component: "",
         name: 'MoreNav',
 
     },
@@ -152,7 +163,7 @@ const PrivateRoutes = () => ([
         iconName: 'Cards',
         label: i18n.t('general.transactionsList'),
         component: TransactionsListRoutes,
-        name: 'Cards',
+        name: 'Cardss',
 
     },
     {

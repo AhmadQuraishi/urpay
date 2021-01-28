@@ -1,5 +1,6 @@
 export const en = {
     general: {
+
         mobile: 'Mobile',
         id: 'ID',
         cancel: 'Cancel',
@@ -38,6 +39,8 @@ export const en = {
         locator: 'Locator',
         help_support: 'Help & Support',
         share: 'Share',
+        urPaycards:'URPay Cards',
+        Benefits:'Benefits',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',

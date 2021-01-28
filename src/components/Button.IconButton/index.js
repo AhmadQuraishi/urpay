@@ -17,7 +17,7 @@ export const Button_IconButton = (props: Props) => {
     return (
         <TouchableOpacity onPress={props.onPress} style={[style.mainContainer, {width: props.width}]}>
             <View style={style.iconContainer}>
-                <Icon name={'Plus'} width={15} height={15} fill={AppStyles.btn_icon_color_1}/>
+                <Icon name={'Plus'} width={15} height={15} fill={AppStyles.base_color_8}/>
             </View>
             <Text type={'button'} style={style.text}>{props.text}</Text>
         </TouchableOpacity>

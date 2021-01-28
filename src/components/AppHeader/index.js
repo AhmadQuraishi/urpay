@@ -18,6 +18,8 @@ type Props = {
     style?: any,
     children?: any,
 };
+
+
 export const AppHeader = (props: Props): any => {
     //if we passed a child for the component
 

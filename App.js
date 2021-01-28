@@ -107,11 +107,6 @@ class App extends React.Component<{}, StatesTypes> {
     }
 
 
-
-
-
-
-
     render() {
         if (this.state.loadedLang === false) {
             return <ActivityIndicator/>;

@@ -15,7 +15,6 @@ type Props = {
     type: string,
     img?: string,
     isUrPay: boolean,
-    rightIcons: Array<{ icon: string, action: string }>,
 
 };
 export const SendMoney_Item = (props: Props) => {
@@ -43,7 +42,7 @@ export const SendMoney_Item = (props: Props) => {
                 }
             </View>
             <View style={style.item_leftIconsContainer}>
-                {/*<ActionSheet iconWidth={15}  actions={[{label:'Send Money', action:this.onScanQrPressed}, {label:'Invite', action:this.onScanQrPressed}]}/>*/}
+                <ActionSheet type={'native'} iconWidth={15}  actions={[{label:'Send Money', action:()=>{}}, {label:'Invite', action:()=>{}}]}/>
                 {
                     props.isUrPay === true &&
                     <Icon name={'URPay'} width={30} height={30} fill={AppStyles.primary_color_2}/>

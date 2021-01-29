@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, TextInput, FlatList, TouchableOpacity, SafeAreaView, ActivityIndicator} from 'react-native';
+import {View, TextInput, FlatList, TouchableOpacity, SafeAreaView} from 'react-native';
 import {withTranslation} from 'react-i18next';
 import _ from 'lodash';
 import style from './style';
@@ -18,6 +18,9 @@ import {Util} from '../../util';
 import {Loader} from '../Loader';
 import {ActionSheet} from '../ActionSheet';
 import Animated from 'react-native-reanimated';
+import {ActivityIndicator} from '../ActivityIndicator';
+import {ContactsList_SyncingContacts} from './syncing';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 type Props = {
     type: 'sendMoney' | 'requestMoney',
@@ -28,6 +31,7 @@ type Props = {
 };
 type State = {
     showFilter: boolean,
+    contacts_beneficiaries_list: {}[],
     filteredContacts: Array<{}>,
     //this will be set in case we search on a contact and we did not found then we search on it on URPay and found it
     URPayUserDetails: null | { name: string, img: string, mobile: string },
@@ -49,8 +53,86 @@ class Pages_ContactsList extends React.Component<Props, State> {
     }
 
     async componentDidMount() {
-        const isAuthorized = await Util.Functions.CheckContactsPermission(true);
+        //hide tabs
+        this.props.SetIsTabsShowing(false);
+
+        //check if we have permission to read contacts
+        const havePermission = await Util.Functions.CheckContactsPermission(false);
+        if (havePermission === false) {
+
+        } else {
+
+        }
+
+        //if not then call get beneficiary list and set search list
+
+        //if yes then check if the contacts are ready and synced with BE
+
+        //if yes call benef. and merge the response with contacts and set search
+
+        //if not wait until it synced and then call benefi and merge them
+
+        this.setState({filteredContacts: this.props.ContactsList});
+        //check contacts list permission without asking user
+        const isAuthorized = await Util.Functions.CheckContactsPermission(false);
+        //if not perm. then ask the user and get the contacts list if accept
+        if (isAuthorized === false) {
+            const isAuthorized = await Util.Functions.CheckContactsPermission(true);
+            if (isAuthorized === true) {
+                await Util.SharedProcess.GetContactsList();
+            }
+        }
+
+        try {
+            const beneficiariesList = await API.API_Calls.Beneficiaries.getBeneficiaries({
+                limit: 100,
+                offset: 0,
+                type: API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL,
+            });
+        } catch (e) {
+            console.log(e);
+        }
+
+
     }
+
+    componentDidUpdate(prevProps: Props, prevState: State, prevContext: *): * {
+        if (prevState.contacts_beneficiaries_list?.length !== this.state.contacts_beneficiaries_list?.length) {
+            _.sort(this.state.contacts_beneficiaries_list);
+        }
+    }
+
+    componentWillUnmount(): * {
+        //show tabs again
+        this.props.SetIsTabsShowing(true);
+    }
+
+
+    getBeneficiariesList = async () => {
+        return new Promise(async (resolve, reject) => {
+            try {
+                const response = await API.API_Calls.Beneficiaries.getBeneficiaries({
+                    limit: 100,
+                    offset: 0,
+                    type: API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL,
+                });
+                if (response.withError === true) {
+                    this.props.SetToast(API.getErrorMessage(response.errorCode), 'danger');
+                    return;
+                }
+
+                this.setState({
+                    contacts_beneficiaries_list: [
+                        ...this.state.contacts_beneficiaries_list,
+                        ...response.body.beneficiariesList,
+                    ],
+                });
+            } catch (e) {
+                console.log(e);
+            }
+        });
+
+    };
 
     close = () => {
         this.props.onClose();
@@ -64,6 +146,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         if (!value) {
             this.setState({filteredContacts: null});
         }
+
 
         const result = _.filter(this.props.ContactsList, (contact) => {
             const filterReg = new RegExp(`${value.replace(/[^a-zA-Z0-9 ]/g, '').toLowerCase()}`);
@@ -85,7 +168,8 @@ class Pages_ContactsList extends React.Component<Props, State> {
     };
 
     /**
-     * search on consumer using mobile number
+     * search on URPay using mobile number
+     * this will be called after the user enter the full number 10 digits
      * @param mobile
      * @returns {Promise<void>}
      */
@@ -141,8 +225,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
     renderItem = ({item}) => {
         return (
             <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                <SendMoney_Item name={item.fullName} type={item.mobile} img={item.img}
-                                rightIcons={[{icon: 'URPay', action: () => null}]} isUrPay={item.isURPay}/>
+                <SendMoney_Item name={item.fullName} type={item.mobile} img={item.img} isUrPay={item.isURPay}/>
             </TouchableOpacity>
         );
     };
@@ -229,14 +312,16 @@ class Pages_ContactsList extends React.Component<Props, State> {
                         />
                     </SafeAreaView>
                 </View>
+                <ContactsList_SyncingContacts isShowing={true}/>
             </View>
+
         );
     };
 };
 
 
 const mapActionToProps = (dispatch) => {
-    return bindActionCreators({SetToast}, dispatch);
+    return bindActionCreators({SetToast, SetIsTabsShowing}, dispatch);
 };
 const mapStateToProps = ({ContactsList}: ReducerTypes) => {
     return ({ContactsList});

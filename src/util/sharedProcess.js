@@ -183,7 +183,7 @@ class SharedProcess {
                 if (contactEnabled === true) {
                     this.GetContactsList();
                 }
-            }catch (e){
+            } catch (e) {
                 console.log(e);
             }
 
@@ -270,7 +270,13 @@ class SharedProcess {
     GetContactsList = async () => {
         return new Promise(async (resolve, reject) => {
             const finalContacts = [];
-            const contactsList = await Contacts.getAll();
+
+            let contactsList = [];
+            try {
+                contactsList = await Contacts.getAll();
+            } catch (e) {
+                console.log(e);
+            }
 
             for (let x = 0; x < contactsList.length; x++) {
                 const contact = contactsList[x];
@@ -321,6 +327,7 @@ class SharedProcess {
                     });
                 }
             }
+
             //get all mobile numbers from contacts
             const mobilesNumber = finalContacts.map(x => x.mobile);
             //get urPay mobile stored locally

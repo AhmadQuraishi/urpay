@@ -15,6 +15,7 @@ import Button from '../Button';
 
 type Props = {
     close: ()=>void,
+    transferType: 'toWallet' | 'toMobile' | 'toMerchant' | 'toBeneficiary' | 'requestMoney',
 };
 export const TransferProcess_SuccessPage = (props: Props) => {
     const {t} = useTranslation();
@@ -42,14 +43,25 @@ export const TransferProcess_SuccessPage = (props: Props) => {
     const share = () => {
         Util.Functions.Share('Shared Success');
     };
-
+    const messageGenerator = React.useCallback(() => {
+        switch (props.transferType) {
+            case 'requestMoney':
+                return 'transfer.messages.4';
+            default:
+                return 'transfer.messages.1';
+        }
+    }, [props.transferType]);
     return (
         <SliderModal ref={passCodeModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
             <Pages_SuccessPage amt={Util.Functions.MoneyFormat(TransferProcess.txnDetails.total)}
                                closeAction={props.close} type={'transfer'}
-                               actionButton={{label: t('transfer.share'), action: share}}
-                               message={t('transfer.messages.1')}/>
+                               actionButton={[
+                                   {label: t('transfer.share'), action: share}, {
+                                       label: t('transfer.done'),
+                                       action: props.close,
+                                   }]}
+                               message={t(messageGenerator())}/>
         </SliderModal>
     );
 };

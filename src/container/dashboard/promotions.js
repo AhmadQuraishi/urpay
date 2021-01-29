@@ -1,6 +1,7 @@
 // @flow
 import React from 'react';
 import {View} from 'react-native';
+import API from '../../api';
 import {Promotions} from '../../components/Promotions';
 import axios from 'axios';
 import {Util} from '../../util';
@@ -21,16 +22,11 @@ export const Dashboard_Promotions = (props: Props) => {
     }, []);
     const getPromo = async () => {
         try {
-            const promo = await axios.get('http://176.98.33.78/content/banners');
-            const newProm = promo.data;
-            console.log('--->',promo.data);
-            const therom = newProm.map(element => ({
-                text_2: element.bannerText.body[0].en,
-                text_1: element.bannerText.title[0].en,
-                img: 'http://176.98.33.78/content' + element.cover[0].url,
-            }));
-            console.log(therom);
-            setPromo(therom);
+            const promo = await API.API_Calls.General.getPromotionsList();
+            console.log('TESTIN: ', promo);
+            if (promo && promo.length) {
+                setPromo(promo);
+            }
         } catch (e) {
             Util.Functions.Logging(e, 'info');
         }

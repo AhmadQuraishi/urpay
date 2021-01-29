@@ -67,9 +67,9 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                             amt: value,
                             currency: 'SAR',
                             applePayToken: transactionIdentifier,
-                            paymentData: paymentData,
+                            paymentData: paymentData.data,
                             cardNetwork: paymentMethod.network,
-                            cardSuffix: paymentMethod.name,
+                            cardSuffix: paymentMethod.name.split(' ')[1],
                             transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY,
                             cardType: paymentMethod.type,
                         });

@@ -5,7 +5,7 @@ import style from './TextInputField/style';
 import {Util} from '../../util';
 
 
-export const inputFieldHeight = 40;
+export const inputFieldHeight = 50;
 export const SharedStyles: any = StyleSheet.create({
     borderColorValid: {
         borderColor: AppStyles.primary_color_1,
@@ -36,14 +36,14 @@ export const SharedStyles: any = StyleSheet.create({
         paddingLeft: 5,
         paddingRight: 5,
         height: inputFieldHeight,
-        fontSize: Util.Functions.FontSize(4),
+        fontSize: Util.Functions.FontSize(6),
         borderRadius: 4,
         paddingHorizontal: 15,
         borderColor: AppStyles.base_color_8,
         textAlign: I18nManager.isRTL ? 'right' : 'left',
     },
     selectInputField: {
-        fontSize: Util.Functions.FontSize(4),
+        fontSize: Util.Functions.FontSize(6),
         fontWeight: '300',
         color: AppStyles.base_color_1,
     },

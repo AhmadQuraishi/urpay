@@ -29,20 +29,17 @@ class MoneyRequestMapping {
         this.validate = validateFun;
     }
 
-     moneyRequestUpdateReq(req: MoneyRequestUpdateReqType): any {
+    moneyRequestUpdateReq(req: MoneyRequestUpdateReqType): any {
         return ({
-            moneyRequestId: req.moneyRequestId,
-            moneyRequestUpdateDetails: {
-                action: req.moneyRequestUpdateDetails.action,
-                receiverComments: req.moneyRequestUpdateDetails.receiverComments,
-                sourceWalletNumber: req.moneyRequestUpdateDetails.sourceWalletNumber,
-            },
+            action: req.moneyRequestUpdateDetails.action,
+            receiverComments: req.moneyRequestUpdateDetails.receiverComments,
+            sourceWalletNumber: req.moneyRequestUpdateDetails.sourceWalletNumber,
         });
 
 
     }
 
-     moneyRequestUpdateRes(res: any): { body: MoneyRequestUpdateResType } & APIResponseType {
+    moneyRequestUpdateRes(res: any): { body: MoneyRequestUpdateResType } & APIResponseType {
 
         const header = res.header;
         const body = res.body;
@@ -60,18 +57,17 @@ class MoneyRequestMapping {
 
     }
 
-     moneyRequestListInquiryReq(req: MoneyRequestListInquiryReqType): any {
+    moneyRequestListInquiryReq(req: MoneyRequestListInquiryReqType): any {
         return ({
+            offset: req.offset,
+            limit: req.limit,
             onlyPending: req.onlyPending,
             requesterTerminalId: req?.requesterTerminalId,
             requestUserRole: req.requestUserRole,
-
         });
-
-
     }
 
-     moneyRequestListInquiryRes(res): any {
+    moneyRequestListInquiryRes(res): any {
         const header = res.header;
         const body = res.body;
         const validate = this.validate(header);
@@ -124,7 +120,7 @@ class MoneyRequestMapping {
 
     }
 
-     moneyRequestDetailsInquiryReq(req: MoneyRequestDetailsInquiryReqType): any {
+    moneyRequestDetailsInquiryReq(req: MoneyRequestDetailsInquiryReqType): any {
         return ({
             moneyRequestId: req.moneyRequestId,
 
@@ -133,7 +129,7 @@ class MoneyRequestMapping {
 
     }
 
-     moneyRequestDetailsInquiryRes(res: any): { body: MoneyRequestDetailsInquiryResType } & APIResponseType {
+    moneyRequestDetailsInquiryRes(res: any): { body: MoneyRequestDetailsInquiryResType } & APIResponseType {
 
         const header = res.header;
         const body = res.body;
@@ -237,7 +233,7 @@ class MoneyRequestMapping {
     }
 
 
-     moneyRequestCreateReq(req: MoneyRequestCreateReqType): any {
+    moneyRequestCreateReq(req: MoneyRequestCreateReqType): any {
         return ({
             amount: {
                 currency: req.currency,
@@ -255,7 +251,7 @@ class MoneyRequestMapping {
 
     }
 
-     moneyRequestCreateRes(res: any): { body: MoneyRequestCreateResType } & APIResponseType {
+    moneyRequestCreateRes(res: any): { body: MoneyRequestCreateResType } & APIResponseType {
         const header = res.header;
         const body = res.body;
         const validate = this.validate(header);

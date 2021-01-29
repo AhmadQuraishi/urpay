@@ -1,9 +1,9 @@
 // @flow
-import React from 'react'
-import {ActivityIndicator, TouchableOpacity} from 'react-native'
+import React from 'react';
+import {ActivityIndicator, TouchableOpacity} from 'react-native';
 import style from './style';
-import {AppStyles} from "../../App.style";
-import Text from "../Text";
+import {AppStyles} from '../../App.style';
+import Text from '../Text';
 
 export type ButtonProps = {
     key?: any,
@@ -31,7 +31,7 @@ const Button = (props: ButtonProps) => {
             default:
                 return style.primaryContainer;
         }
-    }
+    };
 
     const setTextColor = () => {
         switch (props.type) {
@@ -44,7 +44,7 @@ const Button = (props: ButtonProps) => {
             case 'quaternary':
                 return AppStyles.base_color_10;
         }
-    }
+    };
 
     return (
         <TouchableOpacity
@@ -53,21 +53,21 @@ const Button = (props: ButtonProps) => {
             {
                 props.loading ? <ActivityIndicator color={setTextColor()}/>
                     :
-                    <Text weight={'regular'} size={6}
+                    <Text weight={props.type === 'primary' ? 'bold' : 'regular'} size={props.type === 'primary' ? 7 : 6}
                           style={[{color: setTextColor()}, props.fontStyle]}>
                         {props.label}
                     </Text>
             }
         </TouchableOpacity>
-    )
+    );
 
-}
+};
 
 Button.defaultProps = {
     type: 'primary',
     disabled: false,
     loading: false,
-}
+};
 
 
-export default Button
+export default Button;

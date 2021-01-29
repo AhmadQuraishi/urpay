@@ -44,10 +44,12 @@ export const Requests_RequestList = (props: Props) => {
 
     const callAPI = async (pageNumber = 0) => {
         try {
-            if(pageNumber === 0){
-                setData(null)
+            if (pageNumber === 0) {
+                setData(null);
             }
             const response = await API.API_Calls.MoneyRequest.moneyRequestListInquiry({
+                limit: 20,
+                offset: 0,
                 onlyPending: searchValues.current.onlyPending,
                 requestUserRole: searchValues.current.requestUserRole,
 
@@ -65,9 +67,9 @@ export const Requests_RequestList = (props: Props) => {
                 setData(newData);
             }
         } catch (e) {
-            if(e.errorCode === 'E430075'){
+            if (e.errorCode === 'E430075') {
                 setData([]);
-            }else {
+            } else {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
         }
@@ -153,7 +155,7 @@ export const Requests_RequestList = (props: Props) => {
             );
         } else if (isIncomingTabSelected === false && itemStatus === API.CONSTANTS.REQUEST_MONEY_LIST_STATUSES.REQUESTED) {
             actionsList.push(
-                {label: t('requests.cancel'), action: manageRequest.bind(this, item.id, 'cancel'), type: 'tertiary'},
+                {label: t('requests.cancelButt'), action: manageRequest.bind(this, item.id, 'cancel'), type: 'tertiary'},
             );
         }
 

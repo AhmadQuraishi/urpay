@@ -288,7 +288,7 @@ class TransfersMapping {
             limit: req.limit,
             dateFrom: req.dateFrom,
             dateTo: req.dateTo,
-            type: req.type,
+            transactionRequestType: req.type,
             transactionType: req.sign,
         });
 

@@ -42,7 +42,6 @@ export const DatePicker = (props: Props) => {
 
     const onChange = (event, selectedDate) => {
         const currentDate = selectedDate || date;
-        console.log('----->', selectedDate);
         setDate(currentDate);
     };
 

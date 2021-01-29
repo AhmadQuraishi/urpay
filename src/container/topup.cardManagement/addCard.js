@@ -10,7 +10,7 @@ import {Form} from "../../components/Form";
 import FormBody from "../../components/FormBody";
 import {Field} from "formik";
 import InputField from "../../components/inputFields/TextInputField";
-import Switcher from "../../components/Switcher";
+import Switcher from "../../components/inputFields/Switcher";
 
 
 type Props = {};

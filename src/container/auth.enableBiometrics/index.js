@@ -29,6 +29,7 @@ export const Auth_EnableBiometrics = (props: Props) => {
     }, []);
 
     const enableBio = React.useCallback(async () => {
+
         //enable bio
         try {
             setEnablingBio(true);

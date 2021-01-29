@@ -49,13 +49,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
     }
 
     async componentDidMount() {
-        const isAuthorized = await Util.Functions.CheckContactsPermission(false);
-        if (isAuthorized === false) {
-            const authorized = await Util.Functions.CheckContactsPermission(true);
-            if (authorized === true) {
-
-            }
-        }
+        const isAuthorized = await Util.Functions.CheckContactsPermission(true);
     }
 
     close = () => {
@@ -136,6 +130,8 @@ class Pages_ContactsList extends React.Component<Props, State> {
         let mobile;
         if (item.mobile[0] === '+') {
             mobile = item.mobile;
+        } else if (item.mobile.substring(0, 2) === '00') {
+            mobile = `+${item.mobile.substring(2)}`;
         } else {
             mobile = `${Util.Constants.COUNTRY_CODE}${item.mobile.substring(1)}`;
         }
@@ -145,7 +141,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
     renderItem = ({item}) => {
         return (
             <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                <SendMoney_Item name={item.fullName} type={item.mobile} img={item.img}
+                <SendMoney_Item name={item.fullName} secondRow={item.mobile} img={item.img}
                                 rightIcons={[{icon: '', action: () => null}]}/>
             </TouchableOpacity>
         );

@@ -41,9 +41,8 @@ export type TransferProcessContextTypes = {
 export const TransferProcessContext = React.createContext(null);
 export const TransferProcess = (props: TransferProcessPropsType): any => {
     const dispatch = useDispatch();
-    const {t} = useTranslation();
+    const {t, i18n} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
-    const {i18n} = useTranslation();
 
     //set txn details after the validate. this state will be shared on all components.(context)
     const [txnDetails, setTxnDetails] = React.useState(null);
@@ -194,7 +193,12 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
-                setSendToDetails({value1: response.body.merchantName, value2: response.body.terminalName});
+                if (i18n.language === 'ar') {
+                    setSendToDetails({value1: response.body.merchantName.ar, value2: response.body.terminalName.ar});
+                }else{
+                    setSendToDetails({value1: response.body.merchantName.en, value2: response.body.terminalName.en});
+                }
+
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -451,11 +455,11 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     response = await API.API_Calls.Transfers.walletToMerchantExecution({
                         amt: parseFloat(enteredAmount),
                         currency: Util.Constants.CURRENCY,
-                        paymentDescription: '',
-                        paymentPurposeCode: '',
-                        paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY,
+                        paymentDescription: 'Testing',
+                        paymentPurposeCode: '001',
+                        paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
-                        targetTerminalId: parseInt(props.sendTo),
+                        targetTerminalId: props.sendTo,
                     });
                 } else if (props.transferType === 'toWallet') {
                     response = await API.API_Calls.Transfers.walletToWalletExecution({
@@ -530,7 +534,14 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         });
     };
 
-
+ const appHeaderRender=React.useCallback(()=>{
+     switch(props.transferType){
+         case "requestMoney":
+           return "general.newMoneyReq"
+         default:
+             return "general.newTrans"
+     }
+ },[])
     return (
         <TransferProcessContext.Provider
             value={{
@@ -543,7 +554,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             {
                 //in case the user close this modal we are going to call parent close
                 showEnterAmount === true &&
-                <TransferProcess_EnterAmt headerTitle={t('general.newTrans')} onMoneyEntered={onMoneyEntered}
+                <TransferProcess_EnterAmt headerTitle={t(appHeaderRender())} onMoneyEntered={onMoneyEntered}
                                           close={props.close} txnType={props.transferType}
                                           showIncludeFeesSwitch={props.transferType === 'toBeneficiary'}/>
             }
@@ -558,7 +569,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
             {
                 showSuccess === true &&
-                <TransferProcess_SuccessPage close={props.close.bind(this, true)}/>
+                <TransferProcess_SuccessPage   transferType={props.transferType} close={props.close.bind(this, true)}/>
             }
             {
                 submitting === true && <Loader visible={true}/>

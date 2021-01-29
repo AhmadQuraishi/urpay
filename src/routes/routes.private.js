@@ -9,7 +9,6 @@ import TabNavigationContent from '../components/Navigation.TabNav';
 
 import Profile from '../container/profile';
 import {TopupList} from '../container/topup.list';
-import {Topup_EnterAmount} from '../container/topup.enterAmount';
 import {Topup_Success} from '../container/topup.success';
 import Profile_KYC from '../container/profile.KYC';
 import {Topup_CardManagement} from '../container/topup.cardManagement';
@@ -27,7 +26,7 @@ import Registration_IDVerification from '../container/auth.registration.idVerifi
 import {Registration_AbsherVerification_OTP} from '../container/auth.registration.absherVerification.otp';
 import {Dashboard_Camera} from '../container/dashboard/camera';
 import HelpCenter from '../container/helpCenter';
-
+import {View} from "react-native"
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -110,7 +109,7 @@ const PrivateRoutes = () => ([
         visible: true,
     },
     {
-        name: 'SendMoney',
+        name: 'Cards2',
         component: SendMoneyRoutes,
         iconName: 'Cards',
         label: i18n.t('general.cards'),
@@ -200,6 +199,7 @@ const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
                         );
                     })
                 }
+
             </Tabs.Navigator>
         );
     } else {

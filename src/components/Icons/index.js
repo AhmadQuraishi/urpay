@@ -326,7 +326,7 @@ function Icon(props: Props): any {
                             loop style={style}/>);
         case 'Animation_Notifications':
             return (
-                <LottieView source={require('../../assets/icons/animation_notification.json')} speed={1} autoPlay
+                <LottieView source={require('../../assets/icons/animation_notifiction_2.json')} speed={1} autoPlay
                             loop
                             style={style}/>);
         case 'Animation_Payment_Success':
@@ -356,9 +356,15 @@ function Icon(props: Props): any {
                             style={style}/>);
         case 'Animation_EmptyTxnView':
             return (
-                <LottieView source={require('../../assets/icons/43634-card-two-line-item.json')}  speed={1} autoPlay
+                <LottieView source={require('../../assets/icons/43634-card-two-line-item.json')} speed={1} autoPlay
                             loop={true}
                             style={style}/>);
+        case 'Animation_Scanning':
+            return (
+                <LottieView source={require('../../assets/icons/lf30_editor_scanning.json')} speed={1} autoPlay
+                            loop={true}
+                            style={style}/>
+            );
 
 
         default:

@@ -20,6 +20,7 @@ export type GetBeneficiariesReqType = {
 export type GetBeneficiariesResType = {
     count: number,
     beneficiariesList: {
+        fullName: string,//this field added from our side and it contain the showing name
         accountHolderName: string,
         bankCode: string,
         bankName: string,

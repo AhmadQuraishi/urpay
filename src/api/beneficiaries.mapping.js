@@ -40,6 +40,7 @@ class BeneficiariesMapping {
                     count: body.count,
                     beneficiariesList: body.beneficiaries.map(x => {
                         return ({
+                            fullName: x.nickName,
                             accountHolderName: x.accountHolderName,
                             bankCode: x.bankCode,
                             bankName: x.bankName,

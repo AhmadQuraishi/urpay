@@ -10,6 +10,7 @@ import type {NotificationInterface} from './notifications.types';
 import type {APIConstantsInterface} from './_constants.types';
 import type {MoneyRequestInterface} from './moneyRequest.types';
 import type {GeneralInterface} from './general.types';
+import type {BeneficiariesInterface} from './beneficiaries.types';
 
 export interface IndexInterface {
     getErrorMessage(error?: string, e?: any): string,
@@ -31,5 +32,6 @@ export interface IndexInterface {
         Notifications: NotificationInterface
         MoneyRequest: MoneyRequestInterface,
         General: GeneralInterface
+        Beneficiaries: BeneficiariesInterface
     }
 }

@@ -54,9 +54,9 @@ class Constants {
         REJECTED: 'REJECTED',
         REQUESTED: 'REQUESTED',
     };
-    BENEFICIARIES_TYPE: {
+    BENEFICIARIES_TYPE = {
         LOCAL: 'LocalBeneficiary',
-    }
+    };
 }
 
 module.exports = new Constants();

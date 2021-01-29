@@ -18,6 +18,7 @@ import {Util} from '../util';
 import MoneyRequest from './moneyRequest';
 import HelpCenter from './helpCenter';
 import General from './general';
+import Beneficiaries from './beneficiaries';
 
 
 class API extends _APIErrorCodes {
@@ -181,6 +182,7 @@ class API extends _APIErrorCodes {
         Notifications: new Notification(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         MoneyRequest: new MoneyRequest(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         HelpCenter: new HelpCenter(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
+        Beneficiaries: new Beneficiaries(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         General: new General(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
     };
 }

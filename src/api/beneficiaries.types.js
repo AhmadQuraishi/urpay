@@ -34,7 +34,7 @@ export type GetBeneficiariesResType = {
         status: string,
         type: string,
         userId: string
-    }
+    }[]
 }
 
 export type CreateBeneficiaryReqType = {

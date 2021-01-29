@@ -65,7 +65,7 @@ class FormsValidations {
         //     return Util.Functions.ValidIBAN(value);
         // }),
         fullName: Yup.string().required('Please enter'),
-        fullName: Yup.string().required('Please enter'),
+        relationship: Yup.string().required('Please enter'),
         nickname: Yup.string().test('match', 'Please enter', function (value) {
             if (this.parent.isSaved === 'true') {
                 return value !== undefined;

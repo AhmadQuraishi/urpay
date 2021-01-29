@@ -19,11 +19,13 @@ import {SelectInput} from '../../components/inputFields/SelectInput';
 import {useNavigation} from '@react-navigation/core';
 import Switcher from '../../components/inputFields/Switcher';
 import Text from '../../components/Text';
+import {Loader} from '../../components/Loader';
 
 type Props = {};
 export const LocalTransfer_OtherBanks = (props: Props) => {
     const Beneficiaries_SendMoney_States: Beneficiaries_SendMoney_Context_Type = React.useContext(Beneficiaries_SendMoney_Context);
     const navigation = useNavigation();
+    const [isLoading, setIsLoading] = React.useState(false);
     const [showEnterAmt, setShowEnterAmt] = React.useState(false);
     const [initialValues, setInitialValues] = React.useState({
         bankCode: '',
@@ -66,6 +68,11 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
     };
 
     const closeTxn = React.useCallback((isFinished) => {
+        if (beneficiaryDetails.current !== null && isFinished !== true) {
+            navigation.goBack();
+            setShowEnterAmt(false);
+            return;
+        }
         beneficiaryDetails.current = null;
         setShowEnterAmt(false);
         //check if the transaction finished
@@ -76,15 +83,57 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
         }
     }, []);
 
-    const onSubmit = React.useCallback((values: { iban: string, fullName: string, bankCode: string, bankName?: string, nickname: string, isSaved: stirng }) => {
+    const onSubmit = React.useCallback((values: { iban: string, fullName: string, relationship: string, bankCode: string, bankName?: string, nickname: string, isSaved: 'true' | 'false', withSend: 'true' | 'false' }) => {
         return new Promise(async (resolve, reject) => {
-            resolve();
-            beneficiaryDetails.current = {
-                iban: values.iban,
-                fullName: values.fullName,
-                bankCode: values.bankCode,
-            };
-            setShowEnterAmt(true);
+            try {
+                if (values.isSaved === 'true') {
+                    //Save beneficiary
+                    const response = await API.API_Calls.Beneficiaries.createBeneficiary({
+                        accountHolderName: values.fullName,
+                        bankId: values.bankCode,
+                        iban: values.iban,
+                        relationship: values.relationship,
+                    });
+                    resolve();
+                    if (response.withError === true) {
+                        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                        return;
+                    }
+
+                    dispatch(SetToast(t('beneficiaries.messages.3'), 'success'));
+
+                    //start transfer process
+                    if (values.withSend === 'true') {
+                        //send to specific beneficiary without save
+                        beneficiaryDetails.current = {
+                            iban: values.iban,
+                            fullName: values.fullName,
+                            relationship: values.relationship,
+                            bankCode: values.bankCode,
+                        };
+                        setShowEnterAmt(true);
+                    } else {
+                        navigation.goBack();
+                    }
+
+                } else {
+                    //send to specific beneficiary without save
+                    beneficiaryDetails.current = {
+                        iban: values.iban,
+                        fullName: values.fullName,
+                        relationship: values.relationship,
+                        bankCode: values.bankCode,
+                    };
+                    setShowEnterAmt(true);
+                }
+
+            } catch (e) {
+                resolve();
+                console.log(e);
+
+            }
+
+
         });
     }, []);
 
@@ -121,6 +170,10 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                                        keyboardType={'default'}
                                        label={t('beneficiaries.fullName')} style={style.fieldStyle}
                                        component={InputField}/>
+                                <Field name={'relationship'} placeholder={t('beneficiaries.messages.2')} type={'text'}
+                                       keyboardType={'default'}
+                                       label={t('beneficiaries.relationship')} style={style.fieldStyle}
+                                       component={InputField}/>
                                 <View style={{
                                     flexDirection: 'row',
                                     alignItems: 'center',
@@ -145,12 +198,13 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                                     values.isSaved === 'true' ?
                                         <>
                                             <Button label={t('beneficiaries.saveAndSend')} action={withSend}
-                                                    loading={isSubmitting} shape={'round'}
+                                                    loading={isSubmitting && values.withSend === 'true'} shape={'round'}
                                                     type={'primary'}
                                                     style={{width: '100%', marginTop: 30}}
                                                     disabled={isSubmitting}/>
                                             <Button label={t('beneficiaries.saveAndexit')} action={saveOnly}
-                                                    loading={isSubmitting} shape={'round'}
+                                                    loading={isSubmitting && values.withSend === 'false'}
+                                                    shape={'round'}
                                                     type={'tertiary'}
                                                     style={{width: '100%', marginTop: 10}}
                                                     disabled={isSubmitting}/>
@@ -170,13 +224,12 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
             </Form>
             {
                 showEnterAmt &&
-                <Modal visible={showEnterAmt} transparent={true}>
-                    <TransferProcess transferType={'toBeneficiary'}
-                                     amount={null}
-                                     sendTo={beneficiaryDetails.current}
-                                     close={closeTxn}/>
-                </Modal>
+                <TransferProcess transferType={'toBeneficiary'}
+                                 amount={null}
+                                 sendTo={beneficiaryDetails.current}
+                                 close={closeTxn}/>
             }
+            <Loader visible={isLoading}/>
         </>
     );
 };

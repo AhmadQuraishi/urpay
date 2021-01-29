@@ -279,8 +279,11 @@ export const en = {
         iban: 'IBAN',
         saveAndSend: 'Save & Send',
         saveAndexit: 'Save & Exit',
+        relationship: 'Relationship',
         messages: {
             1: 'Enter full name',
+            2: 'Enter the relationship',
+            3: 'Beneficiary has been added successfully',
         },
     },
     requests: {

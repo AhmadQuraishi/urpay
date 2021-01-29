@@ -53,7 +53,7 @@ export const Beneficiaries_SendMoney = (props: Props) => {
                 selectedTransferType === 0 &&
                 <Tabs type={0} activeTab={selectedLocalTransferType} onPress={changeSelectedLocalTransferType}
                       items={[t('general.urPay'), t('beneficiaries.otherBanks')]}
-                      style={{marginTop: 40, marginHorizontal: 20}}/>
+                      style={{marginTop: 40, marginHorizontal: 20, marginBottom:10}}/>
             }
 
             <Beneficiaries_SendMoney_Context.Provider value={{

@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, TextInput, FlatList, TouchableOpacity, SafeAreaView} from 'react-native';
+import {FlatList, SafeAreaView, TextInput, TouchableOpacity, View} from 'react-native';
 import {withTranslation} from 'react-i18next';
 import _ from 'lodash';
 import style from './style';
@@ -15,9 +15,6 @@ import type {ReducerTypes} from '../../redux/redux.reducers';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {bindActionCreators} from 'redux';
 import {Util} from '../../util';
-import {Loader} from '../Loader';
-import {ActionSheet} from '../ActionSheet';
-import Animated from 'react-native-reanimated';
 import {ActivityIndicator} from '../ActivityIndicator';
 import {ContactsList_SyncingContacts} from './syncing';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
@@ -31,6 +28,8 @@ type Props = {
 };
 type State = {
     showFilter: boolean,
+    beneficiariesList: null | {}[],
+    //this will be used to merge contacts with beneficiaries.
     contacts_beneficiaries_list: {}[],
     filteredContacts: Array<{}>,
     //this will be set in case we search on a contact and we did not found then we search on it on URPay and found it
@@ -45,6 +44,8 @@ class Pages_ContactsList extends React.Component<Props, State> {
         super(props);
         this.state = {
             showFilter: false,
+            beneficiariesList: null,
+            contacts_beneficiaries_list: [],
             filteredContacts: null,
             mobileNum: null,
             URPayUserDetails: null,
@@ -58,47 +59,61 @@ class Pages_ContactsList extends React.Component<Props, State> {
 
         //check if we have permission to read contacts
         const havePermission = await Util.Functions.CheckContactsPermission(false);
+        //if we don't have permission we have to ask the user for permission
         if (havePermission === false) {
-
+            const havePermission = await Util.Functions.CheckContactsPermission(true);
+            //if user give permission then we are going to get contacts list
+            if (havePermission) {
+                Util.SharedProcess.GetContactsList();
+            }
         } else {
-
-        }
-
-        //if not then call get beneficiary list and set search list
-
-        //if yes then check if the contacts are ready and synced with BE
-
-        //if yes call benef. and merge the response with contacts and set search
-
-        //if not wait until it synced and then call benefi and merge them
-
-        this.setState({filteredContacts: this.props.ContactsList});
-        //check contacts list permission without asking user
-        const isAuthorized = await Util.Functions.CheckContactsPermission(false);
-        //if not perm. then ask the user and get the contacts list if accept
-        if (isAuthorized === false) {
-            const isAuthorized = await Util.Functions.CheckContactsPermission(true);
-            if (isAuthorized === true) {
-                await Util.SharedProcess.GetContactsList();
+            //if we have permission then we are going to check if we finished reading the contacts list or not
+            if (this.props.ContactsList && this.props.ContactsList.length) {
+                //if it finished then we are going to initialize the contacts_beneficiaries_list with contacts list
+                // if not finished yet then it will be handled in component did update
+                this.setState({
+                    contacts_beneficiaries_list: [
+                        ...this.state.contacts_beneficiaries_list,
+                        ...this.props.ContactsList,
+                    ],
+                });
             }
         }
 
-        try {
-            const beneficiariesList = await API.API_Calls.Beneficiaries.getBeneficiaries({
-                limit: 100,
-                offset: 0,
-                type: API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL,
-            });
-        } catch (e) {
-            console.log(e);
-        }
-
-
+        await this.getBeneficiariesList();
     }
 
     componentDidUpdate(prevProps: Props, prevState: State, prevContext: *): * {
+        //check if the contacts list was not filled yet before and we received now to merge it with beneficiaries
+        if (prevProps.ContactsList === null && this.props.ContactsList !== null) {
+            this.setState({
+                contacts_beneficiaries_list: [
+                    ...this.state.contacts_beneficiaries_list,
+                    ...this.props.ContactsList,
+                ],
+            });
+        }
+
+        //this will be called after we got the list of beneficiaries to merge it with contacts list
+        if (prevState.beneficiariesList === null && this.state.beneficiariesList !== null && this.state.beneficiariesList.length) {
+            this.setState({
+                contacts_beneficiaries_list: [
+                    ...this.state.contacts_beneficiaries_list,
+                    ...this.state.beneficiariesList,
+                ],
+            });
+        }
         if (prevState.contacts_beneficiaries_list?.length !== this.state.contacts_beneficiaries_list?.length) {
-            _.sort(this.state.contacts_beneficiaries_list);
+            //sort the list and update the state every time we have a new item in the list
+            const finalList = _.sortBy(this.state.contacts_beneficiaries_list, (x) => {
+                console.log('---->>', x);
+                if (x.iban) {
+                    return x.nickName;
+                } else {
+                    return x.fullName;
+                }
+            });
+            this.setState({contacts_beneficiaries_list: finalList});
         }
     }
 
@@ -108,6 +123,10 @@ class Pages_ContactsList extends React.Component<Props, State> {
     }
 
 
+    /**
+     * Get beneficiaries list and update list state
+     * @returns {Promise<unknown>}
+     */
     getBeneficiariesList = async () => {
         return new Promise(async (resolve, reject) => {
             try {
@@ -118,17 +137,15 @@ class Pages_ContactsList extends React.Component<Props, State> {
                 });
                 if (response.withError === true) {
                     this.props.SetToast(API.getErrorMessage(response.errorCode), 'danger');
+                    this.setState({beneficiariesList: []});
                     return;
                 }
 
-                this.setState({
-                    contacts_beneficiaries_list: [
-                        ...this.state.contacts_beneficiaries_list,
-                        ...response.body.beneficiariesList,
-                    ],
-                });
+                this.setState({beneficiariesList: response.body.beneficiariesList});
+                resolve();
             } catch (e) {
                 console.log(e);
+                resolve();
             }
         });
 
@@ -148,9 +165,15 @@ class Pages_ContactsList extends React.Component<Props, State> {
         }
 
 
-        const result = _.filter(this.props.ContactsList, (contact) => {
+        const result = _.filter(this.state.contacts_beneficiaries_list, (contact) => {
             const filterReg = new RegExp(`${value.replace(/[^a-zA-Z0-9 ]/g, '').toLowerCase()}`);
-            return (filterReg.test(contact.fullName.toLowerCase()) || filterReg.test(contact.mobile));
+
+            //check if the item is beneficiary not a contact
+            if (contact.iban) {
+                return (filterReg.test(contact.fullName.toLowerCase()) || filterReg.test(contact.iban));
+            } else {
+                return (filterReg.test(contact.fullName.toLowerCase()) || filterReg.test(contact.mobile));
+            }
         });
 
         //check if the we search on a mobile app and it's not in our contact list and it matched 10 digits
@@ -207,27 +230,45 @@ class Pages_ContactsList extends React.Component<Props, State> {
         console.log('dddd');
     };
 
+    /**
+     * When the user click on any of the contacts / Beneficiary
+     * @param item
+     */
     onContactClick = (item) => {
-        if (!item) {
-            return;
-        }
-        let mobile;
-        if (item.mobile[0] === '+') {
-            mobile = item.mobile;
-        } else if (item.mobile.substring(0, 2) === '00') {
-            mobile = `+${item.mobile.substring(2)}`;
+        if (item.iban) {
+            this.props.onContactSelect({});
         } else {
-            mobile = `${Util.Constants.COUNTRY_CODE}${item.mobile.substring(1)}`;
+            if (!item) {
+                return;
+            }
+            let mobile;
+            if (item.mobile[0] === '+') {
+                mobile = item.mobile;
+            } else if (item.mobile.substring(0, 2) === '00') {
+                mobile = `+${item.mobile.substring(2)}`;
+            } else {
+                mobile = `${Util.Constants.COUNTRY_CODE}${item.mobile.substring(1)}`;
+            }
+            this.props.onContactSelect({id: item.id, mobile: mobile});
         }
-        this.props.onContactSelect(item.id, mobile);
     };
 
     renderItem = ({item}) => {
-        return (
-            <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                <SendMoney_Item name={item.fullName} type={item.mobile} img={item.img} isUrPay={item.isURPay}/>
-            </TouchableOpacity>
-        );
+        if (item.iban) {
+            return (
+                <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
+                    <SendMoney_Item name={item.fullName} secondRow={item.bankName} type={'beneficiaries'}
+                                    isUrPay={false}/>
+                </TouchableOpacity>
+            );
+        } else {
+            return (
+                <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
+                    <SendMoney_Item name={item.fullName} secondRow={item.mobile} type={'mobile'} img={item.img}
+                                    isUrPay={item.isURPay}/>
+                </TouchableOpacity>
+            );
+        }
     };
 
     addNewBeneficiary = () => {
@@ -306,17 +347,19 @@ class Pages_ContactsList extends React.Component<Props, State> {
                     }
                     <SafeAreaView style={{flex: 1}}>
                         <FlatList
-                            data={this.state.filteredContacts || this.props.ContactsList}
+                            data={this.state.filteredContacts || this.state.contacts_beneficiaries_list}
                             renderItem={this.renderItem}
                             keyExtractor={item => item.id}
                         />
                     </SafeAreaView>
                 </View>
-                <ContactsList_SyncingContacts isShowing={true}/>
+                <ContactsList_SyncingContacts
+                    isShowing={this.props.ContactsList === null || this.state.beneficiariesList === null}/>
             </View>
-
         );
-    };
+    }
+
+    ;
 };
 
 

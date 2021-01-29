@@ -9,6 +9,7 @@ import Button from '../Button';
 import {ActionSheet} from '../ActionSheet';
 import {Util} from '../../util';
 import {CircleIconView} from '../CircleIconView';
+import Flag from 'react-native-flags';
 
 type Props = {
     name: string,
@@ -43,13 +44,22 @@ export const SendMoney_Item = (props: Props) => {
                 }
             </View>
             <View style={style.item_leftIconsContainer}>
-                <ActionSheet type={'native'} iconWidth={15}  actions={[{label:'Send Money', action:()=>{}}, {label:'Invite', action:()=>{}}]}/>
+                <ActionSheet type={'native'} iconWidth={15} actions={[{
+                    label: 'Send Money', action: () => {
+                    },
+                }, {
+                    label: 'Invite', action: () => {
+                    },
+                }]}/>
                 {
                     props.isUrPay === true &&
-                    <Icon name={'URPay'} width={30} height={30} fill={AppStyles.primary_color_2}/>
+                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                        <Icon name={'URPay'} width={30} height={30} fill={AppStyles.primary_color_2}/>
+                        <Flag size={24} code={'SA'} type={'flat'} style={{marginLeft:5}} />
+                    </View>
                 }
                 {
-                    props.isUrPay === false &&
+                    props.isUrPay === false && props.type === 'mobile' &&
                     <Button label={'Invite'} action={() => {
                     }} type={'tertiary'} style={style.actionButt}/>
                 }

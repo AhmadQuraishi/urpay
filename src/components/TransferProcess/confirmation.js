@@ -35,22 +35,22 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
     const onClose = React.useCallback(() => {
         confirmModalRef.current.onClose();
     }, []);
-    const firstPart=React.useCallback(()=>{
-        switch(props.transferType){
-            case "requestMoney":
-                return "transfer.requestMoneyFrom"
+    const firstPart = React.useCallback(() => {
+        switch (props.transferType) {
+            case 'requestMoney':
+                return 'transfer.requestMoneyFrom';
             default:
-                return 'transfer.sendMoneyTo'
+                return 'transfer.sendMoneyTo';
         }
-    },[props.transferType])
-    const secondParticipator =React.useCallback(()=>{
-        switch(props.transferType){
-            case "requestMoney":
-                return "transfer.to"
+    }, [props.transferType]);
+    const secondParticipator = React.useCallback(() => {
+        switch (props.transferType) {
+            case 'requestMoney':
+                return 'transfer.to';
             default:
-                return 'transfer.from'
+                return 'transfer.from';
         }
-    },[props.transferType])
+    }, [props.transferType]);
 
     return (
         <SliderModal ref={confirmModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
@@ -100,6 +100,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                 }
                             </View>
                             {
+                                props.transferType === 'toMobile' && transferProcessContext.notURPayCustomer !== true &&
                                 <Icon name={'URPay'} width={35} height={35} fill={AppStyles.primary_color_2}/>
                             }
                         </View>
@@ -183,7 +184,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                 currencyStyle={style.currency}/>
                                         </View>
                                     </View>
-                                    <View style={{width:'90%', alignSelf:'center'}}>
+                                    <View style={{width: '90%', alignSelf: 'center'}}>
                                         <ConfirmSlider placeholder={'Testing'} onConfirm={props.onConfirm}
                                                        isDisabled={props.isConfirmDisabled === true}/>
                                     </View>

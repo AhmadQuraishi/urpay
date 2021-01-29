@@ -19,7 +19,7 @@ import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 export type TransferTypes = 'toWallet' | 'toMobile' | 'toMerchant' | 'toBeneficiary' | 'requestMoney';
 export type TransferProcessPropsType = {
-    transferType: transferTypes,
+    transferType: TransferTypes,
     /*
     terminalId in case of merchant
     consumer wallet id in case of wallet

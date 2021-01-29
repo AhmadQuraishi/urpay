@@ -168,6 +168,7 @@ export const en = {
         notFound: 'Not in the list',
         foundInURPay: 'URPAY CUSTOMER',
         notFoundInURPay: 'INVITE OR SEND MONEY',
+        syncingContacts: 'Syncing Contacts',
     },
 
     transfer: {

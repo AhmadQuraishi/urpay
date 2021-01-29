@@ -39,6 +39,7 @@ type State = {
 };
 
 class Pages_ContactsList extends React.Component<Props, State> {
+    ifFocusedEvent;
 
     constructor(props) {
         super(props);
@@ -51,6 +52,10 @@ class Pages_ContactsList extends React.Component<Props, State> {
             URPayUserDetails: null,
             loadingURPayDetails: false,
         };
+
+        this.focusEvent = this.props.navigation.addListener('focus', () => {
+            this.getBeneficiariesList();
+        });
     }
 
     async componentDidMount() {
@@ -80,7 +85,6 @@ class Pages_ContactsList extends React.Component<Props, State> {
             }
         }
 
-        await this.getBeneficiariesList();
     }
 
     componentDidUpdate(prevProps: Props, prevState: State, prevContext: *): * {
@@ -95,7 +99,13 @@ class Pages_ContactsList extends React.Component<Props, State> {
         }
 
         //this will be called after we got the list of beneficiaries to merge it with contacts list
-        if (prevState.beneficiariesList === null && this.state.beneficiariesList !== null && this.state.beneficiariesList.length) {
+        if (
+            (
+                prevState.beneficiariesList === null && this.state.beneficiariesList !== null &&
+                this.state.beneficiariesList.length
+            ) ||
+            (prevState.beneficiariesList?.length !== this.state.beneficiariesList?.length)
+        ) {
             this.setState({
                 contacts_beneficiaries_list: [
                     ...this.state.contacts_beneficiaries_list,
@@ -104,15 +114,23 @@ class Pages_ContactsList extends React.Component<Props, State> {
             });
         }
         if (prevState.contacts_beneficiaries_list?.length !== this.state.contacts_beneficiaries_list?.length) {
+            //remove duplicate records
+            let finalList = _.uniqBy(this.state.contacts_beneficiaries_list, (x) => {
+                if (x.iban) {
+                    return x.iban;
+                } else {
+                    return x.mobile;
+                }
+            });
             //sort the list and update the state every time we have a new item in the list
-            const finalList = _.sortBy(this.state.contacts_beneficiaries_list, (x) => {
-                console.log('---->>', x);
+            finalList = _.sortBy(finalList, (x) => {
                 if (x.iban) {
                     return x.nickName;
                 } else {
                     return x.fullName;
                 }
             });
+
             this.setState({contacts_beneficiaries_list: finalList});
         }
     }
@@ -120,6 +138,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
     componentWillUnmount(): * {
         //show tabs again
         this.props.SetIsTabsShowing(true);
+        this.focusEvent();
     }
 
 
@@ -232,11 +251,13 @@ class Pages_ContactsList extends React.Component<Props, State> {
 
     /**
      * When the user click on any of the contacts / Beneficiary
+     * if the user click on contact then item will contain id & mobile
+     * if the user click on beneficiary then item will contain all beneficiary details
      * @param item
      */
     onContactClick = (item) => {
         if (item.iban) {
-            this.props.onContactSelect({});
+            this.props.onContactSelect(item);
         } else {
             if (!item) {
                 return;

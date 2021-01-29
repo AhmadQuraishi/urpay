@@ -8,7 +8,10 @@ import {TransferProcess} from '../../components/TransferProcess';
 type Props = {};
 export const SendMoney = (props: Props) => {
     const [showEnterAmount, setShowEnterAmount] = React.useState(false);
-    const selectedContactDetails = React.useRef({id: null, mobile: null});
+    const selectedContactDetails = React.useRef<{ id: string, mobile: string } | { iban: string, bankCode: string }>({
+        id: null,
+        mobile: null,
+    });
 
     React.useEffect(() => {
         //todo clear input field
@@ -21,7 +24,7 @@ export const SendMoney = (props: Props) => {
         props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
     }, []);
 
-    const onContactSelected = React.useCallback((id, mobile) => {
+    const onContactSelected = React.useCallback(({id, mobile}) => {
         selectedContactDetails.current = {id: id, mobile: mobile};
         setShowEnterAmount(true);
     }, []);

@@ -19,7 +19,7 @@ type Props = {
 export const ConfirmSlider = (props: Props) => {
     const {t} = useTranslation();
     const [compWidth, setCompWidth] = React.useState(0);
-    const buttonWidth = React.useRef(70).current;
+    const buttonWidth = React.useRef(80).current;
     const _xTranslateAnimation = React.useRef(new Animated.Value(0)).current;
 
     //used to track the movement
@@ -101,7 +101,7 @@ export const ConfirmSlider = (props: Props) => {
                         justifyContent: 'center',
                         alignItems: 'center',
                     }}>
-                        <Text size={6} style={{color: '#fff'}} weight={'regular'}>||</Text>
+                        <Text size={10} style={{color: '#fff'}} weight={'bold'}>||</Text>
                     </Animated.View>
                 </PanGestureHandler>
             </Animated.View>

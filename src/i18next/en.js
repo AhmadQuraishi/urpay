@@ -42,6 +42,7 @@ export const en = {
         share: 'Share',
         contactPermission: 'Access to Contacts',
         settings: 'Settings',
+        submit: 'Submit',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',

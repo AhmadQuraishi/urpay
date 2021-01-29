@@ -2,7 +2,7 @@ import {StyleSheet} from 'react-native';
 import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 
-const btHeight = 40;
+const btHeight = 50;
 const style = StyleSheet.create({
     mainContainer: {
         width: '100%',

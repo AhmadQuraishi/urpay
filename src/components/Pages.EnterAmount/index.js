@@ -298,7 +298,7 @@ const Pages_EnterAmt = (props: Props) => {
                 {/*}*/}
                 <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={{flex: 1}}>
                     <View>
-                        <Button style={style.butt} label={'submit'}
+                        <Button style={style.butt} label={t('general.submit')}
                                 action={onSubmit} disabled={props.disableButton}/>
                     </View>
                 </KeyboardAvoidingView>

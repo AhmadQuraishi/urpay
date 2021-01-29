@@ -12,7 +12,8 @@ import {CircleIconView} from '../CircleIconView';
 
 type Props = {
     name: string,
-    type: string,
+    type: 'mobile' | 'beneficiaries',
+    secondRow: string,
     img?: string,
     isUrPay: boolean,
 
@@ -34,9 +35,9 @@ export const SendMoney_Item = (props: Props) => {
                     {props.name}
                 </Text>
                 {
-                    props.type ?
+                    props.secondRow ?
                         <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
-                            {props.type}
+                            {props.secondRow}
                         </Text>
                         : null
                 }

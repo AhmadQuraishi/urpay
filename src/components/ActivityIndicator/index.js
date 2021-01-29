@@ -5,10 +5,17 @@ import {Util} from '../../util';
 import {AppStyles} from '../../App.style';
 
 
-type Props = {};
+type Props = {
+    color?: string,
+    size?: 'large' | 'small',
+};
 export const ActivityIndicator = (props: Props) => {
     const isIOS = Util.Functions.IsIOS();
     return (
-        <Loader color={AppStyles.primary_color_2} {...props}/>
+        <Loader size={props.size} color={AppStyles.primary_color_2} {...props}/>
     );
+};
+
+ActivityIndicator.defaultProps = {
+    size: 'small',
 };

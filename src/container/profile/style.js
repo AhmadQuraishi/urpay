@@ -37,8 +37,8 @@ const style = StyleSheet.create({
         flex: 1
     },
     mainContainer:{
-        paddingLeft: 25,
-        paddingBottom:100
+        paddingBottom:100,
+        paddingHorizontal:15,
     },
     headers: {
         color: AppStyles.base_color_6,
@@ -54,10 +54,10 @@ const style = StyleSheet.create({
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'space-between',
-        borderBottomColor: AppStyles.base_color_8,
+        borderBottomColor: AppStyles.base_color_9,
         borderBottomWidth: 0.5,
         paddingBottom: 10,
-        marginLeft: 10
+        marginLeft: 0
     },
 })
 

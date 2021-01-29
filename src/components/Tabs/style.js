@@ -2,7 +2,7 @@ import {StyleSheet} from 'react-native';
 import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 
-const height = 40;
+const height = 50;
 const style = StyleSheet.create({
     mainContainer: {
         flexDirection: 'row',

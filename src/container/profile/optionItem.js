@@ -19,13 +19,13 @@ type Props = {
 export const Profile_OptionItem = (props: Props) => {
     return (
         <View style={style.row}>
-            <Icon
-                style={{marginRight: 20}}
-                name={props.icon}
-                width={20}
-                height={20}
-                fill={AppStyles.primary_color_2}
-            />
+            {/*<Icon*/}
+            {/*    style={{marginRight: 20}}*/}
+            {/*    name={props.icon}*/}
+            {/*    width={20}*/}
+            {/*    height={20}*/}
+            {/*    fill={AppStyles.primary_color_2}*/}
+            {/*/>*/}
             {
                 props.isToggle === false &&
                 <TouchableOpacity style={[style.rowContainer]} onPress={props.onPress}>
@@ -53,7 +53,6 @@ export const Profile_OptionItem = (props: Props) => {
                     <Switcher
                         value={props.toggleValue}
                         upperFunction={props.onPress}
-                        style={{marginRight: 25}}
                     />
                 </View>
             }

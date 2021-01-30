@@ -883,18 +883,20 @@ class Functions {
             type: string,
             dateTime: string
         };
+        let title;
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
+                title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 showData = {
                     id: txnData.transactionReferenceId,
-                    title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
+                    title: title,
                     subTitle: this.GetTxnType(txnData.transactionRequestType),
                     amount: this.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
-                    icon: {bg: AppStyles.primary_color_2, color: AppStyles.base_color_10},
+                    icon: {bg: this.GetNameBgColor(title), color: AppStyles.base_color_10},
                     logoType: 'text',
                     type: txnData.transactionType,
                     dateTime: txnData.timeFormat,
@@ -902,13 +904,14 @@ class Functions {
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
-                console.log('---->', txnData);
+                title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 showData = {
                     id: txnData.transactionReferenceId,
-                    title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
+                    title: title,
                     subTitle: this.GetTxnType(txnData.transactionRequestType),
                     amount: this.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
+                    icon: {bg: this.GetNameBgColor(title), color: AppStyles.base_color_10},
                     logoType: 'text',
                     type: txnData.transactionType,
                     dateTime: txnData.timeFormat,
@@ -940,12 +943,14 @@ class Functions {
                 };
                 break;
             default:
+                title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 showData = {
                     id: txnData.transactionReferenceId,
                     title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
                     subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
                     amount: Util.Functions.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
+                    icon: {bg: this.GetNameBgColor(title), color: AppStyles.base_color_10},
                     logoType: 'text',
                     type: txnData.transactionType,
                     dateTime: txnData.timeFormat,

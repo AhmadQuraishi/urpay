@@ -77,7 +77,6 @@ export type UserDetailsType = {
 }
 
 
-
 export type IsTabsShowingType = boolean;
 
 

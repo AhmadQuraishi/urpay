@@ -90,7 +90,7 @@ class App extends React.Component<{}, StatesTypes> {
         let lang = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG);
 
         if ([Util.Constants.LANGUAGES.EN, Util.Constants.LANGUAGES.AR].indexOf(lang) === -1) {
-            await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, Util.Constants.LANGUAGES.E);
+            await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, Util.Constants.LANGUAGES.EN);
             lang = Util.Constants.LANGUAGES.EN;
         }
         initializeLang(lang || 'en', () => {

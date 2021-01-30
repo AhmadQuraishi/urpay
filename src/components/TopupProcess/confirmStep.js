@@ -11,6 +11,7 @@ import {SliderModal} from '../SliderModal';
 import {useTranslation} from 'react-i18next';
 import type {CreditCardDetailsType} from '../../util/types';
 import {Util} from '../../util';
+import {Button_Icon} from '../Button.Icon';
 
 type Props = {
     isConfirmDisabled: boolean,
@@ -50,9 +51,7 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                 <View style={style.row}>
                     <Text size={8} weight={'regular'}
                           style={{color: AppStyles.primary_color_1}}>{t('topUp.topupPayment')}</Text>
-                    <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
-                        <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>
-                    </TouchableOpacity>
+                    <Button_Icon icon={'Cancel'} color={AppStyles.base_color_3} size={15} onPress={onClose} style={style.closeIconContainer}/>
                 </View>
                 <View style={style.row}>
                     <View>

@@ -71,6 +71,8 @@ if ([FIRApp defaultApp] == nil) {
 #endif
 }
 
+@end
+
 // ===============  Required for the register event =================.
 
 -(void)userNotificationCenter:(UNUserNotificationCenter *)center willPresentNotification:(UNNotification *)notification withCompletionHandler:(void (^)(UNNotificationPresentationOptions options))completionHandler
@@ -101,5 +103,3 @@ didReceiveNotificationResponse:(UNNotificationResponse *)response
 {
   [RNCPushNotificationIOS didReceiveNotificationResponse:response];
 }
-
-@end

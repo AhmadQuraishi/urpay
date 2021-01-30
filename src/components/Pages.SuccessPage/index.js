@@ -10,6 +10,7 @@ import {GradientContainer} from '../GradientContainer';
 import {Util} from '../../util';
 import {useTranslation} from 'react-i18next';
 import {AppHeader} from '../AppHeader';
+import {TabsActions} from '../TabsActions';
 
 
 type Props = {
@@ -17,6 +18,7 @@ type Props = {
     closeAction: ()=>void,
     type: 'topUp' | 'transfer',
     message: string,
+    tabsActions?: { label: string, action: ()=>void }[],
     actionButton?: { label: string, action: ()=>void }[],
 };
 export const Pages_SuccessPage = (props: Props): any => {
@@ -49,22 +51,10 @@ export const Pages_SuccessPage = (props: Props): any => {
                     {Util.Functions.DateTimeFormat(new Date())}
 
                 </Text>
-                <View style={style.actionsContainer}>
-                    {
-                        [{label:'test', action:()=>{}, icon:'Back'}].map((action, index) => (
-                            <TouchableOpacity key={index} onPress={action.action}
-                                              style={style.actionContainer}>
-                                <Icon name={action.icon} width={20} height={20}
-                                      fill={AppStyles.base_color_10}/>
-                                <Text weight={'regular'} size={5}
-                                      style={{
-                                          color: AppStyles.base_color_10,
-                                          marginTop: 2,
-                                      }}>{action.label}</Text>
-                            </TouchableOpacity>
-                        ))
-                    }
-                </View>
+                {
+                    props.tabsActions && props.tabsActions.length &&
+                    <TabsActions actions={props.tabsActions}/>
+                }
                 {
                     props.actionButton && props.actionButton.map((butt, index) => {
                         return (

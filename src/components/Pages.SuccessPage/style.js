@@ -34,20 +34,16 @@ const style = StyleSheet.create({
 
     actionsContainer: {
         flexDirection: 'row',
+        marginTop: 10,
         justifyContent: 'center',
         alignItems: 'center',
         alignSelf: 'center',
-        shadowOffset: {width: 0, height: 0},
         minWidth: 100,
-        shadowRadius: 5,
-        shadowOpacity: 1,
-        shadowColor: `rgba(0, 0, 0, 0.3)`,
-        elevation: 5,
         marginHorizontal: AppStyles.page_padding,
         borderRadius: 60 / 2,
         height: 60,
         borderColor: AppStyles.base_color_10,
-        borderWidth:1,
+        borderWidth: 1,
         // transform: [{translateY: -30}],
     },
 

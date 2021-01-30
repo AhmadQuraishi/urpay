@@ -28,9 +28,9 @@ export const OnStart = (props: Props) => {
         requestNotificationsUserPermission()
             .then((result) => {
                 if (result === true) {
-                    pushNotificationVar = readNotificationMessage()
+                    pushNotificationVar = readNotificationMessage();
                 }
-            })
+            });
         return pushNotificationVar;
     }, []);
 
@@ -118,11 +118,20 @@ export const OnStart = (props: Props) => {
      * read push notification and do some processing
      * @returns {() => void}
      */
-    const readNotificationMessage = () => {
+    const readNotificationMessage = async () => {
         const unsubscribe = messaging().onMessage(async remoteMessage => {
-            Util.Functions.Alert('Notification', JSON.stringify(remoteMessage), '3', 'Done', 'Failed', (x, isSuccess) => {
-                return true;
-            });
+            try {
+                PushNotification.localNotification({
+                    id: '33',
+                    title: 'Notification',
+                    message: remoteMessage.notification.body,
+                });
+            } catch (e) {
+                console.log(e);
+            }
+            // Util.Functions.Alert('Notification', JSON.stringify(remoteMessage), '3', 'Done', 'Failed', (x, isSuccess) => {
+            //     return true;
+            // });
         });
 
         return unsubscribe;

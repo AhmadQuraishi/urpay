@@ -7,15 +7,15 @@ const style = StyleSheet.create({
     },
     bold: {
         fontWeight: '600',
-        fontFamily: 'Cairo-Bold',
+        fontFamily: I18nManager.isRTL === true ? 'Cairo-Bold' : null,
     },
     regular: {
         fontWeight: '400',
-        fontFamily: 'Cairo-Regular',
+        fontFamily: I18nManager.isRTL === true ? 'Cairo-Bold' : null,
     },
     light: {
         fontWeight: '300',
-        fontFamily: 'Cairo-Light',
+        fontFamily: I18nManager.isRTL === true ? 'Cairo-Bold' : null,
     },
 });
 

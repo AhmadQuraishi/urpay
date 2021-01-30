@@ -1,8 +1,9 @@
 // @flow
 import * as React from 'react';
-import {View, TouchableOpacity, Vibration} from 'react-native';
+import {View, TouchableOpacity, Vibration, Linking} from 'react-native';
 import style from './style';
 import {RNCamera} from 'react-native-camera';
+import Permissions from 'react-native-permissions';
 import Icon from '../Icons';
 import Text from '../Text';
 import {Util} from '../../util';
@@ -17,7 +18,26 @@ type Props = {
 export const Pages_ScanQR = (props: Props) => {
     const {t} = useTranslation();
 
-    //todo scan QR code
+    React.useEffect(() => {
+
+        //check camera permission
+        setTimeout(() => {
+            if (Util.Functions.IsIOS()) {
+                Permissions.check(Permissions.PERMISSIONS.IOS.CAMERA)
+                    .then(result => {
+                        if (result !== Permissions.RESULTS.GRANTED) {
+                            Util.Functions.Alert(t('general.cameraPerm'), t('general.messages.13'), 'camera', t('general.settings'), t('general.cancel'), (id, isAccept) => {
+                                if (isAccept) {
+                                    Linking.openSettings();
+                                }
+                            });
+                        }
+                    });
+            }
+        }, 1000);
+
+    }, []);
+
     const onScan = React.useCallback(({data}) => {
         if (props.enableQRScanning === false) {
             return;
@@ -36,7 +56,8 @@ export const Pages_ScanQR = (props: Props) => {
             <Icon name={'Scanning'} width={300} height={300} fill={'rgba(255,255,255,0.5)'}
                   style={{position: 'absolute'}}/>
             <View style={style.centerIcon}>
-                <Icon name={'Animation_Scanning'} fill={'#fff'} style={{width:'100%', height:'100%', position:'absolute'}}/>
+                <Icon name={'Animation_Scanning'} fill={'#fff'}
+                      style={{width: '100%', height: '100%', position: 'absolute'}}/>
                 <View style={{width: 30, height: 30}}>
                     <Icon name={'ScanQR'} fill={'#fff'}/>
                 </View>

@@ -17,7 +17,7 @@ type Props = {
 export const QuickTransfers_Item = (props: Props): any => {
     return (
         <Card style={style.singleItemContainer} onPress={props.action.bind(this, props.id)}>
-            <CircleIconView type={props.profileType} size={40} bg={AppStyles.primary_color_2}
+            <CircleIconView type={props.profileType} size={40} bg={Util.Functions.GetNameBgColor(props.label)}
                             label={props.label} style={{marginTop: -20}} icon={{color: AppStyles.base_color_10}}/>
             <Text style={style.label} size={3} weight={'bold'} numberOfLines={1}>{props.label}</Text>
         </Card>

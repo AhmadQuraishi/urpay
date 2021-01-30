@@ -2,7 +2,6 @@
 import * as React from 'react';
 import {View, ScrollView, TouchableOpacity} from 'react-native';
 import {Cards_CreditCard} from "../../components/Cards.CreditCard";
-import PageContainer from "../../components/PageContainer";
 import {AppStyles} from "../../App.style";
 import Text from "../../components/Text";
 import Icon from "../../components/Icons";

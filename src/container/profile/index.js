@@ -227,11 +227,20 @@ const Profile = (props) => {
         }
     };
 
+    const navigateToTierLimits = () => {
+        props.navigation.push('ProfileLimits');
+    };
+
     return (
         <View style={{flex: 1}}>
             <GradientContainer colors={AppStyles.gradiant_color_1}>
                 <AppHeader headerText={t('profile.profile')} style={{backgroundColor: 'transparent'}}
-                           leftIcon={{icon: 'Back', action: goBack}}/>
+                           leftIcon={{icon: 'Back', action: goBack}}
+                           rightIcon={[{
+                               type: 'text',
+                               icon: t('profile.walletBenefits'),
+                               action: navigateToTierLimits,
+                           }]}/>
                 <View style={style.header}>
                     <ProfilePicture imgSize={70} showName={false} onClick={selectImg} profileName={null}
                                     img={readProfileImg(settings.profilePic)}/>

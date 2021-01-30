@@ -131,7 +131,7 @@ export const Requests_RequestList = (props: Props) => {
     };
 
     const manageRequest = (id: string, type: string) => {
-        setActionType({type: type, id: '343'});
+        setActionType({type: type, id: id});
     };
 
     const onUpdateClosed = React.useCallback(async (withRefresh) => {

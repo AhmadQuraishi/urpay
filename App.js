@@ -40,7 +40,7 @@ class App extends React.Component<{}, StatesTypes> {
         this.state = {
             isLoggedIn: null,
             loadedLang: false,
-            inactive:false
+            inactive: false,
 
         };
 
@@ -83,25 +83,23 @@ class App extends React.Component<{}, StatesTypes> {
     async componentDidMount(): * {
 
 
-
-
         const deviceName = await getDeviceName();
         //set device name globally to be accessed anywhere in the application.
         global.deviceName = deviceName;
 
-        AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG)
-            .then(lang => {
-                console.log(lang);
-                initializeLang(lang || 'en', () => {
-                    this.setState({loadedLang: true});
+        let lang = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG);
 
-                });
-                if (I18nManager.isRTL && (lang == 'en' || lang == null)) {
-                    console.log('it is working');
-                    Util.Functions.ChangeLanguage('EN', false);
-                }
+        if ([Util.Constants.LANGUAGES.EN, Util.Constants.LANGUAGES.AR].indexOf(lang) === -1) {
+            await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, Util.Constants.LANGUAGES.E);
+            lang = Util.Constants.LANGUAGES.EN;
+        }
+        initializeLang(lang || 'en', () => {
+            this.setState({loadedLang: true});
 
-            });
+        });
+        if (I18nManager.isRTL && lang === Util.Constants.LANGUAGES.EN) {
+            Util.Functions.ChangeLanguage(Util.Constants.LANGUAGES.EN, false);
+        }
 
 
     }

@@ -9,7 +9,7 @@
 import 'react-native-gesture-handler';
 import React from 'react';
 import axios from 'axios';
-import {Provider,connect} from 'react-redux';
+import {Provider, connect} from 'react-redux';
 import {createStore} from 'redux';
 import AsyncStorage from '@react-native-community/async-storage';
 import {getDeviceName} from 'react-native-device-info';
@@ -20,12 +20,11 @@ import {initializeLang} from './src/i18next/i18n';
 import {ActivityIndicator} from './src/components/ActivityIndicator';
 import {OnStart} from './src/OnStart';
 import {Util} from './src/util';
-import {I18nManager,PanResponder,View} from 'react-native';
+import {I18nManager, PanResponder, View} from 'react-native';
 import {ComingSoon} from './src/components/ComingSoon';
 import {LOGIN_STATUS, SetLoginStatus} from './src/redux/redux.actions/setLoginStatus';
 import {ClearReducer} from './src/redux/redux.actions/clearRedcuers';
 import API from './src/api';
-
 
 
 export const RootReducer = createStore(Reducers);
@@ -77,6 +76,7 @@ class App extends React.Component<{}, StatesTypes> {
 
 
     }
+
     _panResponder = {};
     timer = 0;
 
@@ -105,11 +105,6 @@ class App extends React.Component<{}, StatesTypes> {
 
 
     }
-
-
-
-
-
 
 
     render() {

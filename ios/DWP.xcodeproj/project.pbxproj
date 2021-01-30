@@ -11,6 +11,7 @@
 		13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
 		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
+		261A8968280C4F64B637F55C /* Cairo-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 45CC44DD1DB7469EAC720C4A /* Cairo-ExtraLight.ttf */; };
 		276BB006EA05EB53482072D8 /* libPods-DWP-tvOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 43B70810C334BF600B63DA27 /* libPods-DWP-tvOS.a */; };
 		2AC135CB257E285D00E62707 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2AC135CA257E285D00E62707 /* GoogleService-Info.plist */; };
 		2AF80951252DA8C90033670D /* assets in Resources */ = {isa = PBXBuildFile; fileRef = 2AF80950252DA8C90033670D /* assets */; };
@@ -20,15 +21,14 @@
 		2D02E4BF1E0B4AB3006451C7 /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		2DCD954D1E0B4F2C00145EB5 /* DWPTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 00E356F21AD99517003FC87E /* DWPTests.m */; };
 		3FAD0C84AA90F6E3B3E00E04 /* libPods-DWP-tvOSTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 91224545B14DA4BC94D03BCC /* libPods-DWP-tvOSTests.a */; };
+		4AE0AD7864B14B6C925ABD3A /* Cairo-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7C86C519BB9142758583470A /* Cairo-Light.ttf */; };
 		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		A0E56E9F44AF431E81A52EED /* Cairo-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0AB6F5713FE44496B3555DC2 /* Cairo-SemiBold.ttf */; };
+		A6393A1572F14DB69E7DF069 /* Cairo-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 18BDFA84BB78468AB549E914 /* Cairo-Regular.ttf */; };
+		AE7FCDEEDC0F453685108786 /* Cairo-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B6C0E8B78CE7415482951CFE /* Cairo-Bold.ttf */; };
 		D1B2B9B32E2CF6E1F628DF61 /* libPods-DWP.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 2A3ED809D917CA22E359286E /* libPods-DWP.a */; };
 		F6A4D1F2484D1E873289F7C0 /* libPods-DWP-DWPTests.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 371B428F1514CE32A387040F /* libPods-DWP-DWPTests.a */; };
 		FE15701D7BC5443E9945712F /* Cairo-Black.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 11C0C9F0CAED43DDA7CBC2D7 /* Cairo-Black.ttf */; };
-		AE7FCDEEDC0F453685108786 /* Cairo-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = B6C0E8B78CE7415482951CFE /* Cairo-Bold.ttf */; };
-		261A8968280C4F64B637F55C /* Cairo-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 45CC44DD1DB7469EAC720C4A /* Cairo-ExtraLight.ttf */; };
-		4AE0AD7864B14B6C925ABD3A /* Cairo-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7C86C519BB9142758583470A /* Cairo-Light.ttf */; };
-		A6393A1572F14DB69E7DF069 /* Cairo-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 18BDFA84BB78468AB549E914 /* Cairo-Regular.ttf */; };
-		A0E56E9F44AF431E81A52EED /* Cairo-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0AB6F5713FE44496B3555DC2 /* Cairo-SemiBold.ttf */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -54,12 +54,15 @@
 		00E356F11AD99517003FC87E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		00E356F21AD99517003FC87E /* DWPTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DWPTests.m; sourceTree = "<group>"; };
 		07B63144A5D40012E22943BF /* Pods-DWP-tvOSTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DWP-tvOSTests.release.xcconfig"; path = "Target Support Files/Pods-DWP-tvOSTests/Pods-DWP-tvOSTests.release.xcconfig"; sourceTree = "<group>"; };
+		0AB6F5713FE44496B3555DC2 /* Cairo-SemiBold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Cairo-SemiBold.ttf"; path = "../assets/fonts/Cairo-SemiBold.ttf"; sourceTree = "<group>"; };
+		11C0C9F0CAED43DDA7CBC2D7 /* Cairo-Black.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Cairo-Black.ttf"; path = "../assets/fonts/Cairo-Black.ttf"; sourceTree = "<group>"; };
 		13B07F961A680F5B00A75B9A /* DWP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DWP.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		13B07FAF1A68108700A75B9A /* AppDelegate.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AppDelegate.h; path = DWP/AppDelegate.h; sourceTree = "<group>"; };
 		13B07FB01A68108700A75B9A /* AppDelegate.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = AppDelegate.m; path = DWP/AppDelegate.m; sourceTree = "<group>"; };
 		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = DWP/Images.xcassets; sourceTree = "<group>"; };
 		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = DWP/Info.plist; sourceTree = "<group>"; };
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = DWP/main.m; sourceTree = "<group>"; };
+		18BDFA84BB78468AB549E914 /* Cairo-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Cairo-Regular.ttf"; path = "../assets/fonts/Cairo-Regular.ttf"; sourceTree = "<group>"; };
 		2A3ED809D917CA22E359286E /* libPods-DWP.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-DWP.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2AC135CA257E285D00E62707 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../Resources/CERTIFICATE/Firebase/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		2AF8088C252B49C60033670D /* DWP.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = DWP.entitlements; path = DWP/DWP.entitlements; sourceTree = "<group>"; };
@@ -71,21 +74,18 @@
 		371B428F1514CE32A387040F /* libPods-DWP-DWPTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-DWP-DWPTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3D25442050CFD3A13BFE40A8 /* Pods-DWP-DWPTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DWP-DWPTests.debug.xcconfig"; path = "Target Support Files/Pods-DWP-DWPTests/Pods-DWP-DWPTests.debug.xcconfig"; sourceTree = "<group>"; };
 		43B70810C334BF600B63DA27 /* libPods-DWP-tvOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-DWP-tvOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		45CC44DD1DB7469EAC720C4A /* Cairo-ExtraLight.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Cairo-ExtraLight.ttf"; path = "../assets/fonts/Cairo-ExtraLight.ttf"; sourceTree = "<group>"; };
 		5749C6BC459A04C38F3DE381 /* Pods-DWP.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DWP.release.xcconfig"; path = "Target Support Files/Pods-DWP/Pods-DWP.release.xcconfig"; sourceTree = "<group>"; };
+		7C86C519BB9142758583470A /* Cairo-Light.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Cairo-Light.ttf"; path = "../assets/fonts/Cairo-Light.ttf"; sourceTree = "<group>"; };
 		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = DWP/LaunchScreen.storyboard; sourceTree = "<group>"; };
 		91224545B14DA4BC94D03BCC /* libPods-DWP-tvOSTests.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-DWP-tvOSTests.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		9292501DE4D6F200826CEA5E /* Pods-DWP.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DWP.debug.xcconfig"; path = "Target Support Files/Pods-DWP/Pods-DWP.debug.xcconfig"; sourceTree = "<group>"; };
 		9420AA34C089E132E11F57F9 /* Pods-DWP-tvOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DWP-tvOS.release.xcconfig"; path = "Target Support Files/Pods-DWP-tvOS/Pods-DWP-tvOS.release.xcconfig"; sourceTree = "<group>"; };
 		988F19ADEAFB6F9FC8DB8435 /* Pods-DWP-tvOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DWP-tvOS.debug.xcconfig"; path = "Target Support Files/Pods-DWP-tvOS/Pods-DWP-tvOS.debug.xcconfig"; sourceTree = "<group>"; };
+		B6C0E8B78CE7415482951CFE /* Cairo-Bold.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Cairo-Bold.ttf"; path = "../assets/fonts/Cairo-Bold.ttf"; sourceTree = "<group>"; };
 		ECF66F3B9CB6FD094AA138CB /* Pods-DWP-DWPTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DWP-DWPTests.release.xcconfig"; path = "Target Support Files/Pods-DWP-DWPTests/Pods-DWP-DWPTests.release.xcconfig"; sourceTree = "<group>"; };
 		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
 		ED2971642150620600B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = Platforms/AppleTVOS.platform/Developer/SDKs/AppleTVOS12.0.sdk/System/Library/Frameworks/JavaScriptCore.framework; sourceTree = DEVELOPER_DIR; };
-		11C0C9F0CAED43DDA7CBC2D7 /* Cairo-Black.ttf */ = {isa = PBXFileReference; name = "Cairo-Black.ttf"; path = "../assets/fonts/Cairo-Black.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		B6C0E8B78CE7415482951CFE /* Cairo-Bold.ttf */ = {isa = PBXFileReference; name = "Cairo-Bold.ttf"; path = "../assets/fonts/Cairo-Bold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		45CC44DD1DB7469EAC720C4A /* Cairo-ExtraLight.ttf */ = {isa = PBXFileReference; name = "Cairo-ExtraLight.ttf"; path = "../assets/fonts/Cairo-ExtraLight.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		7C86C519BB9142758583470A /* Cairo-Light.ttf */ = {isa = PBXFileReference; name = "Cairo-Light.ttf"; path = "../assets/fonts/Cairo-Light.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		18BDFA84BB78468AB549E914 /* Cairo-Regular.ttf */ = {isa = PBXFileReference; name = "Cairo-Regular.ttf"; path = "../assets/fonts/Cairo-Regular.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
-		0AB6F5713FE44496B3555DC2 /* Cairo-SemiBold.ttf */ = {isa = PBXFileReference; name = "Cairo-SemiBold.ttf"; path = "../assets/fonts/Cairo-SemiBold.ttf"; sourceTree = "<group>"; fileEncoding = undefined; lastKnownFileType = unknown; explicitFileType = undefined; includeInIndex = 0; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -171,6 +171,19 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
+		38ABE15A2A7B4CAFBEFD0CFE /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				11C0C9F0CAED43DDA7CBC2D7 /* Cairo-Black.ttf */,
+				B6C0E8B78CE7415482951CFE /* Cairo-Bold.ttf */,
+				45CC44DD1DB7469EAC720C4A /* Cairo-ExtraLight.ttf */,
+				7C86C519BB9142758583470A /* Cairo-Light.ttf */,
+				18BDFA84BB78468AB549E914 /* Cairo-Regular.ttf */,
+				0AB6F5713FE44496B3555DC2 /* Cairo-SemiBold.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
 		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
 			isa = PBXGroup;
 			children = (
@@ -220,20 +233,6 @@
 			);
 			path = Pods;
 			sourceTree = "<group>";
-		};
-		38ABE15A2A7B4CAFBEFD0CFE /* Resources */ = {
-			isa = "PBXGroup";
-			children = (
-				11C0C9F0CAED43DDA7CBC2D7 /* Cairo-Black.ttf */,
-				B6C0E8B78CE7415482951CFE /* Cairo-Bold.ttf */,
-				45CC44DD1DB7469EAC720C4A /* Cairo-ExtraLight.ttf */,
-				7C86C519BB9142758583470A /* Cairo-Light.ttf */,
-				18BDFA84BB78468AB549E914 /* Cairo-Regular.ttf */,
-				0AB6F5713FE44496B3555DC2 /* Cairo-SemiBold.ttf */,
-			);
-			name = Resources;
-			sourceTree = "<group>";
-			path = "";
 		};
 /* End PBXGroup section */
 

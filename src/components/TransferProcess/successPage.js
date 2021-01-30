@@ -57,7 +57,7 @@ export const TransferProcess_SuccessPage = (props: Props) => {
             <Pages_SuccessPage amt={Util.Functions.MoneyFormat(TransferProcess.txnDetails.total)}
                                closeAction={props.close} type={'transfer'}
                                actionButton={[
-                                   {label: t('transfer.share'), action: share}, {
+                                   {
                                        label: t('transfer.done'),
                                        action: props.close,
                                    }]}

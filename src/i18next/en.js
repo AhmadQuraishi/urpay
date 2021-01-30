@@ -46,6 +46,7 @@ export const en = {
         month: 'month',
         version: 'Version',
         build: 'Build',
+        cameraPerm: 'Camera Permission',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',
@@ -80,6 +81,7 @@ export const en = {
             10: 'No records found in this list',
             11: 'Enable access to your contacts for a better experience with friends',
             12: 'The session has been expired',
+            13: 'Enable access to your camera for a better experience. '
         },
     },
     dashboard: {

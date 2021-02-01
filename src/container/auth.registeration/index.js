@@ -26,6 +26,7 @@ type Props = {
 export const Registration = (props: Props) => {
     const dispatch = useDispatch();
     const {t} = useTranslation();
+    const idRef = useRef();
 
     const goBack = React.useCallback(() => {
         props.navigation.navigate('Tour');
@@ -116,8 +117,8 @@ export const Registration = (props: Props) => {
                             <FormBody>
                                 <Field name={'mobile'} component={InputField} keyboardType={'phone-pad'}
                                        label={i18n.t('authentication.mobile')} placeholder={'05XXXXXX'}
-                                       style={{marginBottom: 20}}/>
-                                <Field name={'id'} component={InputField} keyboardType={'numeric'}
+                                       style={{marginBottom: 20}} nextAutoSelectedRef={idRef} blurOnSubmit={false}/>
+                                <Field forwardRef={idRef} name={'id'} component={InputField} keyboardType={'numeric'}
                                        label={i18n.t('authentication.id')} placeholder={i18n.t('general.messages.1')}
                                        style={{marginBottom: 20}}/>
                                 <Button label={i18n.t('authentication.next')} action={handleSubmit}

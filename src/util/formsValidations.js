@@ -9,11 +9,11 @@ class FormsValidations {
     constructor() {
     }
 
-    mobileValidation = Yup.string().required(i18n.t('general.messages.1')).test('format', i18n.t('general.messages.14'), (value) => {
+    mobileValidation: any = Yup.string().required(i18n.t('general.messages.1')).test('format', i18n.t('general.messages.14'), (value) => {
         return Util.Functions.ValidateMobile(value);
     });
 
-    login = Yup.object().shape({
+    login: any = Yup.object().shape({
         mobile: this.mobileValidation,
         // id: Yup.string().required('Please enter').test('format', 'Please Enter a valid id', (value) => {
         //     const result = Util.Functions.ValidateSaudiID(value);
@@ -21,7 +21,7 @@ class FormsValidations {
         // }),
     });
 
-    registration = Yup.object().shape({
+    registration: any = Yup.object().shape({
         id: Yup.string().required(i18n.t('general.messages.1')).test('format', i18n.t('general.messages.15'), (value) => {
             const result = Util.Functions.ValidateSaudiID(value);
             return result !== -1;
@@ -29,17 +29,17 @@ class FormsValidations {
         mobile: this.mobileValidation,
     });
 
-    KYC = Yup.object().shape({
+    KYC: any = Yup.object().shape({
         email: Yup.string().email(i18n.t('general.messages.16')).required('Please enter'),
         incomeRange: Yup.string().required(i18n.t('general.messages.1')),
         jobCategory: Yup.string().required(i18n.t('general.messages.1')),
     });
 
-    yakeen = Yup.object().shape({
+    yakeen: any = Yup.object().shape({
         date: Yup.string().required(i18n.t('general.messages.1')),
     });
 
-    addCard = Yup.object().shape({
+    addCard: any = Yup.object().shape({
         cardHolderName: Yup.string().required(i18n.t('general.messages.1')),
         cardNumber: Yup.string().min(13).max(16).required(i18n.t('general.messages.1')),
         expiry: Yup.string().test('format', i18n.t('general.messages.17'), (value) => {
@@ -58,11 +58,11 @@ class FormsValidations {
         cvv: Yup.string().min(3, i18n.t('general.messages.18')).max(4, i18n.t('general.messages.18')).required(i18n.t('general.messages.1')),
     });
 
-    localURPay = Yup.object().shape({
+    localURPay: any = Yup.object().shape({
         mobile: this.mobileValidation,
     });
 
-    requestMoney = Yup.object().shape({
+    requestMoney: any = Yup.object().shape({
         comment: Yup.string().required(i18n.t('general.messages.1')),
     });
 

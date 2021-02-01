@@ -1188,19 +1188,21 @@ class Functions {
                 const permissionResult = await Contacts.checkPermission();
                 if (permissionResult === 'undefined') {
                     //request permission and reload the function
-                    await Contacts.requestPermission();
-                    this.CheckContactsPermission();
+                    const result = await Contacts.requestPermission();
+
+                    if (result === 'authorized') {
+                        resolve(true);
+                    } else {
+                        resolve(false);
+                    }
                 } else if (permissionResult === 'authorized') {
                     resolve(true);
                 } else {
-                    if (askForPermission === true) {
-                        this.Alert(i18n.t('general.contactPermission'), i18n.t('general.messages.11'), '33', i18n.t('general.settings'), i18n.t('general.cancel'), async (id, isSuccess) => {
-                            if (isSuccess === true) {
-                                await Linking.openSettings();
-                            }
-                        });
-
-                    }
+                    this.Alert(i18n.t('general.contactPermission'), i18n.t('general.messages.11'), '33', i18n.t('general.settings'), i18n.t('general.cancel'), async (id, isSuccess) => {
+                        if (isSuccess === true) {
+                            await Linking.openSettings();
+                        }
+                    });
                     resolve(false);
                 }
             } else {
@@ -1301,7 +1303,7 @@ class Functions {
         });
     };
 
-    async ReadNotificationMessages(){
+    async ReadNotificationMessages() {
         const unsubscribe = messaging().onMessage(async remoteMessage => {
             try {
                 PushNotification.localNotification({

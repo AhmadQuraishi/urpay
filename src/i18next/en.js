@@ -47,6 +47,7 @@ export const en = {
         version: 'Version',
         build: 'Build',
         cameraPerm: 'Camera Permission',
+        getStarted: 'Get Started',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',
@@ -81,7 +82,12 @@ export const en = {
             10: 'No records found in this list',
             11: 'Enable access to your contacts for a better experience with friends',
             12: 'The session has been expired',
-            13: 'Enable access to your camera for a better experience. '
+            13: 'Enable access to your camera for a better experience. ',
+            14: 'Please enter a valid mobile number',
+            15: 'Please enter a valid id',
+            16: 'Please enter a valid email',
+            17: 'Please enter a valid expiry date',
+            18: 'Enter correct cvv',
         },
     },
     dashboard: {
@@ -96,7 +102,7 @@ export const en = {
         governmentPayment: 'Government Payment',
         seeAll: 'See All',
         quickTransfer: 'Quick Transfers',
-        addAmount: 'Add Amount',
+        addAmount: 'Add Money',
         currentBalance: 'Current Balance',
         withdrawal: 'Withdrawal',
         transfers: 'Transfers',
@@ -232,7 +238,8 @@ export const en = {
         showProfilePic: 'Show Profile Picture',
         walletBenefits: 'Limits',
         walletBenefitsTitle: 'Wallet Benefits',
-        perTxn: 'per-transaction',
+        perTxn: 'transaction',
+        yourLimits: 'Your Limits',
     },
     authentication: {
         login: 'Login',
@@ -296,7 +303,7 @@ export const en = {
         approve: 'Approve',
         reject: 'Reject',
         cancel: 'Cancel Money Request',
-        cancelButt: 'Send',
+        cancelButt: 'Cancel',
         comment: 'Comment',
         pleaseEnter: 'Please enter',
         messages: {

@@ -47,6 +47,7 @@ export const ar = {
         version: 'Version',
         build: 'Build',
         cameraPerm: 'Camera Permission',
+        getStarted: 'إبدأ الآن',
         transactionRequestType: {
             PAY: ' مدفوعات المحفظة',
             PAY_WALLET: ' مدفوعات المحفظة',
@@ -81,7 +82,12 @@ export const ar = {
             10: 'No records found in this list',
             11: 'Enable access to your contacts for a better experience with friends',
             12: 'The session has been expired',
-            13: 'Enable access to your camera for a better experience. '
+            13: 'Enable access to your camera for a better experience. ',
+            14: 'الرجاء ادخال رقم صحيح',
+            15: 'الرجاء إدخال معرف صالح',
+            16: 'يرجى إدخال البريد الإلكتروني الصحيح',
+            17: 'الرجاء إدخال تاريخ انتهاء صالح',
+            18: 'أدخل السيرة الذاتية الصحيحة',
         },
     },
     dashboard: {

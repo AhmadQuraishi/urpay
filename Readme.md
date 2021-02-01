@@ -13,6 +13,7 @@ isLoggedIn | boolean | used to know if we are going to show the camera at startu
 isFirstTimeOpen | boolean | check if this is the first time the user open the application. will set this flag as false once we show the tour
 lang | string | selected language
 show-tour | boolean | check if we have to show the tour
+last-action-time | string | time for the last time user click on the app
 
 
 #Change for applePay lib react-native-payments

@@ -1,21 +1,24 @@
 // @flow
 
-import * as React from "react";
-import { Platform, PanResponder, View, AppState } from "react-native";
-import AsyncStorage from "@react-native-community/async-storage";
-import PublicNavigation from "./routes.public";
-import { NavigationContainer } from "@react-navigation/native";
-import { useDispatch, useSelector } from "react-redux";
-import { LOGIN_STATUS, SetLoginStatus } from "../redux/redux.actions/setLoginStatus";
-import API from "../api";
-import PrivateNavigation from "./routes.private";
-import { Splashscreen } from "../components/Splashscreen";
-import { Util } from "../util";
-import { Topup_Success } from "../container/topup.success";
-import { ComingSoon } from "../components/ComingSoon";
-import type { ReducerTypes } from "../redux/redux.reducers";
-import { RootReducer } from "../../App";
-import BackgroundTimer from "react-native-background-timer";
+import * as React from 'react';
+import {Platform, PanResponder, View, AppState} from 'react-native';
+import AsyncStorage from '@react-native-community/async-storage';
+import PublicNavigation from './routes.public';
+import {NavigationContainer} from '@react-navigation/native';
+import {useDispatch, useSelector} from 'react-redux';
+import moment from 'moment';
+import {LOGIN_STATUS, SetLoginStatus} from '../redux/redux.actions/setLoginStatus';
+import API from '../api';
+import PrivateNavigation from './routes.private';
+import {Splashscreen} from '../components/Splashscreen';
+import {Util} from '../util';
+import {Topup_Success} from '../container/topup.success';
+import {ComingSoon} from '../components/ComingSoon';
+import type {ReducerTypes} from '../redux/redux.reducers';
+import {RootReducer} from '../../App';
+import BackgroundTimer from 'react-native-background-timer';
+import SetUserDetails from '../redux/redux.actions/setUserDetails';
+import Env from '../../env';
 
 const MainRoutes = (props) => {
     const reduxState: ReducerTypes = useSelector((state) => state);
@@ -28,10 +31,15 @@ const MainRoutes = (props) => {
 
     React.useEffect(() => {
         getAsyncStorageData();
-        AppState.addEventListener("change", _handleAppStateChange);
+
+        //initialize current date time when we open the application
+        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LAST_ACTION_TIME, JSON.stringify(new Date()));
+
+
+        AppState.addEventListener('change', _handleAppStateChange);
 
         return () => {
-            AppState.removeEventListener("change", _handleAppStateChange);
+            AppState.removeEventListener('change', _handleAppStateChange);
         };
         //that mean the user is logged in before
     }, []);
@@ -41,64 +49,62 @@ const MainRoutes = (props) => {
         resetInactivityTimeout();
     }, []);
 
-    const _handleAppStateChange = (nextAppState) => {
+    const _handleAppStateChange = async (nextAppState) => {
         if (
-          appState.current.match(/inactive|background/) &&
-          nextAppState === "active") {
-            if (isLoggedOut.current === true) {
-                dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
-                isLoggedOut.current = false;
+            appState.current.match(/inactive|background/) &&
+            nextAppState === 'active') {
+
+            //check last time user click when the user open the app
+            let lastTime = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.LAST_ACTION_TIME);
+            if (lastTime) {
+                lastTime = JSON.parse(lastTime);
+                lastTime = moment().diff(new Date(lastTime), 'milliseconds');
+                if (lastTime > Env.timeout) {
+                    dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+                }
+            }
+
+            //Check if notification is enabled to set the state
+            const isNotificationAllowed = await Util.Functions.CheckNotificationPermission(false);
+            if (isNotificationAllowed === true) {
+                dispatch(SetUserDetails({isNotificationAlertShowing: false, isNotificationsAllowed: true}));
+            } else {
+                dispatch(SetUserDetails({isNotificationsAllowed: false}));
             }
         }
         appState.current = nextAppState;
     };
 
-    const logout = () => {
-        isLoggedOut.current = true;
-    };
-
+    //Handle user clicks on the screen to set last time action
     const panResponder =
-      PanResponder.create({
-          onStartShouldSetPanResponderCapture: () => resetInactivityTimeout(),
-      });
+        PanResponder.create({
+            onStartShouldSetPanResponderCapture: () => resetInactivityTimeout(),
+        });
 
 
+    //Log user out in case of user open the application
     const logoutAction = () => {
-        if (appState.current.match(/inactive|background/)) {
-            isLoggedOut.current = true;
-        } else {
+        //check if the application open
+        if (appState.current.match(/inactive|background/) === null) {
             dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
         }
     };
 
     const resetInactivityTimeout = () => {
-
-        if (Platform.OS === "android") {
-            if (timerId.current) {
-                BackgroundTimer.clearTimeout(timerId.current);
-            }
-            timerId.current = BackgroundTimer.setTimeout(() => {
-                // this will be executed once after 10 seconds
-                // even when app is the the background
-                logoutAction();
-            }, 1 * 60 * 1000);
-
-// Cancel the timeout if necessary
-
-        } else {
-            if (timerId.current) {
-                BackgroundTimer.clearTimeout(timerId);
-            }
-            BackgroundTimer.start();
-            timerId.current = BackgroundTimer.setTimeout(() => {
-                // this will be executed once after 10 seconds
-                // even when app is the the background
-                isLoggedOut.current = true;
-            }, 1 * 60 * 1000);
-
-            BackgroundTimer.stop();
+        //set last time in async storage in case the user go to background
+        try {
+            AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LAST_ACTION_TIME, JSON.stringify(new Date()));
+        } catch (e) {
+            console.log(e);
         }
-        //rest of code will be performing for iOS on background too
+
+        //used to check the timeout while the app is open
+        if (timerId.current) {
+            clearTimeout(timerId.current);
+        }
+        timerId.current = setTimeout(() => {
+            logoutAction();
+        }, Env.timeout);
     };
 
 
@@ -112,10 +118,10 @@ const MainRoutes = (props) => {
 
             let loginStatus;
             showTourStatus.current = showTourFlag;
-            if (isDeviceLoggedIn === "true") {
+            if (isDeviceLoggedIn === 'true') {
                 loginStatus = LOGIN_STATUS.DEVICE_LOGGED_IN;
                 //set device token in the header
-                API.setHeaderData({ deviceToken: deviceToken });
+                API.setHeaderData({deviceToken: deviceToken});
             } else {
                 loginStatus = LOGIN_STATUS.DEVICE_NOT_REGISTERED;
             }
@@ -123,7 +129,7 @@ const MainRoutes = (props) => {
                 dispatch(SetLoginStatus(loginStatus));
             }, 3000);
         } catch (e) {
-            Util.Functions.Logging(e, "error");
+            Util.Functions.Logging(e, 'error');
         }
     };
 
@@ -133,40 +139,40 @@ const MainRoutes = (props) => {
      * @param type
      * @returns {JSX.Element}
      */
-    const navigationType = (type: "dynamic" | "tab" | "drawer"): * => {
-        if ((type === "dynamic" && Platform.OS === "ios") || type === "tab") {
-            return <PrivateNavigation type={"tab"} />;
+    const navigationType = (type: 'dynamic' | 'tab' | 'drawer'): * => {
+        if ((type === 'dynamic' && Platform.OS === 'ios') || type === 'tab') {
+            return <PrivateNavigation type={'tab'}/>;
         } else {
-            return <PrivateNavigation type={"drawer"} />;
+            return <PrivateNavigation type={'drawer'}/>;
         }
     };
 
     const initialRoute = (loginStat) => {
         if (loginStat === LOGIN_STATUS.DEVICE_NOT_REGISTERED) {
-            if (showTourStatus.current === "false") {
-                return "Registration";
+            if (showTourStatus.current === 'false') {
+                return 'Registration';
             } else {
-                return "Tour";
+                return 'Tour';
             }
         }
         if (loginStat === LOGIN_STATUS.DEVICE_LOGGED_IN) {
-            return "LoginWithCamera";
+            return 'LoginWithCamera';
         }
     };
 
     if (reduxState.LoginStatus === null) {
-        return <Splashscreen />;
+        return <Splashscreen/>;
     } else {
         return (
-          <View style={{ flex: 1 }} {...panResponder.panHandlers}>
-              <NavigationContainer>
-                  {
-                      reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? navigationType("tab")
-                        : <PublicNavigation initialRouteName={initialRoute(reduxState.LoginStatus)} />
-                  }
-              </NavigationContainer>
-              {reduxState.ShowComingSoon && <ComingSoon />}
-          </View>
+            <View style={{flex: 1}} {...panResponder.panHandlers}>
+                <NavigationContainer>
+                    {
+                        reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? navigationType('tab')
+                            : <PublicNavigation initialRouteName={initialRoute(reduxState.LoginStatus)}/>
+                    }
+                </NavigationContainer>
+                {reduxState.ShowComingSoon && <ComingSoon/>}
+            </View>
         );
 
     }

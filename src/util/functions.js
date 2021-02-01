@@ -803,12 +803,8 @@ class Functions {
 
     GetTxnType(type: string): string {
         switch (type) {
-            case 'QR':
-                return 'QR';
-            case 'WALLET_TO_WALLET':
+            case Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
                 return 'Wallet To Wallet';
-            case 'WALLET_TO_MERCHANT':
-                return 'Wallet To Merchant';
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
                 return 'WALLET TO MOBILE';
             case Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
@@ -821,6 +817,8 @@ class Functions {
                 return i18n.t('general.transactionRequestType.PAY_DYNAMIC_QR');
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
                 return i18n.t('general.transactionRequestType.PAY_STATIC_QR');
+            case Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
+                return i18n.t('general.transactionRequestType.SEND_MONEY');
             default:
                 return '---';
         }
@@ -890,10 +888,13 @@ class Functions {
             dateTime: string
         };
         let title;
+        console.log('XXXXx', txnData.transactionRequestType,txnData.counterpartPartyNameEn);
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
                 title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 showData = {

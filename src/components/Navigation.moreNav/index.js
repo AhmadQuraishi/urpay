@@ -61,7 +61,7 @@ export const Navigation_MoreNav = (props: Props): any => {
                     props.state.routes.slice(5).map((route, index) => {
                         const {options} = props.descriptors[route.key];
                         const iconName = options.tabBarIcon;
-                        const isFocused = props.state.index === index + 4;
+                        const isFocused = props.state.index === index + 5;
                         return (
                             <Navigation_MoreNav_Item key={route.name} name={route.name} index={index}
                                                      onPress={onPress.bind(this, index)}

@@ -136,11 +136,11 @@ const InputField = (props: InputFieldProps) => {
             </View>
             {
                 props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true ?
-                    <Text weight={'light'} style={[SharedStyles.errorMessage]}>
+                    <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>
                         {props.form.errors[props.field.name]}
                     </Text>
                     : props.validationMessage ?
-                    <Text weight={'light'} style={[SharedStyles.errorMessage]}>
+                    <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>
                         {props.validationMessage}
                     </Text>
                     : null

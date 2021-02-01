@@ -819,6 +819,10 @@ class Functions {
                 return i18n.t('general.transactionRequestType.PAY_STATIC_QR');
             case Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
                 return i18n.t('general.transactionRequestType.SEND_MONEY');
+            case Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
+                return i18n.t('general.transactionRequestType.CONSUMER_MONEY_REQUEST');
+            case Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
+                return i18n.t('general.transactionRequestType.MERCHANT_PAYMENT_REQUEST');
             default:
                 return '---';
         }

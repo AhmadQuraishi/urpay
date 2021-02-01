@@ -99,10 +99,7 @@ class App extends React.Component<{}, StatesTypes> {
         if (I18nManager.isRTL && lang === Util.Constants.LANGUAGES.EN) {
             Util.Functions.ChangeLanguage(Util.Constants.LANGUAGES.EN, false);
         }
-
-
     }
-
 
     render() {
         if (this.state.loadedLang === false) {

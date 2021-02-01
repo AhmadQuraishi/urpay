@@ -27,6 +27,7 @@ type InputFieldProps = {
     onChange?: (value: string) => void,
     onFocusOut: (name: string)=>void,
     onFocus: ()=>void,
+    onSubmitEditing?: ()=>void,
     type: 'text' | 'password' | 'number',
     validationMessage: string,
     disabled?: boolean,
@@ -114,6 +115,9 @@ const InputField = (props: InputFieldProps) => {
     const onSubmitEditing = () => {
         if (typeof props.nextAutoSelectedRef?.current?.focus === 'function') {
             props.nextAutoSelectedRef.current.focus();
+        }
+        if (typeof props.onSubmitEditing === 'function') {
+            props.onSubmitEditing();
         }
     };
 

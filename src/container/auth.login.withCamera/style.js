@@ -1,4 +1,5 @@
 import {StyleSheet} from 'react-native';
+import {AppStyles} from '../../App.style';
 
 const style = StyleSheet.create({
     sideNavIconContainer: {
@@ -43,7 +44,12 @@ const style = StyleSheet.create({
     showQRCodeIcon: {
         position: 'absolute',
         left: 20
-    }
+    },
+    versionContainer: {
+        alignItems:'center',
+        paddingHorizontal: AppStyles.page_padding,
+        paddingBottom: 40,
+    },
 });
 
 export default style

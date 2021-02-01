@@ -6,6 +6,7 @@ import messaging from '@react-native-firebase/messaging';
 import PushNotification from 'react-native-push-notification';
 import _ from 'lodash';
 import Contacts from 'react-native-contacts';
+import API from './api';
 import type {ReducerTypes} from './redux/redux.reducers';
 import {SetContactsListAction} from './redux/redux.actions/setContactsList';
 import {Util} from './util';
@@ -25,14 +26,29 @@ export const OnStart = (props: Props) => {
     React.useEffect(() => {
         let pushNotificationVar;
         checkContactsPermission();
-        requestNotificationsUserPermission()
-            .then((result) => {
-                if (result === true) {
-                    pushNotificationVar = readNotificationMessage();
+
+
+        Util.Functions.CheckNotificationPermission(false)
+            .then((isAllowed) => {
+                if (isAllowed === true) {
+                    Util.Functions.ReadNotificationMessages();
+                    dispatch(SetUserDetails({isNotificationAlertShowing: false, isNotificationsAllowed: true}));
+                } else {
+                    dispatch(SetUserDetails({isNotificationAlertShowing: true, isNotificationsAllowed: false}));
                 }
+            })
+            .catch(e => {
+                console.log(e);
             });
-        return pushNotificationVar;
+
     }, []);
+
+    /**
+     * used to unsubscribe from FCM notification
+     */
+    React.useEffect(() => {
+        return (Util.Functions.notificationHandler);
+    }, [Util.Functions.notificationHandler]);
 
     /**
      * Get Contacts list and set them in the state
@@ -92,49 +108,6 @@ export const OnStart = (props: Props) => {
         //sort by full Name
         const result = _.sortBy(finalContacts, ['fullName']);
         dispatch(SetContactsListAction(result));
-    };
-
-
-    /**
-     * ask user for notification permission
-     * @returns {Promise<void>}
-     */
-    const requestNotificationsUserPermission = async () => {
-        return new Promise(async (resolve) => {
-            const authStatus = await messaging().requestPermission();
-            const enabled =
-                authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-                authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-
-            if (enabled) {
-                resolve(true);
-            } else {
-                resolve(false);
-            }
-        });
-    };
-
-    /**
-     * read push notification and do some processing
-     * @returns {() => void}
-     */
-    const readNotificationMessage = async () => {
-        const unsubscribe = messaging().onMessage(async remoteMessage => {
-            try {
-                PushNotification.localNotification({
-                    id: '33',
-                    title: 'Notification',
-                    message: remoteMessage.notification.body,
-                });
-            } catch (e) {
-                console.log(e);
-            }
-            // Util.Functions.Alert('Notification', JSON.stringify(remoteMessage), '3', 'Done', 'Failed', (x, isSuccess) => {
-            //     return true;
-            // });
-        });
-
-        return unsubscribe;
     };
 
 

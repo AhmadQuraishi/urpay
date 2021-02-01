@@ -26,7 +26,7 @@ type Props = {
 export const Registration = (props: Props) => {
     const dispatch = useDispatch();
     const {t} = useTranslation();
-    const idRef = useRef();
+    const idRef = React.useRef();
 
     const goBack = React.useCallback(() => {
         props.navigation.navigate('Tour');

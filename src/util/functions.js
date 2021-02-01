@@ -1041,6 +1041,8 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);

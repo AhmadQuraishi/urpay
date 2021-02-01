@@ -8,6 +8,8 @@ import Icon from '../Icons';
 import Text from '../Text';
 import {Util} from '../../util';
 import {useTranslation} from 'react-i18next';
+import {useDispatch} from 'react-redux';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 type Props = {
     scannedQRCode: (code: string)=>void,
@@ -17,10 +19,11 @@ type Props = {
 };
 export const Pages_ScanQR = (props: Props) => {
     const {t} = useTranslation();
+    const dispatch = useDispatch();
 
     React.useEffect(() => {
-
         //check camera permission
+        dispatch(SetIsTabsShowing(false));
         setTimeout(() => {
             if (Util.Functions.IsIOS()) {
                 Permissions.check(Permissions.PERMISSIONS.IOS.CAMERA)
@@ -36,6 +39,9 @@ export const Pages_ScanQR = (props: Props) => {
             }
         }, 1000);
 
+        return (() => {
+            dispatch(SetIsTabsShowing(true));
+        });
     }, []);
 
     const onScan = React.useCallback(({data}) => {

@@ -9,11 +9,13 @@ import Icon from '../../components/Icons';
 import {Util} from '../../util';
 import {useDispatch} from 'react-redux';
 import SetUserDetails from '../../redux/redux.actions/setUserDetails';
+import {useTranslation} from 'react-i18next';
 
 type Props = {
 };
 export const Dashboard_NotificationPermission = (props: Props) => {
     const dispatch = useDispatch();
+    const {t} = useTranslation();
     const animationRef = React.useRef(new Animated.Value(1)).current;
     const {width} = React.useRef(Util.Functions.GetDeviceDimensions()).current;
 
@@ -44,12 +46,12 @@ export const Dashboard_NotificationPermission = (props: Props) => {
             }],
         }]}>
             <Text size={4} weight={'bold'} style={{color: AppStyles.base_color_1}}>
-                For a richer and more secure experience, please enable push notifications on this device.
+                {t('dashboard.messages.1')}
             </Text>
             <View style={{flexDirection: 'row', justifyContent: 'flex-start'}}>
-                <Button label={'Enable'} action={enable} type={'primary'}
+                <Button label={t('dashboard.enable')} action={enable} type={'primary'}
                         style={[style.notificationAlertButtons]}/>
-                <Button label={'Dismiss'} action={dismiss} type={'tertiary'}
+                <Button label={t('dashboard.dismiss')} action={dismiss} type={'tertiary'}
                         fontStyle={{color: AppStyles.secondary_color_3}}
                         style={[style.notificationAlertButtons, style.dangerColor]}/>
             </View>

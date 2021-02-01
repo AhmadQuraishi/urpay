@@ -1,5 +1,10 @@
 import type {APIResponseType} from "./_types";
-import type {getMostViewedFAQReqType,getMostViewedFAQResType,getCategoryReqType,getCategoryResType} from './helpCenter.types';
+import type {getMostViewedFAQReqType,
+    getMostViewedFAQResType,
+    getCategoryReqType,
+    getCategoryResType,
+    getFAQbyCategoriesReqType,
+    getFAQbyCategoriesResType} from './helpCenter.types';
 import type {APIResponseStructureType} from '../util/types';
 
 class HelpCenterMapping {
@@ -28,6 +33,28 @@ class HelpCenterMapping {
     }
 
     getCategoryRes(res: APIResponseStructureType): APIResponseType & { body:getCategoryResType } {
+        const body = res;
+        return (
+            {
+                withError: false,
+                body:body
+            }
+        )
+    }
+
+    getFAQbyCategoriesReq(req) {}
+
+    getFAQbyCategoriesRes(res: APIResponseStructureType): APIResponseType & { body:getFAQbyCategoriesResType } {
+        const body = res;
+        return (
+            {
+                withError: false,
+                body:body
+            }
+        )
+    }
+    getSearchReq(req) {}
+    getSearchRes(res: APIResponseStructureType): APIResponseType & { body: getSearchResType} {
         const body = res;
         return (
             {

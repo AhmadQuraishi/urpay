@@ -12,7 +12,7 @@ export const ar = {
         logout: ' تسجيل الخروج',
         done: 'تم',
         helloThere: ' مرحباً',
-        hala: 'Hala',
+        hala: 'هلا',
         sar: 'ر.س',
         urPay: 'UR Pay',
         newTrans: ' تحويل جديد',
@@ -238,6 +238,7 @@ export const ar = {
         walletBenefits: 'Limits',
         walletBenefitsTitle: 'Wallet Benefits',
         perTxn: 'per-transaction',
+        yourLimits: 'Your Limits',
     },
     authentication: {
         login: 'تسجيل الدخول',

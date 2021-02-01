@@ -136,6 +136,7 @@ export const en = {
         year: 'YYYY',
     },
     topUp: {
+        addNewCard: 'Add New Card',
         remaining: 'Remaining',
         max: 'Max',
         currentBalance: 'Current Balance',

@@ -1104,7 +1104,7 @@ class Functions {
                             key1: receiverSenderLabel,
                             value1: txnData.counterpartPartyNameEn,
                             key2: `Amount in ${txnData.amount.currency}`,
-                            value2: isExpense ? '- ' : '' + this.MoneyFormat(txnData.amount.value),
+                            value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
                         },
                     ],
                     bottomContainer: [

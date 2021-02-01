@@ -1,0 +1,58 @@
+// @flow
+import * as React from 'react';
+import {Linking, View, Animated, LayoutAnimation} from 'react-native';
+import style from './_style';
+import Text from '../../components/Text';
+import Button from '../../components/Button';
+import {AppStyles} from '../../App.style';
+import Icon from '../../components/Icons';
+import {Util} from '../../util';
+import {useDispatch} from 'react-redux';
+import SetUserDetails from '../../redux/redux.actions/setUserDetails';
+
+type Props = {
+};
+export const Dashboard_NotificationPermission = (props: Props) => {
+    const dispatch = useDispatch();
+    const animationRef = React.useRef(new Animated.Value(1)).current;
+    const {width} = React.useRef(Util.Functions.GetDeviceDimensions()).current;
+
+    const enable = () => {
+        Linking.openSettings();
+    };
+    const dismiss = () => {
+        Animated.timing(animationRef, {
+            toValue: 0,
+            duration: 250,
+            useNativeDriver: true,
+        }).start(() => {
+            LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+            dispatch(SetUserDetails({isNotificationAlertShowing: false}));
+        });
+    };
+    return (
+        <Animated.View style={[style.notificationAlert, {
+            opacity:animationRef.interpolate({
+               inputRange:[0,1],
+               outputRange:[0,1]
+            }),
+            transform: [{
+                translateX: animationRef.interpolate({
+                    inputRange: [0, 1],
+                    outputRange: [-width, 0],
+                }),
+            }],
+        }]}>
+            <Text size={4} weight={'bold'} style={{color: AppStyles.base_color_1}}>
+                For a richer and more secure experience, please enable push notifications on this device.
+            </Text>
+            <View style={{flexDirection: 'row', justifyContent: 'flex-start'}}>
+                <Button label={'Enable'} action={enable} type={'primary'}
+                        style={[style.notificationAlertButtons]}/>
+                <Button label={'Dismiss'} action={dismiss} type={'tertiary'}
+                        fontStyle={{color: AppStyles.secondary_color_3}}
+                        style={[style.notificationAlertButtons, style.dangerColor]}/>
+            </View>
+        </Animated.View>
+    );
+};

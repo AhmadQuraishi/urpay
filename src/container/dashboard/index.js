@@ -13,6 +13,7 @@ import {Dashboard_Tier} from './tier';
 import {Util} from '../../util';
 import {AppStyles} from '../../App.style';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
+import {Dashboard_NotificationPermission} from './notificationPermission';
 
 type Props = {};
 export const Dashboard = (props: Props): any => {
@@ -106,6 +107,10 @@ export const Dashboard = (props: Props): any => {
                             backgroundColor: AppStyles.body_bg_color_4,
                         }}>
                 <Dashboard_TopSection/>
+                {
+                    reduxState.UserDetails.isNotificationAlertShowing &&
+                    <Dashboard_NotificationPermission/>
+                }
                 {
                     reduxState.UserDetails.wallets[0].tier !== Util.Constants.TIERS_LIST.C &&
                     <Dashboard_Tier/>

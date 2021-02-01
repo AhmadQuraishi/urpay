@@ -19,7 +19,6 @@ import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessA
 import {useTranslation} from 'react-i18next';
 
 
-
 type Props = {
     navigation: any,
     route: any,
@@ -108,7 +107,7 @@ export const Registration = (props: Props) => {
 
     return (
         <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
-            <AppHeader headerText={'Get Started'} bgColor={'color_1'}/>
+            <AppHeader headerText={t('general.getStarted')} bgColor={'color_1'}/>
             <>
                 <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}
                       validateSchema={Util.FormValidations.registration}>

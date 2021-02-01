@@ -48,6 +48,7 @@ export const en = {
         build: 'Build',
         cameraPerm: 'Camera Permission',
         getStarted: 'Get Started',
+        viewAll: 'View All',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',
@@ -107,6 +108,27 @@ export const en = {
         withdrawal: 'Withdrawal',
         transfers: 'Transfers',
         lastTxn: 'Last Transaction',
+        enable: 'Enable',
+        dismiss: 'Dismiss',
+        messages: {
+            1: 'For a richer and more secure experience, please enable push notifications on this device.',
+        },
+    },
+    helpCenter: {
+        helpCenter: 'Help Center',
+        search: 'Search',
+        categories: 'CATEGORIES',
+        articles: 'ARTICLES',
+        videos: 'VIDEOS',
+        FAQ: 'FAQ',
+        sendreq: 'Send Request',
+        callUs: 'Call Us',
+        whatsapp: 'WhatsApp',
+        messages: {
+            1: 'We are here to help you',
+            2: 'MOST ASKED QUESTIONS',
+            3: 'Ways to reach',
+        },
     },
     KYC: {
         KYC: 'KYC',

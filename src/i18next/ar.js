@@ -107,6 +107,27 @@ export const ar = {
         withdrawal: 'السحب النقدي',
         transfers: 'التحويل',
         lastTxn: 'العمليات السابقة',
+        enable: 'تفعيل',
+        dismiss: 'الغاء',
+        messages: {
+            1: 'للحصول على تجربة أكثر ثراءً وأمانًا ، يرجى تمكين الإشعارات على هذا الجهاز.',
+        },
+    },
+    helpCenter: {
+        helpCenter: 'Help Center',
+        search: 'Search',
+        categories: 'CATEGORIES',
+        articles: 'ARTICLES',
+        videos: 'VIDEOS',
+        FAQ: 'FAQ',
+        sendreq: 'Send Request',
+        callUs: 'Call Us',
+        whatsapp: 'WhatsApp',
+        messages: {
+            1: 'We are here to help you',
+            2: 'MOST ASKED QUESTIONS',
+            3: 'Ways to reach',
+        },
     },
     KYC: {
         KYC: ' معلومات العميل',

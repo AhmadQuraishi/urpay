@@ -16,6 +16,7 @@ import {ComingSoon} from '../components/ComingSoon';
 import type {ReducerTypes} from '../redux/redux.reducers';
 import {RootReducer} from '../../App';
 import BackgroundTimer from 'react-native-background-timer';
+import SetUserDetails from '../redux/redux.actions/setUserDetails';
 
 const MainRoutes = (props) => {
     const reduxState: ReducerTypes = useSelector((state) => state);
@@ -28,11 +29,11 @@ const MainRoutes = (props) => {
 
     React.useEffect(() => {
         getAsyncStorageData();
-        // AppState.addEventListener('change', _handleAppStateChange);
+        AppState.addEventListener('change', _handleAppStateChange);
 
-        // return () => {
-        //     AppState.removeEventListener('change', _handleAppStateChange);
-        // };
+        return () => {
+            AppState.removeEventListener('change', _handleAppStateChange);
+        };
         //that mean the user is logged in before
     }, []);
 
@@ -46,14 +47,22 @@ const MainRoutes = (props) => {
         //that mean the user is logged in before
     }, [reduxState.LoginStatus]);
 
-    const _handleAppStateChange = (nextAppState) => {
+    const _handleAppStateChange = async (nextAppState) => {
         if (
             appState.current.match(/inactive|background/) &&
             nextAppState === 'active') {
             console.log('App has come to the foreground!');
-            if (isLoggedOut.current === true) {
-                dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+
+            //Check if notification is enabled to set the state
+            const isNotificationAllowed = await Util.Functions.CheckNotificationPermission(false);
+            if (isNotificationAllowed === true) {
+                dispatch(SetUserDetails({isNotificationAlertShowing: false, isNotificationsAllowed: true}));
+            }else{
+                dispatch(SetUserDetails({ isNotificationsAllowed: false}));
             }
+            // if (isLoggedOut.current === true) {
+            //     dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+            // }
 
         }
         appState.current = nextAppState;

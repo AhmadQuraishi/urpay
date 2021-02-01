@@ -14,6 +14,7 @@ import Keychain from 'react-native-keychain';
 import CryptoJS from 'react-native-crypto-js';
 import {sha256} from 'react-native-sha256';
 import {RSA} from 'react-native-rsa-native';
+import PushNotification from 'react-native-push-notification';
 import API from '../api';
 import Constants from './constants';
 import i18n from '../i18next/i18n';
@@ -24,8 +25,13 @@ import Contacts from 'react-native-contacts';
 import {AppStyles} from '../App.style';
 import Icon from '../components/Icons';
 import React from 'react';
+import messaging from '@react-native-firebase/messaging';
 
 class Functions {
+
+    notificationHandler;
+
+
     constructor() {
     }
 
@@ -1266,6 +1272,51 @@ class Functions {
         var h = hash % 360;
         return 'hsl(' + h + ', ' + 50 + '%, ' + 40 + '%)';
     };
+
+    async CheckNotificationPermission(askForPermission: boolean = false): Promise<boolean> {
+        return new Promise(async (resolve) => {
+            if (askForPermission === true) {
+                const authStatus = await messaging().requestPermission();
+                const enabled =
+                    authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+                    authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+                if (enabled) {
+                    resolve(true);
+                } else {
+                    resolve(false);
+                }
+            } else {
+                PushNotification.checkPermissions((permList) => {
+                    if (permList && permList.alert === true) {
+                        resolve(true);
+                    } else {
+                        resolve(false);
+                    }
+                });
+            }
+        });
+    };
+
+    async ReadNotificationMessages(){
+        const unsubscribe = messaging().onMessage(async remoteMessage => {
+            try {
+                PushNotification.localNotification({
+                    id: '33',
+                    title: 'Notification',
+                    message: remoteMessage.notification.body,
+                });
+            } catch (e) {
+                console.log(e);
+            }
+            // Util.Functions.Alert('Notification', JSON.stringify(remoteMessage), '3', 'Done', 'Failed', (x, isSuccess) => {
+            //     return true;
+            // });
+        });
+
+        this.notificationHandler = unsubscribe;
+        return unsubscribe;
+    }
 
 }
 

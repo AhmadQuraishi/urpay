@@ -10,7 +10,7 @@ export const Articles = (props) => {
     return (
         <View style={style.articlesContainer}>
             <View style={style.labelsContainer}>
-                <Text style={style.Label} weight={'bold'} size={4}>{t('HelpCenter.articles')}</Text>
+                <Text style={style.Label} weight={'bold'} size={4}>{t('helpCenter.articles')}</Text>
                 <TouchableOpacity onPress={()=>props.OnPressViewAll('Articles')}>
                     <Text style={style.viewAllLabel} weight={'bold'} size={4}>{t('general.viewAll')}</Text>
                 </TouchableOpacity>

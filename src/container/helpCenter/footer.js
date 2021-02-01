@@ -10,11 +10,11 @@ import {useTranslation} from 'react-i18next';
 export const Footer = (props) => {
     const {item} = props
     const {t} = useTranslation()
-    const data =[{icon:'CallUs',label:t('HelpCenter.callUs'),IconWidth:25,IconHeight:25},{icon:'SendRequest',label:t('HelpCenter.sendreq'),IconWidth:25,IconHeight:25},{icon:'WhatsApp',label:t('HelpCenter.whatsapp'),IconWidth:25,IconHeight:20}]
+    const data =[{icon:'CallUs',label:t('helpCenter.callUs'),IconWidth:25,IconHeight:25},{icon:'SendRequest',label:t('helpCenter.sendreq'),IconWidth:25,IconHeight:25},{icon:'WhatsApp',label:t('helpCenter.whatsapp'),IconWidth:25,IconHeight:20}]
     return (
 <View style={style.footer}>
     <View style={style.footerHeadContainer}>
-        <Text style={{color:AppStyles.base_color_10}} weight={'bold'} size={5}>{t('HelpCenter.messages.3')}</Text>
+        <Text style={{color:AppStyles.base_color_10}} weight={'bold'} size={5}>{t('helpCenter.messages.3')}</Text>
     </View>
     {data.map((row)=> {
         return (

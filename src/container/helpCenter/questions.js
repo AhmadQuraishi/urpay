@@ -12,7 +12,7 @@ export const Questions = (props) => {
        <>
         <View style={style.questionsTitle}>
             <View style={style.labelsContainer}>
-                <Text style={style.Label} weight={'bold'} size={4}>{t('HelpCenter.messages.2')}</Text>
+                <Text style={style.Label} weight={'bold'} size={4}>{t('helpCenter.messages.2')}</Text>
                 <TouchableOpacity onPress={()=>props.OnPressViewAll('FAQ')}>
                     <Text style={style.viewAllLabel} weight={'bold'} size={4}>{t('general.viewAll')}</Text>
                 </TouchableOpacity>
@@ -24,22 +24,23 @@ export const Questions = (props) => {
         renderItem={({item}) => (
             <Question item={item}/>
         )}
-        keyExtractor={(item) =>item.id}
-    />
+
+        keyExtractor={(item) =>{item.id}}
+            />
        </>
     )
 };
 
-const Question =(props) => {
+export const Question =(props) => {
     const {t} = useTranslation();
     const {item} = props
     const [Answer,setshowanswer] =React.useState(false)
-
     return (
         <>
             <TouchableWithoutFeedback onPress={()=>setshowanswer(!Answer)}>
                 <View style={style.questionContainer}>
                     <Text style={{color:AppStyles.base_color_4,maxWidth:'90%'}} weight={'bold'} size={5}>{item.question.text.en}</Text>
+
                     <Icon name={'DownArrow'} width={10} height={10} fill={'black'}/>
                 </View>
             </TouchableWithoutFeedback>

@@ -53,9 +53,15 @@ export const Dashboard_Camera = (props: Props): * => {
      * Close transfer pop-up that appear when we scan the QR code
      * @type {function(): void}
      */
-    const closeTransferModal = React.useCallback(() => {
-        setTxnDetails(null);
-        setEnableQRScanning(true);
+    const closeTransferModal = React.useCallback((isSuccess) => {
+        if(isSuccess === true){
+            setEnableQRScanning(true);
+            setTxnDetails(null)
+            navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
+        }else {
+            setTxnDetails(null);
+            setEnableQRScanning(true);
+        }
     }, []);
 
     const goBack = () => {

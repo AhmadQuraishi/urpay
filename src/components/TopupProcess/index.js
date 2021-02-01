@@ -231,7 +231,7 @@ export const TopupProcess = (props: Props) => {
     return (
         <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10}
                      isModal={false}
-                     heightSizes={[500, height * 0.95]} selectedHeightIndex={selectedHeightIndex}>
+                     heightSizes={[500, height]} selectedHeightIndex={selectedHeightIndex}>
             {/*this will animate let and right. The SliderModal will handle the animation top and downs */}
             <Animated.View
                 style={{
@@ -268,7 +268,8 @@ export const TopupProcess = (props: Props) => {
                 submitting && <Loader visible={true}/>
             }
             {
-                microSiteURL !== null && <MicroSite url={microSiteURL} close={closeMicroSite}/>
+                microSiteURL !== null &&
+                <MicroSite url={microSiteURL} titleText={`Top Up ${Util.Functions.MoneyFormat(props.amt)}`} close={closeMicroSite}/>
             }
         </SliderModal>
     );

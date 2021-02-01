@@ -17,6 +17,8 @@ import {useDispatch} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {useTranslation} from 'react-i18next';
 import {Button_Icon} from '../Button.Icon';
+import PageContainer from '../PageContainer';
+import {AppHeader} from '../AppHeader';
 
 
 type Props = {
@@ -26,6 +28,7 @@ type Props = {
 export const Pages_AddCreditCard = (props: Props) => {
     const dispatch = useDispatch();
     const {t} = useTranslation();
+    const refsList = {cardName: React.useRef(), expiry: React.useRef(), cvv: React.useRef()};
     const [cardDetails, setCardDetails] = React.useState({num: '', name: ''});
 
     /**
@@ -49,6 +52,7 @@ export const Pages_AddCreditCard = (props: Props) => {
         return value;
     }, []);
 
+
     const onSubmit = (values) => {
         const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
         if (cardType === false) {
@@ -61,20 +65,8 @@ export const Pages_AddCreditCard = (props: Props) => {
     };
 
     return (
-        <View style={{flex: 1, borderTopRightRadius: 10, borderTopLeftRadius: 10, paddingBottom: 30}}>
-            <View style={{
-                width: '100%',
-                height: 50,
-                paddingLeft: AppStyles.page_padding,
-                paddingRight: AppStyles.page_padding,
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                backgroundColor: '#fff',
-            }}>
-                <Text size={4}>Add New Card</Text>
-                <Button_Icon icon={'Cancel'} color={AppStyles.base_color_1} size={14} onPress={props.close}/>
-            </View>
+        <PageContainer withPadding={false}>
+            <AppHeader headerText={t('topUp.addNewCard')} rightIcon={[{icon: 'Cancel', action: props.close}]}/>
 
             <Form initialValues={{
                 cardHolderName: '',
@@ -85,23 +77,46 @@ export const Pages_AddCreditCard = (props: Props) => {
                 {
                     ({handleSubmit, isSubmitting, values}) => {
                         return (
-                            <FormBody handleKeyboard={true} >
+                            <FormBody handleKeyboard={true}>
                                 <Cards_CreditCard cardNum={values.cardNumber || 'XXXXXXXXXXXXXXXX'}
                                                   userName={values.cardHolderName || 'ABCD'}/>
                                 <View style={{flex: 1, marginTop: 15, paddingBottom: 100}}>
-                                    <Field name={'cardHolderName'} component={InputField} label={'Cardholder Name'}
-                                           placeholder={'Please Enter'} style={{marginBottom: 10}}/>
-                                    <Field name={'cardNumber'} component={InputField} label={'Cardholder Number'}
-                                           placeholder={'XXXX XXXX XXXX XXXX'} style={{marginBottom: 10}}
-                                           keyboardType={'numeric'} maxLength={16}/>
+                                    <Field name={'cardHolderName'}
+                                           component={InputField}
+                                           blurOnSubmit={false}
+                                           label={'Cardholder Name'}
+                                           nextAutoSelectedRef={refsList.cardName}
+                                           placeholder={'Please Enter'}
+                                           style={{marginBottom: 10}}/>
+                                    <Field forwardRef={refsList.cardName}
+                                           name={'cardNumber'}
+                                           component={InputField}
+                                           label={'Cardholder Number'}
+                                           blurOnSubmit={false}
+                                           nextAutoSelectedRef={refsList.expiry}
+                                           placeholder={'XXXX XXXX XXXX XXXX'}
+                                           style={{marginBottom: 10}}
+                                           keyboardType={'number-pad'} maxLength={16}/>
                                     <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
-                                        <Field name={'expiry'} component={InputField} label={'Expiry Date'}
-                                               fieldFormatter={expiryDateFormatter} maxLength={5}
-                                               placeholder={'MM / YY'} keyboardType={'numeric'}
+                                        <Field forwardRef={refsList.expiry}
+                                               name={'expiry'}
+                                               component={InputField}
+                                               label={'Expiry Date'}
+                                               blurOnSubmit={false}
+                                               nextAutoSelectedRef={refsList.cvv}
+                                               fieldFormatter={expiryDateFormatter}
+                                               maxLength={5}
+                                               placeholder={'MM / YY'}
+                                               keyboardType={'numeric'}
                                                style={{marginBottom: 10, flex: 1.5, marginRight: 5}}/>
-                                        <Field name={'cvv'} component={InputField} label={'CVV'}
-                                               keyboardType={'numeric'} maxLength={4}
-                                               placeholder={'XXX'} style={{marginBottom: 10, flex: 1}}/>
+                                        <Field forwardRef={refsList.cvv}
+                                               name={'cvv'}
+                                               component={InputField}
+                                               label={'CVV'}
+                                               keyboardType={'numeric'}
+                                               maxLength={4}
+                                               placeholder={'XXX'}
+                                               style={{marginBottom: 10, flex: 1}}/>
                                     </View>
 
                                     <Button label={'Submit'} action={handleSubmit} type={'primary'}
@@ -114,6 +129,6 @@ export const Pages_AddCreditCard = (props: Props) => {
                 }
             </Form>
 
-        </View>
+        </PageContainer>
     );
 };

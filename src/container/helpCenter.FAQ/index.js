@@ -12,7 +12,7 @@ import {AppStyles} from '../../App.style'
 import Text from '../../components/Text'
 import style from './style'
 import InputField from '../../components/inputFields/TextInputField';
-import {Categories} from '../HelpCenter.categories';
+import {Categories} from '../helpCenter.categories';
 import {Footer} from '../helpCenter.footer';
 import axios from 'axios';
 import LinearGradient from "react-native-linear-gradient";
@@ -54,7 +54,7 @@ const FAQList = (props) => {
                     offset: pageNumber * 1,
                     limit:100,
                     sortingOrder:-1,
-                    channels:Util.Constants.HELP_CENTER_CHANNELS.MERCHANT
+                    channels:API.CONSTANTS.HELP_CENTER_CHANNELS.CONSUMER
                 });
                 if (response.withError === true) {
                     setloading(false);

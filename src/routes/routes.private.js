@@ -28,6 +28,7 @@ import {Dashboard_Camera} from '../container/dashboard/camera';
 import HelpCenter from '../container/helpCenter';
 import {View} from "react-native"
 import {Profile_Limits} from '../container/profile.limits';
+import FAQList from '../container/helpCenter.FAQ';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -63,6 +64,7 @@ const HelpAndSupport = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'HelpCenter'} component={HelpCenter}/>
+            <StackNavigation.Screen name={'FAQ'} component={FAQList}/>
         </StackNavigation.Navigator>
     );
 };
@@ -100,6 +102,8 @@ const RequestsList = () => {
         </StackNavigation.Navigator>
     );
 };
+
+
 
 
 const PrivateRoutes = () => ([

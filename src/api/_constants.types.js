@@ -49,4 +49,7 @@ export interface APIConstantsInterface {
         REJECTED: string,
         REQUESTED: string,
     };
+    HELP_CENTER_CHANNELS:{
+        CONSUMER:string,
+    }
 }

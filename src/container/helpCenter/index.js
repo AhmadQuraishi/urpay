@@ -23,6 +23,7 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import index from '../../components/customToast';
 import {Util} from '../../util';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
+import PageContainer from '../../components/PageContainer';
 
 
 const HelpCenter = (props) => {
@@ -40,21 +41,24 @@ const HelpCenter = (props) => {
 
 
     React.useEffect(() => {
+        console.log('TTTT');
         getData();
     }, []);
 
     const [apiData, setAPIData] = React.useState();
 
     const getData = React.useCallback(async () => {
+        console.log('Insdie');
         let FAQs = [];
         try {
             setloading(true);
+            console.log('CALING');
             let response = await API.API_Calls.HelpCenter.getMostViewed({
                 lang: 'en',
                 limit: 5,
                 feild: 'answer',
                 sortingOrder: -1,
-                channels: Util.Constants.HELP_CENTER_CHANNELS.MERCHANT,
+                channels: API.CONSTANTS.HELP_CENTER_CHANNELS.CONSUMER,
             });
             if (response.withError === true) {
                 setloading(false);
@@ -70,6 +74,7 @@ const HelpCenter = (props) => {
             setloading(false);
 
         } catch (e) {
+            console.log(e);
             setloading(false);
         }
     }, []);
@@ -147,17 +152,16 @@ const HelpCenter = (props) => {
     };
 
     return (
-        <>
+        <PageContainer withPadding={false}>
             <LinearGradient colors={AppStyles.gradiant_color_1} style={style.header}>
-                <AppHeader style={{backgroundColor: 'tranperant'}} headerText={'Help Center'}
-                           leftIcon={{icon: 'Back', action: search ? () => openSearch(false) : goBack}}>
-                </AppHeader>
+                <AppHeader style={{backgroundColor: 'transparent'}} headerText={'Help Center'}
+                           leftIcon={{icon: 'Back', action: search ? () => openSearch(false) : goBack}}/>
             </LinearGradient>
             <View style={style.categoriesContainer}>
                 <Categories getDatabyCategory={getDatabyCategory}/>
             </View>
 
-            <ScrollView showsVerticalScrollIndicator={false} style={{backgroundColor: AppStyles.body_bg_color_5}}>
+            <PageContainer withPadding={false} withScroll={true}>
                 {
                     loading ?
                         <View style={{flex: 1, justifyContent: 'center', alignItems: 'center', height: '100%'}}>
@@ -169,12 +173,11 @@ const HelpCenter = (props) => {
                                 <Questions OnPressViewAll={OnPressViewAll} data={apiData}/>
                             </View>
                             <Footer/>
-
                         </>
                 }
-            </ScrollView>
+            </PageContainer>
 
-        </>
+        </PageContainer>
     );
 };
 

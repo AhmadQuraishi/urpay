@@ -16,6 +16,15 @@ const style = StyleSheet.create({
         paddingVertical: 10,
         borderBottomColor: AppStyles.base_color_8,
     },
+    column1: {
+        flex: 1,
+        color: AppStyles.base_color_2,
+    },
+    column2: {
+        flex: 1,
+        color: AppStyles.base_color_2,
+        textAlign: 'right',
+    },
 });
 
 export default style;

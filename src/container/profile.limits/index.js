@@ -44,7 +44,7 @@ export const Profile_Limits = (props: Props) => {
                            leftIcon={{icon: 'Back', action: goBack}}/>
                 <View style={style.header}>
                     <Icon name={'Badge'} width={60} height={60}/>
-                    <Text size={6} style={{marginTop:20,color: AppStyles.base_color_10}}>
+                    <Text size={6} style={{marginTop: 20, color: AppStyles.base_color_10}}>
                         {t('profile.walletBenefitsTitle')}
                     </Text>
                 </View>
@@ -60,9 +60,9 @@ export const Profile_Limits = (props: Props) => {
                         return (
                             <View style={[style.row, {borderBottomWidth: index !== list.length - 1 ? 1 : 0}]}>
                                 <Text size={4}
-                                      style={{color: AppStyles.base_color_2}}>{t(`general.transactionRequestType.${txnCode}`)}</Text>
+                                      style={style.column1}>{t(`general.transactionRequestType.${txnCode}`)}</Text>
                                 <Text size={4}
-                                      style={{color: AppStyles.base_color_2}}>{`${maxLimit} ${t('general.sar')} / ${t('profile.perTxn')}`}</Text>
+                                      style={style.column2}>{`${Util.Functions.MoneyFormat(maxLimit, 0)} ${t('general.sar')} / ${t('profile.perTxn')}`}</Text>
                             </View>
                         );
                     })

@@ -81,8 +81,6 @@ class App extends React.Component<{}, StatesTypes> {
     timer = 0;
 
     async componentDidMount(): * {
-
-
         const deviceName = await getDeviceName();
         //set device name globally to be accessed anywhere in the application.
         global.deviceName = deviceName;
@@ -94,6 +92,7 @@ class App extends React.Component<{}, StatesTypes> {
             lang = Util.Constants.LANGUAGES.EN;
         }
         initializeLang(lang || 'en', () => {
+            Util.initializeLang();
             this.setState({loadedLang: true});
 
         });

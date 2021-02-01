@@ -4,6 +4,9 @@ import Constants from './constants';
 import {Util} from './index';
 
 export interface FunctionsInterface {
+    //used to unsubscribe from fcm notifications. this will be set after we call ReadNotificationMessages
+    notificationHandler: Object,
+
     FontSize(size: number): number;
 
     GetDeviceDimensions(): { width: number, height: number };
@@ -91,6 +94,11 @@ export interface FunctionsInterface {
     GetProfileImageURI(imgName: string, size: 'small' | 'medium'): string
 
     GetNameBgColor(name: string): string,
+
+    CheckNotificationPermission(askForPermission: boolean): Promise<boolean>,
+
+    //function will return the unsubscribe function
+    ReadNotificationMessages(): Promise<*>,
 }
 
 export type WalletTypes = 'C' | 'M';

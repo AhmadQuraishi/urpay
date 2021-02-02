@@ -54,7 +54,7 @@ export const OnStart = (props: Props) => {
      * Get Contacts list and set them in the state
      */
     const checkContactsPermission = async () => {
-        const isAuthorized = await Util.Functions.CheckContactsPermission();
+        const isAuthorized = await Util.Functions.CheckContactsPermission(false);
         if (isAuthorized === true) {
             await getContactsList();
         }

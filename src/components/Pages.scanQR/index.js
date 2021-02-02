@@ -28,7 +28,7 @@ export const Pages_ScanQR = (props: Props) => {
             if (Util.Functions.IsIOS()) {
                 Permissions.check(Permissions.PERMISSIONS.IOS.CAMERA)
                     .then(result => {
-                        if ([Permissions.RESULTS.DENIED, Permissions.RESULTS.BLOCKED].indexOf(result) > -1) {
+                        if ([Permissions.RESULTS.BLOCKED].indexOf(result) > -1) {
                             Util.Functions.Alert(t('general.cameraPerm'), t('general.messages.13'), 'camera', t('general.settings'), t('general.cancel'), (id, isAccept) => {
                                 if (isAccept) {
                                     Linking.openSettings();

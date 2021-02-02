@@ -6,9 +6,7 @@ const btHeight = 40;
 const style = StyleSheet.create({
     mainContainer: {
         position:'relative',
-       display:'flex',
-
-
+        display:'flex',
         alignItems: 'center',
         justifyContent: 'center',
         width:  120,

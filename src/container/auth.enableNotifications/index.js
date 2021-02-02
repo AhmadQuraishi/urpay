@@ -30,17 +30,20 @@ export const Auth_EnableNotifications = (props: Props) => {
             .then((isAllowed) => {
                 if (isAllowed) {
                     contentDate.current = {
-                        title: 'Notifications',
-                        description: 'For a richer and more secure experience we have enabled notifications on this device',
-                        actionLabel: 'OK',
+                        title: t('general.notifications'),
+                        description: t('general.messages.2'),
+                        actionLabel: t('general.ok'),
                     };
                     setIsNotificationAllowed(true);
                     dispatch(SetUserDetails({isNotificationAlertShowing: false, isNotificationsAllowed: true}));
                 } else {
-                    //update the state
+                    contentDate.current = {
+                        title: t('general.allowNotifications'),
+                        description: t('general.messages.4'),
+                        actionLabel: t('general.enable'),
+                    };
+                    setIsNotificationAllowed(false);
                     dispatch(SetUserDetails({isNotificationAlertShowing: true, isNotificationsAllowed: false}));
-                    //navigate directly to dashboard
-                    dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
                 }
             })
             .catch(e => {
@@ -49,12 +52,27 @@ export const Auth_EnableNotifications = (props: Props) => {
     }, []);
 
 
+
     const skip = React.useCallback(() => {
         dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
     }, []);
 
     const enableNotifications = async () => {
-        dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
+        //that means we don't have to do anything we just have to continue
+        if (isNotificationAllowed === true) {
+            dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
+        } else {
+            //we have to ask the user to allow  the notification
+            const isAllowed = await Util.Functions.CheckNotificationPermission(true);
+            if (isAllowed) {
+                dispatch(SetUserDetails({isNotificationAlertShowing: false, isNotificationAllowed: true}));
+                Util.Functions.ReadNotificationMessages();
+            } else {
+                dispatch(SetUserDetails({isNotificationAlertShowing: true, isNotificationAllowed: false}));
+            }
+            dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
+        }
+
     };
 
 

@@ -50,12 +50,15 @@ class Pages_ContactsList extends React.Component<Props, State> {
 
     async componentDidMount() {
         const isAuthorized = await Util.Functions.CheckContactsPermission(false);
-        if (isAuthorized === false) {
-            const isAuthorized = await Util.Functions.CheckContactsPermission(true);
-            if (isAuthorized === true) {
-                await Util.SharedProcess.GetContactsList();
+        setTimeout(async () => {
+            if (isAuthorized === false) {
+                const isAuthorized = await Util.Functions.CheckContactsPermission(true);
+                if (isAuthorized === true) {
+                    await Util.SharedProcess.GetContactsList();
+                }
             }
-        }
+        }, 1000);
+
     }
 
     close = () => {
@@ -72,8 +75,10 @@ class Pages_ContactsList extends React.Component<Props, State> {
         }
 
         const result = _.filter(this.props.ContactsList, (contact) => {
-            const filterReg = new RegExp(`${value.replace(/[^a-zA-Z0-9 ]/g, '').toLowerCase()}`);
-            return (filterReg.test(contact.fullName.toLowerCase()) || filterReg.test(contact.mobile));
+            return (
+                contact.fullName.toLowerCase().indexOf(value.trim().toLowerCase()) > -1 ||
+                contact.mobile.indexOf(value.trim().toLowerCase()) > -1
+            );
         });
 
         //check if the we search on a mobile app and it's not in our contact list and it matched 10 digits

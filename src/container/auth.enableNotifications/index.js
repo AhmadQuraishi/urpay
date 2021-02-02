@@ -31,7 +31,7 @@ export const Auth_EnableNotifications = (props: Props) => {
                 if (isAllowed) {
                     contentDate.current = {
                         title: t('general.notifications'),
-                        description: t('general.messages.2'),
+                        description: t('general.messages.19'),
                         actionLabel: t('general.ok'),
                     };
                     setIsNotificationAllowed(true);

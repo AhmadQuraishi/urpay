@@ -50,12 +50,15 @@ class Pages_ContactsList extends React.Component<Props, State> {
 
     async componentDidMount() {
         const isAuthorized = await Util.Functions.CheckContactsPermission(false);
-        if (isAuthorized === false) {
-            const isAuthorized = await Util.Functions.CheckContactsPermission(true);
-            if (isAuthorized === true) {
-                await Util.SharedProcess.GetContactsList();
+        setTimeout(async () => {
+            if (isAuthorized === false) {
+                const isAuthorized = await Util.Functions.CheckContactsPermission(true);
+                if (isAuthorized === true) {
+                    await Util.SharedProcess.GetContactsList();
+                }
             }
-        }
+        }, 1000);
+
     }
 
     close = () => {

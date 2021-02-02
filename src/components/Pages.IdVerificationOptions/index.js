@@ -35,7 +35,7 @@ export class Pages_IDVerification extends React.Component<Props, State> {
     }
 
     componentDidMount(): * {
-        //make first card as active
+        //make first cards as active
         this.animationValues[0].setValue(1);
     }
 
@@ -63,12 +63,12 @@ export class Pages_IDVerification extends React.Component<Props, State> {
     }
 
     /**
-     * set active card and change do the animation.
+     * set active cards and change do the animation.
      * if we passed forceChange we will pass the check of 'in-order'
      * @param cardIndex
      */
     onCardPress(cardIndex: number, forceChange: boolean) {
-        //if same card do not do anything.
+        //if same cards do not do anything.
         if (this.state.activeCardIndex === cardIndex) return;
 
         //if the user selects change the cards in order then clicking on any of the cards won't do anything.

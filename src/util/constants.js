@@ -179,7 +179,7 @@ VwIDAQAB
     TOP_UP_OPTION_IDS = {
         AL_RAJHI: 'al-rajhi',
         APPLE_PAY: 'apple-pay',
-        DEBIT_CREDIT_CARD: 'debit-credit-card',
+        DEBIT_CREDIT_CARD: 'debit-credit-cards',
         BANK_TRANSFER: 'bank-transfer',
         SADAD: 'sadad',
     };

@@ -90,7 +90,8 @@ export const en = {
             16: 'Please enter a valid email',
             17: 'Please enter a valid expiry date',
             18: 'Enter correct cvv',
-            19: 'For a richer and more secure experience we have enabled notifications on this device'
+            19: 'For a richer and more secure experience we have enabled notifications on this device',
+            20: 'For a richer and more secure experience please enable the notifications on this device',
         },
     },
     dashboard: {

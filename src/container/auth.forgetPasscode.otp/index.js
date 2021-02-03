@@ -1,0 +1,72 @@
+// @flow
+import * as React from 'react';
+import {View} from 'react-native';
+import {useTranslation} from "react-i18next";
+import {useDispatch, useSelector} from "react-redux";
+import API from '../../api';
+import OTP from "../../components/OTP";
+import {Loader} from "../../components/Loader";
+import {SetToast} from "../../redux/redux.actions/setToast";
+import type {ReducerTypes} from "../../redux/redux.reducers";
+import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
+import { Util } from "../../util";
+
+
+type Props = {
+    navigation: any,
+    route: any,
+};
+export const ForgotPasscode_OTP = (props: Props) => {
+    const {t} = useTranslation();
+    const dispatch = useDispatch();
+    const reduxState: ReducerTypes = useSelector(state => state);
+
+    const [submitting, setSubmitting] = React.useState(false);
+
+
+    const onSubmit = React.useCallback((OTP) => {
+        return new Promise(async (resolve, reject) => {
+            try {
+                setSubmitting(true);
+                //call OTP API
+                console.log("here is the ref",reduxState.LoginProcessStatues.otpRef);
+                console.log("OTP Purpose",Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE);
+                const response = await API.API_Calls.Authentication.validateOTP({
+                    purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE,
+                    mobileNumber: reduxState.LoginProcessStatues.mobile,
+                    otp: OTP,
+                    otpRef: reduxState.LoginProcessStatues.otpRef,
+                    otpToken: reduxState.LoginProcessStatues.otpToken,
+                });
+                setSubmitting(false);
+                resolve();
+                //set OTP in reducer
+                API.setHeaderData({otpToken: response.body.otpToken});
+                dispatch(SetLoginProcessDataAction({otp: OTP}))
+                if(reduxState.LoginProcessStatues.requiredFields.length){
+                    return  props.navigation.navigate('ExpiryIDVerification');
+                }
+                props.navigation.navigate("ForgotPasscode_Passcode")
+
+            } catch (e) {
+                setSubmitting(false);
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+                props.navigation.navigate("Login")
+                reject();
+            }
+        })
+    }, []);
+
+    const goBack = React.useCallback(() => {
+        props.navigation.goBack();
+    }, []);
+
+    return (
+        <View style={{flex: 1}}>
+            <OTP navigation={props.navigation} title={t('authentication.verificationCode')}
+                 message={t('authentication.messages.3')} close={goBack} onSubmit={onSubmit}
+                 route={props.route}/>
+            <Loader visible={submitting}/>
+        </View>
+    );
+};

@@ -33,6 +33,14 @@ export interface AuthenticationInterface {
 
     consumerRegisterDevice(req: ConsumerRegisterDeviceReqType): Promise<{ body: ConsumerRegisterDeviceResType } & APIResponseType>,
 
+    consumerRegisterDevice(req: ConsumerRegisterDeviceReqType): Promise<{ body: ConsumerRegisterDeviceResType } & APIResponseType>,
+
+    passwordResetAuthorization(req: PasswordResetAuthorizationReqType): Promise<{ body: PasswordResetAuthorizationResType } & APIResponseType>,
+
+    passwordResetRulesInquiry(req: PasswordResetRulesInquiryReqType): Promise<{ body: PasswordResetRulesInquiryResType } & APIResponseType>,
+
+    changeConsumerPasscode(req: ChangeConsumerPasscodeReqType): Promise<{ body: ChangeConsumerPasscodeResType } & APIResponseType>,
+
 };
 
 
@@ -202,3 +210,34 @@ export type ConsumerRegisterDeviceResType = {
 export type RefreshSessionReqType = {}
 
 export type RefreshSessionResType = {}
+export type PasswordResetAuthorizationReqType = {
+
+    mobileNumber: string,
+    poiNumber: number,
+    validationFields: any
+
+}
+
+export type PasswordResetAuthorizationResType = {}
+
+
+export type PasswordResetRulesInquiryReqType = {
+    mobileNumber: string
+}
+
+export type PasswordResetRulesInquiryResType = {
+    isAllowed: boolean,
+    isOTPRequired: boolean,
+    validationFields?: Array<string>
+}
+
+export type ChangeConsumerPasscodeReqType = {
+
+    action: string,
+    currentPasscode?: number,
+    newPasscode?: number,
+    userName:string
+
+}
+
+export type ChangeConsumerPasscodeResType = {}

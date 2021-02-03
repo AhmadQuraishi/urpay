@@ -26,6 +26,95 @@ export const Login_Passcode = (props: Props) => {
     const dispatch = useDispatch();
     const [submitting, setSubmitting] = React.useState(false);
 
+    const onOTPForgetPassword =React.useCallback(async ()=>{
+        try {
+            const response = await API.API_Calls.Authentication.generateOTP({
+                mobileNumber: reduxState.LoginProcessStatues.mobile,
+                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE,
+            });
+
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+
+                return;
+            } else {
+                API.setHeaderData({otpToken: response.body.OTPToken});
+
+
+                //set data in reducer
+                dispatch(SetLoginProcessDataAction({
+                    mobile: reduxState.LoginProcessStatues.mobile,
+                    poiNumber: reduxState.LoginProcessStatues.poiNumber,
+                    otpRef: response.body.OTPReference,
+                    otpToken: response.body.OTPToken,
+                }));
+                props.navigation.push('ForgotPasscode_OTP');
+            }
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
+
+            return;
+        }
+    })
+
+
+
+
+
+
+    const onForgotPassword =React.useCallback(async()=>{
+        try {
+            const rulesInquiry = await API.API_Calls.Authentication.passwordResetRulesInquiry({
+                mobileNumber : reduxState.LoginProcessStatues.mobile,
+                "poi.number": reduxState.LoginProcessStatues.poiNumber,
+            });
+
+            if (rulesInquiry.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), 'danger'));
+                return;
+            }
+            console.log("here is the rulesInquiry",rulesInquiry);
+            if(!rulesInquiry.isAllowed){
+                dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), 'danger'));
+                return ;
+            }
+
+
+            if(rulesInquiry?.validationFields?.length){
+            dispatch(SetLoginProcessDataAction({
+                requiredFields :rulesInquiry.validationFields
+            }))
+                if(rulesInquiry.isOTPRequired){
+                    return onOTPForgetPassword()
+                }
+
+                return  props.navigation.navigate('ExpiryIDVerification',{requiredFields:rulesInquiry.validationFields});
+            }
+
+            else{
+                console.log("uth",reduxState.LoginProcessStatues.poiNumber);
+                const authorizedState  = await API.API_Calls.Authentication.passwordResetAuthorization({
+                    mobileNumber : reduxState.LoginProcessStatues.mobile,
+                    poiNumber: reduxState.LoginProcessStatues.poiNumber,
+                })
+                if(authorizedState.withError==true){
+
+                    dispatch(SetToast(API.getErrorMessage(authorizedState.errorCode), 'danger'));
+                    return;
+                }
+                if(rulesInquiry.isOTPRequired){
+                    return onOTPForgetPassword(null)
+                }
+                props.navigation.navigate("ForgotPasscode_Passcode")
+
+            }
+
+
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            return;
+        }
+    },[])
     const onSubmit = React.useCallback(async (passcode) => {
         return new Promise(async (resolve, reject) => {
             setSubmitting(true);
@@ -91,7 +180,10 @@ export const Login_Passcode = (props: Props) => {
     return (
         <View style={{flex: 1}}>
             <Passcode submitting={false} navigation={props.navigation} close={close}
-                      message={t('authentication.messages.4')} onSubmit={onSubmit} route={props.route}
+                      message={t('authentication.messages.4')} onSubmit={onSubmit}
+                      route={props.route}
+                      forgotPasswordVisable={true}
+                      forgotPasswordAction={onForgotPassword}
                       title={t('authentication.passcode')}/>
             <Loader visible={submitting}/>
         </View>

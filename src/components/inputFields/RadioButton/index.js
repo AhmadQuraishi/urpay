@@ -16,7 +16,6 @@ type Props = {
 export const RadioButton = (props: Props) => {
 
     const onPress = (id: string) => {
-        console.log('xxxx', id);
         if (props.form) {
             props.form.setFieldTouched(props.field.name, true);
             props.form.setFieldValue(props.field.name, id);

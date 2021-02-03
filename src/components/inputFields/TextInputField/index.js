@@ -8,6 +8,8 @@ import {Util} from '../../../util';
 import {FieldLabelStyle, GetMainFieldType, SharedStyles, StyleFieldBasedOnProps} from '../_sharedStyle';
 
 type InputFieldProps = {
+    forwardRef?: any,//this will be used to get the ref from parent
+    nextAutoSelectedRef?: any,//this will be used to auto select the next ref
     label: string,
     name: string,
     form?: any,
@@ -20,15 +22,17 @@ type InputFieldProps = {
     in case of invalid(false) we don't have to update currentInputValue
     */
     fieldFormatter?: (value: string)=>string | false,
+    blurOnSubmit?: boolean,
     placeholder: String,
     onChange?: (value: string) => void,
     onFocusOut: (name: string)=>void,
     onFocus: ()=>void,
+    onSubmitEditing?: ()=>void,
     type: 'text' | 'password' | 'number',
     validationMessage: string,
     disabled?: boolean,
     initialValue?: string,
-    keyboardType: 'default' | 'numeric' | 'email-address' | 'phone-pad',
+    keyboardType: 'default' | 'numeric' | 'email-address' | 'phone-pad' | 'number-pad',
     maxLength?: Number,
     returnKeyType?: 'done' | 'go' | 'next' | 'search' | 'send' | string,
     style?: any,
@@ -108,6 +112,15 @@ const InputField = (props: InputFieldProps) => {
         return (props.field ? props.field.value : props.value);
     };
 
+    const onSubmitEditing = () => {
+        if (typeof props.nextAutoSelectedRef?.current?.focus === 'function') {
+            props.nextAutoSelectedRef.current.focus();
+        }
+        if (typeof props.onSubmitEditing === 'function') {
+            props.onSubmitEditing();
+        }
+    };
+
     return (
         <View style={[props.style]}>
             {
@@ -118,6 +131,7 @@ const InputField = (props: InputFieldProps) => {
             }
             <View style={{justifyContent: 'center'}}>
                 <TextInput
+                    ref={props.forwardRef}
                     value={fieldValue()}
                     onChangeText={handleText}
                     placeholder={props.placeholder}
@@ -125,6 +139,8 @@ const InputField = (props: InputFieldProps) => {
                     placeholderTextColor={AppStyles.base_color_7}
                     onFocus={onFocus}
                     onBlur={onBlur}
+                    onSubmitEditing={onSubmitEditing}
+                    blurOnSubmit={props.blurOnSubmit}
                     multiline={props.multiline}
                     numberOfLines={props.numberOfLines}
                     secureTextEntry={props.type === 'password'}
@@ -136,11 +152,11 @@ const InputField = (props: InputFieldProps) => {
             </View>
             {
                 props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true ?
-                    <Text weight={'light'} style={[SharedStyles.errorMessage]}>
+                    <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>
                         {props.form.errors[props.field.name]}
                     </Text>
                     : props.validationMessage ?
-                    <Text weight={'light'} style={[SharedStyles.errorMessage]}>
+                    <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>
                         {props.validationMessage}
                     </Text>
                     : null
@@ -159,6 +175,7 @@ InputField.defaultProps = {
     returnKeyType: 'done',
     multiline: false,
     numberOfLines: 1,
+    blurOnSubmit: true,
 };
 
 

@@ -32,6 +32,8 @@ export type LoginStatusType =
 export type UserDetailsType = {
     consumerId?: string,
     userId?: string,
+    isNotificationsAllowed?: boolean,
+    isNotificationAlertShowing: boolean,
     consumerName?: { en: string, ar: string },
     consumerFirstName?: { en: string, ar: string },
     showingNameBasedOnLang?: string,
@@ -75,7 +77,6 @@ export type UserDetailsType = {
     }
 
 }
-
 
 
 export type IsTabsShowingType = boolean;

@@ -163,6 +163,7 @@ VwIDAQAB
         LANG: 'lang',
         WALLET_ID: 'walletId',
         SHOW_TOUR: 'show-tour',
+        LAST_ACTION_TIME: 'last-action-time',
         URPAY_CONTACTS_MOBILE: 'urpay-contacts',
     };
 

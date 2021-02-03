@@ -12,6 +12,7 @@ import {Registration_ARBVerification} from '../auth.registration.arbVerification
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {Util} from '../../util';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 
 type Props = {
@@ -76,6 +77,11 @@ class Registration_IDVerification extends React.Component<Props, State> {
             activeOptionIndex: null,
             verificationType: null,
         };
+        this.props.SetIsTabsShowing(false);
+    }
+
+    componentWillUnmount(): * {
+        this.props.SetIsTabsShowing(true);
     }
 
     verify(type: 'arb' | 'absher' | 'yakeen') {
@@ -211,7 +217,7 @@ const mapStateToProps = ({LoginStatus, UserDetails}: ReducerTypes) => {
 };
 
 const mapActionToProps = (dispatch) => {
-    return bindActionCreators({SetLoginStatus: SetLoginStatus, SetToast}, dispatch);
+    return bindActionCreators({SetLoginStatus: SetLoginStatus, SetToast, SetIsTabsShowing}, dispatch);
 };
 
 export default connect(mapStateToProps, mapActionToProps)(withTranslation()(Registration_IDVerification));

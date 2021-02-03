@@ -1,15 +1,19 @@
 // @flow
 import * as Yup from 'yup';
 import {Util} from './index';
+import i18n from '../i18next/i18n';
 
 
 class FormsValidations {
 
-    mobileValidation = Yup.string().required('Please enter').test('format', 'Please Enter a valid mobile number', (value) => {
+    constructor() {
+    }
+
+    mobileValidation: any = Yup.string().required(i18n.t('general.messages.1')).test('format', i18n.t('general.messages.14'), (value) => {
         return Util.Functions.ValidateMobile(value);
     });
 
-    login = Yup.object().shape({
+    login: any = Yup.object().shape({
         mobile: this.mobileValidation,
         // id: Yup.string().required('Please enter').test('format', 'Please Enter a valid id', (value) => {
         //     const result = Util.Functions.ValidateSaudiID(value);
@@ -17,28 +21,28 @@ class FormsValidations {
         // }),
     });
 
-    registration = Yup.object().shape({
-        id: Yup.string().required('Please enter').test('format', 'Please Enter a valid id', (value) => {
+    registration: any = Yup.object().shape({
+        id: Yup.string().required(i18n.t('general.messages.1')).test('format', i18n.t('general.messages.15'), (value) => {
             const result = Util.Functions.ValidateSaudiID(value);
             return result !== -1;
         }),
         mobile: this.mobileValidation,
     });
 
-    KYC = Yup.object().shape({
-        email: Yup.string().email('Please enter a valid email').required('Please enter'),
-        incomeRange: Yup.string().required('Please enter'),
-        jobCategory: Yup.string().required('Please enter'),
+    KYC: any = Yup.object().shape({
+        email: Yup.string().email(i18n.t('general.messages.16')).required('Please enter'),
+        incomeRange: Yup.string().required(i18n.t('general.messages.1')),
+        jobCategory: Yup.string().required(i18n.t('general.messages.1')),
     });
 
-    yakeen = Yup.object().shape({
-        date: Yup.string().required('Please enter'),
+    yakeen: any = Yup.object().shape({
+        date: Yup.string().required(i18n.t('general.messages.1')),
     });
 
-    addCard = Yup.object().shape({
-        cardHolderName: Yup.string().required('Please enter'),
-        cardNumber: Yup.string().min(13).max(16).required('Please enter'),
-        expiry: Yup.string().test('format', 'Please enter a valid expiry date', (value) => {
+    addCard: any = Yup.object().shape({
+        cardHolderName: Yup.string().required(i18n.t('general.messages.1')),
+        cardNumber: Yup.string().min(13).max(16).required(i18n.t('general.messages.1')),
+        expiry: Yup.string().test('format', i18n.t('general.messages.17'), (value) => {
             const currentYear = new Date().getFullYear().toString().substr(-2);
             const checkNumber = new RegExp('^[0-9]{2}\/*[0-9]{2}$', 'g');
             const isValidFormat = checkNumber.test(value);
@@ -51,10 +55,10 @@ class FormsValidations {
             }
             return true;
         }).required('Please enter'),
-        cvv: Yup.string().min(3, 'Enter correct cvv').max(4, 'Enter correct cvv').required('Please enter'),
+        cvv: Yup.string().min(3, i18n.t('general.messages.18')).max(4, i18n.t('general.messages.18')).required(i18n.t('general.messages.1')),
     });
 
-    localURPay = Yup.object().shape({
+    localURPay: any = Yup.object().shape({
         mobile: this.mobileValidation,
     });
 
@@ -75,11 +79,11 @@ class FormsValidations {
         }),
     });
 
-    requestMoney = Yup.object().shape({
-        comment: Yup.string().required('Please enter'),
+    requestMoney: any = Yup.object().shape({
+        comment: Yup.string().required(i18n.t('general.messages.1')),
     });
 
 
 }
 
-module.exports = new FormsValidations();
+module.exports = FormsValidations;

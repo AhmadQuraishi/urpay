@@ -57,6 +57,10 @@ class Constants {
     BENEFICIARIES_TYPE = {
         LOCAL: 'LocalBeneficiary',
     };
+
+    HELP_CENTER_CHANNELS = {
+        CONSUMER: Env.consumer_help_center_channel,
+    };
 }
 
 module.exports = new Constants();

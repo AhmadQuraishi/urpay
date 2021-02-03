@@ -1,15 +1,17 @@
 // @flow
 import * as React from 'react';
-import {View, Platform, AppState} from 'react-native';
+import {View, Platform, PermissionsAndroid, AppState} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
 import AsyncStorage from '@react-native-community/async-storage';
 import messaging from '@react-native-firebase/messaging';
+import PushNotification from 'react-native-push-notification';
 import _ from 'lodash';
 import Contacts from 'react-native-contacts';
 import API from './api';
 import type {ReducerTypes} from './redux/redux.reducers';
 import {SetContactsListAction} from './redux/redux.actions/setContactsList';
 import {Util} from './util';
+import SetUserDetails from './redux/redux.actions/setUserDetails';
 
 
 type Props = {};
@@ -27,80 +29,34 @@ export const OnStart = (props: Props) => {
     React.useEffect(() => {
         let pushNotificationVar;
         checkContactsPermission();
-        requestNotificationsUserPermission()
-            .then((result) => {
-                if (result === true) {
-                    pushNotificationVar = readNotificationMessage();
-                }
-            });
-        return pushNotificationVar;
-    }, []);
 
-    React.useEffect(() => {
-        try {
-            AppState.addListener('appStateDidChange', handleAppStateChange);
-            return (() => {
-                AppState.removeEventListener('appStateDidChange', handleAppStateChange);
+        Util.Functions.CheckNotificationPermission(false)
+            .then((isAllowed) => {
+                if (isAllowed === true) {
+                    Util.Functions.ReadNotificationMessages();
+                    dispatch(SetUserDetails({isNotificationAlertShowing: false, isNotificationsAllowed: true}));
+                } else {
+                    dispatch(SetUserDetails({isNotificationAlertShowing: true, isNotificationsAllowed: false}));
+                }
+            })
+            .catch(e => {
+                console.log(e);
             });
-        } catch (e) {
-            console.log(e);
-        }
+
     }, []);
 
     /**
-     * used to check if the application come from background to foreground and vise versa
+     * used to unsubscribe from FCM notification
      */
-    const handleAppStateChange = (nextAppState) => {
-        const nextState = nextAppState.app_state;
-        if (
-            appState.current.match(/inactive|background/) &&
-            nextState === 'active'
-        ) {
-            console.log('App has come to the foreground!');
-        }
-        appState.current = nextState;
-    };
+    React.useEffect(() => {
+        return (Util.Functions.notificationHandler);
+    }, [Util.Functions.notificationHandler]);
 
     /**
      * Get Contacts list and set them in the state
      */
     const checkContactsPermission = async () => {
         const isAuthorized = await Util.Functions.CheckContactsPermission(true);
-    };
-
-
-
-    /**
-     * ask user for notification permission
-     * @returns {Promise<void>}
-     */
-    const requestNotificationsUserPermission = async () => {
-        return new Promise(async (resolve) => {
-            const authStatus = await messaging().requestPermission();
-            const enabled =
-                authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-                authStatus === messaging.AuthorizationStatus.PROVISIONAL;
-
-            if (enabled) {
-                resolve(true);
-            } else {
-                resolve(false);
-            }
-        });
-    };
-
-    /**
-     * read push notification and do some processing
-     * @returns {() => void}
-     */
-    const readNotificationMessage = () => {
-        const unsubscribe = messaging().onMessage(async remoteMessage => {
-            Util.Functions.Alert('Notification', JSON.stringify(remoteMessage), '3', 'Done', 'Failed', (x, isSuccess) => {
-                return true;
-            });
-        });
-
-        return unsubscribe;
     };
 
 

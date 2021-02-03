@@ -5,6 +5,7 @@ import {WebView} from 'react-native-webview';
 import {AppHeader} from '../AppHeader';
 
 type MicroSiteProps = {
+    titleText: string,
     url: string,
     action: 'createCard' | 'confirmPayment',
     close: (isForcedClose: boolean, withError: boolean, paymentID?: string)=>void,
@@ -22,15 +23,16 @@ const MicroSite = (props: MicroSiteProps) => {
         if (isFound === true) {
             props.close(false, false, '');
             return false;
-        }else{
-            return true
+        } else {
+            return true;
         }
     };
 
     return (
         <Modal visible={true} statusBarTranslucent={true}>
             <View style={{flex: 1}}>
-                <AppHeader headerText={''} leftIcon={{icon: 'Back', action: props.close.bind(this, true)}}/>
+                <AppHeader headerText={props.titleText}
+                           leftIcon={{icon: 'Back', action: props.close.bind(this, true)}}/>
                 <WebView source={{uri: props.url}} onNavigationStateChange={getParams}
                          scrollEnabled={true} useWebKit={true}/>
             </View>
@@ -39,6 +41,7 @@ const MicroSite = (props: MicroSiteProps) => {
 };
 
 MicroSite.defaultProps = {
+    keyboardType: '',
     action: 'createCard',
 };
 

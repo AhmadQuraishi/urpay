@@ -92,7 +92,7 @@ export class Pages_IDVerification extends React.Component<Props, State> {
 
     render() {
         return (
-            <View style={{flex: 1}}>
+            <PageContainer withPadding={false}>
                 <AppHeader headerText={'ID Verifications'} leftIcon={typeof this.props.close === 'function' ? {
                     icon: 'Back',
                     action: this.props.close
@@ -101,7 +101,7 @@ export class Pages_IDVerification extends React.Component<Props, State> {
                     <Text size={5} style={style.subHeaderText} numberOfLines={1}
                           adjustsFontSizeToFit={true}>{this.props.pageHeaderText}</Text>
                 </View>
-                <PageContainer>
+                <PageContainer withScroll={true}>
                     {
                         this.props.options.map((option: OptionCardProps, index) => {
                             return (
@@ -135,7 +135,7 @@ export class Pages_IDVerification extends React.Component<Props, State> {
                     }
                 </PageContainer>
 
-            </View>
+            </PageContainer>
         );
     };
 };

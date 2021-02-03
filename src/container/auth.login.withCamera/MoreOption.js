@@ -11,6 +11,11 @@ import {Util} from '../../util';
 import {ClearReducer} from '../../redux/redux.actions/clearRedcuers';
 import {LOGIN_STATUS, SetLoginStatus} from '../../redux/redux.actions/setLoginStatus';
 import {useTranslation} from 'react-i18next';
+import PageContainer from '../../components/PageContainer';
+import style from '../../components/Navigation.moreNav/_style';
+import Text from '../../components/Text';
+import {AppStyles} from '../../App.style';
+import {getBuildNumber, getVersion} from 'react-native-device-info';
 
 
 type Props = {
@@ -54,19 +59,24 @@ export const MoreOptions = (props: Props): any => {
 
     return (
         <Modal visible={props.show} animationType={'slide'}>
-            <View style={{flex: 1}}>
+            <PageContainer withPadding={false}>
                 <AppHeader leftIcon={{icon: 'Cancel', action: props.close}} headerText={t('loginWithCamera.more')}/>
-                <ScrollView>
+                <PageContainer withPadding={true} withScroll={true}>
                     {
                         options.map((option, index) => {
                             return (
-                                <Navigation_MoreNav_Item key={index} name={index.toString()} index={index} onPress={option.onPress}
-                                                         isFocused={false} iconName={option.icon} label={option.label}/>
+                                <Navigation_MoreNav_Item key={index} name={index.toString()} index={index}
+                                                         onPress={option.onPress}
+                                                         isFocused={false} iconName={option.icon}
+                                                         label={option.label}/>
                             );
                         })
                     }
-                </ScrollView>
-            </View>
+                </PageContainer>
+                <View style={[style.versionContainer]}>
+                    <Text size={3} style={{color:AppStyles.base_color_3}}>{t('general.version')} {getVersion()} ({t('general.build')} {getBuildNumber()})</Text>
+                </View>
+            </PageContainer>
         </Modal>
     );
 };

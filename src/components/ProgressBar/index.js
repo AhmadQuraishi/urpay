@@ -3,7 +3,7 @@ import * as React from 'react';
 import {View, Animated} from 'react-native';
 import LinearGradient from 'react-native-linear-gradient';
 import style from './style';
-import {AppStyles} from "../../App.style";
+import {AppStyles} from '../../App.style';
 
 type Props = {
     style?: any,
@@ -23,7 +23,7 @@ export const ProgressBar = (props: Props) => {
     }, [props.percentage]);
 
     return (
-        <LinearGradient colors={AppStyles.gradiant_color_2} start={{x: 0, y: 0}} end={{x: 1, y: 0}}
+        <LinearGradient colors={[props.startColor,props.endColor]} start={{x: 0, y: 0}} end={{x: 1, y: 0}}
                         style={[style.mainContainer, {
                             width: '100%',
                         }, props.style]}>
@@ -31,11 +31,16 @@ export const ProgressBar = (props: Props) => {
                 style={[style.progressBar, {
                     width: animation.interpolate({
                         inputRange: [0, 100],
-                        outputRange: ['100%', '0%']
-                    })
+                        outputRange: ['100%', '0%'],
+                    }),
                 }]}>
 
             </Animated.View>
         </LinearGradient>
     );
+};
+
+ProgressBar.defaultProps = {
+    startColor:AppStyles.gradiant_color_2[0],
+    endColor:AppStyles.gradiant_color_2[1]
 };

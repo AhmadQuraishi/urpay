@@ -59,6 +59,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                     break;
                 case Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY:
                     try {
+                        this.setState({enteredAmt: value, formattedAmt: formattedAmt});
                         const paymentRequest = await Util.Functions.SetApplePayPaymentDetails('apple_pay_payment', this.props.t('topUp.applePayProductLabel'), formattedAmt, this.props.t('topUp.applePayProductLabel'), formattedAmt);
                         var paymentProcess = await paymentRequest.show();
                         const {transactionIdentifier, paymentData, paymentMethod} = paymentProcess.details;
@@ -67,7 +68,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                             amt: value,
                             currency: 'SAR',
                             applePayToken: transactionIdentifier,
-                            paymentData: paymentData.data,
+                            paymentData: JSON.stringify(paymentData),
                             cardNetwork: paymentMethod.network,
                             cardSuffix: paymentMethod.name.split(' ')[1],
                             transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY,
@@ -79,7 +80,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                             return;
                         }
                         paymentProcess.complete('success');
-                        this.props.onSuccess();
+                        this.onSuccess();
                     } catch (e) {
                         console.log(e);
                         //finish the process and close the modal

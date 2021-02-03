@@ -19,6 +19,7 @@ import {SelectInput} from '../../components/inputFields/SelectInput';
 import InputField from '../../components/inputFields/TextInputField';
 import {Util} from '../../util';
 import CustomToast from '../../components/customToast';
+import {AppHeader} from '../../components/AppHeader';
 
 type Props = {
     id: string,
@@ -29,6 +30,7 @@ type Props = {
 export const ManageRequest = (props: Props) => {
     const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
+    const {height} = React.useRef(Util.Functions.GetDeviceDimensions()).current;
     const dispatch = useDispatch();
     const modalRef = React.useRef();
 
@@ -91,12 +93,17 @@ export const ManageRequest = (props: Props) => {
         }
     };
 
+    const onClose = () => {
+        modalRef.current.onClose();
+    };
+
     return (
         <CustomToast isParent={false}>
-            <SliderModal ref={modalRef} onClose={props.onClose} isModal={true} showClose={true}
+            <SliderModal ref={modalRef} onClose={props.onClose} isModal={true} showClose={false}
                          bgColor={AppStyles.base_color_10}
-                         heightSizes={[600]} selectedHeightIndex={1} title={titleRender()}>
+                         heightSizes={[height]} selectedHeightIndex={1}>
                 <View style={{flex: 1}}>
+                    <AppHeader headerText={titleRender()} rightIcon={[{icon: 'Cancel', action: onClose}]}/>
                     <Form initialValues={{comment: ''}} validateSchema={Util.FormValidations.requestMoney}
                           onSubmit={onSubmit}>
                         {

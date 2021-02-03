@@ -6,6 +6,7 @@ import AsyncStorage from '@react-native-community/async-storage';
 import PublicNavigation from './routes.public';
 import {NavigationContainer} from '@react-navigation/native';
 import {useDispatch, useSelector} from 'react-redux';
+import moment from 'moment';
 import {LOGIN_STATUS, SetLoginStatus} from '../redux/redux.actions/setLoginStatus';
 import API from '../api';
 import PrivateNavigation from './routes.private';
@@ -16,6 +17,8 @@ import {ComingSoon} from '../components/ComingSoon';
 import type {ReducerTypes} from '../redux/redux.reducers';
 import {RootReducer} from '../../App';
 import BackgroundTimer from 'react-native-background-timer';
+import SetUserDetails from '../redux/redux.actions/setUserDetails';
+import Env from '../../env';
 
 const MainRoutes = (props) => {
     const reduxState: ReducerTypes = useSelector((state) => state);
@@ -23,89 +26,85 @@ const MainRoutes = (props) => {
     const showTourStatus = React.useRef(null);
     const appState = React.useRef(AppState.currentState);
     const isLoggedOut = React.useRef(false);
-    let timerId = false;
+    const timerId = React.useRef();
 
 
     React.useEffect(() => {
         getAsyncStorageData();
-        // AppState.addEventListener('change', _handleAppStateChange);
 
-        // return () => {
-        //     AppState.removeEventListener('change', _handleAppStateChange);
-        // };
+        //initialize current date time when we open the application
+        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LAST_ACTION_TIME, JSON.stringify(new Date()));
+
+
+        AppState.addEventListener('change', _handleAppStateChange);
+
+        return () => {
+            AppState.removeEventListener('change', _handleAppStateChange);
+        };
         //that mean the user is logged in before
     }, []);
 
 
     React.useEffect(() => {
-        // if (Platform.OS == 'android') {
-        //     BackgroundTimer.clearTimeout(timerId);
-        // }
-        // resetInactivityTimeout();
+        resetInactivityTimeout();
+    }, []);
 
-        //that mean the user is logged in before
-    }, [reduxState.LoginStatus]);
-
-    const _handleAppStateChange = (nextAppState) => {
+    const _handleAppStateChange = async (nextAppState) => {
         if (
             appState.current.match(/inactive|background/) &&
             nextAppState === 'active') {
-            console.log('App has come to the foreground!');
-            if (isLoggedOut.current === true) {
-                dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+
+            //check last time user click when the user open the app
+            let lastTime = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.LAST_ACTION_TIME);
+            if (lastTime) {
+                lastTime = JSON.parse(lastTime);
+                lastTime = moment().diff(new Date(lastTime), 'milliseconds');
+                if (lastTime > Env.timeout) {
+                    dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+                }
             }
 
+            //Check if notification is enabled to set the state
+            const {enabled, isFirstTime} = await Util.Functions.CheckNotificationPermission(false);
+            if (enabled === true) {
+                dispatch(SetUserDetails({isNotificationAlertShowing: false, isNotificationsAllowed: true}));
+            } else {
+                dispatch(SetUserDetails({isNotificationsAllowed: false}));
+            }
         }
         appState.current = nextAppState;
-        isLoggedOut.current = false;
-
     };
 
-    const logout = () => {
-        isLoggedOut.current = true;
-    };
-
+    //Handle user clicks on the screen to set last time action
     const panResponder =
         PanResponder.create({
-            onStartShouldSetPanResponder: () => {
-                resetInactivityTimeout();
-            },
             onStartShouldSetPanResponderCapture: () => resetInactivityTimeout(),
-
         });
 
 
-    const resetInactivityTimeout = () => {
-        if (reduxState.LoginStatus == LOGIN_STATUS.USER_LOGGED_IN) {
-            if (Platform.OS == 'android') {
-
-                BackgroundTimer.clearTimeout(timerId);
-                timerId = BackgroundTimer.setTimeout(() => {
-                    // this will be executed once after 10 seconds
-                    // even when app is the the background
-                    dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
-                    logout();
-                }, 5 * 60 * 1000);
-
-// Cancel the timeout if necessary
-
-            } else {
-
-                BackgroundTimer.start();
-                BackgroundTimer.clearTimeout(timerId);
-                timerId = BackgroundTimer.setTimeout(() => {
-                    // this will be executed once after 10 seconds
-                    // even when app is the the background
-                    dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
-                    console.log('tac');
-                    logout();
-                }, 5 * 60 * 1000);
-                BackgroundTimer.stop();
-            }
+    //Log user out in case of user open the application
+    const logoutAction = () => {
+        //check if the application open
+        if (appState.current.match(/inactive|background/) === null) {
+            dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
         }
-//rest of code will be performing for iOS on background too
+    };
 
+    const resetInactivityTimeout = () => {
+        //set last time in async storage in case the user go to background
+        try {
+            AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LAST_ACTION_TIME, JSON.stringify(new Date()));
+        } catch (e) {
+            console.log(e);
+        }
 
+        //used to check the timeout while the app is open
+        if (timerId.current) {
+            clearTimeout(timerId.current);
+        }
+        timerId.current = setTimeout(() => {
+            logoutAction();
+        }, Env.timeout);
     };
 
 
@@ -165,7 +164,7 @@ const MainRoutes = (props) => {
         return <Splashscreen/>;
     } else {
         return (
-            <View style={{flex: 1}}>
+            <View style={{flex: 1}} {...panResponder.panHandlers}>
                 <NavigationContainer>
                     {
                         reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? navigationType('tab')

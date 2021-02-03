@@ -151,7 +151,7 @@ class PasscodeAnimationsFields extends React.Component<Props, State> {
                                editable={true} value={this.state.passcode}
                                onChangeText={this.onInputChange} style={style.inputField}
                                blurOnSubmit={false}
-                               autoFocus={true} keyboardType={'numeric'}/>
+                               autoFocus={true} keyboardType={'number-pad'}/>
                 </Animated.View>
             </TouchableWithoutFeedback>
         );

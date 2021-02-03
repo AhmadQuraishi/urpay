@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {StyleSheet, I18nManager,Platform} from 'react-native';
+import {StyleSheet, I18nManager, Platform} from 'react-native';
 import i18n from '../../i18next/i18n';
 import {AppStyles} from '../../App.style';
 import {Util} from '../../util';
@@ -10,7 +10,7 @@ const _style = StyleSheet.create({
         flexDirection: 'column',
 
         padding: AppStyles.page_padding,
-        paddingTop: Platform.OS==="android"?20:40,
+        paddingTop: Platform.OS === 'android' ? 20 : 40,
         overflow: 'hidden',
     },
     topSectionIconRow: {
@@ -35,7 +35,7 @@ const _style = StyleSheet.create({
         shadowOffset: {width: 1, height: 1},
         shadowOpacity: 0.2,
         shadowColor: AppStyles.base_color_1,
-        elevation:5,
+        elevation: 5,
     },
 
     headers: {
@@ -105,6 +105,29 @@ const _style = StyleSheet.create({
         right: -55,
         top: 200,
         zIndex: 10,
+    },
+
+    notificationAlert: {
+        backgroundColor: AppStyles.body_bg_color_4,
+        paddingVertical: 20,
+        paddingHorizontal: 10,
+        marginHorizontal: AppStyles.page_padding,
+        borderRadius: AppStyles.card_border_radius,
+        marginBottom: 20,
+        shadowOffset: {width: 0, height: 2},
+        shadowOpacity: 0.2,
+        shadowRadius: 5,
+        elevation: 5,
+    },
+    notificationAlertButtons:{
+        width: '35%',
+        height: 40,
+        marginTop: 20,
+        marginRight: 10
+    },
+    dangerColor: {
+        borderColor: AppStyles.secondary_color_3,
+        color:AppStyles.secondary_color_3
     },
 
 

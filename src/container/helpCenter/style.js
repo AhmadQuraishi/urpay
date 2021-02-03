@@ -6,8 +6,8 @@ const windowWidth = Dimensions.get('window').width;
 const windowHeight = Dimensions.get('window').height;
 const style = StyleSheet.create({
     questionContainer:{
-        borderBottomColor:AppStyles.base_color_5,
-        borderBottomWidth:0.5,
+        borderTopColor:AppStyles.base_color_8,
+        borderTopWidth:0.5,
         flexDirection:'row',
         justifyContent:'space-between',
         alignItems:'center',
@@ -16,17 +16,15 @@ const style = StyleSheet.create({
     answerContainer:{
         paddingVertical:10,
         paddingHorizontal:AppStyles.page_padding,
-        borderBottomColor:AppStyles.base_color_5,
-        borderBottomWidth:0.5,
     },
     header:{
         backgroundColor:AppStyles.body_bg_color_1,
-        paddingVertical:20,
         zIndex:10
     },
     searchContianer:{
         paddingHorizontal:AppStyles.page_padding,
-        paddingVertical:10
+        paddingVertical:10,
+        flex:1,
     },
     categoriesContainer:{
         paddingLeft:AppStyles.page_padding,
@@ -83,43 +81,13 @@ const style = StyleSheet.create({
         shadowRadius: 6,
         elevation: 5,
     },
-    CATcontainer: {
-        flexDirection: 'row',
-        borderRadius:60,
-        padding:6,
-        justifyContent:'center',
-        alignItems:'center'
-    },
-    active:{
-        backgroundColor:AppStyles.body_bg_color_1,
-    },
-    inactive:{
-        backgroundColor:AppStyles.body_bg_color_5,
-    },
-    footer:{
-        backgroundColor:AppStyles.body_bg_color_1,
-        paddingBottom:20,
-        height:'100%',
-        marginTop:40,
-    },
-    footerHeadContainer:{
-        padding:AppStyles.page_padding,
-    },
-    footerlinksContainer:{
-        borderTopColor:AppStyles.base_color_8,
-        borderTopWidth:0.5,
-        flexDirection:'row',
-        justifyContent:'space-between',
-        alignItems:'center',
-        padding:AppStyles.page_padding
-    },
     searchResultContainer:{
         borderBottomColor:AppStyles.base_color_8,
         borderBottomWidth:0.5,
         flexDirection:'row',
         justifyContent:'space-between',
         alignItems:'center',
-        padding:20
+        padding:15,
     },
 })
 

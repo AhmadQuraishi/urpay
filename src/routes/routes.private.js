@@ -27,6 +27,8 @@ import {Registration_AbsherVerification_OTP} from '../container/auth.registratio
 import {Dashboard_Camera} from '../container/dashboard/camera';
 import HelpCenter from '../container/helpCenter';
 import {View} from "react-native"
+import {Profile_Limits} from '../container/profile.limits';
+import FAQList from '../container/helpCenter.FAQ';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -50,6 +52,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'TransactionsList'} component={TransactionsListRoutes}/>
             <StackNavigation.Screen name={'TransactionsDetails'} component={TransactionDetails}/>
             <StackNavigation.Screen name={'CameraScan'} component={Dashboard_Camera}/>
+            <StackNavigation.Screen name={'ProfileLimits'} component={Profile_Limits}/>
             <StackNavigation.Screen name={'Registration_AbsherVerification_OTP'}
                                     component={Registration_AbsherVerification_OTP}/>
 
@@ -61,6 +64,7 @@ const HelpAndSupport = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'HelpCenter'} component={HelpCenter}/>
+            <StackNavigation.Screen name={'FAQ'} component={FAQList}/>
         </StackNavigation.Navigator>
     );
 };
@@ -98,6 +102,8 @@ const RequestsList = () => {
         </StackNavigation.Navigator>
     );
 };
+
+
 
 
 const PrivateRoutes = () => ([

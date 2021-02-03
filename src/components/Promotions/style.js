@@ -1,5 +1,5 @@
 import * as React from 'react';
-import {Dimensions, StyleSheet} from 'react-native';
+import {Dimensions, StyleSheet, I18nManager} from 'react-native';
 import {AppStyles} from "../../App.style";
 import {Util} from "../../util";
 
@@ -21,7 +21,8 @@ const style = StyleSheet.create({
     img: {
         position: 'absolute',
         height: "100%",
-        width: "100%"
+        width: "100%",
+        transform: [{rotateY: I18nManager.isRTL ? '180deg' : '0deg'}],
     },
     textContainer: {
         width: '100%',

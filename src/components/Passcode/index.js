@@ -72,7 +72,7 @@ class Passcode extends React.Component<Props, State> {
             <GradientContainer colors={AppStyles.gradiant_color_1} style={{flex: 1}}>
                 <AppHeader headerText={''} leftIcon={{icon: 'Back', action: this.close}}
                            style={{backgroundColor: 'transparent'}}/>
-                <PageContainer>
+                <PageContainer bgColor={'transparent'}>
                     <View style={style.textContainer}>
                         <Text size={12} weight={'regular'} style={style.header}>{this.props.title}</Text>
                         <Text size={5} weight={'regular'} type={'normal'} style={[style.message]}>

@@ -141,13 +141,13 @@ export const SelectInput = (props: Props) => {
     const validationMessage = () => {
         if (props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true) {
             return (
-                <Text weight={'light'} style={SharedStyles.errorMessage}>
+                <Text size={3} weight={'light'} style={SharedStyles.errorMessage}>
                     {props.form.errors[props.field.name]}
                 </Text>
             );
         } else if (props.validationText) {
             return (
-                <Text weight={'light'} style={SharedStyles.errorMessage}>
+                <Text size={3} weight={'light'} style={SharedStyles.errorMessage}>
                     {props.validationText}
                 </Text>
             );

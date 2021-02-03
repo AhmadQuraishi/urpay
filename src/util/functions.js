@@ -14,6 +14,7 @@ import Keychain from 'react-native-keychain';
 import CryptoJS from 'react-native-crypto-js';
 import {sha256} from 'react-native-sha256';
 import {RSA} from 'react-native-rsa-native';
+import PushNotification from 'react-native-push-notification';
 import API from '../api';
 import Constants from './constants';
 import i18n from '../i18next/i18n';
@@ -24,8 +25,13 @@ import Contacts from 'react-native-contacts';
 import {AppStyles} from '../App.style';
 import Icon from '../components/Icons';
 import React from 'react';
+import messaging from '@react-native-firebase/messaging';
 
 class Functions {
+
+    notificationHandler;
+
+
     constructor() {
     }
 
@@ -797,12 +803,8 @@ class Functions {
 
     GetTxnType(type: string): string {
         switch (type) {
-            case 'QR':
-                return 'QR';
-            case 'WALLET_TO_WALLET':
+            case Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
                 return 'Wallet To Wallet';
-            case 'WALLET_TO_MERCHANT':
-                return 'Wallet To Merchant';
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
                 return 'WALLET TO MOBILE';
             case Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
@@ -811,10 +813,18 @@ class Functions {
                 return 'VISA';
             case Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
                 return 'MADA';
+            case Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY:
+                return 'Apple Pay'
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
                 return i18n.t('general.transactionRequestType.PAY_DYNAMIC_QR');
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
                 return i18n.t('general.transactionRequestType.PAY_STATIC_QR');
+            case Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
+                return i18n.t('general.transactionRequestType.SEND_MONEY');
+            case Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
+                return i18n.t('general.transactionRequestType.CONSUMER_MONEY_REQUEST');
+            case Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
+                return i18n.t('general.transactionRequestType.MERCHANT_PAYMENT_REQUEST');
             default:
                 return '---';
         }
@@ -883,18 +893,23 @@ class Functions {
             type: string,
             dateTime: string
         };
+        let title;
+        console.log('XXXXx', txnData.transactionRequestType, txnData.counterpartPartyNameEn);
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
+                title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 showData = {
                     id: txnData.transactionReferenceId,
-                    title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
+                    title: title,
                     subTitle: this.GetTxnType(txnData.transactionRequestType),
                     amount: this.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
-                    icon: {bg: AppStyles.primary_color_2, color: AppStyles.base_color_10},
+                    icon: {bg: this.GetNameBgColor(title), color: AppStyles.base_color_10},
                     logoType: 'text',
                     type: txnData.transactionType,
                     dateTime: txnData.timeFormat,
@@ -902,13 +917,14 @@ class Functions {
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
-                console.log('---->', txnData);
+                title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 showData = {
                     id: txnData.transactionReferenceId,
-                    title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
+                    title: title,
                     subTitle: this.GetTxnType(txnData.transactionRequestType),
                     amount: this.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
+                    icon: {bg: this.GetNameBgColor(title), color: AppStyles.base_color_10},
                     logoType: 'text',
                     type: txnData.transactionType,
                     dateTime: txnData.timeFormat,
@@ -917,6 +933,7 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY:
                 let icon: { icon: string, color: string, bg: string };
                 if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA) {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
@@ -924,6 +941,8 @@ class Functions {
                     icon = {icon: 'Mastercard', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
                 } else if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA) {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
+                } else if(txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY){
+                    icon = {icon: 'ApplePay', bg: AppStyles.base_color_10, color: 'black'};
                 } else {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_1, color: AppStyles.primary_color_2};
                 }
@@ -940,12 +959,14 @@ class Functions {
                 };
                 break;
             default:
+                title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 showData = {
                     id: txnData.transactionReferenceId,
                     title: i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr,
                     subTitle: Util.Functions.GetTxnType(txnData.transactionRequestType),
                     amount: Util.Functions.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
+                    icon: {bg: this.GetNameBgColor(title), color: AppStyles.base_color_10},
                     logoType: 'text',
                     type: txnData.transactionType,
                     dateTime: txnData.timeFormat,
@@ -1029,6 +1050,8 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
@@ -1090,7 +1113,7 @@ class Functions {
                             key1: receiverSenderLabel,
                             value1: txnData.counterpartPartyNameEn,
                             key2: `Amount in ${txnData.amount.currency}`,
-                            value2: isExpense ? '- ' : '' + this.MoneyFormat(txnData.amount.value),
+                            value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
                         },
                     ],
                     bottomContainer: [
@@ -1113,6 +1136,7 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
@@ -1174,19 +1198,21 @@ class Functions {
                 const permissionResult = await Contacts.checkPermission();
                 if (permissionResult === 'undefined') {
                     //request permission and reload the function
-                    await Contacts.requestPermission();
-                    this.CheckContactsPermission();
+                    const result = await Contacts.requestPermission();
+
+                    if (result === 'authorized') {
+                        resolve(true);
+                    } else {
+                        resolve(false);
+                    }
                 } else if (permissionResult === 'authorized') {
                     resolve(true);
                 } else {
-                    if (askForPermission === true) {
-                        this.Alert(i18n.t('general.contactPermission'), i18n.t('general.messages.11'), '33', i18n.t('general.settings'), i18n.t('general.cancel'), async (id, isSuccess) => {
-                            if (isSuccess === true) {
-                                await Linking.openSettings();
-                            }
-                        });
-
-                    }
+                    this.Alert(i18n.t('general.contactPermission'), i18n.t('general.messages.11'), '33', i18n.t('general.settings'), i18n.t('general.cancel'), async (id, isSuccess) => {
+                        if (isSuccess === true) {
+                            await Linking.openSettings();
+                        }
+                    });
                     resolve(false);
                 }
             } else {
@@ -1266,6 +1292,62 @@ class Functions {
         const iban = require('./ibanValidation');
         return iban.isValid(ibanValue);
     };
+
+    /**
+     * second paramter will return if first time or not
+     * @param askForPermission
+     * @returns {Promise<unknown>}
+     * @constructor
+     */
+    async CheckNotificationPermission(askForPermission: boolean = false): Promise<{ enabled: boolean, isFirstTime: boolean }> {
+        return new Promise(async (resolve) => {
+            PushNotification.checkPermissions(async (permList) => {
+                const isFirstTime = permList.authorizationStatus === 0;
+                if (askForPermission === true) {
+                    const authStatus = await messaging().requestPermission();
+                    const enabled =
+                        authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+                        authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+
+                    if (enabled) {
+                        resolve({enabled: true, isFirstTime: isFirstTime});
+                    } else {
+                        resolve({enabled: false, isFirstTime: isFirstTime});
+                    }
+                } else {
+                    PushNotification.checkPermissions((permList) => {
+                        if (permList && permList.alert === true) {
+                            const isFirstTime = permList.authorizationStatus === 0;
+                            resolve({enabled: true, isFirstTime: isFirstTime});
+                        } else {
+                            resolve({enabled: false, isFirstTime: isFirstTime});
+                        }
+                    });
+                }
+            });
+
+        });
+    };
+
+    async ReadNotificationMessages() {
+        const unsubscribe = messaging().onMessage(async remoteMessage => {
+            try {
+                PushNotification.localNotification({
+                    id: '33',
+                    title: 'Notification',
+                    message: remoteMessage.notification.body,
+                });
+            } catch (e) {
+                console.log(e);
+            }
+            // Util.Functions.Alert('Notification', JSON.stringify(remoteMessage), '3', 'Done', 'Failed', (x, isSuccess) => {
+            //     return true;
+            // });
+        });
+
+        this.notificationHandler = unsubscribe;
+        return unsubscribe;
+    }
 
 }
 

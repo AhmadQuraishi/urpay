@@ -167,7 +167,7 @@ export class OTPInputField extends Component<Props, States> {
                                    style={style.inputField}
                                    blurOnSubmit={false}
                                    autoFocus={true}
-                                   keyboardType={'numeric'}
+                                   keyboardType={'number-pad'}
                         />
                     </Animated.View>
                 </TouchableWithoutFeedback>

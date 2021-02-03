@@ -9,7 +9,7 @@
 import 'react-native-gesture-handler';
 import React from 'react';
 import axios from 'axios';
-import {Provider,connect} from 'react-redux';
+import {Provider, connect} from 'react-redux';
 import {createStore} from 'redux';
 import AsyncStorage from '@react-native-community/async-storage';
 import {getDeviceName} from 'react-native-device-info';
@@ -20,12 +20,11 @@ import {initializeLang} from './src/i18next/i18n';
 import {ActivityIndicator} from './src/components/ActivityIndicator';
 import {OnStart} from './src/OnStart';
 import {Util} from './src/util';
-import {I18nManager,PanResponder,View} from 'react-native';
+import {I18nManager, PanResponder, View} from 'react-native';
 import {ComingSoon} from './src/components/ComingSoon';
 import {LOGIN_STATUS, SetLoginStatus} from './src/redux/redux.actions/setLoginStatus';
 import {ClearReducer} from './src/redux/redux.actions/clearRedcuers';
 import API from './src/api';
-
 
 
 export const RootReducer = createStore(Reducers);
@@ -41,7 +40,7 @@ class App extends React.Component<{}, StatesTypes> {
         this.state = {
             isLoggedIn: null,
             loadedLang: false,
-            inactive:false
+            inactive: false,
 
         };
 
@@ -77,35 +76,30 @@ class App extends React.Component<{}, StatesTypes> {
 
 
     }
+
     _panResponder = {};
     timer = 0;
 
     async componentDidMount(): * {
-
-
-
-
         const deviceName = await getDeviceName();
         //set device name globally to be accessed anywhere in the application.
         global.deviceName = deviceName;
 
-        AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG)
-            .then(lang => {
-                console.log(lang);
-                initializeLang(lang || 'en', () => {
-                    this.setState({loadedLang: true});
+        let lang = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG);
 
-                });
-                if (I18nManager.isRTL && (lang == 'en' || lang == null)) {
-                    console.log('it is working');
-                    Util.Functions.ChangeLanguage('EN', false);
-                }
+        if ([Util.Constants.LANGUAGES.EN, Util.Constants.LANGUAGES.AR].indexOf(lang) === -1) {
+            await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, Util.Constants.LANGUAGES.EN);
+            lang = Util.Constants.LANGUAGES.EN;
+        }
+        initializeLang(lang || 'en', () => {
+            Util.initializeLang();
+            this.setState({loadedLang: true});
 
-            });
-
-
+        });
+        if (I18nManager.isRTL && lang === Util.Constants.LANGUAGES.EN) {
+            Util.Functions.ChangeLanguage(Util.Constants.LANGUAGES.EN, false);
+        }
     }
-
 
     render() {
         if (this.state.loadedLang === false) {

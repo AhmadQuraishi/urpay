@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Modal, ScrollView, TouchableOpacity, View} from 'react-native';
+import {Linking, Modal, ScrollView, TouchableOpacity, View} from 'react-native';
 import {launchImageLibrary} from 'react-native-image-picker';
 import AsyncStorage from '@react-native-community/async-storage';
 import Axios from 'axios';
@@ -22,6 +22,7 @@ import CustomToast from '../../components/customToast';
 import {Profile_ChangeBiometricStatus_Passcode} from '../profile.changeBiometricStatus.passcode';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 import {GradientContainer} from '../../components/GradientContainer';
+import SetUserDetails from '../../redux/redux.actions/setUserDetails';
 
 const Profile = (props) => {
     const {navigation} = props;
@@ -31,7 +32,7 @@ const Profile = (props) => {
     const [showQR, setShowQR] = React.useState(false);
     const [loading, setLoader] = React.useState(false);
     const [settings, setSettings] = React.useState({
-        allowNotifications: reduxState.UserDetails.allowPromotions,
+        allowNotifications: reduxState.UserDetails.isNotificationsAllowed,
         allowShowName: reduxState.UserDetails.showName,
         showProfilePic: reduxState.UserDetails.showProfilePic,
         profilePic: reduxState.UserDetails.profilePic,
@@ -62,6 +63,11 @@ const Profile = (props) => {
             icon: 'Preferences',
             action: () => dispatch(SetComingSoon(true)),
         },
+        {
+            label: t('profile.yourLimits'),
+            icon: 'Preferences',
+            action: () => {navigateToTierLimits()},
+        },
     ];
 
     const configPrivacy = [
@@ -70,7 +76,8 @@ const Profile = (props) => {
             icon: 'Notification2',
             isToggle: true,
             action: (value) => setSettingsItem('allowNotifications', value),
-            value: settings.allowNotifications,
+            //read the value from redux state
+            value: reduxState.UserDetails.isNotificationsAllowed,
         },
         {
             label: t('profile.showName'),
@@ -120,7 +127,9 @@ const Profile = (props) => {
         const oldValues = {...settings};
         switch (type) {
             case 'allowNotifications':
-                newSettings.allowNotifications = value;
+                //open settings and stop the function, we dont' have to do any call
+                Linking.openSettings();
+                return;
                 break;
             case 'allowShowName':
                 newSettings.allowShowName = value;
@@ -144,7 +153,7 @@ const Profile = (props) => {
                 showName: newSettings.allowShowName,
                 preferredLanguage: i18n.language.toUpperCase(),
                 profilePicture: newSettings.profilePic,
-                allowPushNotifications: newSettings.allowNotifications,
+                allowPushNotifications: true,
                 allowQRPaymentBeforeLogin: newSettings.allowQRPaymentBeforeLogin,
             });
             if (response.withError === true) {
@@ -225,6 +234,10 @@ const Profile = (props) => {
         } else {
             return null;
         }
+    };
+
+    const navigateToTierLimits = () => {
+        props.navigation.push('ProfileLimits');
     };
 
     return (

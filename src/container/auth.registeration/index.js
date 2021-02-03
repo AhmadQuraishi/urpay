@@ -19,7 +19,6 @@ import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessA
 import {useTranslation} from 'react-i18next';
 
 
-
 type Props = {
     navigation: any,
     route: any,
@@ -27,6 +26,7 @@ type Props = {
 export const Registration = (props: Props) => {
     const dispatch = useDispatch();
     const {t} = useTranslation();
+    const idRef = React.useRef();
 
     const goBack = React.useCallback(() => {
         props.navigation.navigate('Tour');
@@ -108,7 +108,7 @@ export const Registration = (props: Props) => {
 
     return (
         <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
-            <AppHeader headerText={'Get Started'} bgColor={'color_1'}/>
+            <AppHeader headerText={t('general.getStarted')} bgColor={'color_1'}/>
             <>
                 <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}
                       validateSchema={Util.FormValidations.registration}>
@@ -117,8 +117,8 @@ export const Registration = (props: Props) => {
                             <FormBody>
                                 <Field name={'mobile'} component={InputField} keyboardType={'phone-pad'}
                                        label={i18n.t('authentication.mobile')} placeholder={'05XXXXXX'}
-                                       style={{marginBottom: 20}}/>
-                                <Field name={'id'} component={InputField} keyboardType={'numeric'}
+                                       style={{marginBottom: 20}} nextAutoSelectedRef={idRef} blurOnSubmit={false}/>
+                                <Field forwardRef={idRef} name={'id'} component={InputField} keyboardType={'numeric'}
                                        label={i18n.t('authentication.id')} placeholder={i18n.t('general.messages.1')}
                                        style={{marginBottom: 20}}/>
                                 <Button label={i18n.t('authentication.next')} action={handleSubmit}

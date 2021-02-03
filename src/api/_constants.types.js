@@ -54,4 +54,7 @@ export interface APIConstantsInterface {
     BENEFICIARIES_TYPE: {
         LOCAL: string,
     }
+    HELP_CENTER_CHANNELS:{
+        CONSUMER:string,
+    }
 }

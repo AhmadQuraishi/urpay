@@ -17,7 +17,7 @@ import {ManageRequest} from './manageRequest';
 
 type Props = {};
 export const Requests_RequestList = (props: Props) => {
-    const {t} = useTranslation();
+    const {t, i18n} = useTranslation();
     const dispatch = useDispatch();
     const [data, setData] = React.useState(null);
     const [selectedTabIndex, setSelectedTabIndex] = React.useState(0);
@@ -131,7 +131,7 @@ export const Requests_RequestList = (props: Props) => {
     };
 
     const manageRequest = (id: string, type: string) => {
-        setActionType({type: type, id: '343'});
+        setActionType({type: type, id: id});
     };
 
     const onUpdateClosed = React.useCallback(async (withRefresh) => {
@@ -148,6 +148,15 @@ export const Requests_RequestList = (props: Props) => {
         const actionsList = [];
         const isIncomingTabSelected = selectedTabIndex === 0;
         const itemStatus = item.status;
+        const isAR = i18n.language === Util.Constants.LANGUAGES.AR;
+        let title;
+
+        if (isIncomingTabSelected === true) {
+            title = isAR === true ? item.requesterNameAr : item.requesterNameEn;
+        } else {
+            title = isAR === true ? item.receiverNameAr : item.receiverNameEn;
+        }
+
         if (isIncomingTabSelected === true && itemStatus === API.CONSTANTS.REQUEST_MONEY_LIST_STATUSES.REQUESTED) {
             actionsList.push(
                 {label: t('requests.approve'), action: manageRequest.bind(this, item.id, 'approve'), type: 'primary'},
@@ -155,14 +164,18 @@ export const Requests_RequestList = (props: Props) => {
             );
         } else if (isIncomingTabSelected === false && itemStatus === API.CONSTANTS.REQUEST_MONEY_LIST_STATUSES.REQUESTED) {
             actionsList.push(
-                {label: t('requests.cancelButt'), action: manageRequest.bind(this, item.id, 'cancel'), type: 'tertiary'},
+                {
+                    label: t('requests.cancelButt'),
+                    action: manageRequest.bind(this, item.id, 'cancel'),
+                    type: 'tertiary',
+                },
             );
         }
 
         return (
             <ListView_FlatListItemTransactional iconType={'text'} leftIcon={''}
                                                 firstRow={{
-                                                    leftValue: item.receiverNameEn,
+                                                    leftValue: title,
                                                     rightValue: {
                                                         val: Util.Functions.MoneyFormat(item.amount.value),
                                                         currency: item.amount.currency,

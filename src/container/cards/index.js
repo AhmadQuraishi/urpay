@@ -12,7 +12,7 @@ type Props = {};
 export const Cards = (props: Props) => {
     const {t} = useTranslation();
     const {height, width} = Dimensions.get('window');
-
+    const [disabled,setDisabled]=React.useState(false)
     const [animationListTransform, setAnimationListTransform] = React.useState([])
     const [animationListOpacity, setAnimationListOpacity] = React.useState([])
     const [parallelTransformAnimationList, setParallelTransformAnimationList] = React.useState([])
@@ -21,13 +21,13 @@ export const Cards = (props: Props) => {
     const _opacityAnimationValue3 = React.useRef(new Animated.Value(0)).current;
     const _moveAnimationValue3 = React.useRef(new Animated.ValueXY({x: 0, y: 0})).current;
     const _backgroundAnimationValueHeader = React.useRef(new Animated.Value(1)).current;
-
+    const scrollRef = React.useRef();
     const cardsList = React.useRef([
-        {type: 'VISA', cardNum: "5100 9252 1243 8804", userName: "Modhi Muhammad"},
-        {type: 'MADA', cardNum: "5100 9252 1243 8804", userName: "Faisal Muhammad"},
-        {type: 'MASTER', cardNum: "5100 9252 1243 8804", userName: "FAHAD Muhammad"},
-        {type: 'MASTER', cardNum: "5100 9252 1243 8804", userName: "Khaled Muhammad"},
-        {type: 'MASTER', cardNum: "5100 9252 1243 8804", userName: "Khaled Muhammad"}]
+        {type: 'VISA', cardNum: "5100 9252 1243 1111", userName: "Modhi Muhammad"},
+        {type: 'MADA', cardNum: "5100 9252 1243 2222", userName: "Faisal Muhammad"},
+        {type: 'MASTER', cardNum: "5100 9252 1243 3333", userName: "FAHAD Muhammad"},
+        {type: 'MASTER', cardNum: "5100 9252 1243 4444", userName: "Khaled Muhammad"},
+        {type: 'MASTER', cardNum: "5100 9252 1243 5555", userName: "Khaled Muhammad"}]
     ).current
 
 
@@ -38,7 +38,7 @@ export const Cards = (props: Props) => {
         const transformArray2 = [];
         const opacityArray2 = [];
         const xSize = 0;
-        let ySize = 100;
+        let ySize = 0;
 
 
         const parallelOpacityAnimationList = [];
@@ -48,17 +48,23 @@ export const Cards = (props: Props) => {
             // setAnimationListOpacity(...animationListOpacity,
             //     animationListOpacity[x] = new Animated.Value(0))
             transformArray.push( new Animated.ValueXY({x:0, y: 0}))
+            opacityArray.push( new Animated.Value(0))
 
             //opacityArray[x] = new Animated.Value(0)
         }
         for (let x = 0; x < cardsList.length; x++) {
             transformArray2.push(
-                Animated.timing(transformArray[x], {
+                Animated.spring(transformArray[x], {
                     toValue: {x: xSize, y: ySize},
-                    duration: 1500,
-                    useNativeDriver: false
-                })
-            )
+                    // duration: 1500,
+                    useNativeDriver: true
+                }))
+            opacityArray2.push(
+                Animated.spring(opacityArray[x], {
+                    toValue: 1,
+                    // duration: 1000,
+                    useNativeDriver: true
+                }))
             // transformArray[x] = Animated.timing(transformArray[x], {
             //     toValue: {x: xSize, y: ySize},
             //     duration: 1000,
@@ -78,13 +84,13 @@ export const Cards = (props: Props) => {
             ySize = ySize + 175
         }
         setAnimationListTransform(transformArray)
-        // setAnimationListOpacity(opacityArray)
+        setAnimationListOpacity(opacityArray)
 
         // Animated.parallel(animationListOpacity).start()
         // Animated.parallel(animationListTransform).start()
         // Animated.parallel(animationListOpacity).start()
       Animated.parallel(transformArray2).start()
-       // Animated.parallel(animationListOpacity).start()
+       Animated.parallel(opacityArray2).start()
     }, []);
 
 
@@ -101,17 +107,30 @@ export const Cards = (props: Props) => {
 
     const moveCard = (index) => {
         const transformArray = [];
+        const opacityArray = [];
         console.log(index)
         for (let x = 0; x < cardsList.length; x++) {
 
-            Animated.timing(animationListTransform[index], {
+            transformArray.push(Animated.spring(animationListTransform[index], {
                 toValue: {x: 0, y: 0},
-                duration: 1500,
-                useNativeDriver: false
-            })
-
+                // duration: 1500,
+                useNativeDriver: true
+            }))
+            if( x !== index)
+                opacityArray.push(Animated.spring(animationListOpacity[x], {
+                toValue: 0,
+                // duration: 1000,
+                useNativeDriver: true
+            }))
+            Animated.parallel(transformArray).start()
+            Animated.parallel(opacityArray).start()
 
         }
+        scrollRef.current?.scrollTo({
+            y: 0,
+            animated: true,
+        });
+        setDisabled(true)
     }
 
 
@@ -127,20 +146,23 @@ export const Cards = (props: Props) => {
             />
             {/*</Animated.View>*/}
             <View style={style.cardContainer}>
-                <ScrollView contentContainerStyle={{height:230 *cardsList.length }}>
+                <ScrollView contentContainerStyle={{height:230 *cardsList.length }} showsVerticalScrollIndicator={false}
+                            ref={scrollRef}>
                 {
 
                     animationListTransform.map((card, index) => {
                         console.log(card)
                         const cardInfo = cardsList[index];
                         return (
-                            <TouchableOpacity onPress={() => moveCard(index)} >
+                            <TouchableOpacity onPress={() => moveCard(index)}  disabled={disabled}>
                                 <Animated.View style={{
-                                    // opacity: animationListOpacity[index],
+                                    opacity: animationListOpacity[index],
                                 transform: card.getTranslateTransform()
                                 }} key={index}>
-                                    <Cards_CreditCard type={cardInfo.type} cardNum={cardInfo.cardNum} userName={cardInfo.userName}
+
+                                    <Cards_CreditCard   type={cardInfo.type} cardNum={cardInfo.cardNum} userName={cardInfo.userName}
                                                       style={style.cards} key={index}/>
+
                                 </Animated.View>
                             </TouchableOpacity>
                         )

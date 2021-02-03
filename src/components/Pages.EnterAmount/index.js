@@ -25,6 +25,10 @@ import {AppStyles} from '../../App.style';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useSelector} from 'react-redux';
 import {LOGIN_STATUS} from '../../redux/redux.actions/setLoginStatus';
+import InputField from '../inputFields/TextInputField';
+import {Form} from '../Form';
+import FormBody from '../FormBody';
+import {SelectInput} from '../inputFields/SelectInput';
 
 type Props = {
     headerTitle: string,
@@ -36,12 +40,11 @@ type Props = {
     closeAction: ()=>void,
     decimalFormatted: boolean,
     showIncludeFeesToggle: boolean,
-    showPurposeOfTransfer: boolean,
     /*this will be used in case we need to show a message.
     ex:when we try to send a money for non URPay mobile
     * */
     message: string,
-    action: (enteredAmt: string, formatedAmt: string, includeFees?: boolean | null) => void,
+    action: (enteredAmt: string, formatedAmt: string, includeFees?: boolean | null, enteredFields: { purposeOfTransfer?: string, note?: string }) => void,
     disableButton: boolean,
 };
 
@@ -195,12 +198,14 @@ const Pages_EnterAmt = (props: Props) => {
         console.log('Type: ', type, value);
     };
 
-    const onSubmit = React.useCallback(() => {
+    const onSubmit = React.useCallback((values) => {
         if (amount <= 0) {
             return;
         }
+        let fieldsToSend = {};
+
         textRef.current.blur();
-        props.action(amountToSend.current, amount, includeFeesFlag);
+        props.action(amountToSend.current, amount);
     }, [textRef, amount]);
 
 
@@ -239,71 +244,74 @@ const Pages_EnterAmt = (props: Props) => {
                 <ProgressBar startColor={'red'} endColor={'blue'} percentage={`${calculateLimitProgress().percentage}%`}
                              style={{borderRadius: 0}}/>
             }
-            <ScrollView contentContainerStyle={style.infoContainer} keyboardShouldPersistTaps='handled'>
+            <Form onSubmit={onSubmit} initialValues={{}}>
                 {
-                    props.showAccountInfo &&
-                    <View>
-                        <View style={style.row}>
-                            <Text size={4}>
-                                {t('topUp.remaining')}: {Util.Functions.MoneyFormat(txnMaxLimit - consumedLimit)}
-                            </Text>
-                            <Text size={4}>
-                                {t('topUp.max')}: {Util.Functions.MoneyFormat(txnMaxLimit)}
-                            </Text>
-                        </View>
-                        <View style={style.row}>
+                    ({handleSubmit, isSubmitting}) => (
+                        <FormBody handleKeyboard={true}>
+                            <View style={{flex: 1}}>
+                                {
+                                    props.showAccountInfo &&
+                                    <View>
+                                        <View style={style.row}>
+                                            <Text size={4}>
+                                                {t('topUp.remaining')}: {Util.Functions.MoneyFormat(txnMaxLimit - consumedLimit)}
+                                            </Text>
+                                            <Text size={4}>
+                                                {t('topUp.max')}: {Util.Functions.MoneyFormat(txnMaxLimit)}
+                                            </Text>
+                                        </View>
+                                        <View style={style.row}>
 
-                            <Text size={4} style={{}}>
-                                {t('topUp.currentBalance')}
-                            </Text>
+                                            <Text size={4} style={{}}>
+                                                {t('topUp.currentBalance')}
+                                            </Text>
 
-                            <Amount
-                                amount={Util.Functions.MoneyFormat(parseFloat(reduxState.UserDetails.availableBalance))}
-                                amountStyle={{fontSize: Util.Functions.FontSize(4)}}
-                                currencyStyle={{fontSize: Util.Functions.FontSize(0)}} currency={'SAR'}/>
-                        </View>
-                        {
-                            props.showIncludeFeesToggle === true &&
-                            <View style={style.row}>
+                                            <Amount
+                                                amount={Util.Functions.MoneyFormat(parseFloat(reduxState.UserDetails.availableBalance))}
+                                                amountStyle={{fontSize: Util.Functions.FontSize(4)}}
+                                                currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
+                                                currency={'SAR'}/>
+                                        </View>
+                                        {
+                                            props.showIncludeFeesToggle === true &&
+                                            <View style={style.row}>
 
-                                <Text size={4} style={{}}>
-                                    {t('topUp.includeFees')}
-                                </Text>
-                                <Switcher value={includeFeesFlag} upperFunction={onFeesChange}/>
+                                                <Text size={4} style={{}}>
+                                                    {t('topUp.includeFees')}
+                                                </Text>
+                                                <Switcher value={includeFeesFlag} upperFunction={onFeesChange}/>
+                                            </View>
+                                        }
+                                    </View>
+                                }
+                                {
+                                    props.message ?
+                                        <View style={{
+                                            borderRadius: 5,
+                                            backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
+                                            paddingVertical: 10,
+                                            paddingHorizontal: 5,
+                                        }}>
+                                            <Text size={4} weight={'regular'}
+                                                  style={{
+                                                      textAlign: 'center',
+                                                  }}>{props.message}</Text>
+                                        </View>
+                                        : null
+                                }
+                                {
+                                    props.showPurposeOfTransfer === true &&
+                                    <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
+                                           component={SelectInput}
+                                           options={[{label: 'Testing', value: '0'}]}/>
+                                }
+                                <Button style={style.butt} label={t('general.submit')} action={handleSubmit}
+                                        disabled={isSubmitting || props.disableButton}/>
                             </View>
-                        }
-                    </View>
+                        </FormBody>
+                    )
                 }
-                {
-                    props.message ?
-                        <View style={{
-                            borderRadius: 5,
-                            backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
-                            paddingVertical: 10,
-                            paddingHorizontal: 5,
-                        }}>
-                            <Text size={4} weight={'regular'}
-                                  style={{
-                                      textAlign: 'center',
-                                  }}>{props.message}</Text>
-                        </View>
-                        : null
-                }
-                {/*{*/}
-                {/*    <SelectInput onCancel={() => {*/}
-                {/*    }} label={'Purpose Of Transfer'} onValueChange={onPurposeChange.bind(this, 'One')}*/}
-                {/*                 options={[*/}
-                {/*                     {label: 'AB', value: 'ab'}, {label: 'DD', value: 'cc'},*/}
-                {/*                 ]}/>*/}
-                {/*}*/}
-                <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : null} style={{flex: 1}}>
-                    <View>
-                        <Button style={style.butt} label={t('general.submit')}
-                                action={onSubmit} disabled={props.disableButton}/>
-                    </View>
-                </KeyboardAvoidingView>
-            </ScrollView>
-
+            </Form>
         </View>
     );
 };

@@ -35,7 +35,7 @@ export const Dashboard_QuickTransfers = (props: Props) => {
     };
 
     const seeAllAction = () => {
-        dispatch(SetComingSoon(true));
+        navigation.push(PrivateRoutes.DASHBOARD.SEND_MONEY)
     };
     return (
         <View style={{marginBottom: 10}}>

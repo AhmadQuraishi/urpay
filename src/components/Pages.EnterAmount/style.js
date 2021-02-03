@@ -26,7 +26,7 @@ export const style = StyleSheet.create({
         borderBottomColor: AppStyles.base_color_8
     },
     infoContainer: {
-        flex: 1,
+        // flex: 1,
         padding: AppStyles.page_padding,
         backgroundColor: AppStyles.base_color_10
     },
@@ -34,7 +34,6 @@ export const style = StyleSheet.create({
     moneyContainer: {
         paddingTop: 30,
         height: 150,
-
     },
 
     butt:{

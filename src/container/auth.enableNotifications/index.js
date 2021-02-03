@@ -27,8 +27,8 @@ export const Auth_EnableNotifications = (props: Props) => {
 
     React.useEffect(() => {
         Util.Functions.CheckNotificationPermission(false)
-            .then((isAllowed) => {
-                if (isAllowed) {
+            .then(({enabled,isFistTime}) => {
+                if (enabled) {
                     contentDate.current = {
                         title: t('general.notifications'),
                         description: t('general.messages.19'),
@@ -63,8 +63,8 @@ export const Auth_EnableNotifications = (props: Props) => {
             dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
         } else {
             //we have to ask the user to allow  the notification
-            const isAllowed = await Util.Functions.CheckNotificationPermission(true);
-            if (isAllowed) {
+            const {enabled, isFirstTime} = await Util.Functions.CheckNotificationPermission(true);
+            if (enabled) {
                 dispatch(SetUserDetails({isNotificationAlertShowing: false, isNotificationAllowed: true}));
                 Util.Functions.ReadNotificationMessages();
             } else {

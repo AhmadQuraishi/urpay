@@ -65,22 +65,7 @@ export const Cards = (props: Props) => {
                     // duration: 1000,
                     useNativeDriver: true
                 }))
-            // transformArray[x] = Animated.timing(transformArray[x], {
-            //     toValue: {x: xSize, y: ySize},
-            //     duration: 1000,
-            //     ustransformArrayeNativeDriver: false
-            // })
-            // opacityArray[x] = Animated.timing(opacityArray[x], {
-            //     toValue: 1,
-            //     duration: 1000,
-            //     useNativeDriver: false
-            // })
-
-            // opacityArray.push(Animated.timing(opacityArray[x], {
-            //     toValue: 1,
-            //     duration: 1000,
-            //     useNativeDriver: false
-            // }))
+         
             ySize = ySize + 175
         }
         setAnimationListTransform(transformArray)

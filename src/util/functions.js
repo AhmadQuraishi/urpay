@@ -813,6 +813,8 @@ class Functions {
                 return 'VISA';
             case Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
                 return 'MADA';
+            case Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY:
+                return 'Apple Pay'
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
                 return i18n.t('general.transactionRequestType.PAY_DYNAMIC_QR');
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
@@ -931,6 +933,7 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY:
                 let icon: { icon: string, color: string, bg: string };
                 if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA) {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
@@ -938,6 +941,8 @@ class Functions {
                     icon = {icon: 'Mastercard', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
                 } else if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA) {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
+                } else if(txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY){
+                    icon = {icon: 'ApplePay', bg: AppStyles.base_color_10, color: 'black'};
                 } else {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_1, color: AppStyles.primary_color_2};
                 }
@@ -1131,6 +1136,7 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
@@ -1291,7 +1297,6 @@ class Functions {
     async CheckNotificationPermission(askForPermission: boolean = false): Promise<{ enabled: boolean, isFirstTime: boolean }> {
         return new Promise(async (resolve) => {
             PushNotification.checkPermissions(async (permList) => {
-                console.log('----', permList);
                 const isFirstTime = permList.authorizationStatus === 0;
                 if (askForPermission === true) {
                     const authStatus = await messaging().requestPermission();

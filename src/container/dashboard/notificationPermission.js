@@ -10,17 +10,27 @@ import {Util} from '../../util';
 import {useDispatch} from 'react-redux';
 import SetUserDetails from '../../redux/redux.actions/setUserDetails';
 import {useTranslation} from 'react-i18next';
+import PushNotification from 'react-native-push-notification';
 
-type Props = {
-};
+type Props = {};
 export const Dashboard_NotificationPermission = (props: Props) => {
     const dispatch = useDispatch();
     const {t} = useTranslation();
     const animationRef = React.useRef(new Animated.Value(1)).current;
     const {width} = React.useRef(Util.Functions.GetDeviceDimensions()).current;
 
-    const enable = () => {
-        Linking.openSettings();
+    const enable = async () => {
+        if (Util.Functions.IsIOS()) {
+            const {enabled, isFirstTime} = await Util.Functions.CheckNotificationPermission(false);
+            if (isFirstTime) {
+                await Util.Functions.CheckNotificationPermission(true);
+            } else {
+                Linking.openSettings();
+            }
+        } else {
+            Linking.openSettings();
+        }
+
     };
     const dismiss = () => {
         Animated.timing(animationRef, {
@@ -34,9 +44,9 @@ export const Dashboard_NotificationPermission = (props: Props) => {
     };
     return (
         <Animated.View style={[style.notificationAlert, {
-            opacity:animationRef.interpolate({
-               inputRange:[0,1],
-               outputRange:[0,1]
+            opacity: animationRef.interpolate({
+                inputRange: [0, 1],
+                outputRange: [0, 1],
             }),
             transform: [{
                 translateX: animationRef.interpolate({

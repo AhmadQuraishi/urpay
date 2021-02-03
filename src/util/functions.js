@@ -1282,28 +1282,40 @@ class Functions {
         return 'hsl(' + h + ', ' + 50 + '%, ' + 40 + '%)';
     };
 
-    async CheckNotificationPermission(askForPermission: boolean = false): Promise<boolean> {
+    /**
+     * second paramter will return if first time or not
+     * @param askForPermission
+     * @returns {Promise<unknown>}
+     * @constructor
+     */
+    async CheckNotificationPermission(askForPermission: boolean = false): Promise<{ enabled: boolean, isFirstTime: boolean }> {
         return new Promise(async (resolve) => {
-            if (askForPermission === true) {
-                const authStatus = await messaging().requestPermission();
-                const enabled =
-                    authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
-                    authStatus === messaging.AuthorizationStatus.PROVISIONAL;
+            PushNotification.checkPermissions(async (permList) => {
+                console.log('----', permList);
+                const isFirstTime = permList.authorizationStatus === 0;
+                if (askForPermission === true) {
+                    const authStatus = await messaging().requestPermission();
+                    const enabled =
+                        authStatus === messaging.AuthorizationStatus.AUTHORIZED ||
+                        authStatus === messaging.AuthorizationStatus.PROVISIONAL;
 
-                if (enabled) {
-                    resolve(true);
-                } else {
-                    resolve(false);
-                }
-            } else {
-                PushNotification.checkPermissions((permList) => {
-                    if (permList && permList.alert === true) {
-                        resolve(true);
+                    if (enabled) {
+                        resolve({enabled: true, isFirstTime: isFirstTime});
                     } else {
-                        resolve(false);
+                        resolve({enabled: false, isFirstTime: isFirstTime});
                     }
-                });
-            }
+                } else {
+                    PushNotification.checkPermissions((permList) => {
+                        if (permList && permList.alert === true) {
+                            const isFirstTime = permList.authorizationStatus === 0;
+                            resolve({enabled: true, isFirstTime: isFirstTime});
+                        } else {
+                            resolve({enabled: false, isFirstTime: isFirstTime});
+                        }
+                    });
+                }
+            });
+
         });
     };
 

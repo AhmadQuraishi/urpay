@@ -95,7 +95,12 @@ export interface FunctionsInterface {
 
     GetNameBgColor(name: string): string,
 
-    CheckNotificationPermission(askForPermission: boolean): Promise<boolean>,
+    /**
+     * second aprameter will tell if first time or not
+     * @param askForPermission
+     * @constructor
+     */
+    CheckNotificationPermission(askForPermission: boolean): Promise<{ enabled: boolean, isFirstTime: boolean }>,
 
     //function will return the unsubscribe function
     ReadNotificationMessages(): Promise<*>,

@@ -65,8 +65,8 @@ const MainRoutes = (props) => {
             }
 
             //Check if notification is enabled to set the state
-            const isNotificationAllowed = await Util.Functions.CheckNotificationPermission(false);
-            if (isNotificationAllowed === true) {
+            const {enabled, isFirstTime} = await Util.Functions.CheckNotificationPermission(false);
+            if (enabled === true) {
                 dispatch(SetUserDetails({isNotificationAlertShowing: false, isNotificationsAllowed: true}));
             } else {
                 dispatch(SetUserDetails({isNotificationsAllowed: false}));

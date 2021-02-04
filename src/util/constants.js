@@ -164,6 +164,8 @@ VwIDAQAB
         WALLET_ID: 'walletId',
         SHOW_TOUR: 'show-tour',
         LAST_ACTION_TIME: 'last-action-time',
+        POI:"poiNumber",
+        MOBILE:"mobile"
     };
 
     APPLE_PAY_METHOD_DATA = [{

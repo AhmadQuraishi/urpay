@@ -280,6 +280,7 @@ class Authentication extends AuthenticationMapping {
         let requestData = this.passwordResetAuthorizationReq(req);
         const msgRqHdr: APIHeaderType = {};
         try {
+            delete requestData.validationFields
             requestData={...requestData,deviceStatus: "TRUSTED", otpTokenStatus: "SUCCESS",sessionStatus: "INACTIVE",}
             console.log("here is requestData",requestData);
             const response = await this.CallAPI('post', {
@@ -294,7 +295,6 @@ class Authentication extends AuthenticationMapping {
     async passwordResetRulesInquiry(req:PasswordResetRulesInquiryReqType):any{
         const FUNCTION_URL = `v1/consumers/password/reset/rules`;
         let requestData = this.passwordResetRulesInquiryReq(req);
-        requestData ={...requestData,sessionStatus:"INACTIVE",deviceStatus:"UNTRUSTED"}
         console.log("your params",requestData);
         const msgRqHdr: APIHeaderType = {};
         try {

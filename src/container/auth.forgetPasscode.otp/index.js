@@ -29,8 +29,7 @@ export const ForgotPasscode_OTP = (props: Props) => {
             try {
                 setSubmitting(true);
                 //call OTP API
-                console.log("here is the ref",reduxState.LoginProcessStatues.otpRef);
-                console.log("OTP Purpose",Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE);
+
                 const response = await API.API_Calls.Authentication.validateOTP({
                     purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE,
                     mobileNumber: reduxState.LoginProcessStatues.mobile,
@@ -43,7 +42,7 @@ export const ForgotPasscode_OTP = (props: Props) => {
                 //set OTP in reducer
                 API.setHeaderData({otpToken: response.body.otpToken});
                 dispatch(SetLoginProcessDataAction({otp: OTP}))
-                if(reduxState.LoginProcessStatues.requiredFields.length){
+                if(reduxState.LoginProcessStatues.requiredFields?.length){
                     return  props.navigation.navigate('ExpiryIDVerification');
                 }
                 props.navigation.navigate("ForgotPasscode_Passcode")

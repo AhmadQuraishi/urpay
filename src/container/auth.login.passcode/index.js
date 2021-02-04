@@ -92,6 +92,9 @@ export const Login_Passcode = (props: Props) => {
             }
 
             else{
+                if(rulesInquiry.isOTPRequired){
+                    return onOTPForgetPassword()
+                }
                 console.log("uth",reduxState.LoginProcessStatues.poiNumber);
                 const authorizedState  = await API.API_Calls.Authentication.passwordResetAuthorization({
                     mobileNumber : reduxState.LoginProcessStatues.mobile,
@@ -102,10 +105,8 @@ export const Login_Passcode = (props: Props) => {
                     dispatch(SetToast(API.getErrorMessage(authorizedState.errorCode), 'danger'));
                     return;
                 }
-                if(rulesInquiry.isOTPRequired){
-                    return onOTPForgetPassword(null)
-                }
-                props.navigation.navigate("ForgotPasscode_Passcode")
+
+              return   props.navigation.navigate("ForgotPasscode_Passcode")
 
             }
 

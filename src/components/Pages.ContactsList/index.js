@@ -65,18 +65,6 @@ class Pages_ContactsList extends React.Component<Props, State> {
         //hide tabs
         this.props.SetIsTabsShowing(false);
 
-        const isAuthorized = await Util.Functions.CheckContactsPermission(false);
-        if (isAuthorized === false) {
-            setTimeout(async () => {
-                const isAuthorized = await Util.Functions.CheckContactsPermission(true);
-                if (isAuthorized === true) {
-                    await Util.SharedProcess.GetContactsList();
-                }
-            }, 1000);
-        } else {
-            mergeContactsWithBenef();
-        }
-
         const mergeContactsWithBenef = () => {
             //if we have permission then we are going to check if we finished reading the contacts list or not
             if (this.props.ContactsList && this.props.ContactsList.length) {
@@ -90,6 +78,19 @@ class Pages_ContactsList extends React.Component<Props, State> {
                 });
             }
         };
+
+        const isAuthorized = await Util.Functions.CheckContactsPermission(false);
+        if (isAuthorized === false) {
+            setTimeout(async () => {
+                const isAuthorized = await Util.Functions.CheckContactsPermission(true);
+                if (isAuthorized === true) {
+                    await Util.SharedProcess.GetContactsList();
+                }
+            }, 1000);
+        } else {
+            mergeContactsWithBenef();
+        }
+
 
     }
 
@@ -196,7 +197,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
                 contact.iban?.indexOf(value.trim().toLowerCase()) > -1
 
             );
-        })
+        });
 
         //check if the we search on a mobile app and it's not in our contact list and it matched 10 digits
         //then we have to call URPay to check if the mobile has a wallet

@@ -49,7 +49,12 @@ export interface APIConstantsInterface {
         REJECTED: string,
         REQUESTED: string,
     };
-    HELP_CENTER_CHANNELS:{
-        CONSUMER:string,
+    HELP_CENTER_CHANNELS: {
+        CONSUMER: string,
+    };
+    NOTIFICATION_RELATION_TYPES: {
+        PARTY_ID: string,
+        WALLET_NUM: string,
+        TERM_ID: string,
     }
 }

@@ -106,6 +106,8 @@ export interface FunctionsInterface {
     ReadNotificationMessages(): Promise<*>,
 
     ValidIBAN(iban: string): boolean,
+
+    LayoutAnimation(animationType: 'easeInEaseOut' | 'spring'): void,
 }
 
 export type WalletTypes = 'C' | 'M';

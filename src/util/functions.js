@@ -7,6 +7,7 @@ import {
     I18nManager,
     Alert as ReactAlert,
     PermissionsAndroid,
+    LayoutAnimation,
     Share as ReactShare, Animated, Linking,
 } from 'react-native';
 import moment from 'moment';
@@ -1343,6 +1344,17 @@ class Functions {
 
         this.notificationHandler = unsubscribe;
         return unsubscribe;
+    }
+
+    LayoutAnimation(animationType: 'easeInEaseOut' | 'spring') {
+        switch (animationType) {
+            case 'easeInEaseOut':
+                LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+                break;
+            case 'spring':
+                LayoutAnimation.configureNext(LayoutAnimation.Presets.spring);
+                break;
+        }
     }
 
 }

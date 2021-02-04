@@ -2,7 +2,10 @@
 import CardsMapping from './consumerMng.mapping';
 import type {APIHeaderType} from '../util/types';
 import type {
-    GetCardsDetailsResType
+    GetCardsDetailsReqType,
+     GetCardsListInquiryReqType,
+    GetCardFeeReqType,
+    GetCardEmbossingInfoReqType
 } from './cards.types';
 import type {APIConstantsInterface} from './_constants.types';
 
@@ -18,10 +21,12 @@ class Cards extends CardsMapping {
         this.CONSTANTS = Constants;
     }
 
-    async getCardsDetailsRes(req: GetCardsDetailsResType): any {
+
+
+    async getCardsDetails(req: GetCardsDetailsReqType): any {
         const FUNCTION_URL = `v1/cards/${req.cardId}`;
 
-        const requestData = {};
+        const requestData = this.getCardsDetailsReq(req);
         const msgRqHdr: APIHeaderType = {};
 
         try {
@@ -30,6 +35,59 @@ class Cards extends CardsMapping {
                 type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.getCardsDetailsRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+
+ async getCardsListInquiry(req:GetCardsListInquiryReqType ): any {
+        const FUNCTION_URL = `/v1/cards/list`;
+
+        const requestData = this.getCardsListInquiryReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getCardsListInquiryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+
+
+    async getCardFee(req:GetCardFeeReqType ): any {
+        const FUNCTION_URL = `/v1/cards/fees`;
+
+        const requestData = this.getCardFeeReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getCardFeeRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+    async getCardsEmbossingInfo(req:GetCardEmbossingInfoReqType ): any {
+        const FUNCTION_URL = `/v1/cards/embossing-information`;
+
+        const requestData = this.getCardsEmbossingInfosReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getCardsEmbossingInfosRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

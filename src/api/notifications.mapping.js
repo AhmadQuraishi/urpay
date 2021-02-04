@@ -39,7 +39,6 @@ class NotificationMapping {
             });
         }
 
-        console.log('---_>BODY: ', body);
         const list = body.retainedMessagesList.map(item => ({
             messageId: item.messageId,
             notificationMethod: item.notificationMethod,

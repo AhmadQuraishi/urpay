@@ -416,7 +416,7 @@ export const ar = {
         'E430055':'Below Lower Request Type Limits',
         'E430056':'OTP Blocked',
         'E430057':'OTP Resend',
-        'E430058':'OTP Wrong',
+        'E430058':'خطأ في الكود',
         'E430059':'Exceed Number Of Resend',
         'E430060':'Transaction Group Not Found For Tier',
         'E430061':'Invalid POI',

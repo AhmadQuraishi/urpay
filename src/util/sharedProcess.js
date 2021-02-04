@@ -172,7 +172,7 @@ class SharedProcess {
                     const {UserDetails} = RootReducer.getState();
                     resolve({});
 
-                    const isAuthorized = Util.Functions.CheckContactsPermission(false);
+                    const isAuthorized = await Util.Functions.CheckContactsPermission(false);
                     if (isAuthorized) {
                         this.GetContactsList;
                     }

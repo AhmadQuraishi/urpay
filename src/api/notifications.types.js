@@ -12,8 +12,10 @@ export interface NotificationInterface {
 
 export type NotificationRetainedReqType = {
     notificationMethod: string,
-    offset: number,
-    limit: number
+    offset?: number,
+    limit?: number
+    relationType:string,
+    relationValue:string,
 }
 
 export type NotificationRetainedResType = {

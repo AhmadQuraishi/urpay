@@ -56,7 +56,7 @@ export const TransferProcess_EnterAmt = (props: Props) => {
                      heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
             <Pages_EnterAmt headerTitle={props.headerTitle} txnType={getTxnType()}
                             message={TransferProcess.notURPayCustomer ? t('transfer.messages.2') : null}
-                            showAccountInfo={reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN}
+                            showAccountInfo={true}
                             action={props.onMoneyEntered} disableButton={TransferProcess.sendToDetails === null}
                             showIncludeFeesToggle={props.showIncludeFeesSwitch}
                             closeAction={closeTopUpModal}/>

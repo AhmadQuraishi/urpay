@@ -28,7 +28,6 @@ export const OnStart = (props: Props) => {
 
     React.useEffect(() => {
         let pushNotificationVar;
-        checkContactsPermission();
 
         Util.Functions.CheckNotificationPermission(false)
             .then((isAllowed) => {
@@ -51,14 +50,6 @@ export const OnStart = (props: Props) => {
     React.useEffect(() => {
         return (Util.Functions.notificationHandler);
     }, [Util.Functions.notificationHandler]);
-
-    /**
-     * Get Contacts list and set them in the state
-     */
-    const checkContactsPermission = async () => {
-        const isAuthorized = await Util.Functions.CheckContactsPermission(true);
-    };
-
 
     return (
         props.children

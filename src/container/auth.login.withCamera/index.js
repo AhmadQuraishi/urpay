@@ -84,19 +84,21 @@ export const Login_WithCamera = (props: Props): * => {
          * QR code scanned and we get the code. we are going to stop scanning until we validate the code
          * @type {function(*=): void}
          */
-        const QRCodeScanned = React.useCallback((code) => {
+        const QRCodeScanned = async (code) => {
             //read QR DATA
 
             //close my qr code in case its open
             setShowQR(false);
+            setEnableQRScanning(false);
             const result = Util.Functions.GetDataFromQR(code);
             if (result) {
+                await onLogin(true);
                 setTxnDetails(result);
             } else {
                 dispatch(SetToast(t('general.messages.6'), 'warning'));
                 setEnableQRScanning(true);
             }
-        }, []);
+        };
 
         /**
          * Close transfer pop-up that appear when we scan the QR code
@@ -107,7 +109,8 @@ export const Login_WithCamera = (props: Props): * => {
             setEnableQRScanning(true);
         }, []);
 
-        const onLogin = React.useCallback(async () => {
+        const onLogin = async (isQRScanning: boolean = false) => {
+            setEnableQRScanning(false);
             let deviceId, password;
             try {
                 setSubmitting(true);
@@ -148,7 +151,9 @@ export const Login_WithCamera = (props: Props): * => {
                     setSubmitting(true);
                     await Util.SharedProcess.LoginProcess({passcode: password, lang: i18n.language});
                     setSubmitting(false);
-                    dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
+                    if (isQRScanning !== true) {
+                        dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
+                    }
                 } catch (e) {
                     setSubmitting(false);
                     dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -156,8 +161,9 @@ export const Login_WithCamera = (props: Props): * => {
             } else {
                 dispatch(SetToast(API.getErrorMessage(''), 'danger'));
                 setSubmitting(false);
+                setEnableQRScanning(false);
             }
-        }, []);
+        };
 
 
         const getProfileImg = (img) => {
@@ -196,7 +202,7 @@ export const Login_WithCamera = (props: Props): * => {
                 {
                     txnDetails !== null &&
                     <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toWallet'}
-                                     amount={txnDetails.dynamic ? parseFloat(txnDetails.transAmount) : null}
+                                     amount={txnDetails.PointofInitiationMethod === '12' ? parseFloat(txnDetails.transAmount) : null}
                                      sendTo={txnDetails.to === 'merchant' ? txnDetails.additionalData.TerminalLabel : txnDetails?.templateContent?.SAQRid}
                                      close={closeTransferModal}/>
                 }

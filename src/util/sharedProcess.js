@@ -171,22 +171,17 @@ class SharedProcess {
                     //navigate to
                     const {UserDetails} = RootReducer.getState();
                     resolve({});
+
+                    const isAuthorized = await Util.Functions.CheckContactsPermission(false);
+                    if (isAuthorized) {
+                        this.GetContactsList;
+                    }
                 }
             } catch (e) {
                 RootReducer.dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
                 reject(e);
                 return;
             }
-
-            try {
-                const contactEnabled = await Util.Functions.CheckContactsPermission(false);
-                if (contactEnabled === true) {
-                    this.GetContactsList();
-                }
-            } catch (e) {
-                console.log(e);
-            }
-
         });
     }
 

@@ -388,6 +388,7 @@ export const en = {
         cardEndingWith: 'Card Ending With',
     },
     errorCodes: {
+        'somethingWrong': 'Something Wrong',
         'E999996': 'Backend Fault',
         'E999997': 'Backend Timeout',
         'E999992': 'Unrecoverable database error',

@@ -27,6 +27,7 @@ class API extends _APIErrorCodes {
 
     headerData: APIHeaderType = {};
 
+
     /**
      * Used to generate API header
      * @param data

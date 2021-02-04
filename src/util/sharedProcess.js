@@ -174,7 +174,7 @@ class SharedProcess {
 
                     const isAuthorized = await Util.Functions.CheckContactsPermission(false);
                     if (isAuthorized) {
-                        this.GetContactsList;
+                        this.GetContactsList();
                     }
                 }
             } catch (e) {

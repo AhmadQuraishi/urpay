@@ -392,18 +392,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     const onSubmit = async (password: string) => {
         return new Promise(async (resolve, reject) => {
             setSubmitting(true);
-            if (reduxState.LoginStatus !== LOGIN_STATUS.USER_LOGGED_IN) {
-                try {
-                    const result = await Util.SharedProcess.LoginProcess({passcode: password});
-                    setShowPasscode(false);
-                } catch (e) {
-                    setSubmitting(false);
-                    Util.Functions.Logging(e, 'error');
-                    reject();
-                    return;
-                }
-            }
-
             try {
                 const reduxState: ReducerTypes = RootReducer.getState();
                 let response;

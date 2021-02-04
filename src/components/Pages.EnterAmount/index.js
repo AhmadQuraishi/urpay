@@ -103,9 +103,6 @@ const Pages_EnterAmt = (props: Props) => {
      * @returns {number|*|number}
      */
     const getTxnLimitMax = () => {
-        if (reduxState.LoginStatus !== LOGIN_STATUS.USER_LOGGED_IN) {
-            return 0;
-        }
         const tierLimits = reduxState.UserDetails.tierDetails.allowedTransactionRequestTypes;
         const txnLimitDetails = _.find(tierLimits, {transactionRequestTypeCode: props.txnType});
         if (txnLimitDetails === undefined) {

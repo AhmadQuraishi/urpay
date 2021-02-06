@@ -54,7 +54,9 @@ export type GetTierDetailsResType = {
     allowedTransactionGroups: {
         incomingMonthlyLimit: number,
         outgoingMonthlyLimit: number,
-        transactionGroupCode: number
+        transactionGroupCode: string,
+        transactionGroupId: string
+
     }[],
     allowedTransactionRequestTypes: {
         maxTransactionAmountLimit: number,

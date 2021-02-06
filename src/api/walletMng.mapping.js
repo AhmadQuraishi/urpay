@@ -55,7 +55,7 @@ class WalletMngMapping {
 
     getTerminalDisplayReqMapping(req: GetTerminalDisplayReqType): any {
         return ({
-            terminalId:req.terminalId
+            terminalId: req.terminalId,
         });
     }
 
@@ -107,6 +107,7 @@ class WalletMngMapping {
             });
         }
 
+        console.log('BBBBB', body.tier);
         return ({
             withError: false,
             body: {
@@ -117,6 +118,7 @@ class WalletMngMapping {
                     incomingMonthlyLimit: group.incomingMonthlyLimit,
                     outgoingMonthlyLimit: group.outgoingMonthlyLimit,
                     transactionGroupCode: group.transactionGroupCode,
+                    transactionGroupId: group.transactionGroupId,
                 })),
                 allowedTransactionRequestTypes: body.tier.allowedTransactionRequestTypes.map(type => ({
                     maxTransactionAmountLimit: type.maxTransactionAmountLimit,

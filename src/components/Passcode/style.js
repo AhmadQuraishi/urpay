@@ -23,6 +23,12 @@ const style = StyleSheet.create({
         lineHeight: 20,
         marginBottom: 20
     },
+    forgot: {
+        color: AppStyles.base_color_10,
+        textAlign: 'center',
+        letterSpacing: 0,
+        lineHeight: 20,
+        marginTop: 200}
 });
 
 export default style

@@ -18,6 +18,7 @@ export type LoginProcessDataType = {
     deviceId: string,
     securityToken?: string,
     refreshSecurityToken?: string,
+    requiredFields?:Array<string>
 }
 
 export type ShowComingSoonType = boolean

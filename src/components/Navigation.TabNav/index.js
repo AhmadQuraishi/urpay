@@ -54,7 +54,7 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
         const isFocused = state.index === index;
         const route = state.routes[index];
 
-        if (index === 1 || index === 3) {
+        if (index === 3) {
             dispatch(SetComingSoon(true));
             return;
         }

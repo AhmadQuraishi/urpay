@@ -18,7 +18,7 @@ import {SetContactsListAction} from '../redux/redux.actions/setContactsList';
 
 class SharedProcess {
 
-    async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string, walletId: string, profilePic: string }): Promise<any> {
+    async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string, walletId: string, profilePic: string,poiNumber:string ,mobile:string}): Promise<any> {
         const requestList = [];
         console.log('data.isL', data, data.isLoggedIn);
         if (data.deviceToken) {
@@ -45,6 +45,13 @@ class SharedProcess {
         if (data.walletId) {
             requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.WALLET_ID, data.walletId));
         }
+        if(data.poiNumber){
+            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.POI,data.poiNumber))
+        }
+        if(data.mobile){
+            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.MOBILE,data.mobile))
+
+        }
 
 
         await Promise.all(requestList);
@@ -53,6 +60,7 @@ class SharedProcess {
 
     async LoginProcess(req: { passcode: string, lang: string, otpToken?: string, mobileNum?: string, poiNum?: string }): Promise<{ deviceId: string }> {
         return new Promise(async (resolve, reject) => {
+            let mobile
             try {
                 if (req.mobileNum) {
                     //BE did a change for the login and we are not going to call the login with mobile number
@@ -80,6 +88,8 @@ class SharedProcess {
                         sessionId: response.body.sessionId,
                     });
                     //set user details that coming from login api
+                    mobile= response.body.mobileNumber
+
                     RootReducer.dispatch(SetUserDetails({
                         consumerId: response.body.consumerId,
                         userId: response.body.userId,
@@ -157,6 +167,7 @@ class SharedProcess {
                         securityToken: response.body.securityToken,
                         refreshSecurityToken: response.body.refreshSecurityToken,
                     }));
+                    console.log("mvldshdvhohvosdhvohsdovsdihvdoivids",consumerDetails.body.poiNumber);
                     await this.SaveLoggedInUserInLocalStorage({
                         isLoggedIn: true,
                         profilePic: consumerDetails.body.profilePic ? consumerDetails.body.profilePic : null,
@@ -166,6 +177,8 @@ class SharedProcess {
                         },
                         consumerId: response.body.consumerId,
                         walletId: response.body.wallets[0].id,
+                        mobile:mobile,
+                        poiNumber:consumerDetails.body.poiNumber,
                     });
 
                     //navigate to
@@ -182,6 +195,7 @@ class SharedProcess {
                 reject(e);
                 return;
             }
+
         });
     }
 

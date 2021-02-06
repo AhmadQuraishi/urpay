@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Animated, Dimensions, View} from 'react-native';
+import {Animated, Dimensions, View,TouchableOpacity} from 'react-native';
 import style from './style';
 import Text from '../Text';
 import {AppHeader} from '../AppHeader';
@@ -17,6 +17,8 @@ export type Props = {
     submitting: boolean,
     onSubmit: (code: string)=>void,
     close: ()=>void,
+    forgotPasswordVisable:boolean,
+    forgotPasswordAction:()=>void
 }
 
 type State = {
@@ -81,6 +83,11 @@ class Passcode extends React.Component<Props, State> {
                     </View>
                     {this.state.showOTPFields &&
                     <PasscodeAnimationsFields ref={this._inputField} onSubmit={this.props.onSubmit}/>}
+                    {this.props.forgotPasswordVisable&&
+                    <TouchableOpacity onPress={this.props.forgotPasswordAction}>
+                        <Text weight={"bold"} size={5} style={style.forgot}>
+                            Did you forget Your password?
+                        </Text></TouchableOpacity>}
                 </PageContainer>
                 <Loader visible={this.props.submitting}/>
             </GradientContainer>

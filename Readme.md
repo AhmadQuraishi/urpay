@@ -14,6 +14,10 @@ isFirstTimeOpen | boolean | check if this is the first time the user open the ap
 lang | string | selected language
 show-tour | boolean | check if we have to show the tour
 last-action-time | string | time for the last time user click on the app
+poiNumber | string | POI number
+poiNumber | string | POI number
+mobile | string | mobile Number 
+
 
 
 #Change for applePay lib react-native-payments

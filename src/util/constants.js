@@ -164,6 +164,8 @@ VwIDAQAB
         WALLET_ID: 'walletId',
         SHOW_TOUR: 'show-tour',
         LAST_ACTION_TIME: 'last-action-time',
+        POI:"poiNumber",
+        MOBILE:"mobile"
     };
 
     APPLE_PAY_METHOD_DATA = [{
@@ -179,7 +181,7 @@ VwIDAQAB
     TOP_UP_OPTION_IDS = {
         AL_RAJHI: 'al-rajhi',
         APPLE_PAY: 'apple-pay',
-        DEBIT_CREDIT_CARD: 'debit-credit-card',
+        DEBIT_CREDIT_CARD: 'debit-credit-cards',
         BANK_TRANSFER: 'bank-transfer',
         SADAD: 'sadad',
     };
@@ -220,7 +222,10 @@ VwIDAQAB
     ACTIONS_LIST = {
         SHARE: 'SHARE',
     };
-
+FORGET_PASSWORD_FIELDS ={
+    ID_FIELDS:["ID_EXPIRY_DATE","ID_EXPIRY_DATE_HIJRI"],
+     BIRTHDAY_FIELDS:["DATE_OF_BIRTH","DATE_OF_BIRTH_HIJRI"]
+}
 
 }
 

@@ -22,6 +22,7 @@ import {ProfilePicture} from '../../components/ProfilePicture';
 import {useTranslation} from 'react-i18next';
 import {TransferProcess} from '../../components/TransferProcess';
 import type {QRType} from '../../util/types';
+import { SetLoginProcessDataAction } from "../../redux/redux.actions/loginProcessActions";
 
 
 type Props = {};
@@ -44,10 +45,14 @@ export const Login_WithCamera = (props: Props): * => {
 
         const getDetailsFromLocalStorage = async () => {
             try {
-                const [name, img] = await Promise.all([
+                const [name, img,poi, mobile] = await Promise.all([
                     AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME),
                     AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.IMG),
+                  AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.POI),
+                  AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.MOBILE),
                 ]);
+
+              console.log('---->', poi, mobile,name);
 
                 if (name) {
                     const {en, ar} = JSON.parse(name);
@@ -58,6 +63,14 @@ export const Login_WithCamera = (props: Props): * => {
                     }
                 } else {
                     setUserDisplayName(t('loginWithCamera.helloThere'));
+                }
+              console.log("data data data ",mobile,poi);
+                if (poi&&mobile){
+                  console.log("data data data ",mobile,poi);
+                  dispatch(SetLoginProcessDataAction({
+                    poiNumber:poi,
+                    mobile:mobile
+                  }))
                 }
 
                 //set Image after getting it from local storage

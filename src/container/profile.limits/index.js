@@ -62,7 +62,7 @@ export const Profile_Limits = (props: Props) => {
                                 <Text size={4}
                                       style={style.column1}>{t(`general.transactionRequestType.${txnCode}`)}</Text>
                                 <Text size={4}
-                                      style={style.column2}>{`${Util.Functions.MoneyFormat(maxLimit, 0)} ${t('general.sar')} / ${t('profile.perTxn')}`}</Text>
+                                      style={style.column2}>{`${Util.Functions.MoneyFormat(maxLimit, 0)} ${t('general.sar')} / ${t('general.perMonth')}`}</Text>
                             </View>
                         );
                     })

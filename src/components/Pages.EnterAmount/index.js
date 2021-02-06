@@ -31,9 +31,11 @@ import FormBody from '../FormBody';
 import {SelectInput} from '../inputFields/SelectInput';
 import type {TransferProcessType} from '../TransferProcess';
 import {Field} from 'formik';
+import {EnterAmount_LimitInfo} from './limitInfo';
 
 export type EnterAmountExtraFieldsType = { includeFees?: boolean, purposeOfTransfer?: string, description?: stting }
 export type EnterAmountActionType = (enteredAmt: string, formatedAmt: string, extraFields: EnterAmountExtraFieldsType) => void
+export type InfoLimitsType = { groupInMaxLimit: number, groupOutMaxLimit: number }
 type Props = {
     headerTitle: string,
     showAccountInfo?: boolean,
@@ -62,6 +64,9 @@ const Pages_EnterAmt = (props: Props) => {
     const [loading, setLoader] = React.useState(false);
     const [consumedLimit, setConsumedLimit] = React.useState(0);
     const [txnMaxLimit, setTxnMaxLimit] = React.useState(0);
+    const [showInfoLimit, setShowInfoLimit] = React.useState(false);
+    //this will have the information about the transaction limit, will be used inside info modal
+    const infoLimitsDetails = React.useRef<InfoLimitsType>({});
     const amountToSend = React.useRef(0);
     const shakeAnimation = React.useRef(new Animated.Value(0)).current;
 
@@ -90,6 +95,14 @@ const Pages_EnterAmt = (props: Props) => {
                         setConsumedLimit(response.body.length ? response.body[0].incomingMonthlyConsumption : 0);
                     } else {
                         setConsumedLimit(response.body.length ? response.body[0].outgoingMonthlyConsumption : 0);
+                    }
+                    const groupDetails = _.find(reduxState.UserDetails.tierDetails.allowedTransactionGroups, {transactionGroupId: response.body[0].transactionGroupId});
+
+                    if (groupDetails !== undefined) {
+                        infoLimitsDetails.current = {
+                            groupInMaxLimit: groupDetails.incomingMonthlyLimit,
+                            groupOutMaxLimit: groupDetails.outgoingMonthlyLimit,
+                        };
                     }
                 } else {
                     setConsumedLimit(0);
@@ -199,8 +212,8 @@ const Pages_EnterAmt = (props: Props) => {
         console.log('Type: ', type, value);
     };
 
-    const showLimitsInfo = () => {
-        console.log('Limits');
+    const showLimitsInfoToggle = () => {
+        setShowInfoLimit(!showInfoLimit);
     };
 
     const onSubmit = React.useCallback((values) => {
@@ -221,7 +234,7 @@ const Pages_EnterAmt = (props: Props) => {
     return (
         <View style={style.container}>
             <AppHeader headerText={props.headerTitle} leftIcon={{icon: props.closeIcon, action: props.closeAction}}
-                       rightIcon={[{icon: 'Info', fill: AppStyles.base_color_10, action: showLimitsInfo}]}/>
+                       rightIcon={[{icon: 'Info', fill: AppStyles.base_color_10, action: showLimitsInfoToggle}]}/>
             <TextInput
                 style={style.textinput}
                 value={inputFieldVal}
@@ -333,6 +346,10 @@ const Pages_EnterAmt = (props: Props) => {
                     )
                 }
             </Form>
+            {
+                showInfoLimit === true &&
+                <EnterAmount_LimitInfo onClose={showLimitsInfoToggle} infoLimit={infoLimitsDetails.current}/>
+            }
         </View>
     );
 };

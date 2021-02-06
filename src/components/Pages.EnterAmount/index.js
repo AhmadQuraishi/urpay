@@ -319,7 +319,7 @@ const Pages_EnterAmt = (props: Props) => {
                                     ].indexOf(props.txnType) > -1 &&
                                     <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
                                            component={SelectInput}
-                                           options={[{label: 'Testing', value: '0'}]}/>
+                                           options={[{label: 'Testing', value: '001'}]}/>
                                 }
                                 <Button style={style.butt} label={t('general.submit')} action={handleSubmit}
                                         disabled={isSubmitting || props.disableButton}/>

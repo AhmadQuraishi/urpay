@@ -51,6 +51,9 @@ export const en = {
         viewAll: 'View All',
         notifications: 'Notifications',
         purposeOfTransfer: 'Purpose of Transfer',
+        youPay: 'You Pay',
+        theyPay: 'They Pay',
+        enterAmt:'Enter Amount',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',

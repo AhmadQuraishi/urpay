@@ -21,7 +21,7 @@ type InputFieldProps = {
     /*it will return if the field is valid and the formatted string,
     in case of invalid(false) we don't have to update currentInputValue
     */
-    fieldFormatter?: (value: string)=>string | false,
+    fieldFormatter?: (value: string, prevValue:string)=>string | false,
     blurOnSubmit?: boolean,
     placeholder: String,
     onChange?: (value: string) => void,

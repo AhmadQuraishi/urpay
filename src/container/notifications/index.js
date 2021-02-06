@@ -43,6 +43,7 @@ export const Notifications = (props: Props) => {
     const callAPI = async (pageNumber) => {
         try {
             const response = await API.API_Calls.Notifications.notificationRetained({
+                notificationMethod: 'INBOX',
                 offset: pageNumber * 10,
                 limit: 10,
                 relationType: API.CONSTANTS.NOTIFICATION_RELATION_TYPES.WALLET_NUM,

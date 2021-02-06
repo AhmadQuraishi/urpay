@@ -4,7 +4,7 @@ import type {APIHeaderType} from '../util/types';
 import type {GetConsumerDetailsReqType} from './consumerMng.types';
 import type {APIConstantsInterface} from './_constants.types';
 import GeneralMapping from './general.mapping';
-import type {GetPromotionsListReqType, UpdateProfileImgReqType} from './general.types';
+import type {GetPromotionsListReqType, LOVReqType, UpdateProfileImgReqType} from './general.types';
 
 
 class General extends GeneralMapping {
@@ -45,8 +45,25 @@ class General extends GeneralMapping {
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.STRAPI,
-            }, requestData, msgRqHdr,{}, {headers: msgRqHdr});
+            }, requestData, msgRqHdr, {}, {headers: msgRqHdr});
             return Promise.resolve(this.updateProfileImgRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async getLOV(req: LOVReqType): any {
+        const FUNCTION_URL = `v1/lookups`;
+
+        const requestData = this.getLOVReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getLOVRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

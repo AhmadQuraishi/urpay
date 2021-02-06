@@ -13,8 +13,8 @@ export type GetPromotionsListReqType = {}
 export type GetPromotionsListResType = {
     text_1: string,
     text_2: string,
-    text_1_color:string,
-    text_2_color:string,
+    text_1_color: string,
+    text_2_color: string,
     img: string
 }[]
 
@@ -23,3 +23,22 @@ export type UpdateProfileImgReqType = {
 }
 
 export type UpdateProfileImgResType = {}
+
+export type LOVReqType = {
+    att1?: string,
+    att2?: string,
+    att3?: string,
+    att4?: string,
+    itemCode?: string,
+    type: string
+}
+export type LOVResType = {
+    att1?: string,
+    att2?: string,
+    att3?: string,
+    att4?: string,
+    code: string,
+    nameEn: string,
+    nameAr: string,
+}[]
+

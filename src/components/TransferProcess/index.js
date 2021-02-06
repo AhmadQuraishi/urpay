@@ -16,8 +16,9 @@ import {useTranslation} from 'react-i18next';
 import {LOGIN_STATUS} from '../../redux/redux.actions/setLoginStatus';
 import {enter} from 'react-native/Libraries/Utilities/ReactNativeTestTools';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
+import type {EnterAmountExtraFieldsType} from '../Pages.EnterAmount';
 
-
+export type TransferProcessType = 'toWallet' | 'toMobile' | 'toMerchant' | 'toBeneficiary' | 'requestMoney';
 export type TransferProcessPropsType = {
     transferType: 'toWallet' | 'toMobile' | 'toMerchant' | 'toBeneficiary' | 'requestMoney',
     /*
@@ -69,6 +70,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     //This will be used in case of scanning consumer QR
     const [sendToDetails, setSendToDetails] = React.useState<{ value1: string, value2: string, value3?: string, value4?: string }>(null);
 
+    const [enterAmtScreenDetails, setEnterAmtScreenDetails] = React.useState<EnterAmountExtraFieldsType>({});
+
 
     React.useEffect(() => {
         initialCheck();
@@ -107,11 +110,16 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         setSubmitting(status);
     }, []);
 
-    const onMoneyEntered = React.useCallback((enteredValue, formattedAmt, includeFees) => {
-        const amount = Util.Functions.MoneyFormatRemove(formattedAmt);
-        setEnteredAmount(amount);
-        validateTxn(amount);
-    }, [txnDetails, userNotFound]);
+    const onMoneyEntered = (enteredValue, formattedAmt, extraDetails) => {
+        return new Promise((resolve) => {
+            resolve();
+            setEnterAmtScreenDetails(extraDetails);
+            const amount = Util.Functions.MoneyFormatRemove(formattedAmt);
+            setEnteredAmount(amount);
+            validateTxn(amount);
+            resolve();
+        });
+    };
 
 
     const closePasscode = React.useCallback((closeUsingRef: boolean) => {
@@ -190,7 +198,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             } else {
                 if (i18n.language === 'ar') {
                     setSendToDetails({value1: response.body.merchantName.ar, value2: response.body.terminalName.ar});
-                }else{
+                } else {
                     setSendToDetails({value1: response.body.merchantName.en, value2: response.body.terminalName.en});
                 }
 
@@ -400,7 +408,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         amt: parseFloat(enteredAmount),
                         currency: Util.Constants.CURRENCY,
                         paymentDescription: 'Testing',
-                        paymentPurposeCode: '001',
+                        paymentPurposeCode: enterAmtScreenDetails.purposeOfTransfer,
                         paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                         targetTerminalId: props.sendTo,
@@ -410,7 +418,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         amt: parseFloat(enteredAmount),
                         currency: Util.Constants.CURRENCY,
                         paymentDescription: 'sss',
-                        paymentPurposeCode: '001',
+                        paymentPurposeCode: enterAmtScreenDetails.purposeOfTransfer,
                         paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                         targetWalletNum: props.sendTo,
@@ -425,7 +433,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         requesterWalletNumber: reduxState.UserDetails.wallets[0].id,
                         transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST,
                         transactionPurpose: '001',
-                        transactionDescription: 'Testing',
+                        transactionDescription: enterAmtScreenDetails.description,
 
                     });
                 } else {
@@ -443,7 +451,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                             amt: parseFloat(enteredAmount),
                             currency: Util.Constants.CURRENCY,
                             paymentDescription: '',
-                            paymentPurposeCode: '001',
+                            paymentPurposeCode: enterAmtScreenDetails.purposeOfTransfer,
                             paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
                             sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                             targetMobileNum: props.sendTo,
@@ -465,14 +473,14 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         });
     };
 
- const appHeaderRender=React.useCallback(()=>{
-     switch(props.transferType){
-         case "requestMoney":
-           return "general.newMoneyReq"
-         default:
-             return "general.newTrans"
-     }
- },[])
+    const appHeaderRender = React.useCallback(() => {
+        switch (props.transferType) {
+            case 'requestMoney':
+                return 'general.newMoneyReq';
+            default:
+                return 'general.newTrans';
+        }
+    }, []);
     return (
         <TransferProcessContext.Provider
             value={{
@@ -500,7 +508,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
             {
                 showSuccess === true &&
-                <TransferProcess_SuccessPage   transferType={props.transferType} close={props.close.bind(this, true)}/>
+                <TransferProcess_SuccessPage transferType={props.transferType} close={props.close.bind(this, true)}/>
             }
             {
                 submitting === true && <Loader visible={true}/>

@@ -11,12 +11,13 @@ import {LOGIN_STATUS} from '../../redux/redux.actions/setLoginStatus';
 import type {TransferProcessContextTypes} from './index';
 import {TransferProcessContext} from './index';
 import {useTranslation} from 'react-i18next';
+import type {EnterAmountActionType} from '../Pages.EnterAmount';
 
 
 type Props = {
     close: ()=>void,
     txnType: string,
-    onMoneyEntered: (amount: string, formattedAmt: string, includeFees?: boolean)=>void,
+    onMoneyEntered: EnterAmountActionType,
     showIncludeFeesSwitch: boolean,
     headerTitle: string,
 
@@ -36,13 +37,15 @@ export const TransferProcess_EnterAmt = (props: Props) => {
     used to get txn type. used in enter amount to get txn consumed limit
      */
     const getTxnType = () => {
-        switch (props.transferType) {
+        switch (props.txnType) {
             case 'toMobile':
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY;
             case 'toMerchant':
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY;
             case 'toWallet':
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY;
+            case 'requestMoney':
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST;
             default:
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY;
         }

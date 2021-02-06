@@ -29,11 +29,15 @@ import InputField from '../inputFields/TextInputField';
 import {Form} from '../Form';
 import FormBody from '../FormBody';
 import {SelectInput} from '../inputFields/SelectInput';
+import type {TransferProcessType} from '../TransferProcess';
+import {Field} from 'formik';
 
+export type EnterAmountExtraFieldsType = { includeFees?: boolean, purposeOfTransfer?: string, description?: stting }
+export type EnterAmountActionType = (enteredAmt: string, formatedAmt: string, extraFields: EnterAmountExtraFieldsType) => void
 type Props = {
     headerTitle: string,
     showAccountInfo?: boolean,
-    txnType: string,
+    txnType: string,//check constants
     currency: string,
     remaining: string,
     closeIcon: string,
@@ -44,7 +48,7 @@ type Props = {
     ex:when we try to send a money for non URPay mobile
     * */
     message: string,
-    action: (enteredAmt: string, formatedAmt: string, includeFees?: boolean | null, enteredFields: { purposeOfTransfer?: string, note?: string }) => void,
+    action: (enteredAmt: string, formatedAmt: string, extraFields: { includeFees?: boolean, purposeOfTransfer?: string, note?: string, description?: stting, }) => void,
     disableButton: boolean,
 };
 
@@ -197,12 +201,16 @@ const Pages_EnterAmt = (props: Props) => {
 
     const onSubmit = React.useCallback((values) => {
         if (amount <= 0) {
-            return;
+            Util.Functions.ShakeAnimation(shakeAnimation);
+            return Promise.resolve();
         }
-        let fieldsToSend = {};
-
         textRef.current.blur();
-        props.action(amountToSend.current, amount);
+        props.action(amountToSend.current, amount, {
+            note: values.note,
+            description: values.description,
+            purposeOfTransfer: values.purposeOfTransfer,
+        });
+        return Promise.resolve();
     }, [textRef, amount]);
 
 
@@ -297,7 +305,18 @@ const Pages_EnterAmt = (props: Props) => {
                                         : null
                                 }
                                 {
-                                    props.showPurposeOfTransfer === true &&
+                                    props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST &&
+                                    <Field name={'description'} label={'Note'}
+                                           component={InputField}/>
+                                }
+                                {
+                                    [
+                                        Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY,
+                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
+                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
+                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
+                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
+                                    ].indexOf(props.txnType) > -1 &&
                                     <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
                                            component={SelectInput}
                                            options={[{label: 'Testing', value: '0'}]}/>

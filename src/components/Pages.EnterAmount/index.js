@@ -199,6 +199,10 @@ const Pages_EnterAmt = (props: Props) => {
         console.log('Type: ', type, value);
     };
 
+    const showLimitsInfo = () => {
+        console.log('Limits');
+    };
+
     const onSubmit = React.useCallback((values) => {
         if (amount <= 0) {
             Util.Functions.ShakeAnimation(shakeAnimation);
@@ -216,7 +220,8 @@ const Pages_EnterAmt = (props: Props) => {
 
     return (
         <View style={style.container}>
-            <AppHeader headerText={props.headerTitle} leftIcon={{icon: props.closeIcon, action: props.closeAction}}/>
+            <AppHeader headerText={props.headerTitle} leftIcon={{icon: props.closeIcon, action: props.closeAction}}
+                       rightIcon={[{icon: 'Info', fill: AppStyles.base_color_10, action: showLimitsInfo}]}/>
             <TextInput
                 style={style.textinput}
                 value={inputFieldVal}

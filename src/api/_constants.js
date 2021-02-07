@@ -56,6 +56,12 @@ class Constants {
     HELP_CENTER_CHANNELS = {
         CONSUMER: Env.consumer_help_center_channel,
     };
+
+    NOTIFICATION_RELATION_TYPES = {
+        PARTY_ID: 'PARTY_ID',
+        WALLET_NUM: 'WALLET_NUMBER',
+        TERM_ID: 'TERMINAL_ID',
+    };
 }
 
 module.exports = new Constants();

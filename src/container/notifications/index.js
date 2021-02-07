@@ -9,17 +9,19 @@ import {AppStyles} from '../../App.style';
 import {ListView} from '../../components/ListView';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {ListView_FlatListItemWithMoreMenu} from '../../components/ListView.FlatListItemWithMoreMenu';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {Util} from '../../util';
 import Text from '../../components/Text';
 import {Loader} from '../../components/Loader';
+import type {ReducerTypes} from '../../redux/redux.reducers';
 
 type Props = {};
 export const Notifications = (props: Props) => {
     const {t} = useTranslation();
     const [data, setData] = React.useState(null);
     const dispatch = useDispatch();
+    const reduxState: ReducerTypes = useSelector(state => state);
     //used to show the loader over the page(on clear all for example)
     const [isLoaderShowing, setIsLoaderShowing] = React.useState(false);
     const searchValues = React.useRef<{}>(null);
@@ -41,8 +43,11 @@ export const Notifications = (props: Props) => {
     const callAPI = async (pageNumber) => {
         try {
             const response = await API.API_Calls.Notifications.notificationRetained({
+                notificationMethod: 'INBOX',
                 offset: pageNumber * 10,
                 limit: 10,
+                relationType: API.CONSTANTS.NOTIFICATION_RELATION_TYPES.WALLET_NUM,
+                relationValue: reduxState.UserDetails.wallets[0].id,
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));

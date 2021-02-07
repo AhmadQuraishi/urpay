@@ -20,6 +20,12 @@ import type {
     UpdateKYCReqType,
     ValidateOTPReqType,
     ValidateOTPResType,
+    PasswordResetAuthorizationReqType,
+    PasswordResetAuthorizationResType,
+    PasswordResetRulesInquiryReqType,
+    PasswordResetRulesInquiryResType,
+    ChangeConsumerPasscodeReqType,
+    ChangeConsumerPasscodeResType
 } from './authentication.types';
 import type {APIResponseHeaderType, APIResponseStructureType, APIResponseType} from '../util/types';
 
@@ -522,6 +528,108 @@ class AuthenticationMapping {
             withError: false,
             body: {},
         });
+
+    }
+    passwordResetAuthorizationReq(req:PasswordResetAuthorizationReqType ){
+
+        return({
+
+            mobileNumber: req.mobileNumber,
+
+
+                poiNumber: req.poiNumber,
+
+
+
+            validationFields: req.validationFields
+        })
+    }
+    passwordResetAuthorizationRes(res:*): { body: PasswordResetAuthorizationResType | null } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return ({
+            withError: false,
+            body: {
+
+            }});
+
+    }
+    passwordResetRulesInquiryReq(req:PasswordResetRulesInquiryReqType){
+        return({
+
+            mobileNumber : req.mobileNumber,
+            "poi.number": req["poi.number"],
+            "poi.type":  Util.Functions.GetIDType(req["poi.number"]),
+
+
+        })
+
+    }
+
+
+    passwordResetRulesInquiryRes(res:*): { body: PasswordResetRulesInquiryResType | null } & APIResponseType{
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+
+        return({
+            isAllowed: body.isAllowed,
+            isOTPRequired: body.isAllowed,
+            validationFields: body?.validationFields?.map(element=>element)
+        })
+
+    }
+    changeConsumerPasscodeReq(req :ChangeConsumerPasscodeReqType){
+        return({
+            action:req.action ,
+            currentPasscode: req.currentPasscode,
+            newPasscode: req?.newPasscode,
+            userName:req.userName
+
+        })
+
+    }
+    changeConsumerPasscodeRes(res:*): { body: ChangeConsumerPasscodeResType | null } & APIResponseType{
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return({
+
+            withError: false,
+            body: {}})
 
     }
 

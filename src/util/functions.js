@@ -7,6 +7,7 @@ import {
     I18nManager,
     Alert as ReactAlert,
     PermissionsAndroid,
+    LayoutAnimation,
     Share as ReactShare, Animated, Linking,
 } from 'react-native';
 import moment from 'moment';
@@ -814,7 +815,7 @@ class Functions {
             case Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
                 return 'MADA';
             case Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY:
-                return 'Apple Pay'
+                return 'Apple Pay';
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
                 return i18n.t('general.transactionRequestType.PAY_DYNAMIC_QR');
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
@@ -941,7 +942,7 @@ class Functions {
                     icon = {icon: 'Mastercard', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
                 } else if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA) {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
-                } else if(txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY){
+                } else if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY) {
                     icon = {icon: 'ApplePay', bg: AppStyles.base_color_10, color: 'black'};
                 } else {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_1, color: AppStyles.primary_color_2};
@@ -1182,7 +1183,7 @@ class Functions {
         return finalData;
     }
 
-    CheckContactsPermission(askForPermission: boolean = true) {
+    CheckContactsPermission(askForPermission: boolean = true): Promise<boolean> {
         return new Promise(async (resolve) => {
             //if the user passed false for askForPermission, then we just return the current status.
             if (askForPermission === false) {
@@ -1326,6 +1327,7 @@ class Functions {
 
     async ReadNotificationMessages() {
         const unsubscribe = messaging().onMessage(async remoteMessage => {
+            console.log('NOTIFICATION: ', JSON.stringify(remoteMessage));
             try {
                 PushNotification.localNotification({
                     id: '33',
@@ -1342,6 +1344,21 @@ class Functions {
 
         this.notificationHandler = unsubscribe;
         return unsubscribe;
+    }
+
+    LayoutAnimation(animationType: 'easeInEaseOut' | 'spring') {
+        switch (animationType) {
+            case 'easeInEaseOut':
+                LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+                break;
+            case 'spring':
+                LayoutAnimation.configureNext(LayoutAnimation.Presets.spring);
+                break;
+        }
+    }
+
+    SendWhatsappMessage(phone: string, message: string): void {
+        Linking.openURL(`whatsapp://send?text=${message}&phone=${phone}`);
     }
 
 }

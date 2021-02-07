@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Modal,View} from 'react-native';
+import {Modal, View} from 'react-native';
 import {Util} from '../../util';
 import {useDispatch} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
@@ -21,12 +21,12 @@ export const Dashboard_Camera = (props: Props): * => {
     const [enableQRScanning, setEnableQRScanning] = React.useState(true);
     const [txnDetails, setTxnDetails] = React.useState<null | QRType>(null);
 
-    React.useEffect(()=>{
+    React.useEffect(() => {
         // dispatch(SetIsTabsShowing(false));
         // return(()=>{
         //     dispatch(SetIsTabsShowing(true));
         // })
-    },[]);
+    }, []);
 
     const showQRToggle = React.useCallback(() => {
         setShowQR(!showQR);
@@ -40,6 +40,7 @@ export const Dashboard_Camera = (props: Props): * => {
         //read QR DATA
         //close my qr code in case its open
         setShowQR(false);
+        setEnableQRScanning(false);
         const result = Util.Functions.GetDataFromQR(code);
         if (result) {
             setTxnDetails(result);
@@ -54,23 +55,24 @@ export const Dashboard_Camera = (props: Props): * => {
      * @type {function(): void}
      */
     const closeTransferModal = React.useCallback((isSuccess) => {
-        if(isSuccess === true){
-            setEnableQRScanning(true);
-            setTxnDetails(null)
-            navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
-        }else {
+        setEnableQRScanning(true);
+        if (isSuccess === true) {
             setTxnDetails(null);
-            setEnableQRScanning(true);
+            navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
+        } else {
+            setTxnDetails(null);
         }
     }, []);
 
     const goBack = () => {
+        setEnableQRScanning(true);
         navigation.goBack();
     };
 
     return (
 
-        <Pages_ScanQR style={{flex: 1}} showQRCode={showQRToggle} scannedQRCode={QRCodeScanned} enableQRScanning={enableQRScanning}>
+        <Pages_ScanQR style={{flex: 1}} showQRCode={showQRToggle} scannedQRCode={QRCodeScanned}
+                      enableQRScanning={enableQRScanning}>
             <AppHeader leftIcon={{icon: 'Back', action: goBack}}
                        style={{position: 'absolute', top: 0, backgroundColor: 'transparent'}}/>
             {

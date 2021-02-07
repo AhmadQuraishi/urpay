@@ -104,6 +104,7 @@ import Bill_Payment_Menu from '../../assets/icons/67-Bill-payment.svg';
 import Gov_Menu from '../../assets/icons/68-Govt-p.svg';
 import SADAD from '../../assets/icons/brands_logo_sadad.svg';
 import STC from '../../assets/icons/stc.svg';
+import Info from '../../assets/icons/infoIcon.svg';
 import {Util} from '../../util';
 import i18n from '../../i18next/i18n';
 
@@ -303,6 +304,9 @@ function Icon(props: Props): any {
         case 'SADAD':
             return <SADAD {...props} width={width} height={height} fill={fill}
                           style={[style]}/>;
+        case 'Info':
+            return <Info {...props} width={width} height={height} fill={fill}
+                         style={[style]}/>;
 
         //=================================== LOTTIE ========================
         case 'Animation_Profile':

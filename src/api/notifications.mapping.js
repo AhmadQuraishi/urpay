@@ -22,6 +22,8 @@ class NotificationMapping {
             notificationMethod: req.notificationMethod,
             offset: req.offset,
             limit: req.limit,
+            relationType: req.relationType,
+            relationValue: req.relationValue,
         });
     }
 
@@ -123,7 +125,7 @@ class NotificationMapping {
         });
     }
 
-    notificationTokenManageRes(res:*): any {
+    notificationTokenManageRes(res: *): any {
         const body = res.body;
         const header = res.header;
         const validate = this.validate(header);

@@ -22,6 +22,7 @@ import type {
     ValidateOTPResType,
 } from './authentication.types';
 import type {APIResponseHeaderType, APIResponseStructureType, APIResponseType} from '../util/types';
+import type {LOVReqType} from './general.types';
 
 class GeneralMapping {
     validate: (res: APIResponseStructureType)=>*;
@@ -35,7 +36,6 @@ class GeneralMapping {
     }
 
     getPromotionsListRes(res) {
-        console.log('YYYY');
         return res.map(elm => ({
             text_2: elm.bannerText.body[0].en,
             text_1: elm.bannerText.title[0].en,
@@ -51,6 +51,43 @@ class GeneralMapping {
 
     updateProfileImgRes(res) {
         return res;
+    }
+
+    getLOVReq(req: LOVReqType) {
+        return ({
+            lookupAttribute01: req.att1,
+            lookupAttribute02: req.att2,
+            lookupAttribute03: req.att3,
+            lookupAttribute04: req.att4,
+            lookupItemCode: req.itemCode,
+            lookupType: req.type,
+        });
+    }
+
+    getLOVRes(res) {
+        const header = res.header;
+        const body = res.body;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: body.map(x => ({
+                att1: x.att1,
+                att2: x.att2,
+                att3: x.att3,
+                att4: x.att4,
+                code: x.code,
+                nameEn: x.nameEn,
+                nameAr: x.nameAr,
+            })),
+        });
+
     }
 
 }

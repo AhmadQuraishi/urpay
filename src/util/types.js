@@ -104,6 +104,10 @@ export interface FunctionsInterface {
 
     //function will return the unsubscribe function
     ReadNotificationMessages(): Promise<*>,
+
+    LayoutAnimation(animationType: 'easeInEaseOut' | 'spring'): void,
+
+    SendWhatsappMessage(phone: string, message: string): void
 }
 
 export type WalletTypes = 'C' | 'M';

@@ -62,6 +62,7 @@ VwIDAQAB
         SEND_MONEY: 'SEND_MONEY',
         COUT_BANK_ACCOUNT: 'COUT_BANK_ACCOUNT',
         PARTNER: 'PARTNER',
+        BULK_TRANSFER: 'BULK_TRANSFER',
     };
 
     TRANSACTION_TYPES = {
@@ -164,6 +165,8 @@ VwIDAQAB
         WALLET_ID: 'walletId',
         SHOW_TOUR: 'show-tour',
         LAST_ACTION_TIME: 'last-action-time',
+        POI:"poiNumber",
+        MOBILE:"mobile"
     };
 
     APPLE_PAY_METHOD_DATA = [{
@@ -220,7 +223,10 @@ VwIDAQAB
     ACTIONS_LIST = {
         SHARE: 'SHARE',
     };
-
+FORGET_PASSWORD_FIELDS ={
+    ID_FIELDS:["ID_EXPIRY_DATE","ID_EXPIRY_DATE_HIJRI"],
+     BIRTHDAY_FIELDS:["DATE_OF_BIRTH","DATE_OF_BIRTH_HIJRI"]
+}
 
 }
 

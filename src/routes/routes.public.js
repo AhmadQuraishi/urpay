@@ -16,7 +16,10 @@ import {Registration_ConfirmPasscode} from "../container/auth.registration.passc
 import {Registration_AbsherVerification_OTP} from "../container/auth.registration.absherVerification.otp";
 import {EnableBiometrics, Auth_EnableBiometrics} from "../container/auth.enableBiometrics";
 import {Auth_EnableNotifications} from "../container/auth.enableNotifications";
-
+import ExpiryIDVerification from "../container/auth.login.forgetpasscode.ExpiryIDVerification";
+import {ForgotPasscode_ConfirmPasscode} from "../container/auth.forgotPasscode.passcode.conform";
+import { ForgotPasscode_Passcode } from "../container/auth.forgotPasscode.passcode";
+import {ForgotPasscode_OTP} from "../container/auth.forgetPasscode.otp"
 
 const StackNavigation = createStackNavigator();
 
@@ -92,6 +95,36 @@ const PublicRoutes = [
     {
         name: 'TopupCardManage',
         component: Topup_CardManagement
+    },
+
+    {
+        name: "ExpiryIDVerification",
+        component: ExpiryIDVerification,
+        iconName: "dashboard2",
+        label: "ExpiryIDVerification",
+        visible: true,
+    },
+    {
+        name: "ForgotPasscode_Passcode",
+        component: ForgotPasscode_Passcode,
+        iconName: "dashboard2",
+        label: "ForgotPasscode_Passcode",
+        visible: true,
+    },
+
+    {
+        name: "ForgotPasscode_ConfirmPasscode",
+        component: ForgotPasscode_ConfirmPasscode,
+        iconName: "dashboard2",
+        label: "ForgotPasscode_ConfirmPasscode",
+        visible: true,
+    },
+    {
+        name: "ForgotPasscode_OTP",
+        component: ForgotPasscode_OTP,
+        iconName: "dashboard2",
+        label: "ForgotPasscode_OTP",
+        visible: true,
     },
 
 

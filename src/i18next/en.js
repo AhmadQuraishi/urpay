@@ -312,6 +312,7 @@ export const en = {
             18: 'You have been verified as an AlRajhi Bank customer',
             19: 'Please enter your iqama expiry date',
             20: 'Biometric is disabled on this device. Please enable the biometric from settings to be able to use this feature',
+            21:'The passcode should not be in sequence or consecutive'
         },
     },
     beneficiaries: {

@@ -18,19 +18,18 @@ import {AppHeader} from '../AppHeader';
 import Button from '../Button';
 import {Util} from '../../util';
 import {Amount} from '../Amount';
-import {ProgressBar} from '../ProgressBar';
 import {useTranslation} from 'react-i18next';
 import Switcher from '../inputFields/Switcher';
 import {AppStyles} from '../../App.style';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useSelector} from 'react-redux';
-import {LOGIN_STATUS} from '../../redux/redux.actions/setLoginStatus';
 import InputField from '../inputFields/TextInputField';
 import {Form} from '../Form';
 import FormBody from '../FormBody';
 import {SelectInput} from '../inputFields/SelectInput';
-import type {TransferProcessType} from '../TransferProcess';
 import {Field} from 'formik';
+import {EnterAmount_AmountSection} from './amountSection';
+import {EnterAmount_SplitBillGroup} from './splitBillGroup';
 import {EnterAmount_LimitInfo} from './limitInfo';
 
 export type EnterAmountExtraFieldsType = { includeFees?: boolean, purposeOfTransfer?: string, description?: stting }
@@ -57,9 +56,6 @@ type Props = {
 const Pages_EnterAmt = (props: Props) => {
     const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
-    const textRef = useRef(null);
-    const [amount, setAmount] = React.useState('0.00');
-    const [inputFieldVal, setInputFieldVal] = React.useState();
     const [includeFeesFlag, setIncludeFeesFlag] = React.useState(null);
     const [loading, setLoader] = React.useState(false);
     const [consumedLimit, setConsumedLimit] = React.useState(0);
@@ -129,77 +125,6 @@ const Pages_EnterAmt = (props: Props) => {
         }
     };
 
-    const changingAmount = (value) => {
-        const numberReg = new RegExp('^\\d*\\.?\\d*$');
-        const valid = numberReg.test(value);
-
-        if (valid === false && value !== '') {
-            return;
-        }
-        if (value === '') {
-            setInputFieldVal('');
-            setAmount('0.00');
-            return;
-        }
-
-
-        if (props.decimalFormatted === false) {
-            amountToSend.current = value;
-            if (calculateLimitProgress(value).reachMax === false) {
-                setInputFieldVal(value);
-                setAmount(Util.Functions.MoneyFormat(value));
-            } else {
-                Util.Functions.ShakeAnimation(shakeAnimation);
-            }
-            return;
-        }
-
-        let leftValues;
-        let rightValues;
-
-        //store the actual value without formatting
-        amountToSend.current = value;
-        if (value.length > 4) {
-            leftValues = Util.Functions.MoneyFormat(value.slice(0, -2), 0);
-            rightValues = value.slice(-2);
-        } else {
-            const newVal = '0000' + value;
-            leftValues = newVal.slice(-4, -2);
-            rightValues = newVal.slice(-2);
-
-        }
-
-
-        if (calculateLimitProgress().reachMax === false) {
-            setInputFieldVal(value);
-            setAmount(leftValues + '.' + rightValues);
-        }
-    };
-
-    /**
-     * Calculate progress bar percentage.
-     * amt: pass the user entered amount before set the state. will be used in "changingAmount" function
-     */
-    const calculateLimitProgress = (amt: string) => {
-        let enteredAmt;
-        if (amt) {
-            enteredAmt = amt.replace(',', '');
-        } else {
-            enteredAmt = amount.replace(',', '');
-        }
-        enteredAmt = parseFloat(enteredAmt);
-
-        const balance = reduxState.UserDetails.availableBalance;
-        const remaining = parseFloat(consumedLimit);
-        const max = txnMaxLimit;
-        const percentage = ((enteredAmt + remaining) / max) * 100;
-
-        return ({
-            percentage: percentage > 100 ? 100 : percentage,
-            reachMax: percentage > 100,
-        });
-    };
-
     /**
      * called when we change the switch
      * @type {function(*=): void}
@@ -208,9 +133,6 @@ const Pages_EnterAmt = (props: Props) => {
         setIncludeFeesFlag(value);
     }, []);
 
-    const onPurposeChange = (type: '', value) => {
-        console.log('Type: ', type, value);
-    };
 
     const showLimitsInfoToggle = () => {
         setShowInfoLimit(!showInfoLimit);
@@ -221,52 +143,26 @@ const Pages_EnterAmt = (props: Props) => {
             Util.Functions.ShakeAnimation(shakeAnimation);
             return Promise.resolve();
         }
-        textRef.current.blur();
-        props.action(amountToSend.current, amount, {
+        Keyboard.dismiss();
+        const formattedAmt = Util.Functions.MoneyFormat(amountToSend.current);
+        props.action(amountToSend.current, formattedAmt, {
             note: values.note,
             description: values.description,
-            purposeOfTransfer: values.purposeOfTransfer,
+            purposeOfTransfer: values.purposeOfTransfer || '001',
         });
         return Promise.resolve();
-    }, [textRef, amount]);
+    };
 
 
     return (
         <View style={style.container}>
             <AppHeader headerText={props.headerTitle} leftIcon={{icon: props.closeIcon, action: props.closeAction}}
                        rightIcon={[{icon: 'Info', fill: AppStyles.base_color_10, action: showLimitsInfoToggle}]}/>
-            <TextInput
-                style={style.textinput}
-                value={inputFieldVal}
-                autoFocus={true}
-                ref={textRef}
-                blurOnSubmit={false}
-                keyboardType={Platform.OS == 'android' ? 'numeric' : 'numeric'}
-                onChangeText={changingAmount}
-            />
-
-            <View style={style.moneyContainer}>
-                <Text size={6} weight={'regular'} style={{textAlign: 'center'}}>
-                    {t('topUp.enterAmt')}
-                </Text>
-                <TouchableWithoutFeedback onPress={() => textRef.current.focus()}>
-                    <Animated.View style={{
-                        flexDirection: 'row', justifyContent: 'center', marginTop: 10, transform: [{
-                            translateX: shakeAnimation.interpolate({
-                                inputRange: [0, 0.33, 0.66, 1],
-                                outputRange: [0, -20, 20, 0],
-                            }),
-                        }],
-                    }}>
-                        <Amount amount={amount} currency={'SAR'} amountStyle={{fontSize: Util.Functions.FontSize(15)}}/>
-                    </Animated.View>
-                </TouchableWithoutFeedback>
-            </View>
-            {
-                props.showAccountInfo &&
-                <ProgressBar startColor={'red'} endColor={'blue'} percentage={`${calculateLimitProgress().percentage}%`}
-                             style={{borderRadius: 0}}/>
-            }
+            <EnterAmount_AmountSection decimalFormatted={false}
+                                       showAccountInfo={props.showAccountInfo}
+                                       amountToSendRef={amountToSend}
+                                       maxLimit={txnMaxLimit} txnType={props.txnType}
+                                       shakeAnimation={shakeAnimation} consumedLimit={consumedLimit}/>
             <Form onSubmit={onSubmit} initialValues={{}}>
                 {
                     ({handleSubmit, isSubmitting}) => (
@@ -334,7 +230,7 @@ const Pages_EnterAmt = (props: Props) => {
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
-                                    ].indexOf(props.txnType) > -1 &&
+                                    ].indexOf(props.txnType) ==='ABCD' &&
                                     <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
                                            component={SelectInput}
                                            options={[{label: 'Testing', value: '001'}]}/>

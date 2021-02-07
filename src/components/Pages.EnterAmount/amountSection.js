@@ -1,0 +1,213 @@
+// @flow
+import * as React from 'react';
+import {Animated, Platform, TextInput, TouchableWithoutFeedback, View} from 'react-native';
+import {style} from './style';
+import Text from '../Text';
+import {Amount} from '../Amount';
+import {Util} from '../../util';
+import {ProgressBar} from '../ProgressBar';
+import {useTranslation} from 'react-i18next';
+import {AppStyles} from '../../App.style';
+
+type Props = {
+    txnType: string,
+    decimalFormatted: boolean,
+    amountToSendRef: any,
+    showAccountInfo?: boolean,
+    maxLimit: number,
+    consumedLimit: number,
+    shakeAnimation: any,
+};
+export const EnterAmount_AmountSection = (props: Props) => {
+    const {t} = useTranslation();
+    const [amount, setAmount] = React.useState('0.00');
+    const [inputFieldVal, setInputFieldVal] = React.useState();
+    const textRef1 = React.useRef();
+
+    const changingAmount = (value) => {
+        const numberReg = new RegExp('^\\d*\\.?\\d*$');
+        const valid = numberReg.test(value);
+
+        if (valid === false && value !== '') {
+            return;
+        }
+        if (value === '') {
+            setInputFieldVal('');
+            setAmount('0.00');
+            return;
+        }
+
+        if (props.decimalFormatted === false) {
+            props.amountToSendRef.current = value;
+            if (calculateLimitProgress(value).reachMax === false) {
+                setInputFieldVal(value);
+                setAmount(Util.Functions.MoneyFormat(value));
+            } else {
+                Util.Functions.ShakeAnimation(props.shakeAnimation);
+            }
+            return;
+        }
+
+        let leftValues;
+        let rightValues;
+
+        //store the actual value without formatting
+        props.amountToSendRef.current = value;
+        if (value.length > 4) {
+            leftValues = Util.Functions.MoneyFormat(value.slice(0, -2), 0);
+            rightValues = value.slice(-2);
+        } else {
+            const newVal = '0000' + value;
+            leftValues = newVal.slice(-4, -2);
+            rightValues = newVal.slice(-2);
+
+        }
+
+
+        if (calculateLimitProgress().reachMax === false) {
+            setInputFieldVal(value);
+            setAmount(leftValues + '.' + rightValues);
+        }
+    };
+
+
+    /**
+     * Calculate progress bar percentage.
+     * amt: pass the user entered amount before set the state. will be used in "changingAmount" function
+     */
+    const calculateLimitProgress = (amt: string) => {
+        let enteredAmt;
+        if (amt) {
+            enteredAmt = amt.replace(',', '');
+        } else {
+            enteredAmt = amount.replace(',', '');
+        }
+        enteredAmt = parseFloat(enteredAmt);
+
+        // const balance = reduxState.UserDetails.availableBalance;
+        const remaining = parseFloat(props.consumedLimit);
+        const max = props.maxLimit;
+        const percentage = ((enteredAmt + remaining) / max) * 100;
+
+        return ({
+            percentage: percentage > 100 ? 100 : percentage,
+            reachMax: percentage > 100,
+        });
+    };
+
+
+    /**
+     * check if two fields are enabled, this will be based on txn type
+     * @returns {boolean}
+     */
+    const isTwoInputsEnabled = (): boolean => {
+        return false;
+        return [Util.Constants.TRANSACTION_REQUEST_TYPES.BULK_TRANSFER].indexOf(props.txnType) > -1;
+    };
+
+    /**
+     * Get input field top section label
+     * @returns {{label1: string, label2: string}|{label1: string}}
+     */
+    const getInputFieldsLabels = (): { label1: string, label2?: string } => {
+        return ({label1: t('general.enterAmt')});
+        switch (props.txnType) {
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.BULK_TRANSFER:
+                return ({label1: t('general.youPay'), label2: t('general.theyPay')});
+            default:
+                return ({label1: t('general.enterAmt')});
+        }
+    };
+
+    return (
+        <>
+            <TextInput
+                ref={textRef1}
+                style={style.textinput}
+                value={inputFieldVal}
+                autoFocus={true}
+                blurOnSubmit={false}
+                keyboardType={Platform.OS === 'android' ? 'numeric' : 'numeric'}
+                onChangeText={changingAmount}
+            />
+
+            {
+                isTwoInputsEnabled() === false ?
+                    <View style={style.moneySectionContainer}>
+                        <View style={style.moneyContainer}>
+                            <Text size={6} weight={'regular'} style={{textAlign: 'center'}}>
+                                {getInputFieldsLabels().label1}
+                            </Text>
+                            <TouchableWithoutFeedback onPress={() => textRef1.current.focus()}>
+                                <Animated.View style={{
+                                    flexDirection: 'row', justifyContent: 'center', marginTop: 10, transform: [{
+                                        translateX: props.shakeAnimation.interpolate({
+                                            inputRange: [0, 0.33, 0.66, 1],
+                                            outputRange: [0, -20, 20, 0],
+                                        }),
+                                    }],
+                                }}>
+                                    <Amount amount={amount} currency={'SAR'}
+                                            amountStyle={{fontSize: Util.Functions.FontSize(15)}}/>
+                                </Animated.View>
+                            </TouchableWithoutFeedback>
+                        </View>
+                    </View>
+                    :
+                    <View style={style.moneySectionContainer}>
+                        <View style={style.moneyContainer}>
+                            <Text size={6} weight={'regular'} style={{textAlign: 'center'}}>
+                                {getInputFieldsLabels().label1}
+                            </Text>
+                            <TouchableWithoutFeedback onPress={() => textRef1.current.focus()}>
+                                <View style={style.moneyFieldBorder}>
+                                    <Animated.View style={{
+                                        flexDirection: 'row', justifyContent: 'center', marginTop: 10, transform: [{
+                                            translateX: props.shakeAnimation.interpolate({
+                                                inputRange: [0, 0.33, 0.66, 1],
+                                                outputRange: [0, -20, 20, 0],
+                                            }),
+                                        }],
+                                    }}>
+                                        <Amount amount={amount} currency={'SAR'}
+                                                amountStyle={{fontSize: Util.Functions.FontSize(15)}}/>
+                                    </Animated.View>
+                                </View>
+                            </TouchableWithoutFeedback>
+                        </View>
+                        <View style={style.moneyContainer}>
+                            <Text size={6} weight={'regular'} style={{textAlign: 'center'}}>
+                                {getInputFieldsLabels().label2}
+                            </Text>
+                            <TouchableWithoutFeedback onPress={() => textRef2.current.focus()}>
+                                <View style={style.moneyFieldBorder}>
+                                    <Animated.View style={{
+                                        flexDirection: 'row', justifyContent: 'center', marginTop: 10, transform: [{
+                                            translateX: props.shakeAnimation.interpolate({
+                                                inputRange: [0, 0.33, 0.66, 1],
+                                                outputRange: [0, -20, 20, 0],
+                                            }),
+                                        }],
+                                    }}>
+                                        <Amount amount={amount2} currency={'SAR'}
+                                                amountStyle={{fontSize: Util.Functions.FontSize(15)}}/>
+                                    </Animated.View>
+                                </View>
+                            </TouchableWithoutFeedback>
+                        </View>
+                    </View>
+            }
+            {
+                props.showAccountInfo &&
+                <ProgressBar startColor={AppStyles.gradiant_color_1[0]} endColor={AppStyles.gradiant_color_1[1]}
+                             percentage={`${calculateLimitProgress().percentage}%`}
+                             style={{borderRadius: 0}}/>
+            }
+        </>
+    );
+};
+
+EnterAmount_AmountSection.defaultProps = {
+    decimalFormatted: false,
+};
+

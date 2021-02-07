@@ -31,15 +31,43 @@ export const style = StyleSheet.create({
         backgroundColor: AppStyles.base_color_10,
     },
 
-    moneyContainer: {
-        paddingTop: 30,
+    moneySectionContainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingHorizontal: AppStyles.page_padding,
         height: 150,
     },
-
+    moneyContainer: {
+        // paddingTop: 30,
+        flex: 1,
+        paddingHorizontal: 5,
+    },
+    moneyFieldBorder: {
+        borderTopWidth: 1,
+        borderTopColor: AppStyles.base_color_7,
+        marginTop: 10,
+    },
     butt: {
         marginTop: 20,
         width: '95%',
         alignSelf: 'center',
+    },
+    splitBillItemContainer: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginTop: 20,
+    },
+    splitBillItemLeft: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
+    splitBillItemCurrency: {
+        position: 'absolute',
+        right: 5,
+        top: 5,
+        zIndex: 5,
     },
 
     limitInfo_tb_container: {

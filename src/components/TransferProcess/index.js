@@ -387,18 +387,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
 
     //used when the user slide the confirmation
     const onConfirm = async () => {
-        //check if the user is logged in then we don't have to authenticate user
-        if (reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
-            onSubmit();
-            //return reject() to reset the slider
-            return Promise.reject();
-        }
-        const cred = await Util.Functions.BioAuthentication(Util.Constants.BIO_AUTH_OPTIONS);
-        if (cred) {
-            await onSubmit(cred.password);
-        } else {
-            setShowPasscode(true);
-        }
+        onSubmit();
         return Promise.reject();
     };
 

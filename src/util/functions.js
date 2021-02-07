@@ -1360,6 +1360,13 @@ class Functions {
         Linking.openURL(`whatsapp://send?text=${message}&phone=${phone}`);
     }
 
+    PasscodeValidation(passcode: string): boolean {
+        //check same number
+        const sequenceCheck = '0123456789012345789';
+        const sameNumRegExp = new RegExp('^([0-9])\\1*$');
+        return (sameNumRegExp.test(passcode) === false && sequenceCheck.indexOf(passcode) === -1);
+    }
+
 }
 
 

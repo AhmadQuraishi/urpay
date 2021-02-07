@@ -82,31 +82,26 @@ const  ForgetPassword=( props: Props)=>{
         //check if the user is registered
         try {
             //check if the user is registered in
-            console.log({
-                expiryDate: values.expiryDate,
-                dateOfBirth: values.dateOfBirth
-            })
             const result = await API.API_Calls.Authentication.passwordResetAuthorization({
                 mobileNumber: reduxState.LoginProcessStatues.mobile,
                   poiNumber: reduxState.LoginProcessStatues.poiNumber,
                   validationFields: newValues
-
             });
-
             //check if there is an error
             if(result.withError === true){
                 dispatch(SetToast(API.getErrorMessage(result.errorCode), 'danger'));
                 actions.setSubmitting(false);
                 return;
-            } else if (result.body.status === "Denied") {
+            }
+            else if (result.body.status === "Denied") {
                 dispatch(SetToast(t('API ERROR'), 'warning'));
                 actions.setSubmitting(false);
                 return;
             }
         } catch (e) {
-            console.log("catching")
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "warning"));
             actions.setSubmitting(false);
+            return
         }
 
         //send the OTP

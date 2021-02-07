@@ -19,89 +19,89 @@ export type GetCardsDetailsReqType = {
 export type GetCardsDetailsResType = {
     accountDetailsList: {
         accountDetails: {
-            institutionCode: "string", accountNumber: "string",
+            institutionCode:string, accountNumber: string,
             currency: {
-                currCode: "string",
-                alphaCode: "string"
+                currCode: string,
+                alphaCode: string
             },
-            accountTypeCode: "string",
-            classId: 1,
-            accountStatus: "string",
-            vipFlag: "0",
-            blockedAmount: 0,
-            unclearCredit: 0,
-            availableBalance: 0,
-            availableBalanceToSpend: 0,
-            creditLimit: 0,
-            remainingCashLimit: 0,
-            userData1: "string",
-            userData2: "string",
-            userData3: "string",
-            userData: "string",
-            userData5: "string"
+            accountTypeCode:string,
+            classId:number,
+            accountStatus: string,
+            vipFlag: number,
+            blockedAmount:number,
+            unclearCredit: number,
+            availableBalance: number,
+            availableBalanceToSpend: number,
+            creditLimit: number,
+            remainingCashLimit: number,
+            userData1: string,
+            userData2: string,
+            userData3:string,
+            userData: string,
+            userData5: string
         }
     }[],
     cardDetailsList:
         {
             cardDetails: {
                 responseCardIdentifier: {
-                    pan: "string",
-                    maskedPan: "string",
-                    vPan: "string",
-                    seqno: 0
+                    pan: string,
+                    maskedPan:string,
+                    vPan:string,
+                    seqno: number
                 },
                 expiryDate: "2021-02-03",
                 effectiveDate: "2021-02-03",
-                cardStatus: "string",
+                cardStatus: string,
                 oldPlasticExpiryDate: "2021-02-03",
-                oldPlasticCardStatus: "string",
-                embossingName: "string",
-                title: "string",
-                firstName: "string",
-                lastName: "string",
-                additional: true,
+                oldPlasticCardStatus:string,
+                embossingName:string,
+                title: string,
+                firstName: string,
+                lastName: string,
+                additional: boolean,
                 batchNumber: 0,
-                serviceCode: "string",
-                kinship: "string",
+                serviceCode: string,
+                kinship: string,
                 dateOfBirth: "2021-02-03",
                 lastActivity: "2021-02-03T11:19:22.185Z",
                 lastStatusChangeDate: "2021-02-03",
                 activationDate: "2021-02-03",
                 dateLastIssued: "2021-02-03",
-                PVV: "string",
-                userData: "string",
-                userData1: "string",
-                userData2: "string",
-                userData3: "string",
-                userData4: "string",
-                userData5: "string",
-                memo: "string",
+                PVV: string,
+                userData: string,
+                userData1: string,
+                userData2: string,
+                userData3:string,
+                userData4: string,
+                userData5: string,
+                memo: string,
                 cardAuthorizationParameters:
                     {
-                        position: 0,
-                        value: "string"
+                        position:number,
+                        value: string
                     }[],
-                l10NTitle: "string",
-                l10NFirstName: "string",
-                l10NLastName: "string"
+                l10NTitle: string,
+                l10NFirstName: string,
+                l10NLastName: string
             },
             cardPinDetailsList: {
-                pinTries: 0,
-                pinType: 1,
+                pinTries:number,
+                pinType: number,
                 dateSet: "2021-02-03",
                 dateChanged: "2021-02-03"
             }[],
             cardProduct: {
-                institutionCode: "string",
-                productCode: "string",
-                description: "string",
-                bin: "string",
-                deniedServices: [0],
+                institutionCode: string,
+                productCode: string,
+                description: string,
+                bin: string,
+                deniedServices: [number],
                 localeDescriptionsList:
                     {
-                        locale: "string",
-                        shortDescription: "string",
-                        description: "string"
+                        locale: string,
+                        shortDescription: string,
+                        description: string
                     }[]
 
             }
@@ -116,45 +116,45 @@ export type GetCardsListInquiryResType = {
         {
             cardDetails: {
                 responseCardIdentifier: {
-                    pan: "string",
-                    maskedPan: "string",
-                    vPan: "string",
-                    seqno: 0
+                    pan: string,
+                    maskedPan: string,
+                    vPan: string,
+                    seqno: number
                 },
                 expiryDate: "2021-02-04",
                 effectiveDate: "2021-02-04",
-                cardStatus: "string",
+                cardStatus: string,
                 oldPlasticExpiryDate: "2021-02-04",
-                oldPlasticCardStatus: "string",
-                embossingName: "string",
-                title: "string",
-                firstName: "string",
-                lastName: "string",
+                oldPlasticCardStatus: string,
+                embossingName: string,
+                title: string,
+                firstName: string,
+                lastName: string,
                 additional: true,
-                batchNumber: 0,
-                serviceCode: "string",
+                batchNumber: number,
+                serviceCode: string,
                 kinship: "string",
                 dateOfBirth: "2021-02-04",
                 lastActivity: "2021-02-04T12:10:26.072Z",
                 lastStatusChangeDate: "2021-02-04",
                 activationDate: "2021-02-04",
                 dateLastIssued: "2021-02-04",
-                PVV: "string",
-                userData: "string",
-                userData1: "string",
-                userData2: "string",
-                userData3: "string",
-                userData4: "string",
-                userData5: "string",
-                memo: "string",
+                PVV: string,
+                userData:string,
+                userData1: string,
+                userData2: string,
+                userData3: string,
+                userData4: string,
+                userData5: string,
+                memo: string,
                 cardAuthorizationParameters:
                     {
-                        position: 0,
-                        value: "string"
+                        position: number,
+                        value: string
                     }[],
-                l10NTitle: "string",
-                l10NFirstName: "string",
-                l10NLastName: "string"
+                l10NTitle: string,
+                l10NFirstName: string,
+                l10NLastName: string
             }
         }[]
 
@@ -171,52 +171,52 @@ export type GetCardFeeReqType = {
 export type GetCardFeeResType = {
 
     responseCardIdentifier: {
-        pan: "string",
-        maskedPan: "string",
-        vPan: "string",
-        seqno: 0
+        pan: string,
+        maskedPan: string,
+        vPan: string,
+        seqno: number
     },
     applicableFeeList:
         {
-            feeProfileCode: "string",
-            feeProfileDescription: "string",
+            feeProfileCode: string,
+            feeProfileDescription: string,
             feeOperation: {
-                feeCode: 0,
-                description: "string",
+                feeCode:number,
+                description: string,
                 cyclic: true
             },
-            description: "string",
+            description: string,
             cycleDetails: {
-                code: "string",
-                description: "string",
-                cycleBase: 0,
-                cycleMultiplier: 0,
-                cycleStart: 0,
-                cycleDay: 0,
-                cycleMonth: 0
+                code: string,
+                description: string,
+                cycleBase: number,
+                cycleMultiplier: number,
+                cycleStart: number,
+                cycleDay: number,
+                cycleMonth: number
             },
-            feeDateField: "string",
-            feeAmount: 0,
-            supplementaryFeeAmount: 0,
+            feeDateField: string,
+            feeAmount: number,
+            supplementaryFeeAmount: number,
             additionalConditionList:
                 {
-                    conditionCode: "string",
-                   conditionValue: "string"
+                    conditionCode: string,
+                   conditionValue: string
                 }[],
            feeOverrideList:
                 {
-                    description: "string",
-                    enabled: true,
-                    priority: 0,
-                    overrideAmount: 0,
-                    overrideSupplementaryAmount: 0,
-                    startDate: "2021-02-04",
-                    endDate: "2021-02-04",
-                    applyToAll: true,
+                    description: string,
+                    enabled: boolean,
+                    priority: number,
+                    overrideAmount: number,
+                    overrideSupplementaryAmount: number,
+                    startDate: string,//date
+                    endDate: string,//date
+                    applyToAll: boolean,
                     feeOverrideScopeList:
                         {
-                            overrideScopeType: "string",
-                            overrideValue: "string"
+                            overrideScopeType: string,
+                            overrideValue: string
                         }[]
                 }[]
         }[]
@@ -234,17 +234,124 @@ export type GetCardEmbossingInfoReqType = {
 
 export type GetCardEmbossingInfoResType = {
 
-    track1: "string",
-    track2: "string",
-    track3: "string",
-    emvTrack1: "string",
-    emvTrack2: "string",
-    clearPan: "string",
-    pinBlock: "string",
-    cvv: "string",
-   cvv2: "string",
-    iCvv: "string",
-    pvv: "string"
+    track1: string,
+    track2: string,
+    track3: string,
+    emvTrack1: string,
+    emvTrack2: string,
+    clearPan: string,
+    pinBlock: string,
+    cvv: string,
+   cvv2: string,
+    iCvv: string,
+    pvv: string
 
 }
+export type CardManageReqType = {
+    action: number,
+    institutionCode: string,
+    vPan: string,
+    customerCode: string
+}
 
+
+export type CardManageResType = {
+
+    customerDetails: {
+        customerCode: string,
+        idNumber: string,
+        typeId: 0,
+        preferredLanguage: string,
+        externalCustomerCode: string,
+        title: string,
+        firstName: string,
+        lastName:string,
+        dateOfBirth: string,//date
+        userData1: string,
+        userData2: string,
+        userData3: string,
+        userData4: string,
+        customerSegment: string
+    },
+    accountDetailsList:
+        {
+            institutionCode: string,
+            accountNumber: string,
+            currency: {
+                currCode: string,
+                alphaCode: string
+            },
+            accountTypeCode: string,
+            classId: number,
+            accountStatus: string,
+            vipFlag: string,
+            blockedAmount: number,
+            unclearCredit: number,
+            availableBalance: number,
+            availableBalanceToSpend: number,
+            creditLimit: number,
+            remainingCashLimit:number,
+            userData1: string,
+            userData2: string,
+            userData3: string,
+            userData4: string,
+            userData5: string
+        }[],
+    cardDetailsList:
+        {
+            cardDetails: {
+                responseCardIdentifier: {
+                    maskedPan: string,
+                    vPan: string,
+                    seqno: number
+                },
+                expiryDate:string,//date
+                effectiveDate: string,//date
+                cardStatus: string,
+                oldPlasticExpiryDate: string,//date
+                oldPlasticCardStatus: string,
+                embossingName: string,
+                title: string,
+                firstName: string,
+                lastName: string,
+                additional: boolean,
+                batchNumber: number,
+                serviceCode:string,
+                kinship: string,
+                dateOfBirth: string,//date
+                lastActivity: string,//date
+                lastStatusChangeDate: string,//date
+                activationDate: string,//date
+                dateLastIssued: string,//date
+                PVV: string,
+                userData: string,
+                userData1: string,
+                userData2: string,
+                userData3: string,
+                userData4: string,
+                userData5: string,
+                memo:string,
+                cardAuthorizationParameters:
+                    {
+                        position: number,
+                        value: string
+                    }[],
+                l10NTitle: string,
+                l10NFirstName: string,
+                l10NLastName: string
+            },
+           cardProduct: {
+                institutionCode: string,
+                productCode: string,
+                description: string,
+                bin: string,
+                deniedServices: number[],
+                localeDescriptionsList:
+                    {
+                        locale: string,
+                        shortDescription: string,
+                        description: string
+                    }[]
+           }
+        }[]
+}

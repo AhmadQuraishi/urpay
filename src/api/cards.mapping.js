@@ -4,7 +4,8 @@ import type {
     GetCardsDetailsResType, GetCardsDetailsReqType,
     GetCardsListInquiryReqType, GetCardsListInquiryResType,
     GetCardFeeResType, GetCardFeeReqType,
-    GetCardEmbossingInfoResType,GetCardEmbossingInfoReqType
+    GetCardEmbossingInfoResType, GetCardEmbossingInfoReqType,
+    CardManageResType, CardManageReqType
 
 } from './cards.types';
 
@@ -343,6 +344,158 @@ class CardsMapping {
         );
     }
 
+
+    cardManageRes(res: any): { body: CardManageResType } & APIResponseType{
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    customerDetails: {
+                        customerCode: body.CustomerDetails.CustomerCode,
+                        idNumber: body.CustomerDetails.IdNumber,
+                        typeId:body.CustomerDetails.TypeId ,
+                        preferredLanguage: body.CustomerDetails.P,
+                        externalCustomerCode: body.CustomerDetails.ExternalCustomerCode,
+                        title: body.CustomerDetails.Title,
+                        firstName: body.CustomerDetails.FirstName,
+                        lastName:body.CustomerDetails.LastName,
+                        dateOfBirth: body.CustomerDetails.DateOfBirth,//date
+                        userData1:body.CustomerDetails.UserData1,
+                        userData2: body.CustomerDetails.UserData2,
+                        userData3: body.CustomerDetails.UserData3,
+                        userData4: body.CustomerDetails.UserData4,
+                        customerSegment: body.CustomerDetails.CustomerSegment
+                    },
+                    accountDetailsList:body.AccountDetailsList.map(elm=>({
+
+                        institutionCode: elm.InstitutionCode,
+                        accountNumber:  elm.AccountNumber,
+                        currency: {
+                            currCode:  elm.Currency.CurrCode,
+                            alphaCode:  elm.Currency.AlphaCode
+                        },
+                        accountTypeCode:  elm.AccountTypeCode,
+                        classId:  elm.ClassId,
+                        accountStatus:  elm.AccountStatus,
+                        vipFlag:  elm.VipFlag,
+                        blockedAmount:  elm.BlockedAmount,
+                        unclearCredit:  elm.UnclearCredit,
+                        availableBalance:  elm.AvailableBalance,
+                        availableBalanceToSpend:  elm.AvailableBalanceToSpend,
+                        creditLimit:  elm.CreditLimit,
+                        remainingCashLimit: elm.RemainingCashLimit,
+                        userData1:  elm.UserData1,
+                        userData2:  elm.UserData2,
+                        userData3:  elm.UserData3,
+                        userData4:  elm.UserData4,
+                        userData5:  elm.UserData5
+
+                    })),
+                    cardDetailsList:body.CardDetailsList.map(x=>({
+
+                        cardDetails: x.CardDetails.map(elm=>({
+                            responseCardIdentifier: {
+                                maskedPan: elm.ResponseCardIdentifier.MaskedPan,
+                                vPan: elm.ResponseCardIdentifier.VPan,
+                                seqno: elm.ResponseCardIdentifier.Seqno
+                            },
+                            expiryDate:elm.ExpiryDate,//date
+                            effectiveDate: elm.EffectiveDate,//date
+                            cardStatus: elm.CardStatus,
+                            oldPlasticExpiryDate: elm.OldPlasticExpiryDate,//date
+                            oldPlasticCardStatus: elm.OldPlasticCardStatus,
+                            embossingName: elm.EmbossingName,
+                            title: elm.Title,
+                            firstName: elm.FirstName,
+                            lastName: elm.LastName,
+                            additional: elm.Additional,
+                            batchNumber: elm.BatchNumber,
+                            serviceCode:elm.,
+                            kinship: elm.,
+                            dateOfBirth: elm.,//date
+                            lastActivity: elm.,//date
+                            lastStatusChangeDate: elm.,//date
+                            activationDate: elm.,//date
+                            dateLastIssued: elm.,//date
+                            PVV: elm.,
+                            userData: elm.,
+                            userData1: string,
+                            userData2: string,
+                            userData3: string,
+                            userData4: string,
+                            userData5: string,
+                            memo:string,
+                            cardAuthorizationParameters:
+                                {
+                                    position: number,
+                                    value: string
+                                }[],
+                            l10NTitle: string,
+                            l10NFirstName: string,
+                            l10NLastName: string})),
+                        cardProduct: {
+                            institutionCode: string,
+                            productCode: string,
+                            description: string,
+                            bin: string,
+                            deniedServices: number[],
+                            localeDescriptionsList:
+                                {
+                                    locale: string,
+                                    shortDescription: string,
+                                    description: string
+                                }[]
+                        }
+                    }))
+
+
+                },
+            }
+        );
+
+
+    }
+    cardManageReq(res: any): { body: CardManageReqType } & APIResponseType{
+
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    action: number,
+                    institutionCode: string,
+                    vPan: string,
+                    customerCode: string
+                },
+            }
+        );
+
+    }
 }
 
 export default CardsMapping;

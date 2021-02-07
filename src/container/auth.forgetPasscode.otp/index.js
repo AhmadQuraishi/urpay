@@ -31,12 +31,15 @@ export const ForgotPasscode_OTP = (props: Props) => {
                 //call OTP API
 
                 const response = await API.API_Calls.Authentication.validateOTP({
-                    purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE,
+                    purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_RESET_PASSWORD,
                     mobileNumber: reduxState.LoginProcessStatues.mobile,
                     otp: OTP,
                     otpRef: reduxState.LoginProcessStatues.otpRef,
                     otpToken: reduxState.LoginProcessStatues.otpToken,
                 });
+                if (response.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                } else {
                 setSubmitting(false);
                 resolve();
                 //set OTP in reducer
@@ -47,7 +50,7 @@ export const ForgotPasscode_OTP = (props: Props) => {
                 }
                 props.navigation.navigate("ForgotPasscode_Passcode")
 
-            } catch (e) {
+            } }catch (e) {
                 setSubmitting(false);
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
                 props.navigation.navigate("Login")

@@ -340,7 +340,7 @@ const Pages_EnterAmt = (props: Props) => {
                                            options={[{label: 'Testing', value: '001'}]}/>
                                 }
                                 <Button style={style.butt} label={t('general.submit')} action={handleSubmit}
-                                        disabled={isSubmitting || props.disableButton}/>
+                                        disabled={isSubmitting || props.disableButton || loading}/>
                             </View>
                         </FormBody>
                     )

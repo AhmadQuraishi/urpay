@@ -106,6 +106,8 @@ export interface FunctionsInterface {
     ReadNotificationMessages(): Promise<*>,
 
     LayoutAnimation(animationType: 'easeInEaseOut' | 'spring'): void,
+
+    SendWhatsappMessage(phone: string, message: string): void
 }
 
 export type WalletTypes = 'C' | 'M';

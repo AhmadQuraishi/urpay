@@ -1357,6 +1357,10 @@ class Functions {
         }
     }
 
+    SendWhatsappMessage(phone: string, message: string): void {
+        Linking.openURL(`whatsapp://send?text=${message}&phone=${phone}`);
+    }
+
 }
 
 

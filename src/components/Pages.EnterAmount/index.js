@@ -138,8 +138,8 @@ const Pages_EnterAmt = (props: Props) => {
         setShowInfoLimit(!showInfoLimit);
     };
 
-    const onSubmit = React.useCallback((values) => {
-        if (amount <= 0) {
+    const onSubmit = (values) => {
+        if (amountToSend.current <= 0) {
             Util.Functions.ShakeAnimation(shakeAnimation);
             return Promise.resolve();
         }

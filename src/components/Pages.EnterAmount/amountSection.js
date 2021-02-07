@@ -13,7 +13,6 @@ type Props = {
     txnType: string,
     decimalFormatted: boolean,
     amountToSendRef: any,
-    amountToSend2Ref: any,
     showAccountInfo?: boolean,
     maxLimit: number,
     consumedLimit: number,
@@ -22,58 +21,30 @@ type Props = {
 export const EnterAmount_AmountSection = (props: Props) => {
     const {t} = useTranslation();
     const [amount, setAmount] = React.useState('0.00');
-    const [amount2, setAmount2] = React.useState('0.00');
     const [inputFieldVal, setInputFieldVal] = React.useState();
-    const [inputFieldVal2, setInputFieldVal2] = React.useState();
     const textRef1 = React.useRef();
-    const textRef2 = React.useRef();
 
-    const changingAmount = (amtIndex: 1 | 2, value) => {
+    const changingAmount = (value) => {
         const numberReg = new RegExp('^\\d*\\.?\\d*$');
         const valid = numberReg.test(value);
 
         if (valid === false && value !== '') {
-            if (amtIndex === 2) {
-                props.amountToSendRef2.current = '0';
-            } else {
-                props.amountToSendRef.current = '0';
-            }
             return;
         }
         if (value === '') {
-            if (amtIndex === 2) {
-                props.amountToSend2Ref.current = '0';
-                setInputFieldVal2('');
-                setAmount2('0.00');
-            } else {
-                props.amountToSendRef.current = '0';
-                setInputFieldVal('');
-                setAmount('0.00');
-            }
-
+            setInputFieldVal('');
+            setAmount('0.00');
             return;
         }
 
-
         if (props.decimalFormatted === false) {
-            if (amtIndex === 2) {
-                props.amountToSend2Ref.current = value;
-                if (calculateLimitProgress(value).reachMax === false) {
-                    setInputFieldVal2(value);
-                    setAmount2(Util.Functions.MoneyFormat(value));
-                } else {
-                    Util.Functions.ShakeAnimation(props.shakeAnimation);
-                }
+            props.amountToSendRef.current = value;
+            if (calculateLimitProgress(value).reachMax === false) {
+                setInputFieldVal(value);
+                setAmount(Util.Functions.MoneyFormat(value));
             } else {
-                props.amountToSendRef.current = value;
-                if (calculateLimitProgress(value).reachMax === false) {
-                    setInputFieldVal(value);
-                    setAmount(Util.Functions.MoneyFormat(value));
-                } else {
-                    Util.Functions.ShakeAnimation(props.shakeAnimation);
-                }
+                Util.Functions.ShakeAnimation(props.shakeAnimation);
             }
-
             return;
         }
 
@@ -81,6 +52,7 @@ export const EnterAmount_AmountSection = (props: Props) => {
         let rightValues;
 
         //store the actual value without formatting
+        props.amountToSendRef.current = value;
         if (value.length > 4) {
             leftValues = Util.Functions.MoneyFormat(value.slice(0, -2), 0);
             rightValues = value.slice(-2);
@@ -91,23 +63,10 @@ export const EnterAmount_AmountSection = (props: Props) => {
 
         }
 
-        const amt = leftValues + '.' + rightValues;
-        if (amtIndex === 2) {
-            props.amountToSend2Ref.current = value;
-            if (calculateLimitProgress(amt).reachMax === false) {
-                setInputFieldVal2(value);
-                setAmount2(amt);
-            } else {
-                Util.Functions.ShakeAnimation(props.shakeAnimation);
-            }
-        } else {
-            props.amountToSendRef.current = value;
-            if (calculateLimitProgress(amt).reachMax === false) {
-                setInputFieldVal(value);
-                setAmount(amt);
-            } else {
-                Util.Functions.ShakeAnimation(props.shakeAnimation);
-            }
+
+        if (calculateLimitProgress().reachMax === false) {
+            setInputFieldVal(value);
+            setAmount(leftValues + '.' + rightValues);
         }
     };
 
@@ -142,7 +101,7 @@ export const EnterAmount_AmountSection = (props: Props) => {
      * @returns {boolean}
      */
     const isTwoInputsEnabled = (): boolean => {
-        return true;
+        return false;
         return [Util.Constants.TRANSACTION_REQUEST_TYPES.BULK_TRANSFER].indexOf(props.txnType) > -1;
     };
 
@@ -151,6 +110,7 @@ export const EnterAmount_AmountSection = (props: Props) => {
      * @returns {{label1: string, label2: string}|{label1: string}}
      */
     const getInputFieldsLabels = (): { label1: string, label2?: string } => {
+        return ({label1: t('general.enterAmt')});
         switch (props.txnType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.BULK_TRANSFER:
                 return ({label1: t('general.youPay'), label2: t('general.theyPay')});
@@ -168,20 +128,8 @@ export const EnterAmount_AmountSection = (props: Props) => {
                 autoFocus={true}
                 blurOnSubmit={false}
                 keyboardType={Platform.OS === 'android' ? 'numeric' : 'numeric'}
-                onChangeText={changingAmount.bind(this, 1)}
+                onChangeText={changingAmount}
             />
-            {
-                isTwoInputsEnabled() &&
-                <TextInput
-                    ref={textRef2}
-                    style={style.textinput}
-                    value={inputFieldVal2}
-                    autoFocus={true}
-                    blurOnSubmit={false}
-                    keyboardType={Platform.OS === 'android' ? 'numeric' : 'numeric'}
-                    onChangeText={changingAmount.bind(this, 2)}
-                />
-            }
 
             {
                 isTwoInputsEnabled() === false ?
@@ -260,6 +208,6 @@ export const EnterAmount_AmountSection = (props: Props) => {
 };
 
 EnterAmount_AmountSection.defaultProps = {
-    decimalFormatted: true,
+    decimalFormatted: false,
 };
 

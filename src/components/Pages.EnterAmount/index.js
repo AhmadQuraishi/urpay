@@ -50,7 +50,6 @@ const Pages_EnterAmt = (props: Props) => {
     const [consumedLimit, setConsumedLimit] = React.useState(0);
     const [txnMaxLimit, setTxnMaxLimit] = React.useState(0);
     const amountToSend = React.useRef(0);
-    const amountToSend2 = React.useRef(0);
     const shakeAnimation = React.useRef(new Animated.Value(0)).current;
 
     React.useEffect(() => {
@@ -123,7 +122,7 @@ const Pages_EnterAmt = (props: Props) => {
         props.action(amountToSend.current, formattedAmt, {
             note: values.note,
             description: values.description,
-            purposeOfTransfer: values.purposeOfTransfer,
+            purposeOfTransfer: values.purposeOfTransfer || '001',
         });
         return Promise.resolve();
     };
@@ -132,9 +131,9 @@ const Pages_EnterAmt = (props: Props) => {
     return (
         <View style={style.container}>
             <AppHeader headerText={props.headerTitle} leftIcon={{icon: props.closeIcon, action: props.closeAction}}/>
-            <EnterAmount_AmountSection decimalFormatted={true}
+            <EnterAmount_AmountSection decimalFormatted={false}
                                        showAccountInfo={props.showAccountInfo}
-                                       amountToSendRef={amountToSend} amountToSend2Ref={amountToSend2}
+                                       amountToSendRef={amountToSend}
                                        maxLimit={txnMaxLimit} txnType={props.txnType}
                                        shakeAnimation={shakeAnimation} consumedLimit={consumedLimit}/>
             <Form onSubmit={onSubmit} initialValues={{}}>
@@ -204,14 +203,10 @@ const Pages_EnterAmt = (props: Props) => {
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
-                                    ].indexOf(props.txnType) > -1 &&
+                                    ].indexOf(props.txnType) ==='ABCD' &&
                                     <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
                                            component={SelectInput}
                                            options={[{label: 'Testing', value: '001'}]}/>
-                                }
-                                {
-                                    true &&
-                                    <EnterAmount_SplitBillGroup/>
                                 }
                                 <Button style={style.butt} label={t('general.submit')} action={handleSubmit}
                                         disabled={isSubmitting || props.disableButton || loading}/>

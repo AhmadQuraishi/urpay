@@ -70,7 +70,11 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     //This will be used in case of scanning consumer QR
     const [sendToDetails, setSendToDetails] = React.useState<{ value1: string, value2: string, value3?: string, value4?: string }>(null);
 
+    //this will have all extra fields in enter amount page. ex: purpose of transfer
     const [enterAmtScreenDetails, setEnterAmtScreenDetails] = React.useState<EnterAmountExtraFieldsType>({});
+
+    //this ref is passed to confirmation modal so we can close modal from here
+    const confirmModalRef = React.useRef();
 
 
     React.useEffect(() => {
@@ -250,6 +254,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     total: calculation.total,
                 });
             } catch (e) {
+                confirmModalRef.current.onClose();
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
         } else if (props.transferType === 'toWallet') {
@@ -288,6 +293,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     total: calculation.total,
                 });
             } catch (e) {
+                confirmModalRef.current.onClose();
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
         } else if (props.transferType === 'requestMoney') {
@@ -325,6 +331,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     total: calculation.total,
                 });
             } catch (e) {
+                confirmModalRef.current.onClose();
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
         } else {
@@ -371,6 +378,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     total: calculation.total,
                 });
             } catch (e) {
+                confirmModalRef.current.onClose();
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
         }
@@ -499,8 +507,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
             {
                 enteredAmount !== null &&
-                <TransferProcess_Confirmation {...props} close={closeConfirmModal}
-                                              onConfirm={onConfirm}/>
+                <TransferProcess_Confirmation  {...props} close={closeConfirmModal} forwardRef={confirmModalRef}
+                                               onConfirm={onConfirm}/>
             }
             {
                 showPasscode === true &&

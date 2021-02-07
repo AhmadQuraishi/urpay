@@ -19,6 +19,7 @@ import CustomToast from '../customToast';
 
 
 type Props = {
+    forwardRef: any,
     title: string,
     close: ()=>void,
     onConfirm: ()=>Promise<any>,
@@ -26,34 +27,32 @@ type Props = {
 export const TransferProcess_Confirmation = (props: Props & TransferProcessPropsType): any => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const transferProcessContext: TransferProcessContextTypes = React.useContext(TransferProcessContext);
-    const confirmModalRef: any = React.useRef();
 
     const {t} = useTranslation();
     const {width} = Util.Functions.GetDeviceDimensions();
 
-
-    const onClose = React.useCallback(() => {
-        confirmModalRef.current.onClose();
-    }, []);
-    const firstPart=React.useCallback(()=>{
-        switch(props.transferType){
-            case "requestMoney":
-                return "transfer.requestMoneyFrom"
+    const onClose = () => {
+        props.forwardRef.current.onClose();
+    };
+    const firstPart = React.useCallback(() => {
+        switch (props.transferType) {
+            case 'requestMoney':
+                return 'transfer.requestMoneyFrom';
             default:
-                return 'transfer.sendMoneyTo'
+                return 'transfer.sendMoneyTo';
         }
-    },[props.transferType])
-    const secondParticipator =React.useCallback(()=>{
-        switch(props.transferType){
-            case "requestMoney":
-                return "transfer.to"
+    }, [props.transferType]);
+    const secondParticipator = React.useCallback(() => {
+        switch (props.transferType) {
+            case 'requestMoney':
+                return 'transfer.to';
             default:
-                return 'transfer.from'
+                return 'transfer.from';
         }
-    },[props.transferType])
+    }, [props.transferType]);
 
     return (
-        <SliderModal ref={confirmModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
+        <SliderModal ref={props.forwardRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[680]} selectedHeightIndex={1} isModal={false}>
             <ScrollView>
                 <View style={{width: width}}>
@@ -183,7 +182,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                 currencyStyle={style.currency}/>
                                         </View>
                                     </View>
-                                    <View style={{width:'90%', alignSelf:'center'}}>
+                                    <View style={{width: '90%', alignSelf: 'center'}}>
                                         <ConfirmSlider placeholder={'Testing'} onConfirm={props.onConfirm}
                                                        isDisabled={props.isConfirmDisabled === true}/>
                                     </View>

@@ -53,7 +53,7 @@ export const en = {
         purposeOfTransfer: 'Purpose of Transfer',
         youPay: 'You Pay',
         theyPay: 'They Pay',
-        enterAmt:'Enter Amount',
+        enterAmt: 'Enter Amount',
         perMonth: 'Month',
         transactionRequestType: {
             PAY: 'PAY WALLET',
@@ -77,7 +77,7 @@ export const en = {
             PARTNER: 'PARTNER',
         },
         messages: {
-            1: 'Please enter',
+            1: 'This field is required',
             2: 'Set your biometrics for easier future login',
             3: 'We are not able to read your credentials from keychain',
             4: 'To know about your transactions\nand latest offers',
@@ -312,7 +312,7 @@ export const en = {
             18: 'You have been verified as an AlRajhi Bank customer',
             19: 'Please enter your iqama expiry date',
             20: 'Biometric is disabled on this device. Please enable the biometric from settings to be able to use this feature',
-            21:'The passcode should not be in sequence or consecutive'
+            21: 'The passcode should not be in sequence or consecutive',
         },
     },
     beneficiaries: {

@@ -30,6 +30,7 @@ import {Cards} from '../container/cards';
 import {View} from "react-native"
 import {Profile_Limits} from '../container/profile.limits';
 import FAQList from '../container/helpCenter.FAQ';
+import {SplitBill} from '../container/splitBill';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -52,6 +53,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'VerificationsList'} component={Registration_IDVerification}/>
             <StackNavigation.Screen name={'TransactionsList'} component={TransactionsListRoutes}/>
             <StackNavigation.Screen name={'TransactionsDetails'} component={TransactionDetails}/>
+            <StackNavigation.Screen name={'SplitBill'} component={SplitBill}/>
             <StackNavigation.Screen name={'CameraScan'} component={Dashboard_Camera}/>
             <StackNavigation.Screen name={'ProfileLimits'} component={Profile_Limits}/>
             <StackNavigation.Screen name={'Registration_AbsherVerification_OTP'}
@@ -84,6 +86,7 @@ const TransactionsListRoutes = () => {
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'transactions'} component={TransactionsList}/>
             <StackNavigation.Screen name={'transactionDetails'} component={TransactionDetails}/>
+            <StackNavigation.Screen name={'splitBill'} component={SplitBill}/>
         </StackNavigation.Navigator>
     );
 };

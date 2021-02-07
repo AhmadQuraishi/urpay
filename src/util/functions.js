@@ -1089,7 +1089,7 @@ class Functions {
                             value2: this.MoneyFormat(txnData.vatAmount.value),
                         },
                     ],
-                    actionsList: [Constants.ACTIONS_LIST.SHARE],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE, Constants.ACTIONS_LIST.SPLIT],
                 };
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:

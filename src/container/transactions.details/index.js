@@ -13,6 +13,7 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {Util} from '../../util';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
+import {PrivateRoutes} from '../../routes/RoutesList';
 
 type Props = null | {
     topContainer: { key1: string, value1: string, key2: string, value2: string }[],
@@ -58,17 +59,36 @@ export const TransactionDetails = (props) => {
     const share = () => {
         Util.Functions.Share('TXN Details');
     };
+
+    const split = () => {
+        props.navigation.push(PrivateRoutes.DASHBOARD.SPLIT_BILL);
+    };
+
     const actionsList = () => {
         if (data === null) {
             return [];
         }
         return data.actionsList.map(action => {
-            if (action === Util.Constants.ACTIONS_LIST.SHARE) {
-                return ({
-                    label: t('general.share'),
-                    icon: 'Share',
-                    action: share,
-                });
+            switch (action) {
+                case Util.Constants.ACTIONS_LIST.SHARE:
+                    return ({
+                        label: t('general.share'),
+                        icon: 'Share',
+                        action: share,
+                    });
+                case Util.Constants.ACTIONS_LIST.SPLIT:
+                    return ({
+                        label: t('general.split'),
+                        icon: 'Share',
+                        action: split,
+                    });
+                default:
+                    return ({
+                        label: t('general.share'),
+                        icon: 'Share',
+                        action: share,
+                    });
+
             }
         });
     };

@@ -19,6 +19,7 @@ export const PrivateRoutes = {
         TRANSACTIONS_LIST: 'TransactionsList',
         TRANSACTION_DETAILS: 'TransactionsDetails',
         CAMERA_SCAN: 'CameraScan',
+        SPLIT_BILL: 'SplitBill'
     },
 };
 export const PublicRoutes = {

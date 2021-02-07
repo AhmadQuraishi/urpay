@@ -279,7 +279,7 @@ class SharedProcess {
     GetContactsList = async () => {
         return new Promise(async (resolve) => {
             try {
-                const finalContacts = [];
+                let finalContacts = [];
                 const contactsList = await Contacts.getAll();
 
                 for (let x = 0; x < contactsList.length; x++) {
@@ -320,6 +320,7 @@ class SharedProcess {
                     }
                 }
                 //sort by full Name
+                finalContacts = _.uniqBy(finalContacts,(x)=>(x.mobile))
                 const result = _.sortBy(finalContacts, ['fullName']);
                 RootReducer.dispatch(SetContactsListAction(result));
                 resolve();

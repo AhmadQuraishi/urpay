@@ -27,8 +27,8 @@ export const OnStart = (props: Props) => {
         let pushNotificationVar;
 
         Util.Functions.CheckNotificationPermission(false)
-            .then((isAllowed) => {
-                if (isAllowed === true) {
+            .then(({enabled, isFirstTime}) => {
+                if (enabled === true) {
                     Util.Functions.ReadNotificationMessages();
                     dispatch(SetUserDetails({isNotificationAlertShowing: false, isNotificationsAllowed: true}));
                 } else {

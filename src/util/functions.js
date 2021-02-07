@@ -895,7 +895,6 @@ class Functions {
             dateTime: string
         };
         let title;
-        console.log('XXXXx', txnData.transactionRequestType, txnData.counterpartPartyNameEn);
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:

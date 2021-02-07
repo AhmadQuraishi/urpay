@@ -423,41 +423,40 @@ class CardsMapping {
                             lastName: elm.LastName,
                             additional: elm.Additional,
                             batchNumber: elm.BatchNumber,
-                            serviceCode:elm.,
-                            kinship: elm.,
-                            dateOfBirth: elm.,//date
-                            lastActivity: elm.,//date
-                            lastStatusChangeDate: elm.,//date
-                            activationDate: elm.,//date
-                            dateLastIssued: elm.,//date
-                            PVV: elm.,
-                            userData: elm.,
-                            userData1: string,
-                            userData2: string,
-                            userData3: string,
-                            userData4: string,
-                            userData5: string,
-                            memo:string,
-                            cardAuthorizationParameters:
-                                {
-                                    position: number,
-                                    value: string
-                                }[],
-                            l10NTitle: string,
-                            l10NFirstName: string,
-                            l10NLastName: string})),
+                            serviceCode:elm.ServiceCode,
+                            kinship: elm.Kinship,
+                            dateOfBirth: elm.DateOfBirth,//date
+                            lastActivity: elm.LastActivity,//date
+                            lastStatusChangeDate: elm.LastStatusChangeDate,//date
+                            activationDate: elm.ActivationDate,//date
+                            dateLastIssued: elm.DateLastIssued,//date
+                            PVV: elm.PVV,
+                            userData: elm.UserData,
+                            userData1: elm.UserData1,
+                            userData2: elm.UserData2,
+                            userData3: elm.UserData3,
+                            userData4: elm.UserData4,
+                            userData5: elm.UserData5,
+                            memo:elm.Memo,
+                            cardAuthorizationParameters:elm.CardAuthorizationParameters.map(x=>(
+                                { position: x.Position,
+                                value: x.Value}))
+                               ,
+                            l10NTitle: elm.L10NTitle,
+                            l10NFirstName: elm.L10NFirstName,
+                            l10NLastName: elm.L10NLastName})),
                         cardProduct: {
-                            institutionCode: string,
-                            productCode: string,
-                            description: string,
-                            bin: string,
-                            deniedServices: number[],
-                            localeDescriptionsList:
-                                {
-                                    locale: string,
-                                    shortDescription: string,
-                                    description: string
-                                }[]
+                            institutionCode: elm.CardProduct.InstitutionCode,
+                            productCode: elm.CardProduct.ProductCode,
+                            description: elm.CardProduct.Description,
+                            bin: elm.CardProduct.Bin,
+                            deniedServices:  elm.CardProduct.DeniedServices.map(el=>({el})),
+                            localeDescriptionsList:elm.CardProduct.LocaleDescriptionsList.map(y=>({
+                                locale: y.Locale,
+                                shortDescription: y.ShortDescription,
+                                description: y.Description
+                            }))
+
                         }
                     }))
 
@@ -468,6 +467,7 @@ class CardsMapping {
 
 
     }
+
     cardManageReq(res: any): { body: CardManageReqType } & APIResponseType{
 
         const body = res.body;
@@ -487,10 +487,10 @@ class CardsMapping {
             {
                 withError: false,
                 body: {
-                    action: number,
-                    institutionCode: string,
-                    vPan: string,
-                    customerCode: string
+                    action: body.Action,
+                    institutionCode: body.InstitutionCode,
+                    vPan: body.VPan,
+                    customerCode: body.CustomerCode
                 },
             }
         );

@@ -5,9 +5,11 @@ import type {
     GetCardsDetailsReqType,
      GetCardsListInquiryReqType,
     GetCardFeeReqType,
-    GetCardEmbossingInfoReqType
+    GetCardEmbossingInfoReqType,
+    CardManageReqType
 } from './cards.types';
 import type {APIConstantsInterface} from './_constants.types';
+import type {MoneyRequestCreateReqType} from "./moneyRequest.types";
 
 
 class Cards extends CardsMapping {
@@ -94,7 +96,23 @@ class Cards extends CardsMapping {
     }
 
 
+    async cardManag(req: CardManageReqType): any {
+        const FUNCTION_URL = `v1/cards/manage`;
 
+        const requestData = this.cardManageReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        console.log('---->',requestData);
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.cardManageRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
 
 
 }

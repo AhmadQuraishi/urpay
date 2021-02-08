@@ -65,10 +65,12 @@ import Next from '../../assets/icons/next.svg';
 import More from '../../assets/icons/more.svg';
 import Cancel from '../../assets/icons/cancel.svg';
 import DownArrow from '../../assets/icons/down-arrow.svg';
+import SplitBill from '../../assets/icons/71-splitBill-01.svg';
 
 import Mastercard from '../../assets/icons/mastercard.svg';
 import Visa from '../../assets/icons/visa.svg';
 import MADA from '../../assets/icons/Mada_Logo.svg';
+import TickMark from '../../assets/icons/72-tickmark-01.svg';
 
 import Alrjahi from '../../assets/icons/Scroll Group 2.svg';
 import ApplePay from '../../assets/icons/Apple-Pay-01.svg';
@@ -307,6 +309,12 @@ function Icon(props: Props): any {
         case 'Info':
             return <Info {...props} width={width} height={height} fill={fill}
                          style={[style]}/>;
+        case 'SplitBill':
+            return <SplitBill {...props} width={width} height={height} fill={fill}
+                         style={[style]}/>;
+        case 'TickMark':
+            return <TickMark {...props} width={width} height={height} fill={fill}
+                              style={[style]}/>;
 
         //=================================== LOTTIE ========================
         case 'Animation_Profile':

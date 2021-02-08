@@ -14,6 +14,7 @@ import type {ReducerTypes} from '../../redux/redux.reducers';
 import {Util} from '../../util';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 type Props = null | {
     id: string,
@@ -28,8 +29,12 @@ export const TransactionDetails = (props) => {
     const [data, setData] = React.useState<Props>(null);
 
     React.useEffect(() => {
+        dispatch(SetIsTabsShowing(false));
         const params = props.route.params;
         getTxnDetails(params.txnId);
+        return(()=>{
+            dispatch(SetIsTabsShowing(true));
+        })
     }, []);
 
     const getTxnDetails = async (id: string) => {
@@ -80,7 +85,7 @@ export const TransactionDetails = (props) => {
                 case Util.Constants.ACTIONS_LIST.SPLIT:
                     return ({
                         label: t('general.split'),
-                        icon: 'Share',
+                        icon: 'SplitBill',
                         action: split,
                     });
                 default:

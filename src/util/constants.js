@@ -166,7 +166,7 @@ VwIDAQAB
         SHOW_TOUR: 'show-tour',
         LAST_ACTION_TIME: 'last-action-time',
         POI:"poiNumber",
-        MOBILE:"mobile"
+        MOBILE:"mobile",
         URPAY_CONTACTS_MOBILE: 'urpay-contacts',
     };
 

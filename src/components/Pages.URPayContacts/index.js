@@ -16,19 +16,32 @@ import Button from '../Button';
 
 type Props = {
     txnType: string,
-    close: ()=>void,
+    close: (contactsList: null | { name: string, mobile: string }[])=>void,
     selectedContactsList: { name: string, mobile: string }[],
-    setContactsList: { name: string, mobile: string }[],
 };
 export const Pages_URPayContacts = (props: Props) => {
     const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
+    const [urPayContacts, setUrPayContacts] = React.useState([]);
     const [filteredContacts, setFilteredContacts] = React.useState(null);
     const [selectedContacts, setSelectedContacts] = React.useState<string>([]);
 
+    React.useEffect(() => {
+        getContactsList();
+    }, []);
 
     const onFinish = () => {
-        props.setContactsList(selectedContacts);
+        props.close(selectedContacts);
+    };
+
+    const close = () => {
+        props.close(null);
+    };
+
+    const getContactsList = () => {
+        const urPayContacts = _.filter(reduxState.ContactsList, {isURPay: true});
+        setUrPayContacts(urPayContacts);
+        setSelectedContacts(props.selectedContactsList);
     };
 
     const onSearch = (value) => {
@@ -36,7 +49,7 @@ export const Pages_URPayContacts = (props: Props) => {
             setFilteredContacts(null);
         }
 
-        const result = _.filter(reduxState.ContactsList, (contact) => {
+        const result = _.filter(urPayContacts, (contact) => {
             return (
                 contact.fullName.toLowerCase().indexOf(value.trim().toLowerCase()) > -1 ||
                 contact.mobile.indexOf(value.trim().toLowerCase()) > -1
@@ -73,7 +86,7 @@ export const Pages_URPayContacts = (props: Props) => {
             <AppHeader
                 headerText={'Contacts List'}
                 statusBarColor={AppStyles.primary_color_2}
-                leftIcon={{icon: 'Cancel', action: props.close}}
+                leftIcon={{icon: 'Cancel', action: close}}
                 // rightIcon={[{icon: 'Filter', action: this.showFilterToggle}]}
             />
             <View style={style.searchContainer}>
@@ -84,13 +97,14 @@ export const Pages_URPayContacts = (props: Props) => {
             </View>
             <PageContainer withScroll={true} withPadding={true} style={{paddingTop: 30, paddingBottom: 100}}>
                 <FlatList
-                    data={filteredContacts || reduxState.ContactsList}
+                    data={filteredContacts || urPayContacts}
                     renderItem={renderItem}
                     extraData={filteredContacts}
                     keyExtractor={item => item.id}
                 />
             </PageContainer>
-            <Button label={`Next (${selectedContacts.length} is selected)`} action={onFinish} style={{width: '100%', height: 70, borderRadius: 0}}/>
+            <Button label={`Next (${selectedContacts.length} is selected)`} action={onFinish}
+                    style={{width: '100%', height: 70, borderRadius: 0}}/>
         </PageContainer>
     );
 };

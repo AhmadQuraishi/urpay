@@ -39,6 +39,7 @@ export const ForgotPasscode_OTP = (props: Props) => {
                 });
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+               return;
                 } else {
                 setSubmitting(false);
                 resolve();
@@ -49,6 +50,7 @@ export const ForgotPasscode_OTP = (props: Props) => {
                     return  props.navigation.navigate('ExpiryIDVerification');
                 }
                 props.navigation.navigate("ForgotPasscode_Passcode")
+                    return;
 
             } }catch (e) {
                 setSubmitting(false);

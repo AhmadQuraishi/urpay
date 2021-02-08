@@ -7,11 +7,12 @@ import {AppStyles} from '../../App.style';
 
 type Props = {
     title: string,
-    action: { label: string, action: ()=>void }
+    action: { label: string, action: ()=>void },
+    style:any,
 };
 export const Title = (props: Props) => {
     return (
-        <View style={style.mainContainer}>
+        <View style={[style.mainContainer,props.style]}>
             <Text size={5} weight={'bold'} style={{color: AppStyles.base_color_1}}>{props.title}</Text>
             {
                 props.action &&

@@ -16,6 +16,7 @@ import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {PrivateRoutes} from '../../routes/RoutesList';
 
 type Props = null | {
+    id: string,
     topContainer: { key1: string, value1: string, key2: string, value2: string }[],
     bottomContainer: { key1: string, value1: string, key2: string, value2: string }[],
     actionsList: string[],
@@ -61,7 +62,7 @@ export const TransactionDetails = (props) => {
     };
 
     const split = () => {
-        props.navigation.push(PrivateRoutes.DASHBOARD.SPLIT_BILL);
+        props.navigation.push(PrivateRoutes.DASHBOARD.SPLIT_BILL, {id: data.id});
     };
 
     const actionsList = () => {

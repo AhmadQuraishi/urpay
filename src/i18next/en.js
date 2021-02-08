@@ -388,6 +388,9 @@ export const en = {
     splitBill: {
         splitBill: 'Split Bill',
         billDetails: 'Bill Details',
+        splitBillBetween: 'Split Bill Between',
+        splitEven: 'Split Even',
+        byAmt: 'By Amount',
     },
     errorCodes: {
         'somethingWrong': 'Something Wrong',

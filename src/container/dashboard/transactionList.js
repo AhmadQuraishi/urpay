@@ -46,7 +46,11 @@ export const Dashboard_TransactionsList = (props: Props): * => {
                     const dataToMerge = response.body.transactions[x].data;
                     data.push(...dataToMerge);
                 }
-                setTxnList(data);
+                if(data.length === 0){
+                    props.modalRef.current.close();
+                }else {
+                    setTxnList(data);
+                }
             }
         } catch (e) {
             setTxnList([]);

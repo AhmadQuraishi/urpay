@@ -895,7 +895,6 @@ class Functions {
             dateTime: string
         };
         let title;
-        console.log('XXXXx', txnData.transactionRequestType, txnData.counterpartPartyNameEn);
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
@@ -1359,6 +1358,13 @@ class Functions {
 
     SendWhatsappMessage(phone: string, message: string): void {
         Linking.openURL(`whatsapp://send?text=${message}&phone=${phone}`);
+    }
+
+    PasscodeValidation(passcode: string): boolean {
+        //check same number
+        const sequenceCheck = '0123456789012345789';
+        const sameNumRegExp = new RegExp('^([0-9])\\1*$');
+        return (sameNumRegExp.test(passcode) === false && sequenceCheck.indexOf(passcode) === -1);
     }
 
 }

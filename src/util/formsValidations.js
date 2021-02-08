@@ -54,7 +54,7 @@ class FormsValidations {
                 return false;
             }
             return true;
-        }).required('Please enter'),
+        }).required(i18n.t('general.messages.1')),
         cvv: Yup.string().min(3, i18n.t('general.messages.18')).max(4, i18n.t('general.messages.18')).required(i18n.t('general.messages.1')),
     });
 

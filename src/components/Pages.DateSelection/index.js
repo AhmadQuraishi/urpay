@@ -70,8 +70,6 @@ export const Pages_DateSelection = (props: Props) => {
                                                fieldFormatter={expiryDateFormatter} type={'number'}
                                                keyboardType={'phone-pad'} style={{width: '100%'}}
                                                inputFieldStyle={{
-                                                   height: 50,
-                                                   fontSize: Util.Functions.FontSize(20),
                                                    textAlign: 'center',
                                                }}
                                                component={InputField}/>

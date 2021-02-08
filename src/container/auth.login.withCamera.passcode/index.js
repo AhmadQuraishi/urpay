@@ -28,7 +28,7 @@ export const Login_WithCamera_Passcode = (props: Props) => {
         try {
             const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: reduxState.LoginProcessStatues.mobile,
-                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE,
+                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_RESET_PASSWORD,
             });
 
             if (response.withError === true) {

@@ -537,8 +537,11 @@ class AuthenticationMapping {
             mobileNumber: req.mobileNumber,
 
 
-                poiNumber: req.poiNumber,
 
+            poi: {
+                poiNumber: req.poiNumber,
+                poiType: Util.Functions.GetIDType(req.poiNumber)
+            },
 
 
             validationFields: req.validationFields

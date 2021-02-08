@@ -321,7 +321,11 @@ class Functions {
     }
 
     DateTimeFormat(date, withTime: boolean = false, isRelative: boolean = false, lng: 'en' | 'ar' = 'en') {
-        return (moment(date).format(`MMM DD YYYY  hh:mm:ss A`));
+        if (withTime === false) {
+            return (moment(date).format(`MMM, DD YYYY`));
+        } else {
+            return (moment(date).format(`MMM DD YYYY  hh:mm:ss A`));
+        }
     }
 
     GetCreditCardType(cardNumber: string): string {
@@ -1040,6 +1044,7 @@ class Functions {
          */
 
         let finalData: {
+            id: string,
             topContainer: { key1: string, value1: string, key2: string, value2: string }[],
             bottomContainer: { key1: string, value1: string, key2: string, value2: string }[],
             actionsList: string[],
@@ -1060,6 +1065,7 @@ class Functions {
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.senderMobile') : i18n.t('transactions.receiverMobile');
                 isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
+                    id: txnData.transactionReferenceId,
                     topContainer: [
                         {key1: 'Type', value1: txnReqType, key2: 'Category', value2: txnType},
                         {
@@ -1101,6 +1107,7 @@ class Functions {
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
+                    id: txnData.transactionReferenceId,
                     topContainer: [
                         {key1: 'Type', value1: txnReqType, key2: 'Category', value2: txnType},
                         {
@@ -1143,6 +1150,7 @@ class Functions {
                 receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 finalData = {
+                    id: txnData.transactionReferenceId,
                     topContainer: [
                         {key1: 'Type', value1: i18n.t('transactions.addMoney'), key2: 'Category', value2: txnType},
                         {

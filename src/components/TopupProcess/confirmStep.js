@@ -51,7 +51,8 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                 <View style={style.row}>
                     <Text size={8} weight={'regular'}
                           style={{color: AppStyles.primary_color_1}}>{t('topUp.topupPayment')}</Text>
-                    <Button_Icon icon={'Cancel'} color={AppStyles.base_color_3} size={15} onPress={onClose} style={style.closeIconContainer}/>
+                    <Button_Icon icon={'Cancel'} color={AppStyles.base_color_3} size={15} onPress={onClose}
+                                 style={style.closeIconContainer}/>
                 </View>
                 <View style={style.row}>
                     <View>
@@ -78,7 +79,7 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                         {
                             props.selectedCardDetails !== null &&
                             <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
-                                {props.selectedCardDetails.cardNumber}
+                                ******{props.selectedCardDetails.cardNumber.substring(props.selectedCardDetails.cardNumber.length - 4)}
                             </Text>
                         }
                     </View>
@@ -97,7 +98,7 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                         }
                     </View>
                 </TouchableOpacity>
-                <View style={[style.row,{borderBottomWidth:0}]}>
+                <View style={[style.row, {borderBottomWidth: 0}]}>
                     <View>
                         <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_1, marginBottom: 5}}>
                             {t('topUp.availableIn')}

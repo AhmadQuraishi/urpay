@@ -216,6 +216,7 @@ export const en = {
         notFound: 'Not in the list',
         foundInURPay: 'URPAY CUSTOMER',
         notFoundInURPay: 'INVITE OR SEND MONEY',
+        syncingContacts: 'Syncing Contacts',
     },
 
     transfer: {
@@ -326,8 +327,16 @@ export const en = {
         pleaseEnter: 'Please Enter',
         relationsShip: 'Relationship',
         fullName: 'Full Name',
+        nickname: 'Nickname',
+        bankCode: 'Bank Code',
+        iban: 'IBAN',
+        saveAndSend: 'Save & Send',
+        saveAndexit: 'Save & Exit',
+        relationship: 'Relationship',
         messages: {
             1: 'Enter full name',
+            2: 'Enter the relationship',
+            3: 'Beneficiary has been added successfully',
         },
     },
     requests: {

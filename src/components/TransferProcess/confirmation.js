@@ -99,6 +99,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                 }
                             </View>
                             {
+                                props.transferType === 'toMobile' && transferProcessContext.notURPayCustomer !== true &&
                                 <Icon name={'URPay'} width={35} height={35} fill={AppStyles.primary_color_2}/>
                             }
                         </View>

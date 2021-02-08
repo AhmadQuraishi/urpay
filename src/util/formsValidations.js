@@ -62,6 +62,23 @@ class FormsValidations {
         mobile: this.mobileValidation,
     });
 
+    //todo validate iban
+    walletToBank = Yup.object().shape({
+        bankCode: Yup.string().required('Please select'),
+        // iban: Yup.string().test('match', 'Please enter a valid iban number', function (value) {
+        //     return Util.Functions.ValidIBAN(value);
+        // }),
+        fullName: Yup.string().required('Please enter'),
+        relationship: Yup.string().required('Please enter'),
+        nickname: Yup.string().test('match', 'Please enter', function (value) {
+            if (this.parent.isSaved === 'true') {
+                return value !== undefined;
+            } else {
+                return true;
+            }
+        }),
+    });
+
     requestMoney: any = Yup.object().shape({
         comment: Yup.string().required(i18n.t('general.messages.1')),
     });

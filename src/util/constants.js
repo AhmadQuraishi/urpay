@@ -167,6 +167,7 @@ VwIDAQAB
         LAST_ACTION_TIME: 'last-action-time',
         POI:"poiNumber",
         MOBILE:"mobile"
+        URPAY_CONTACTS_MOBILE: 'urpay-contacts',
     };
 
     APPLE_PAY_METHOD_DATA = [{
@@ -182,7 +183,7 @@ VwIDAQAB
     TOP_UP_OPTION_IDS = {
         AL_RAJHI: 'al-rajhi',
         APPLE_PAY: 'apple-pay',
-        DEBIT_CREDIT_CARD: 'debit-credit-cards',
+        DEBIT_CREDIT_CARD: 'debit-credit-card',
         BANK_TRANSFER: 'bank-transfer',
         SADAD: 'sadad',
     };

@@ -20,7 +20,7 @@ export const RequestMoney = (props: Props) => {
         props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
     }, []);
 
-    const onContactSelected = React.useCallback(async (id, mobile) => {
+    const onContactSelected = React.useCallback(async ({id, mobile}) => {
         try {
             setShowLoader(true);
             const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: mobile});

@@ -28,6 +28,7 @@ export const Login_Passcode = (props: Props) => {
 
     const onOTPForgetPassword =React.useCallback(async ()=>{
         try {
+
             const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: reduxState.LoginProcessStatues.mobile,
                 purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_RESET_PASSWORD,
@@ -35,7 +36,7 @@ export const Login_Passcode = (props: Props) => {
 
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-
+                setSubmitting(false)
                 return;
             } else {
                 API.setHeaderData({otpToken: response.body.OTPToken});
@@ -48,11 +49,12 @@ export const Login_Passcode = (props: Props) => {
                     otpRef: response.body.OTPReference,
                     otpToken: response.body.OTPToken,
                 }));
+                setSubmitting(false);
                 props.navigation.push('ForgotPasscode_OTP');
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
-
+            setSubmitting(false)
             return;
         }
     })
@@ -64,6 +66,7 @@ export const Login_Passcode = (props: Props) => {
 
     const onForgotPassword =React.useCallback(async()=>{
         try {
+            setSubmitting(true);
             const rulesInquiry = await API.API_Calls.Authentication.passwordResetRulesInquiry({
                 mobileNumber : reduxState.LoginProcessStatues.mobile,
                 "poi.number": reduxState.LoginProcessStatues.poiNumber,
@@ -71,11 +74,12 @@ export const Login_Passcode = (props: Props) => {
 
             if (rulesInquiry.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), 'danger'));
+                setSubmitting(false);
                 return;
             }
-            console.log("here is the rulesInquiry",rulesInquiry);
             if(!rulesInquiry.isAllowed){
                 dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), 'danger'));
+                setSubmitting(false);
                 return ;
             }
 
@@ -87,7 +91,7 @@ export const Login_Passcode = (props: Props) => {
                 if(rulesInquiry.isOTPRequired){
                     return onOTPForgetPassword()
                 }
-
+                setSubmitting(false);
                 return  props.navigation.navigate('ExpiryIDVerification',{requiredFields:rulesInquiry.validationFields});
             }
 
@@ -101,11 +105,11 @@ export const Login_Passcode = (props: Props) => {
                     poiNumber: reduxState.LoginProcessStatues.poiNumber,
                 })
                 if(authorizedState.withError==true){
-
+                    setSubmitting(false);
                     dispatch(SetToast(API.getErrorMessage(authorizedState.errorCode), 'danger'));
                     return;
                 }
-
+                setSubmitting(false);
               return   props.navigation.navigate("ForgotPasscode_Passcode")
 
             }
@@ -163,6 +167,7 @@ export const Login_Passcode = (props: Props) => {
                 } else {
                     props.navigation.navigate('Auth_EnableNotification');
                 }
+
                 resolve();
             } catch (e) {
                 reject();

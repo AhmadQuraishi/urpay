@@ -27,7 +27,7 @@ export type TransferProcessType =
     | 'splitBill';
 type TransferProcessSendToType = string |
     { iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string } |
-    { merchantName: string, txnAmt: { value: number, currency: string }, myContributionAmt: number, billRef: string, note: string, purpose: string, contactsList: { mobile: string, amt: number, currency: string }[] };
+    { merchantName: string, txnAmt: { value: number, currency: string }, billRef: string, note: string, purpose: string, contactsList: { mobile: string, amt: number, currency: string }[] };
 export type TransferProcessPropsType = {
     transferType: TransferProcessType,
     /*
@@ -40,11 +40,12 @@ export type TransferProcessPropsType = {
     close: (isFinished: boolean)=>void,//used to know if the process is finished successfully
 };
 
+type TxnDetailsType = { txnAmt: number, vatAmt: number, feeAmt: number, total: number, contactsList?: { mobile: string, amt: number, currency: string }[] }
 export type TransferProcessContextTypes = {
     amt: ?number,
     setLoader: (status: boolean)=>void,
-    txnDetails: { txnAmt: number, vatAmt: number, feeAmt: number, total: number },
-    sendToDetails: { value1: string, value2: string, value3:string, value4:string },
+    txnDetails: TxnDetailsType,
+    sendToDetails: { value1: string, value2: string, value3: string, value4: string },
     notURPayCustomer: boolean,
 }
 
@@ -55,7 +56,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     const reduxState: ReducerTypes = useSelector(state => state);
 
     //set txn details after the validate. this state will be shared on all components.(context)
-    const [txnDetails, setTxnDetails] = React.useState(null);
+    const [txnDetails, setTxnDetails] = React.useState<TxnDetailsType>(null);
 
     //used to show confirmation page after the amount entered.
     const [enteredAmount, setEnteredAmount] = React.useState(props.amount);
@@ -101,10 +102,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             } else if (props.transferType === 'splitBill') {
                 //do nothing
                 setSendToDetails({
-                    value1: 'khaled jabari',
-                    value2: 'Testing',
-                    value3:'Khaled',
-                    value4:'hhhhhh'
+                    value1: props.sendTo.merchantName,
+                    value2: `${Util.Functions.MoneyFormat(props.sendTo.txnAmt.value)} ${props.sendTo.txnAmt.currency}`,
                 });
             } else {
                 await getConsumerDisplayView();
@@ -404,6 +403,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 vatAmt: 0,
                 feeAmt: 0,
                 total: props.amount,
+                contactsList: props.sendTo.contactsList,
             });
         } else {
             try {
@@ -516,6 +516,20 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.COUT_SARIE,
                         transactionPurpose: '001',
                         transactionDescription: '',
+                    });
+                } else if (props.transferType === 'splitBill') {
+                    //request money from mobile number
+                    response = await API.API_Calls.MoneyRequest.moneyRequestBulkCreate({
+                        transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST,
+                        transactionPurpose: '001',
+                        transactionDescription: props.sendTo.note,
+                        requesterWalletNumber: reduxState.UserDetails.wallets[0].id,
+                        requesterMobileNumber: reduxState.UserDetails.mobile,
+                        parentTransactionReferenceId: props.sendTo.billRef,
+                        subMoneyRequests: props.sendTo.contactsList.map(x => ({
+                            amount: {value: x.amt, currency: x.currency},
+                            receiverMobileNumber: x.mobile,
+                        })),
                     });
                 } else {
                     //to mobile

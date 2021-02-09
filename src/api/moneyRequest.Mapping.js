@@ -20,6 +20,7 @@ import {
 }
     from './moneyRequest.types';
 import {Util} from '../util';
+import type {MoneyRequestBulkReqType} from './moneyRequest.types';
 
 
 class MoneyRequestMapping {
@@ -271,6 +272,49 @@ class MoneyRequestMapping {
         );
 
     }
+
+    moneyRequestBulkReq(req: MoneyRequestBulkReqType) {
+        return ({
+            parentTransactionReferenceId: req.parentTransactionReferenceId,
+            requesterMobileNumber: req.requesterMobileNumber,
+            requesterWalletNumber: req.requesterWalletNumber,
+            subMoneyRequests: req.subMoneyRequests.map((x) => ({
+                    amount: {
+                        currency: x.amount.currency,
+                        value: x.amount.value,
+                    },
+                    receiverMobileNumber: x.receiverMobileNumber,
+                }),
+            ),
+            transactionDescription: req.transactionDescription,
+            transactionPurpose: req.transactionPurpose,
+            transactionRequestType: req.transactionRequestType,
+        });
+    }
+
+    moneyRequestBulkRes(res: any) {
+        const header = res.header;
+        const body = res.body;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+                withError: false,
+                body: body.subMoneyRequestsResponses.map(x => ({
+                    mobile: x.receiverMobileNumber,
+                    requestId: x.requestId,
+                    isSuccess: x.statusCode === 'I000000',
+                })),
+            }
+        );
+
+    }
+
 }
 
 export default MoneyRequestMapping;

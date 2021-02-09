@@ -56,7 +56,6 @@ export const Pages_URPayContacts = (props: Props) => {
             );
         });
 
-        console.log('////', result);
         setFilteredContacts(result);
     };
 

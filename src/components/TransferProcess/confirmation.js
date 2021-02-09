@@ -39,7 +39,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
             case 'requestMoney':
                 return t('transfer.requestMoneyFrom');
             case 'splitBill':
-                return t('transfer.requestMoneyFrom');
+                return t('transfer.splitBill');
             default:
                 return t('transfer.sendMoneyTo');
         }
@@ -50,7 +50,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
             case 'requestMoney':
                 return t('transfer.to');
             case 'splitBill':
-                return t('transfer.to');
+                return t('transfer.from');
             default:
                 return t('transfer.from');
         }
@@ -75,7 +75,8 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                             {t('transfer.payment')}
                         </Text>
                     </View>
-                    <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
+                    <TouchableOpacity style={style.closeIconContainer}
+                                      hitSlop={{top: 10, bottom: 10, left: 5, right: 5}} onPress={onClose}>
                         <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>
                     </TouchableOpacity>
                 </View>
@@ -97,23 +98,25 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                         </Text>
                                 }
                                 {
-                                    transferProcessContext.sendToDetails?.value2 !== null &&
+                                    transferProcessContext.sendToDetails?.value2 !== undefined &&
                                     <Text size={2} weight={'regular'} style={[style.rowSubHeaderColor]}>
                                         {transferProcessContext.sendToDetails?.value2}
                                     </Text>
                                 }
                                 {
-                                    transferProcessContext.sendToDetails?.value3 !== null &&
-                                    <Text size={5} weight={'regular'}
-                                          style={[style.rowHeaderColor, {marginVertical: 5}]}>
-                                        {transferProcessContext.sendToDetails?.value3}
-                                    </Text>
+                                    transferProcessContext.sendToDetails?.value3 !== undefined ?
+                                        <Text size={5} weight={'regular'}
+                                              style={[style.rowHeaderColor, {marginVertical: 5}]}>
+                                            {transferProcessContext.sendToDetails?.value3}
+                                        </Text>
+                                        : null
                                 }
                                 {
-                                    transferProcessContext.sendToDetails?.value4 !== null &&
-                                    <Text size={2} weight={'regular'} style={[style.rowSubHeaderColor]}>
-                                        {transferProcessContext.sendToDetails?.value4}
-                                    </Text>
+                                    transferProcessContext.sendToDetails?.value4 !== undefined ?
+                                        <Text size={2} weight={'regular'} style={[style.rowSubHeaderColor]}>
+                                            {transferProcessContext.sendToDetails?.value4}
+                                        </Text>
+                                        : null
                                 }
                             </View>
                             {
@@ -121,29 +124,71 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                 <Icon name={'URPay'} width={35} height={35} fill={AppStyles.primary_color_2}/>
                             }
                         </View>
-                        <View style={style.row}>
-                            <View>
-                                <Text size={2} weight={'light'}
-                                      style={[style.rowSubHeaderColor, {marginBottom: 10}]}>
-                                    {secondParticipator()}
-                                </Text>
-                                <Text size={5} weight={'regular'}
-                                      style={[style.rowHeaderColor, {marginVertical: 5}]}>
-                                    {t('transfer.account')}
-                                </Text>
-                                {
-                                    reduxState.UserDetails.availableBalance >= 0 ?
-                                        <Amount
-                                            amount={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
-                                            amountSize={4}
-                                            currencySize={0}
-                                            amountStyle={[style.rowHeaderColor]}
-                                            currencyStyle={[style.rowHeaderColor]}/>
-                                        : <Text size={5} weight={'regular'}>*****</Text>
-                                }
-                            </View>
+                        <View style={{}}>
                             {
-                                <Icon name={'URPay'} width={35} height={35} fill={AppStyles.primary_color_2}/>
+                                transferProcessContext?.txnDetails?.contactsList?.length > 0 ?
+                                    <View>
+                                        <Text size={2} weight={'light'}
+                                              style={[style.rowSubHeaderColor]}>
+                                            {secondParticipator()}
+                                        </Text>
+
+                                        {
+                                            transferProcessContext.txnDetails.contactsList.map((contact, index) => {
+                                                return (
+                                                    <View key={index} style={style.row}>
+                                                        <View>
+                                                            <Text size={5} weight={'regular'}
+                                                                  style={[style.rowHeaderColor, {marginVertical: 5}]}>
+                                                                {contact.name}
+                                                            </Text>
+                                                            <Text size={2} weight={'regular'}
+                                                                  style={[style.rowSubHeaderColor]}>
+                                                                {contact.mobile}
+                                                            </Text>
+                                                        </View>
+                                                        <View>
+                                                            <Amount
+                                                                amount={Util.Functions.MoneyFormat(contact.amt)}
+                                                                amountSize={4}
+                                                                currencySize={0}
+                                                                amountStyle={[style.rowHeaderColor]}
+                                                                currencyStyle={[style.rowHeaderColor]}/>
+                                                        </View>
+                                                    </View>
+                                                );
+                                            })
+                                        }
+                                    </View>
+                                    :
+                                    <View>
+                                        <Text size={2} weight={'light'}
+                                              style={[style.rowSubHeaderColor]}>
+                                            {secondParticipator()}
+                                        </Text>
+                                        <View style={[style.row, {paddingTop: 5}]}>
+                                            <View>
+                                                <Text size={5} weight={'regular'}
+                                                      style={[style.rowHeaderColor, {marginVertical: 5}]}>
+                                                    {t('transfer.account')}
+                                                </Text>
+                                                {
+                                                    reduxState.UserDetails.availableBalance >= 0 ?
+                                                        <Amount
+                                                            amount={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
+                                                            amountSize={4}
+                                                            currencySize={0}
+                                                            amountStyle={[style.rowHeaderColor]}
+                                                            currencyStyle={[style.rowHeaderColor]}/>
+                                                        : <Text size={5} weight={'regular'}>*****</Text>
+                                                }
+                                            </View>
+                                            {
+                                                <Icon name={'URPay'} width={35} height={35}
+                                                      fill={AppStyles.primary_color_2}/>
+                                            }
+                                        </View>
+                                    </View>
                             }
                         </View>
                         <View style={[style.row, {borderBottomWidth: 0}]}>

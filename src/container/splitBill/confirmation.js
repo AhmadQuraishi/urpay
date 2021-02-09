@@ -12,28 +12,11 @@ type Props = {
     note: string,
     purpose: string,
     close: ()=>void,
-    contacts: { ['mobile']: string }//it will be in this format {"+966508017385":15.23,....}
-
+    contacts: { name: string, amt: number, currency: string }[]
 };
 export const SplitBill_Confirmation = (props: Props) => {
-    const getContactsDetails = () => {
-        const contactsList = [];
-        for (const contact in props.contacts) {
-            contactsList.push({mobile: contact, amt: props.contacts[contact], currency: Util.Constants.CURRENCY});
-        }
-        return contactsList;
-    };
-
-    const myContributionAmt = () => {
-        let total = 0;
-        for (const mobile in props.contacts) {
-            total += parseFloat(props.contacts[mobile]);
-        }
-        return (parseFloat(props.totalAmt) - total);
-    };
-
-    const onClose = () => {
-        props.close();
+    const onClose = (withClose) => {
+        props.close(withClose);
     };
 
     return (
@@ -41,13 +24,12 @@ export const SplitBill_Confirmation = (props: Props) => {
                          sendTo={{
                              billRef: props.billRef,
                              txnAmt: {value: props.totalAmt, currency: Util.Constants.CURRENCY},
-                             myContributionAmt: myContributionAmt(),
                              merchantName: props.merchantName,
                              note: props.note,
                              purpose: props.purpose,
-                             contactsList: getContactsDetails(),
+                             contactsList: props.contacts,
                          }}
-                         amount={_.sumBy(getContactsDetails(), (x) => (parseFloat(x.amt)))}
+                         amount={_.sumBy(props.contacts, (x) => (parseFloat(x.amt)))}
                          close={onClose}/>
     );
 };

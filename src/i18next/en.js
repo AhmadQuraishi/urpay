@@ -244,6 +244,7 @@ export const en = {
         yesterday: 'Yesterday',
         last7Days: 'Last 7 days',
         dateRange: 'Date Range',
+        splitBill: 'Split Bill',
         messages: {
             1: 'Your transfer in the amount',
             2: 'The recipient is not a URPay customer. The amount will be deducted from your wallet and reserved for 2 working days unless claimed by recipient.',
@@ -400,6 +401,9 @@ export const en = {
         splitBillBetween: 'Split Bill Between',
         splitEven: 'Split Even',
         byAmt: 'By Amount',
+        messages: {
+            1: 'Entered amount is grater than transaction amount !',
+        },
     },
     errorCodes: {
         'somethingWrong': 'Something Wrong',

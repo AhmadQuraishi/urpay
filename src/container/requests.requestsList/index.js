@@ -24,7 +24,7 @@ export const Requests_RequestList = (props: Props) => {
     const [showFilter, setShowFilter] = React.useState(false);
     const [actionType, setActionType] = React.useState<{ type: null | 'approve' | 'reject' | 'cancel', id?: string }>(null);
     const searchValues = React.useRef<{ onlyPending: boolean, requestUserRole: string }>({
-        onlyPending: false,
+        onlyPending: true,
         requestUserRole: API.CONSTANTS.REQUEST_MONEY_LIST_USER_ROLE.RECEIVER,
     });
     // const pageDetails = React.useRef<{ pageNumber: number, recordPerPage: number, numberOfRecords: null | number }>({

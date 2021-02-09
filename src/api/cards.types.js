@@ -501,585 +501,102 @@ export type CardClaimsInquiryResType =
   }[]
 
 
-export type CardCurrencyExchangeReqType =
+{
+
+export type CardFailoverManageReqType =
   {
-    action?: string,
-    Vpan?: string,
+    Vpan: string,
     customerCode: string,
-    fromAccountCurrency: {
-      alphaCode: string
-    },
-    toAccountCurrency: {
-      alphaCode: string
-    },
-    transferAmount: number,
-    itemSource?: string,
-    itemReferenceCode?: string,
-    description?: string
-  }
-
-export type CardCurrencyExchangeReqType = {
-  "FromCreditAccountDetails": {
-    "InstitutionCode": string,
-    "AccountNumber": string,
-    "Currency": {
-      "AlphaCode": string
-    },
-    "ChargeProfileCode": string,
-    "CcsScheme": string,
-    "UserData1": string,
-    "UserData2": string,
-    "AllowedCashPercentage": 0,
-    "CreditLimit": 0,
-    "Balance": 0,
-    "TotalAmountUsed": 0,
-    "CurrentCycleBalance": 0,
-    "PreviousCycleBalance": 0,
-    "OldCyclesBalance": 0,
-    "StatementBalance": 0,
-    "OTB": 0,
-    "EffectiveOTB": 0,
-    "Surplus": 0,
-    "EffectiveSurplus": 0,
-    "Payments": 0,
-    "DelinquencyLevel": 0,
-    "SettlementPercentage": 0,
-    "MinimumPayment": 0,
-    "PreviousBalance": 0,
-    "PreviousMinimumPayment": 0,
-    "PreviousSurplus": 0,
-    "ConsecutiveLatePayments": 0,
-    "CycleCode": string,
-    "CyclePhase": 0,
-    "LastCashMovementDate": string,
-    "Debits": 0,
-    "Credits": 0,
-    "DueBalance": 0,
-    "NotDueBalance": 0,
-    "LastPaymentDate": string,
-    "InstallmentBalance": 0,
-    "PreviousInstallmentBalance": 0,
-    "LastSatisfiedPayByDate": string,
-    "ComponentBalanceDetailsList": [
-      {
-        "ComponentCode": 0,
-        "ComponentBalance": {
-          "FullBalance": 0,
-          "CurrentCycleBalance": 0,
-          "PreviousCycleBalance": 0,
-          "OldCycleBalance": 0
-        },
-        "DueComponentBalance": {
-          "FullBalance": 0,
-          "CurrentCycleBalance": 0,
-          "PreviousCycleBalance": 0,
-          "OldCycleBalance": 0
-        },
-        "NotDueComponentBalance": {
-          "FullBalance": 0,
-          "CurrentCycleBalance": 0,
-          "PreviousCycleBalance": 0,
-          "OldCycleBalance": 0
-        }
-      }
-    ],
-    "CreditCycleDetails": {
-      "InstitutionCode": string,
-      "CycleCode": string,
-      "Description": string,
-      "CyclesPerMonth": 0,
-      "CycleDay": 0,
-      "DateStart": string,
-      "DateEnd": string,
-      "StatementDayOffset": 0,
-      "PayByDateOffset": 0,
-      "GraceDaysOffset": 0,
-      "CycleCount": 0,
-      "OriginalStartDate": string,
-      "PayByDate": string,
-      "DirectDebitOffset": 0,
-      "PayByDateDayOfMonth": 0,
-      "PayByDateMethod": 1,
-      "PayByDatePaymentOffset": 0,
-      "StatementDate": string
-    },
-    "DueAgeDetails": [
-      {
-        "Cycle": 0,
-        "DateCycleStarted": string,
-        "DueDate": string,
-        "AmountDue": 0,
-        "OverlimitAmount": 0
-      }
-    ],
-    "DirectDebitDetails": {
-      "PaymentMethod": 0,
-      "DirectDebitAccountNumber": string,
-      "Currency": {
-        "AlphaCode": string
-      },
-      "DirectDebitPurgeDate": string
-    },
-    "LastStatementDate": string
-  },
-  "ToCreditAccountDetails": {
-    "InstitutionCode": string,
-    "AccountNumber": string,
-    "Currency": {
-      "AlphaCode": string
-    },
-    "ChargeProfileCode": string,
-    "CcsScheme": string,
-    "UserData1": string,
-    "UserData2": string,
-    "AllowedCashPercentage": 0,
-    "CreditLimit": 0,
-    "Balance": 0,
-    "TotalAmountUsed": 0,
-    "CurrentCycleBalance": 0,
-    "PreviousCycleBalance": 0,
-    "OldCyclesBalance": 0,
-    "StatementBalance": 0,
-    "OTB": 0,
-    "EffectiveOTB": 0,
-    "Surplus": 0,
-    "EffectiveSurplus": 0,
-    "Payments": 0,
-    "DelinquencyLevel": 0,
-    "SettlementPercentage": 0,
-    "MinimumPayment": 0,
-    "PreviousBalance": 0,
-    "PreviousMinimumPayment": 0,
-    "PreviousSurplus": 0,
-    "ConsecutiveLatePayments": 0,
-    "CycleCode": string,
-    "CyclePhase": 0,
-    "LastCashMovementDate": string,
-    "Debits": 0,
-    "Credits": 0,
-    "DueBalance": 0,
-    "NotDueBalance": 0,
-    "LastPaymentDate": string,
-    "InstallmentBalance": 0,
-    "PreviousInstallmentBalance": 0,
-    "LastSatisfiedPayByDate": string,
-    "ComponentBalanceDetailsList": [
-      {
-        "ComponentCode": 0,
-        "ComponentBalance": {
-          "FullBalance": 0,
-          "CurrentCycleBalance": 0,
-          "PreviousCycleBalance": 0,
-          "OldCycleBalance": 0
-        },
-        "DueComponentBalance": {
-          "FullBalance": 0,
-          "CurrentCycleBalance": 0,
-          "PreviousCycleBalance": 0,
-          "OldCycleBalance": 0
-        },
-        "NotDueComponentBalance": {
-          "FullBalance": 0,
-          "CurrentCycleBalance": 0,
-          "PreviousCycleBalance": 0,
-          "OldCycleBalance": 0
-        }
-      }
-    ],
-    "CreditCycleDetails": {
-      "InstitutionCode": string,
-      "CycleCode": string,
-      "Description": string,
-      "CyclesPerMonth": 0,
-      "CycleDay": 0,
-      "DateStart": string,
-      "DateEnd": string,
-      "StatementDayOffset": 0,
-      "PayByDateOffset": 0,
-      "GraceDaysOffset": 0,
-      "CycleCount": 0,
-      "OriginalStartDate": string,
-      "PayByDate": string,
-      "DirectDebitOffset": 0,
-      "PayByDateDayOfMonth": 0,
-      "PayByDateMethod": 1,
-      "PayByDatePaymentOffset": 0,
-      "StatementDate": string
-    },
-    "DueAgeDetails": [
-      {
-        "Cycle": 0,
-        "DateCycleStarted": string,
-        "DueDate": string,
-        "AmountDue": 0,
-        "OverlimitAmount": 0
-      }
-    ],
-    "DirectDebitDetails": {
-      "PaymentMethod": 0,
-      "DirectDebitAccountNumber": string,
-      "Currency": {
-        "AlphaCode": string
-      },
-      "DirectDebitPurgeDate": string
-    },
-    "LastStatementDate": string
-  },
-  "FromTransactionDetails": {
-    "ItemId": 0,
-    "TlogId": 0,
-    "AccountNumber": string,
-    "ResponseCardIdentifier": {
-      "Pan": string,
-      "MaskedPan": string,
-      "VPan": string,
-      "Seqno": 0
-    },
-    "BillingAmount": {
-      "Amount": 0,
-      "Currency": {
-        "AlphaCode": string
-      }
-    },
-    "TransactionAmount": {
-      "Amount": 0,
-      "Currency": {
-        "AlphaCode": string
-      }
-    },
-    "LocalDate": string,
-    "TransmissionDate": string,
-    "TransmissionTime": string,
-    "SystemDate": string,
-    "StatementDate": "2021-02-08",
-    "TransactionDate": "2021-02-08",
-    "Description": "string",
-    "TransctionCode": 0,
-    "TransactionStatus": 0,
-    "MessageClass": "1",
-    "FunctionCode": "string",
-    "Mcc": 0,
-    "CardAcceptorId": "string",
-    "AcquirerId": "string",
-    "AcquirerCountry": "string",
-    "AcquirerCountryDetails": {
-      "IsoCode": "string",
-      "Alpha3": "string",
-      "Alpha2": "string",
-      "DefaultCurrency": {
-        "AlphaCode": "string"
-      },
-      "Description": [
-        {
-          "Language": "string",
-          "Description": "string"
-        }
-      ]
-    },
-    "Posted": true,
-    "Stan": 0,
-    "RetreivalReferenceNumber": "string",
-    "CardAcceptorLocation": "string",
-    "ItemType": 0,
-    "TerminalCode": "string",
-    "ApplicationRule": 0,
-    "UserData": "string",
-    "AuthorizationAccountNumber": "string",
-    "Description2": "string",
-    "Description3": "string",
-    "ItemCategory": {
-      "CategoryCode": "string",
-      "LocaleDescriptionsList": [
-        {
-          "Locale": "string",
-          "ShortDescription": "string",
-          "Description": "string"
-        }
-      ]
-    },
-    "ItemSrouce": "string",
-    "ReferenceCode": "string",
-    "ReferenceType": 0,
-    "CreditDebit": "C",
-    "CreditTransactionMarkup": {
-      "MinimumMarkupAmount": {
-        "Amount": 0,
-        "Currency": {
-          "AlphaCode": "string"
-        }
-      },
-      "MarkupPercentage": 0,
-      "MarkupAmount": 0,
-      "ConversionRate": 0
-    }
-  },
-  "FromCommissionTransactionDetailsList": [
+    accountPriorityEntryList:
     {
-      "ItemId": 0,
-      "TlogId": 0,
-      "AccountNumber": "string",
-      "ResponseCardIdentifier": {
-        "Pan": "string",
-        "MaskedPan": "string",
-        "VPan": "string",
-        "Seqno": 0
+      accountIdentifier: {
+        accountNumber: string,
+        institutionCode: string
       },
-      "BillingAmount": {
-        "Amount": 0,
-        "Currency": {
-          "AlphaCode": "string"
-        }
-      },
-      "TransactionAmount": {
-        "Amount": 0,
-        "Currency": {
-          "AlphaCode": "string"
-        }
-      },
-      "LocalDate": "2021-02-08",
-      "TransmissionDate": "2021-02-08",
-      "TransmissionTime": "string",
-      "SystemDate": "2021-02-08",
-      "StatementDate": "2021-02-08",
-      "TransactionDate": "2021-02-08",
-      "Description": "string",
-      "TransctionCode": 0,
-      "TransactionStatus": 0,
-      "MessageClass": "1",
-      "FunctionCode": "string",
-      "Mcc": 0,
-      "CardAcceptorId": "string",
-      "AcquirerId": "string",
-      "AcquirerCountry": "string",
-      "AcquirerCountryDetails": {
-        "IsoCode": "string",
-        "Alpha3": "string",
-        "Alpha2": "string",
-        "DefaultCurrency": {
-          "AlphaCode": "string"
-        },
-        "Description": [
-          {
-            "Language": "string",
-            "Description": "string"
-          }
-        ]
-      },
-      "Posted": true,
-      "Stan": 0,
-      "RetreivalReferenceNumber": "string",
-      "CardAcceptorLocation": "string",
-      "ItemType": 0,
-      "TerminalCode": "string",
-      "ApplicationRule": 0,
-      "UserData": "string",
-      "AuthorizationAccountNumber": "string",
-      "Description2": "string",
-      "Description3": "string",
-      "ItemCategory": {
-        "CategoryCode": "string",
-        "LocaleDescriptionsList": [
-          {
-            "Locale": "string",
-            "ShortDescription": "string",
-            "Description": "string"
-          }
-        ]
-      },
-      "ItemSrouce": "string",
-      "ReferenceCode": "string",
-      "ReferenceType": 0,
-      "CreditDebit": "C",
-      "CreditTransactionMarkup": {
-        "MinimumMarkupAmount": {
-          "Amount": 0,
-          "Currency": {
-            "AlphaCode": "string"
-          }
-        },
-        "MarkupPercentage": 0,
-        "MarkupAmount": 0,
-        "ConversionRate": 0
-      }
-    }
-  ],
-  "ToTransactionDetails": {
-    "ItemId": 0,
-    "TlogId": 0,
-    "AccountNumber": "string",
-    "ResponseCardIdentifier": {
-      "Pan": "string",
-      "MaskedPan": "string",
-      "VPan": "string",
-      "Seqno": 0
-    },
-    "BillingAmount": {
-      "Amount": 0,
-      "Currency": {
-        "AlphaCode": "string"
-      }
-    },
-    "TransactionAmount": {
-      "Amount": 0,
-      "Currency": {
-        "AlphaCode": "string"
-      }
-    },
-    "LocalDate": "2021-02-08",
-    "TransmissionDate": "2021-02-08",
-    "TransmissionTime": "string",
-    "SystemDate": "2021-02-08",
-    "StatementDate": "2021-02-08",
-    "TransactionDate": "2021-02-08",
-    "Description": "string",
-    "TransctionCode": 0,
-    "TransactionStatus": 0,
-    "MessageClass": "1",
-    "FunctionCode": "string",
-    "Mcc": 0,
-    "CardAcceptorId": "string",
-    "AcquirerId": "string",
-    "AcquirerCountry": "string",
-    "AcquirerCountryDetails": {
-      "IsoCode": "string",
-      "Alpha3": "string",
-      "Alpha2": "string",
-      "DefaultCurrency": {
-        "AlphaCode": "string"
-      },
-      "Description":
-        {
-          "Language": "string",
-          "Description": "string"
-        }[]
-
-    },
-    "Posted": true,
-    "Stan": 0,
-    "RetreivalReferenceNumber": "string",
-    "CardAcceptorLocation": "string",
-    "ItemType": 0,
-    "TerminalCode": "string",
-    "ApplicationRule": 0,
-    "UserData": "string",
-    "AuthorizationAccountNumber": "string",
-    "Description2": "string",
-    "Description3": "string",
-    "ItemCategory": {
-      "CategoryCode": "string",
-      "LocaleDescriptionsList": [
-        {
-          "Locale": "string",
-          "ShortDescription": "string",
-          "Description": "string"
-        }
-      ]
-    },
-    "ItemSrouce": "string",
-    "ReferenceCode": "string",
-    "ReferenceType": 0,
-    "CreditDebit": "C",
-    "CreditTransactionMarkup": {
-      "MinimumMarkupAmount": {
-        "Amount": 0,
-        "Currency": {
-          "AlphaCode": "string"
-        }
-      },
-      "MarkupPercentage": 0,
-      "MarkupAmount": 0,
-      "ConversionRate": 0
-    }
-  },
-  "ToCommissionTransactionDetailsList":
-    {
-      "ItemId": 0,
-      "TlogId": 0,
-      "AccountNumber": "string",
-      "ResponseCardIdentifier": {
-        "Pan": "string",
-        "MaskedPan": "string",
-        "VPan": "string",
-        "Seqno": 0
-      },
-      "BillingAmount": {
-        "Amount": 0,
-        "Currency": {
-          "AlphaCode": "string"
-        }
-      },
-      "TransactionAmount": {
-        "Amount": 0,
-        "Currency": {
-          "AlphaCode": "string"
-        }
-      },
-      "LocalDate": "2021-02-08",
-      "TransmissionDate": "2021-02-08",
-      "TransmissionTime": "string",
-      "SystemDate": "2021-02-08",
-      "StatementDate": "2021-02-08",
-      "TransactionDate": "2021-02-08",
-      "Description": "string",
-      "TransctionCode": 0,
-      "TransactionStatus": 0,
-      "MessageClass": "1",
-      "FunctionCode": "string",
-      "Mcc": 0,
-      "CardAcceptorId": "string",
-      "AcquirerId": "string",
-      "AcquirerCountry": "string",
-      "AcquirerCountryDetails": {
-        "IsoCode": "string",
-        "Alpha3": "string",
-        "Alpha2": "string",
-        "DefaultCurrency": {
-          "AlphaCode": "string"
-        },
-        "Description": [
-          {
-            "Language": "string",
-            "Description": "string"
-          }
-        ]
-      },
-      "Posted": true,
-      "Stan": 0,
-      "RetreivalReferenceNumber": "string",
-      "CardAcceptorLocation": "string",
-      "ItemType": 0,
-      "TerminalCode": "string",
-      "ApplicationRule": 0,
-      "UserData": "string",
-      "AuthorizationAccountNumber": "string",
-      "Description2": "string",
-      "Description3": "string",
-      "ItemCategory": {
-        "CategoryCode": "string",
-        "LocaleDescriptionsList": [
-          {
-            "Locale": "string",
-            "ShortDescription": "string",
-            "Description": "string"
-          }
-        ]
-      },
-      "ItemSrouce": "string",
-      "ReferenceCode": "string",
-      "ReferenceType": 0,
-      "CreditDebit": "C",
-      "CreditTransactionMarkup": {
-        "MinimumMarkupAmount": {
-          "Amount": 0,
-          "Currency": {
-            "AlphaCode": "string"
-          }
-        },
-        "MarkupPercentage": 0,
-        "MarkupAmount": 0,
-        "ConversionRate": 0
-      }
+      priority: number
     }[]
+
+  }
+}
+export type CardFailoverManageResType = {
 
 }
 
+export type CardIssuanceReqType={
+
+  userId: string,
+  walletNumber: string,
+  cardProduct: string,
+  cardType: string,
+  embossingName: string,
+  applicationAddress: {
+    addressLine1: string,
+    addressLine2: string,
+    addressLine3: string,
+    addressLine4: string,
+    addressLine5: string,
+    directions: string,
+    city: string,
+    postalCode: string,
+    province: string,
+    territory: string,
+    state: string,
+    region: string,
+    county: string,
+    country: string,
+    PoBox: string,
+    addressRole: number
+
+  }
+}
+export type CardIssuanceReqType= {
+    CardDetails: {
+      responseCardIdentifier: {
+        pan: string,
+          maskedPan: string,
+          VPan: string,
+          Seqno: number
+      },
+      expiryDate: string,
+        effectiveDate: string,
+        cardStatus: string,
+        oldPlasticExpiryDate: string,
+        oldPlasticCardStatus: string,
+        embossingName:string,
+        title: string,
+        firstName:string,
+        lastName: string,
+        additional: boolean,
+        batchNumber:number,
+        serviceCode: string,
+        kinship: string,
+        dateOfBirth:string,
+        lastActivity: string,
+        lastStatusChangeDate:string,
+        activationDate: string,
+        dateLastIssued: string,
+        PVV: string,
+        userData: string,
+        userData1: string,
+        userData2: string,
+        userData3: string,
+        userData4:string,
+        userData5: string,
+        memo: string,
+        cardAuthorizationParameters:
+        {
+          position: number,
+          value: string
+        }[],
+        l10NTitle: string,
+        l10NFirstName :string,
+        l10NLastName: string
+    }
+  }
+
+export type CardPendingAuthorizationsInquiryReqType={
+  cardId:string
+}
+export type CardPendingAuthorizationsInquiryResType={
+  
+}

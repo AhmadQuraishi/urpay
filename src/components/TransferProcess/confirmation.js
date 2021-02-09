@@ -37,50 +37,55 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
     const firstPart = React.useCallback(() => {
         switch (props.transferType) {
             case 'requestMoney':
-                return 'transfer.requestMoneyFrom';
+                return t('transfer.requestMoneyFrom');
+            case 'splitBill':
+                return t('transfer.requestMoneyFrom');
             default:
-                return 'transfer.sendMoneyTo';
+                return t('transfer.sendMoneyTo');
         }
     }, [props.transferType]);
+
     const secondParticipator = React.useCallback(() => {
         switch (props.transferType) {
             case 'requestMoney':
-                return 'transfer.to';
+                return t('transfer.to');
+            case 'splitBill':
+                return t('transfer.to');
             default:
-                return 'transfer.from';
+                return t('transfer.from');
         }
     }, [props.transferType]);
 
     return (
         <SliderModal ref={props.forwardRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[680]} selectedHeightIndex={1} isModal={false}>
-            <ScrollView>
-                <View style={{width: width}}>
-                    <View style={style.padding}>
-                        <View style={[style.row, {borderBottomWidth: 0}]}>
-                            <View style={style.header}>
-                                <Text size={8} weight={'regular'} style={style.headerColor}>
-                                    {t('transfer.confirm')}
-                                </Text>
-                                <View style={{marginHorizontal: 10}}>
-                                    <Amount
-                                        amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.txnAmt)}
-                                        amountStyle={[style.headerColor, style.headerAmtStyle]}
-                                        currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
-                                </View>
-                                <Text size={8} weight={'regular'} style={style.headerColor}>
-                                    {t('transfer.payment')}
-                                </Text>
-                            </View>
-                            <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
-                                <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>
-                            </TouchableOpacity>
+            <View style={{width: width, height: 680}}>
+                <View style={[style.row, style.padding, {borderBottomWidth: 0}]}>
+                    <View style={style.header}>
+                        <Text size={8} weight={'regular'} style={style.headerColor}>
+                            {t('transfer.confirm')}
+                        </Text>
+                        <View style={{marginHorizontal: 10}}>
+                            <Amount
+                                amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.txnAmt)}
+                                amountStyle={[style.headerColor, style.headerAmtStyle]}
+                                currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
                         </View>
+                        <Text size={8} weight={'regular'} style={style.headerColor}>
+                            {t('transfer.payment')}
+                        </Text>
+                    </View>
+                    <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
+                        <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>
+                    </TouchableOpacity>
+                </View>
+                <ScrollView showsVerticalScrollIndicator={false}>
+                    <View style={style.padding}>
                         <View style={[style.row, {marginBottom: 30}]}>
                             <View>
                                 <Text size={2} weight={'light'}
                                       style={[style.rowSubHeaderColor, {marginBottom: 10}]}>
-                                    {t(firstPart())}
+                                    {firstPart()}
                                 </Text>
                                 {
                                     transferProcessContext.sendToDetails === null ?
@@ -97,6 +102,19 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                         {transferProcessContext.sendToDetails?.value2}
                                     </Text>
                                 }
+                                {
+                                    transferProcessContext.sendToDetails?.value3 !== null &&
+                                    <Text size={5} weight={'regular'}
+                                          style={[style.rowHeaderColor, {marginVertical: 5}]}>
+                                        {transferProcessContext.sendToDetails?.value3}
+                                    </Text>
+                                }
+                                {
+                                    transferProcessContext.sendToDetails?.value4 !== null &&
+                                    <Text size={2} weight={'regular'} style={[style.rowSubHeaderColor]}>
+                                        {transferProcessContext.sendToDetails?.value4}
+                                    </Text>
+                                }
                             </View>
                             {
                                 props.transferType === 'toMobile' && transferProcessContext.notURPayCustomer !== true &&
@@ -107,7 +125,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                             <View>
                                 <Text size={2} weight={'light'}
                                       style={[style.rowSubHeaderColor, {marginBottom: 10}]}>
-                                    {t('transfer.from')}
+                                    {secondParticipator()}
                                 </Text>
                                 <Text size={5} weight={'regular'}
                                       style={[style.rowHeaderColor, {marginVertical: 5}]}>
@@ -190,8 +208,8 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                 </>
                         }
                     </View>
-                </View>
-            </ScrollView>
+                </ScrollView>
+            </View>
         </SliderModal>
     );
 };

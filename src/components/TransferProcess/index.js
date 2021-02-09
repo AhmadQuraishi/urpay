@@ -18,15 +18,24 @@ import {enter} from 'react-native/Libraries/Utilities/ReactNativeTestTools';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import type {EnterAmountExtraFieldsType} from '../Pages.EnterAmount';
 
-export type TransferProcessType = 'toWallet' | 'toMobile' | 'toMerchant' | 'toBeneficiary' | 'requestMoney';
+export type TransferProcessType =
+    'toWallet'
+    | 'toMobile'
+    | 'toMerchant'
+    | 'toBeneficiary'
+    | 'requestMoney'
+    | 'splitBill';
+type TransferProcessSendToType = string |
+    { iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string } |
+    { merchantName: string, txnAmt: { value: number, currency: string }, myContributionAmt: number, billRef: string, note: string, purpose: string, contactsList: { mobile: string, amt: number, currency: string }[] };
 export type TransferProcessPropsType = {
-    transferType: TransferTypes,
+    transferType: TransferProcessType,
     /*
     terminalId in case of merchant
     consumer wallet id in case of wallet
     mobile number in case of toMobile
      */
-    sendTo: string | { iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string },
+    sendTo: TransferProcessSendToType,
     amount: number | null,
     close: (isFinished: boolean)=>void,//used to know if the process is finished successfully
 };
@@ -35,7 +44,7 @@ export type TransferProcessContextTypes = {
     amt: ?number,
     setLoader: (status: boolean)=>void,
     txnDetails: { txnAmt: number, vatAmt: number, feeAmt: number, total: number },
-    sendToDetails: { value1: string, value2: string },
+    sendToDetails: { value1: string, value2: string, value3:string, value4:string },
     notURPayCustomer: boolean,
 }
 
@@ -85,9 +94,18 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     const initialCheck = async () => {
         if (props.amount !== null) {
             //amount sent from the parent - ex: Dynamic QR code
+            console.log('SET ENTER: ', props.amount);
             setEnteredAmount(props.amount);
             if (props.transferType === 'toMerchant') {
                 await getMerchantDisplayView();
+            } else if (props.transferType === 'splitBill') {
+                //do nothing
+                setSendToDetails({
+                    value1: 'khaled jabari',
+                    value2: 'Testing',
+                    value3:'Khaled',
+                    value4:'hhhhhh'
+                });
             } else {
                 await getConsumerDisplayView();
             }
@@ -379,6 +397,14 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 confirmModalRef.current.onClose();
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
+        } else if (props.transferType === 'splitBill') {
+            //todo check with BE - do nothing for now
+            setTxnDetails({
+                txnAmt: props.amount,
+                vatAmt: 0,
+                feeAmt: 0,
+                total: props.amount,
+            });
         } else {
             try {
                 if (userNotFound === true) {

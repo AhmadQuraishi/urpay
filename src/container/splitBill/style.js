@@ -31,6 +31,19 @@ const style = StyleSheet.create({
         borderBottomWidth: 1,
         paddingVertical: 10,
     },
+    addIconContainer:{
+        flexDirection:'row',
+        alignItems:'center',
+        marginTop:20
+    },
+    addIcon:{
+        alignItems:'center',
+        justifyContent:'center',
+        width:40,
+        height:40,
+        borderRadius:40/2,
+        backgroundColor:AppStyles.primary_color_2
+    }
 });
 
 export default style;

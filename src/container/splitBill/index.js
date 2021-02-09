@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
+import {View, Animated} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
 import _ from 'lodash';
 import style from './style';
@@ -28,6 +28,7 @@ import {SliderModal} from '../../components/SliderModal';
 import Icon from '../../components/Icons';
 import {Button_Icon} from '../../components/Button.Icon';
 import {Amount} from '../../components/Amount';
+import {SplitBill_ContactsInput} from './contactsInputs';
 
 type Props = {
     route: {
@@ -39,10 +40,12 @@ export const SplitBill = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
     const [txnDetails, setTxnDetails] = React.useState<null | { txnId: string, type: string, date: string, merchantName: string, branchName?: string, amount: string }>(null);
+    //check items in <Tabs> component to know the meaning of value
     const [selectedTab, setSelectedTab] = React.useState<number>(0);
     const [isContactsOpen, setIsContactsOpen] = React.useState(false);
     const [selectedContacts, setSelectedContacts] = React.useState([]);
     const contactsListRef = React.useRef();
+    const shakeRef = React.useRef(new Animated.Value(0)).current;
 
     React.useEffect(() => {
         getTxnDetails();
@@ -121,66 +124,37 @@ export const SplitBill = (props: Props) => {
         );
     };
 
-    const getContactImg = (mobile: string) => {
+    const getContactImgAndName = (mobile: string) => {
         const user = _.find(reduxState.ContactsList, {mobile: mobile});
         if (user) {
-            return user.img;
+            return {img: user.img, name: user.fullName};
         } else {
             return null;
         }
     };
 
-    const renderItem = (item: { isMyContribution: boolean, totalAmt: number, setFieldValue: (fieldName: string, value: string)=>void, name: string, mobile: string, img: string, isDisabled: boolean, }) => {
-        const removeItem = (mobile: string) => {
-            const selectedIndex = selectedContacts.indexOf(mobile);
-            let copyItem = [...selectedContacts];
-            copyItem.splice(selectedIndex, 1);
-            Util.Functions.LayoutAnimation('easeInEaseOut');
-            item.setFieldValue(`amt.${mobile}`, undefined);
-            setSelectedContacts(copyItem);
-        };
-
-        const profileImgType = item.img ? 'img' : 'text';
-        return (
-            <View style={style.splitBillItemContainer}>
-                <View style={style.splitBillItemLeft}>
-                    <CircleIconView type={profileImgType} size={40} label={item.name}
-                                    icon={{name: item.img, color: '#fff'}}
-                                    bg={Util.Functions.GetNameBgColor(item.name)}/>
-                    <View style={{justifyContent: 'center', marginLeft: 5}}>
-                        <Text size={5} weight={'regular'}>{item.name}</Text>
-                        <Text size={3} weight={'light'}>{item.mobile}</Text>
-                    </View>
-                </View>
-                <View style={{flexDirection: 'row', justifyContent: 'center', alignItems: 'center'}}>
-                    <View style={{minWidth: 100, alignItems: 'flex-end'}}>
-                        {
-                            item.isMyContribution === true ?
-                                <Amount amountSize={10} currencySize={3}
-                                        amountStyle={{color: item.totalAmt > txnDetails.amount ? AppStyles.secondary_color_3 : AppStyles.base_color_1}}
-                                        currencyStyle={{color: item.totalAmt > txnDetails.amount ? AppStyles.secondary_color_3 : AppStyles.base_color_1}}
-                                        amount={Util.Functions.MoneyFormat(txnDetails.amount - (item.totalAmt || 0))}
-                                        currency={'sar'}/>
-                                :
-                                <>
-                                    <Text style={style.splitBillItemCurrency}>{Util.Constants.CURRENCY}</Text>
-                                    <Field name={`amt.${item.mobile}`} disabled={item.isDisabled === true}
-                                           inputFieldStyle={{height: 40, minWidth: 100}}
-                                           component={InputField} keyboardType={'numeric'}
-                                           placeholder={'0.00'}/>
-                                </>
-                        }
-                    </View>
-                    {
-                        item.isMyContribution === true ? null :
-                            <Button_Icon icon={'Delete'} color={AppStyles.secondary_color_3} size={15}
-                                         onPress={removeItem.bind(this, item.mobile)}
-                                         style={{marginLeft: 10}}/>
-                    }
-                </View>
-            </View>
-        );
+    /**
+     * check if we have to remove field and return true in case we removed any and false if there is nothing removed
+     * will check the return value and based on it will enable or disable shake animation
+     * @param values
+     * @param setFieldValue
+     * @returns {boolean}
+     */
+    const removeFields = (values, setFieldValue): boolean => {
+        const finalList = {};
+        for (const mobileNumber in values.amt) {
+            if (selectedContacts.indexOf(mobileNumber) > -1) {
+                finalList[mobileNumber] = values.amt[mobileNumber];
+            }
+        }
+        if (values.amt && Object.keys(values.amt).length !== Object.keys(finalList).length) {
+            setFieldValue('amt', finalList);
+            return true
+        }
+        return false
     };
+
+
     return (
         <>
             <PageContainer withPadding={false}>
@@ -188,10 +162,15 @@ export const SplitBill = (props: Props) => {
                 <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}>
                     {
                         ({handleSubmit, isSubmitting, values, setFieldValue}) => {
+                            //check if a mobile number removed from selectedContacts list & remove it from form values
+                            const result =removeFields(values, setFieldValue);
                             //calculate total entered amount and pass it to my contribution row
                             let sum = 0;
                             for (const mob in values.amt) {
                                 sum += parseFloat(values.amt[mob]);
+                            }
+                            if (sum > txnDetails?.amount && result === false) {
+                                Util.Functions.ShakeAnimation(shakeRef);
                             }
                             return (
                                 <FormBody handleKeyboard={true}>
@@ -203,11 +182,13 @@ export const SplitBill = (props: Props) => {
                                                 <View style={{flex: 1}}>
                                                     <Title title={t('splitBill.billDetails')}
                                                            style={{marginBottom: 10}}/>
-                                                    <ListView_FlatListItemTransactional iconType={'text'}
-                                                                                        id={txnDetails.txnId}
-                                                                                        firstRow={renderFirstRow()}
-                                                                                        secRow={renderSecondRow()}
-                                                                                        transactionType={txnDetails.type}/>
+                                                    <ListView_FlatListItemTransactional
+                                                        iconType={'text'}
+                                                        id={txnDetails.txnId}
+                                                        firstRow={renderFirstRow()}
+                                                        secRow={renderSecondRow()}
+                                                        transactionType={txnDetails.type}
+                                                    />
                                                     <Title title={t('splitBill.splitBillBetween')}
                                                            style={{marginBottom: 20}}
                                                            action={{label: 'Add New', action: addNewContactToggle}}/>
@@ -215,31 +196,37 @@ export const SplitBill = (props: Props) => {
                                                           items={[t('splitBill.splitEven'), t('splitBill.byAmt')]}
                                                           type={0}
                                                           activeTab={selectedTab}/>
-                                                    {
-                                                        renderItem({
-                                                            isMyContribution: true,
-                                                            totalAmt: sum,
-                                                            name: 'You',
-                                                            mobile: 'Contripution',
-                                                            isDisabled: true,
-                                                            img: reduxState.UserDetails.profilePic ? Util.Functions.GetProfileImageURI(reduxState.UserDetails.profilePic, 'small') : null,
-                                                        })
-                                                    }
+                                                    <SplitBill_ContactsInput
+                                                        shakeRef={shakeRef}
+                                                        selectedTab={selectedTab} values={values}
+                                                        txnAmt={txnDetails.amount}
+                                                        selectedContacts={selectedContacts}
+                                                        setSelectedContacts={setSelectedContacts}
+                                                        setFieldValue={setFieldValue}
+                                                        isMyContribution={true} totalAmt={sum}
+                                                        name={'You'} mobile={'Contripution'}
+                                                        img={reduxState.UserDetails.profilePic ? Util.Functions.GetProfileImageURI(reduxState.UserDetails.profilePic, 'small') : null}/>
+
                                                     {
                                                         selectedContacts.map(mobile => (
-                                                            renderItem({
-                                                                name: 'Khaled Jabari',
-                                                                mobile: mobile,
-                                                                img: getContactImg(mobile),
-                                                                isDisabled: false,
-                                                                setFieldValue: setFieldValue,
-                                                            })
+                                                            <SplitBill_ContactsInput selectedTab={selectedTab}
+                                                                                     values={values}
+                                                                                     txnAmt={txnDetails.amount}
+                                                                                     selectedContacts={selectedContacts}
+                                                                                     setSelectedContacts={setSelectedContacts}
+                                                                                     setFieldValue={setFieldValue}
+                                                                                     isMyContribution={false}
+                                                                                     totalAmt={sum}
+                                                                                     name={getContactImgAndName(mobile).name}
+                                                                                     mobile={mobile}
+                                                                                     img={getContactImgAndName(mobile).img}/>
                                                         ))
                                                     }
                                                     <Field name={'note'} component={InputField} label={'Note'}
                                                            style={{marginTop: 30}}/>
                                                 </View>
-                                                <Button label={'Next'} action={handleSubmit} disabled={isSubmitting}
+                                                <Button label={'Next'} action={handleSubmit}
+                                                        disabled={isSubmitting || selectedContacts.length === 0}
                                                         style={{marginTop: 30}}/>
                                             </>
                                     }

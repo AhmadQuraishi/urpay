@@ -16,7 +16,7 @@ export const Title = (props: Props) => {
             <Text size={5} weight={'bold'} style={{color: AppStyles.base_color_1}}>{props.title}</Text>
             {
                 props.action &&
-                <TouchableOpacity onPress={props.action.action}>
+                <TouchableOpacity onPress={props.action.action} hitSlop={{top:10,bottom:10,left:5,right:5}}>
                     <Text size={3} weight={'regular'} style={{color: AppStyles.primary_color_2}}>
                         {props.action.label}
                     </Text>

@@ -20,16 +20,14 @@ class CardsMapping {
     getCardsDetailsReq(req: GetCardsDetailsReqType): any {
         return ({
             cardId: req.CardId,
-            customerCode: req.CardId
+            customerCode: req.CustomerCode
         });
     }
 
     getCardsDetailsRes(res: any): { body: GetCardsDetailsResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
-
         const validate = this.validate(header);
-
         if (validate !== null) {
             return ({
                 withError: true,

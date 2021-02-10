@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import { AppHeader } from "../../components/AppHeader";
 import {  Cards_CreditCard } from "../../components/Cards.CreditCard";
 import { Card_Header } from "../../components/Card.Header";
-
+import { Cards_Details } from '../cards.details'
 import { AddCardButton } from "../../components/AddCardButton";
 import style from "./style";
 import API from "../../api";
@@ -27,10 +27,11 @@ export const Cards = (props: Props) => {
   const [animationListOpacity, setAnimationListOpacity] = React.useState([]);
   const dispatch = useDispatch();
   const [data, setData] = React.useState(null);
-  const [cardDetails, setCardDetails] = React.useState(null);
   const reduxState: ReducerTypes = useSelector(state => state);
   const scrollRef = React.useRef();
   const [heightHead,setHeightHead]=React.useState(100);
+  const [showDetails, setShowDetails] = React.useState(false);
+
 
 
   React.useEffect(() => {
@@ -61,31 +62,7 @@ export const Cards = (props: Props) => {
       }
     }
   };
-  const callAPIDetails = async (index) => {
-    try {
 
-      const response = await API.API_Calls.Cards.getCardsDetails(
-        { cardId:index,
-          consumerId: reduxState.UserDetails.consumerId },
-      );
-      if (response.withError === true) {
-        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
-      } else {
-
-        const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
-        setCardDetails(newData);
-        startAnimation(newData.length);
-      }
-    } catch (e) {
-      if (e?.errorCode === "E430063") {
-        if (data === null) {
-          setData([]);
-        }
-      } else {
-        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
-      }
-    }
-  };
 
   const startAnimation = (lengthOfAnimation: number) => {
     const transformArray = [];
@@ -125,8 +102,8 @@ export const Cards = (props: Props) => {
   };
 
   const moveCard = (index) => {
-    callAPIDetails(index)
     setHeightHead(200)
+    setShowDetails(true)
     const transformArray = [];
     const opacityArray = [];
     console.log(index);
@@ -152,9 +129,7 @@ export const Cards = (props: Props) => {
       animated: true,
     });
     setDisabled(true);
-    console.log("________________________________________");
-    console.log(data[1].cardDetails.firstName);
-    console.log("________________________________________");
+
   };
 
 
@@ -186,11 +161,14 @@ export const Cards = (props: Props) => {
                         <Cards_CreditCard type={"VISA"} cardNum={cardInfo.cardDetails.responseCardIdentifier.pan}
                                           userName={cardInfo.cardDetails.firstName}
                                           style={style.cards} key={index} />
+                        {showDetails?<Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan}
+                                                    status={cardInfo.cardStatus}/>:null}
 
                       </Animated.View>
                     </TouchableOpacity>
                   );
                 })
+
               }
             </ScrollView>
           </View>

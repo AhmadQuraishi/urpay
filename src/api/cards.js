@@ -24,16 +24,17 @@ class Cards extends CardsMapping {
 
 
   async getCardsDetails(req: GetCardsDetailsReqType): any {
-    const FUNCTION_URL = `v1/cards/${req.cardId}`;
-
+    console.log("_________**Seventh**_________")
+    const FUNCTION_URL = `v1/cards/1`;
     const requestData = this.getCardsDetailsReq(req);
     const msgRqHdr: APIHeaderType = {};
-
+    console.log("_________**SIxth**_________")
     try {
+      console.log("_________**Fifth**_________")
       const response = await this.CallAPI("get", {
         url: FUNCTION_URL,
         type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, {}, msgRqHdr, requestData);
+      },{}, msgRqHdr, requestData);
       return Promise.resolve(this.getCardsDetailsRes(response));
     } catch (e) {
       return Promise.reject(e);
@@ -43,21 +44,17 @@ class Cards extends CardsMapping {
 
   async getCardsListInquiry(req: GetCardsListInquiryReqType): any {
     const FUNCTION_URL = `v1/cards/list`;
-    console.log("getCardsListInquiry in index mapping_________________");
     const requestData = this.getCardsListInquiryReq(req);
       console.log(req);
     const msgRqHdr: APIHeaderType = {};
     try {
-        console.log("++++++++Inside the try of the API call++++++++");
-        const response = await this.CallAPI('get', {
+        const response = await this.CallAPI('get',{
             url: FUNCTION_URL,
             type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
         },{}, msgRqHdr, requestData);
-        console.log("+++++++ After the try of the API call++++++++");
       console.log(response);
       return Promise.resolve(this.getCardsListInquiryRes(response));
     } catch (e) {
-        console.log("++++++CATCH+++++++++");
       return Promise.reject(e);
     }
   }

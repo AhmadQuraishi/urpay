@@ -452,7 +452,7 @@ export const en = {
         'E430053': 'Technical error occurred, please try later!',
         'E430054': 'OTP is expired',
         'E430055': 'The amount is less than the minimum allowed value',
-        'E430056': 'Unable to send OTP',
+        'E430056': 'OTP is locked, please retry after 2 hours',
         'E430057': 'New Code has been sent.',
         'E430058': 'Incorrect OTP',
         'E430059': 'You have reached the maximum allowed number of tries. ',
@@ -465,6 +465,7 @@ export const en = {
         'E430066': 'Technical error occurred, please try later!',
         'E430067': 'OTP is not verified',
         'E430068': 'Technical error while performing the operation, please try again later!',
+        'E430102': 'You exceed number of wrong attempts',
         //==============================
         'E200888': 'Technical error while performing the operation, please try again later!',
         'E200989': 'Technical error while performing the operation, please try again later!',

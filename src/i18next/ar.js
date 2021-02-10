@@ -51,6 +51,9 @@ export const ar = {
         viewAll: 'View All',
         notifications:'Notifications',
         purposeOfTransfer: 'Purpose of Transfer',
+        youPay: 'You Pay',
+        theyPay: 'They Pay',
+        enterAmt: 'Enter Amount',
         perMonth: 'Month',
         transactionRequestType: {
             PAY: ' مدفوعات المحفظة',
@@ -308,6 +311,8 @@ export const ar = {
             18: 'لقد تم التحقق من أنك عميل لمصرف الراجحي',
             19: 'Please enter your iqama expiry date',
             20: 'Biometric is disabled on this device. Please enable the biometric from settings to be able to use this feature',
+            21: 'The passcode should not be in sequence or consecutive',
+            22: 'The passcode is not matched',
         },
     },
     beneficiaries: {

@@ -108,6 +108,8 @@ export interface FunctionsInterface {
     LayoutAnimation(animationType: 'easeInEaseOut' | 'spring'): void,
 
     SendWhatsappMessage(phone: string, message: string): void
+
+    PasscodeValidation(passcode: string): boolean
 }
 
 export type WalletTypes = 'C' | 'M';

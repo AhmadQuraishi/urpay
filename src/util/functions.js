@@ -321,7 +321,11 @@ class Functions {
     }
 
     DateTimeFormat(date, withTime: boolean = false, isRelative: boolean = false, lng: 'en' | 'ar' = 'en') {
-        return (moment(date).format(`MMM DD YYYY  hh:mm:ss A`));
+        if (withTime === false) {
+            return (moment(date).format(`MMM, DD YYYY`));
+        } else {
+            return (moment(date).format(`MMM DD YYYY  hh:mm:ss A`));
+        }
     }
 
     GetCreditCardType(cardNumber: string): string {
@@ -793,7 +797,7 @@ class Functions {
 
     SortSectionListOnTitle(currentList: { title: string, data: Object[] }[], newList: { title: string, data: Object[] }[]) {
         let list = currentList;
-        if (currentList && currentList.length && currentList[currentList.length - 1].title === newList[0].title) {
+        if (currentList && currentList.length && newList.length && currentList[currentList.length - 1].title === newList[0].title) {
             list = [...currentList];
             currentList[currentList.length - 1].data.push(...newList[0].data);
             return ([...list === null ? [] : currentList, ...newList.slice(1)]);
@@ -895,7 +899,6 @@ class Functions {
             dateTime: string
         };
         let title;
-        console.log('XXXXx', txnData.transactionRequestType, txnData.counterpartPartyNameEn);
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
@@ -1041,6 +1044,7 @@ class Functions {
          */
 
         let finalData: {
+            id: string,
             topContainer: { key1: string, value1: string, key2: string, value2: string }[],
             bottomContainer: { key1: string, value1: string, key2: string, value2: string }[],
             actionsList: string[],
@@ -1061,6 +1065,7 @@ class Functions {
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.senderMobile') : i18n.t('transactions.receiverMobile');
                 isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
+                    id: txnData.transactionReferenceId,
                     topContainer: [
                         {key1: 'Type', value1: txnReqType, key2: 'Category', value2: txnType},
                         {
@@ -1102,6 +1107,7 @@ class Functions {
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
+                    id: txnData.transactionReferenceId,
                     topContainer: [
                         {key1: 'Type', value1: txnReqType, key2: 'Category', value2: txnType},
                         {
@@ -1144,6 +1150,7 @@ class Functions {
                 receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 finalData = {
+                    id: txnData.transactionReferenceId,
                     topContainer: [
                         {key1: 'Type', value1: i18n.t('transactions.addMoney'), key2: 'Category', value2: txnType},
                         {
@@ -1359,6 +1366,13 @@ class Functions {
 
     SendWhatsappMessage(phone: string, message: string): void {
         Linking.openURL(`whatsapp://send?text=${message}&phone=${phone}`);
+    }
+
+    PasscodeValidation(passcode: string): boolean {
+        //check same number
+        const sequenceCheck = '0123456789012345789';
+        const sameNumRegExp = new RegExp('^([0-9])\\1*$');
+        return (sameNumRegExp.test(passcode) === false && sequenceCheck.indexOf(passcode) === -1);
     }
 
 }

@@ -54,24 +54,24 @@ export type GetCardsDetailsResType = {
           vPan: string,
           seqno: number
         },
-        expiryDate: "2021-02-03",
-        effectiveDate: "2021-02-03",
+                expiryDate: string,
+                effectiveDate: string,
         cardStatus: string,
-        oldPlasticExpiryDate: "2021-02-03",
+                oldPlasticExpiryDate: string,
         oldPlasticCardStatus: string,
         embossingName: string,
         title: string,
         firstName: string,
         lastName: string,
         additional: boolean,
-        batchNumber: 0,
+        batchNumber: number,
         serviceCode: string,
         kinship: string,
-        dateOfBirth: "2021-02-03",
-        lastActivity: "2021-02-03T11:19:22.185Z",
-        lastStatusChangeDate: "2021-02-03",
-        activationDate: "2021-02-03",
-        dateLastIssued: "2021-02-03",
+                dateOfBirth: string,
+                lastActivity:string,
+                lastStatusChangeDate:string,
+                activationDate: string,
+                dateLastIssued: string,
         PVV: string,
         userData: string,
         userData1: string,
@@ -92,8 +92,8 @@ export type GetCardsDetailsResType = {
       cardPinDetailsList: {
         pinTries: number,
         pinType: number,
-        dateSet: "2021-02-03",
-        dateChanged: "2021-02-03"
+                dateSet: string,
+                dateChanged: string
       }[],
       cardProduct: {
         institutionCode: string,
@@ -598,5 +598,5 @@ export type CardPendingAuthorizationsInquiryReqType={
   cardId:string
 }
 export type CardPendingAuthorizationsInquiryResType={
-  
+
 }

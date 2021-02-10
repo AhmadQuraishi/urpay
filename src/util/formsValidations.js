@@ -41,7 +41,7 @@ class FormsValidations {
 
     addCard: any = Yup.object().shape({
         cardHolderName: Yup.string().required(i18n.t('general.messages.1')),
-        cardNumber: Yup.string().min(13).max(16).required(i18n.t('general.messages.1')),
+        cardNumber: Yup.string().min(13, i18n.t('general.messages.21')).max(16).required(i18n.t('general.messages.1')),
         expiry: Yup.string().test('format', i18n.t('general.messages.17'), (value) => {
             const currentYear = new Date().getFullYear().toString().substr(-2);
             const checkNumber = new RegExp('^[0-9]{2}\/*[0-9]{2}$', 'g');
@@ -54,7 +54,7 @@ class FormsValidations {
                 return false;
             }
             return true;
-        }).required('Please enter'),
+        }).required(i18n.t('general.messages.1')),
         cvv: Yup.string().min(3, i18n.t('general.messages.18')).max(4, i18n.t('general.messages.18')).required(i18n.t('general.messages.1')),
     });
 

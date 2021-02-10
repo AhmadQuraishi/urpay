@@ -120,21 +120,21 @@ export const TransactionsList = (props: Props) => {
             switch (selectedIndex) {
                 case 0:
                     //all transaction
-                    searchValues.current={};
+                    searchValues.current = {};
                     await callAPI(0);
                     break;
                 case 1:
-                    searchValues.current={};
+                    searchValues.current = {};
                     searchValues.current.sign = API.CONSTANTS.TRANSACTIONS_SIGNS.CREDIT;
                     await callAPI(0);
                     break;
                 case 2:
-                    searchValues.current={};
+                    searchValues.current = {};
                     searchValues.current.sign = API.CONSTANTS.TRANSACTIONS_SIGNS.DEBIT;
                     await callAPI(0);
                     break;
                 default:
-                    searchValues.current={};
+                    searchValues.current = {};
                     await callAPI(0);
 
             }
@@ -151,7 +151,7 @@ export const TransactionsList = (props: Props) => {
                 break;
             case 'yesterday':
                 dateFrom = moment().subtract(1, 'days');
-                dateTo = moment();
+                dateTo = moment().subtract(1, 'days');
                 break;
             case 'last7Dasy':
                 dateFrom = moment().subtract(7, 'days');
@@ -231,7 +231,7 @@ export const TransactionsList = (props: Props) => {
                 <TransactionSearch
                     initialValues={
                         {
-                            sign:searchValues.current.sign,
+                            sign: searchValues.current.sign,
                             selectedDateType: searchValues.current.selectedDateType,
                             dateFrom: searchValues.current.dateFrom,
                             dateTo: searchValues.current.dateTo,

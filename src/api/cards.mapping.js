@@ -20,16 +20,14 @@ class CardsMapping {
     getCardsDetailsReq(req: GetCardsDetailsReqType): any {
         return ({
             cardId: req.CardId,
-            customerCode? : req.CardId
+            customerCode: req.CustomerCode
         });
     }
 
     getCardsDetailsRes(res: any): { body: GetCardsDetailsResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
-
         const validate = this.validate(header);
-
         if (validate !== null) {
             return ({
                 withError: true,
@@ -143,7 +141,7 @@ class CardsMapping {
 
     getCardsListInquiryReq(req: GetCardsListInquiryReqType): any {
         return ({
-            ConsumerId: req.consumerId
+            consumerId: req.consumerId
         });
     }
 
@@ -219,8 +217,8 @@ class CardsMapping {
     getCardFeeReq(req: GetCardFeeReqType): any {
         return ({
             cardProductCode: req.CardProductCode,
-            feeCode?: req.FeeCode,
-            vpan?: req.Vpan,
+            feeCode: req.FeeCode,
+            vpan: req.Vpan,
         });
     }
 
@@ -302,10 +300,10 @@ class CardsMapping {
 
     getCardsEmbossingInfosReq(req: GetCardEmbossingInfoReqType): any {
         return ({
-            customerCode?: res.CustomerCode,
-            vpan?:res.Vpan,
-            sequenceNumber?: res.SequenceNumber,
-            expiryDate?: res.ExpiryDate,
+            customerCode: res.CustomerCode,
+            vpan:res.Vpan,
+            sequenceNumber: res.SequenceNumber,
+            expiryDate: res.ExpiryDate,
         });
     }
 

@@ -12,9 +12,16 @@ const style = StyleSheet.create({
         flex: 1,
         paddingHorizontal: AppStyles.page_padding + 35,
         marginTop:20,
-
-
-    },
+        flexDirection: 'row',
+        justifyContent: 'center',
+        alignItems: 'center',
+        alignSelf: 'center',
+        elevation: 5,
+        marginHorizontal: AppStyles.page_padding,
+        height: 60,
+        backgroundColor:'transparent',
+        transform: [{translateY: -100}],
+ },
 
     addButton: {
         position: 'absolute',
@@ -27,11 +34,8 @@ const style = StyleSheet.create({
     cards: {
         position: 'absolute',
         height: 150,
-        width: '100%',
+        width: '100%',},
 
- },
-    touchable:{
 
-    }
 });
 export default style;

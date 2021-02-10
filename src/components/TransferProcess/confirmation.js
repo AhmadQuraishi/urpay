@@ -54,28 +54,28 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
     return (
         <SliderModal ref={props.forwardRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[680]} selectedHeightIndex={1} isModal={false}>
-            <ScrollView>
-                <View style={{width: width}}>
-                    <View style={style.padding}>
-                        <View style={[style.row, {borderBottomWidth: 0}]}>
-                            <View style={style.header}>
-                                <Text size={8} weight={'regular'} style={style.headerColor}>
-                                    {t('transfer.confirm')}
-                                </Text>
-                                <View style={{marginHorizontal: 10}}>
-                                    <Amount
-                                        amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.txnAmt)}
-                                        amountStyle={[style.headerColor, style.headerAmtStyle]}
-                                        currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
-                                </View>
-                                <Text size={8} weight={'regular'} style={style.headerColor}>
-                                    {t('transfer.payment')}
-                                </Text>
-                            </View>
-                            <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
-                                <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>
-                            </TouchableOpacity>
+            <View style={{width: width, height: 680}}>
+                <View style={[style.row, style.padding, {borderBottomWidth: 0}]}>
+                    <View style={style.header}>
+                        <Text size={8} weight={'regular'} style={style.headerColor}>
+                            {t('transfer.confirm')}
+                        </Text>
+                        <View style={{marginHorizontal: 10}}>
+                            <Amount
+                                amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.txnAmt)}
+                                amountStyle={[style.headerColor, style.headerAmtStyle]}
+                                currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
                         </View>
+                        <Text size={8} weight={'regular'} style={style.headerColor}>
+                            {t('transfer.payment')}
+                        </Text>
+                    </View>
+                    <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
+                        <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>
+                    </TouchableOpacity>
+                </View>
+                <ScrollView showsVerticalScrollIndicator={false}>
+                    <View style={style.padding}>
                         <View style={[style.row, {marginBottom: 30}]}>
                             <View>
                                 <Text size={2} weight={'light'}
@@ -189,8 +189,8 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                 </>
                         }
                     </View>
-                </View>
-            </ScrollView>
+                </ScrollView>
+            </View>
         </SliderModal>
     );
 };

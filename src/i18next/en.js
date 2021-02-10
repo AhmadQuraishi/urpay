@@ -94,9 +94,10 @@ export const en = {
             15: 'Please enter a valid id',
             16: 'Please enter a valid email',
             17: 'Please enter a valid expiry date',
-            18: 'Enter correct cvv',
+            18: 'Enter correct CVV',
             19: 'For a richer and more secure experience we have enabled notifications on this device',
             20: 'For a richer and more secure experience please enable the notifications on this device',
+            21: 'Card number must be at least 13 digits',
         },
     },
     dashboard: {

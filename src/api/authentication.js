@@ -280,7 +280,6 @@ class Authentication extends AuthenticationMapping {
         let requestData = this.passwordResetAuthorizationReq(req);
         const msgRqHdr: APIHeaderType = {};
         try {
-            delete requestData.validationFields
             requestData={...requestData,deviceStatus: "TRUSTED", otpTokenStatus: "SUCCESS",sessionStatus: "INACTIVE",}
             console.log("here is requestData",requestData);
             const response = await this.CallAPI('post', {

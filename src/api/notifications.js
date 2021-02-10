@@ -46,7 +46,7 @@ class Notification extends NotificationMapping {
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.NOTIFICATIONS,
-            }, {}, msgRqHdr, requestData);
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.notificationManageRes(response));
         } catch (e) {
             return Promise.reject(e);

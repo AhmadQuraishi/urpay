@@ -50,6 +50,15 @@ const style = StyleSheet.create({
         paddingHorizontal: AppStyles.page_padding,
         paddingBottom: 40,
     },
+    txnContainer:{
+        position: 'absolute',
+        left: 0,
+        top: 0,
+        height: '100%',
+        width:'100%',
+        zIndex: 10,
+        backgroundColor: 'transparent',
+    }
 });
 
 export default style

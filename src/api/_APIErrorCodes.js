@@ -1,3 +1,4 @@
+import {en} from '../i18next/en';
 import type {APIResponseType} from './_types';
 import i18n from '../i18next/i18n';
 import {DBErrors, EngineErrors, ErrorMappingErrors, FrameworkErrors} from './_errorCodesList';
@@ -31,7 +32,7 @@ class _APIErrorCodes {
      * @returns {string|*}
      */
     getErrorMessage = (error: string, e) => {
-        if (typeof this.CODES[error] !== 'undefined') {
+        if (error in en.errorCodes) {
             return `${error} - ${i18n.t(`errorCodes.${error}`)}`;
         } else {
             console.log(e);

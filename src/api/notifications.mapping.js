@@ -44,7 +44,7 @@ class NotificationMapping {
             notificationMethod: item.notificationMethod,
             messageHeader: item.messageHeader,
             messageBody: item.messageBody,
-            parametersList: item.parametersList.map(x => ({
+            parametersList: item.parametersList?.map(x => ({
                 parameterCode: x.parameterCode,
                 parameterValue: x.parameterValue,
             })),

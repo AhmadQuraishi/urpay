@@ -44,6 +44,7 @@ const style = StyleSheet.create({
     actionsContainer: {
         flexDirection: 'row',
         justifyContent: 'center',
+        paddingHorizontal:15,
         alignItems: 'center',
         alignSelf: 'center',
         shadowOffset: {width: 0, height: 0},
@@ -60,7 +61,7 @@ const style = StyleSheet.create({
     },
 
     actionContainer: {
-        marginHorizontal: 10,
+        marginHorizontal: 15,
         flexDirection: 'column',
         justifyContent: 'center',
         alignItems: 'center',

@@ -595,8 +595,99 @@ export type CardIssuanceReqType= {
   }
 
 export type CardPendingAuthorizationsInquiryReqType={
-  cardId:string
+  cardId:string,
+  customerCode?: string,
+  authorizationSearchLevel?:number,
+  dateStart?:string,
+  dateStart?:string,
+  minimumTransactionAmount?:string,
+  maximumTransactionAmount?:string,
+  transactionCurrency?:string,
+  approvalCode?:string,
+  pageSize?:string,
+  pageNumber?:string
 }
 export type CardPendingAuthorizationsInquiryResType={
-
+  pagingDetails: {
+    pageSize: number,
+    totalNumberOfResults: number,
+    currentNumberOfResults: number,
+   totalNumberOfPages: number,
+  currentPageNumber: number
+  },
+pendingAuthorizationList:
+    {
+      pendingAuthorizationId: number,
+      institutionCode: string,
+      accountNumber: string,
+      responseCardIdentifier: {
+       pan: string,
+     maskedPan: string,
+        VPan: string,
+      seqno: number
+      },
+      approvalCode: string,
+      approvalDate: string,
+      approvalTime: string,
+      approvalExpiryDate: string,
+     billingAmount: {
+      amount: number,
+      currency: {
+         currCode: string,
+         alphaCode: string
+        }
+      },
+   actionCode: number,
+    responseCode: string,
+    user: string,
+      acquirerIID: string,
+      merchantCode: string,
+    rrn: string,
+     transactionAmount: {
+       amount: string,
+        currency: {
+        currCode: string,
+       alphaCode: string
+        }
+      },
+      transactionCode: number,
+     mcc: number,
+     responseSource: string,
+      authorizationStatus: string,
+      authorizationStatusDate: string,
+      messageClass: string,
+     transactionLogId: number,
+     blockedAmount: {
+       amount: number,
+       currency: {
+         currCode: string,
+        alphaCode: string
+        }
+      },
+     subTransactionCode: string,
+    transactionReferenceNumber: string,
+    originalBlockedAmount: {
+       amount: string,
+       currency: {
+         currCode: string,
+        alphaCode: string
+        }
+      },
+      cardAcceptorLocation: string,
+      cardAcceptorId: string,
+     cardAcceptorName: string,
+      cardAcceptorCity: string
+    }[]
 }
+
+
+
+export type CardPinManageReqType={
+  Vpan: string,
+  expiryDate: string,
+ oldPin: string,
+ newPin: string,
+customerCode: string
+}
+export type CardPinManageResType={}
+export type  CardRiskPreferencesInquiry={}

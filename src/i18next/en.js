@@ -55,6 +55,8 @@ export const en = {
         theyPay: 'They Pay',
         enterAmt:'Enter Amount',
         perMonth: 'Month',
+        urPayCards:'URPay Cards',
+        benefits:'Benefits',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',

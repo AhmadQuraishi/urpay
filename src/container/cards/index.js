@@ -3,7 +3,9 @@ import * as React from "react";
 import { Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions } from "react-native";
 import { useTranslation } from "react-i18next";
 import { AppHeader } from "../../components/AppHeader";
-import { Cards_CreditCard } from "../../components/Cards.CreditCard";
+import {  Cards_CreditCard } from "../../components/Cards.CreditCard";
+import { Card_Header } from "../../components/Card.Header";
+
 import { AddCardButton } from "../../components/AddCardButton";
 import style from "./style";
 import API from "../../api";
@@ -13,6 +15,7 @@ import type { ReducerTypes } from "../../redux/redux.reducers";
 import { useDispatch, useSelector } from "react-redux";
 import PageContainer from "../../components/PageContainer";
 import { ActivityIndicator } from "../../components/ActivityIndicator";
+import { AppStyles } from "../../App.style";
 
 type Props = {};
 
@@ -24,15 +27,11 @@ export const Cards = (props: Props) => {
   const [animationListOpacity, setAnimationListOpacity] = React.useState([]);
   const dispatch = useDispatch();
   const [data, setData] = React.useState(null);
+  const [cardDetails, setCardDetails] = React.useState(null);
   const reduxState: ReducerTypes = useSelector(state => state);
   const scrollRef = React.useRef();
-  const cardsList = React.useRef([
-    { type: "VISA", cardNum: "5100 9252 1243 1111", userName: "Modhi Muhammad" },
-    { type: "MADA", cardNum: "5100 9252 1243 2222", userName: "Faisal Muhammad" },
-    { type: "MASTER", cardNum: "5100 9252 1243 3333", userName: "FAHAD Muhammad" },
-    { type: "MASTER", cardNum: "5100 9252 1243 4444", userName: "Khaled Muhammad" },
-    { type: "MASTER", cardNum: "5100 9252 1243 5555", userName: "Khaled Muhammad" }],
-  ).current;
+  const [heightHead,setHeightHead]=React.useState(100);
+
 
   React.useEffect(() => {
     callAPI(0);
@@ -62,6 +61,31 @@ export const Cards = (props: Props) => {
       }
     }
   };
+  const callAPIDetails = async (index) => {
+    try {
+
+      const response = await API.API_Calls.Cards.getCardsDetails(
+        { cardId:index,
+          consumerId: reduxState.UserDetails.consumerId },
+      );
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+      } else {
+
+        const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
+        setCardDetails(newData);
+        startAnimation(newData.length);
+      }
+    } catch (e) {
+      if (e?.errorCode === "E430063") {
+        if (data === null) {
+          setData([]);
+        }
+      } else {
+        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+      }
+    }
+  };
 
   const startAnimation = (lengthOfAnimation: number) => {
     const transformArray = [];
@@ -69,7 +93,7 @@ export const Cards = (props: Props) => {
     const transformArray2 = [];
     const opacityArray2 = [];
     const xSize = 0;
-    let ySize = 0;
+    let ySize = 100;
     for (let x = 0; x < lengthOfAnimation; x++) {
       transformArray.push(new Animated.ValueXY({ x: 0, y: 0 }));
       opacityArray.push(new Animated.Value(0));
@@ -87,13 +111,10 @@ export const Cards = (props: Props) => {
           // duration: 1000,
           useNativeDriver: true,
         }));
-
       ySize = ySize + 175;
     }
     setAnimationListTransform(transformArray);
     setAnimationListOpacity(opacityArray);
-
-
     Animated.parallel(transformArray2).start();
     Animated.parallel(opacityArray2).start();
   };
@@ -104,6 +125,8 @@ export const Cards = (props: Props) => {
   };
 
   const moveCard = (index) => {
+    callAPIDetails(index)
+    setHeightHead(200)
     const transformArray = [];
     const opacityArray = [];
     console.log(index);
@@ -135,10 +158,12 @@ export const Cards = (props: Props) => {
   };
 
 
-  return (
-    <PageContainer withPadding={false}>
-      <AppHeader headerText={t("general.urPaycards")} leftIcon={{ icon: "Back", action: goBack }}
-                 rightIcon={[{ icon: t("general.Benefits"), action: goBack, type: "text" }]} />
+  return ( <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
+    <PageContainer withPadding={false} >
+
+      <Card_Header leftIcon={{icon:"Back",action:goBack,label:t("general.urPayCards")}}
+                   rightIcon={{action:goBack,label:t("general.benefits")}} height={heightHead}/>
+
       {
         data === null ?
           <ActivityIndicator />
@@ -147,12 +172,7 @@ export const Cards = (props: Props) => {
             <ScrollView contentContainerStyle={{ height: 230 * data.length }} showsVerticalScrollIndicator={false}
                         ref={scrollRef}>
               {
-                // data.map(x=>{
-                //
-                //   return(
-                //
-                //
-                // )})
+
                 animationListTransform.map((card, index) => {
                   console.log(card);
                   const cardInfo = data[index];
@@ -175,10 +195,10 @@ export const Cards = (props: Props) => {
             </ScrollView>
           </View>
       }
+
       <View style={style.addButton}><AddCardButton title={"Add New Card"} onPress={goBack} /></View>
     </PageContainer>
-
-
+    </View>
   );
 };
 

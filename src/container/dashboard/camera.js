@@ -11,11 +11,13 @@ import type {QRType} from '../../util/types';
 import {AppHeader} from '../../components/AppHeader';
 import {useNavigation} from '@react-navigation/core';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
+import {useTranslation} from 'react-i18next';
 
 
 type Props = {};
 export const Dashboard_Camera = (props: Props): * => {
     const dispatch = useDispatch();
+    const {t} = useTranslation();
     const navigation = useNavigation();
     const [showQR, setShowQR] = React.useState(false);
     const [enableQRScanning, setEnableQRScanning] = React.useState(true);

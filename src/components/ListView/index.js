@@ -68,6 +68,7 @@ export const ListView = (props: Props) => {
     if (props.isSectionList === true) {
         return (
             <SectionList
+                showsVerticalScrollIndicator={false}
                 sections={props.data}
                 renderSectionHeader={sectionHeader}
                 contentContainerStyle={{paddingBottom:100}}

@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Modal, TouchableOpacity} from 'react-native';
+import {Modal, TouchableOpacity, View} from 'react-native';
 import * as Keychain from 'react-native-keychain';
 import AsyncStorage from '@react-native-community/async-storage';
 import style from './style';
@@ -203,7 +203,7 @@ export const Login_WithCamera = (props: Props): * => {
 
     return (
         <>
-            <Pages_ScanQR style={{flex: 1}} showQRCode={showQRToggle} scannedQRCode={QRCodeScanned}
+            <Pages_ScanQR style={{flex: 1, zIndex: 1}} showQRCode={showQRToggle} scannedQRCode={QRCodeScanned}
                           enableQRScanning={enableQRScanning}>
                 <>
                     <AppHeader style={{position: 'absolute', top: 0, left: 0, zIndex: 100}}>
@@ -229,10 +229,12 @@ export const Login_WithCamera = (props: Props): * => {
             <MoreOptions show={showMoreOptions} close={onMenuToggle}/>
             {
                 txnDetails !== null &&
-                <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toWallet'}
-                                 amount={txnDetails.PointofInitiationMethod === '12' ? parseFloat(txnDetails.transAmount) : null}
-                                 sendTo={txnDetails.to === 'merchant' ? txnDetails.additionalData.TerminalLabel : txnDetails?.templateContent?.SAQRid}
-                                 close={closeTransferModal}/>
+                <View style={style.txnContainer}>
+                    <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toWallet'}
+                                     amount={txnDetails.PointofInitiationMethod === '12' ? parseFloat(txnDetails.transAmount) : null}
+                                     sendTo={txnDetails.to === 'merchant' ? txnDetails.additionalData.TerminalLabel : txnDetails?.templateContent?.SAQRid}
+                                     close={closeTransferModal}/>
+                </View>
             }
         </>
     );

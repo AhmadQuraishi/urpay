@@ -1,6 +1,7 @@
 // @flow
 import * as React from 'react';
 import {View, Modal} from 'react-native';
+import moment from 'moment';
 import API from '../../api';
 import {Pages_DateSelection} from '../../components/Pages.DateSelection';
 import {useTranslation, withTranslation} from 'react-i18next';
@@ -12,6 +13,7 @@ import {LOGIN_STATUS, SetLoginStatus} from '../../redux/redux.actions/setLoginSt
 import {Loader} from '../../components/Loader';
 import {bindActionCreators} from 'redux';
 import {Util} from '../../util';
+import {SliderModal} from '../../components/SliderModal';
 
 
 type Props = {
@@ -48,9 +50,8 @@ class Registration_YakeenVerification extends React.Component<Props, States> {
     };
 
     onSubmit = async (values) => {
-        const {t,UserDetails} = this.props;
-        //close the modal first
-        this.setState({isVisible: false});
+        const {t, UserDetails} = this.props;
+
         const year = values.date.substring(6);
         const month = values.date.substring(3, 5);
         const day = values.date.substring(0, 2);
@@ -64,6 +65,22 @@ class Registration_YakeenVerification extends React.Component<Props, States> {
         } else {
             sendData.dateOfBirth = `${year}-${month}-${day}`;
         }
+
+        const diff = moment().diff(moment(values.date, 'DD/MM/YYYY'), 'days');
+        if (idType === Util.Constants.POI_TYPES.NATION_ID) {
+            if (diff >= 0) {
+                this.props.SetToast('Invalid Date', 'warning');
+                return;
+            }
+        } else {
+            if (diff <= 0) {
+                this.props.SetToast('Invalid Date', 'warning');
+                return;
+            }
+        }
+
+        //close the modal first
+        this.setState({isVisible: false});
 
         try {
             this.setState({submitting: true});
@@ -108,11 +125,12 @@ class Registration_YakeenVerification extends React.Component<Props, States> {
         }
         return (
             <>
-                <Modal visible={this.state.isVisible} animationType={'slide'}>
+                <SliderModal isModal={false} heightSizes={[Util.Functions.GetDeviceDimensions().height]}
+                             selectedHeightIndex={1}>
                     <Pages_DateSelection pageHeader={headerText}
                                          message={messageText}
                                          onClose={this.onClose} onSubmit={this.onSubmit}/>
-                </Modal>
+                </SliderModal>
                 <Loader visible={this.state.submitting}/>
             </>
         );

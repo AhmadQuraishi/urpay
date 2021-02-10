@@ -797,7 +797,7 @@ class Functions {
 
     SortSectionListOnTitle(currentList: { title: string, data: Object[] }[], newList: { title: string, data: Object[] }[]) {
         let list = currentList;
-        if (currentList && currentList.length && currentList[currentList.length - 1].title === newList[0].title) {
+        if (currentList && currentList.length && newList.length && currentList[currentList.length - 1].title === newList[0].title) {
             list = [...currentList];
             currentList[currentList.length - 1].data.push(...newList[0].data);
             return ([...list === null ? [] : currentList, ...newList.slice(1)]);

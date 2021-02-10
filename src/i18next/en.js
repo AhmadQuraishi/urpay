@@ -95,9 +95,10 @@ export const en = {
             15: 'Please enter a valid id',
             16: 'Please enter a valid email',
             17: 'Please enter a valid expiry date',
-            18: 'Enter correct cvv',
+            18: 'Enter correct CVV',
             19: 'For a richer and more secure experience we have enabled notifications on this device',
             20: 'For a richer and more secure experience please enable the notifications on this device',
+            21: 'Card number must be at least 13 digits',
         },
     },
     dashboard: {
@@ -473,7 +474,7 @@ export const en = {
         'E430053': 'Technical error occurred, please try later!',
         'E430054': 'OTP is expired',
         'E430055': 'The amount is less than the minimum allowed value',
-        'E430056': 'Unable to send OTP',
+        'E430056': 'OTP is locked, please retry after 2 hours',
         'E430057': 'New Code has been sent.',
         'E430058': 'Incorrect OTP',
         'E430059': 'You have reached the maximum allowed number of tries. ',
@@ -486,6 +487,7 @@ export const en = {
         'E430066': 'Technical error occurred, please try later!',
         'E430067': 'OTP is not verified',
         'E430068': 'Technical error while performing the operation, please try again later!',
+        'E430102': 'You exceed number of wrong attempts',
         //==============================
         'E200888': 'Technical error while performing the operation, please try again later!',
         'E200989': 'Technical error while performing the operation, please try again later!',

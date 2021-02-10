@@ -59,6 +59,7 @@ export const Login_WithCamera_Passcode = (props: Props) => {
 
     const onForgotPassword = React.useCallback(async () => {
         try {
+            setSubmitting(true);
             const rulesInquiry = await API.API_Calls.Authentication.passwordResetRulesInquiry({
                 mobileNumber: reduxState.LoginProcessStatues.mobile,
                 'poi.number': reduxState.LoginProcessStatues.poiNumber,
@@ -66,11 +67,13 @@ export const Login_WithCamera_Passcode = (props: Props) => {
 
             if (rulesInquiry.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), 'danger'));
+                setSubmitting(false);
                 return;
             }
             console.log('here is the rulesInquiry', rulesInquiry);
             if (!rulesInquiry.isAllowed) {
                 dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), 'danger'));
+                setSubmitting(false);
                 return;
             }
 
@@ -96,9 +99,11 @@ export const Login_WithCamera_Passcode = (props: Props) => {
                 if (authorizedState.withError == true) {
 
                     dispatch(SetToast(API.getErrorMessage(authorizedState.errorCode), 'danger'));
+                    setSubmitting(false);
                     return;
                 }
                 close();
+                setSubmitting(false);
                 return navigation.navigate('ForgotPasscode_Passcode');
 
             }

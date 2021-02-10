@@ -18,6 +18,7 @@ import {useDispatch, useSelector} from "react-redux";
 import type {ReducerTypes} from "../../redux/redux.reducers";
 import {Field} from 'formik';
 import InputField from "../../components/inputFields/TextInputField";
+import { LOGIN_STATUS } from "../../redux/redux.actions/setLoginStatus";
 
 type Props = {
     navigation: any,
@@ -124,10 +125,10 @@ const  ForgetPassword=( props: Props)=>{
 
                     //set data in reducer
 
-                    props.navigation.push('ForgotPasscode_Passcode');
+                   return props.navigation.push('ForgotPasscode_Passcode');
                 }}
             else{
-                props.navigation.push('ForgotPasscode_Passcode');
+             return   props.navigation.push('ForgotPasscode_Passcode');
             }
 
         } catch (e) {
@@ -157,14 +158,16 @@ const  ForgetPassword=( props: Props)=>{
         }
     };
     const close = () => {
-
         //if the user clicks on back we will redirect to login page
-        props.navigation.navigate('Login');
-    }
+        if(reduxState.LoginStatus===LOGIN_STATUS.DEVICE_LOGGED_IN){
+          return  props.navigation.navigate('LoginWithCamera')
+        }
+        return props.navigation.navigate('Login');
+    };
 
     return(  <View style={{flex: 1}}>
             <AppHeader headerText={"Reset Passcode"} bgColor={'color_1'}
-                       leftIcon={{icon: 'Back', action: ()=>props.navigation.goBack()}}/>
+                       leftIcon={{icon: 'Back', action: close}}/>
             <Form initialValues={{expiryDate: '', dateOfBirth:""}} onSubmit={onSubmit}
                   validateSchema={Util.FormValidations.expiryDateForgotPasscode}>
                 {

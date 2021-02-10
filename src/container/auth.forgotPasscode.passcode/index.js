@@ -9,13 +9,14 @@ import type {ReducerTypes} from '../../redux/redux.reducers';
 import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
 import {Util} from '../../util';
 import {SetToast} from '../../redux/redux.actions/setToast';
+import { LOGIN_STATUS } from "../../redux/redux.actions/setLoginStatus";
 
 
 type Props = {};
 export const ForgotPasscode_Passcode = (props: Props) => {
     const {t} = useTranslation();
     const dispatch = useDispatch();
-
+    const reduxState: ReducerTypes = useSelector(state => state);
     const onSubmit = React.useCallback(async (passcode) => {
         return new Promise((resolve, reject) => {
             try {
@@ -35,7 +36,10 @@ export const ForgotPasscode_Passcode = (props: Props) => {
 
     const close = () => {
         //if the user clicks on back we will redirect to login page
-        props.navigation.navigate('Login');
+        if(reduxState.LoginStatus===LOGIN_STATUS.DEVICE_LOGGED_IN){
+           return props.navigation.navigate('LoginWithCamera')
+        }
+        return props.navigation.navigate('Login');
     };
 
     return (

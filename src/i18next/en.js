@@ -453,7 +453,7 @@ export const en = {
         'E430052': 'User already exists',
         'E430053': 'Technical error occurred, please try later!',
         'E430054': 'OTP is expired',
-        'E430055': 'The amount is less than the minimum allowed value',
+        'E430055': 'The amount is above the maximum allowed value.',
         'E430056': 'OTP is locked, please retry after 2 hours',
         'E430057': 'New Code has been sent.',
         'E430058': 'Incorrect OTP',

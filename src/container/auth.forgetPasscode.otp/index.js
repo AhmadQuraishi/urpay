@@ -47,7 +47,7 @@ export const ForgotPasscode_OTP = (props: Props) => {
                 }
                 else {
 
-                  console.log("it is not true !!!!");
+
                 setSubmitting(false);
                 resolve();
                 //set OTP in reducer
@@ -72,7 +72,7 @@ export const ForgotPasscode_OTP = (props: Props) => {
       if(reduxState.LoginStatus===LOGIN_STATUS.DEVICE_LOGGED_IN){
        return props.navigation.navigate('LoginWithCamera')
       }
-      return props.navigation.navigate('Login');
+      return props.navigation.navigate('Registration');
     }, []);
 
     return (

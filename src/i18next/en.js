@@ -117,7 +117,7 @@ export const en = {
         currentBalance: 'Current Balance',
         withdrawal: 'Withdrawal',
         transfers: 'Transfers',
-        lastTxn: 'Last Transaction',
+        lastTxn: 'Recent Transactions',
         enable: 'Enable',
         dismiss: 'Dismiss',
         messages: {

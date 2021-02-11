@@ -55,6 +55,7 @@ export const ar = {
         theyPay: 'They Pay',
         enterAmt: 'Enter Amount',
         perMonth: 'Month',
+        skip: 'تخطي',
         transactionRequestType: {
             PAY: ' مدفوعات المحفظة',
             PAY_WALLET: ' مدفوعات المحفظة',
@@ -97,6 +98,7 @@ export const ar = {
             18: 'أدخل السيرة الذاتية الصحيحة',
             19: 'For a richer and more secure experience we have enabled notifications on this device',
             20: 'For a richer and more secure experience please enable the notifications on this device',
+            21: 'Card number must be at least 13 digits',
         },
     },
     dashboard: {

@@ -24,17 +24,15 @@ class Cards extends CardsMapping {
 
 
   async getCardsDetails(req: GetCardsDetailsReqType): any {
-    console.log("_________**Seventh**_________")
-    const FUNCTION_URL = `v1/cards/1`;
+    const FUNCTION_URL = `v1/cards/${req.cardId}`;
     const requestData = this.getCardsDetailsReq(req);
     const msgRqHdr: APIHeaderType = {};
-    console.log("_________**SIxth**_________")
     try {
-      console.log("_________**Fifth**_________")
       const response = await this.CallAPI("get", {
         url: FUNCTION_URL,
         type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
       },{}, msgRqHdr, requestData);
+      console.log(requestData)
       return Promise.resolve(this.getCardsDetailsRes(response));
     } catch (e) {
       return Promise.reject(e);

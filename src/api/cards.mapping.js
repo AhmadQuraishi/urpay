@@ -19,8 +19,8 @@ class CardsMapping {
 
     getCardsDetailsReq(req: GetCardsDetailsReqType): any {
         return ({
-            cardId: req.CardId,
-            customerCode: req.CustomerCode
+            cardId: req.cardId,
+            customerCode: req.customerCode
         });
     }
 
@@ -76,41 +76,41 @@ class CardsMapping {
                                 vPan: elm.CardDetails.ResponseCardIdentifier.VPan,
                                 seqno: elm.CardDetails.ResponseCardIdentifier.Seqno
                             },
-                            expiryDate: elm.ExpiryDate,
-                            effectiveDate: elm.EffectiveDate,
-                            cardStatus: elm.CardStatus,
-                            oldPlasticExpiryDate: elm.OldPlasticExpiryDate,
-                            oldPlasticCardStatus: elm.OldPlasticCardStatus,
-                            embossingName: elm.EmbossingName,
-                            title: elm.Title,
-                            firstName: elm.FirstName,
-                            lastName: elm.LastName,
-                            additional: elm.Additional,
-                            batchNumber: elm.BatchNumber,
-                            serviceCode: elm.ServiceCode,
-                            kinship: elm.Kinship,
-                            dateOfBirth: elm.DateOfBirth,
-                            lastActivity: elm.LastActivity,
-                            lastStatusChangeDate: elm.LastStatusChangeDate,
-                            activationDate: elm.ActivationDate,
-                            dateLastIssued: elm.DateLastIssued,
-                            PVV: elm.PVV,
-                            userData: elm.UserData,
-                            userData1: elm.UserData1,
-                            userData2: elm.UserData2,
-                            userData3: elm.UserData3,
-                            userData4: elm.UserData4,
-                            userData5: elm.UserData5,
-                            memo: elm.Memo,
-                            cardAuthorizationParameters: elm.CardAuthorizationParameters.map(element => (
+                            expiryDate: elm.CardDetails.ExpiryDate,
+                            effectiveDate: elm.CardDetails.EffectiveDate,
+                            cardStatus: elm.CardDetails.CardStatus,
+                            oldPlasticExpiryDate: elm.CardDetails.OldPlasticExpiryDate,
+                            oldPlasticCardStatus: elm.CardDetails.OldPlasticCardStatus,
+                            embossingName: elm.CardDetails.EmbossingName,
+                            title: elm.CardDetails.Title,
+                            firstName: elm.CardDetails.FirstName,
+                            lastName: elm.CardDetails.LastName,
+                            additional: elm.CardDetails.Additional,
+                            batchNumber: elm.CardDetails.BatchNumber,
+                            serviceCode: elm.CardDetails.ServiceCode,
+                            kinship: elm.CardDetails.Kinship,
+                            dateOfBirth: elm.CardDetails.DateOfBirth,
+                            lastActivity: elm.CardDetails.LastActivity,
+                            lastStatusChangeDate: elm.CardDetails.LastStatusChangeDate,
+                            activationDate: elm.CardDetails.ActivationDate,
+                            dateLastIssued: elm.CardDetails.DateLastIssued,
+                            PVV: elm.CardDetails.PVV,
+                            userData: elm.CardDetails.UserData,
+                            userData1: elm.CardDetails.UserData1,
+                            userData2: elm.CardDetails.UserData2,
+                            userData3: elm.CardDetails.UserData3,
+                            userData4: elm.CardDetails.UserData4,
+                            userData5: elm.CardDetails.UserData5,
+                            memo: elm.CardDetails.Memo,
+                            cardAuthorizationParameters: elm.CardDetails.CardAuthorizationParameters.map(element => (
                                 {
                                     position: element.Position,
                                     value: element.Value
                                 }))
                             ,
-                            l10NTitle: elm.L10NTitle,
-                            l10NFirstName: elm.L10NFirstName,
-                            l10NLastName: elm.L10NLastName
+                            l10NTitle: elm.CardDetails.L10NTitle,
+                            l10NFirstName: elm.CardDetails.L10NFirstName,
+                            l10NLastName: elm.CardDetails.L10NLastName
                         },
                         cardPinDetailsList: elm.CardPinDetailsList.map(xyz => ({
                             pinTries: xyz.PinTries,
@@ -119,12 +119,12 @@ class CardsMapping {
                             dateChanged: xyz.DateChanged
                         })),
                         cardProduct: {
-                            institutionCode: elm.InstitutionCode,
-                            productCode: elm.ProductCode,
-                            description: elm.Description,
-                            bin: elm.Bin,
-                            deniedServices: elm.DeniedServices,
-                            localeDescriptionsList: elm.LocaleDescriptionsList.map(asd => (
+                            institutionCode: elm.CardProduct.InstitutionCode,
+                            productCode: elm.CardProduct.ProductCode,
+                            description: elm.CardProduct.Description,
+                            bin: elm.CardProduct.Bin,
+                            deniedServices: elm.CardProduct.DeniedServices,
+                            localeDescriptionsList: elm.CardProduct.LocaleDescriptionsList.map(asd => (
                                 {
                                     locale: asd.Locale,
                                     shortDescription: asd.ShortDescription,

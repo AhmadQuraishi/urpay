@@ -58,7 +58,7 @@ export type GetCardsDetailsResType = {
                 firstName: string,
                 lastName: string,
                 additional: boolean,
-                batchNumber: 0,
+                batchNumber:number,
                 serviceCode: string,
                 kinship: string,
                 dateOfBirth: string,
@@ -74,7 +74,7 @@ export type GetCardsDetailsResType = {
                 userData4: string,
                 userData5: string,
                 memo: string,
-                cardAuthorizationParameters:
+              cardAuthorizationParameters:
                     {
                         position:number,
                         value: string
@@ -119,10 +119,10 @@ export type GetCardsListInquiryResType = {
                     vPan: string,
                     seqno: number
                 },
-                expiryDate: "2021-02-04",
-                effectiveDate: "2021-02-04",
+                expiryDate: string,
+                effectiveDate: string,
                 cardStatus: string,
-                oldPlasticExpiryDate: "2021-02-04",
+                oldPlasticExpiryDate: string,
                 oldPlasticCardStatus: string,
                 embossingName: string,
                 title: string,
@@ -131,12 +131,12 @@ export type GetCardsListInquiryResType = {
                 additional: true,
                 batchNumber: number,
                 serviceCode: string,
-                kinship: "string",
-                dateOfBirth: "2021-02-04",
-                lastActivity: "2021-02-04T12:10:26.072Z",
-                lastStatusChangeDate: "2021-02-04",
-                activationDate: "2021-02-04",
-                dateLastIssued: "2021-02-04",
+                kinship: string,
+                dateOfBirth: string,
+                lastActivity: string,
+                lastStatusChangeDate: string,
+                activationDate: string,
+                dateLastIssued: string,
                 PVV: string,
                 userData:string,
                 userData1: string,
@@ -145,7 +145,7 @@ export type GetCardsListInquiryResType = {
                 userData4: string,
                 userData5: string,
                 memo: string,
-                cardAuthorizationParameters:
+              cardAuthorizationParameters:
                     {
                         position: number,
                         value: string

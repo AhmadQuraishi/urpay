@@ -219,6 +219,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
      */
     const validateTxn = async (amount: number | string) => {
         const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
+        Util.Functions.LayoutAnimation();
         if (props.transferType === 'toMerchant') {
             try {
                 const response = await API.API_Calls.Transfers.walletToMerchantValidation({

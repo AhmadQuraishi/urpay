@@ -1,12 +1,13 @@
 import {StyleSheet} from 'react-native';
-import {AppStyles} from "../../App.style";
-import {Util} from "../../util";
+import {AppStyles} from '../../App.style';
+import {Util} from '../../util';
 
 
 const style = StyleSheet.create({
     closeIconContainer: {
         position: 'absolute',
-        right: 0,
+        right: 10,
+        top: 10,
         alignItems: 'flex-end',
         padding: 5,
     },
@@ -21,10 +22,10 @@ const style = StyleSheet.create({
         color: AppStyles.primary_color_2,
     },
     headerAmtStyle: {
-        fontSize: Util.Functions.FontSize(8)
+        fontSize: Util.Functions.FontSize(8),
     },
     headerCurrencyStyle: {
-        fontSize: Util.Functions.FontSize(1)
+        fontSize: Util.Functions.FontSize(1),
     },
     padding: {
         paddingLeft: 10,
@@ -37,17 +38,17 @@ const style = StyleSheet.create({
         paddingBottom: 15,
         paddingTop: 15,
         alignItems: 'center',
-        justifyContent: 'space-between'
+        justifyContent: 'space-between',
     },
     rowSubHeaderColor: {
-        color: AppStyles.base_color_5
+        color: AppStyles.base_color_5,
     },
     rowHeaderColor: {
-        color: AppStyles.base_color_1
+        color: AppStyles.base_color_1,
     },
     amount: {
         color: AppStyles.primary_color_1,
-        fontSize: Util.Functions.FontSize(10)
+        fontSize: Util.Functions.FontSize(10),
     },
     currency: {
         fontSize: Util.Functions.FontSize(3),
@@ -55,9 +56,9 @@ const style = StyleSheet.create({
     },
     footerSection: {
         paddingBottom: 50,
-        justifyContent:'center',
-        backgroundColor: AppStyles.body_bg_color_4
-    }
-})
+        justifyContent: 'center',
+        backgroundColor: AppStyles.body_bg_color_4,
+    },
+});
 
-export default style
+export default style;

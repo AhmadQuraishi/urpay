@@ -13,18 +13,27 @@ import AsyncStorage from '@react-native-community/async-storage';
 import {Util} from '../../util';
 import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
 import i18n from '../../i18next/i18n';
+import {useTranslation} from 'react-i18next';
 
 
 type Props = {};
 export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
+    const {t, i18n} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
     const [submitting, setSubmitting] = React.useState(false);
 
 
     const toLogin = React.useCallback(async (passcode) => {
+        let loginStatus
+        if(reduxState.LoginStatus===LOGIN_STATUS.DEVICE_LOGGED_IN){
+            loginStatus=true
+        }
+        else{
+            loginStatus= false
+        }
         return new Promise(async (resolve, reject) => {
-            setSubmitting(true);
+
             try {
                 var registerDeviceResponse = await API.API_Calls.Authentication.consumerRegisterDevice({
                     passcode: passcode,
@@ -34,8 +43,9 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
 
                 if (registerDeviceResponse.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(registerDeviceResponse.errorCode), 'danger'));
-                    reject();
                     setSubmitting(false);
+                    reject();
+
                     return;
                 } else {
                     //store device id and refresh device id in async storage
@@ -63,17 +73,20 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
                 }));
                 setSubmitting(false);
                 //navigate to
+                if(loginStatus){
+                 return   props.navigation.navigate('Dashboard');
+                }
                 const isBioSupported = await Util.Functions.IsDeviceSupportBio();
                 if (isBioSupported) {
-                    props.navigation.navigate('Auth_EnableBio');
+                    return props.navigation.navigate('Auth_EnableBio');
                 } else {
-                    props.navigation.navigate('Auth_EnableNotification');
+                   return props.navigation.navigate('Auth_EnableNotification');
                 }
                 resolve();
             } catch (e) {
                 reject();
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-                props.navigation.navigate('Auth_EnableNotification');
+                props.navigation.navigate('Login');
 
                 setSubmitting(false);
 
@@ -86,10 +99,13 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
     const onSubmit = React.useCallback(async (passcode) => {
         return new Promise(async (resolve, reject) => {
             try {
+                setSubmitting(true);
                 //validate passcode if match the original passcode
                 if (passcode !== reduxState.LoginProcessStatues.passcode) {
                     dispatch(SetToast(t('authentication.messages.22'), 'warning'));
+                    setSubmitting(false);
                     reject();
+
                     return;
                 }
 
@@ -107,12 +123,13 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
                     return;
                 } else {
                     dispatch(SetToast('Password Successfully Updated', 'success'));
-
+                    await toLogin(passcode);
                 }
             } catch (e) {
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
 
             }
-            await toLogin(passcode);
+
 
         });
     }, []);

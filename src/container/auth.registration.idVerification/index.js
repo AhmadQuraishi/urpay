@@ -13,6 +13,7 @@ import type {ReducerTypes} from '../../redux/redux.reducers';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {Util} from '../../util';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
+import {PublicRoutes} from '../../routes/RoutesList';
 
 
 type Props = {
@@ -129,8 +130,12 @@ class Registration_IDVerification extends React.Component<Props, State> {
                 this.props.SetToast(t('authentication.messages.17'), 'warning');
             }
 
+            //user use this component from dashboard
             if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
                 this.props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
+            } else if (this.props.UserDetails.consumerStatus === Util.Constants.USER_STATUS.INACTIVE) {
+                //navigate to kyc page
+                this.props.navigation.reset({index: 0, routes: [{name: PublicRoutes.AUTHENTICATION.REGISTRATION_KYC}]});
             } else {
                 const isBioSupported = await Util.Functions.IsDeviceSupportBio();
                 if (isBioSupported) {

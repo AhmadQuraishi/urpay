@@ -28,6 +28,10 @@ VwIDAQAB
     MOBILE_START_CODE = '05';
     COUNTRY_CODE = '+966';
     CURRENCY = 'SAR';
+    CURRENCIES_LIST = {
+        SAR: 'SAR',
+        USD: 'USD',
+    };
 
 
     POI_TYPES = {
@@ -165,8 +169,8 @@ VwIDAQAB
         WALLET_ID: 'walletId',
         SHOW_TOUR: 'show-tour',
         LAST_ACTION_TIME: 'last-action-time',
-        POI:"poiNumber",
-        MOBILE:"mobile"
+        POI: 'poiNumber',
+        MOBILE: 'mobile',
     };
 
     APPLE_PAY_METHOD_DATA = [{
@@ -223,10 +227,17 @@ VwIDAQAB
     ACTIONS_LIST = {
         SHARE: 'SHARE',
     };
-FORGET_PASSWORD_FIELDS ={
-    ID_FIELDS:["ID_EXPIRY_DATE","ID_EXPIRY_DATE_HIJRI"],
-     BIRTHDAY_FIELDS:["DATE_OF_BIRTH","DATE_OF_BIRTH_HIJRI"]
-}
+    FORGET_PASSWORD_FIELDS = {
+        ID_FIELDS: ['ID_EXPIRY_DATE', 'ID_EXPIRY_DATE_HIJRI'],
+        BIRTHDAY_FIELDS: ['DATE_OF_BIRTH', 'DATE_OF_BIRTH_HIJRI'],
+    };
+
+    PURPOSE_OF_TRANSFER = [
+        {label: 'Personal Transfer to Individual', value: '001'},
+        {label: 'Transfer to Family or Friends', value: '002'},
+        {label: 'Labor Working for Individual', value: '004'},
+        {label: 'Travel', value: '005'},
+    ];
 
 }
 

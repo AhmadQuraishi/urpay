@@ -96,9 +96,9 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
     };
 
 
-    onSuccess = () => {
+    onSuccess = (amount:string) => {
         this.setState({showPaymentProcess: false});
-        this.props.navigation.navigate('TopupSuccess', {amt: this.state.formattedAmt});
+        this.props.navigation.navigate('TopupSuccess', {amt: amount});
     };
 
     onClose = () => {

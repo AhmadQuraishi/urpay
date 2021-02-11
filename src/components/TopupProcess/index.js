@@ -139,7 +139,7 @@ export const TopupProcess = (props: Props) => {
 
             var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
                 txnRequestType: requestType,
-                amt: parseFloat(validateData.total),
+                amt: parseFloat(props.amt),
                 cardHolderName: name,
                 cardNum: cardNum,
                 currency: Util.Constants.CURRENCIES_LIST.SAR,

@@ -406,7 +406,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         amt: parseFloat(enteredAmount),
                         currency: Util.Constants.CURRENCY,
                         paymentDescription: 'Testing',
-                        paymentPurposeCode: enterAmtScreenDetails.purposeOfTransfer,
+                        paymentPurposeCode: enterAmtScreenDetails.purposeOfTransfer || '001',
                         paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                         targetTerminalId: props.sendTo,

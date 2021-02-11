@@ -304,7 +304,7 @@ export const en = {
             8: 'ABSHER Verification',
             9: 'Verify your account using Absher to get full privilege',
             10: 'Yakeen Verification',
-            11: 'Verify your account using Absher to get full privilege',
+            11: 'Verify your account using Yakeen to get full privilege',
             12: 'Please enter your date of birth',
             13: 'Your are verified successfully using Yakeen',
             14: 'You are verified successfully',

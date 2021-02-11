@@ -6,9 +6,10 @@ const leftMargin = 20;
 const style = StyleSheet.create({
     cardContainer: {
         shadowColor: AppStyles.primary_color_1,
-        shadowOffset: {width: 2, height: 2},
+        shadowOffset: { width: 2, height: 2 },
         shadowOpacity: 0.5,
         shadowRadius: 5,
+        zIndex: 1,
     },
     mainContainer: {
         width: '100%',
@@ -25,16 +26,51 @@ const style = StyleSheet.create({
     textContainer: {
         position: 'absolute',
         bottom: 20,
-        marginLeft: leftMargin
+        marginLeft: leftMargin,
     },
     cardNumber: {
         color: AppStyles.base_color_10,
         letterSpacing: 1,
-        marginBottom:2
+        marginBottom: 2,
     },
     name: {
         color: AppStyles.base_color_10,
-    }
+    },
+    columnOne: {
+
+        color: "red",
+    },
+    columnTwo: {
+        paddingLeft: 5,
+        color: "red",
+    },
+    title: {
+        color: AppStyles.body_bg_color_8,
+    },
+    title2: {
+        color: AppStyles.body_bg_color_7,
+    },
+    rowContainer: {
+        padding: 10,
+        flexDirection: "row",
+        justifyContent: "space-around",
+        top: 199,
+    },
+    columnLine: {
+        borderRightWidth: 1,
+        borderRightColor: AppStyles.body_bg_color_7,
+    },
+    cardTab: {
+        position: "absolute",
+
+        backgroundColor: AppStyles.body_bg_color_5,
+        borderBottomLeftRadius: 10,
+        borderBottomRightRadius: 10,
+        height: 60,
+        width: 250,
+        top: 140,
+
+    },
 })
 
 export default style

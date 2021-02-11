@@ -109,7 +109,7 @@ export const Cards = (props: Props) => {
     for (let x = 0; x < data.length; x++) {
 
       transformArray.push(Animated.spring(animationListTransform[index], {
-        toValue: { x: 0, y: 0 },
+        toValue: { x: 0, y: -50 },
         // duration: 1500,
         useNativeDriver: true,
       }));
@@ -158,9 +158,11 @@ export const Cards = (props: Props) => {
                           <View>
                             <Cards_CreditCard type={"VISA"} cardNum={cardInfo.cardDetails.responseCardIdentifier.pan}
                                               userName={cardInfo.cardDetails.firstName}
-                                              style={style.cards} key={index} />
-                            {showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan}
-                                                          status={cardInfo.cardStatus} /> : null}
+                                              style={style.cards} key={index}
+                                              cardDetails={{ earned: 33, renewedOn: "22/2012" }}
+                                              showDetails={showDetails} />
+                            {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan}*/}
+                            {/*                              status={cardInfo.cardStatus} /> : null}*/}
                           </View>
 
 

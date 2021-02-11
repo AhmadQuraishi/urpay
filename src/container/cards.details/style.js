@@ -8,7 +8,7 @@ const style = StyleSheet.create({
     padding: 20,
     flexDirection: "column",
     marginBottom: 10,
-    top: 150,
+
   },
   columnOne: {
 

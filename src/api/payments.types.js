@@ -41,16 +41,15 @@ export type ValidateCardTopUpReqType = {
     walletNum: string,
     amt: number,
     currency: string,
-    cardNetwork: 'MADA' | 'VISA' | 'MASTER' | 'ApplyPay',
+    transactionRequestType: string,
 }
 export type ValidateCardTopUpResType = {
-    txnId: string,
-    principleAmount: { amt: number, currency: string },
-    feeAmount: { amt: number, currency: string },
-    vatAmount: { amt: number, currency: string },
-    bankFeeAmount: { amt: number, currency: string },
-    bankVATAmount: { amt: number, currency: string },
-}
+    feeCategory: string,
+    feeAmt: { value: number, currency: string },
+    percentage?: number,
+    paymentType: string,
+    vatAmt: { value: number, currency: string }
+}[]
 
 export type ConfirmCardTopUpReqType = {
     amt: number | string,

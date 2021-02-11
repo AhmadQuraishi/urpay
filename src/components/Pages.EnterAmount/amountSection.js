@@ -126,8 +126,9 @@ export const EnterAmount_AmountSection = (props: Props) => {
                 style={style.textinput}
                 value={inputFieldVal}
                 autoFocus={true}
-                blurOnSubmit={false}
-                keyboardType={Platform.OS === 'android' ? 'numeric' : 'numeric'}
+                blurOnSubmit={true}
+                keyboardType={'numeric'}
+                returnKeyType={'done'}
                 onChangeText={changingAmount}
             />
 

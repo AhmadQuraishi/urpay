@@ -28,6 +28,10 @@ VwIDAQAB
     MOBILE_START_CODE = '05';
     COUNTRY_CODE = '+966';
     CURRENCY = 'SAR';
+    CURRENCIES_LIST = {
+        SAR: 'SAR',
+        USD: 'USD',
+    };
 
 
     POI_TYPES = {

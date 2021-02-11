@@ -126,7 +126,7 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
                                               style={{flex: 1, alignItems: 'center'}}>
                                 <Icon name={isFocused ? `${iconName}_Filled` : iconName}
                                       fill={AppStyles.primary_color_2}
-                                      width={iconName === 'More' ? 24 : 30} height={30}/>
+                                      width={30} height={30}/>
                                 <Text size={2} weight={isFocused ? 'regular' : 'light'}
                                       style={[{
                                           marginTop: 10,

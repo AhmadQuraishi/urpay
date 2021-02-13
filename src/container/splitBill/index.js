@@ -128,7 +128,11 @@ export const SplitBill = (props: Props) => {
     };
 
     const goBack = () => {
-        props.navigation.goBack();
+        if (props.navigation.canGoBack()) {
+            props.navigation.goBack();
+        } else {
+            props.navigation.reset({index: 0, routes: [{name: PrivateRoutes.DASHBOARD.DASHBOARD}]});
+        }
     };
 
     const onTabChange = (id: string) => {

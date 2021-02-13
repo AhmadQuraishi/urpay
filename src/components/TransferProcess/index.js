@@ -86,6 +86,9 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     //this ref is passed to confirmation modal so we can close modal from here
     const confirmModalRef = React.useRef();
 
+    //used to store transaction id
+    const resultTxnId = React.useRef<string>(null);
+
 
     React.useEffect(() => {
         initialCheck();
@@ -554,16 +557,20 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         });
                     }
                 }
+
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     setSubmitting(false);
                     return;
                 } else {
+                    //store transaction id before set success to true
+                    resultTxnId.current = response.body.transactionId;
                     setSubmitting(false);
                     setShowSuccess(true);
                 }
             } catch (e) {
-                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger', false));
+                console.log(e);
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
                 setSubmitting(false);
             }
         });
@@ -604,7 +611,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
             {
                 showSuccess === true &&
-                <TransferProcess_SuccessPage transferType={props.transferType} close={props.close.bind(this, true)}/>
+                <TransferProcess_SuccessPage txnId={resultTxnId.current} transferType={props.transferType}
+                                             close={props.close.bind(this, true)}/>
             }
             {
                 submitting === true && <Loader visible={true}/>

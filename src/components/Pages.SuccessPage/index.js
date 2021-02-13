@@ -47,7 +47,7 @@ export const Pages_SuccessPage = (props: Props): any => {
                     }
                 </Text>
                 <View style={style.lineSeparator}/>
-                <Text size={6} weight={'regular'} style={style.bigText}>
+                <Text size={6} weight={'regular'} style={[style.bigText,{marginBottom:10}]}>
                     {Util.Functions.DateTimeFormat(new Date())}
 
                 </Text>

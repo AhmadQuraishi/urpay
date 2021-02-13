@@ -108,6 +108,8 @@ import SADAD from '../../assets/icons/brands_logo_sadad.svg';
 import STC from '../../assets/icons/stc.svg';
 import Info from '../../assets/icons/infoIcon.svg';
 import Delete from '../../assets/icons/delete.svg';
+import Android from '../../assets/icons/android.svg';
+import IOS from '../../assets/icons/apple.svg';
 import {Util} from '../../util';
 import i18n from '../../i18next/i18n';
 
@@ -319,6 +321,12 @@ function Icon(props: Props): any {
         case 'Delete':
             return <Delete {...props} width={width} height={height} fill={fill}
                            style={[style]}/>;
+        case 'Android':
+            return <Android {...props} width={width} height={height} fill={fill}
+                            style={[style]}/>;
+        case 'IOS':
+            return <IOS {...props} width={width} height={height} fill={fill}
+                        style={[style]}/>;
 
 
         //=================================== LOTTIE ========================

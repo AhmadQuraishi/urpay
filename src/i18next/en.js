@@ -276,6 +276,11 @@ export const en = {
         walletBenefitsTitle: 'Wallet Benefits',
         perTxn: 'transaction',
         yourLimits: 'Your Limits',
+        manageDevices: 'Manage Devices',
+        remove: 'Remove',
+        messages: {
+            1: 'Not able to get devices list',
+        },
     },
     authentication: {
         login: 'Login',

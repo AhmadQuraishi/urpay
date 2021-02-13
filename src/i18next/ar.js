@@ -55,6 +55,7 @@ export const ar = {
         theyPay: 'They Pay',
         enterAmt: 'Enter Amount',
         perMonth: 'Month',
+        split: 'تقسيم',
         skip: 'تخطي',
         transactionRequestType: {
             PAY: ' مدفوعات المحفظة',
@@ -217,6 +218,7 @@ export const ar = {
         notFound: 'ليس موجودفي القائمة',
         foundInURPay: 'عميل URPAY',
         notFoundInURPay: 'قم بدعوة أو إرسال الأموال',
+        syncingContacts: 'Syncing Contacts',
     },
     transfer: {
         confirm: 'تاكيد',
@@ -243,6 +245,7 @@ export const ar = {
         yesterday: 'Yesterday',
         last7Days: 'Last 7 days',
         dateRange: 'Date Range',
+        splitBill: 'Split Bill',
         messages: {
             1: 'تحويلك بملبغ',
             2: ' سيتم خصم المبلغ من محفظتك وحجزه لمدة يومين عمل مالم يقبل به المستلم ,URPAYالمستلم ليس من عملاء',
@@ -272,6 +275,11 @@ export const ar = {
         walletBenefitsTitle: 'Wallet Benefits',
         perTxn: 'per-transaction',
         yourLimits: 'Your Limits',
+        manageDevices: 'Manage Devices',
+        remove: 'Remove',
+        messages: {
+            1: 'Not able to get devices list',
+        },
     },
     authentication: {
         login: 'تسجيل الدخول',
@@ -326,8 +334,16 @@ export const ar = {
         pleaseEnter: 'الرجاء إدخال المعلومات االمطلوبة',
         relationsShip: 'صلة القرابة',
         fullName: 'الاسم كامل',
+        nickname: 'Nickname',
+        bankCode: 'Bank Code',
+        iban: 'IBAN',
+        saveAndSend: 'Save & Send',
+        saveAndexit: 'Save & Exit',
+        relationship: 'Relationship',
         messages: {
             1: 'ادخل الاسم كامل ',
+            2: 'Enter the relationship',
+            3: 'Beneficiary has been added successfully',
         },
     },
     requests: {
@@ -384,6 +400,16 @@ export const ar = {
         receiverMobile: 'Receiver Mobile',
         addMoney: 'Add Money',
         cardEndingWith: 'Card Ending With',
+    },
+    splitBill: {
+        splitBill: 'Split Bill',
+        billDetails: 'Bill Details',
+        splitBillBetween: 'Split Bill Between',
+        splitEven: 'Split Even',
+        byAmt: 'By Amount',
+        messages: {
+            1: 'Entered amount is grater than transaction amount !',
+        },
     },
     errorCodes:{
         'somethingWrong': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',

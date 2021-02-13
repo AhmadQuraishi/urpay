@@ -19,7 +19,8 @@ export const PrivateRoutes = {
         TRANSACTIONS_LIST: 'TransactionsList',
         TRANSACTION_DETAILS: 'TransactionsDetails',
         CAMERA_SCAN: 'CameraScan',
-        SPLIT_BILL: 'SplitBill'
+        SPLIT_BILL: 'SplitBill',
+        PROFILE_MANAGE_DEVICES: 'ProfileManageDevices'
     },
 };
 export const PublicRoutes = {

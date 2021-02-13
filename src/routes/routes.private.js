@@ -31,6 +31,7 @@ import {View} from "react-native"
 import {Profile_Limits} from '../container/profile.limits';
 import FAQList from '../container/helpCenter.FAQ';
 import {SplitBill} from '../container/splitBill';
+import {Profile_ManageDevices} from '../container/profile.manageDevices';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -56,6 +57,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'SplitBill'} component={SplitBill}/>
             <StackNavigation.Screen name={'CameraScan'} component={Dashboard_Camera}/>
             <StackNavigation.Screen name={'ProfileLimits'} component={Profile_Limits}/>
+            <StackNavigation.Screen name={'ProfileManageDevices'} component={Profile_ManageDevices}/>
             <StackNavigation.Screen name={'Registration_AbsherVerification_OTP'}
                                     component={Registration_AbsherVerification_OTP}/>
 

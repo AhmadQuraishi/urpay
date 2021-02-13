@@ -67,7 +67,7 @@ export const TransactionDetails = (props) => {
     };
 
     const split = () => {
-        props.navigation.push(PrivateRoutes.DASHBOARD.SPLIT_BILL, {id: data.id});
+        props.navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {id: data.id});
     };
 
     const actionsList = () => {

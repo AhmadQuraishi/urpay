@@ -278,6 +278,7 @@ export const en = {
         yourLimits: 'Your Limits',
         manageDevices: 'Manage Devices',
         remove: 'Remove',
+        loggedInDevices: 'Logged In Devices',
         messages: {
             1: 'Not able to get devices list',
         },

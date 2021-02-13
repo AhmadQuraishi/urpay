@@ -13,7 +13,7 @@ type Props = {
 export const Title = (props: Props) => {
     return (
         <View style={[style.mainContainer,props.style]}>
-            <Text size={5} weight={'bold'} style={{color: AppStyles.base_color_1}}>{props.title}</Text>
+            <Text size={5} weight={'bold'} style={{color: AppStyles.base_color_4}}>{props.title}</Text>
             {
                 props.action &&
                 <TouchableOpacity onPress={props.action.action} hitSlop={{top:10,bottom:10,left:5,right:5}}>

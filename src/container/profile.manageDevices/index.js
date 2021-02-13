@@ -13,6 +13,7 @@ import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {ManageDevices_Item} from './item';
 import {Loader} from '../../components/Loader';
 import {Util} from '../../util';
+import {Title} from '../../components/Title';
 
 type Props = {};
 export const Profile_ManageDevices = (props: Props) => {
@@ -96,6 +97,7 @@ export const Profile_ManageDevices = (props: Props) => {
         <PageContainer withPadding={false}>
             <AppHeader headerText={t('profile.manageDevices')} leftIcon={{icon: 'Back', action: goBack}}/>
             <PageContainer withPadding={true} withScroll={true} style={{paddingTop: 20}}>
+                <Title title={t('profile.loggedInDevices')} style={{marginBottom:20}}/>
                 {
                     devicesList === null ?
                         <ActivityIndicator/>

@@ -527,7 +527,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         requesterMobileNumber: reduxState.UserDetails.mobile,
                         parentTransactionReferenceId: props.sendTo.billRef,
                         subMoneyRequests: props.sendTo.contactsList.map(x => ({
-                            amount: {value: x.amt, currency: x.currency},
+                            amount: {value: parseFloat(x.amt), currency: x.currency},
                             receiverMobileNumber: x.mobile,
                         })),
                     });

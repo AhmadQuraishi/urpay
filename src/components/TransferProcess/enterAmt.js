@@ -39,11 +39,11 @@ export const TransferProcess_EnterAmt = (props: Props) => {
     const getTxnType = () => {
         switch (props.txnType) {
             case 'toMobile':
-                return Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY;
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE;
             case 'toMerchant':
-                return Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY;
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR;
             case 'toWallet':
-                return Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY;
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET;
             case 'requestMoney':
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST;
             case 'toBeneficiary':

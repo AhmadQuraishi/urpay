@@ -38,7 +38,7 @@ const style = StyleSheet.create({
     footerSection: {
         flex:1,
         paddingBottom: 50,
-        backgroundColor: AppStyles.base_color_8
+        backgroundColor: AppStyles.body_bg_color_4
     }
 })
 

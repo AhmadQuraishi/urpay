@@ -31,5 +31,6 @@ export const PublicRoutes = {
         REGISTRATION_OTP:'Registration_OTP',
         REGISTRATION_PASSCODE:'Registration_Passcode',
         REGISTRATION_PASSCODE_CONFIRM:'Registration_ConfirmPasscode',
+        REGISTRATION_KYC:'Registration_KYC',
     }
 };

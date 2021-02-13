@@ -5,6 +5,7 @@ import {AppStyles} from '../../App.style';
 import {Util} from '../../util';
 
 const borderRadius = 15;
+const bubbleSize = 20;
 const _style = StyleSheet.create({
     topSectionMainContainer: {
         flexDirection: 'column',
@@ -119,15 +120,29 @@ const _style = StyleSheet.create({
         shadowRadius: 5,
         elevation: 5,
     },
-    notificationAlertButtons:{
+    notificationAlertButtons: {
         width: '35%',
         height: 40,
         marginTop: 20,
-        marginRight: 10
+        marginRight: 10,
     },
     dangerColor: {
         borderColor: AppStyles.secondary_color_3,
-        color:AppStyles.secondary_color_3
+        color: AppStyles.secondary_color_3,
+    },
+    bubbleContainer: {
+        position: 'absolute',
+        top: 0,
+        right: -5,
+        minWidth: bubbleSize,
+        minHeight: bubbleSize,
+        borderRadius: bubbleSize / 2,
+        backgroundColor: AppStyles.secondary_color_3,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    bubbleValue: {
+        color: AppStyles.base_color_10,
     },
 
 

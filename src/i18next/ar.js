@@ -55,6 +55,7 @@ export const ar = {
         theyPay: 'They Pay',
         enterAmt: 'Enter Amount',
         perMonth: 'Month',
+        skip: 'تخطي',
         transactionRequestType: {
             PAY: ' مدفوعات المحفظة',
             PAY_WALLET: ' مدفوعات المحفظة',
@@ -97,6 +98,7 @@ export const ar = {
             18: 'أدخل السيرة الذاتية الصحيحة',
             19: 'For a richer and more secure experience we have enabled notifications on this device',
             20: 'For a richer and more secure experience please enable the notifications on this device',
+            21: 'Card number must be at least 13 digits',
         },
     },
     dashboard: {
@@ -450,7 +452,7 @@ export const ar = {
         'E430052': 'المستخدم موجود من قبل',
         'E430053': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',
         'E430054': 'انتهت صلاحية رمز التفعيل,برجاء طلب ارسال رمز جديد',
-        'E430055': 'مبلغ العملية اقل من الحد الادنى المسموح به',
+        'E430055': 'مبلغ العملية اعلي من الحد الآقصى المسموح به',
         'E430056': 'تم تجاوز حد طلب رمز التفعيل',
         'E430057': 'تم ارسال رمز تفعيل جديد',
         'E430058': 'رمز التفعيل غير صحيح',

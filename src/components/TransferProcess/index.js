@@ -241,6 +241,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
      */
     const validateTxn = async (amount: number | string) => {
         const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
+        Util.Functions.LayoutAnimation();
         if (props.transferType === 'toMerchant') {
             try {
                 const response = await API.API_Calls.Transfers.walletToMerchantValidation({
@@ -476,7 +477,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         amt: parseFloat(enteredAmount),
                         currency: Util.Constants.CURRENCY,
                         paymentDescription: 'Testing',
-                        paymentPurposeCode: enterAmtScreenDetails.purposeOfTransfer,
+                        paymentPurposeCode: enterAmtScreenDetails.purposeOfTransfer || '001',
                         paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                         targetTerminalId: props.sendTo,

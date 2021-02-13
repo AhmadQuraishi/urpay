@@ -54,9 +54,7 @@ class WalletMngMapping {
     }
 
     getTerminalDisplayReqMapping(req: GetTerminalDisplayReqType): any {
-        return ({
-            terminalId: req.terminalId,
-        });
+        return ({});
     }
 
     getTerminalDisplayResMapping(res: any): { body: GetTerminalDisplayResType } & APIResponseType {

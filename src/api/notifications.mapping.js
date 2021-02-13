@@ -22,6 +22,8 @@ class NotificationMapping {
             notificationMethod: req.notificationMethod,
             offset: req.offset,
             limit: req.limit,
+            readMessagesFlg: req.includeReadMessages,
+            deletedMessagesFlg: req.includeDeletedMessages,
             relationType: req.relationType,
             relationValue: req.relationValue,
         });

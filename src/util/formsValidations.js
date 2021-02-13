@@ -21,6 +21,24 @@ class FormsValidations {
         // }),
     });
 
+    enterAmount = (txnType) => {
+        switch (txnType) {
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
+                return (
+                    Yup.object().shape({
+                        purposeOfTransfer: Yup.string().required(i18n.t('general.messages.1')),
+                    })
+                );
+            default:
+                return (null);
+        }
+    };
+
     registration: any = Yup.object().shape({
         id: Yup.string().required(i18n.t('general.messages.1')).test('format', i18n.t('general.messages.15'), (value) => {
             const result = Util.Functions.ValidateSaudiID(value);

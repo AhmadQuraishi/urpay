@@ -16,6 +16,7 @@ import {ActivityIndicator} from '../ActivityIndicator';
 import {Util} from '../../util';
 import {SliderModal} from '../SliderModal';
 import CustomToast from '../customToast';
+import {Button_Icon} from '../Button.Icon';
 
 
 type Props = {
@@ -44,7 +45,6 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                 return t('transfer.sendMoneyTo');
         }
     }, [props.transferType]);
-
     const secondParticipator = React.useCallback(() => {
         switch (props.transferType) {
             case 'requestMoney':
@@ -75,10 +75,8 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                             {t('transfer.payment')}
                         </Text>
                     </View>
-                    <TouchableOpacity style={style.closeIconContainer}
-                                      hitSlop={{top: 10, bottom: 10, left: 5, right: 5}} onPress={onClose}>
-                        <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>
-                    </TouchableOpacity>
+                    <Button_Icon icon={'Cancel'} color={AppStyles.base_color_3} size={15} onPress={onClose}
+                                 style={style.closeIconContainer}/>
                 </View>
                 <ScrollView showsVerticalScrollIndicator={false}>
                     <View style={style.padding}>

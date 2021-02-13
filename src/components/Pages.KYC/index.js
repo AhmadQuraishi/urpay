@@ -19,6 +19,7 @@ type formFieldsType = UpdateKYCReqType & { consumerId: undefined }
 type Props = {
     onSubmit: (values: formFieldsType)=>Promise<any>,
     onCancel: ()=>void,
+    cancelLabel?: string,
 }
 const Pages_KYC = (props: Props): any => {
     const reduxState: ReducerTypes = useSelector(state => state);
@@ -36,7 +37,9 @@ const Pages_KYC = (props: Props): any => {
                 headerText={t('KYC.KYC')}
                 rightIcon={[
                     {
-                        icon: t('KYC.cancel'), type: 'text', action: props.onCancel,
+                        icon: props.cancelLabel ? props.cancelLabel : t('KYC.cancel'),
+                        type: 'text',
+                        action: props.onCancel,
                     },
                 ]}
             />

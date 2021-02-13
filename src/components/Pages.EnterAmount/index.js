@@ -138,6 +138,7 @@ const Pages_EnterAmt = (props: Props) => {
         setShowInfoLimit(!showInfoLimit);
     };
 
+
     const onSubmit = (values) => {
         if (amountToSend.current <= 0) {
             Util.Functions.ShakeAnimation(shakeAnimation);
@@ -163,7 +164,8 @@ const Pages_EnterAmt = (props: Props) => {
                                        amountToSendRef={amountToSend}
                                        maxLimit={txnMaxLimit} txnType={props.txnType}
                                        shakeAnimation={shakeAnimation} consumedLimit={consumedLimit}/>
-            <Form onSubmit={onSubmit} initialValues={{}}>
+            <Form onSubmit={onSubmit} initialValues={{}}
+                  validateSchema={Util.FormValidations.enterAmount(props.txnType)}>
                 {
                     ({handleSubmit, isSubmitting}) => (
                         <FormBody handleKeyboard={true}>
@@ -219,21 +221,22 @@ const Pages_EnterAmt = (props: Props) => {
                                         : null
                                 }
                                 {
-                                    props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST &&
-                                    <Field name={'description'} label={'Note'}
-                                           component={InputField}/>
-                                }
-                                {
                                     [
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
-                                    ].indexOf(props.txnType) ==='ABCD' &&
+                                        Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST,
+                                    ].indexOf(props.txnType) > -1 &&
                                     <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
-                                           component={SelectInput}
-                                           options={[{label: 'Testing', value: '001'}]}/>
+                                           component={SelectInput} style={{marginVertical: 10}}
+                                           options={Util.Constants.PURPOSE_OF_TRANSFER}/>
+                                }
+                                {
+                                    props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST &&
+                                    <Field name={'description'} label={'Note'} placeholder={'Optional'}
+                                           component={InputField}/>
                                 }
                                 <Button style={style.butt} label={t('general.submit')} action={handleSubmit}
                                         disabled={isSubmitting || props.disableButton || loading}/>

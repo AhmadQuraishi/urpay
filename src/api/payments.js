@@ -38,7 +38,7 @@ class Payments extends PaymentsMapping {
     }
 
     async validateCardTopUp(req: ValidateCardTopUpReqType): any {
-        const FUNCTION_URL = `v1/wallets/${req.walletNum}/cards/top-up/validate`;
+        const FUNCTION_URL = `v1/topups/card/validate`;
 
         const requestData = this.validateCardTopUpReq(req);
         const msgRqHdr: APIHeaderType = {};

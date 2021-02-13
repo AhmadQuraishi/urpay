@@ -60,7 +60,9 @@ const MainRoutes = (props) => {
                 lastTime = JSON.parse(lastTime);
                 lastTime = moment().diff(new Date(lastTime), 'milliseconds');
                 if (lastTime > Env.timeout) {
-                    dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+                    setTimeout(() => {
+                        dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+                    }, 500);
                 }
             }
 
@@ -86,7 +88,10 @@ const MainRoutes = (props) => {
     const logoutAction = () => {
         //check if the application open
         if (appState.current.match(/inactive|background/) === null) {
-            dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+            setTimeout(() => {
+                dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
+            }, 500);
+
         }
     };
 

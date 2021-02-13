@@ -74,6 +74,7 @@ export const SplitBill = (props: Props) => {
                 type: response.body.transactionRequestType,
                 date: response.body.transactionDateAndTime,
             });
+            addNewContactToggle();
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
             goBack();

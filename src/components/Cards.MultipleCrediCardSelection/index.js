@@ -4,6 +4,7 @@ import * as React from 'react';
 import {View, Animated, Dimensions} from 'react-native';
 import {PanGestureHandler, State} from 'react-native-gesture-handler';
 import {Cards_CreditCard} from '../Cards.CreditCard';
+import {Util} from '../../util';
 
 type CardsListType = {
     cardNumber?: string,
@@ -19,6 +20,11 @@ type Props = {
 type States = {};
 
 export class Cards_MultipleCreditCardsSelection extends React.Component<Props, States> {
+    static defaultProps = {
+        type:Util.Constants.CREDIT_CARD_TYPES.VISA
+    };
+
+
     _xTranslateAnimation = new Animated.Value(0);
     _screenWidth = Dimensions.get('window').width;
     _initialValues = this.props.cardsList.map((x, index) => ({

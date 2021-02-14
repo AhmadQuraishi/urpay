@@ -101,9 +101,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                         return;
                     }
-
                     dispatch(SetToast(t('beneficiaries.messages.3'), 'success'));
-
                     //start transfer process
                     if (values.withSend === 'true') {
                         //send to specific beneficiary without save
@@ -117,7 +115,6 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                     } else {
                         navigation.goBack();
                     }
-
                 } else {
                     //send to specific beneficiary without save
                     beneficiaryDetails.current = {

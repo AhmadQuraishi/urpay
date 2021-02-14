@@ -12,6 +12,7 @@ import {Navigation_MoreNav_Item} from './navItem';
 import Text from '../Text';
 import PageContainer from '../PageContainer';
 import {AppStyles} from '../../App.style';
+import {Pages_LanguagesList} from '../Pages.LanguagesList';
 
 
 type Props = {
@@ -22,6 +23,7 @@ type Props = {
 };
 export const Navigation_MoreNav = (props: Props): any => {
     const dispatch = useDispatch();
+    const [showLanguageSelection, setShowLanguageSelection] = React.useState(false);
     const {t} = useTranslation();
 
     const onPress = React.useCallback((index) => {
@@ -48,38 +50,50 @@ export const Navigation_MoreNav = (props: Props): any => {
         });
     }, []);
 
+    const toggleLanguageSelection = () => {
+        setShowLanguageSelection(!showLanguageSelection);
+    };
+
     const changeLanguage = () => {
         Util.Functions.ChangeLanguage();
     };
 
     return (
-        <PageContainer withPadding={false}>
-            {/* <StatusBar backgroundColor={'white'} barStyle={'light-content'} /> */}
-            <AppHeader headerText={t('general.more')} leftIcon={{icon: 'Cancel', action: props.close}}/>
-            <PageContainer withPadding={true} withScroll={true}>
-                {
-                    props.state.routes.slice(5).map((route, index) => {
-                        const {options} = props.descriptors[route.key];
-                        const iconName = options.tabBarIcon;
-                        const isFocused = props.state.index === index + 5;
-                        return (
-                            <Navigation_MoreNav_Item key={route.name} name={route.name} index={index}
-                                                     onPress={onPress.bind(this, index)}
-                                                     label={options.tabBarLabel}
-                                                     isFocused={isFocused} iconName={iconName}/>
-                        );
-                    })
-                }
-                <Navigation_MoreNav_Item index={-1} onPress={changeLanguage}
-                                         label={t('general.changeLanguage')}
-                                         route={{}} isFocused={false} iconName={'Language'}/>
-                <Navigation_MoreNav_Item index={-1} onPress={logout}
-                                         label={t('general.logout')}
-                                         route={{}} isFocused={false} iconName={'Logout'}/>
+        <>
+            <PageContainer withPadding={false}>
+                {/* <StatusBar backgroundColor={'white'} barStyle={'light-content'} /> */}
+                <AppHeader headerText={t('general.more')} leftIcon={{icon: 'Cancel', action: props.close}}/>
+                <PageContainer withPadding={true} withScroll={true}>
+                    {
+                        props.state.routes.slice(5).map((route, index) => {
+                            const {options} = props.descriptors[route.key];
+                            const iconName = options.tabBarIcon;
+                            const isFocused = props.state.index === index + 5;
+                            return (
+                                <Navigation_MoreNav_Item key={route.name} name={route.name} index={index}
+                                                         onPress={onPress.bind(this, index)}
+                                                         label={options.tabBarLabel}
+                                                         isFocused={isFocused} iconName={iconName}/>
+                            );
+                        })
+                    }
+                    <Navigation_MoreNav_Item index={-1} onPress={toggleLanguageSelection}
+                                             label={t('general.changeLanguage')}
+                                             route={{}} isFocused={false} iconName={'Language'}/>
+                    <Navigation_MoreNav_Item index={-1} onPress={logout}
+                                             label={t('general.logout')}
+                                             route={{}} isFocused={false} iconName={'Logout'}/>
+                </PageContainer>
+                <View style={[style.versionContainer]}>
+                    <Text size={3}
+                          style={{color: AppStyles.base_color_3}}>{t('general.version')} {getVersion()} ({t('general.build')} {getBuildNumber()})</Text>
+                </View>
             </PageContainer>
-            <View style={[style.versionContainer]}>
-                <Text size={3} style={{color:AppStyles.base_color_3}}>{t('general.version')} {getVersion()} ({t('general.build')} {getBuildNumber()})</Text>
-            </View>
-        </PageContainer>
+            {
+                showLanguageSelection === true &&
+                <Pages_LanguagesList close={toggleLanguageSelection}/>
+            }
+        </>
     );
-};
+}
+;

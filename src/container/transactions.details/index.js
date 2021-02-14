@@ -46,9 +46,7 @@ export const TransactionDetails = (props) => {
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
-                console.log('RESPS: ');
                 const mapping = Util.Functions.GetTransactionDetailsData(response.body);
-                console.log('Mapping:', mapping);
                 setData(mapping);
             }
         } catch (e) {

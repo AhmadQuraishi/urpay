@@ -195,6 +195,10 @@ VwIDAQAB
     LANGUAGES = {
         EN: 'en',
         AR: 'ar',
+        UR: 'ur',
+        HI: 'hi',
+        BN: 'bn',
+        TL: 'tl',
     };
 
     OTP_GENERATION_PURPOSE = {

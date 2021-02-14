@@ -130,6 +130,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                 }
 
             } catch (e) {
+                dispatch(SetToast(API.getErrorMessage(e.errorCode,e), 'danger'));
                 resolve();
                 console.log(e);
 

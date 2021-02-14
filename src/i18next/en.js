@@ -346,6 +346,7 @@ export const en = {
             1: 'Enter full name',
             2: 'Enter the relationship',
             3: 'Beneficiary has been added successfully',
+            4: 'Please enter a valid iban number'
         },
     },
     requests: {

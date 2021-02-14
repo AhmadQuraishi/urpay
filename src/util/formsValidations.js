@@ -82,13 +82,13 @@ class FormsValidations {
 
     //todo validate iban
     walletToBank = Yup.object().shape({
-        bankCode: Yup.string().required('Please select'),
-        // iban: Yup.string().test('match', 'Please enter a valid iban number', function (value) {
-        //     return Util.Functions.ValidIBAN(value);
-        // }),
-        fullName: Yup.string().required('Please enter'),
-        relationship: Yup.string().required('Please enter'),
-        nickname: Yup.string().test('match', 'Please enter', function (value) {
+        bankCode: Yup.string().required(i18n.t('general.messages.1')),
+        iban: Yup.string().test('match', i18n.t('beneficiaries.messages.4'), function (value) {
+            return Util.Functions.ValidIBAN(value);
+        }),
+        fullName: Yup.string().required(i18n.t('general.messages.1')),
+        relationship: Yup.string().required(i18n.t('general.messages.1')),
+        nickname: Yup.string().test('match', i18n.t('general.messages.1'), function (value) {
             if (this.parent.isSaved === 'true') {
                 return value !== undefined;
             } else {

@@ -10,6 +10,7 @@ import {ActionSheet} from '../ActionSheet';
 import {Util} from '../../util';
 import {CircleIconView} from '../CircleIconView';
 import Flag from 'react-native-flags';
+import Env from '../../../env';
 
 type Props = {
     name: string,
@@ -23,6 +24,10 @@ export const SendMoney_Item = (props: Props) => {
 
     const getNameChar = () => {
         return Util.Functions.GetCharsFromString(props.name);
+    };
+
+    const invite = () => {
+        Util.Functions.Share(Env.iosStoreURL);
     };
 
     return (
@@ -45,23 +50,21 @@ export const SendMoney_Item = (props: Props) => {
             </View>
             <View style={style.item_leftIconsContainer}>
                 <ActionSheet type={'native'} iconWidth={15} actions={[{
-                    label: 'Send Money', action: () => {
-                    },
+                    label: 'Send Money', action: invite,
                 }, {
-                    label: 'Invite', action: () => {
-                    },
-                }]}/>
+                    label: 'Invite', action: invite,
+                },
+                ]}/>
                 {
                     props.isUrPay === true &&
                     <View style={{flexDirection: 'row', alignItems: 'center'}}>
                         <Icon name={'URPay'} width={30} height={30} fill={AppStyles.primary_color_2}/>
-                        <Flag size={24} code={'SA'} type={'flat'} style={{marginLeft:5}} />
+                        <Flag size={24} code={'SA'} type={'flat'} style={{marginLeft: 5}}/>
                     </View>
                 }
                 {
                     props.isUrPay === false && props.type === 'mobile' &&
-                    <Button label={'Invite'} action={() => {
-                    }} type={'tertiary'} style={style.actionButt}/>
+                    <Button label={'Invite'} action={invite} type={'tertiary'} style={style.actionButt}/>
                 }
             </View>
         </View>

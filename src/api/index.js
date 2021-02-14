@@ -93,7 +93,7 @@ class API extends _APIErrorCodes {
     }
 
 
-    async callAPI(type: 'post' | 'put' | 'get', apiURL: { url: string, type: string }, body: any = {}, header: APIHeaderType = {}, params: any = {}, config: any = {}) {
+    async callAPI(type: 'post' | 'put' | 'get' | 'delete', apiURL: { url: string, type: string }, body: any = {}, header: APIHeaderType = {}, params: any = {}, config: any = {}) {
         let request;
 
         const URL = (() => {
@@ -137,6 +137,16 @@ class API extends _APIErrorCodes {
                     {
                         headers: this.generateAPIHeader(header),
                         params: {...params},
+                        ...config,
+                    },
+                );
+                break;
+            case 'delete':
+                request = axios.delete(`${URL.base}/${URL.path}`,
+                    {
+                        headers: this.generateAPIHeader(header),
+                        params: {...params},
+                        data: body,
                         ...config,
                     },
                 );

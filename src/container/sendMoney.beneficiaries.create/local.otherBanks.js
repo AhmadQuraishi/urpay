@@ -92,7 +92,9 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                         accountHolderName: values.fullName,
                         bankId: values.bankCode,
                         iban: values.iban,
+                        nickName: values.nickname,
                         relationship: values.relationship,
+                        type: API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL,
                     });
                     resolve();
                     if (response.withError === true) {

@@ -2,6 +2,7 @@
 import * as React from 'react';
 import {Image, View, ScrollView, TouchableOpacity, StatusBar} from 'react-native';
 import style from './_style';
+import API from '../../api';
 import {Button_Icon} from '../../components/Button.Icon';
 import {AppStyles} from '../../App.style';
 import {ProfilePicture} from '../../components/ProfilePicture';
@@ -15,6 +16,8 @@ import Icon from '../../components/Icons';
 import {useNavigation} from '@react-navigation/core';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import Text from '../../components/Text';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 type Props = {};
 export const Dashboard_TopSection = (props: Props): * => {
@@ -22,6 +25,11 @@ export const Dashboard_TopSection = (props: Props): * => {
     const navigation = useNavigation();
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
+    const [notificationsCount, setNotificationsCount] = React.useState(null);
+
+    React.useEffect(() => {
+        getNotificationCounter();
+    }, []);
 
     const onTopSectionIconClicked = (action: string) => {
         switch (action) {
@@ -31,6 +39,30 @@ export const Dashboard_TopSection = (props: Props): * => {
             case 'notifications':
                 navigation.push('Notification');
                 break;
+        }
+    };
+
+    const getNotificationCounter = async () => {
+        try {
+            const response = await API.API_Calls.Notifications.notificationRetained({
+                notificationMethod: 'INBOX',
+                offset: 0,
+                limit: 10,
+                // includeReadMessages: false,
+                // includeDeletedMessages: false,
+                relationType: API.CONSTANTS.NOTIFICATION_RELATION_TYPES.WALLET_NUM,
+                relationValue: reduxState.UserDetails.wallets[0].id,
+            });
+            if (response.withError === false) {
+                setTimeout(() => {
+                    Util.Functions.LayoutAnimation('easeInEaseOut');
+                    setNotificationsCount(response.body.transactionsCountDetails.recordsCount);
+                }, 1000);
+            } else {
+                console.log('ssss');
+            }
+        } catch (e) {
+            console.log(e);
         }
     };
 
@@ -93,9 +125,17 @@ export const Dashboard_TopSection = (props: Props): * => {
             <View style={style.topSectionMainContainer}>
                 <View style={style.topSectionIconRow}>
                     <View style={{flexDirection: 'row', marginLeft: 'auto'}}>
-                        <Button_Icon style={{padding: 5}} icon={'Notifications'} size={20}
+                        <Button_Icon style={{padding: 5}} icon={'Notifications'} size={25}
                                      color={AppStyles.base_color_10}
                                      onPress={onTopSectionIconClicked.bind(this, 'notifications')}/>
+                        {
+                            notificationsCount !== null && notificationsCount > 0 &&
+                            <View style={style.bubbleContainer}>
+                                <Text weight={'bold'} size={2} style={style.bubbleValue}>
+                                    {notificationsCount}
+                                </Text>
+                            </View>
+                        }
                     </View>
                 </View>
                 {/*profile section*/}

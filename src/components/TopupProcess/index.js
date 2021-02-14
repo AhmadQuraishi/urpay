@@ -68,22 +68,22 @@ export const TopupProcess = (props: Props) => {
         modalRef.current.onClose();
     }, []);
 
-    const updateSelectedPage = React.useCallback((page) => {
+    const updateSelectedPage = (page) => {
         if (page === 3) {
             setSelectedHeightIndex(2);
         } else {
-            validateTxn('CIN_CARD_MADA');
             setSelectedHeightIndex(1);
         }
         Animated.spring(slideAnimation, {
             toValue: page,
             useNativeDriver: true,
         }).start();
-    }, []);
+    };
 
 
     const addNewCard = React.useCallback((values: CreditCardDetailsType) => {
         setSelectedCard(values);
+        validateTxn(getTxnType(values.cardNumber));
         updateSelectedPage(1);
     }, []);
 
@@ -102,20 +102,20 @@ export const TopupProcess = (props: Props) => {
         }
         setMicroSiteURL(null);
         confirmPayment();
-    }
+    };
 
 
     const getTxnType = (cardNumber: string) => {
         const type = Util.Functions.GetCreditCardType(cardNumber);
         switch (type) {
-            case Util.Constants.CREDIT_CARD_TYPES.MASTER:
-                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER;
-            case Util.Constants.CREDIT_CARD_TYPES.VISA:
-                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
             case Util.Constants.CREDIT_CARD_TYPES.MADA:
-                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA;
+                return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA);
+            case Util.Constants.CREDIT_CARD_TYPES.VISA:
+                return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA);
+            case Util.Constants.CREDIT_CARD_TYPES.MASTER:
+                return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER);
             default:
-                return false;
+                return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA);
         }
     };
 
@@ -135,25 +135,11 @@ export const TopupProcess = (props: Props) => {
             ]);
             const txnRequestType = Util.Functions.GetCreditCardType(cardDetails.cardNumber);
 
-            let requestType;
-            switch (txnRequestType) {
-                case Util.Constants.CREDIT_CARD_TYPES.MADA:
-                    requestType = Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA;
-                    break;
-                case Util.Constants.CREDIT_CARD_TYPES.VISA:
-                    requestType = Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
-                    break;
-                case Util.Constants.CREDIT_CARD_TYPES.MASTER:
-                    requestType = Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER;
-                    break;
-                default:
-                    requestType = Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
-                    break;
-            }
+            let requestType = getTxnType(cardDetails.cardNumber);
 
             var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
                 txnRequestType: requestType,
-                amt: parseFloat(validateData.total),
+                amt: parseFloat(props.amt),
                 cardHolderName: name,
                 cardNum: cardNum,
                 currency: Util.Constants.CURRENCIES_LIST.SAR,

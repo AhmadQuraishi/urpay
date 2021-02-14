@@ -24,6 +24,7 @@ import index from '../../components/customToast';
 import {Util} from '../../util';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import PageContainer from '../../components/PageContainer';
+import {GradientContainer} from '../../components/GradientContainer';
 
 
 const HelpCenter = (props) => {
@@ -32,8 +33,12 @@ const HelpCenter = (props) => {
     const [search, openSearch] = React.useState(false);
     const [searchKey, setSearchKey] = React.useState(null);
     const [loading, setloading] = React.useState(false);
+    const [apiData, setAPIData] = React.useState();
     const timeoutVar = React.useRef(null);
 
+    React.useEffect(() => {
+        getData();
+    }, []);
     const onSelectSearch = (id) => {
         openSearch(false);
         setAPIData(searchKey);
@@ -45,14 +50,11 @@ const HelpCenter = (props) => {
         getData();
     }, []);
 
-    const [apiData, setAPIData] = React.useState();
 
     const getData = React.useCallback(async () => {
-        console.log('Insdie');
         let FAQs = [];
         try {
             setloading(true);
-            console.log('CALING');
             let response = await API.API_Calls.HelpCenter.getMostViewed({
                 lang: 'en',
                 limit: 5,
@@ -152,16 +154,16 @@ const HelpCenter = (props) => {
     };
 
     return (
-        <PageContainer withPadding={false}>
-            <LinearGradient colors={AppStyles.gradiant_color_1} style={style.header}>
-                <AppHeader style={{backgroundColor: 'transparent'}} headerText={'Help Center'}
+        <>
+            <GradientContainer colors={AppStyles.gradiant_color_1} style={style.header}>
+                <AppHeader style={{backgroundColor: 'tranperant'}} headerText={'Help Center'}
                            leftIcon={{icon: 'Back', action: search ? () => openSearch(false) : goBack}}/>
-            </LinearGradient>
+            </GradientContainer>
             <View style={style.categoriesContainer}>
                 <Categories getDatabyCategory={getDatabyCategory}/>
             </View>
 
-            <PageContainer withPadding={false} withScroll={true}>
+            <ScrollView showsVerticalScrollIndicator={false} style={{backgroundColor: AppStyles.body_bg_color_5}}>
                 {
                     loading ?
                         <View style={{flex: 1, justifyContent: 'center', alignItems: 'center', height: '100%'}}>
@@ -175,9 +177,9 @@ const HelpCenter = (props) => {
                             <Footer/>
                         </>
                 }
-            </PageContainer>
+            </ScrollView>
 
-        </PageContainer>
+        </>
     );
 };
 

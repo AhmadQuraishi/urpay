@@ -123,7 +123,7 @@ export const SelectInput = (props: Props) => {
      * @returns {[*]}
      */
     const InputStyle = () => {
-        const isInvalid: any = props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true;
+        const isInvalid: any = props.form && props.form.errors && props.form.errors[props.field.name] && props.form.submitCount > 0;
         return StyleFieldBasedOnProps(false, props.styleType, isInvalid, false, props.disabled === true);
     };
 
@@ -136,7 +136,8 @@ export const SelectInput = (props: Props) => {
     };
 
     const validationMessage = () => {
-        if (props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true) {
+        console.log('props.form: ', props.form.touched);
+        if (props.form && props.form.errors && props.form.errors[props.field.name] && props.form.submitCount > 0) {
             return (
                 <Text size={3} weight={'light'} style={SharedStyles.errorMessage}>
                     {props.form.errors[props.field.name]}

@@ -14,8 +14,10 @@ export type NotificationRetainedReqType = {
     notificationMethod: string,
     offset?: number,
     limit?: number
-    relationType:string,
-    relationValue:string,
+    relationType: string,
+    relationValue: string,
+    includeReadMessages?: boolean,
+    includeDeletedMessages?: boolean,
 }
 
 export type NotificationRetainedResType = {

@@ -11,6 +11,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppStyles } from "../../App.style";
 import { AddCardButton } from "../../components/AddCardButton";
 import Card from "../../components/Card";
+import Icon from "../../components/Icons";
 
 type Props = {};
 
@@ -19,6 +20,30 @@ export const Cards_Details = (props: Props) => {
   const dispatch = useDispatch();
   const [data, setData] = React.useState(null);
   const reduxState: ReducerTypes = useSelector(state => state);
+
+
+  const changePin = () => {
+
+  };
+  const lockCard = () => {
+
+  };
+  const cancelCard = () => {
+
+  };
+  const actions = [{
+    label: t("changePin"),
+    icon: "Share",
+    action: changePin,
+  }, {
+    label: t("lockCard"),
+    icon: "Share",
+    action: lockCard,
+  }, {
+    label: t("cancelCard"),
+    icon: "Share",
+    action: cancelCard,
+  }];
 
 
   React.useEffect(() => {
@@ -48,23 +73,30 @@ export const Cards_Details = (props: Props) => {
 
   };
   return (
+
     <View style={style.mainContainer}>
 
-      <View style={style.rowContainer}>
-
-        <View style={style.columnOne}>
-          <Text style={style.title}>CashBack Earned</Text>
-          <Text style={style.title2}>$$$</Text>
-        </View>
-        <View style={style.columnLine}></View>
-        <View style={style.columnTwo}>
-          <Text style={style.title}>Renews On</Text>
-          <Text style={style.title2}>22/3333</Text>
-        </View>
-      </View>
-
+      <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
+      <View style={style.actionsContainer}>
+        {
+          actions.map((action, index) => (
+            <TouchableOpacity key={index} onPress={action.action}
+                              style={style.actionContainer}>
+              <Icon name={action.icon} width={20} height={20}
+                    fill={AppStyles.base_color_2} />
+              <Text weight={"regular"} size={5}
+                    style={{
+                      color: AppStyles.base_color_2,
+                      marginTop: 2,
+                    }}>{action.label}</Text>
+            </TouchableOpacity>))
+        }</View>
+      <Card style={style.marketPlaceContainer}>
+      </Card>
 
     </View>
+
+
   );
 };
 

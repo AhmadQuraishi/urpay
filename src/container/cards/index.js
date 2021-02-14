@@ -132,7 +132,8 @@ export const Cards = (props: Props) => {
   };
 
 
-  return (<View style={{ flex: 1, backgroundColor: AppStyles.body_bg_color_4 }}>
+  return (
+    <View style={{ flex: 1, backgroundColor: AppStyles.body_bg_color_4 }}>
       <PageContainer withPadding={false}>
 
         <Card_Header leftIcon={{ icon: "Back", action: goBack, label: t("general.urPayCards") }}
@@ -161,11 +162,11 @@ export const Cards = (props: Props) => {
                                               style={style.cards} key={index}
                                               cardDetails={{ earned: 33, renewedOn: "22/2012" }}
                                               showDetails={showDetails} />
-                            {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan}*/}
-                            {/*                              status={cardInfo.cardStatus} /> : null}*/}
+
                           </View>
-
-
+                          <View style={style.appleButton}>
+                            {/*{showDetails ? <Cards_Details /> : null}*/}
+                          </View>
                         </Animated.View>
                       </TouchableOpacity>
                     );
@@ -173,13 +174,16 @@ export const Cards = (props: Props) => {
 
                 }
               </ScrollView>
+
             </View>
         }
+
         {showDetails ? null :
           <View style={style.addButton}><AddCardButton title={"Add New Card"} onPress={goBack} /></View>}
-
       </PageContainer>
+      {showDetails ? <Cards_Details /> : null}
     </View>
+
   );
 };
 

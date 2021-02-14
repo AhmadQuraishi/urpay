@@ -36,41 +36,48 @@ const style = StyleSheet.create({
     name: {
         color: AppStyles.base_color_10,
     },
-    columnOne: {
+  columnOne: {
 
-        color: "red",
-    },
-    columnTwo: {
-        paddingLeft: 5,
-        color: "red",
-    },
-    title: {
-        color: AppStyles.body_bg_color_8,
-    },
-    title2: {
-        color: AppStyles.body_bg_color_7,
-    },
-    rowContainer: {
-        padding: 10,
-        flexDirection: "row",
-        justifyContent: "space-around",
-        top: 199,
-    },
-    columnLine: {
-        borderRightWidth: 1,
+    color: "red",
+  },
+  columnTwo: {
+    paddingLeft: 5,
+    color: "red",
+  },
+  title2: {
+    color: AppStyles.body_bg_color_8,
+    fontWeight: "bold",
+    fontSize: 12,
+  },
+  title: {
+    color: AppStyles.base_color_5,
+    fontSize: 12,
+
+  },
+  rowContainer: {
+    padding: 10,
+    flexDirection: "row",
+    justifyContent: "space-around",
+    top: 199,
+  },
+  columnLine: {
+    borderRightWidth: 1,
         borderRightColor: AppStyles.body_bg_color_7,
     },
-    cardTab: {
-        position: "absolute",
+  cardTab: {
+    position: "absolute",
 
-        backgroundColor: AppStyles.body_bg_color_5,
-        borderBottomLeftRadius: 10,
-        borderBottomRightRadius: 10,
-        height: 60,
-        width: 250,
-        top: 140,
-
-    },
+    backgroundColor: AppStyles.body_bg_color_5,
+    borderBottomLeftRadius: 10,
+    borderBottomRightRadius: 10,
+    height: 60,
+    width: 250,
+    top: 140,
+  },
+  centerTab: {
+    flex: 1,
+    alignItems: "center",
+  },
 })
 
 export default style

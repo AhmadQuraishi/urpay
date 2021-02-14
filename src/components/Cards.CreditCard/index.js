@@ -71,9 +71,10 @@ export const Cards_CreditCard = (props: Props) => {
         </LinearGradient>
       </View>
       {props.showDetails ? (<View>
-          <Card style={style.cardTab}>
+          <View style={style.centerTab}><Card style={style.cardTab}>
 
-          </Card>
+          </Card></View>
+
           {props.cardDetails ? <CardDetails cardDetails={props.cardDetails} /> : null}
         </View>
       ) : null}

@@ -58,7 +58,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
 
             const list = response.body.map(x => {
                 const label = i18n.language === 'ar' ? x.nameAr : x.nameEn;
-                const value = x.code;
+                const value = x.id;
                 return {label, value};
             });
             setBanksList(list);

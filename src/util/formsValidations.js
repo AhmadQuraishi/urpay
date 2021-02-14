@@ -28,7 +28,6 @@ class FormsValidations {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
                 return (
                     Yup.object().shape({
                         purposeOfTransfer: Yup.string().required(i18n.t('general.messages.1')),

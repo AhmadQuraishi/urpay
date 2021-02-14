@@ -145,10 +145,11 @@ class API extends _APIErrorCodes {
                 );
                 break;
             case 'delete':
-                request = axios.delete(`${URL.base}/${URL.path}`, body,
+                request = axios.delete(`${URL.base}/${URL.path}`,
                     {
                         headers: this.generateAPIHeader(header),
                         params: {...params},
+                        data: body,
                         ...config,
                     },
                 );

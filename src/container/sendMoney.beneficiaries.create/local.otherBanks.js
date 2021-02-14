@@ -128,7 +128,6 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                     };
                     setShowEnterAmt(true);
                 }
-
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode,e), 'danger'));
                 resolve();

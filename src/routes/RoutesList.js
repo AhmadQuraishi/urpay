@@ -20,16 +20,19 @@ export const PrivateRoutes = {
         TRANSACTION_DETAILS: 'TransactionsDetails',
         CAMERA_SCAN: 'CameraScan',
     },
+    CARDS: {
+        ADD_NEW: 'addNewCard',
+    },
 };
 export const PublicRoutes = {
-    AUTHENTICATION:{
-        LOGIN:'Login',
-        LOGIN_OTP:'Login_OTP',
-        LOGIN_PASSCODE:'Login_Passcode',
-        REGISTRATION:'Registration',
-        REGISTRATION_OTP:'Registration_OTP',
-        REGISTRATION_PASSCODE:'Registration_Passcode',
-        REGISTRATION_PASSCODE_CONFIRM:'Registration_ConfirmPasscode',
-        REGISTRATION_KYC:'Registration_KYC',
-    }
+    AUTHENTICATION: {
+        LOGIN: 'Login',
+        LOGIN_OTP: 'Login_OTP',
+        LOGIN_PASSCODE: 'Login_Passcode',
+        REGISTRATION: 'Registration',
+        REGISTRATION_OTP: 'Registration_OTP',
+        REGISTRATION_PASSCODE: 'Registration_Passcode',
+        REGISTRATION_PASSCODE_CONFIRM: 'Registration_ConfirmPasscode',
+        REGISTRATION_KYC: 'Registration_KYC',
+    },
 };

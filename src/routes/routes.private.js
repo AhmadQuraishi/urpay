@@ -6,6 +6,7 @@ import {createDrawerNavigator} from '@react-navigation/drawer';
 import i18n from '../i18next/i18n';
 import {DrawerContent} from '../components/Navigation.DrawerNav/drawerContent';
 import TabNavigationContent from '../components/Navigation.TabNav';
+import {PrivateRoutes as PRV_Routes} from './RoutesList';
 
 import Profile from '../container/profile';
 import {TopupList} from '../container/topup.list';
@@ -27,9 +28,10 @@ import {Registration_AbsherVerification_OTP} from '../container/auth.registratio
 import {Dashboard_Camera} from '../container/dashboard/camera';
 import HelpCenter from '../container/helpCenter';
 import {Cards} from '../container/cards';
-import {View} from "react-native"
+import {View} from 'react-native';
 import {Profile_Limits} from '../container/profile.limits';
 import FAQList from '../container/helpCenter.FAQ';
+import {Cards_AddNewCard} from '../container/cards.add.selectCard';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -93,7 +95,7 @@ const CardsListRoutes = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'Cards'} component={Cards}/>
-            {/*<StackNavigation.Screen name={'transactionDetails'} component={TransactionDetails}/>*/}
+            <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW} component={Cards_AddNewCard}/>
         </StackNavigation.Navigator>
     );
 };
@@ -114,8 +116,6 @@ const RequestsList = () => {
         </StackNavigation.Navigator>
     );
 };
-
-
 
 
 const PrivateRoutes = () => ([
@@ -153,7 +153,7 @@ const PrivateRoutes = () => ([
     {
         iconName: 'More',
         label: i18n.t('general.more'),
-        component: "",
+        component: '',
         name: 'MoreNav',
 
     },

@@ -113,6 +113,7 @@ export class Cards_MultipleCreditCardsSelection extends React.Component<Props, S
     }
 
 
+
     render() {
         return (
             <View style={[{padding: 25, alignItems: 'center', height: 180}, this.props.style]}>
@@ -128,7 +129,7 @@ export class Cards_MultipleCreditCardsSelection extends React.Component<Props, S
                                     opacity: this.opacity(index),
                                     transform: this.transformTransition(index),
                                 }}>
-                                    <Cards_CreditCard type={'VISA'} userName={card.name}
+                                    <Cards_CreditCard type={card.type} userName={card.name}
                                                       cardNum={card.cardNumber}/>
                                 </Animated.View>
                             </PanGestureHandler>

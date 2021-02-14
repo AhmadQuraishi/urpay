@@ -167,9 +167,11 @@ export const Cards = (props: Props) => {
                                                                           cardNum={cardInfo.cardDetails.responseCardIdentifier.pan}
                                                                           userName={cardInfo.cardDetails.firstName}
                                                                           style={style.cards} key={index}/>
-                                                        {showDetails ? <Cards_Details
-                                                            vPan={cardInfo.cardDetails.responseCardIdentifier.vPan}
-                                                            status={cardInfo.cardStatus}/> : null}
+                                                        {
+                                                            showDetails ? <Cards_Details
+                                                                vPan={cardInfo.cardDetails.responseCardIdentifier.vPan}
+                                                                status={cardInfo.cardStatus}/> : null
+                                                        }
                                                     </View>
                                                 </Animated.View>
                                             </TouchableOpacity>

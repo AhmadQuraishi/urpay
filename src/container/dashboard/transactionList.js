@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {ScrollView} from 'react-native';
+import {ScrollView, View, TouchableOpacity} from 'react-native';
 import API from '../../api';
 import {SliderModal_Expandable} from '../../components/SliderModal.Expandable';
 import {Dashboard_Headers} from './headers';
@@ -15,6 +15,7 @@ import {PrivateRoutes} from '../../routes/RoutesList';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {EmptyView} from '../../components/ListView/emptyView';
 import {useTranslation} from 'react-i18next';
+import Text from '../../components/Text';
 
 
 type Props = {
@@ -46,9 +47,9 @@ export const Dashboard_TransactionsList = (props: Props): * => {
                     const dataToMerge = response.body.transactions[x].data;
                     data.push(...dataToMerge);
                 }
-                if(data.length === 0){
+                if (data.length === 0) {
                     props.modalRef.current.close();
-                }else {
+                } else {
                     setTxnList(data);
                 }
             }
@@ -70,9 +71,13 @@ export const Dashboard_TransactionsList = (props: Props): * => {
     }, []);
 
     return (
-        <SliderModal_Expandable ref={props.modalRef} showingHeight={230} totalHeight={400} blurBG={10} bgColor={'#fff'}
+        <SliderModal_Expandable ref={props.modalRef} showingHeight={160} totalHeight={400} blurBG={10} bgColor={'#fff'}
                                 bgOpacity={1}>
-            <Dashboard_Headers title={t('dashboard.lastTxn')} seeAllAction={seeAllAction}/>
+            {/*<Dashboard_Headers title={t('dashboard.lastTxn')} seeAllAction={seeAllAction}/>*/}
+
+            <Text size={5} style={{textAlign: 'center', marginTop: -5, color: AppStyles.base_color_6}}>
+                {t('dashboard.lastTxn')}
+            </Text>
             {
                 txnList === null ?
                     <ActivityIndicator style={{marginTop: 20}}/> :
@@ -83,32 +88,44 @@ export const Dashboard_TransactionsList = (props: Props): * => {
                                 }}>
                         {
                             txnList && txnList.length ?
-                                txnList.map((x, index) => {
-                                    const data = Util.Functions.GetTransactionListData(x);
-                                    return (
-                                        <ListView_FlatListItemTransactional key={`${data.id}_${index}`} id={data.id}
-                                                                            iconType={data.logoType}
-                                                                            leftIcon={data.icon?.icon}
-                                                                            iconSettings={{
-                                                                                bg: data.icon?.bg,
-                                                                                iconColor: data.icon?.color,
-                                                                            }}
-                                                                            onPress={onTxnPressed}
-                                                                            transactionType={data.type}
-                                                                            secRow={{
-                                                                                leftValue: data.subTitle,
-                                                                                rightValue: data.dateTime,
-                                                                            }}
-                                                                            firstRow={{
-                                                                                leftValue: data.title,
-                                                                                rightValue: {
-                                                                                    val: data.amount,
-                                                                                    currency: data.currency,
-                                                                                },
-                                                                            }}/>
-                                    );
+                                <View>
+                                    {
+                                        txnList.map((x, index) => {
+                                            const data = Util.Functions.GetTransactionListData(x);
+                                            return (
+                                                <ListView_FlatListItemTransactional key={`${data.id}_${index}`}
+                                                                                    id={data.id}
+                                                                                    iconType={data.logoType}
+                                                                                    leftIcon={data.icon?.icon}
+                                                                                    iconSettings={{
+                                                                                        bg: data.icon?.bg,
+                                                                                        iconColor: data.icon?.color,
+                                                                                    }}
+                                                                                    onPress={onTxnPressed}
+                                                                                    transactionType={data.type}
+                                                                                    secRow={{
+                                                                                        leftValue: data.subTitle,
+                                                                                        rightValue: data.dateTime,
+                                                                                    }}
+                                                                                    firstRow={{
+                                                                                        leftValue: data.title,
+                                                                                        rightValue: {
+                                                                                            val: data.amount,
+                                                                                            currency: data.currency,
+                                                                                        },
+                                                                                    }}/>
+                                            );
 
-                                })
+                                        })
+                                    }
+                                    <TouchableOpacity onPress={seeAllAction}
+                                                      hitSlop={{top: 5, bottom: 5, left: 5, right: 5}}>
+                                        <Text size={5}
+                                              style={{textAlign: 'center', color: AppStyles.primary_color_2}}>
+                                            {t('dashboard.seeAll')}
+                                        </Text>
+                                    </TouchableOpacity>
+                                </View>
                                 : <EmptyView/>
                         }
                     </ScrollView>
@@ -118,4 +135,5 @@ export const Dashboard_TransactionsList = (props: Props): * => {
 
     );
 };
+;
 ;

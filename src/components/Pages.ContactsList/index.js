@@ -90,8 +90,6 @@ class Pages_ContactsList extends React.Component<Props, State> {
         } else {
             mergeContactsWithBenef();
         }
-
-
     }
 
     componentDidUpdate(prevProps: Props, prevState: State, prevContext: *): * {
@@ -174,7 +172,6 @@ class Pages_ContactsList extends React.Component<Props, State> {
                 resolve();
             }
         });
-
     };
 
     close = () => {
@@ -190,12 +187,11 @@ class Pages_ContactsList extends React.Component<Props, State> {
             this.setState({filteredContacts: null});
         }
 
-        const result = _.filter(this.props.ContactsList, (contact) => {
+        const result = _.filter(this.state.contacts_beneficiaries_list, (contact) => {
             return (
                 contact.fullName.toLowerCase().indexOf(value.trim().toLowerCase()) > -1 ||
                 contact.mobile.indexOf(value.trim().toLowerCase()) > -1 ||
                 contact.iban?.indexOf(value.trim().toLowerCase()) > -1
-
             );
         });
 

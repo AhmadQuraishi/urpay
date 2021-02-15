@@ -3,6 +3,7 @@
 import {ScrollView} from 'react-native';
 import React from 'react';
 import Keychain from 'react-native-keychain';
+import {Util} from './index';
 
 class Constants {
 
@@ -237,6 +238,95 @@ VwIDAQAB
         {label: 'Transfer to Family or Friends', value: '002'},
         {label: 'Labor Working for Individual', value: '004'},
         {label: 'Travel', value: '005'},
+    ];
+
+    CARDS_PRODUCTS_LIST = [
+        {
+            id: 'a',
+            title: 'Platinum',
+            subTitle: 'Multi Currency Card',
+            type: this.CREDIT_CARD_TYPES.VISA,
+            features: [
+                {
+                    title: 'Yearly Subscription',
+                    subTitle: 'First card annual membership fee - digital Card',
+                    valueType: 'currency',
+                    value: '200',
+                    currency: 'SAR',
+                },
+                {
+                    title: 'Yearly Subscription',
+                    subTitle: 'First card annual membership fee - digital Card',
+                    valueType: 'percentage',
+                    value: '0.5',
+                },
+                {
+                    title: 'Yearly Subscription',
+                    subTitle: 'First card annual membership fee - digital Card',
+                    valueType: 'percentage',
+                    value: '0.2',
+                },
+            ],
+            themes: [
+                {
+                    id: 'aa',
+                    title:'Platinum - Royal',
+                    bg: '',
+                    bgType: 'static',
+                    type: this.CREDIT_CARD_TYPES.VISA,
+                },
+                {
+                    id: 'bb',
+                    title:'Platinum - Royal',
+                    bg: '',
+                    bgType: 'static',
+                    type: this.CREDIT_CARD_TYPES.VISA,
+                },
+            ],
+        },
+        {
+            id: 'b',
+            title: 'Royal',
+            subTitle: 'Multi Currency Card',
+            type: this.CREDIT_CARD_TYPES.MASTER,
+            features: [
+                {
+                    title: 'Yearly Subscription',
+                    subTitle: 'First card annual membership fee - digital Card',
+                    valueType: 'currency',
+                    value: '200',
+                    currency: 'SAR',
+                },
+                {
+                    title: 'Yearly Subscription',
+                    subTitle: 'First card annual membership fee - digital Card',
+                    valueType: 'percentage',
+                    value: '10',
+                },
+                {
+                    title: 'Yearly Subscription',
+                    subTitle: 'First card annual membership fee - digital Card',
+                    valueType: 'percentage',
+                    value: '15.2',
+                },
+            ],
+            themes: [
+                {
+                    id: 'aa',
+                    title:'Platinum - Royal',
+                    bg: '',
+                    bgType: 'static',
+                    type: this.CREDIT_CARD_TYPES.VISA,
+                },
+                {
+                    id: 'bb',
+                    title:'Platinum - Royal',
+                    bg: '',
+                    bgType: 'static',
+                    type: this.CREDIT_CARD_TYPES.VISA,
+                },
+            ],
+        },
     ];
 
 }

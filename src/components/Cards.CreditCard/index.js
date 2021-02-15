@@ -22,7 +22,7 @@ export const Cards_CreditCard = (props: Props) => {
 
     const renderCardType = () => {
         const {cardNum} = props;
-        const icon = Util.Functions.RenderCardTypeIcon(cardNum);
+        const icon = Util.Functions.RenderCardTypeIcon(cardNum, undefined, undefined, props.type);
         if (icon) {
             return (
                 <View style={{position: 'absolute', top: 0, right: 10}}>

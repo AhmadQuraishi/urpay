@@ -22,6 +22,7 @@ export const PrivateRoutes = {
     },
     CARDS: {
         ADD_NEW: 'addNewCard',
+        ADD_NEW_SELECT_THEME: 'card_select_theme',
     },
 };
 export const PublicRoutes = {

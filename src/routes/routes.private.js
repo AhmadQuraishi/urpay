@@ -32,6 +32,7 @@ import {View} from 'react-native';
 import {Profile_Limits} from '../container/profile.limits';
 import FAQList from '../container/helpCenter.FAQ';
 import {Cards_AddNewCard} from '../container/cards.add.selectCard';
+import {Cards_Add_SelectTheme} from '../container/cards.add.selectTheme';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -96,6 +97,7 @@ const CardsListRoutes = () => {
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'Cards'} component={Cards}/>
             <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW} component={Cards_AddNewCard}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_SELECT_THEME} component={Cards_Add_SelectTheme}/>
         </StackNavigation.Navigator>
     );
 };

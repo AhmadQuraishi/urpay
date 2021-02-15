@@ -1251,8 +1251,13 @@ class Functions {
         });
     }
 
-    RenderCardTypeIcon = (cardNum: string, size: number = 40, fill?: string = '#fff') => {
-        const type: string = this.GetCreditCardType(cardNum);
+    RenderCardTypeIcon = (cardNum: string, size: number = 40, fill?: string = '#fff', cardType?: string) => {
+        let type: string;
+        if (cardType) {
+            type = cardType;
+        } else {
+            type = this.GetCreditCardType(cardNum);
+        }
 
         switch (type) {
             case Util.Constants.CREDIT_CARD_TYPES.MADA:

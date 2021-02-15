@@ -85,7 +85,7 @@ export interface FunctionsInterface {
 
     Share(message: string): void;
 
-    RenderCardTypeIcon(cardNum: string, size: number, fill?: string): React.Node;
+    RenderCardTypeIcon(cardNum: string, size: number, fill?: string, cardType?: string): React.Node;
 
     IsIOS(): boolean;
 

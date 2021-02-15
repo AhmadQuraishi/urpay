@@ -11,17 +11,18 @@ type CardsListType = {
     name?: string,
     type: string,
     bg: string,
-    bgType: 'static' | 'url'
+    bgType: 'static' | 'url',
 }[]
 type Props = {
     cardsList: CardsListType,
+    setSelectedCardId: (id: string)=>void,
     style?: *
 };
 type States = {};
 
 export class Cards_MultipleCreditCardsSelection extends React.Component<Props, States> {
     static defaultProps = {
-        type:Util.Constants.CREDIT_CARD_TYPES.VISA
+        type: Util.Constants.CREDIT_CARD_TYPES.VISA,
     };
 
 
@@ -55,7 +56,7 @@ export class Cards_MultipleCreditCardsSelection extends React.Component<Props, S
                         translationX: this._xTranslateAnimation,
                     },
                 },
-            ])
+            ],{useNativeDriver:false})
         );
     }
 
@@ -70,6 +71,9 @@ export class Cards_MultipleCreditCardsSelection extends React.Component<Props, S
                     const cards = [...this.state.cardsList];
                     const removedItem = cards.shift();
                     cards.push(removedItem);
+                    if (typeof this.props.setSelectedCardId === 'function') {
+                        this.props.setSelectedCardId(cards[0].id);
+                    }
                     this.setState({cardsList: cards});
                     this._xTranslateAnimation.setValue(0);
                 });
@@ -111,7 +115,6 @@ export class Cards_MultipleCreditCardsSelection extends React.Component<Props, S
             },
         ]);
     }
-
 
 
     render() {

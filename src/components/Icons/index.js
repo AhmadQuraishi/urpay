@@ -97,18 +97,23 @@ import URPay from '../../assets/icons/46-URPay-logo.svg';
 import Calender from '../../assets/icons/61-calendar.svg';
 import MoreMenuFilled from '../../assets/icons/moreIconFilled.svg';
 import ComingSoon from '../../assets/icons/64-coming-soon.svg';
-import UpDownArrow from '../../assets/icons/63-arrows.svg';
-import Playstation from '../../assets/icons/playstation.svg';
-import PaymentsArrows from '../../assets/icons/53-payment-arrow.svg';
-import SendMoney_Menu from '../../assets/icons/65-send-m.svg';
-import Request_Menu from '../../assets/icons/66-Request-m.svg';
-import Bill_Payment_Menu from '../../assets/icons/67-Bill-payment.svg';
-import Gov_Menu from '../../assets/icons/68-Govt-p.svg';
-import SADAD from '../../assets/icons/brands_logo_sadad.svg';
-import STC from '../../assets/icons/stc.svg';
-import Info from '../../assets/icons/infoIcon.svg';
-import {Util} from '../../util';
-import i18n from '../../i18next/i18n';
+import UpDownArrow from "../../assets/icons/63-arrows.svg";
+import Playstation from "../../assets/icons/playstation.svg";
+import PaymentsArrows from "../../assets/icons/53-payment-arrow.svg";
+import SendMoney_Menu from "../../assets/icons/65-send-m.svg";
+import Request_Menu from "../../assets/icons/66-Request-m.svg";
+import Bill_Payment_Menu from "../../assets/icons/67-Bill-payment.svg";
+import Gov_Menu from "../../assets/icons/68-Govt-p.svg";
+import SADAD from "../../assets/icons/brands_logo_sadad.svg";
+import STC from "../../assets/icons/stc.svg";
+import Info from "../../assets/icons/infoIcon.svg";
+import LockCard from "../../assets/icons/74-lock-card-01.svg";
+import ChangePin from "../../assets/icons/75-changePin-01.svg";
+import CancelCard from "../../assets/icons/76-CancelCard-01.svg";
+
+
+import { Util } from "../../util";
+import i18n from "../../i18next/i18n";
 
 
 type Props = {
@@ -123,16 +128,22 @@ type Props = {
 function Icon(props: Props): any {
     const {width, height, fill, style, isYouth} = props;
     switch (props.name) {
-        case 'side-menu':
-            return <Side width={width} height={height} fill={fill}/>;
-        case 'Profile':
-            return <Profile {...props} width={width} height={height} fill={fill}/>;
-        case 'Notifications':
-            return <Notifications {...props} width={width} height={height} fill={fill}/>;
-        case 'Chat':
-            return <Chat {...props} width={width} height={height} fill={fill}/>;
-        case 'Loyalty':
-            return <Loyalty {...props} width={width} height={height} fill={fill}/>;
+        case "LockCard":
+            return <LockCard width={width} height={height} fill={fill} />;
+        case "ChangePin":
+            return <ChangePin width={width} height={height} fill={fill} />;
+        case "CancelCard":
+            return <CancelCard width={width} height={height} fill={fill} />;
+        case "side-menu":
+            return <Side width={width} height={height} fill={fill} />;
+        case "Profile":
+            return <Profile {...props} width={width} height={height} fill={fill} />;
+        case "Notifications":
+            return <Notifications {...props} width={width} height={height} fill={fill} />;
+        case "Chat":
+            return <Chat {...props} width={width} height={height} fill={fill} />;
+        case "Loyalty":
+            return <Loyalty {...props} width={width} height={height} fill={fill} />;
         case 'Star':
             return <Star {...props} width={width} height={height} fill={fill}/>;
         case 'Savings':

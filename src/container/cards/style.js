@@ -22,7 +22,7 @@ const style = StyleSheet.create({
       backgroundColor: "transparent",
       transform: [{ translateY: -100 }],
       padding: AppStyles.page_padding,
-
+      zIndex: 3,
       flexWrap: "wrap",
 
       // paddingBottom: 40,

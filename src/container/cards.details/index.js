@@ -37,30 +37,31 @@ export const Cards_Details = (props: Props) => {
   const cancelCard = () => {
 
   };
-  const actions = [{
-    label: t("general.changePin"),
-    icon: "Share",
-    action: changePin,
-  }, {
-    label: t("general.lockCard"),
-    icon: "Share",
-    action: lockCard,
-  }, {
-    label: t("general.cancelCard"),
-    icon: "Share",
-    action: cancelCard,
-  }];
+  const actions = [
+    {
+      label: t("general.lockCard"),
+      icon: "LockCard",
+      action: lockCard,
+    }, {
+      label: t("general.changePin"),
+      icon: "ChangePin",
+      action: changePin,
+    }, {
+      label: t("general.cancelCard"),
+      icon: "CancelCard",
+      action: cancelCard,
+    }];
 
   const actionsList = [{
-    label: t("SECURITY"),
+    label: t("general.security"),
     elements: [
       {
-        title: t("Payment Control"),
-        summary: t("Personalize limits & security preferences"),
+        title: t("general.paymentControl"),
+        summary: t("general.personalizeLimits"),
         action: changePin,
       }],
   }, {
-    label: t("MANAGMENT"), elements: [
+    label: t("general.managment"), elements: [
       {
         title: t("Automatic Funding"),
         summary: t("Auto withdrawel settings for insufficient funds"),
@@ -90,8 +91,12 @@ export const Cards_Details = (props: Props) => {
       <View style={style.actionsContainer}>
         {
           actions.map((action, index) => (
+
             <TouchableOpacity key={index} onPress={action.action}
                               style={style.actionContainer}>
+              <View style={style.hrLine}>
+
+              </View>
               <Icon name={action.icon} width={20} height={20}
                     fill={AppStyles.base_color_2} />
               <Text weight={"regular"} size={5}
@@ -114,24 +119,21 @@ export const Cards_Details = (props: Props) => {
 
                   }}>{elm.label}</Text>
             {elm.elements.map(elements => (
-              <TouchableOpacity onPress={changePin.action}
-                                style={style.actionContainer}>
-                <View><Text weight={"regular"} size={3}
+              <TouchableOpacity onPress={changePin.action} style={style.cardFunctionList}>
+                <View><Text weight={"900"} size={3}
                             style={{
                               color: AppStyles.base_color_3,
                               marginTop: 2,
                             }}>{elements.title}</Text>
-                  <Text weight={"regular"} size={3}
+                  <Text weight={"900"} size={3}
                         style={{
                           color: AppStyles.base_color_1,
-                          marginTop: 2,
+                          marginTop: 4,
                         }}>{elements.summary}</Text></View>
 
-                <Icon name={"Arrow"} width={20} height={20}
+                <Icon name={"RightArrow"} width={10} height={10}
                       fill={AppStyles.base_color_2} />
-                <View style={style.hrLine}>
 
-                </View>
               </TouchableOpacity>
             ))}
 

@@ -76,7 +76,7 @@ export const Cards = (props: Props) => {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
       } else {
         console.log("ERROR WHEN CALLING __________________");
-        setData(response.body);
+        setCardDetails(response.body);
       }
     } catch (e) {
       console.log("ERROR WHEN catch __________________");
@@ -176,6 +176,10 @@ export const Cards = (props: Props) => {
                   {
                     animationListTransform.map((card, index) => {
                       const cardInfo = data[index];
+                      console.log("__________________)))))))))____________________");
+                      console.log(cardInfo.cardDetails.responseCardIdentifier.vPan);
+                      console.log("___________________((((((___________________");
+
                       const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
                       return (
                         <TouchableOpacity onPress={() => moveCard(index, vPanCard)} disabled={disabled}>
@@ -190,7 +194,7 @@ export const Cards = (props: Props) => {
                               {/*                      action={addMoney} actionText={t('dashboard.addAmount')}/>*/}
                               {/*</View>: null}*/}
                               <Cards_CreditCard type={"VISA"} cardNum={cardInfo.cardDetails.responseCardIdentifier.pan}
-                                                userName={cardInfo.cardDetails.firstName + " " + cardInfo.cardDetails.lastName}
+                                                userName={cardInfo.cardDetails.fullName}
                                                 style={style.cards} key={index}
                                                 cardDetails={{ earned: 99, renewedOn: "99/2020" }}
                                                 showDetails={showDetails} />

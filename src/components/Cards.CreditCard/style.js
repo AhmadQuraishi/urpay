@@ -65,14 +65,20 @@ const style = StyleSheet.create({
         borderRightColor: AppStyles.body_bg_color_7,
     },
   cardTab: {
+    flex: 1,
     position: "absolute",
-
     backgroundColor: AppStyles.body_bg_color_5,
     borderBottomLeftRadius: 10,
     borderBottomRightRadius: 10,
     height: 60,
     width: 250,
     top: 140,
+  },
+  tabText: {
+    top: 20,
+
+    justifyContent: "center",
+    alignContent: "center",
   },
   centerTab: {
     flex: 1,

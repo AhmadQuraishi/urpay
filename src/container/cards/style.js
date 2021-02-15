@@ -6,22 +6,27 @@ const style = StyleSheet.create({
     mainContainer: {
         flex: 1,
         flexDirection: 'column',
-
+      //backgroundColor:'transparent',
     },
     cardContainer: {
-        flex: 1,
-        paddingHorizontal: AppStyles.page_padding + 35,
-        marginTop:20,
-        flexDirection: 'row',
-        justifyContent: 'center',
-        alignItems: 'center',
-        alignSelf: 'center',
-        elevation: 5,
-        marginHorizontal: AppStyles.page_padding,
-        height: 60,
-        backgroundColor:'transparent',
-        transform: [{translateY: -100}],
- },
+      flex: 1,
+      paddingHorizontal: AppStyles.page_padding + 35,
+      marginTop: 20,
+      flexDirection: "row",
+      justifyContent: "center",
+      alignItems: "center",
+      alignSelf: "center",
+      elevation: 5,
+      marginHorizontal: AppStyles.page_padding,
+      height: 60,
+      backgroundColor: "transparent",
+      transform: [{ translateY: -100 }],
+      padding: AppStyles.page_padding,
+
+      flexWrap: "wrap",
+
+      // paddingBottom: 40,
+    },
 
     addButton: {
         position: 'absolute',
@@ -36,7 +41,7 @@ const style = StyleSheet.create({
         height: 150,
         width: '100%',},
     containerCardDetail:{
-       // position:"relative",
+      //  position:"relative",
     },
   marketPlaceContainer: {
     backgroundColor: AppStyles.base_color_10,
@@ -50,6 +55,7 @@ const style = StyleSheet.create({
   appleButton: {
     flex: 1,
     alignItems: "center",
+    top: 150,
   },
 
 

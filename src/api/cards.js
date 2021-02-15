@@ -8,7 +8,6 @@ import type {
   CardManageReqType,
 } from "./cards.types";
 import type { APIConstantsInterface } from "./_constants.types";
-import type { MoneyRequestCreateReqType } from "./moneyRequest.types";
 
 
 class Cards extends CardsMapping {
@@ -28,13 +27,16 @@ class Cards extends CardsMapping {
     const requestData = this.getCardsDetailsReq(req);
     const msgRqHdr: APIHeaderType = {};
     try {
+      console.log("__________in the try__________");
       const response = await this.CallAPI("get", {
         url: FUNCTION_URL,
         type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
       }, {}, msgRqHdr, requestData);
+      console.log("__________ Last sentence in the try __________");
       console.log(requestData);
       return Promise.resolve(this.getCardsDetailsRes(response));
     } catch (e) {
+      console.log("__________in the catch__________");
       return Promise.reject(e);
     }
   }

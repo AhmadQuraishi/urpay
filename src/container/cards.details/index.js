@@ -12,14 +12,20 @@ import { AppStyles } from "../../App.style";
 import { AddCardButton } from "../../components/AddCardButton";
 import Card from "../../components/Card";
 import Icon from "../../components/Icons";
+import { CardDetailsContext } from "../cards";
 
 type Props = {};
 
 export const Cards_Details = (props: Props) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
+  const cardDetailsContext = React.useContext(CardDetailsContext);
   const [data, setData] = React.useState(null);
   const reduxState: ReducerTypes = useSelector(state => state);
+
+  React.useEffect(() => {
+    console.log(cardDetailsContext.cardDetails);
+  }, []);
 
 
   const changePin = () => {
@@ -32,43 +38,47 @@ export const Cards_Details = (props: Props) => {
 
   };
   const actions = [{
-    label: t("changePin"),
+    label: t("general.changePin"),
     icon: "Share",
     action: changePin,
   }, {
-    label: t("lockCard"),
+    label: t("general.lockCard"),
     icon: "Share",
     action: lockCard,
   }, {
-    label: t("cancelCard"),
+    label: t("general.cancelCard"),
     icon: "Share",
     action: cancelCard,
   }];
 
-
-  React.useEffect(() => {
-    callAPIDetails(props.vPan);
-  }, []);
-
-
-  const callAPIDetails = async (vPan) => {
-    try {
-
-      const response = await API.API_Calls.Cards.getCardsDetails({
-        cardId: vPan,
-        customerCode: reduxState.UserDetails.consumerId,
-      });
-      if (response.withError === true) {
-        console.log("ERROR WITH RESPONSE __________________");
-        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
-      } else {
-        console.log("ERROR WHEN CALLING __________________");
-        setData(response.body);
+  const actionsList = [{
+    label: t("SECURITY"),
+    elements: [
+      {
+        title: t("Payment Control"),
+        summary: t("Personalize limits & security preferences"),
+        action: changePin,
+      }],
+  }, {
+    label: t("MANAGMENT"), elements: [
+      {
+        title: t("Automatic Funding"),
+        summary: t("Auto withdrawel settings for insufficient funds"),
+        action: changePin,
       }
-    } catch (e) {
-      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
-    }
-  };
+      , {
+        title: t("Request a replacment"),
+        summary: t("is your card lost or stolens"),
+        action: changePin,
+      },
+      {
+        title: t("Disputes"),
+        summary: t("Manage and track your claims"),
+        action: changePin,
+      }],
+  }];
+
+
   const goBack = () => {
 
   };
@@ -91,7 +101,64 @@ export const Cards_Details = (props: Props) => {
                     }}>{action.label}</Text>
             </TouchableOpacity>))
         }</View>
-      <Card style={style.marketPlaceContainer}>
+
+
+      <Card style={style.functionPlaceContainer}>
+        {actionsList.map(elm => (
+          <View>
+            <Text weight={"regular"} size={5}
+                  style={{
+                    color: AppStyles.base_color_4,
+                    marginTop: 2,
+                    marginHorizontal: 15,
+
+                  }}>{elm.label}</Text>
+            {elm.elements.map(elements => (
+              <TouchableOpacity onPress={changePin.action}
+                                style={style.actionContainer}>
+                <View><Text weight={"regular"} size={3}
+                            style={{
+                              color: AppStyles.base_color_3,
+                              marginTop: 2,
+                            }}>{elements.title}</Text>
+                  <Text weight={"regular"} size={3}
+                        style={{
+                          color: AppStyles.base_color_1,
+                          marginTop: 2,
+                        }}>{elements.summary}</Text></View>
+
+                <Icon name={"Arrow"} width={20} height={20}
+                      fill={AppStyles.base_color_2} />
+                <View style={style.hrLine}>
+
+                </View>
+              </TouchableOpacity>
+            ))}
+
+            {/*<TouchableOpacity  onPress={changePin.action}*/}
+            {/*style={style.actionContainer}>*/}
+            {/*<Icon name={changePin.icon} width={20} height={20}*/}
+            {/*fill={AppStyles.base_color_2}/>*/}
+
+            {/*  */}
+            {/*  <Text weight={'regular'} size={5}*/}
+            {/*        style={{*/}
+            {/*          color: AppStyles.base_color_3,*/}
+            {/*          marginTop: 2,*/}
+            {/*        }}>{elm.title}</Text>*/}
+            {/*  <Text weight={'regular'} size={5}*/}
+            {/*        style={{*/}
+            {/*          color: AppStyles.base_color_1,*/}
+            {/*          marginTop: 2,*/}
+            {/*        }}>{elm.summary}</Text>*/}
+            {/*  <View style={style.hrLine}>*/}
+
+            {/*  </View>*/}
+            {/*</TouchableOpacity>*/}
+          </View>
+
+        ))}
+
       </Card>
 
     </View>

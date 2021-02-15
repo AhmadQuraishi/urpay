@@ -1,6 +1,6 @@
 // @flow
 import * as React from "react";
-import { TouchableWithoutFeedback, View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import style from "./style";
 import LinearGradient from "react-native-linear-gradient";
 import { AppStyles } from "../../App.style";
@@ -9,6 +9,7 @@ import Text from "../Text";
 import { Util } from "../../util";
 import { CardDetails } from "./cardDetails";
 import Card from "../Card";
+import { useTranslation } from "react-i18next";
 
 type Props = {
   type: "VISA" | "MADA" | "MASTER",
@@ -19,7 +20,7 @@ type Props = {
   style?: any
 };
 export const Cards_CreditCard = (props: Props) => {
-
+  const { t } = useTranslation();
   const renderCardType = () => {
     const { cardNum } = props;
     const icon = Util.Functions.RenderCardTypeIcon(cardNum);
@@ -70,13 +71,13 @@ export const Cards_CreditCard = (props: Props) => {
           </View>
         </LinearGradient>
       </View>
-      {props.showDetails ? (<View>
+      {props.showDetails ? (<TouchableOpacity><View>
           <View style={style.centerTab}><Card style={style.cardTab}>
-
+            <Text style={style.tabText}>{t("general.cardInformation")}</Text>
           </Card></View>
 
           {props.cardDetails ? <CardDetails cardDetails={props.cardDetails} /> : null}
-        </View>
+        </View></TouchableOpacity>
       ) : null}
 
     </View>

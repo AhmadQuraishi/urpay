@@ -614,6 +614,7 @@ export type CardPendingAuthorizationsInquiryResType={
     currentNumberOfResults: number,
    totalNumberOfPages: number,
   currentPageNumber: number
+    
   },
 pendingAuthorizationList:
     {

@@ -58,6 +58,11 @@ class Constants {
         LOCAL: 'LocalBeneficiary',
     };
 
+    BENEFICIARIES_STATUS: {
+        ACTIVE: 'Active',
+        IN_ACTIVE: 'Inactive'
+    }
+
     HELP_CENTER_CHANNELS = {
         CONSUMER: Env.consumer_help_center_channel,
     };

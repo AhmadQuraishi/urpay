@@ -8,6 +8,7 @@ export interface BeneficiariesInterface {
 
     deleteBeneficiary(req: DeleteBeneficiaryReqType): Promise<{ body: DeleteBeneficiaryResType } & APIResponseType>,
 
+    getBeneficiaryDetails()
 
 }
 
@@ -75,6 +76,28 @@ export type ValidateBeneficiaryReqType = {
 }
 
 export type ValidateBeneficiaryResType = {}
+
+
+export type GetBeneficiaryDetailsReqType={
+    beneficiaryId:string,
+}
+
+export type GetBeneficiaryDetailsResType={
+    accountHolderName: string,
+    bankCode: string,
+    bankName: string,
+    branchCode: string,
+    branchName: string,
+    iban: string,
+    id: string,
+    mobile: string,
+    nickName: string,
+    partyId: string,
+    relationship: string,
+    status: string,
+    type: string,
+    userId: string
+}
 
 
 

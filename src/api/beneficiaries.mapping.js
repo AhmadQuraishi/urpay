@@ -3,8 +3,13 @@ import type {APIResponseStructureType, APIResponseType} from '../util/types';
 import type {
     CreateBeneficiaryReqType,
     CreateBeneficiaryResType,
-    DeleteBeneficiaryReqType, DeleteBeneficiaryResType,
-    GetBeneficiariesResType, ValidateBeneficiaryReqType, ValidateBeneficiaryResType,
+    DeleteBeneficiaryReqType,
+    DeleteBeneficiaryResType,
+    GetBeneficiariesResType,
+    GetBeneficiaryDetailsReqType,
+    GetBeneficiaryDetailsResType,
+    ValidateBeneficiaryReqType,
+    ValidateBeneficiaryResType,
 } from './beneficiaries.types';
 
 class BeneficiariesMapping {
@@ -161,6 +166,47 @@ class BeneficiariesMapping {
             {
                 withError: false,
                 body: {},
+            }
+        );
+    }
+
+    getBeneficiaryDetailsReq(req: GetBeneficiaryDetailsReqType): * {
+        return {};
+    }
+
+    getBeneficiaryDetailsRes(res: any): { body: GetBeneficiaryDetailsResType | null } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    accountHolderName: body.accountHolderName,
+                    bankCode: body.bankCode,
+                    bankName: body.bankName,
+                    branchCode: body.branchCode,
+                    branchName: body.branchName,
+                    iban: body.iban,
+                    id: body.id,
+                    mobile: body.mobile,
+                    nickName: body.nickName,
+                    partyId: body.partyId,
+                    relationship: body.relationship,
+                    status: body.status,
+                    type: body.type,
+                    userId: body.userId,
+                },
             }
         );
     }

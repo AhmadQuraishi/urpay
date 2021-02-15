@@ -11,7 +11,7 @@ import type {APIConstantsInterface} from './_constants.types';
 import type {
     CreateBeneficiaryReqType,
     DeleteBeneficiaryReqType,
-    GetBeneficiariesReqType,
+    GetBeneficiariesReqType, GetBeneficiaryDetailsReqType,
     ValidateBeneficiaryReqType,
 } from './beneficiaries.types';
 import BeneficiariesMapping from './beneficiaries.mapping';
@@ -79,6 +79,7 @@ class Beneficiaries extends BeneficiariesMapping {
         }
     }
 
+
     async validateBeneficiary(req: ValidateBeneficiaryReqType): any {
         const FUNCTION_URL = `v1/beneficiaries/validate`;
 
@@ -91,6 +92,24 @@ class Beneficiaries extends BeneficiariesMapping {
                 type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.validateBeneficiaryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+
+    async getBeneficiaryDetails(req: GetBeneficiaryDetailsReqType): any {
+        const FUNCTION_URL = `v1/beneficiaries/${req.beneficiaryId}`;
+
+        const requestData = this.getBeneficiaryDetailsReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.getBeneficiaryDetailsRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

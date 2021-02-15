@@ -53,6 +53,10 @@ export interface APIConstantsInterface {
 
     BENEFICIARIES_TYPE: {
         LOCAL: string,
+    };
+    BENEFICIARIES_STATUS: {
+        ACTIVE: string,
+        IN_ACTIVE: string
     }
     HELP_CENTER_CHANNELS: {
         CONSUMER: string,
@@ -62,4 +66,5 @@ export interface APIConstantsInterface {
         WALLET_NUM: string,
         TERM_ID: string,
     }
+
 }

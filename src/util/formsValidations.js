@@ -48,7 +48,7 @@ class FormsValidations {
     });
 
     KYC: any = Yup.object().shape({
-        email: Yup.string().email(i18n.t('general.messages.16')).required('Please enter'),
+        email: Yup.string().email(i18n.t('general.messages.16')).required(i18n.t('general.messages.1')),
         incomeRange: Yup.string().required(i18n.t('general.messages.1')),
         jobCategory: Yup.string().required(i18n.t('general.messages.1')),
     });

@@ -351,8 +351,8 @@ export const en = {
     },
     requests: {
         requests: 'Requests',
-        incomingReq: 'Incoming',
-        outgoingReq: 'Outgoing',
+        incomingReq: 'Received',
+        outgoingReq: 'Sent',
         approve: 'Approve',
         reject: 'Reject',
         cancel: 'Cancel Money Request',

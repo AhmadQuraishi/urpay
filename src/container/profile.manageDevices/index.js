@@ -70,6 +70,7 @@ export const Profile_ManageDevices = (props: Props) => {
                 setLoading(false);
                 return;
             }
+            dispatch(SetToast(t('profile.messages.2'), 'success'));
             getDevicesList();
         } catch (e) {
             console.log(e);
@@ -103,7 +104,7 @@ export const Profile_ManageDevices = (props: Props) => {
                         <ActivityIndicator/>
                         :
                         devicesList.map(device => (
-                            <ManageDevices_Item type={'IOS'} name={device.name} dateTime={device.dateTime}
+                            <ManageDevices_Item type={device.os} name={device.name} dateTime={device.dateTime}
                                                 removeAction={onRemoveAlert.bind(this, device.id)}/>
                         ))
                 }

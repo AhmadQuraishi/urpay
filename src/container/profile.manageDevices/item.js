@@ -21,6 +21,7 @@ type Props = {
 export const ManageDevices_Item = (props: Props) => {
     const {t} = useTranslation();
 
+    console.log('-->', props.type);
     const getLogo = () => {
         if (props.type === 'IOS') {
             return 'IOS';

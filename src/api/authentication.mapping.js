@@ -600,7 +600,7 @@ class AuthenticationMapping {
 
         return({
             isAllowed: body.isAllowed,
-            isOTPRequired: body.isAllowed,
+            isOTPRequired: body.isOTPRequired,
             validationFields: body?.validationFields?.map(element=>element)
         })
 

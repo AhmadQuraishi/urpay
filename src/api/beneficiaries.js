@@ -105,10 +105,10 @@ class Beneficiaries extends BeneficiariesMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('post', {
+            const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
-            }, requestData, msgRqHdr);
+            }, {}, msgRqHdr,requestData);
             return Promise.resolve(this.getBeneficiaryDetailsRes(response));
         } catch (e) {
             return Promise.reject(e);

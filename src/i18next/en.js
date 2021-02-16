@@ -57,6 +57,7 @@ export const en = {
         perMonth: 'Month',
         split: 'Split',
         skip: 'Skip',
+        confirm: 'Confirm',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',
@@ -342,11 +343,14 @@ export const en = {
         saveAndSend: 'Save & Send',
         saveAndexit: 'Save & Exit',
         relationship: 'Relationship',
+        other: 'Other',
         messages: {
             1: 'Enter full name',
             2: 'Enter the relationship',
             3: 'Beneficiary has been added successfully',
-            4: 'Please enter a valid iban number'
+            4: 'Please enter a valid iban number',
+            5: 'Please specify',
+            6: 'Your beneficiary with ID',
         },
     },
     requests: {
@@ -481,7 +485,7 @@ export const en = {
         'E430052': 'User already exists',
         'E430053': 'Technical error occurred, please try later!',
         'E430054': 'OTP is expired',
-        'E430055': 'The amount is above the maximum allowed value.',
+        'E430055': 'The amount is lower than the allowed limit',
         'E430056': 'OTP is locked, please retry after 2 hours',
         'E430057': 'New Code has been sent.',
         'E430058': 'Incorrect OTP',

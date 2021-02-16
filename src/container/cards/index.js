@@ -181,74 +181,65 @@ export const Cards = (props: Props) => {
 
   return (
     <>
-      <CardDetailsContext.Provider value={{ cardDetails: cardDetails }}>
-        <View style={{ flex: 1, backgroundColor: "tranperant" }}>
+
           {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
-          <Card_Header leftIcon={{ icon: "Back", action: goBack, label: t("general.urPayCards") }}
-                       rightIcon={{ action: goBack, label: t("general.benefits") }} height={heightHead} />
+      <Card_Header leftIcon={{ icon: "Back", action: goBack, label: t("general.urPayCards") }}
+                   rightIcon={{ action: goBack, label: t("general.benefits") }} height={heightHead} />
+      <CardDetailsContext.Provider value={{ cardDetails: cardDetails }}>
 
-          {
-            data === null ?
-              <ActivityIndicator />
-              :
-              <View style={style.cardContainer}>
-                <ScrollView contentContainerStyle={{ height: 230 * data.length }} showsVerticalScrollIndicator={false}
-                            ref={scrollRef}>
-                  {
-                    animationListTransform.map((card, index) => {
-                      const cardInfo = data[index];
-                      const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
-                      return (
-                        <TouchableOpacity onPress={() => moveCard(index, vPanCard)} disabled={disabled}>
-                          <Animated.View style={{
-                            opacity: animationListOpacity[index],
-                            transform: card.getTranslateTransform(),
-                          }} key={index}>
+        {
+          data === null ?
+            <ActivityIndicator />
+            : <View style={style.cardContainer}>
+              <ScrollView contentContainerStyle={{ height: 250 * data.length }} showsVerticalScrollIndicator={false}
+                          ref={scrollRef}>
+                {/*<View style={style.cardContainer}>*/}
+                {
+                  animationListTransform.map((card, index) => {
+                    const cardInfo = data[index];
+                    const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
+                    return (
+                      <TouchableOpacity onPress={() => moveCard(index, vPanCard)} disabled={disabled}>
+                        <Animated.View style={{
+                          opacity: animationListOpacity[index],
+                          transform: card.getTranslateTransform(),
+                        }} key={index}>
 
-                            {/*{showDetails ?   <View style={{zIndex:6,}}>*/}
-                            {/*  <Cards_BalanceCards amt={cardInfo.cardDetails.availableBalanceToSpend}*/}
-                            {/*                      label={t('dashboard.currentBalance')}*/}
-                            {/*                      action={addMoney} actionText={t('dashboard.addAmount')}/>*/}
-                            {/*</View>: null}*/}
+                          <Cards_CreditCard type={"VISA"} cardNum={cardInfo.cardDetails.responseCardIdentifier.pan}
+                                            userName={cardInfo.cardDetails.fullName}
+                                            style={style.cards} key={index}
+                                            cardDetailsProp={{ earned: 99, renewedOn: "string" }}
+                          />
 
+                        </Animated.View>
+                        {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
+                      </TouchableOpacity>
+                    );
+                  })
 
-                            <Cards_CreditCard type={"VISA"} cardNum={cardInfo.cardDetails.responseCardIdentifier.pan}
-                                              userName={cardInfo.cardDetails.fullName}
-                                              style={style.cards} key={index}
-                                              cardDetailsProp={cardDetailsProp}
-                            />
-                            {/*{console.log("___________here is the card details__________")}*/}
-                            {/*{cardDetailsProp?console.log(cardDetails):null}*/}
-                            {/*{console.log("___________here is the card details__________")}*/}
+                }
 
 
-                          </Animated.View>
-                          {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
-                        </TouchableOpacity>
-                      );
-                    })
-
-                  }
-                  {/*{cardDetailsProp ? null :*/}
-                  {/*  <View style={style.addButton}><AddCardButton title={"Add New Card"} onPress={goBack} /></View>}*/}
-                </ScrollView>
                 {cardDetails ? null :
                   <View style={style.addButton}><AddCardButton title={"Add New Card"} onPress={goBack} /></View>}
-              </View>
-          }
-          {/*{cardDetailsProp ? null :*/}
-          {/*  <View style={style.addButton}><AddCardButton title={"Add New Card"} onPress={goBack} /></View>}*/}
-          {/*</PageContainer>*/}
-          {cardDetails ? <Cards_Details vPan={vPan} /> : null}
-          {cardDetails ? <LastTransactionList modalRef={modalRef2} /> :
-            <TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />}
-        </View>
+
+              </ScrollView></View>}
+        {cardDetails ? <Cards_Details vPan={vPan} /> : null}
+        {/*{cardDetailsProp ? null :*/}
+        {/*  <View style={style.addButton}><AddCardButton title={"Add New Card"} onPress={goBack} /></View>}*/}
+        {/*</PageContainer>*/}
+
+
+        {/*{cardDetails ? <LastTransactionList modalRef={modalRef2} /> :*/}
+        {/*  <TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />}*/}
         {/*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
       </CardDetailsContext.Provider>
+      {cardDetails ? <LastTransactionList modalRef={modalRef2} /> :
+        <TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />}
     </>
 
-  );
-};
+  )
+}
 
 
 

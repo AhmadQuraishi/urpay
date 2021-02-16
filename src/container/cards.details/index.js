@@ -87,18 +87,20 @@ export const Cards_Details = (props: Props) => {
   return (
 
     <View style={style.mainContainer}>
+      <ScrollView style={style.scrollView}>
+        <View style={style.appleButton}>
+          <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
+        </View>
+        <View style={style.actionsContainer}>
+          {
+            actions.map((action, index) => (
 
-      <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
-      <View style={style.actionsContainer}>
-        {
-          actions.map((action, index) => (
+              <TouchableOpacity key={index} onPress={action.action}
+                                style={style.actionContainer}>
+                <View style={style.hrLine}>
 
-            <TouchableOpacity key={index} onPress={action.action}
-                              style={style.actionContainer}>
-              <View style={style.hrLine}>
-
-              </View>
-              <Icon name={action.icon} width={20} height={20}
+                </View>
+                <Icon name={action.icon} width={20} height={20}
                     fill={AppStyles.base_color_2} />
               <Text weight={"regular"} size={5}
                     style={{
@@ -108,62 +110,68 @@ export const Cards_Details = (props: Props) => {
             </TouchableOpacity>))
         }</View>
 
-      <ScrollView>
+
         <Card style={style.functionPlaceContainer}>
-          {actionsList.map(elm => (
-            <View style={style.functionListContainer}>
-              <Text weight={"regular"} size={5}
-                    style={{
-                      color: AppStyles.base_color_4,
-                      marginTop: 2,
-                      marginHorizontal: 30,
+          <ScrollView style={style.scrollView} contentContainerStyle={{ height: 500 }}>
+            {actionsList.map(elm => (
+              <View style={style.functionListContainer}>
+                <Text
+                  style={{
+                    color: AppStyles.base_color_6,
+                    marginTop: 2,
+                    marginHorizontal: 30,
+                    fontSize: 12,
+                    fontWeight: "600",
 
-                    }}>{elm.label}</Text>
-              {elm.elements.map(elements => (
-                <View style={style.functionsLine}>
-                  <TouchableOpacity onPress={changePin.action} style={style.cardFunctionList}>
-                    <View><Text weight={"900"} size={5}
-                                style={{
-                                  color: AppStyles.base_color_3,
-                                  marginTop: 2,
-                                }}>{elements.title}</Text>
-                      <Text weight={"900"} size={3}
-                            style={{
-                              color: AppStyles.base_color_1,
-                              marginTop: 4,
-                            }}>{elements.summary}</Text></View>
+                  }}>{elm.label}</Text>
+                {elm.elements.map(elements => (
+                  <View style={style.functionsLine}>
+                    <TouchableOpacity onPress={changePin.action} style={style.cardFunctionList}>
+                      <View><Text style={{
+                        color: AppStyles.base_color_1,
+                        marginTop: 2,
+                        fontSize: 12,
+                        fontWeight: "700",
+                      }}>{elements.title}</Text>
+                        <Text weight={"900"} size={1}
+                              style={{
+                                color: AppStyles.base_color_1,
+                                marginTop: 4,
+                                fontSize: 12,
+                              }}>{elements.summary}</Text></View>
 
-                    <Icon name={"RightArrow"} width={10} height={10}
-                          fill={AppStyles.base_color_2} />
+                      <Icon name={"RightArrow"} width={10} height={10}
+                            fill={AppStyles.base_color_2} />
 
-                  </TouchableOpacity>
-                  <View style={style.functionItemBorder} />
-                </View>
-              ))}
+                    </TouchableOpacity>
+                    <View style={style.functionItemBorder} />
+                  </View>
+                ))}
 
-            {/*<TouchableOpacity  onPress={changePin.action}*/}
-            {/*style={style.actionContainer}>*/}
-            {/*<Icon name={changePin.icon} width={20} height={20}*/}
-            {/*fill={AppStyles.base_color_2}/>*/}
+                {/*<TouchableOpacity  onPress={changePin.action}*/}
+                {/*style={style.actionContainer}>*/}
+                {/*<Icon name={changePin.icon} width={20} height={20}*/}
+                {/*fill={AppStyles.base_color_2}/>*/}
 
-            {/*  */}
-            {/*  <Text weight={'regular'} size={5}*/}
-            {/*        style={{*/}
-            {/*          color: AppStyles.base_color_3,*/}
-            {/*          marginTop: 2,*/}
-            {/*        }}>{elm.title}</Text>*/}
-            {/*  <Text weight={'regular'} size={5}*/}
-            {/*        style={{*/}
-            {/*          color: AppStyles.base_color_1,*/}
-              {/*          marginTop: 2,*/}
-              {/*        }}>{elm.summary}</Text>*/}
-              {/*  <View style={style.hrLine}>*/}
+                {/*  */}
+                {/*  <Text weight={'regular'} size={5}*/}
+                {/*        style={{*/}
+                {/*          color: AppStyles.base_color_3,*/}
+                {/*          marginTop: 2,*/}
+                {/*        }}>{elm.title}</Text>*/}
+                {/*  <Text weight={'regular'} size={5}*/}
+                {/*        style={{*/}
+                {/*          color: AppStyles.base_color_1,*/}
+                {/*          marginTop: 2,*/}
+                {/*        }}>{elm.summary}</Text>*/}
+                {/*  <View style={style.hrLine}>*/}
 
-              {/*  </View>*/}
-              {/*</TouchableOpacity>*/}
-            </View>
+                {/*  </View>*/}
+                {/*</TouchableOpacity>*/}
+              </View>
 
-          ))}
+            ))}
+          </ScrollView>
         </Card>
       </ScrollView>
     </View>

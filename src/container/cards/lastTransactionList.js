@@ -13,7 +13,7 @@ export const LastTransactionList = (props) => {
 
 
   return (
-    <SliderModal_Expandable ref={props.modalRef} showingHeight={185} totalHeight={150} blurBG={10} bgColor={"#fff"}
+    <SliderModal_Expandable ref={props.modalRef} showingHeight={160} totalHeight={150} blurBG={10} bgColor={"#fff"}
                             bgOpacity={1}>
       <View style={style.lastTransactionHeader}><Text>Last Transaction</Text><Text>See All</Text></View>
       <View style={style.lastTransactionHeader}>
@@ -25,8 +25,8 @@ export const LastTransactionList = (props) => {
           </View>
         </View>
         <View>
-          <Text>{"33.45"}</Text>
-          <Text>{"22/4/2020"}</Text>
+          <Text style={style.currencyStyle}>{"33.45"}</Text>
+          <Text style={style.dateStyle}>{"22/4/2020"}</Text>
         </View>
       </View>
     </SliderModal_Expandable>

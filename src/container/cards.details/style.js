@@ -4,12 +4,11 @@ import { AppStyles } from "../../App.style";
 const style = StyleSheet.create({
 
   mainContainer: {
-    flex: 1,
-    // backgroundColor: "transparent",
+    fontSize: 10,
+  },
+  appleButton: {
+    justifyContent: "center",
     alignItems: "center",
-    // backgroundColor:"blue",
-    //  paddingTop: 0,
-    //marginTop:0
   },
   addApple: {
     height: 60,
@@ -50,43 +49,14 @@ const style = StyleSheet.create({
     backgroundColor: "transparent",
 
   },
-  hrLine: {
-    height: 10,
-    borderBottomWidth: 5,
-    borderBottomColor: AppStyles.base_color_3,
-  },
   cardFunctionList: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     marginHorizontal: 15,
-    width: "100%",
-    // backgroundColor:'transparent',
   },
-  // functionPlaceContainer: {
-  //   //flex:1,
-  //   //flexDirection: "row",
-  //   justifyContent: "space-between",
-  //   backgroundColor: AppStyles.base_color_10,
-  //   paddingTop: AppStyles.page_padding + 10,
-  //   paddingBottom: AppStyles.page_padding,
-  //   //borderTopLeftRadius:0 ,
-  //   borderRadius: 0,
-  //   // paddingHorizontal: 0,
-  //   // borderRadius: 0,
-  //   marginBottom: 0,
-  //   // top: 400,
-  //   //alignItems: "flex-start",
-  // },
-  // functionsLine:{
-  //   marginHorizontal:0,
-  //   borderBottomWidth:1,
-  //   borderBottomColor: AppStyles.base_color_9,
-  // },
-  functionListContainer: {
-    //margin: 10,
 
-  },
+
   functionPlaceContainer: {
     backgroundColor: AppStyles.base_color_10,
     paddingTop: AppStyles.page_padding + 10,
@@ -94,13 +64,14 @@ const style = StyleSheet.create({
     paddingHorizontal: 0,
     borderRadius: 0,
     marginBottom: 10,
-
-
   },
 
+
   functionItemBorder: {
-    width: 1,
+    height: 1,
     backgroundColor: AppStyles.base_color_8,
+    marginHorizontal: 20,
+    marginVertical: 10,
   },
 
 

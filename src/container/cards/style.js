@@ -9,7 +9,7 @@ const style = StyleSheet.create({
   mainContainer: {
     flex: 1,
     flexDirection: "column",
-    // backgroundColor:"blue",
+  // backgroundColor:"blue",
     //height:100,
 
   },
@@ -25,7 +25,6 @@ const style = StyleSheet.create({
     textAlign: "center",
     color: AppStyles.base_color_6,
   },
-
   cardContainer: {
     flex: 1,
     paddingHorizontal: AppStyles.page_padding + 35,
@@ -54,26 +53,23 @@ const style = StyleSheet.create({
     },
   cards: {
     position: "absolute",
-    height: 200,
+    height: 400,
     width: "100%",
-
   },
   containerCardDetail: {
     position: "relative",
 
   },
-
   appleButton: {
     alignItems: "center",
   },
   tapAndPayOpen: {
-
     borderWidth: 1,
     borderColor: AppStyles.base_color_4,
     borderRadius: 50,
     marginHorizontal: "10%",
     height: 200,
-    top: 500,
+
 
   },
   lastTransactionHeader: {

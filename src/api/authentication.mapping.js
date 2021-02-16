@@ -601,9 +601,9 @@ class AuthenticationMapping {
 
         return ({
             isAllowed: body.isAllowed,
-            isOTPRequired: body.isAllowed,
-            validationFields: body?.validationFields?.map(element => element),
-        });
+            isOTPRequired: body.isOTPRequired,
+            validationFields: body?.validationFields?.map(element=>element)
+        })
 
     }
 

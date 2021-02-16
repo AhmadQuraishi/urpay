@@ -77,7 +77,7 @@ export const Login_Passcode = (props: Props) => {
                 setSubmitting(false);
                 return;
             }
-            if(!rulesInquiry.isAllowed){
+            if(!rulesInquiry.isAllowed===true){
                 dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), 'danger'));
                 setSubmitting(false);
                 return ;
@@ -88,7 +88,8 @@ export const Login_Passcode = (props: Props) => {
             dispatch(SetLoginProcessDataAction({
                 requiredFields :rulesInquiry.validationFields
             }))
-                if(rulesInquiry.isOTPRequired){
+                if(rulesInquiry.isOTPRequired===true){
+                    console.log('here is the isOTPRequired',rulesInquiry.isOTPRequired)
                     return onOTPForgetPassword()
                 }
                 setSubmitting(false);
@@ -96,7 +97,8 @@ export const Login_Passcode = (props: Props) => {
             }
 
             else{
-                if(rulesInquiry.isOTPRequired){
+   ;
+                if(rulesInquiry.isOTPRequired===true){
                     return onOTPForgetPassword()
                 }
                 console.log("uth",reduxState.LoginProcessStatues.poiNumber);

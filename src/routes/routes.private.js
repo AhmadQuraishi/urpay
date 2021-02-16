@@ -32,6 +32,9 @@ import {Profile_Limits} from '../container/profile.limits';
 import FAQList from '../container/helpCenter.FAQ';
 import {SplitBill} from '../container/splitBill';
 import {Profile_ManageDevices} from '../container/profile.manageDevices';
+import {Beneficiaries_SendMoney_Confirm} from '../container/sendMoney.beneficiaries.confirm';
+import {CreateBeneficiary_OTP} from '../container/sendMoney.beneficiaries.otp';
+import {CreateBeneficiary_Success} from '../container/sendMoney.beneficiaries.success';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -51,6 +54,9 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'Notification'} component={Notifications}/>
             <StackNavigation.Screen name={'SendMoney'} component={SendMoneyRoutes}/>
             <StackNavigation.Screen name={'SendMoney_AddBeneficiary'} component={Beneficiaries_SendMoney}/>
+            <StackNavigation.Screen name={'addBeneficiary_confirm'} component={Beneficiaries_SendMoney_Confirm}/>
+            <StackNavigation.Screen name={'addBeneficiary_confirm_otp'} component={CreateBeneficiary_OTP}/>
+            <StackNavigation.Screen name={'addBeneficiary_confirm_success'} component={CreateBeneficiary_Success}/>
             <StackNavigation.Screen name={'VerificationsList'} component={Registration_IDVerification}/>
             <StackNavigation.Screen name={'TransactionsList'} component={TransactionsListRoutes}/>
             <StackNavigation.Screen name={'TransactionsDetails'} component={TransactionDetails}/>
@@ -79,6 +85,7 @@ const SendMoneyRoutes = () => {
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'sendMoney'} component={SendMoney}/>
             <StackNavigation.Screen name={'addBeneficiary'} component={Beneficiaries_SendMoney}/>
+            <StackNavigation.Screen name={'addBeneficiary_confirm'} component={Beneficiaries_SendMoney_Confirm}/>
         </StackNavigation.Navigator>
     );
 };

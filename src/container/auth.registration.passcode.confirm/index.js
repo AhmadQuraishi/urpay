@@ -10,6 +10,7 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import SetUserDetails from '../../redux/redux.actions/setUserDetails';
 import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
 import {useTranslation} from 'react-i18next';
+import {PublicRoutes} from '../../routes/RoutesList';
 
 
 type Props = {};
@@ -131,12 +132,10 @@ export const Registration_ConfirmPasscode = (props: Props) => {
             setSubmitting(false);
             if (isVerified === true) {
                 dispatch(SetToast(t('authentication.messages.18'), 'success'));
-                const isBioSupported = await Util.Functions.IsDeviceSupportBio();
-                if (isBioSupported) {
-                    props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableBio'}]});
-                } else {
-                    props.navigation.reset({index: 0, routes: [{name: 'Auth_EnableNotification'}]});
-                }
+                props.navigation.reset({
+                    index: 0,
+                    routes: [{name: PublicRoutes.AUTHENTICATION.REGISTRATION_KYC}],
+                });
             } else {
                 props.navigation.navigate('Registration_SelectVerificationType');
             }

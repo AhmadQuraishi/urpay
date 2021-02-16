@@ -35,6 +35,22 @@ const style = StyleSheet.create({
         position: 'absolute',
         height: 150,
         width: '100%',},
+    containerCardDetail:{
+       // position:"relative",
+    },
+  marketPlaceContainer: {
+    backgroundColor: AppStyles.base_color_10,
+    paddingTop: AppStyles.page_padding + 10,
+    paddingBottom: AppStyles.page_padding,
+    paddingHorizontal: 0,
+    borderRadius: 0,
+    marginBottom: 10,
+
+  },
+  appleButton: {
+    flex: 1,
+    alignItems: "center",
+  },
 
 
 });

@@ -34,7 +34,7 @@ class WalletManage extends WalletMngMapping {
     }
 
     async getTerminalDisplay(req: GetTerminalDisplayReqType): Promise<any> {
-        const FUNCTION_URL = `v1/terminals/${req.terminalId}`;
+        const FUNCTION_URL = `v1/terminals/${req.terminalId}/display-profile`;
 
         const requestData = this.getTerminalDisplayReqMapping(req);
         const msgRqHdr: * = {};

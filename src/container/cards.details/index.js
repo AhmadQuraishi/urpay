@@ -9,7 +9,9 @@ import { Util } from "../../util";
 import type { ReducerTypes } from "../../redux/redux.reducers";
 import { useDispatch, useSelector } from "react-redux";
 import { AppStyles } from "../../App.style";
-import Toast from "../../redux/redux.reducers/toasts";
+import { AddCardButton } from "../../components/AddCardButton";
+import Card from "../../components/Card";
+import Icon from "../../components/Icons";
 
 type Props = {};
 
@@ -20,103 +22,81 @@ export const Cards_Details = (props: Props) => {
   const reduxState: ReducerTypes = useSelector(state => state);
 
 
+  const changePin = () => {
+
+  };
+  const lockCard = () => {
+
+  };
+  const cancelCard = () => {
+
+  };
+  const actions = [{
+    label: t("changePin"),
+    icon: "Share",
+    action: changePin,
+  }, {
+    label: t("lockCard"),
+    icon: "Share",
+    action: lockCard,
+  }, {
+    label: t("cancelCard"),
+    icon: "Share",
+    action: cancelCard,
+  }];
+
+
   React.useEffect(() => {
-    callAPIDetails(props.vPan)
+    callAPIDetails(props.vPan);
   }, []);
 
 
   const callAPIDetails = async (vPan) => {
     try {
-      console.log("BEFORE CALL __________________")
+
       const response = await API.API_Calls.Cards.getCardsDetails({
-
-          cardId:vPan,
-          customerCode: reduxState.UserDetails.consumerId });
-
-      console.log("response__________________")
+        cardId: vPan,
+        customerCode: reduxState.UserDetails.consumerId,
+      });
       if (response.withError === true) {
-        console.log("ERROR CALL 1 __________________")
-
+        console.log("ERROR WITH RESPONSE __________________");
         dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
       } else {
-        console.log("ERROR CALL 2 __________________")
-        const newData = Util.Functions.SortSectionListOnTitle( data, response.body);
-        setData(newData);
+        console.log("ERROR WHEN CALLING __________________");
+        setData(response.body);
       }
     } catch (e) {
-      if (e?.errorCode === "E430063") {
-        if (data === null) {
-          setData([]);
-        }
-      } else {
-        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
-      }
+      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
     }
   };
+  const goBack = () => {
 
-  const startAnimation = (lengthOfAnimation: number) => {
-    const transformArray = [];
-    const opacityArray = [];
-    const transformArray2 = [];
-    const opacityArray2 = [];
-    const xSize = 0;
-    let ySize = 100;
-    for (let x = 0; x < lengthOfAnimation; x++) {
-      transformArray.push(new Animated.ValueXY({ x: 0, y: 0 }));
-      opacityArray.push(new Animated.Value(0));
-    }
-    for (let x = 0; x < lengthOfAnimation; x++) {
-      transformArray2.push(
-        Animated.spring(transformArray[x], {
-          toValue: { x: xSize, y: ySize },
-          // duration: 1500,
-          useNativeDriver: true,
-        }));
-      opacityArray2.push(
-        Animated.spring(opacityArray[x], {
-          toValue: 1,
-          // duration: 1000,
-          useNativeDriver: true,
-        }));
-      ySize = ySize + 175;
-    }
-    setAnimationListTransform(transformArray);
-    setAnimationListOpacity(opacityArray);
-    Animated.parallel(transformArray2).start();
-    Animated.parallel(opacityArray2).start();
   };
-
-
-
-
-
-
-
   return (
-    <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
-      {props.status?<View style={style.columnOne}>
-        <View style={[style.itemContainer]}>
-          <Text size={3} weight={"regular"}
-                style={{ color: AppStyles.base_color_10, marginBottom: 3 }}>
-            {"item?.key1"}
-          </Text>
-          <Text size={4} weight={"bold"}
-                style={{ color: AppStyles.base_color_10 }}>
-            {"item?.value1 || '---'"}
-          </Text>
-        </View>
-      </View>:
-        <View>
-          {/*//indicator line that shows the activation journey*/}
-<Text>{"_______JJJJJJJ_______"}</Text>
-        </View>
 
+    <View style={style.mainContainer}>
 
+      <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
+      <View style={style.actionsContainer}>
+        {
+          actions.map((action, index) => (
+            <TouchableOpacity key={index} onPress={action.action}
+                              style={style.actionContainer}>
+              <Icon name={action.icon} width={20} height={20}
+                    fill={AppStyles.base_color_2} />
+              <Text weight={"regular"} size={5}
+                    style={{
+                      color: AppStyles.base_color_2,
+                      marginTop: 2,
+                    }}>{action.label}</Text>
+            </TouchableOpacity>))
+        }</View>
+      <Card style={style.marketPlaceContainer}>
+      </Card>
 
-
-
-      }
     </View>
+
+
   );
 };
 

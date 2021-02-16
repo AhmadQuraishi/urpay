@@ -10,6 +10,7 @@ import {SetToast} from "../../redux/redux.actions/setToast";
 import type {ReducerTypes} from "../../redux/redux.reducers";
 import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
 import { Util } from "../../util";
+import { LOGIN_STATUS } from "../../redux/redux.actions/setLoginStatus";
 
 
 type Props = {
@@ -38,9 +39,15 @@ export const ForgotPasscode_OTP = (props: Props) => {
                     otpToken: reduxState.LoginProcessStatues.otpToken,
                 });
                 if (response.withError === true) {
+                  console.log("there is an Erri");
+                  setSubmitting(false);
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                  reject()
                return;
-                } else {
+                }
+                else {
+
+
                 setSubmitting(false);
                 resolve();
                 //set OTP in reducer
@@ -52,17 +59,20 @@ export const ForgotPasscode_OTP = (props: Props) => {
                 props.navigation.navigate("ForgotPasscode_Passcode")
                     return;
 
-            } }catch (e) {
+            }
+            }catch (e) {
                 setSubmitting(false);
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-                props.navigation.navigate("Login")
                 reject();
             }
         })
     }, []);
 
     const goBack = React.useCallback(() => {
-        props.navigation.goBack();
+      if(reduxState.LoginStatus===LOGIN_STATUS.DEVICE_LOGGED_IN){
+       return props.navigation.navigate('LoginWithCamera')
+      }
+      return props.navigation.navigate('Registration');
     }, []);
 
     return (

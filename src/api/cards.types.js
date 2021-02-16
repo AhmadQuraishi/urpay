@@ -11,8 +11,12 @@ export interface CardsInterface {
 
   cardClaimManage(req: CardClaimManageReqType): Promise<{ body: CardClaimManageResType } & APIResponseType>,
 
-  cardClaimsInquiry(req: CardClaimsInquiryResType): Promise<{ body: CardClaimsInquiryResType } & APIResponseType>,
-
+  cardClaimsInquiry(req: CardClaimsInquiryReqType): Promise<{ body: CardClaimsInquiryResType } & APIResponseType>,
+  cardFailoverManage(req: CardFailoverManageReqType): Promise<{ body: CardFailoverManageResType } & APIResponseType>,
+  CardIssuanceReqType(req: CardIssuanceReqType): Promise<{ body: CardIssuanceResType } & APIResponseType>,
+  cardPendingAuthorizationsInquiry(req: CardPendingAuthorizationsInquiryReqType): Promise<{ body: CardPendingAuthorizationsInquiryResType } & APIResponseType>,
+  cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
+  cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): Promise<{ body: CardRiskPreferencesInquiryResType } & APIResponseType>,
 }
 
 export type GetCardsDetailsReqType = {
@@ -54,10 +58,10 @@ export type GetCardsDetailsResType = {
           vPan: string,
           seqno: number
         },
-                expiryDate: string,
-                effectiveDate: string,
+        expiryDate: string,
+        effectiveDate: string,
         cardStatus: string,
-                oldPlasticExpiryDate: string,
+        oldPlasticExpiryDate: string,
         oldPlasticCardStatus: string,
         embossingName: string,
         title: string,
@@ -67,11 +71,11 @@ export type GetCardsDetailsResType = {
         batchNumber: number,
         serviceCode: string,
         kinship: string,
-                dateOfBirth: string,
-                lastActivity:string,
-                lastStatusChangeDate:string,
-                activationDate: string,
-                dateLastIssued: string,
+        dateOfBirth: string,
+        lastActivity: string,
+        lastStatusChangeDate: string,
+        activationDate: string,
+        dateLastIssued: string,
         PVV: string,
         userData: string,
         userData1: string,
@@ -92,8 +96,8 @@ export type GetCardsDetailsResType = {
       cardPinDetailsList: {
         pinTries: number,
         pinType: number,
-                dateSet: string,
-                dateChanged: string
+        dateSet: string,
+        dateChanged: string
       }[],
       cardProduct: {
         institutionCode: string,
@@ -125,10 +129,10 @@ export type GetCardsListInquiryResType = {
           vPan: string,
           seqno: number
         },
-        expiryDate: "2021-02-04",
-        effectiveDate: "2021-02-04",
+        expiryDate: string,
+        effectiveDate: string,
         cardStatus: string,
-        oldPlasticExpiryDate: "2021-02-04",
+        oldPlasticExpiryDate: string,
         oldPlasticCardStatus: string,
         embossingName: string,
         title: string,
@@ -137,12 +141,12 @@ export type GetCardsListInquiryResType = {
         additional: true,
         batchNumber: number,
         serviceCode: string,
-        kinship: "string",
-        dateOfBirth: "2021-02-04",
-        lastActivity: "2021-02-04T12:10:26.072Z",
-        lastStatusChangeDate: "2021-02-04",
-        activationDate: "2021-02-04",
-        dateLastIssued: "2021-02-04",
+        kinship: string,
+        dateOfBirth: string,
+        lastActivity: string,
+        lastStatusChangeDate: string,
+        activationDate: string,
+        dateLastIssued: string,
         PVV: string,
         userData: string,
         userData1: string,
@@ -418,7 +422,7 @@ export type CardClaimsInquiryReqType = {
   claimStatus: string
 }
 export type CardClaimsInquiryResType =
-  {
+   {
     ClaimId: number,
     TlogId: number,
     ClaimStatus: number,
@@ -429,76 +433,77 @@ export type CardClaimsInquiryResType =
     },
     TransactionDetails: {
       TlogId: number,
-      stan: number,
-      retreivalReferenceNumber: string,
-      responseCardIdentifier: {
+      Stan: number,
+      RetreivalReferenceNumber: string,
+      ResponseCardIdentifier: {
         MaskedPan: string,
         VPan: string,
-        seqno: number
+        Seqno: number
       },
-      cardAcceptorLocation: string,
-      mcc: number,
-      acquirerCountry: string,
-      acquirerCountryDetails: {
-        isoCode: string,
-        alpha3: string,
-        alpha2: string,
-        defaultCurrency: {
-          currCode: string,
-          alphaCode: string
+      CardAcceptorLocation: string,
+      Mcc: number,
+      AcquirerCountry: string,
+      AcquirerCountryDetails: {
+        IsoCode: string,
+        Alpha3: string,
+        Alpha2: string,
+        DefaultCurrency: {
+          CurrCode: string,
+          AlphaCode: string
         },
-        description:
+        Description:
           {
-            language: string,
-            description: string
+            Language: string,
+            Description: string
           }[]
 
       },
-      transmissionDate: string,
-      transmissionTime: string,
-      dateLocal: string,
-      timeLocal: string,
-      transactionStatus: number,
-      transactionAmount: {
-        amount: number,
-        currency: {
-          currCode: string,
-          alphaCode: string
+      TransmissionDate: string,
+      TransmissionTime: string,
+      DateLocal: string,
+      TimeLocal: string,
+      TransactionStatus: number,
+      TransactionAmount: {
+        Amount: number,
+        Currency: {
+          CurrCode: string,
+          AlphaCode: string
         }
       },
-      billingAmount: {
-        amount: number,
-        currency: {
-          currCode: string,
-          alphaCode: string
+      BillingAmount: {
+        Amount: number,
+        Currency: {
+          CurrCode: string,
+          AlphaCode: string
         }
       },
-      actionCode: string,
-      responseCode: string,
-      systemDate: string,
-      messageClass: string,
-      transctionCode: number,
-      cardAcceptorId: string,
-      cardAcceptorName: string,
-      cardAcceptorCity: string,
-      approvalCode: string,
-      acquirerId: string,
-      originalTransmissionDate: string,
-      originalTransmissionTime: string,
-      originalMessageClass: string,
-      rejectionReason: number,
-      accountNumber: string,
-      commissionAmount: {
-        amount: number,
-        currency: {
-          currCode: string,
-          alphaCode: string
+      ActionCode: number,
+      ResponseCode: string,
+      SystemDate:string,
+      MessageClass: 1,
+      TransctionCode: number,
+      CardAcceptorId: string,
+      CardAcceptorName: string,
+      CardAcceptorCity: string,
+      ApprovalCode: string,
+      AcquirerId: string,
+      OriginalTransmissionDate: string,
+      OriginalTransmissionTime: string,
+      OriginalMessageClass: number,
+      RejectionReason: number,
+      AccountNumber: string,
+      CommissionAmount: {
+        Amount: number,
+        Currency: {
+          CurrCode: string,
+          AlphaCode: string
         }
       },
-      pending: true,
-      rejectionDebugText: string
+      Pending: boolean,
+      RejectionDebugText: string
     }
-  }[]
+
+}[]
 
 
 {
@@ -549,7 +554,7 @@ export type CardIssuanceReqType={
 
   }
 }
-export type CardIssuanceReqType= {
+export type CardIssuanceResType= {
     CardDetails: {
       responseCardIdentifier: {
         pan: string,
@@ -608,77 +613,78 @@ export type CardPendingAuthorizationsInquiryReqType={
   pageNumber?:string
 }
 export type CardPendingAuthorizationsInquiryResType={
-  pagingDetails: {
-    pageSize: number,
-    totalNumberOfResults: number,
-    currentNumberOfResults: number,
-   totalNumberOfPages: number,
-  currentPageNumber: number
-    
+  PagingDetails: {
+    PageSize: number,
+    TotalNumberOfResults: number,
+    CurrentNumberOfResults: number,
+    TotalNumberOfPages: number,
+    CurrentPageNumber: number
   },
-pendingAuthorizationList:
+  PendingAuthorizationList:
     {
-      pendingAuthorizationId: number,
-      institutionCode: string,
-      accountNumber: string,
-      responseCardIdentifier: {
-       pan: string,
-     maskedPan: string,
+      PendingAuthorizationId: number,
+      InstitutionCode: string,
+      AccountNumber: string,
+      ResponseCardIdentifier: {
+        Pan: string,
+        MaskedPan: string,
         VPan: string,
-      seqno: number
+        Seqno: number
       },
-      approvalCode: string,
-      approvalDate: string,
-      approvalTime: string,
-      approvalExpiryDate: string,
-     billingAmount: {
-      amount: number,
-      currency: {
-         currCode: string,
-         alphaCode: string
+      ApprovalCode: string,
+      ApprovalDate: string,
+      ApprovalTime: string,
+      ApprovalExpiryDate: string,
+      BillingAmount: {
+        Amount: number,
+        Currency: {
+          CurrCode: string,
+          AlphaCode: string
         }
       },
-   actionCode: number,
-    responseCode: string,
-    user: string,
-      acquirerIID: string,
-      merchantCode: string,
-    rrn: string,
-     transactionAmount: {
-       amount: string,
-        currency: {
-        currCode: string,
-       alphaCode: string
+      ActionCode: number,
+      ResponseCode: string,
+      User: string,
+      AcquirerIID: string,
+      MerchantCode: string,
+      Rrn: string,
+      TransactionAmount: {
+        Amount: number,
+        Currency: {
+          CurrCode: string,
+          AlphaCode: string
         }
       },
-      transactionCode: number,
-     mcc: number,
-     responseSource: string,
-      authorizationStatus: string,
-      authorizationStatusDate: string,
-      messageClass: string,
-     transactionLogId: number,
-     blockedAmount: {
-       amount: number,
-       currency: {
-         currCode: string,
-        alphaCode: string
+      TransactionCode: number,
+      Mcc: number,
+      ResponseSource: string,
+      AuthorizationStatus: string,
+      AuthorizationStatusDate: string,
+      MessageClass: 1,
+      TransactionLogId: number,
+      BlockedAmount: {
+        Amount: number,
+        Currency: {
+          CurrCode: string,
+          AlphaCode: string
         }
       },
-     subTransactionCode: string,
-    transactionReferenceNumber: string,
-    originalBlockedAmount: {
-       amount: string,
-       currency: {
-         currCode: string,
-        alphaCode: string
+      SubTransactionCode: string,
+      TransactionReferenceNumber: string,
+      OriginalBlockedAmount: {
+        Amount: number,
+        Currency: {
+          CurrCode: string,
+          AlphaCode: string
         }
       },
-      cardAcceptorLocation: string,
-      cardAcceptorId: string,
-     cardAcceptorName: string,
-      cardAcceptorCity: string
+      CardAcceptorLocation: string,
+      CardAcceptorId: string,
+      CardAcceptorName: string,
+      CardAcceptorCity: string
     }[]
+
+
 }
 
 
@@ -691,4 +697,37 @@ export type CardPinManageReqType={
 customerCode: string
 }
 export type CardPinManageResType={}
-export type  CardRiskPreferencesInquiry={}
+export type  CardRiskPreferencesInquiryReqType={
+  cardId:string
+}
+export type  CardRiskPreferencesInquiryResType={
+  RiskPreferences: {
+      RestrictionPeriod: {
+        DateTimeFrom: string,
+        DateTimeTo: string
+      },
+      CountryRestrictions: {
+        AllAllowed: boolean,
+        NoneAllowed: boolean,
+        AllowedList: [
+          string
+        ]
+      },
+      MccRestrictions: {
+        AllAllowed: boolean,
+        NoneAllowed: boolean,
+        AllowedList: [
+          string
+        ]
+      },
+      TransactionTypeRestrictions: {
+        AllAllowed: boolean,
+        NoneAllowed: boolean,
+        AllowedList: [
+          string
+        ]
+      }
+    }[]
+
+}
+

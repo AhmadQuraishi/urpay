@@ -42,30 +42,25 @@ export const TopupProcess = (props: Props) => {
     const slideAnimation = React.useRef(new Animated.Value(1)).current;
 
 
-    React.useEffect(() => {
-
-    }, []);
-
-
     const validateTxn = async (cardType: CreditCardDetailsType) => {
         try {
             const response = await API.API_Calls.Payments.validateCardTopUp({
-                amt: props.amt,
+                amt: parseFloat(props.amt),
                 cardNetwork: cardType,
-                currency: 'sar',
+                currency: Util.Constants.CURRENCY,
                 walletNum: reduxState.UserDetails.wallets[0].id,
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
             } else {
-                const fees = response.body.bankFeeAmount + response.body.feeAmount;
-                const vat = response.body.vatAmount + response.body.bankVATAmount;
-                const total = response.body.principleAmount + fees + vat;
+                const fees = parseFloat(response.body[0].feeAmt.value);
+                const vat = parseFloat(response.body[0].vatAmt.value);
+                const total = parseFloat(props.amt) + fees + vat;
+                Util.Functions.LayoutAnimation('easeInEaseOut');
                 setValidateData({fee: fees, vat: vat, total: total});
             }
-
         } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode)));
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
         }
     };
 
@@ -73,7 +68,7 @@ export const TopupProcess = (props: Props) => {
         modalRef.current.onClose();
     }, []);
 
-    const updateSelectedPage = React.useCallback((page) => {
+    const updateSelectedPage = (page) => {
         if (page === 3) {
             setSelectedHeightIndex(2);
         } else {
@@ -83,11 +78,12 @@ export const TopupProcess = (props: Props) => {
             toValue: page,
             useNativeDriver: true,
         }).start();
-    }, []);
+    };
 
 
     const addNewCard = React.useCallback((values: CreditCardDetailsType) => {
         setSelectedCard(values);
+        validateTxn(getTxnType(values.cardNumber));
         updateSelectedPage(1);
     }, []);
 
@@ -97,27 +93,29 @@ export const TopupProcess = (props: Props) => {
         }, 200);
     };
 
-    const closeMicroSite = React.useCallback((isForcedClose: boolean, withError: boolean, paymentId) => {
+    const closeMicroSite = (isForcedClose: boolean, withError: boolean, paymentId) => {
         if (isForcedClose) {
             dispatch(SetToast(t('topUp.messages.2'), 'warning'));
+            setMicroSiteURL(null);
+            setSubmitting(false);
+            return;
         }
         setMicroSiteURL(null);
         confirmPayment();
-    }, []);
+    };
 
 
     const getTxnType = (cardNumber: string) => {
         const type = Util.Functions.GetCreditCardType(cardNumber);
-        console.log('TYPE: ', type);
         switch (type) {
-            case Util.Constants.CREDIT_CARD_TYPES.MASTER:
-                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER;
-            case Util.Constants.CREDIT_CARD_TYPES.VISA:
-                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
             case Util.Constants.CREDIT_CARD_TYPES.MADA:
-                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA;
+                return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA);
+            case Util.Constants.CREDIT_CARD_TYPES.VISA:
+                return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA);
+            case Util.Constants.CREDIT_CARD_TYPES.MASTER:
+                return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER);
             default:
-                return false;
+                return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA);
         }
     };
 
@@ -137,28 +135,14 @@ export const TopupProcess = (props: Props) => {
             ]);
             const txnRequestType = Util.Functions.GetCreditCardType(cardDetails.cardNumber);
 
-            let requestType;
-            switch (txnRequestType) {
-                case Util.Constants.CREDIT_CARD_TYPES.MADA:
-                    requestType = Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA;
-                    break;
-                case Util.Constants.CREDIT_CARD_TYPES.VISA:
-                    requestType = Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
-                    break;
-                case Util.Constants.CREDIT_CARD_TYPES.MASTER:
-                    requestType = Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER;
-                    break;
-                default:
-                    requestType = Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
-                    break;
-            }
+            let requestType = getTxnType(cardDetails.cardNumber);
 
             var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
                 txnRequestType: requestType,
                 amt: parseFloat(props.amt),
                 cardHolderName: name,
                 cardNum: cardNum,
-                currency: 'SAR',
+                currency: Util.Constants.CURRENCIES_LIST.SAR,
                 cvv2: cvv,
                 displayNumber: cardDetails.cardNumber.substring(0, 4),
                 type: Util.Constants.TOPUP_TYPES.CREDIT,
@@ -175,7 +159,7 @@ export const TopupProcess = (props: Props) => {
             } else {
                 if (initiateResponse.body.require3DSecurity === false && initiateResponse.body.status === Util.Constants.PAYMENT_STATUSES.SUCCESS) {
                     stopLoader();
-                    props.onSuccess();
+                    props.onSuccess(validateData.total);
                 } else if (initiateResponse.body.require3DSecurity === false && initiateResponse.body.status !== Util.Constants.PAYMENT_STATUSES.SUCCESS) {
                     dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), 'danger'));
                 } else if (initiateResponse.body.require3DSecurity === true) {
@@ -203,6 +187,7 @@ export const TopupProcess = (props: Props) => {
      */
     const confirmPayment = async () => {
         const walletNumber = reduxState.UserDetails.wallets[0].id;
+        setSubmitting(true);
         //todo we have to check with BE what other statuses we have to handle and what related messages
         try {
             const confirmResponse = await API.API_Calls.Payments.confirmCardTopUp({
@@ -219,7 +204,7 @@ export const TopupProcess = (props: Props) => {
             } else {
                 //redirect to the success page
                 stopLoader();
-                props.onSuccess();
+                props.onSuccess(validateData.total);
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -231,7 +216,7 @@ export const TopupProcess = (props: Props) => {
     return (
         <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10}
                      isModal={false}
-                     heightSizes={[500, height]} selectedHeightIndex={selectedHeightIndex}>
+                     heightSizes={[600, height]} selectedHeightIndex={selectedHeightIndex}>
             {/*this will animate let and right. The SliderModal will handle the animation top and downs */}
             <Animated.View
                 style={{
@@ -253,7 +238,7 @@ export const TopupProcess = (props: Props) => {
                     <TopupProcess_ConfirmStep onClose={onClose} addNewCardAction={updateSelectedPage.bind(this, 3)}
                                               amt={props.amt} onConfirm={submitPayment.bind(this, selectedCard)}
                                               changeCard={updateSelectedPage.bind(this, 3)} fees={validateData}
-                                              isConfirmDisabled={selectedCard === null}
+                                              isConfirmDisabled={selectedCard === null || validateData === null}
                                               selectedCardDetails={selectedCard}/>
                 </View>
                 <View style={{width: width}}>
@@ -269,7 +254,8 @@ export const TopupProcess = (props: Props) => {
             }
             {
                 microSiteURL !== null &&
-                <MicroSite url={microSiteURL} titleText={`Top Up ${Util.Functions.MoneyFormat(props.amt)}`} close={closeMicroSite}/>
+                <MicroSite url={microSiteURL} titleText={`Top Up ${Util.Functions.MoneyFormat(validateData.total)}`}
+                           close={closeMicroSite}/>
             }
         </SliderModal>
     );

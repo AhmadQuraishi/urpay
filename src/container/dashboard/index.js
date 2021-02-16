@@ -57,39 +57,8 @@ export const Dashboard = (props: Props): any => {
 
     const handleScroll = ({nativeEvent}) => {
         const {layoutMeasurement, contentOffset, contentSize} = nativeEvent;
-        const scrollPosition = contentOffset.y;
-        const reachedToTheEnd = layoutMeasurement.height + contentOffset.y >=
-            contentSize.height - 0;
-
-        //check if we reached to the top or to the bottom
-        if (scrollPosition <= 0) {
-            if (disableTxnModalSlider.current === false) {
-                modalRef.current.open();
-            }
-            return;
-        } else if (reachedToTheEnd) {
-            if (disableTxnModalSlider.current === false) {
-                modalRef.current.close();
-            }
-            return;
-        }
-        //go up
-        if (scrollPosition > currentOffset.current) {
-            if (nativeEvent.contentOffset.y > currentOffset.current + 30) {
-                if (disableTxnModalSlider.current === false) {
-                    modalRef.current.close();
-                }
-                currentOffset.current = scrollPosition;
-            }
-        } else {
-            //go down
-            if (nativeEvent.contentOffset.y < currentOffset.current - 30) {
-                if (disableTxnModalSlider.current === false) {
-                    modalRef.current.open();
-                }
-                currentOffset.current = scrollPosition;
-            }
-        }
+        // const scrollPosition = contentOffset.y;
+        // const reachedToTheEnd = layoutMeasurement.height + contentOffset.y >= contentSize.height - 0;
     };
 
     return (

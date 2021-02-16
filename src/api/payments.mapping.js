@@ -71,11 +71,12 @@ class PaymentsMapping {
 
     validateCardTopUpReq(req: ValidateCardTopUpReqType): any {
         return ({
+            walletNumber: req.walletNum,
             amount: {
                 value: req.amt,
                 currency: req.currency,
             },
-            cardType: req.cardNetwork,
+            transactionRequestType: req.cardNetwork,
         });
     }
 
@@ -96,17 +97,13 @@ class PaymentsMapping {
         return (
             {
                 withError: false,
-                body: {
-                    txnId: body.transactionId,
-                    principleAmount: {
-                        amt: body.fees.principleAmount.value,
-                        currency: body.fees.principleAmount.currency,
-                    },
-                    feeAmount: {amt: body.fees.feeAmount.value, currency: body.fees.feeAmount.currency},
-                    vatAmount: {amt: body.fees.vatAmount.value, currency: body.fees.vatAmount.currency},
-                    bankFeeAmount: {amt: body.fees.bankFeeAmount.value, currency: body.fees.bankFeeAmount.currency},
-                    bankVATAmount: {amt: body.fees.bankVATAmount.value, currency: body.fees.bankVATAmount.currency},
-                },
+                body: body.fees.map(fees => ({
+                    category: fees.category,
+                    feeAmt: {value: fees.feeAmount.value, currency: fees.feeAmount.currency},
+                    percentage: fees.percentage,
+                    paymentType: fees.type,
+                    vatAmt: {value: fees.vatAmount.value, currency: fees.vatAmount.currency},
+                })),
             }
         );
     }

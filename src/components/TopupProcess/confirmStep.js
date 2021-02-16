@@ -12,6 +12,7 @@ import {useTranslation} from 'react-i18next';
 import type {CreditCardDetailsType} from '../../util/types';
 import {Util} from '../../util';
 import {Button_Icon} from '../Button.Icon';
+import {ActivityIndicator} from '../ActivityIndicator';
 
 type Props = {
     isConfirmDisabled: boolean,
@@ -112,48 +113,41 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                 </View>
             </View>
             <View style={[style.footerSection, style.padding]}>
-                <View style={[style.row]}>
+                <View style={{flexDirection: 'column'}}>
                     {
-                        props.fees ?
-                            <>
-                                <View style={style.row}>
-                                    <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
-                                        {t('transfer.transferAmt')}
-                                    </Text>
-                                    <Amount currencyStyle={style.rowSubHeaderColor}
-                                            amount={Util.Functions.MoneyFormat(props.amount)}
-                                            amountStyle={style.rowHeaderColor}
-                                            amountSize={4} currencySize={1}/>
-                                </View>
-                                <View style={style.row}>
-                                    <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
-                                        {t('transfer.fee')}
-                                    </Text>
-                                    <Amount currencyStyle={style.rowSubHeaderColor}
-                                            amount={Util.Functions.MoneyFormat(props.fees?.fee)}
-                                            amountStyle={style.rowHeaderColor}
-                                            amountSize={4} currencySize={1}/>
-                                </View>
-                                <View style={style.row}>
-                                    <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
-                                        {t('transfer.vat')}
-                                    </Text>
-                                    <Amount currencyStyle={style.rowSubHeaderColor}
-                                            amount={Util.Functions.MoneyFormat(props.fees?.vat)}
-                                            amountStyle={style.rowHeaderColor}
-                                            amountSize={4} currencySize={1}/>
-                                </View>
-                                <View style={style.row}>
-                                    <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
-                                        {t('transfer.transferAmt')}
-                                    </Text>
-                                    <Amount currencyStyle={style.rowSubHeaderColor}
-                                            amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.txnAmt)}
-                                            amountStyle={style.rowHeaderColor}
-                                            amountSize={4} currencySize={1}/>
-                                </View>
-                            </>
-                            : null
+                        props.selectedCardDetails === null ? null :
+                            props.fees === null ?
+                                <ActivityIndicator/>
+                                :
+                                <>
+                                    <View style={style.row}>
+                                        <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
+                                            {t('transfer.transferAmt')}
+                                        </Text>
+                                        <Amount currencyStyle={style.rowSubHeaderColor}
+                                                amount={Util.Functions.MoneyFormat(props.amt)}
+                                                amountStyle={style.rowHeaderColor}
+                                                amountSize={4} currencySize={1}/>
+                                    </View>
+                                    <View style={style.row}>
+                                        <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
+                                            {t('transfer.fee')}
+                                        </Text>
+                                        <Amount currencyStyle={style.rowSubHeaderColor}
+                                                amount={Util.Functions.MoneyFormat(props.fees?.fee)}
+                                                amountStyle={style.rowHeaderColor}
+                                                amountSize={4} currencySize={1}/>
+                                    </View>
+                                    <View style={style.row}>
+                                        <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
+                                            {t('transfer.vat')}
+                                        </Text>
+                                        <Amount currencyStyle={style.rowSubHeaderColor}
+                                                amount={Util.Functions.MoneyFormat(props.fees?.vat)}
+                                                amountStyle={style.rowHeaderColor}
+                                                amountSize={4} currencySize={1}/>
+                                    </View>
+                                </>
                     }
 
                     <View>
@@ -163,7 +157,8 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                         <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_5, marginBottom: 5}}>
                             {t('topUp.amount')}
                         </Text>
-                        <Amount amount={props.amt} currency={t('general.sar')} amountStyle={style.amount}
+                        <Amount amount={props.fees?.total ? props.fees.total : props.amt} currency={t('general.sar')}
+                                amountStyle={style.amount}
                                 currencyStyle={style.currency}/>
                     </View>
                 </View>

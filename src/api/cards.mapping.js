@@ -13,8 +13,11 @@ import type {
   CardPendingAuthorizationsInquiryResType,
   CardPinManageReqType, CardPinManageResType,
   CardRiskPreferencesInquiryReqType, CardRiskPreferencesInquiryResType,
+  CardFailoverManageReqType,CardFailoverManageResType,CardIssuanceResType,
+  CardIssuanceReqType
 
 } from "./cards.types";
+
 
 
 class CardsMapping {
@@ -886,7 +889,7 @@ class CardsMapping {
     })
   }
 
-  cardPinManageReqType(req: CardPinManageReqType): any {
+  cardPinManageReq(req: CardPinManageReqType): any {
     return ({
       Vpan: req.Vpan,
       expiryDate: req.expiryDate,
@@ -896,7 +899,7 @@ class CardsMapping {
     })
   }
 
-  cardPinManageResType(res: any): { body: CardPinManageResType } & APIResponseType {
+  cardPinManageRes(res: any): { body: CardPinManageResType } & APIResponseType {
     const body = res.body;
     const header = res.header;
 
@@ -914,6 +917,126 @@ class CardsMapping {
     })
 
   }
+  cardFailoverManageReq(req:CardFailoverManageReqType): any {
+    return ({
+      Vpan: req.Vpan,
+      customerCode: req.customerCode,
+      accountPriorityEntryList:req.accountPriorityEntryList.map(element=>(
+        {
+          accountIdentifier: {
+            accountNumber: element.accountIdentifier.accountNumber,
+            institutionCode: element.accountIdentifier.institutionCode
+          },
+          priority: element.priority
+        }))
 
-}
+    })
+
+  }
+
+  cardFailoverManageRes(res: any): { body: CardFailoverManageResType } & APIResponseType {
+    const body = res.body;
+    const header = res.header;
+
+    const validate = this.validate(header);
+
+    if (validate !== null) {
+      return ({
+        withError: true,
+        errorCode: validate,
+        body: null,
+      });
+    }
+    return({
+      body: {},
+    })
+
+  }
+  cardIssuanceReq(req:CardIssuanceReqType): any {
+    return ({
+      userId: req.userId,
+      walletNumber: req.walletNumber,
+      cardProduct: req.cardProduct,
+      cardType: req.cardType,
+      embossingName: req.embossingName,
+      applicationAddress: {
+        addressLine1: req.applicationAddress.addressLine1,
+        addressLine2: req.applicationAddress.addressLine2,
+        addressLine3: req.applicationAddress.addressLine3,
+        addressLine4: req.applicationAddress.addressLine4,
+        addressLine5: req.applicationAddress.addressLine5,
+        directions: req.applicationAddress.directions,
+        city: req.applicationAddress.city,
+        postalCode: req.applicationAddress.postalCode,
+        province: req.applicationAddress.province,
+        territory: req.applicationAddress.territory,
+        state: req.applicationAddress.state,
+        region: req.applicationAddress.region,
+        county: req.applicationAddress.county,
+        country: req.applicationAddress.country,
+        PoBox: req.applicationAddress.PoBox,
+        addressRole: req.applicationAddress.addressRole
+
+  }})}
+
+  cardIssuanceRes(res: any): { body: CardIssuanceResType } & APIResponseType {
+    const body = res.body;
+    const header = res.header;
+
+    const validate = this.validate(header);
+
+    if (validate !== null) {
+      return ({
+        withError: true,
+        errorCode: validate,
+        body: null,
+      });
+    }
+    return({
+      body: {
+        CardDetails: {
+          ResponseCardIdentifier: {
+            Pan: body.CardDetails.ResponseCardIdentifier.Pan,
+            MaskedPan: body.CardDetails.ResponseCardIdentifier.MaskedPan,
+            VPan: body.CardDetails.ResponseCardIdentifier.VPan,
+            Seqno: body.CardDetails.ResponseCardIdentifier.Seqno
+          },
+          ExpiryDate: body.CardDetails.ExpiryDate,
+          EffectiveDate: body.CardDetails.EffectiveDate,
+          CardStatus: body.CardDetails.CardStatus,
+          OldPlasticExpiryDate: body.CardDetails.OldPlasticExpiryDate,
+          OldPlasticCardStatus: body.CardDetails.OldPlasticCardStatus,
+          EmbossingName: body.CardDetails.EmbossingName,
+          Title: body.CardDetails.Title,
+          FirstName: body.CardDetails.FirstName,
+          LastName: body.CardDetails.LastName,
+          Additional: body.CardDetails.Additional,
+          BatchNumber: body.CardDetails.BatchNumber,
+          ServiceCode: body.CardDetails.ServiceCode,
+          Kinship: body.CardDetails.Kinship,
+          DateOfBirth: body.CardDetails.DateOfBirth,
+          LastActivity: body.CardDetails.LastActivity,
+          LastStatusChangeDate: body.CardDetails.LastStatusChangeDate,
+          ActivationDate: body.CardDetails.ActivationDate,
+          DateLastIssued: body.CardDetails.DateLastIssued,
+          PVV: body.CardDetails.PVV,
+          UserData: body.CardDetails.UserData,
+          UserData1: body.CardDetails.UserData1,
+          UserData2: body.CardDetails.UserData2,
+          UserData3: body.CardDetails.UserData3,
+          UserData4: body.CardDetails.UserData4,
+          UserData5: body.CardDetails.UserData5,
+          Memo: body.CardDetails.Memo,
+          CardAuthorizationParameters: body.CardDetails.CardAuthorizationParameters.map(element=>({
+            Position: element.Position,
+            Value: element.Value
+          })),
+          L1numberNTitle: body.CardDetails.L1numberNTitle,
+          L1numberNFirstName: body.CardDetails.L1numberNFirstName,
+          L1numberNLastName: body.CardDetails.L1numberNLastName
+        }
+
+      },
+    })
+}}
 export default CardsMapping;

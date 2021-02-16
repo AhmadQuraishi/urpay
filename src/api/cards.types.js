@@ -6,16 +6,22 @@ export interface CardsInterface {
 
   getCardsListInquiry(req: GetCardsListInquiryReqType): Promise<{ body: GetCardsListInquiryResType } & APIResponseType>,
 
+  cardManage(req: CardManageReqType): Promise<{ body: CardManageResType } & APIResponseType>,
   //getCardFee(req: GetCardFeeReqType): Promise<{ body: GetCardFeeResType } & APIResponseType>,
   cardCancel(req: CardCancelReqType): Promise<{ body: CardCancelResType } & APIResponseType>,
 
   cardClaimManage(req: CardClaimManageReqType): Promise<{ body: CardClaimManageResType } & APIResponseType>,
 
   cardClaimsInquiry(req: CardClaimsInquiryReqType): Promise<{ body: CardClaimsInquiryResType } & APIResponseType>,
+
   cardFailoverManage(req: CardFailoverManageReqType): Promise<{ body: CardFailoverManageResType } & APIResponseType>,
-  CardIssuanceReqType(req: CardIssuanceReqType): Promise<{ body: CardIssuanceResType } & APIResponseType>,
+
+  cardIssuance(req: CardIssuanceReqType): Promise<{ body: CardIssuanceResType } & APIResponseType>,
+
   cardPendingAuthorizationsInquiry(req: CardPendingAuthorizationsInquiryReqType): Promise<{ body: CardPendingAuthorizationsInquiryResType } & APIResponseType>,
+
   cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
+
   cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): Promise<{ body: CardRiskPreferencesInquiryResType } & APIResponseType>,
 }
 
@@ -422,7 +428,7 @@ export type CardClaimsInquiryReqType = {
   claimStatus: string
 }
 export type CardClaimsInquiryResType =
-   {
+  {
     ClaimId: number,
     TlogId: number,
     ClaimStatus: number,
@@ -479,7 +485,7 @@ export type CardClaimsInquiryResType =
       },
       ActionCode: number,
       ResponseCode: string,
-      SystemDate:string,
+      SystemDate: string,
       MessageClass: 1,
       TransctionCode: number,
       CardAcceptorId: string,
@@ -503,31 +509,29 @@ export type CardClaimsInquiryResType =
       RejectionDebugText: string
     }
 
-}[]
+  }[]
 
 
 {
 
-export type CardFailoverManageReqType =
-  {
-    Vpan: string,
-    customerCode: string,
-    accountPriorityEntryList:
+  export type CardFailoverManageReqType =
     {
-      accountIdentifier: {
-        accountNumber: string,
-        institutionCode: string
-      },
-      priority: number
-    }[]
+      Vpan: string,
+      customerCode: string,
+      accountPriorityEntryList:
+        {
+          accountIdentifier: {
+            accountNumber: string,
+            institutionCode: string
+          },
+          priority: number
+        }[]
 
-  }
+    }
 }
-export type CardFailoverManageResType = {
+export type CardFailoverManageResType = {}
 
-}
-
-export type CardIssuanceReqType={
+export type CardIssuanceReqType = {
 
   userId: string,
   walletNumber: string,
@@ -554,65 +558,67 @@ export type CardIssuanceReqType={
 
   }
 }
-export type CardIssuanceResType= {
-    CardDetails: {
-      responseCardIdentifier: {
-        pan: string,
-          maskedPan: string,
-          VPan: string,
-          Seqno: number
-      },
-      expiryDate: string,
-        effectiveDate: string,
-        cardStatus: string,
-        oldPlasticExpiryDate: string,
-        oldPlasticCardStatus: string,
-        embossingName:string,
-        title: string,
-        firstName:string,
-        lastName: string,
-        additional: boolean,
-        batchNumber:number,
-        serviceCode: string,
-        kinship: string,
-        dateOfBirth:string,
-        lastActivity: string,
-        lastStatusChangeDate:string,
-        activationDate: string,
-        dateLastIssued: string,
-        PVV: string,
-        userData: string,
-        userData1: string,
-        userData2: string,
-        userData3: string,
-        userData4:string,
-        userData5: string,
-        memo: string,
-        cardAuthorizationParameters:
-        {
-          position: number,
-          value: string
-        }[],
-        l10NTitle: string,
-        l10NFirstName :string,
-        l10NLastName: string
-    }
+export type CardIssuanceResType = {
+  CardDetails: {
+    ResponseCardIdentifier: {
+      Pan: string,
+      MaskedPan: string,
+      VPan: string,
+      Seqno: number
+    },
+    ExpiryDate: string,
+    EffectiveDate: string,
+    CardStatus: string,
+    OldPlasticExpiryDate: string,
+    OldPlasticCardStatus: string,
+    EmbossingName: string,
+    Title: string,
+    FirstName: string,
+    LastName: string,
+    Additional: boolean,
+    BatchNumber: number,
+    ServiceCode: string,
+    Kinship: string,
+    DateOfBirth: string,
+    LastActivity: string,
+    LastStatusChangeDate: string,
+    ActivationDate: string,
+    DateLastIssued: string,
+    PVV: string,
+    UserData: string,
+    UserData1: string,
+    UserData2: string,
+    UserData3: string,
+    UserData4: string,
+    UserData5: string,
+    Memo: string,
+    CardAuthorizationParameters: [
+      {
+        Position: number,
+        Value: string
+      }
+    ],
+    L1numberNTitle: string,
+    L1numberNFirstName: string,
+    L1numberNLastName: string
   }
-
-export type CardPendingAuthorizationsInquiryReqType={
-  cardId:string,
-  customerCode?: string,
-  authorizationSearchLevel?:number,
-  dateStart?:string,
-  dateStart?:string,
-  minimumTransactionAmount?:string,
-  maximumTransactionAmount?:string,
-  transactionCurrency?:string,
-  approvalCode?:string,
-  pageSize?:string,
-  pageNumber?:string
 }
-export type CardPendingAuthorizationsInquiryResType={
+
+
+export type CardPendingAuthorizationsInquiryReqType = {
+  cardId: string,
+  customerCode?: string,
+  authorizationSearchLevel?: number,
+  dateStart?: string,
+  dateStart?: string,
+  minimumTransactionAmount?: string,
+  maximumTransactionAmount?: string,
+  transactionCurrency?: string,
+  approvalCode?: string,
+  pageSize?: string,
+  pageNumber?: string
+}
+export type CardPendingAuthorizationsInquiryResType = {
   PagingDetails: {
     PageSize: number,
     TotalNumberOfResults: number,
@@ -688,46 +694,45 @@ export type CardPendingAuthorizationsInquiryResType={
 }
 
 
-
-export type CardPinManageReqType={
+export type CardPinManageReqType = {
   Vpan: string,
   expiryDate: string,
- oldPin: string,
- newPin: string,
-customerCode: string
+  oldPin: string,
+  newPin: string,
+  customerCode: string
 }
-export type CardPinManageResType={}
-export type  CardRiskPreferencesInquiryReqType={
-  cardId:string
+export type CardPinManageResType = {}
+export type  CardRiskPreferencesInquiryReqType = {
+  cardId: string
 }
-export type  CardRiskPreferencesInquiryResType={
+export type  CardRiskPreferencesInquiryResType = {
   RiskPreferences: {
-      RestrictionPeriod: {
-        DateTimeFrom: string,
-        DateTimeTo: string
-      },
-      CountryRestrictions: {
-        AllAllowed: boolean,
-        NoneAllowed: boolean,
-        AllowedList: [
-          string
-        ]
-      },
-      MccRestrictions: {
-        AllAllowed: boolean,
-        NoneAllowed: boolean,
-        AllowedList: [
-          string
-        ]
-      },
-      TransactionTypeRestrictions: {
-        AllAllowed: boolean,
-        NoneAllowed: boolean,
-        AllowedList: [
-          string
-        ]
-      }
-    }[]
+    RestrictionPeriod: {
+      DateTimeFrom: string,
+      DateTimeTo: string
+    },
+    CountryRestrictions: {
+      AllAllowed: boolean,
+      NoneAllowed: boolean,
+      AllowedList: [
+        string
+      ]
+    },
+    MccRestrictions: {
+      AllAllowed: boolean,
+      NoneAllowed: boolean,
+      AllowedList: [
+        string
+      ]
+    },
+    TransactionTypeRestrictions: {
+      AllAllowed: boolean,
+      NoneAllowed: boolean,
+      AllowedList: [
+        string
+      ]
+    }
+  }[]
 
 }
 

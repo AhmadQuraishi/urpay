@@ -98,7 +98,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     const initialCheck = async () => {
         if (props.amount !== null) {
             //amount sent from the parent - ex: Dynamic QR code
-            console.log('SET ENTER: ', props.amount);
             setEnteredAmount(props.amount);
             if (props.transferType === 'toMerchant') {
                 await getMerchantDisplayView();
@@ -119,7 +118,9 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             } else if (props.transferType === 'toBeneficiary') {
                 setSendToDetails({
                     value1: props.sendTo.fullName,
-                    value2: props.sendTo.iban,
+                    value2: 'Bank Account',
+                    value3: props.sendTo.bankName,
+                    value4: props.sendTo.iban,
                 });
             } else {
                 await getConsumerDisplayView();
@@ -598,7 +599,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 showEnterAmount === true &&
                 <TransferProcess_EnterAmt headerTitle={t(appHeaderRender())} onMoneyEntered={onMoneyEntered}
                                           close={props.close} txnType={props.transferType}
-                                          showIncludeFeesSwitch={props.transferType === 'toBeneficiary'}/>
+                                          showIncludeFeesSwitch={false}/>
             }
             {
                 enteredAmount !== null &&

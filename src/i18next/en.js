@@ -101,6 +101,7 @@ export const en = {
             19: 'For a richer and more secure experience we have enabled notifications on this device',
             20: 'For a richer and more secure experience please enable the notifications on this device',
             21: 'Card number must be at least 13 digits',
+            22: 'Device has been removed',
         },
     },
     dashboard: {
@@ -282,6 +283,7 @@ export const en = {
         loggedInDevices: 'Logged In Devices',
         messages: {
             1: 'Not able to get devices list',
+            2: 'Device has been removed successfully',
         },
     },
     authentication: {
@@ -414,6 +416,8 @@ export const en = {
         splitBillBetween: 'Split Bill Between',
         splitEven: 'Split Even',
         byAmt: 'By Amount',
+        you: 'You',
+        contribution: 'My contribution',
         messages: {
             1: 'Entered amount is grater than transaction amount !',
         },

@@ -60,6 +60,7 @@ export const Notifications = (props: Props) => {
                 };
                 const newData = Util.Functions.SortSectionListOnTitle(data, response.body.retainedMessagesList);
                 setData(newData);
+                readAll();
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -90,6 +91,18 @@ export const Notifications = (props: Props) => {
         });
     }, []);
 
+    const readAll = async () => {
+        try {
+            const response = await API.API_Calls.Notifications.notificationManage({
+                functionId: API.CONSTANTS.NOTIFICATIONS_CLEAR_FUNCTIONS.CLEAR_ALL_USER_NOTIFICATIONS,
+                messageReadFlag: true,
+                mode: API.CONSTANTS.NOTIFICATION_MANAGE_MODE.ALL,
+            });
+        } catch (e) {
+            Util.Functions.Logging(e);
+        }
+    };
+
     const clearAllConfirmation = React.useCallback(() => {
         Util.Functions.Alert(t('notifications.clearAll'), t('notifications.messages.1'), '33', t('notifications.yes'), t('notifications.no'), async (id, isSuccess) => {
             if (isSuccess) {
@@ -104,6 +117,7 @@ export const Notifications = (props: Props) => {
             const response = await API.API_Calls.Notifications.notificationManage({
                 functionId: API.CONSTANTS.NOTIFICATIONS_CLEAR_FUNCTIONS.CLEAR_ALL_USER_NOTIFICATIONS,
                 messageDeletedFlag: true,
+                mode: API.CONSTANTS.NOTIFICATION_MANAGE_MODE.ALL,
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -124,12 +138,14 @@ export const Notifications = (props: Props) => {
                 functionId: API.CONSTANTS.NOTIFICATIONS_CLEAR_FUNCTIONS.CLEAR_SPECIFIC_NOTIFICATION,
                 messageId: notificationId,
                 messageDeletedFlag: true,
+                mode: API.CONSTANTS.NOTIFICATION_MANAGE_MODE.SINGLE,
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
                 dispatch(SetToast(t('notifications.messages.3'), 'success'));
             }
+            callAPI(0);
             setIsLoaderShowing(false);
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));

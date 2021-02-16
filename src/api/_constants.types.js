@@ -65,6 +65,11 @@ export interface APIConstantsInterface {
         PARTY_ID: string,
         WALLET_NUM: string,
         TERM_ID: string,
+    };
+
+    NOTIFICATION_MANAGE_MODE: {
+        ALL: string,
+        SINGLE: string,
     }
 
 }

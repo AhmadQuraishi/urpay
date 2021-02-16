@@ -164,7 +164,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
                     this.setState({beneficiariesList: []});
                     return;
                 }
-
+                Util.Functions.LayoutAnimation('easeInEaseOut');
                 this.setState({beneficiariesList: response.body.beneficiariesList});
                 resolve();
             } catch (e) {
@@ -278,14 +278,15 @@ class Pages_ContactsList extends React.Component<Props, State> {
         if (item.iban) {
             return (
                 <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                    <SendMoney_Item name={item.fullName} secondRow={item.bankName} type={'beneficiaries'}
-                                    isUrPay={false}/>
+                    <SendMoney_Item id={item.id} name={item.fullName} secondRow={item.bankName} type={'beneficiaries'}
+                                    isUrPay={false} refreshBeneficiaries={this.getBeneficiariesList}/>
                 </TouchableOpacity>
             );
         } else {
             return (
                 <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                    <SendMoney_Item name={item.fullName} secondRow={item.mobile} type={'mobile'} img={item.img}
+                    <SendMoney_Item id={item.mobile} name={item.fullName} secondRow={item.mobile} type={'mobile'}
+                                    img={item.img}
                                     isUrPay={item.isURPay}/>
                 </TouchableOpacity>
             );
@@ -377,6 +378,8 @@ class Pages_ContactsList extends React.Component<Props, State> {
                 </View>
                 <ContactsList_SyncingContacts
                     isShowing={this.props.ContactsList === null || this.state.beneficiariesList === null}/>
+
+
             </View>
         );
     }

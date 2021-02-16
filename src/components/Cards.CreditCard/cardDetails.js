@@ -12,12 +12,12 @@ export const CardDetails = (props) => {
     <View style={style.rowContainer}>
       <View style={style.columnOne}>
         <Text style={style.title}>CashBack Earned</Text>
-        <Text style={style.title2}>{props.cardDetails.earned}</Text>
+        <Text style={style.title2}>{props.cardDetailsProp.earned}</Text>
       </View>
       <View style={style.columnLine}></View>
       <View style={style.columnTwo}>
         <Text style={style.title}>Renews On</Text>
-        <Text style={style.title2}>{props.cardDetails.renewedOn}</Text>
+        <Text style={style.title2}>{props.cardDetailsProp.renewedOn}</Text>
       </View>
     </View>
   );

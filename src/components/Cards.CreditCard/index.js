@@ -71,14 +71,14 @@ export const Cards_CreditCard = (props: Props) => {
           </View>
         </LinearGradient>
       </View>
-      {props.showDetails ? (<TouchableOpacity><View>
-          <View style={style.centerTab}><Card style={style.cardTab}>
-            <Text style={style.tabText}>{t("general.cardInformation")}</Text>
-          </Card></View>
-
-          {props.cardDetails ? <CardDetails cardDetails={props.cardDetails} /> : null}
-        </View></TouchableOpacity>
-      ) : null}
+      {
+        props.cardDetails ? (<TouchableOpacity><View>
+            <View style={style.centerTab}><Card style={style.cardTab}>
+              <Text style={style.tabText}>{t("general.cardInformation")}</Text>
+            </Card></View>
+            <CardDetails cardDetailsProp={props.cardDetailsProp} />
+          </View></TouchableOpacity>
+        ) : null}
 
     </View>
   );

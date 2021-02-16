@@ -13,6 +13,7 @@ import { AddCardButton } from "../../components/AddCardButton";
 import Card from "../../components/Card";
 import Icon from "../../components/Icons";
 import { CardDetailsContext } from "../cards";
+import { SliderModal_Expandable } from "../../components/SliderModal.Expandable";
 
 type Props = {};
 
@@ -107,35 +108,38 @@ export const Cards_Details = (props: Props) => {
             </TouchableOpacity>))
         }</View>
 
+      <ScrollView>
+        <Card style={style.functionPlaceContainer}>
+          {actionsList.map(elm => (
+            <View style={style.functionListContainer}>
+              <Text weight={"regular"} size={5}
+                    style={{
+                      color: AppStyles.base_color_4,
+                      marginTop: 2,
+                      marginHorizontal: 30,
 
-      <Card style={style.functionPlaceContainer}>
-        {actionsList.map(elm => (
-          <View>
-            <Text weight={"regular"} size={5}
-                  style={{
-                    color: AppStyles.base_color_4,
-                    marginTop: 2,
-                    marginHorizontal: 15,
-
-                  }}>{elm.label}</Text>
-            {elm.elements.map(elements => (
-              <TouchableOpacity onPress={changePin.action} style={style.cardFunctionList}>
-                <View><Text weight={"900"} size={3}
+                    }}>{elm.label}</Text>
+              {elm.elements.map(elements => (
+                <View style={style.functionsLine}>
+                  <TouchableOpacity onPress={changePin.action} style={style.cardFunctionList}>
+                    <View><Text weight={"900"} size={5}
+                                style={{
+                                  color: AppStyles.base_color_3,
+                                  marginTop: 2,
+                                }}>{elements.title}</Text>
+                      <Text weight={"900"} size={3}
                             style={{
-                              color: AppStyles.base_color_3,
-                              marginTop: 2,
-                            }}>{elements.title}</Text>
-                  <Text weight={"900"} size={3}
-                        style={{
-                          color: AppStyles.base_color_1,
-                          marginTop: 4,
-                        }}>{elements.summary}</Text></View>
+                              color: AppStyles.base_color_1,
+                              marginTop: 4,
+                            }}>{elements.summary}</Text></View>
 
-                <Icon name={"RightArrow"} width={10} height={10}
-                      fill={AppStyles.base_color_2} />
+                    <Icon name={"RightArrow"} width={10} height={10}
+                          fill={AppStyles.base_color_2} />
 
-              </TouchableOpacity>
-            ))}
+                  </TouchableOpacity>
+                  <View style={style.functionItemBorder} />
+                </View>
+              ))}
 
             {/*<TouchableOpacity  onPress={changePin.action}*/}
             {/*style={style.actionContainer}>*/}
@@ -151,18 +155,17 @@ export const Cards_Details = (props: Props) => {
             {/*  <Text weight={'regular'} size={5}*/}
             {/*        style={{*/}
             {/*          color: AppStyles.base_color_1,*/}
-            {/*          marginTop: 2,*/}
-            {/*        }}>{elm.summary}</Text>*/}
-            {/*  <View style={style.hrLine}>*/}
+              {/*          marginTop: 2,*/}
+              {/*        }}>{elm.summary}</Text>*/}
+              {/*  <View style={style.hrLine}>*/}
 
-            {/*  </View>*/}
-            {/*</TouchableOpacity>*/}
-          </View>
+              {/*  </View>*/}
+              {/*</TouchableOpacity>*/}
+            </View>
 
-        ))}
-
-      </Card>
-
+          ))}
+        </Card>
+      </ScrollView>
     </View>
 
 

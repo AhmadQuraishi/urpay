@@ -5,9 +5,11 @@ const style = StyleSheet.create({
 
   mainContainer: {
     flex: 1,
-    backgroundColor: "transparent",
+    // backgroundColor: "transparent",
     alignItems: "center",
-
+    // backgroundColor:"blue",
+    //  paddingTop: 0,
+    //marginTop:0
   },
   addApple: {
     height: 60,
@@ -16,7 +18,6 @@ const style = StyleSheet.create({
     backgroundColor: "black",
     justifyContent: "center",
     alignItems: "center",
-
   },
   appleText: {
     color: "white",
@@ -46,6 +47,8 @@ const style = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     //width:"100%",
+    backgroundColor: "transparent",
+
   },
   hrLine: {
     height: 10,
@@ -57,24 +60,49 @@ const style = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     marginHorizontal: 15,
+    width: "100%",
+    // backgroundColor:'transparent',
+  },
+  // functionPlaceContainer: {
+  //   //flex:1,
+  //   //flexDirection: "row",
+  //   justifyContent: "space-between",
+  //   backgroundColor: AppStyles.base_color_10,
+  //   paddingTop: AppStyles.page_padding + 10,
+  //   paddingBottom: AppStyles.page_padding,
+  //   //borderTopLeftRadius:0 ,
+  //   borderRadius: 0,
+  //   // paddingHorizontal: 0,
+  //   // borderRadius: 0,
+  //   marginBottom: 0,
+  //   // top: 400,
+  //   //alignItems: "flex-start",
+  // },
+  // functionsLine:{
+  //   marginHorizontal:0,
+  //   borderBottomWidth:1,
+  //   borderBottomColor: AppStyles.base_color_9,
+  // },
+  functionListContainer: {
+    //margin: 10,
+
   },
   functionPlaceContainer: {
-    //flex:1,
-    //flexDirection: "row",
-    justifyContent: "space-between",
     backgroundColor: AppStyles.base_color_10,
     paddingTop: AppStyles.page_padding + 10,
     paddingBottom: AppStyles.page_padding,
-    //borderTopLeftRadius:0 ,
+    paddingHorizontal: 0,
     borderRadius: 0,
-    // paddingHorizontal: 0,
-    // borderRadius: 0,
-    marginBottom: 0,
-    // top: 400,
-    //alignItems: "flex-start",
+    marginBottom: 10,
 
 
   },
+
+  functionItemBorder: {
+    width: 1,
+    backgroundColor: AppStyles.base_color_8,
+  },
+
 
 });
 

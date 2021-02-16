@@ -18,6 +18,11 @@ import { ActivityIndicator } from "../../components/ActivityIndicator";
 import { AppStyles } from "../../App.style";
 import { Cards_BalanceCards } from "../../components/Cards.BalanceCards";
 import { SliderModal_Expandable } from "../../components/SliderModal.Expandable";
+import { bindActionCreators } from "redux";
+import { SetLoginStatus } from "../../redux/redux.actions/setLoginStatus";
+import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
+import { TapAndPay } from "./tapAndPay";
+import { LastTransactionList } from "./lastTransactionList";
 
 type Props = {};
 
@@ -33,9 +38,13 @@ export const Cards = (props: Props) => {
   const reduxState: ReducerTypes = useSelector(state => state);
   const scrollRef = React.useRef();
   const [heightHead, setHeightHead] = React.useState(100);
-  const [showDetails, setShowDetails] = React.useState(false);
+  //const [showDetails, setShowDetails] = React.useState(false);
   const [vPan, setvPan] = React.useState(null);
   const [cardDetails, setCardDetails] = React.useState(null);
+  const [cardDetailsProp, setCardDetailsProp] = React.useState(null);
+  const modalRef = React.useRef();
+  const modalRef2 = React.useRef();
+  const disableTxnModalSlider = React.useRef(false);
 
   React.useEffect(() => {
     callAPI(0);
@@ -77,6 +86,11 @@ export const Cards = (props: Props) => {
       } else {
         console.log("ERROR WHEN CALLING __________________");
         setCardDetails(response.body);
+        console.log(response.body);
+        console.log("__________________");
+        console.log(response.body.accountDetailsList[0].accountDetails[0]);
+        // setCardDetailsProp({earned:response.body.accountDetailsList.accountDetails.availableBalanceToSpend,
+        //    renewedOn:response.body.cardDetailsList.cardDetails.expiryDate})
       }
     } catch (e) {
       console.log("ERROR WHEN catch __________________");
@@ -123,11 +137,18 @@ export const Cards = (props: Props) => {
   const goBack = () => {
     props.navigation.reset({ index: 0, routes: [{ name: "Dashboard" }] });
   };
+  const transactionsListStatus = (isEmpty: booelan) => {
+    if (isEmpty === false) {
+      disableTxnModalSlider.current = true;
+    }
+  };
+  const moveCard = async (index, vPanCard) => {
 
-  const moveCard = (index, vPanCard) => {
-    getCardDetails(vPanCard);
+    // bindActionCreators({ SetIsTabsShowing}, dispatch);
+    //dispatch(SetIsTabsShowing(false))
+    await getCardDetails(vPanCard);
     setHeightHead(300);
-    setShowDetails(true);
+    //setShowDetails(true);
     const transformArray = [];
     const opacityArray = [];
     console.log(index);
@@ -154,15 +175,15 @@ export const Cards = (props: Props) => {
     });
     setDisabled(true);
 
+
   };
 
 
   return (
-
-    <CardDetailsContext.Provider value={{ cardDetails: cardDetails }}>
-      <View style={{ flex: 1, backgroundColor: AppStyles.body_bg_color_4 }}>
-        <PageContainer withPadding={false}>
-
+    <>
+      <CardDetailsContext.Provider value={{ cardDetails: cardDetails }}>
+        <View style={{ flex: 1, backgroundColor: "tranperant" }}>
+          {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
           <Card_Header leftIcon={{ icon: "Back", action: goBack, label: t("general.urPayCards") }}
                        rightIcon={{ action: goBack, label: t("general.benefits") }} height={heightHead} />
 
@@ -176,10 +197,6 @@ export const Cards = (props: Props) => {
                   {
                     animationListTransform.map((card, index) => {
                       const cardInfo = data[index];
-                      console.log("__________________)))))))))____________________");
-                      console.log(cardInfo.cardDetails.responseCardIdentifier.vPan);
-                      console.log("___________________((((((___________________");
-
                       const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
                       return (
                         <TouchableOpacity onPress={() => moveCard(index, vPanCard)} disabled={disabled}>
@@ -187,19 +204,23 @@ export const Cards = (props: Props) => {
                             opacity: animationListOpacity[index],
                             transform: card.getTranslateTransform(),
                           }} key={index}>
-                            <View>
-                              {/*{showDetails ?   <View style={{zIndex:6,}}>*/}
-                              {/*  <Cards_BalanceCards amt={cardInfo.cardDetails.availableBalanceToSpend}*/}
-                              {/*                      label={t('dashboard.currentBalance')}*/}
-                              {/*                      action={addMoney} actionText={t('dashboard.addAmount')}/>*/}
-                              {/*</View>: null}*/}
-                              <Cards_CreditCard type={"VISA"} cardNum={cardInfo.cardDetails.responseCardIdentifier.pan}
-                                                userName={cardInfo.cardDetails.fullName}
-                                                style={style.cards} key={index}
-                                                cardDetails={{ earned: 99, renewedOn: "99/2020" }}
-                                                showDetails={showDetails} />
 
-                            </View>
+                            {/*{showDetails ?   <View style={{zIndex:6,}}>*/}
+                            {/*  <Cards_BalanceCards amt={cardInfo.cardDetails.availableBalanceToSpend}*/}
+                            {/*                      label={t('dashboard.currentBalance')}*/}
+                            {/*                      action={addMoney} actionText={t('dashboard.addAmount')}/>*/}
+                            {/*</View>: null}*/}
+
+
+                            <Cards_CreditCard type={"VISA"} cardNum={cardInfo.cardDetails.responseCardIdentifier.pan}
+                                              userName={cardInfo.cardDetails.fullName}
+                                              style={style.cards} key={index}
+                                              cardDetailsProp={cardDetailsProp}
+                            />
+                            {/*{console.log("___________here is the card details__________")}*/}
+                            {/*{cardDetailsProp?console.log(cardDetails):null}*/}
+                            {/*{console.log("___________here is the card details__________")}*/}
+
 
                           </Animated.View>
                           {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
@@ -208,18 +229,23 @@ export const Cards = (props: Props) => {
                     })
 
                   }
-
+                  {/*{cardDetailsProp ? null :*/}
+                  {/*  <View style={style.addButton}><AddCardButton title={"Add New Card"} onPress={goBack} /></View>}*/}
                 </ScrollView>
-
+                {cardDetails ? null :
+                  <View style={style.addButton}><AddCardButton title={"Add New Card"} onPress={goBack} /></View>}
               </View>
           }
-          {showDetails ? null :
-            <View style={style.addButton}><AddCardButton title={"Add New Card"} onPress={goBack} /></View>}
-        </PageContainer>
-        {showDetails ? <Cards_Details vPan={vPan} /> : null}
-        {/*<SliderModal_Expandable/>*/}
-      </View>
-    </CardDetailsContext.Provider>
+          {/*{cardDetailsProp ? null :*/}
+          {/*  <View style={style.addButton}><AddCardButton title={"Add New Card"} onPress={goBack} /></View>}*/}
+          {/*</PageContainer>*/}
+          {cardDetails ? <Cards_Details vPan={vPan} /> : null}
+          {cardDetails ? <LastTransactionList modalRef={modalRef2} /> :
+            <TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />}
+        </View>
+        {/*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
+      </CardDetailsContext.Provider>
+    </>
 
   );
 };

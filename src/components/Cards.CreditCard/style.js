@@ -15,6 +15,7 @@ const style = StyleSheet.create({
         width: '100%',
         height: 160,
         borderRadius: 10,
+
     },
 
     SIMIcon: {
@@ -52,6 +53,7 @@ const style = StyleSheet.create({
   title: {
     color: AppStyles.base_color_5,
     fontSize: 12,
+    fontWeight: "bold",
 
   },
   rowContainer: {
@@ -62,8 +64,8 @@ const style = StyleSheet.create({
   },
   columnLine: {
     borderRightWidth: 1,
-        borderRightColor: AppStyles.body_bg_color_7,
-    },
+    borderRightColor: AppStyles.base_color_7,
+  },
   cardTab: {
     flex: 1,
     position: "absolute",
@@ -76,7 +78,6 @@ const style = StyleSheet.create({
   },
   tabText: {
     top: 20,
-
     justifyContent: "center",
     alignContent: "center",
   },

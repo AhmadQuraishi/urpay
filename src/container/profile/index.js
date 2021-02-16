@@ -320,7 +320,6 @@ const Profile = (props) => {
                     }}/>
                 </CustomToast>
             </Modal>
-
             {
                 showQR &&
                 <Modal visible={true} transparent={true}>

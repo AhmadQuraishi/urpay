@@ -7,6 +7,7 @@ export interface CardsInterface {
   getCardsListInquiry(req: GetCardsListInquiryReqType): Promise<{ body: GetCardsListInquiryResType } & APIResponseType>,
 
   cardManage(req: CardManageReqType): Promise<{ body: CardManageResType } & APIResponseType>,
+
   //getCardFee(req: GetCardFeeReqType): Promise<{ body: GetCardFeeResType } & APIResponseType>,
   cardCancel(req: CardCancelReqType): Promise<{ body: CardCancelResType } & APIResponseType>,
 
@@ -23,7 +24,8 @@ export interface CardsInterface {
   cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
 
   cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): Promise<{ body: CardRiskPreferencesInquiryResType } & APIResponseType>,
-  creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType}& APIResponseType>
+
+  creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>
 }
 
 export type GetCardsDetailsReqType = {
@@ -735,29 +737,29 @@ export type  CardRiskPreferencesInquiryResType = {
     }
   }[]
 }
-export type CreditCardTransactionsInquiryReqType={
-  cardId:string,
-  pageSize:number,
-  pageNumber:number,
-  transactionDateFrom:string,
-  transactionDateTo:string,
-  transactionAmountFrom:number,
-  transactionAmountTo:number,
-  ISOAlphaCodeList:string,
-  transactionStatusList:string,
-  rrn:string,
-  itemId:number,
-  postedFlag:boolean,
-  creditDebitFlag:string,
-  mccList:string
+export type CreditCardTransactionsInquiryReqType = {
+  cardId: string,
+  pageSize: number,
+  pageNumber: number,
+  transactionDateFrom: string,
+  transactionDateTo: string,
+  transactionAmountFrom: number,
+  transactionAmountTo: number,
+  ISOAlphaCodeList: string,
+  transactionStatusList: string,
+  rrn: string,
+  itemId: number,
+  postedFlag: boolean,
+  creditDebitFlag: string,
+  mccList: string
 }
-export type CreditCardTransactionsInquiryResType={
+export type CreditCardTransactionsInquiryResType = {
   PageDetails: {
     PageSize: number,
-      TotalNumberOfResults: number,
-      CurrentNumberOfResults: number,
-      TotalNumberOfPages: number,
-      CurrentPageNumber: number
+    TotalNumberOfResults: number,
+    CurrentNumberOfResults: number,
+    TotalNumberOfPages: number,
+    CurrentPageNumber: number
   },
   CreditCardTransactionList: [
     {
@@ -793,7 +795,7 @@ export type CreditCardTransactionsInquiryResType={
         Description: string,
         TransctionCode: number,
         TransactionStatus: number,
-        MessageClass:string ,
+        MessageClass: string,
         FunctionCode: string,
         Mcc: number,
         CardAcceptorId: string,

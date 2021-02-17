@@ -13,12 +13,11 @@ import type {
   CardPendingAuthorizationsInquiryResType,
   CardPinManageReqType, CardPinManageResType,
   CardRiskPreferencesInquiryReqType, CardRiskPreferencesInquiryResType,
-  CardFailoverManageReqType,CardFailoverManageResType,CardIssuanceResType,
-  CardIssuanceReqType,CreditCardTransactionsInquiryReqType,
-  CreditCardTransactionsInquiryReqType
+  CardFailoverManageReqType, CardFailoverManageResType, CardIssuanceResType,
+  CardIssuanceReqType, CreditCardTransactionsInquiryReqType,
+  CreditCardTransactionsInquiryReqType,
 
 } from "./cards.types";
-
 
 
 class CardsMapping {
@@ -673,7 +672,7 @@ class CardsMapping {
                 description: element.Description,
 
 
-              }))
+              })),
 
             },
             transmissionDate: outerElement.TransactionDetails.TransmissionDate,
@@ -720,7 +719,7 @@ class CardsMapping {
             pending: outerElement.TransactionDetails.Pending,
             rejectionDebugText: outerElement.TransactionDetails.RejectionDebugText,
           },
-        }))
+        })),
 
 
       }
@@ -740,7 +739,7 @@ class CardsMapping {
       transactionCurrency: req.transactionCurrency,
       approvalCode: req.approvalCode,
       pageSize: req.approvalCode,
-      pageNumber: req.approvalCode
+      pageNumber: req.approvalCode,
 
     });
   }
@@ -769,7 +768,7 @@ class CardsMapping {
             totalNumberOfResults: element.PagingDetails.TotalNumberOfResults,
             currentNumberOfResults: element.PagingDetails.CurrentNumberOfResults,
             totalNumberOfPages: element.PagingDetails.TotalNumberOfPages,
-            currentPageNumber: element.PagingDetails.CurrentPageNumber
+            currentPageNumber: element.PagingDetails.CurrentPageNumber,
 
           },
           pendingAuthorizationList:
@@ -781,7 +780,7 @@ class CardsMapping {
                 pan: element.PendingAuthorizationList.ResponseCardIdentifier.Pan,
                 maskedPan: element.PendingAuthorizationList.ResponseCardIdentifier.MaskedPan,
                 VPan: element.PendingAuthorizationList.ResponseCardIdentifier.VPan,
-                seqno: element.PendingAuthorizationList.ResponseCardIdentifier.Seqno
+                seqno: element.PendingAuthorizationList.ResponseCardIdentifier.Seqno,
               },
               approvalCode: element.ApprovalCode,
               approvalDate: element.ApprovalDate,
@@ -791,8 +790,8 @@ class CardsMapping {
                 amount: element.BillingAmount.Amount,
                 currency: {
                   currCode: element.BillingAmount.Currency.CurrCode,
-                  alphaCode: element.BillingAmount.Currency.AlphaCode
-                }
+                  alphaCode: element.BillingAmount.Currency.AlphaCode,
+                },
               },
               actionCode: element.ActionCode,
               responseCode: element.ResponseCode,
@@ -804,8 +803,8 @@ class CardsMapping {
                 amount: element.TransactionAmount.amount,
                 currency: {
                   currCode: element.TransactionAmount.Currency.CurrCode,
-                  alphaCode: element.TransactionAmount.Currency.AlphaCode
-                }
+                  alphaCode: element.TransactionAmount.Currency.AlphaCode,
+                },
               },
               transactionCode: element.TransactionCode,
               mcc: element.Mcc,
@@ -818,8 +817,8 @@ class CardsMapping {
                 amount: element.BlockedAmount.Amount,
                 currency: {
                   currCode: element.BlockedAmount.Currency.CurrCode,
-                  alphaCode: element.BlockedAmount.Currency.AlphaCode
-                }
+                  alphaCode: element.BlockedAmount.Currency.AlphaCode,
+                },
               },
               subTransactionCode: element.SubTransactionCode,
               transactionReferenceNumber: element.TransactionReferenceNumber,
@@ -827,15 +826,15 @@ class CardsMapping {
                 amount: element.OriginalBlockedAmount.Amount,
                 currency: {
                   currCode: element.OriginalBlockedAmount.Currency.CurrCode,
-                  alphaCode: element.OriginalBlockedAmount.Currency.AlphaCode
-                }
+                  alphaCode: element.OriginalBlockedAmount.Currency.AlphaCode,
+                },
               },
               cardAcceptorLocation: element.CardAcceptorLocation,
               cardAcceptorId: element.CardAcceptorId,
               cardAcceptorName: element.CardAcceptorName,
-              cardAcceptorCity: element.cardAcceptorCity
-            }
-        }))
+              cardAcceptorCity: element.cardAcceptorCity,
+            },
+        })),
       }
     );
 
@@ -843,8 +842,8 @@ class CardsMapping {
 
   cardRiskPreferencesInquiryReq(req: CardRiskPreferencesInquiryReqType): any {
     return ({
-      cardId: req.cardId
-    })
+      cardId: req.cardId,
+    });
   }
 
   cardRiskPreferencesInquiryRes(res: any): { body: CardRiskPreferencesInquiryResType } & APIResponseType {
@@ -864,7 +863,7 @@ class CardsMapping {
       RiskPreferences: body.RiskPreferences.map(element => ({
         RestrictionPeriod: {
           DateTimeFrom: element.RestrictionPeriod.DateTimeFrom,
-          DateTimeTo: element.RestrictionPeriod.DateTimeTo
+          DateTimeTo: element.RestrictionPeriod.DateTimeTo,
         },
         CountryRestrictions: {
           AllAllowed: element.CountryRestrictions.AllAllowed,
@@ -872,22 +871,22 @@ class CardsMapping {
           AllowedList: [
             element.CountryRestrictions.AllowedList.map(innerElement => (innerElement
 
-            ))
-          ]
+            )),
+          ],
         },
         MccRestrictions: {
           AllAllowed: element.MccRestrictions.AllAllowed,
           NoneAllowed: element.MccRestrictions.AllAllowed,
-          AllowedList: element.MccRestrictions.AllowedList.map(innerElement => (innerElement))
+          AllowedList: element.MccRestrictions.AllowedList.map(innerElement => (innerElement)),
 
         },
         TransactionTypeRestrictions: {
           AllAllowed: element.TransactionTypeRestrictions.AllAllowed,
           NoneAllowed: element.TransactionTypeRestrictions.NoneAllowed,
-          AllowedList: element.TransactionTypeRestrictions.AllowedList.map(innerElement => (innerElement))
-        }
-      }))
-    })
+          AllowedList: element.TransactionTypeRestrictions.AllowedList.map(innerElement => (innerElement)),
+        },
+      })),
+    });
   }
 
   cardPinManageReq(req: CardPinManageReqType): any {
@@ -896,8 +895,8 @@ class CardsMapping {
       expiryDate: req.expiryDate,
       oldPin: req.oldPin,
       newPin: req.newPin,
-      customerCode: req.customerCode
-    })
+      customerCode: req.customerCode,
+    });
   }
 
   cardPinManageRes(res: any): { body: CardPinManageResType } & APIResponseType {
@@ -913,25 +912,26 @@ class CardsMapping {
         body: null,
       });
     }
-    return({
+    return ({
       body: {},
-    })
+    });
 
   }
-  cardFailoverManageReq(req:CardFailoverManageReqType): any {
+
+  cardFailoverManageReq(req: CardFailoverManageReqType): any {
     return ({
       Vpan: req.Vpan,
       customerCode: req.customerCode,
-      accountPriorityEntryList:req.accountPriorityEntryList.map(element=>(
+      accountPriorityEntryList: req.accountPriorityEntryList.map(element => (
         {
           accountIdentifier: {
             accountNumber: element.accountIdentifier.accountNumber,
-            institutionCode: element.accountIdentifier.institutionCode
+            institutionCode: element.accountIdentifier.institutionCode,
           },
-          priority: element.priority
-        }))
+          priority: element.priority,
+        })),
 
-    })
+    });
 
   }
 
@@ -948,12 +948,13 @@ class CardsMapping {
         body: null,
       });
     }
-    return({
+    return ({
       body: {},
-    })
+    });
 
   }
-  cardIssuanceReq(req:CardIssuanceReqType): any {
+
+  cardIssuanceReq(req: CardIssuanceReqType): any {
     return ({
       userId: req.userId,
       walletNumber: req.walletNumber,
@@ -976,9 +977,11 @@ class CardsMapping {
         county: req.applicationAddress.county,
         country: req.applicationAddress.country,
         PoBox: req.applicationAddress.PoBox,
-        addressRole: req.applicationAddress.addressRole
+        addressRole: req.applicationAddress.addressRole,
 
-  }})}
+      },
+    });
+  }
 
   cardIssuanceRes(res: any): { body: CardIssuanceResType } & APIResponseType {
     const body = res.body;
@@ -993,14 +996,14 @@ class CardsMapping {
         body: null,
       });
     }
-    return({
+    return ({
       body: {
         CardDetails: {
           ResponseCardIdentifier: {
             Pan: body.CardDetails.ResponseCardIdentifier.Pan,
             MaskedPan: body.CardDetails.ResponseCardIdentifier.MaskedPan,
             VPan: body.CardDetails.ResponseCardIdentifier.VPan,
-            Seqno: body.CardDetails.ResponseCardIdentifier.Seqno
+            Seqno: body.CardDetails.ResponseCardIdentifier.Seqno,
           },
           ExpiryDate: body.CardDetails.ExpiryDate,
           EffectiveDate: body.CardDetails.EffectiveDate,
@@ -1028,145 +1031,148 @@ class CardsMapping {
           UserData4: body.CardDetails.UserData4,
           UserData5: body.CardDetails.UserData5,
           Memo: body.CardDetails.Memo,
-          CardAuthorizationParameters: body.CardDetails.CardAuthorizationParameters.map(element=>({
+          CardAuthorizationParameters: body.CardDetails.CardAuthorizationParameters.map(element => ({
             Position: element.Position,
-            Value: element.Value
+            Value: element.Value,
           })),
           L1numberNTitle: body.CardDetails.L1numberNTitle,
           L1numberNFirstName: body.CardDetails.L1numberNFirstName,
-          L1numberNLastName: body.CardDetails.L1numberNLastName
-        }
+          L1numberNLastName: body.CardDetails.L1numberNLastName,
+        },
 
       },
-    })
-}
-async creditCardTransactionsInquiryReq(req:CreditCardTransactionsInquiryReqType): any {
-    return({
-
-    })
-}
-async creditCardTransactionsInquiryRes(res: any): { body: CreditCardTransactionsInquiryReqType } & APIResponseType {
-  const body = res.body;
-  const header = res.header;
-
-  const validate = this.validate(header);
-
-  if (validate !== null) {
-    return ({
-      withError: true,
-      errorCode: validate,
-      body: null,
     });
   }
-  return({
-    body: {
-    PageDetails: {
-      PageSize: body.PageDetails.PageSize,
-        TotalNumberOfResults:body.PageDetails.TotalNumberOfResults,
-        CurrentNumberOfResults: body.PageDetails.CurrentNumberOfResults,
-        TotalNumberOfPages: body.PageDetails.TotalNumberOfPages,
-        CurrentPageNumber: body.PageDetails.CurrentPageNumber
-    },
-    CreditCardTransactionList: body.CreditCardTransactionList.map(element=>(
-      {
-        CreditTransactionDetails: {
-          ItemId: element.CreditTransactionDetails.ItemId,
-          TlogId: element.CreditTransactionDetails.TlogId,
-          AccountNumber: element.CreditTransactionDetails.AccountNumber,
-          ResponseCardIdentifier: {
-            MaskedPan: element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
-            VPan: element.CreditTransactionDetails.ResponseCardIdentifier.VPan,
-            Seqno: element.CreditTransactionDetails.ResponseCardIdentifier.Seqno
-          },
-          BillingAmount: {
-            Amount: element.CreditTransactionDetails.BillingAmount.Amount,
-            Currency: {
-              CurrCode: element.CreditTransactionDetails.BillingAmount.Currency.CurrCode,
-              AlphaCode: element.CreditTransactionDetails.BillingAmount.Currency.AlphaCode
-            }
-          },
-          TransactionAmount: {
-            Amount: element.CreditTransactionDetails.BillingAmount.TransactionAmount,
-            Currency: {
-              CurrCode: element.CreditTransactionDetails.BillingAmount.TransactionAmount.Currency,
-              AlphaCode: element.CreditTransactionDetails.BillingAmount.TransactionAmount.AlphaCode
-            }
-          },
-          LocalDate: element.CreditTransactionDetails.LocalDate,
-          TransmissionDate: element.CreditTransactionDetails.TransmissionDate,
-          TransmissionTime: element.CreditTransactionDetails.TransmissionTime,
-          SystemDate: element.CreditTransactionDetails.SystemDate,
-          StatementDate: element.CreditTransactionDetails.StatementDate,
-          TransactionDate: element.CreditTransactionDetails.TransactionDate,
-          Description: element.CreditTransactionDetails.Description,
-          TransctionCode: element.CreditTransactionDetails.TransctionCode,
-          TransactionStatus: element.CreditTransactionDetails.TransactionStatus,
-          MessageClass: element.CreditTransactionDetails.MessageClass,
-          FunctionCode: element.CreditTransactionDetails.FunctionCode,
-          Mcc: element.CreditTransactionDetails.Mcc,
-          CardAcceptorId: element.CreditTransactionDetails.CardAcceptorId,
-          AcquirerId: element.CreditTransactionDetails.AcquirerId,
-          AcquirerCountry: element.CreditTransactionDetails.AcquirerCountry,
-          AcquirerCountryDetails: {
-            IsoCode: element.CreditTransactionDetails.AcquirerCountryDetails.IsoCode,
-            Alpha3: element.CreditTransactionDetails.AcquirerCountryDetails.Alpha3,
-            Alpha2: element.CreditTransactionDetails.AcquirerCountryDetails.Alpha2,
-            DefaultCurrency: {
-              CurrCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.CurrCode,
-              AlphaCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode
-            },
-            Description: element.CreditTransactionDetails.AcquirerCountryDetails.Description.map(innerElement=>(
-              {
-                Language: innerElement.Language,
-                Description: innerElement.Language
-              }
-            ))
-          },
-          Posted: element.CreditTransactionDetails.Posted,
-          Stan: element.CreditTransactionDetails.Stan,
-          RetreivalReferenceNumber: element.CreditTransactionDetails.RetreivalReferenceNumber,
-          CardAcceptorLocation: element.CreditTransactionDetails.CardAcceptorLocation,
-          ItemType:  element.CreditTransactionDetails.ItemType,
-          TerminalCode:  element.CreditTransactionDetails.TerminalCode,
-          ApplicationRule:  element.CreditTransactionDetails.ApplicationRule,
-          UserData:  element.CreditTransactionDetails.UserData,
-          AuthorizationAccountNumber:  element.CreditTransactionDetails.AuthorizationAccountNumber,
-          Description2:  element.CreditTransactionDetails.Description2,
-          Description3:  element.CreditTransactionDetails.Description3,
-          ItemCategory: {
-            CategoryCode:  element.CreditTransactionDetails.ItemCategory.CategoryCode,
-            LocaleDescriptionsList:  element.CreditTransactionDetails.ItemCategory.LocaleDescriptionsList.map(innerElement=>(
-              {
-                Locale: innerElement.Locale,
-                ShortDescription: innerElement.ShortDescription,
-                Description: innerElement.Description
-              }
-  ))
-          },
-          ItemSrouce: element.CreditTransactionDetails.ItemSrouce,
-          ReferenceCode: element.CreditTransactionDetails.ReferenceCode,
-          ReferenceType: element.CreditTransactionDetails.ReferenceType,
-          CreditDebit: element.CreditTransactionDetails.CreditDebit,
-          CreditTransactionMarkup: {
-            MinimumMarkupAmount: {
-              Amount:  element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Amount,
-              Currency: {
-                CurrCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.CurrCode,
-                AlphaCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.AlphaCode
-              }
-            },
-            MarkupPercentage: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupPercentage,
-            MarkupAmount: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupAmount,
-            ConversionRate: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.ConversionRate
-          }
+
+  async creditCardTransactionsInquiryReq(req: CreditCardTransactionsInquiryReqType): any {
+    return ({});
+  }
+
+  async creditCardTransactionsInquiryRes(res: any): { body: CreditCardTransactionsInquiryReqType } & APIResponseType {
+    const body = res.body;
+    const header = res.header;
+
+    const validate = this.validate(header);
+
+    if (validate !== null) {
+      return ({
+        withError: true,
+        errorCode: validate,
+        body: null,
+      });
+    }
+    return ({
+      body: {
+        PageDetails: {
+          PageSize: body.PageDetails.PageSize,
+          TotalNumberOfResults: body.PageDetails.TotalNumberOfResults,
+          CurrentNumberOfResults: body.PageDetails.CurrentNumberOfResults,
+          TotalNumberOfPages: body.PageDetails.TotalNumberOfPages,
+          CurrentPageNumber: body.PageDetails.CurrentPageNumber,
         },
-        AdditionalTransactionDetails: {
-          ApprovalCode: element.AdditionalTransactionDetails.ApprovalCode,
-          CardAcceptorName: element.AdditionalTransactionDetails.CardAcceptorName,
-          CardAcceptorCity: element.AdditionalTransactionDetails.CardAcceptorCity
-        }
-      }
-    ))
-  }})
-}}
+        CreditCardTransactionList: body.CreditCardTransactionList.map(element => (
+          {
+            CreditTransactionDetails: {
+              ItemId: element.CreditTransactionDetails.ItemId,
+              TlogId: element.CreditTransactionDetails.TlogId,
+              AccountNumber: element.CreditTransactionDetails.AccountNumber,
+              ResponseCardIdentifier: {
+                MaskedPan: element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
+                VPan: element.CreditTransactionDetails.ResponseCardIdentifier.VPan,
+                Seqno: element.CreditTransactionDetails.ResponseCardIdentifier.Seqno,
+              },
+              BillingAmount: {
+                Amount: element.CreditTransactionDetails.BillingAmount.Amount,
+                Currency: {
+                  CurrCode: element.CreditTransactionDetails.BillingAmount.Currency.CurrCode,
+                  AlphaCode: element.CreditTransactionDetails.BillingAmount.Currency.AlphaCode,
+                },
+              },
+              TransactionAmount: {
+                Amount: element.CreditTransactionDetails.BillingAmount.TransactionAmount,
+                Currency: {
+                  CurrCode: element.CreditTransactionDetails.BillingAmount.TransactionAmount.Currency,
+                  AlphaCode: element.CreditTransactionDetails.BillingAmount.TransactionAmount.AlphaCode,
+                },
+              },
+              LocalDate: element.CreditTransactionDetails.LocalDate,
+              TransmissionDate: element.CreditTransactionDetails.TransmissionDate,
+              TransmissionTime: element.CreditTransactionDetails.TransmissionTime,
+              SystemDate: element.CreditTransactionDetails.SystemDate,
+              StatementDate: element.CreditTransactionDetails.StatementDate,
+              TransactionDate: element.CreditTransactionDetails.TransactionDate,
+              Description: element.CreditTransactionDetails.Description,
+              TransctionCode: element.CreditTransactionDetails.TransctionCode,
+              TransactionStatus: element.CreditTransactionDetails.TransactionStatus,
+              MessageClass: element.CreditTransactionDetails.MessageClass,
+              FunctionCode: element.CreditTransactionDetails.FunctionCode,
+              Mcc: element.CreditTransactionDetails.Mcc,
+              CardAcceptorId: element.CreditTransactionDetails.CardAcceptorId,
+              AcquirerId: element.CreditTransactionDetails.AcquirerId,
+              AcquirerCountry: element.CreditTransactionDetails.AcquirerCountry,
+              AcquirerCountryDetails: {
+                IsoCode: element.CreditTransactionDetails.AcquirerCountryDetails.IsoCode,
+                Alpha3: element.CreditTransactionDetails.AcquirerCountryDetails.Alpha3,
+                Alpha2: element.CreditTransactionDetails.AcquirerCountryDetails.Alpha2,
+                DefaultCurrency: {
+                  CurrCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.CurrCode,
+                  AlphaCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
+                },
+                Description: element.CreditTransactionDetails.AcquirerCountryDetails.Description.map(innerElement => (
+                  {
+                    Language: innerElement.Language,
+                    Description: innerElement.Language,
+                  }
+                )),
+              },
+              Posted: element.CreditTransactionDetails.Posted,
+              Stan: element.CreditTransactionDetails.Stan,
+              RetreivalReferenceNumber: element.CreditTransactionDetails.RetreivalReferenceNumber,
+              CardAcceptorLocation: element.CreditTransactionDetails.CardAcceptorLocation,
+              ItemType: element.CreditTransactionDetails.ItemType,
+              TerminalCode: element.CreditTransactionDetails.TerminalCode,
+              ApplicationRule: element.CreditTransactionDetails.ApplicationRule,
+              UserData: element.CreditTransactionDetails.UserData,
+              AuthorizationAccountNumber: element.CreditTransactionDetails.AuthorizationAccountNumber,
+              Description2: element.CreditTransactionDetails.Description2,
+              Description3: element.CreditTransactionDetails.Description3,
+              ItemCategory: {
+                CategoryCode: element.CreditTransactionDetails.ItemCategory.CategoryCode,
+                LocaleDescriptionsList: element.CreditTransactionDetails.ItemCategory.LocaleDescriptionsList.map(innerElement => (
+                  {
+                    Locale: innerElement.Locale,
+                    ShortDescription: innerElement.ShortDescription,
+                    Description: innerElement.Description,
+                  }
+                )),
+              },
+              ItemSrouce: element.CreditTransactionDetails.ItemSrouce,
+              ReferenceCode: element.CreditTransactionDetails.ReferenceCode,
+              ReferenceType: element.CreditTransactionDetails.ReferenceType,
+              CreditDebit: element.CreditTransactionDetails.CreditDebit,
+              CreditTransactionMarkup: {
+                MinimumMarkupAmount: {
+                  Amount: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Amount,
+                  Currency: {
+                    CurrCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.CurrCode,
+                    AlphaCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.AlphaCode,
+                  },
+                },
+                MarkupPercentage: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupPercentage,
+                MarkupAmount: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupAmount,
+                ConversionRate: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.ConversionRate,
+              },
+            },
+            AdditionalTransactionDetails: {
+              ApprovalCode: element.AdditionalTransactionDetails.ApprovalCode,
+              CardAcceptorName: element.AdditionalTransactionDetails.CardAcceptorName,
+              CardAcceptorCity: element.AdditionalTransactionDetails.CardAcceptorCity,
+            },
+          }
+        )),
+      },
+    });
+  }
+}
+
 export default CardsMapping;

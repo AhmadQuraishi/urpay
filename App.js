@@ -16,7 +16,7 @@ import {getDeviceName} from 'react-native-device-info';
 import Reducers from './src/redux/redux.reducers';
 import CustomToast from './src/components/customToast';
 import MainRoutes from './src/routes';
-import {initializeLang} from './src/i18next/i18n';
+import i18n, {initializeLang} from './src/i18next/i18n';
 import {ActivityIndicator} from './src/components/ActivityIndicator';
 import {OnStart} from './src/OnStart';
 import {Util} from './src/util';
@@ -25,6 +25,7 @@ import {ComingSoon} from './src/components/ComingSoon';
 import {LOGIN_STATUS, SetLoginStatus} from './src/redux/redux.actions/setLoginStatus';
 import {ClearReducer} from './src/redux/redux.actions/clearRedcuers';
 import API from './src/api';
+import {SetToast} from './src/redux/redux.actions/setToast';
 
 
 export const RootReducer = createStore(Reducers);
@@ -61,14 +62,9 @@ class App extends React.Component<{}, StatesTypes> {
             //check if another user logged in using same user name
             if (['E200986'].indexOf(error?.response?.data?.header?.status?.code) > -1) {
                 RootReducer.dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
-                // await AsyncStorage.clear();
-                // await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SHOW_TOUR, 'false');
-                // await Util.Functions.ResetBio();
-                // RootReducer.dispatch(ClearReducer());
-                // API.clearHeaderData();
-                // RootReducer.dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
-
                 return Promise.reject(error);
+            } else if (['E700011'].indexOf(error?.response?.data?.header?.status?.code) > -1) {
+                this.logUserOut();
             } else {
                 return Promise.reject(error);
             }
@@ -87,7 +83,15 @@ class App extends React.Component<{}, StatesTypes> {
 
         let lang = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG);
 
-        if ([Util.Constants.LANGUAGES.EN, Util.Constants.LANGUAGES.AR].indexOf(lang) === -1) {
+        if (
+            [
+                Util.Constants.LANGUAGES.EN,
+                Util.Constants.LANGUAGES.AR,
+                Util.Constants.LANGUAGES.UR,
+                Util.Constants.LANGUAGES.BN,
+                Util.Constants.LANGUAGES.HI,
+                Util.Constants.LANGUAGES.TL,
+            ].indexOf(lang) === -1) {
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, Util.Constants.LANGUAGES.EN);
             lang = Util.Constants.LANGUAGES.EN;
         }
@@ -100,6 +104,19 @@ class App extends React.Component<{}, StatesTypes> {
             Util.Functions.ChangeLanguage(Util.Constants.LANGUAGES.EN, false);
         }
     }
+
+    logUserOut = async () => {
+        try {
+            await AsyncStorage.clear();
+            await Util.Functions.ResetBio();
+            RootReducer.dispatch(ClearReducer());
+            API.clearHeaderData();
+            RootReducer.dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
+            RootReducer.dispatch(SetToast(i18n.t('general.messages.22'), 'warning'));
+        } catch (e) {
+            console.log(e);
+        }
+    };
 
     render() {
         if (this.state.loadedLang === false) {

@@ -28,6 +28,7 @@ export interface APIConstantsInterface {
         NOTIFICATIONS: string,
         TRANSFERS: string,
         TOP_UP: string,
+        GENERAL: string,
         STRAPI: string,
     },
     TRANSACTIONS_SIGNS: {
@@ -49,6 +50,14 @@ export interface APIConstantsInterface {
         REJECTED: string,
         REQUESTED: string,
     };
+
+    BENEFICIARIES_TYPE: {
+        LOCAL: string,
+    };
+    BENEFICIARIES_STATUS: {
+        ACTIVE: string,
+        IN_ACTIVE: string
+    }
     HELP_CENTER_CHANNELS: {
         CONSUMER: string,
     };
@@ -56,5 +65,11 @@ export interface APIConstantsInterface {
         PARTY_ID: string,
         WALLET_NUM: string,
         TERM_ID: string,
+    };
+
+    NOTIFICATION_MANAGE_MODE: {
+        ALL: string,
+        SINGLE: string,
     }
+
 }

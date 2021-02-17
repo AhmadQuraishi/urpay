@@ -9,10 +9,10 @@ import type {
     InitiateARBConsumerVerificationReqType,
     LoginReqType, LoginResType, ResendOTPReqType,
     UpdateKYCReqType, ValidateOTPReqType,
-    PasswordResetAuthorizationResType,PasswordResetAuthorizationReqType,
+    PasswordResetAuthorizationResType, PasswordResetAuthorizationReqType,
     PasswordResetRulesInquiryReqType,
     PasswordResetRulesInquiryResType,
-    ChangeConsumerPasscodeResType,ChangeConsumerPasscodeReqType
+    ChangeConsumerPasscodeResType, ChangeConsumerPasscodeReqType, GetDevicesListReqType, RemoveDeviceReqType,
 } from './authentication.types';
 import type {APIHeaderType} from '../util/types';
 import type {APIConstantsInterface} from './_constants.types';
@@ -274,14 +274,20 @@ class Authentication extends AuthenticationMapping {
             return Promise.reject(e);
         }
     }
-    async passwordResetAuthorization(req:PasswordResetAuthorizationReqType):any{
+
+    async passwordResetAuthorization(req: PasswordResetAuthorizationReqType): any {
 
         const FUNCTION_URL = `v1/consumers/password/reset/authorization`;
         let requestData = this.passwordResetAuthorizationReq(req);
         const msgRqHdr: APIHeaderType = {};
         try {
-            requestData={...requestData,deviceStatus: "TRUSTED", otpTokenStatus: "SUCCESS",sessionStatus: "INACTIVE",}
-            console.log("here is requestData",requestData);
+            requestData = {
+                ...requestData,
+                deviceStatus: 'TRUSTED',
+                otpTokenStatus: 'SUCCESS',
+                sessionStatus: 'INACTIVE',
+            };
+            console.log('here is requestData', requestData);
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
@@ -291,16 +297,17 @@ class Authentication extends AuthenticationMapping {
             return Promise.reject(e);
         }
     }
-    async passwordResetRulesInquiry(req:PasswordResetRulesInquiryReqType):any{
+
+    async passwordResetRulesInquiry(req: PasswordResetRulesInquiryReqType): any {
         const FUNCTION_URL = `v1/consumers/password/reset/rules`;
         let requestData = this.passwordResetRulesInquiryReq(req);
-        console.log("your params",requestData);
+        console.log('your params', requestData);
         const msgRqHdr: APIHeaderType = {};
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-            }, {}, msgRqHdr,requestData);
+            }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.passwordResetRulesInquiryRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -308,18 +315,48 @@ class Authentication extends AuthenticationMapping {
     }
 
 
-    async changeConsumerPasscode(req: ChangeConsumerPasscodeReqType):any{
+    async changeConsumerPasscode(req: ChangeConsumerPasscodeReqType): any {
         const FUNCTION_URL = `v1/authentication/consumers/passcode`;
         let requestData = this.changeConsumerPasscodeReq(req);
-        requestData={...requestData}
+        requestData = {...requestData};
         const msgRqHdr: APIHeaderType = {};
         try {
-            console.log("almost there ",requestData);
+            console.log('almost there ', requestData);
             const response = await this.CallAPI('put', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.changeConsumerPasscodeRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async getDevicesList(req: GetDevicesListReqType): any {
+        const FUNCTION_URL = `v1/users/devices`;
+        let requestData = this.getDevicesListReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getDevicesListRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async removeDevice(req: RemoveDeviceReqType): any {
+        const FUNCTION_URL = `v1/devices/${req.deviceId}/remove`;
+        let requestData = this.removeDeviceReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('delete', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.removeDeviceRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

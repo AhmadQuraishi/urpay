@@ -172,6 +172,7 @@ VwIDAQAB
         LAST_ACTION_TIME: 'last-action-time',
         POI: 'poiNumber',
         MOBILE: 'mobile',
+        URPAY_CONTACTS_MOBILE: 'urpay-contacts',
     };
 
     APPLE_PAY_METHOD_DATA = [{
@@ -187,7 +188,7 @@ VwIDAQAB
     TOP_UP_OPTION_IDS = {
         AL_RAJHI: 'al-rajhi',
         APPLE_PAY: 'apple-pay',
-        DEBIT_CREDIT_CARD: 'debit-credit-cards',
+        DEBIT_CREDIT_CARD: 'debit-credit-card',
         BANK_TRANSFER: 'bank-transfer',
         SADAD: 'sadad',
     };
@@ -195,6 +196,10 @@ VwIDAQAB
     LANGUAGES = {
         EN: 'en',
         AR: 'ar',
+        UR: 'ur',
+        HI: 'hi',
+        BN: 'bn',
+        TL: 'tl',
     };
 
     OTP_GENERATION_PURPOSE = {
@@ -203,6 +208,7 @@ VwIDAQAB
         CONSUMER_LOGIN_NEW_MOBILE: '003',
         CONSUMER_RESET_PASSWORD: '005',
         MERCHANT_ADMIN_LOGIN: '004',
+        CREATE_BENEFICIARY: '006',
     };
 
 
@@ -227,6 +233,7 @@ VwIDAQAB
 
     ACTIONS_LIST = {
         SHARE: 'SHARE',
+        SPLIT: 'SPLIT',
     };
     FORGET_PASSWORD_FIELDS = {
         ID_FIELDS: ['ID_EXPIRY_DATE', 'ID_EXPIRY_DATE_HIJRI'],
@@ -238,6 +245,14 @@ VwIDAQAB
         {label: 'Transfer to Family or Friends', value: '002'},
         {label: 'Labor Working for Individual', value: '004'},
         {label: 'Travel', value: '005'},
+    ];
+
+    RELATION_SHIP_LIST = [
+        {label: 'My Own', value: '001'},
+        {label: 'My family', value: '002'},
+        {label: 'My friend', value: '003'},
+        {label: 'Service provider', value: '004'},
+        {label: 'Other', value: '005'},
     ];
 
     CARDS_PRODUCTS_LIST = [

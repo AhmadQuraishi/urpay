@@ -14,6 +14,8 @@ export interface MoneyRequestInterface {
 
     moneyRequestCreate(req: MoneyRequestCreateReqType): Promise<{ body: MoneyRequestCreateResType } & APIResponseType>;
 
+    moneyRequestBulkCreate(req: MoneyRequestBulkReqType): Promise<{ body: MoneyRequestBulkResType } & APIResponseType>;
+
 }
 
 
@@ -134,3 +136,23 @@ export type MoneyRequestCreateReqType = {
 export type MoneyRequestCreateResType = {
     requestId: string
 }
+
+export type MoneyRequestBulkReqType = {
+    parentTransactionReferenceId: string,
+    requesterMobileNumber: string,
+    requesterWalletNumber: string,
+    subMoneyRequests: {
+        amount: {
+            currency: string,
+            value: number
+        },
+        receiverMobileNumber: string
+    }[],
+    transactionDescription: string,
+    transactionPurpose: string,
+    transactionRequestType: string
+}
+
+export type MoneyRequestBulkResType = {
+    mobile: string, requestId: string, isSuccess: boolean
+}[]

@@ -18,7 +18,7 @@ import {SetContactsListAction} from '../redux/redux.actions/setContactsList';
 
 class SharedProcess {
 
-    async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string, walletId: string, profilePic: string,poiNumber:string ,mobile:string}): Promise<any> {
+    async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string, walletId: string, profilePic: string, poiNumber: string, mobile: string }): Promise<any> {
         const requestList = [];
         console.log('data.isL', data, data.isLoggedIn);
         if (data.deviceToken) {
@@ -45,11 +45,11 @@ class SharedProcess {
         if (data.walletId) {
             requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.WALLET_ID, data.walletId));
         }
-        if(data.poiNumber){
-            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.POI,data.poiNumber))
+        if (data.poiNumber) {
+            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.POI, data.poiNumber));
         }
-        if(data.mobile){
-            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.MOBILE,data.mobile))
+        if (data.mobile) {
+            requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.MOBILE, data.mobile));
 
         }
 
@@ -60,7 +60,7 @@ class SharedProcess {
 
     async LoginProcess(req: { passcode: string, lang: string, otpToken?: string, mobileNum?: string, poiNum?: string }): Promise<{ deviceId: string }> {
         return new Promise(async (resolve, reject) => {
-            let mobile
+            let mobile;
             try {
                 if (req.mobileNum) {
                     //BE did a change for the login and we are not going to call the login with mobile number
@@ -88,7 +88,7 @@ class SharedProcess {
                         sessionId: response.body.sessionId,
                     });
                     //set user details that coming from login api
-                    mobile= response.body.mobileNumber
+                    mobile = response.body.mobileNumber;
 
                     RootReducer.dispatch(SetUserDetails({
                         consumerId: response.body.consumerId,
@@ -167,7 +167,6 @@ class SharedProcess {
                         securityToken: response.body.securityToken,
                         refreshSecurityToken: response.body.refreshSecurityToken,
                     }));
-                    console.log("mvldshdvhohvosdhvohsdovsdihvdoivids",consumerDetails.body.poiNumber);
                     await this.SaveLoggedInUserInLocalStorage({
                         isLoggedIn: true,
                         profilePic: consumerDetails.body.profilePic ? consumerDetails.body.profilePic : null,
@@ -177,8 +176,8 @@ class SharedProcess {
                         },
                         consumerId: response.body.consumerId,
                         walletId: response.body.wallets[0].id,
-                        mobile:mobile,
-                        poiNumber:consumerDetails.body.poiNumber,
+                        mobile: mobile,
+                        poiNumber: consumerDetails.body.poiNumber,
                     });
 
                     //navigate to
@@ -195,7 +194,6 @@ class SharedProcess {
                 reject(e);
                 return;
             }
-
         });
     }
 
@@ -208,6 +206,10 @@ class SharedProcess {
             } else {
                 RootReducer.dispatch(SetUserDetails({
                     consumerName: {en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar},
+                    consumerFirstName: {
+                        en: consumerDetails.body.firstName.en,
+                        ar: consumerDetails.body.firstName.ar,
+                    },
                     consumerStatus: consumerDetails.body.status,
                     status: consumerDetails.body.status,
                     showProfilePic: consumerDetails.body.showProfilePic,
@@ -277,57 +279,106 @@ class SharedProcess {
      * @returns {Promise<void>}
      */
     GetContactsList = async () => {
-        return new Promise(async (resolve) => {
+        return new Promise(async (resolve, reject) => {
+            let finalContacts = [];
+
+            let contactsList = [];
             try {
-                let finalContacts = [];
-                const contactsList = await Contacts.getAll();
-
-                for (let x = 0; x < contactsList.length; x++) {
-                    const contact = contactsList[x];
-                    if (contact.givenName === '') {
-                        continue;
-                    }
-                    for (let y = 0; y < contact.phoneNumbers.length; y++) {
-                        let phone = contact.phoneNumbers[y];
-                        phone.number = phone.number.replace(/\s/g, '');
-                        const index = y;
-                        const allowedMobilesReg = new RegExp('^\\+9665[0-9]*|^9665[0-9]*|^009665[0-9]*|^05[0-9]*');
-                        if (allowedMobilesReg.test(phone.number) === false) {
-                            continue;
-                        }
-                        const middleName = contact.middleName ? contact.middleName[0] : '';
-                        const letterThum = `${contact.givenName[0]} ${contact.familyName[0]}`;
-                        const fullName = [contact.givenName];
-                        if (contact.middleName) {
-                            fullName.push(contact.middleName);
-                        }
-                        if (contact.familyName) {
-                            fullName.push(contact.familyName);
-                        }
-
-                        finalContacts.push({
-                            id: `${contact.recordID}-${index + 1}`,
-                            firstName: contact.givenName,
-                            lastName: contact.familyName,
-                            middleName: middleName,
-                            fullName: fullName.join(' '),
-                            mobile: phone.number,
-                            mobileLabel: phone.label,
-                            email: contact.emailAddresses,
-                            img: contact.thumbnailPath,
-                            letterThum: letterThum,
-                        });
-                    }
-                }
-                //sort by full Name
-                finalContacts = _.uniqBy(finalContacts,(x)=>(x.mobile))
-                const result = _.sortBy(finalContacts, ['fullName']);
-                RootReducer.dispatch(SetContactsListAction(result));
-                resolve();
+                contactsList = await Contacts.getAll();
             } catch (e) {
-                resolve();
                 console.log(e);
             }
+
+            for (let x = 0; x < contactsList.length; x++) {
+                const contact = contactsList[x];
+                if (contact.givenName === '') {
+                    continue;
+                }
+                for (let y = 0; y < contact.phoneNumbers.length; y++) {
+                    let phone = contact.phoneNumbers[y];
+                    phone.number = phone.number.replace(/\s/g, '');
+                    const index = y;
+                    const allowedMobilesReg = new RegExp('^\\+9665[0-9]{8}$|^9665[0-9]{8}$|^009665[0-9]{8}$|^05[0-9]{8}$');
+
+                    if (allowedMobilesReg.test(phone.number) === false) {
+                        continue;
+                    }
+
+
+                    //handle all cases for mobile number to convert them to +9665 format
+                    if (new RegExp('^9665[0-9]*').test(phone.number)) {
+                        phone.number = '+' + phone.number;
+                    } else if (new RegExp('^009665[0-9]*').test(phone.number)) {
+                        phone.number = '+' + phone.number.substring(2);
+                    } else if (new RegExp('^05[0-9]*').test(phone.number)) {
+                        phone.number = '+966' + phone.number.substring(1);
+                    }
+                    //========================================================================
+
+                    const middleName = contact.middleName ? contact.middleName[0] : '';
+                    const letterThum = `${contact.givenName[0]} ${contact.familyName[0]}`;
+                    const fullName = [contact.givenName];
+                    if (contact.middleName) {
+                        fullName.push(contact.middleName);
+                    }
+                    if (contact.familyName) {
+                        fullName.push(contact.familyName);
+                    }
+
+                    finalContacts.push({
+                        id: `${contact.recordID}-${index + 1}`,
+                        firstName: contact.givenName,
+                        lastName: contact.familyName,
+                        middleName: middleName,
+                        fullName: fullName.join(' '),
+                        mobile: phone.number,
+                        mobileLabel: phone.label,
+                        email: contact.emailAddresses,
+                        img: contact.thumbnailPath,
+                        letterThum: letterThum,
+                    });
+                }
+            }
+
+            //get all mobile numbers from contacts
+            const mobilesNumber = finalContacts.map(x => x.mobile);
+            //get urPay mobile stored locally
+            let localURPayMobiles = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.URPAY_CONTACTS_MOBILE);
+            /*parse it to javascript array it will return Array<string>; ['+966....',...]
+            * if there is no localMobiles will return empty array*/
+            if (localURPayMobiles) {
+                localURPayMobiles = JSON.parse(localURPayMobiles);
+            } else {
+                localURPayMobiles = [];
+            }
+
+            let finalURPayContactsList = localURPayMobiles;
+            try {
+                const diffList = _.filter(mobilesNumber, x => localURPayMobiles.indexOf(x) === -1);
+                for (let x = 0; x < diffList.length; x++) {
+                    if (diffList[x].length !== 13) {
+                        console.log('---- FOUND', diffList[x]);
+                    }
+                }
+                const response = await API.API_Calls.General.consumerContactsFilter({mobileContacts: diffList});
+                /*set current local urPayMobiles as the final and then will check the response if it succeed
+                 then will concatinate*/
+                if (response.withError === false) {
+                    finalURPayContactsList = _.concat(response.body.activeMobileContacts, localURPayMobiles);
+                }
+                console.log('----->ACTIVE', finalURPayContactsList);
+            } catch (e) {
+                console.log(e);
+            }
+            //sort by full Name
+            finalContacts = _.uniqBy(finalContacts, (x) => (x.mobile));
+            const result = _.sortBy(finalContacts, (x) => {
+                //add isURPay flag
+                x.isURPay = finalURPayContactsList.indexOf(x.mobile) > -1;
+                return x.fullName;
+            });
+            RootReducer.dispatch(SetContactsListAction(result));
+            resolve();
         });
 
     };

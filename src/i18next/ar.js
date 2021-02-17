@@ -55,7 +55,9 @@ export const ar = {
         theyPay: 'They Pay',
         enterAmt: 'Enter Amount',
         perMonth: 'Month',
+        split: 'تقسيم',
         skip: 'تخطي',
+        confirm: 'Confirm',
         transactionRequestType: {
             PAY: ' مدفوعات المحفظة',
             PAY_WALLET: ' مدفوعات المحفظة',
@@ -99,6 +101,7 @@ export const ar = {
             19: 'For a richer and more secure experience we have enabled notifications on this device',
             20: 'For a richer and more secure experience please enable the notifications on this device',
             21: 'Card number must be at least 13 digits',
+            22: 'Device has been removed',
         },
     },
     dashboard: {
@@ -217,6 +220,7 @@ export const ar = {
         notFound: 'ليس موجودفي القائمة',
         foundInURPay: 'عميل URPAY',
         notFoundInURPay: 'قم بدعوة أو إرسال الأموال',
+        syncingContacts: 'Syncing Contacts',
     },
     transfer: {
         confirm: 'تاكيد',
@@ -243,6 +247,7 @@ export const ar = {
         yesterday: 'Yesterday',
         last7Days: 'Last 7 days',
         dateRange: 'Date Range',
+        splitBill: 'Split Bill',
         messages: {
             1: 'تحويلك بملبغ',
             2: ' سيتم خصم المبلغ من محفظتك وحجزه لمدة يومين عمل مالم يقبل به المستلم ,URPAYالمستلم ليس من عملاء',
@@ -272,6 +277,13 @@ export const ar = {
         walletBenefitsTitle: 'Wallet Benefits',
         perTxn: 'per-transaction',
         yourLimits: 'Your Limits',
+        manageDevices: 'Manage Devices',
+        remove: 'Remove',
+        loggedInDevices: 'Logged In Devices',
+        messages: {
+            1: 'Not able to get devices list',
+            2: 'Device has been removed successfully',
+        },
     },
     authentication: {
         login: 'تسجيل الدخول',
@@ -326,8 +338,20 @@ export const ar = {
         pleaseEnter: 'الرجاء إدخال المعلومات االمطلوبة',
         relationsShip: 'صلة القرابة',
         fullName: 'الاسم كامل',
+        nickname: 'Nickname',
+        bankCode: 'Bank Code',
+        iban: 'IBAN',
+        saveAndSend: 'Save & Send',
+        saveAndexit: 'Save & Exit',
+        relationship: 'Relationship',
+        other: 'Other',
         messages: {
             1: 'ادخل الاسم كامل ',
+            2: 'Enter the relationship',
+            3: 'Beneficiary has been added successfully',
+            4: 'Please enter a valid iban number',
+            5: 'Please specify',
+            6: 'Your beneficiary with ID',
         },
     },
     requests: {
@@ -384,6 +408,18 @@ export const ar = {
         receiverMobile: 'Receiver Mobile',
         addMoney: 'Add Money',
         cardEndingWith: 'Card Ending With',
+    },
+    splitBill: {
+        splitBill: 'Split Bill',
+        billDetails: 'Bill Details',
+        splitBillBetween: 'Split Bill Between',
+        splitEven: 'Split Even',
+        byAmt: 'By Amount',
+        you: 'You',
+        contribution: 'My contribution',
+        messages: {
+            1: 'Entered amount is grater than transaction amount !',
+        },
     },
     errorCodes:{
         'somethingWrong': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',
@@ -452,7 +488,7 @@ export const ar = {
         'E430052': 'المستخدم موجود من قبل',
         'E430053': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',
         'E430054': 'انتهت صلاحية رمز التفعيل,برجاء طلب ارسال رمز جديد',
-        'E430055': 'مبلغ العملية اعلي من الحد الآقصى المسموح به',
+        'E430055': 'مبلغ العملية اقل من الحد الأدنى للعملية',
         'E430056': 'تم تجاوز حد طلب رمز التفعيل',
         'E430057': 'تم ارسال رمز تفعيل جديد',
         'E430058': 'رمز التفعيل غير صحيح',
@@ -466,6 +502,8 @@ export const ar = {
         'E430066': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',
         'E430067': 'لم يتم التحقق من رمز التفعيل',
         'E430068': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',
+        'E430102': 'You exceed number of wrong attempts',
+        'E430093': 'you have reached to the maximum allowed number of devices, please delink one of your devices in order to be able to link a new device',
         //==============================
         'E200888': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',
         'E200989': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',

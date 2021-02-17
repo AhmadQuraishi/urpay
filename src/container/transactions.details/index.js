@@ -13,8 +13,11 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {Util} from '../../util';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
+import {PrivateRoutes} from '../../routes/RoutesList';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 type Props = null | {
+    id: string,
     topContainer: { key1: string, value1: string, key2: string, value2: string }[],
     bottomContainer: { key1: string, value1: string, key2: string, value2: string }[],
     actionsList: string[],
@@ -26,8 +29,12 @@ export const TransactionDetails = (props) => {
     const [data, setData] = React.useState<Props>(null);
 
     React.useEffect(() => {
+        dispatch(SetIsTabsShowing(false));
         const params = props.route.params;
         getTxnDetails(params.txnId);
+        return(()=>{
+            dispatch(SetIsTabsShowing(true));
+        })
     }, []);
 
     const getTxnDetails = async (id: string) => {
@@ -39,9 +46,7 @@ export const TransactionDetails = (props) => {
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
-                console.log('RESPS: ');
                 const mapping = Util.Functions.GetTransactionDetailsData(response.body);
-                console.log('Mapping:', mapping);
                 setData(mapping);
             }
         } catch (e) {
@@ -58,17 +63,36 @@ export const TransactionDetails = (props) => {
     const share = () => {
         Util.Functions.Share('TXN Details');
     };
+
+    const split = () => {
+        props.navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {id: data.id});
+    };
+
     const actionsList = () => {
         if (data === null) {
             return [];
         }
         return data.actionsList.map(action => {
-            if (action === Util.Constants.ACTIONS_LIST.SHARE) {
-                return ({
-                    label: t('general.share'),
-                    icon: 'Share',
-                    action: share,
-                });
+            switch (action) {
+                case Util.Constants.ACTIONS_LIST.SHARE:
+                    return ({
+                        label: t('general.share'),
+                        icon: 'Share',
+                        action: share,
+                    });
+                case Util.Constants.ACTIONS_LIST.SPLIT:
+                    return ({
+                        label: t('general.split'),
+                        icon: 'SplitBill',
+                        action: split,
+                    });
+                default:
+                    return ({
+                        label: t('general.share'),
+                        icon: 'Share',
+                        action: share,
+                    });
+
             }
         });
     };

@@ -9,6 +9,7 @@ import {AppStyles} from '../../App.style';
 import {LocalTransfer_OtherBanks} from './local.otherBanks';
 import {useDispatch} from 'react-redux';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 type Props = {};
 export type Beneficiaries_SendMoney_Context_Type = {
@@ -21,6 +22,13 @@ export const Beneficiaries_SendMoney = (props: Props) => {
     const dispatch = useDispatch();
     const [selectedTransferType, setSelectedTransferType] = React.useState(0);
     const [selectedLocalTransferType, setSelectedLocalTransferType] = React.useState(0);
+
+    React.useEffect(() => {
+        dispatch(SetIsTabsShowing(false));
+        return (() => {
+            dispatch(SetIsTabsShowing(true));
+        });
+    }, []);
 
     const goBack = React.useCallback(() => {
         props.navigation.goBack();
@@ -53,7 +61,7 @@ export const Beneficiaries_SendMoney = (props: Props) => {
                 selectedTransferType === 0 &&
                 <Tabs type={0} activeTab={selectedLocalTransferType} onPress={changeSelectedLocalTransferType}
                       items={[t('general.urPay'), t('beneficiaries.otherBanks')]}
-                      style={{marginTop: 40, marginHorizontal: 20}}/>
+                      style={{marginTop: 40, marginHorizontal: 20, marginBottom: 10}}/>
             }
 
             <Beneficiaries_SendMoney_Context.Provider value={{

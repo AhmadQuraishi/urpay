@@ -4,7 +4,7 @@ import type {APIHeaderType} from '../util/types';
 import TransfersMapping from './transfers.mapping';
 import type {
     TransactionDetailsReqType,
-    TransactionHistoryReqType,
+    TransactionHistoryReqType, WalletToBankReqType, WalletToBankValidateReqType,
     WalletToMerchantExecutionReqType,
     WalletToMerchantValidationReqType,
     WalletToMobileExecutionReqType,
@@ -170,6 +170,40 @@ class Transfers extends TransfersMapping {
                 type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.transactionDetailsRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async walletToBankValidation(req: WalletToBankValidateReqType): any {
+        const FUNCTION_URL = `v1/cashouts/consumers/iban/validate`;
+
+        const requestData = this.walletToBankValidateReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.walletToBankValidateRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async walletToBankExecute(req: WalletToBankValidateReqType): any {
+        const FUNCTION_URL = `v1/cashouts/consumers/iban/execute`;
+
+        const requestData = this.walletToBankExecuteReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.walletToBankExecuteRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

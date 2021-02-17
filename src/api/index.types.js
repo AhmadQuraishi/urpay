@@ -10,6 +10,7 @@ import type {NotificationInterface} from './notifications.types';
 import type {APIConstantsInterface} from './_constants.types';
 import type {MoneyRequestInterface} from './moneyRequest.types';
 import type {GeneralInterface} from './general.types';
+import type {BeneficiariesInterface} from './beneficiaries.types';
 import type {HelpCenterInterface} from './helpCenter.types';
 import type { CardsInterface } from "./cards.types";
 
@@ -35,5 +36,6 @@ export interface IndexInterface {
         HelpCenter: HelpCenterInterface,
         General: GeneralInterface,
         Cards:CardsInterface
+        Beneficiaries: BeneficiariesInterface
     }
 }

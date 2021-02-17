@@ -45,8 +45,8 @@ export const Registration_AbsherVerification = (props: Props) => {
                 props.close();
             }
         } catch (e) {
-            props.close();
             dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'), e);
+            props.close();
         }
     };
 

@@ -15,7 +15,7 @@ import type {
   CardRiskPreferencesInquiryReqType, CardRiskPreferencesInquiryResType,
   CardFailoverManageReqType, CardFailoverManageResType, CardIssuanceResType,
   CardIssuanceReqType, CreditCardTransactionsInquiryReqType,
-  CreditCardTransactionsInquiryReqType,
+  CreditCardTransactionsInquiryResType,
 
 } from "./cards.types";
 

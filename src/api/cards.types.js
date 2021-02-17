@@ -426,12 +426,12 @@ export type CardClaimManageResType = {
 }
 
 export type CardClaimsInquiryReqType = {
-  cardId: string
-  customerCode?: string
-  claimId?: number
-  TlogId?: number
-  claimReason: string
-  claimStatus: string
+  cardId: string,
+  customerCode?: string,
+  claimId?: number,
+  TlogId?: number,
+  claimReason: string,
+  claimStatus: string,
 }
 export type CardClaimsInquiryResType =
   {
@@ -518,9 +518,7 @@ export type CardClaimsInquiryResType =
   }[]
 
 
-{
-
-  export type CardFailoverManageReqType =
+export type CardFailoverManageReqType =
     {
       Vpan: string,
       customerCode: string,
@@ -534,7 +532,7 @@ export type CardClaimsInquiryResType =
         }[]
 
     }
-}
+
 export type CardFailoverManageResType = {}
 
 export type CardIssuanceReqType = {

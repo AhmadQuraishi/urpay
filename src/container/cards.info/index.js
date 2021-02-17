@@ -15,7 +15,9 @@ import Icon from "../../components/Icons";
 import { CardDetailsContext } from "../cards";
 import { SliderModal_Expandable } from "../../components/SliderModal.Expandable";
 
-type Props = {};
+type Props = {
+  cardInfo: { cardName: string, cardNumber: string, expirationDate: string, cvv: string },
+};
 
 export const Cards_Info = (props: Props) => {
   const { t } = useTranslation();
@@ -35,21 +37,21 @@ export const Cards_Info = (props: Props) => {
                             bgOpacity={1}>
       <View style={style.tapAndPay}>
         <Text style={style.tapAndPayText}>{t("general.cardHolderName")}</Text>
-        <Text style={style.apiText}>{"Modhi Aldughaiyem"}</Text>
+        <Text style={style.apiText}>{props.cardInfo.cardName}</Text>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
           <View>
             <Text style={style.tapAndPayText}>{t("general.cardNumber")}</Text>
-            <Text style={style.apiNumber}>{"2345 2345 2345"}</Text>
+            <Text style={style.apiNumber}>{props.cardInfo.cardNumber}</Text>
           </View>
           <Icon name={"Copy"} width={20} height={20} fill={AppStyles.base_color_10} />
         </View>
         <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
           <View><Text style={style.tapAndPayText}>{t("general.expirationDate")}</Text>
-            <Text style={style.apiText}>{"22/2/1234"}</Text>
+            <Text style={style.apiText}>{props.cardInfo.expirationDate}</Text>
           </View>
 
           <View><Text style={style.tapAndPayText}>{t("general.cvv")}</Text>
-            <Text style={style.apiText}>{"333"}</Text>
+            <Text style={style.apiText}>{props.cardInfo.cvv}</Text>
           </View>
         </View>
       </View>

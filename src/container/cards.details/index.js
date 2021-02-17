@@ -14,6 +14,7 @@ import Card from "../../components/Card";
 import Icon from "../../components/Icons";
 import { CardDetailsContext } from "../cards";
 import { SliderModal_Expandable } from "../../components/SliderModal.Expandable";
+import PageContainer from "../../components/PageContainer";
 
 type Props = {};
 
@@ -85,9 +86,8 @@ export const Cards_Details = (props: Props) => {
 
   };
   return (
-
-    <View style={style.mainContainer}>
-      <ScrollView style={style.scrollView}>
+    <PageContainer withScroll={false} withPadding={false} style={{ top: -90 }}>
+      <ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom: 100 }}>
         <View style={style.appleButton}>
           <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
         </View>
@@ -108,7 +108,6 @@ export const Cards_Details = (props: Props) => {
             </TouchableOpacity>))
         }</View>
 
-        <ScrollView style={style.scrollView} contentContainerStyle={{ height: 300 }}>
 
           <Card style={style.functionPlaceContainer}>
             {/*<ScrollView style={style.scrollView} contentContainerStyle={{ height: 300 }}>*/}
@@ -173,9 +172,8 @@ export const Cards_Details = (props: Props) => {
             {/*</ScrollView>*/}
             {/*</ScrollView>*/}
           </Card>
-        </ScrollView>
       </ScrollView>
-    </View>
+    </PageContainer>
 
 
   );

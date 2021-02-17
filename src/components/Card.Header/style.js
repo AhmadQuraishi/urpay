@@ -5,7 +5,7 @@ import {AppStyles} from '../../App.style';
 const style = StyleSheet.create({
 
 header:{
-  flex:1,
+  flex: 1,
   width: "100%",
   flexDirection: "row",
   alignItems: "flex-start",
@@ -14,7 +14,7 @@ header:{
   paddingLeft: AppStyles.page_padding,
   paddingRight: AppStyles.page_padding,
   paddingTop: AppStyles.header_height / 1.5,
-  //height:AppStyles.header_height
+  height: AppStyles.header_height,
 },
   // topContainer: {
   //   flexDirection: 'row',

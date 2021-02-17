@@ -59,7 +59,7 @@ const style = StyleSheet.create({
   rowContainer: {
     padding: 10,
     flexDirection: "row",
-    justifyContent: "space-around",
+    justifyContent: "space-evenly",
     top: 199,
   },
   columnLine: {
@@ -69,6 +69,10 @@ const style = StyleSheet.create({
   cardTab: {
     flex: 1,
     position: "absolute",
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    alignContent: "center",
     backgroundColor: AppStyles.body_bg_color_5,
     borderBottomLeftRadius: 10,
     borderBottomRightRadius: 10,
@@ -77,13 +81,22 @@ const style = StyleSheet.create({
     top: 140,
   },
   tabText: {
-    top: 20,
+    //top: -20,
     justifyContent: "center",
     alignContent: "center",
+    color: AppStyles.primary_color_2,
+    fontWeight: "bold",
+    paddingHorizontal: 60,
+    paddingVertical: 20,
   },
   centerTab: {
     flex: 1,
     alignItems: "center",
+    alignContent: "center",
+    justifyContent: "center",
+  },
+  icon: {
+    top: 6,
   },
 })
 

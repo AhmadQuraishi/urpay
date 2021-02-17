@@ -1,5 +1,7 @@
 export const en = {
     general: {
+        renewsOn: "Renews On",
+        cashBackEarned: "CashBack Earned",
         cancelCard: "Cancel Card",
         lockCard: "Lock Card",
         changePin: "Change Pin",

@@ -5,6 +5,8 @@ const style = StyleSheet.create({
 
   mainContainer: {
     fontSize: 10,
+    top: 100,
+    marginTop: 0,
   },
   appleButton: {
     justifyContent: "center",
@@ -26,7 +28,7 @@ const style = StyleSheet.create({
     justifyContent: "space-between",
     paddingHorizontal: 15,
     shadowOffset: { width: 0, height: 0 },
-    minWidth: 150,
+    minWidth: 200,
     shadowRadius: 5,
     shadowOpacity: 1,
     shadowColor: `rgba(0, 0, 0, 0.05)`,
@@ -37,7 +39,7 @@ const style = StyleSheet.create({
     backgroundColor: AppStyles.base_color_10,
     transform: [{ translateY: -30 }],
     top: 40,
-    zIndex: 1,
+    //zIndex: 1,
 
   },
   actionContainer: {
@@ -59,11 +61,11 @@ const style = StyleSheet.create({
 
   functionPlaceContainer: {
     backgroundColor: AppStyles.base_color_10,
-    paddingTop: AppStyles.page_padding + 10,
-    paddingBottom: AppStyles.page_padding,
+    //paddingTop: AppStyles.page_padding + 10,
+    // paddingBottom: AppStyles.page_padding,
     paddingHorizontal: 0,
     borderRadius: 0,
-    marginBottom: 10,
+    // marginBottom: 10,
   },
 
 

@@ -15,6 +15,7 @@ type Props = {
   type: "VISA" | "MADA" | "MASTER",
   img?: string,
   cardDetails?: { earned: number, renewedOn: string },
+  onDetailsPress?: ()=>void,
   cardNum: string,
   userName: string,
   style?: any
@@ -72,11 +73,14 @@ export const Cards_CreditCard = (props: Props) => {
         </LinearGradient>
       </View>
       {
-        props.cardDetails ? (<TouchableOpacity><View>
+        props.cardDetails ? (<TouchableOpacity onPress={props.onDetailsPress}><View><TouchableOpacity>
             <View style={style.centerTab}><Card style={style.cardTab}>
-              <Text style={style.tabText}>{t("general.cardInformation")}</Text>
-            </Card></View>
-            <CardDetails cardDetailsProp={props.cardDetailsProp} />
+              <Text style={style.tabText}>{t("general.cardInformation")}
+              </Text>
+              <Icon name={"RightArrow"} width={10} height={10}
+                    fill={AppStyles.base_color_2} style={style.icon} />
+            </Card></View></TouchableOpacity>
+            <CardDetails cardDetails={props.cardDetails} />
           </View></TouchableOpacity>
         ) : null}
 

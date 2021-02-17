@@ -26,19 +26,19 @@ const style = StyleSheet.create({
     color: AppStyles.base_color_6,
   },
   cardContainer: {
+    position: "absolute",
     flex: 1,
     paddingHorizontal: AppStyles.page_padding + 35,
-    //marginTop: 20,
+    marginTop: 20,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
-    //elevation: 5,
+    elevation: 5,
     marginHorizontal: AppStyles.page_padding,
-    height: 150,
+    transform: [{ translateY: -75 }],
 
-    transform: [{ translateY: -30 }],
-    padding: AppStyles.page_padding,
+    //top:-30,
 
 
   },
@@ -53,8 +53,9 @@ const style = StyleSheet.create({
     },
   cards: {
     position: "absolute",
-    height: 400,
+    height: 150,
     width: "100%",
+    //zIndex:2,
   },
   containerCardDetail: {
     position: "relative",
@@ -68,14 +69,14 @@ const style = StyleSheet.create({
     borderColor: AppStyles.base_color_4,
     borderRadius: 50,
     marginHorizontal: "10%",
-    height: 200,
+    //height: 200,
 
 
   },
   lastTransactionHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
-    paddingBottom: 20,
+    paddingBottom: 8,
     marginTop: 0,
     marginHorizontal: 20,
     top: -30,
@@ -87,7 +88,12 @@ const style = StyleSheet.create({
   pageContainer: {
     //backgroundColor:"blue",
   },
-
+  storeName: {
+    fontSize: 12,
+  },
+  currencyStyle: {
+    fontSize: 12,
+  },
 
 });
 export default style;

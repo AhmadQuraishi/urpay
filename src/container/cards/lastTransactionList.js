@@ -21,12 +21,12 @@ export const LastTransactionList = (props) => {
           <Icon name={"RightArrow"} width={20} height={20} />
           <View>
             <Text style={style.storeName}>{"Apple Store"}</Text>
-            <Text style={style.companyName}>{"Apple"}</Text>
+            <Text style={style.storeName}>{"Apple"}</Text>
           </View>
         </View>
         <View>
           <Text style={style.currencyStyle}>{"33.45"}</Text>
-          <Text style={style.dateStyle}>{"22/4/2020"}</Text>
+          <Text style={style.currencyStyle}>{"22/4/2020"}</Text>
         </View>
       </View>
     </SliderModal_Expandable>

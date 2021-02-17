@@ -105,7 +105,7 @@ export const Cards = (props: Props) => {
     const transformArray2 = [];
     const opacityArray2 = [];
     const xSize = 0;
-    let ySize = 100;
+    let ySize = 175;
     for (let x = 0; x < lengthOfAnimation; x++) {
       transformArray.push(new Animated.ValueXY({ x: 0, y: 0 }));
       opacityArray.push(new Animated.Value(0));
@@ -153,12 +153,20 @@ export const Cards = (props: Props) => {
     const opacityArray = [];
     console.log(index);
     for (let x = 0; x < data.length; x++) {
+      if (x !== index) {
+        transformArray.push(Animated.spring(animationListTransform[index], {
+          toValue: { x: 0, y: 225 },
+          // duration: 1500,
+          useNativeDriver: true,
+        }));
+      } else {
+        transformArray.push(Animated.spring(animationListTransform[index], {
+          toValue: { x: 0, y: 200 },
+          // duration: 1500,
+          useNativeDriver: true,
+        }));
+      }
 
-      transformArray.push(Animated.spring(animationListTransform[index], {
-        toValue: { x: 0, y: -50 },
-        // duration: 1500,
-        useNativeDriver: true,
-      }));
       if (x !== index)
         opacityArray.push(Animated.spring(animationListOpacity[x], {
           toValue: 0,
@@ -177,7 +185,10 @@ export const Cards = (props: Props) => {
 
 
   };
+  const navigateToDetails = () => {
 
+
+  };
 
   return (
     <>
@@ -203,12 +214,14 @@ export const Cards = (props: Props) => {
                         <Animated.View style={{
                           opacity: animationListOpacity[index],
                           transform: card.getTranslateTransform(),
+
                         }} key={index}>
 
                           <Cards_CreditCard type={"VISA"} cardNum={cardInfo.cardDetails.responseCardIdentifier.pan}
                                             userName={cardInfo.cardDetails.fullName}
                                             style={style.cards} key={index}
-                                            cardDetailsProp={{ earned: 99, renewedOn: "string" }}
+                                            cardDetails={{ earned: 99, renewedOn: "string" }}
+                                            onDetailsPress={navigateToDetails}
                           />
 
                         </Animated.View>

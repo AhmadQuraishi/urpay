@@ -97,9 +97,7 @@ export const Cards_Details = (props: Props) => {
 
               <TouchableOpacity key={index} onPress={action.action}
                                 style={style.actionContainer}>
-                <View style={style.hrLine}>
 
-                </View>
                 <Icon name={action.icon} width={20} height={20}
                     fill={AppStyles.base_color_2} />
               <Text weight={"regular"} size={5}
@@ -110,9 +108,10 @@ export const Cards_Details = (props: Props) => {
             </TouchableOpacity>))
         }</View>
 
+        <ScrollView style={style.scrollView} contentContainerStyle={{ height: 300 }}>
 
-        <Card style={style.functionPlaceContainer}>
-          <ScrollView style={style.scrollView} contentContainerStyle={{ height: 500 }}>
+          <Card style={style.functionPlaceContainer}>
+            {/*<ScrollView style={style.scrollView} contentContainerStyle={{ height: 300 }}>*/}
             {actionsList.map(elm => (
               <View style={style.functionListContainer}>
                 <Text
@@ -171,8 +170,10 @@ export const Cards_Details = (props: Props) => {
               </View>
 
             ))}
-          </ScrollView>
-        </Card>
+            {/*</ScrollView>*/}
+            {/*</ScrollView>*/}
+          </Card>
+        </ScrollView>
       </ScrollView>
     </View>
 

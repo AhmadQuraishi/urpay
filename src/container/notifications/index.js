@@ -15,6 +15,7 @@ import {Util} from '../../util';
 import Text from '../../components/Text';
 import {Loader} from '../../components/Loader';
 import type {ReducerTypes} from '../../redux/redux.reducers';
+import PageContainer from '../../components/PageContainer';
 
 type Props = {};
 export const Notifications = (props: Props) => {
@@ -167,7 +168,7 @@ export const Notifications = (props: Props) => {
     }, []);
 
     return (
-        <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_5}}>
+        <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
             <AppHeader headerText={t('notifications.notifications')} leftIcon={{icon: 'Back', action: goBack}}/>
             <View style={{padding: AppStyles.page_padding}}>
                 {
@@ -198,6 +199,6 @@ export const Notifications = (props: Props) => {
                 }
             </View>
             <Loader visible={isLoaderShowing}/>
-        </View>
+        </PageContainer>
     );
 };

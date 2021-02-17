@@ -196,7 +196,7 @@ export const SplitBill = (props: Props) => {
 
     return (
         <>
-            <PageContainer withPadding={false}>
+            <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
                 <AppHeader leftIcon={{icon: 'Back', action: goBack}} headerText={t('splitBill.splitBill')}/>
                 <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}>
                     {

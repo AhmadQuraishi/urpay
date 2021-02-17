@@ -14,6 +14,7 @@ import {ManageDevices_Item} from './item';
 import {Loader} from '../../components/Loader';
 import {Util} from '../../util';
 import {Title} from '../../components/Title';
+import {AppStyles} from '../../App.style';
 
 type Props = {};
 export const Profile_ManageDevices = (props: Props) => {
@@ -95,10 +96,11 @@ export const Profile_ManageDevices = (props: Props) => {
         props.navigation.goBack();
     };
     return (
-        <PageContainer withPadding={false}>
+        <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
             <AppHeader headerText={t('profile.manageDevices')} leftIcon={{icon: 'Back', action: goBack}}/>
-            <PageContainer withPadding={true} withScroll={true} style={{paddingTop: 20}}>
-                <Title title={t('profile.loggedInDevices')} style={{marginBottom:20}}/>
+            <PageContainer withPadding={true} withScroll={true} style={{paddingTop: 20}}
+                           bgColor={AppStyles.body_bg_color_5}>
+                <Title title={t('profile.loggedInDevices')} style={{marginBottom: 20}}/>
                 {
                     devicesList === null ?
                         <ActivityIndicator/>

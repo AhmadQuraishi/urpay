@@ -38,15 +38,16 @@ export const Cards_Add_SelectTheme = (props: Props) => {
     return (
         <PageContainer withPadding={false}>
             <AppHeader headerText={'Product Type'} leftIcon={{icon: 'Back', action: goBack}}/>
-            <PageContainer withPadding={true} withScroll={true} style={{paddingTop: 20}}>
-                <Title title={'SELECT THEME'}/>
-                <Cards_SelectCard_CardsList setSelectedCardIndex={setSelectedCard}
-                                            selectedCardIndex={props.route.params.cardIndex}/>
-                <CardsList_CardsType/>
-                {/*<Cards_SelectCard_Features selectedCardIndex={selectedCardIndex}/>*/}
+            <PageContainer withPadding={true} withScroll={true} style={{paddingTop: 20, paddingBottom: 20, flex: 1}}>
+                <View style={{flex: 1}}>
+                    <Title title={'SELECT THEME'}/>
+                    <Cards_SelectCard_CardsList setSelectedCardIndex={setSelectedCard}
+                                                selectedCardIndex={props.route.params.cardIndex}/>
+                    <CardsList_CardsType/>
+                    {/*<Cards_SelectCard_Features selectedCardIndex={selectedCardIndex}/>*/}
+                </View>
                 <Button label={'Select'} action={submit} type={'primary'} style={{marginTop: 20}}/>
             </PageContainer>
-
         </PageContainer>
     );
 };

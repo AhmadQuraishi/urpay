@@ -12,6 +12,9 @@ const style = StyleSheet.create({
         height: 100,
         marginRight: 10,
     },
+    addressText:{
+        marginVertical:1
+    }
 });
 
 export default style;

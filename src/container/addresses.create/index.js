@@ -16,7 +16,9 @@ import Button from '../../components/Button';
 import Switcher from '../../components/inputFields/Switcher';
 import Text from '../../components/Text';
 
-type Props = {};
+type Props = {
+    close: ()=>void,
+};
 export const Addresses_Create = (props: Props) => {
     const dispatch = useDispatch();
     const [regionList, setRegionList] = React.useState([]);
@@ -37,9 +39,6 @@ export const Addresses_Create = (props: Props) => {
         }
     };
 
-    const goBack = () => {
-        props.navigation.goBack();
-    };
 
     const onSubmit = (values: any) => {
         console.log(values);
@@ -47,7 +46,7 @@ export const Addresses_Create = (props: Props) => {
 
     return (
         <PageContainer withPadding={false}>
-            <AppHeader headerText={'Add New Address'} leftIcon={{icon: 'Back', action: goBack}}/>
+            <AppHeader headerText={'Add New Address'} leftIcon={{icon: 'Back', action: props.close}}/>
             <Form initialValues={{}} onSubmit={onSubmit}
                   validateSchema={Util.FormValidations.registration}>
                 {

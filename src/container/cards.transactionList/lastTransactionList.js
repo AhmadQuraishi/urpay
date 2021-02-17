@@ -26,26 +26,25 @@ export const LastTransactionList = (props) => {
     callAPI();
   });
   const callAPI = () => {
-    try {
-      const response = await API.API_Calls.Cards.getCardsListInquiry(
-        { consumerId: reduxState.UserDetails.consumerId },
-      );
-      if (response.withError === true) {
-        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
-      } else {
-        const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
-        setData(newData);
-      }
-    } catch (e) {
-      if (e?.errorCode === "E430063") {
-        if (data === null) {
-          setData([]);
-        }
-      } else {
-        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
-      }
-    }
-
+    // try {
+    //   const response = await API.API_Calls.Cards.getCardsListInquiry(
+    //     { consumerId: reduxState.UserDetails.consumerId },
+    //   );
+    //   if (response.withError === true) {
+    //     dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+    //   } else {
+    //     const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
+    //     setData(newData);
+    //   }
+    // } catch (e) {
+    //   if (e?.errorCode === "E430063") {
+    //     if (data === null) {
+    //       setData([]);
+    //     }
+    //   } else {
+    //     dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+    //   }
+    // }
   };
 
   return (

@@ -1,5 +1,10 @@
 export const en = {
     general: {
+        cardHolderName: "Card Holder Name",
+        cardName: "Card Name",
+        cardNumber: "Card Number",
+        expirationDate: "Expiration Date",
+        cvv: "CVV",
         renewsOn: "Renews On",
         cashBackEarned: "CashBack Earned",
         cancelCard: "Cancel Card",

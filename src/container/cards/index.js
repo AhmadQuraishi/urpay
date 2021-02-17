@@ -23,7 +23,7 @@ import { SetLoginStatus } from "../../redux/redux.actions/setLoginStatus";
 import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
 import { TapAndPay } from "./tapAndPay";
 import { LastTransactionList } from "../cards.transactionList/lastTransactionList";
-
+import { Cards_Info } from "../cards.info";
 type Props = {};
 
 export const CardDetailsContext = React.createContext(null);
@@ -38,12 +38,13 @@ export const Cards = (props: Props) => {
   const reduxState: ReducerTypes = useSelector(state => state);
   const scrollRef = React.useRef();
   const [heightHead, setHeightHead] = React.useState(100);
-  //const [showDetails, setShowDetails] = React.useState(false);
+  const [showCardDetails, setShowCardDetails] = React.useState(false);
   const [vPan, setvPan] = React.useState(null);
   const [cardDetails, setCardDetails] = React.useState(null);
   const [cardDetailsProp, setCardDetailsProp] = React.useState(null);
   const modalRef = React.useRef();
   const modalRef2 = React.useRef();
+  const modalRef3 = React.useRef();
   const disableTxnModalSlider = React.useRef(false);
 
   React.useEffect(() => {
@@ -182,7 +183,7 @@ export const Cards = (props: Props) => {
 
   };
   const navigateToDetails = () => {
-
+    setShowCardDetails(true);
 
   };
 
@@ -237,13 +238,12 @@ export const Cards = (props: Props) => {
         {/*{cardDetailsProp ? null :*/}
         {/*  <View style={style.addButton}><AddCardButton title={"Add New Card"} onPress={goBack} /></View>}*/}
         {/*</PageContainer>*/}
-
-
         {/*{cardDetails ? <LastTransactionList modalRef={modalRef2} /> :*/}
         {/*  <TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />}*/}
         {/*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
+
       </CardDetailsContext.Provider>
-      {cardDetails ? <LastTransactionList modalRef={modalRef2} cardDetails={cardDetails} /> :
+      {cardDetails ? <Cards_Info modalRef={modalRef3} /> :
         <TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />}
     </>
 

@@ -72,6 +72,11 @@ class Constants {
         WALLET_NUM: 'WALLET_NUMBER',
         TERM_ID: 'TERMINAL_ID',
     };
+
+    NOTIFICATION_MANAGE_MODE={
+        ALL:'A',
+        SINGLE:'S'
+    }
 }
 
 module.exports = new Constants();

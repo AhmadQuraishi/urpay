@@ -57,6 +57,7 @@ export const ar = {
         perMonth: 'Month',
         split: 'تقسيم',
         skip: 'تخطي',
+        confirm: 'Confirm',
         transactionRequestType: {
             PAY: ' مدفوعات المحفظة',
             PAY_WALLET: ' مدفوعات المحفظة',
@@ -100,6 +101,7 @@ export const ar = {
             19: 'For a richer and more secure experience we have enabled notifications on this device',
             20: 'For a richer and more secure experience please enable the notifications on this device',
             21: 'Card number must be at least 13 digits',
+            22: 'Device has been removed',
         },
     },
     dashboard: {
@@ -280,6 +282,7 @@ export const ar = {
         loggedInDevices: 'Logged In Devices',
         messages: {
             1: 'Not able to get devices list',
+            2: 'Device has been removed successfully',
         },
     },
     authentication: {
@@ -341,10 +344,14 @@ export const ar = {
         saveAndSend: 'Save & Send',
         saveAndexit: 'Save & Exit',
         relationship: 'Relationship',
+        other: 'Other',
         messages: {
             1: 'ادخل الاسم كامل ',
             2: 'Enter the relationship',
             3: 'Beneficiary has been added successfully',
+            4: 'Please enter a valid iban number',
+            5: 'Please specify',
+            6: 'Your beneficiary with ID',
         },
     },
     requests: {
@@ -408,6 +415,8 @@ export const ar = {
         splitBillBetween: 'Split Bill Between',
         splitEven: 'Split Even',
         byAmt: 'By Amount',
+        you: 'You',
+        contribution: 'My contribution',
         messages: {
             1: 'Entered amount is grater than transaction amount !',
         },
@@ -493,6 +502,8 @@ export const ar = {
         'E430066': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',
         'E430067': 'لم يتم التحقق من رمز التفعيل',
         'E430068': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',
+        'E430102': 'You exceed number of wrong attempts',
+        'E430093': 'you have reached to the maximum allowed number of devices, please delink one of your devices in order to be able to link a new device',
         //==============================
         'E200888': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',
         'E200989': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',

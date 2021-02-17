@@ -49,9 +49,7 @@ export type NotificationManageReqType = {
     messageId?: string,
     messageReadFlag?: boolean,
     messageDeletedFlag?: boolean,
-    messageSnoozedFlag?: boolean,
-    userAction?: string,
-    notificationMethod?: string
+    mode?: string,
 }
 
 export type NotificationManageResType = {}

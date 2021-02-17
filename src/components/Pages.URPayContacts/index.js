@@ -81,7 +81,7 @@ export const Pages_URPayContacts = (props: Props) => {
     };
 
     return (
-        <PageContainer withPadding={false}>
+        <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
             <AppHeader
                 headerText={'Contacts List'}
                 statusBarColor={AppStyles.primary_color_2}
@@ -94,7 +94,7 @@ export const Pages_URPayContacts = (props: Props) => {
                 <TextInput onChangeText={onSearch} style={style.searchInput}
                            placeholder={'Please enter'} placeholderTextColor={AppStyles.base_color_4}/>
             </View>
-            <PageContainer withScroll={true} withPadding={true} style={{paddingTop: 30, paddingBottom: 100}}>
+            <PageContainer withScroll={true} withPadding={true} bgColor={AppStyles.body_bg_color_5} style={{paddingTop: 30, paddingBottom: 100}}>
                 <FlatList
                     data={filteredContacts || urPayContacts}
                     renderItem={renderItem}

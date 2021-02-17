@@ -30,8 +30,8 @@ export const SplitBill_ContactsInput = (props: Props) => {
     const evenSplitAmt = parseFloat(props.txnAmt) / (props.selectedContacts.length + 1);
     const fieldValue = props.values.amt ? parseFloat(props.values.amt[props.mobile]) : 0;
 
-    if (props.selectedTab === 0 && props.isMyContribution !== true && fieldValue !== evenSplitAmt) {
-        props.setFieldValue(`amt.${props.mobile}`, evenSplitAmt.toString());
+    if (props.selectedTab === 0 && props.isMyContribution !== true && fieldValue.toFixed(2) !== evenSplitAmt.toFixed(2)) {
+        props.setFieldValue(`amt.${props.mobile}`, evenSplitAmt.toFixed(2));
     }
 
     //remove item from selected contacts and after re-render removeFields function will remove it from the form

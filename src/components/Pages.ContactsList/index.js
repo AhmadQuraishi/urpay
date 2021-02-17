@@ -21,6 +21,7 @@ import Animated from 'react-native-reanimated';
 import {ActivityIndicator} from '../ActivityIndicator';
 import {ContactsList_SyncingContacts} from './syncing';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
+import PageContainer from '../PageContainer';
 
 type Props = {
     type: 'sendMoney' | 'requestMoney',
@@ -189,8 +190,8 @@ class Pages_ContactsList extends React.Component<Props, State> {
 
         const result = _.filter(this.state.contacts_beneficiaries_list, (contact) => {
             return (
-                contact.fullName.toLowerCase().indexOf(value.trim().toLowerCase()) > -1 ||
-                contact.mobile.indexOf(value.trim().toLowerCase()) > -1 ||
+                contact.fullName?.toLowerCase().indexOf(value.trim().toLowerCase()) > -1 ||
+                contact.mobile?.indexOf(value.trim().toLowerCase()) > -1 ||
                 contact.iban?.indexOf(value.trim().toLowerCase()) > -1
             );
         });
@@ -300,7 +301,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
     render() {
         const {t, type} = this.props;
         return (
-            <View style={style.mainContainer}>
+            <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
                 <AppHeader
                     headerText={type === 'sendMoney' ? t('sendMoney.sendMoney') : t('sendMoney.requestMoney')}
                     statusBarColor={AppStyles.primary_color_2}
@@ -380,7 +381,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
                     isShowing={this.props.ContactsList === null || this.state.beneficiariesList === null}/>
 
 
-            </View>
+            </PageContainer>
         );
     }
 

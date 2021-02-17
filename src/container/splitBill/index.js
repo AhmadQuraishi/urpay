@@ -142,9 +142,10 @@ export const SplitBill = (props: Props) => {
 
 
     const renderFirstRow = () => {
+        //todo check with BE - branch name is not coming
         return (
             {
-                leftValue: `${txnDetails.merchantName} - ${txnDetails.branchName}`,
+                leftValue: `${txnDetails.merchantName}`,
                 rightValue: {
                     val: Util.Functions.MoneyFormat(txnDetails.amount),
                     currency: t('general.sar'),
@@ -195,7 +196,7 @@ export const SplitBill = (props: Props) => {
 
     return (
         <>
-            <PageContainer withPadding={false}>
+            <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
                 <AppHeader leftIcon={{icon: 'Back', action: goBack}} headerText={t('splitBill.splitBill')}/>
                 <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}>
                     {
@@ -239,7 +240,7 @@ export const SplitBill = (props: Props) => {
                                                         setSelectedContacts={setSelectedContacts}
                                                         setFieldValue={setFieldValue}
                                                         isMyContribution={true} totalAmt={sum}
-                                                        name={'You'} mobile={'Contripution'}
+                                                        name={t('splitBill.you')} mobile={t('splitBill.contribution')}
                                                         img={reduxState.UserDetails.profilePic ? Util.Functions.GetProfileImageURI(reduxState.UserDetails.profilePic, 'small') : null}
                                                     />
 

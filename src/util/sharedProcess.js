@@ -206,6 +206,10 @@ class SharedProcess {
             } else {
                 RootReducer.dispatch(SetUserDetails({
                     consumerName: {en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar},
+                    consumerFirstName: {
+                        en: consumerDetails.body.firstName.en,
+                        ar: consumerDetails.body.firstName.ar,
+                    },
                     consumerStatus: consumerDetails.body.status,
                     status: consumerDetails.body.status,
                     showProfilePic: consumerDetails.body.showProfilePic,

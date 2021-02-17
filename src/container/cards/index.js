@@ -40,7 +40,6 @@ export const Cards = (props: Props) => {
 
     const callAPI = async (pageNumber = 0) => {
         try {
-
             const response = await API.API_Calls.Cards.getCardsListInquiry(
                 {consumerId: reduxState.UserDetails.consumerId},
             );

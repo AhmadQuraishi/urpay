@@ -189,8 +189,8 @@ class Pages_ContactsList extends React.Component<Props, State> {
 
         const result = _.filter(this.state.contacts_beneficiaries_list, (contact) => {
             return (
-                contact.fullName.toLowerCase().indexOf(value.trim().toLowerCase()) > -1 ||
-                contact.mobile.indexOf(value.trim().toLowerCase()) > -1 ||
+                contact.fullName?.toLowerCase().indexOf(value.trim().toLowerCase()) > -1 ||
+                contact.mobile?.indexOf(value.trim().toLowerCase()) > -1 ||
                 contact.iban?.indexOf(value.trim().toLowerCase()) > -1
             );
         });

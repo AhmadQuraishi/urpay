@@ -103,7 +103,7 @@ export const tl = {
         },
     },
     dashboard: {
-        goodMorning: 'Magandang umaga,
+        goodMorning: 'Magandang umaga',
         hello: 'Helo dyan!',
         addMoney: 'Magdagdag ng Pera',
         sendMoney: 'Magpadala ng pera',
@@ -295,7 +295,7 @@ export const tl = {
         verificationCode: ' CODE NG VERIFICATION',
         option: ' Pagpipilian',
         verifyNow: ' patunayan ngayon',
-        no: Hindi,
+        no: 'Hindi',
         absherVerification: ' ABSHER VERIFICATION',
         arbVerification: ' ARB Verification',
         dateOfBirth: ' Araw ng kapanganakan',
@@ -370,7 +370,7 @@ export const tl = {
         today: ' ngayon',
         clearAll: ' Alisin lahat',
         yes: 'Oo',
-        no: ' Hindi',
+        no: 'Hindi',
         clear: ' Malinaw',
         messages: {
             1: 'Are you sure you want to clear all the notifications?',

@@ -23,11 +23,12 @@ export const PrivateRoutes = {
         TRANSACTION_DETAILS: 'TransactionsDetails',
         CAMERA_SCAN: 'CameraScan',
         SPLIT_BILL: 'SplitBill',
-        PROFILE_MANAGE_DEVICES: 'ProfileManageDevices'
+        PROFILE_MANAGE_DEVICES: 'ProfileManageDevices',
     },
     CARDS: {
         ADD_NEW: 'addNewCard',
         ADD_NEW_SELECT_THEME: 'card_select_theme',
+        ADD_NEW_ADDRESS: 'add_new_address',
     },
 };
 export const PublicRoutes = {

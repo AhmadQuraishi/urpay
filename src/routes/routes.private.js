@@ -38,6 +38,7 @@ import {Profile_ManageDevices} from '../container/profile.manageDevices';
 import {Beneficiaries_SendMoney_Confirm} from '../container/sendMoney.beneficiaries.confirm';
 import {CreateBeneficiary_OTP} from '../container/sendMoney.beneficiaries.otp';
 import {CreateBeneficiary_Success} from '../container/sendMoney.beneficiaries.success';
+import {Addresses_Create} from '../container/addresses.create';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -110,6 +111,7 @@ const CardsListRoutes = () => {
             <StackNavigation.Screen name={'Cards'} component={Cards}/>
             <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW} component={Cards_AddNewCard}/>
             <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_SELECT_THEME} component={Cards_Add_SelectTheme}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_ADDRESS} component={Addresses_Create}/>
         </StackNavigation.Navigator>
     );
 };

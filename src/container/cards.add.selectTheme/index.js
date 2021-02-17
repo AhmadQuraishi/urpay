@@ -7,6 +7,7 @@ import {Title} from '../../components/Title';
 import {Cards_SelectCard_CardsList} from './cardsList';
 import Button from '../../components/Button';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import {CardsList_CardsType} from './cardType';
 
 type Props = {
     route: {
@@ -31,7 +32,7 @@ export const Cards_Add_SelectTheme = (props: Props) => {
     };
 
     const submit = () => {
-        console.log('SELECT THEME: ', selectedCardIndex);
+        props.navigation.push(PrivateRoutes.CARDS.ADD_NEW_ADDRESS);
     };
 
     return (
@@ -41,6 +42,7 @@ export const Cards_Add_SelectTheme = (props: Props) => {
                 <Title title={'SELECT THEME'}/>
                 <Cards_SelectCard_CardsList setSelectedCardIndex={setSelectedCard}
                                             selectedCardIndex={props.route.params.cardIndex}/>
+                <CardsList_CardsType/>
                 {/*<Cards_SelectCard_Features selectedCardIndex={selectedCardIndex}/>*/}
                 <Button label={'Select'} action={submit} type={'primary'} style={{marginTop: 20}}/>
             </PageContainer>

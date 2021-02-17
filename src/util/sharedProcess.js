@@ -294,7 +294,8 @@ class SharedProcess {
                     let phone = contact.phoneNumbers[y];
                     phone.number = phone.number.replace(/\s/g, '');
                     const index = y;
-                    const allowedMobilesReg = new RegExp('^\\+9665[0-9]{8}|^9665[0-9]{8}|^009665[0-9]{8}|^05[0-9]{8}');
+                    const allowedMobilesReg = new RegExp('^\\+9665[0-9]{8}$|^9665[0-9]{8}$|^009665[0-9]{8}$|^05[0-9]{8}$');
+
                     if (allowedMobilesReg.test(phone.number) === false) {
                         continue;
                     }
@@ -350,12 +351,18 @@ class SharedProcess {
             let finalURPayContactsList = localURPayMobiles;
             try {
                 const diffList = _.filter(mobilesNumber, x => localURPayMobiles.indexOf(x) === -1);
+                for (let x = 0; x < diffList.length; x++) {
+                    if (diffList[x].length !== 13) {
+                        console.log('---- FOUND', diffList[x]);
+                    }
+                }
                 const response = await API.API_Calls.General.consumerContactsFilter({mobileContacts: diffList});
                 /*set current local urPayMobiles as the final and then will check the response if it succeed
                  then will concatinate*/
                 if (response.withError === false) {
                     finalURPayContactsList = _.concat(response.body.activeMobileContacts, localURPayMobiles);
                 }
+                console.log('----->ACTIVE', finalURPayContactsList);
             } catch (e) {
                 console.log(e);
             }

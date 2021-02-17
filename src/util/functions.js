@@ -1049,7 +1049,6 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
@@ -1089,6 +1088,48 @@ class Functions {
                         },
                     ],
                     actionsList: [Constants.ACTIONS_LIST.SHARE],
+                };
+                break;
+
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
+                dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
+                txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
+                txnType = i18n.t(`transactions.${txnData.transactionType}`);
+                receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.senderMobile') : i18n.t('transactions.receiverMobile');
+                isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
+                finalData = {
+                    id: txnData.transactionReferenceId,
+                    topContainer: [
+                        {key1: 'Type', value1: txnReqType, key2: 'Category', value2: txnType},
+                        {
+                            key1: 'Reference Number',
+                            value1: txnData.transactionReferenceId,
+                            key2: 'Date',
+                            value2: dateTimeFormat,
+                        },
+                        {
+                            key1: receiverSenderLabel,
+                            value1: txnData.counterpartPartyNameEn,
+                            key2: `Amount in ${txnData.amount.currency}`,
+                            value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
+                        },
+                    ],
+                    bottomContainer: [
+                        {
+                            key1: receiverSenderBottomContainerLabel,
+                            value1: txnData.counterpartMobileNumber,
+                            key2: '',
+                            value2: ' ',
+                        },
+                        {
+                            key1: `Fees in ${txnData.feeAmount.currency}`,
+                            value1: this.MoneyFormat(txnData.feeAmount.value),
+                            key2: `Vat in ${txnData.feeAmount.currency}`,
+                            value2: this.MoneyFormat(txnData.vatAmount.value),
+                        },
+                    ],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE, Constants.ACTIONS_LIST.SPLIT],
                 };
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:

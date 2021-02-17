@@ -503,6 +503,7 @@ export const ar = {
         'E430067': 'لم يتم التحقق من رمز التفعيل',
         'E430068': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',
         'E430102': 'You exceed number of wrong attempts',
+        'E430093': 'you have reached to the maximum allowed number of devices, please delink one of your devices in order to be able to link a new device',
         //==============================
         'E200888': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',
         'E200989': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',

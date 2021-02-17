@@ -23,6 +23,7 @@ export interface CardsInterface {
   cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
 
   cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): Promise<{ body: CardRiskPreferencesInquiryResType } & APIResponseType>,
+  creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType}& APIResponseType>
 }
 
 export type GetCardsDetailsReqType = {
@@ -144,7 +145,7 @@ export type GetCardsListInquiryResType = {
         title: string,
         firstName: string,
         lastName: string,
-        additional: true,
+        additional: boolean,
         batchNumber: number,
         serviceCode: string,
         kinship: string,
@@ -197,7 +198,7 @@ export type GetCardFeeResType = {
       feeOperation: {
         feeCode: number,
         description: string,
-        cyclic: true
+        cyclic: boolean
       },
       description: string,
       cycleDetails: {
@@ -733,6 +734,131 @@ export type  CardRiskPreferencesInquiryResType = {
       ]
     }
   }[]
-
 }
+export type CreditCardTransactionsInquiryReqType={
+  cardId:string,
+  pageSize:number,
+  pageNumber:number,
+  transactionDateFrom:string,
+  transactionDateTo:string,
+  transactionAmountFrom:number,
+  transactionAmountTo:number,
+  ISOAlphaCodeList:string,
+  transactionStatusList:string,
+  rrn:string,
+  itemId:number,
+  postedFlag:boolean,
+  creditDebitFlag:string,
+  mccList:string
+}
+export type CreditCardTransactionsInquiryResType={
+  PageDetails: {
+    PageSize: number,
+      TotalNumberOfResults: number,
+      CurrentNumberOfResults: number,
+      TotalNumberOfPages: number,
+      CurrentPageNumber: number
+  },
+  CreditCardTransactionList: [
+    {
+      CreditTransactionDetails: {
+        ItemId: number,
+        TlogId: number,
+        AccountNumber: string,
+        ResponseCardIdentifier: {
+          MaskedPan: string,
+          VPan: string,
+          Seqno: number
+        },
+        BillingAmount: {
+          Amount: number,
+          Currency: {
+            CurrCode: string,
+            AlphaCode: string
+          }
+        },
+        TransactionAmount: {
+          Amount: number,
+          Currency: {
+            CurrCode: string,
+            AlphaCode: string
+          }
+        },
+        LocalDate: string,
+        TransmissionDate: string,
+        TransmissionTime: string,
+        SystemDate: string,
+        StatementDate: string,
+        TransactionDate: string,
+        Description: string,
+        TransctionCode: number,
+        TransactionStatus: number,
+        MessageClass:string ,
+        FunctionCode: string,
+        Mcc: number,
+        CardAcceptorId: string,
+        AcquirerId: string,
+        AcquirerCountry: string,
+        AcquirerCountryDetails: {
+          IsoCode: string,
+          Alpha3: string,
+          Alpha2: string,
+          DefaultCurrency: {
+            CurrCode: string,
+            AlphaCode: string
+          },
+          Description: [
+            {
+              Language: string,
+              Description: string
+            }
+          ]
+        },
+        Posted: boolean,
+        Stan: number,
+        RetreivalReferenceNumber: string,
+        CardAcceptorLocation: string,
+        ItemType: number,
+        TerminalCode: string,
+        ApplicationRule: number,
+        UserData: string,
+        AuthorizationAccountNumber: string,
+        Description2: string,
+        Description3: string,
+        ItemCategory: {
+          CategoryCode: string,
+          LocaleDescriptionsList: [
+            {
+              Locale: string,
+              ShortDescription: string,
+              Description: string
+            }
+          ]
+        },
+        ItemSrouce: string,
+        ReferenceCode: string,
+        ReferenceType: number,
+        CreditDebit: string,
+        CreditTransactionMarkup: {
+          MinimumMarkupAmount: {
+            Amount: number,
+            Currency: {
+              CurrCode: string,
+              AlphaCode: string
+            }
+          },
+          MarkupPercentage: number,
+          MarkupAmount: number,
+          ConversionRate: number
+        }
+      },
+      AdditionalTransactionDetails: {
+        ApprovalCode: string,
+        CardAcceptorName: string,
+        CardAcceptorCity: string
+      }
+    }
+  ]
+}
+
 

@@ -29,19 +29,21 @@ type State = {
 class Registration_IDVerification extends React.Component<Props, State> {
 
     setupCard: Array<OptionCardProps> = [
-        {
-            primaryAction: {
-                label: this.props.t('authentication.verifyNow'),
-                action: this.verify.bind(this, 'arb'),
-            },
-            secondaryAction: {
-                label: this.props.t('authentication.no'),
-                action: this.notCustomerOf.bind(this, 'arb'),
-            },
-            header: {text: this.props.t('authentication.messages.6')},
-            subHeader: {text: this.props.t('authentication.messages.7')},
-            subTitle: {text: `${this.props.t('authentication.option')} 1`},
-        },
+        //check if we are in registration flow and hide arb option in case of failed to verify before
+        ...this.props.route?.params?.notARB === true ? [] : [
+            {
+                primaryAction: {
+                    label: this.props.t('authentication.verifyNow'),
+                    action: this.verify.bind(this, 'arb'),
+                },
+                secondaryAction: {
+                    label: this.props.t('authentication.no'),
+                    action: this.notCustomerOf.bind(this, 'arb'),
+                },
+                header: {text: this.props.t('authentication.messages.6')},
+                subHeader: {text: this.props.t('authentication.messages.7')},
+                subTitle: {text: `${this.props.t('authentication.option')} 1`},
+            }],
         {
             primaryAction: {
                 label: this.props.t('authentication.verifyNow'),
@@ -74,6 +76,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
 
     constructor(props) {
         super(props);
+        const {route} = this.props;
         this.state = {
             activeOptionIndex: null,
             verificationType: null,
@@ -161,7 +164,9 @@ class Registration_IDVerification extends React.Component<Props, State> {
                         this.props.SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN);
                     }
                 } else {
-                    this.setState({activeOptionIndex: 2});
+                    const {route} = this.props;
+
+                    this.setState({activeOptionIndex: route?.params?.notARB === true ? 1 : 2});
                 }
                 break;
             case 'yakeen':

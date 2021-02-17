@@ -1,6 +1,6 @@
 // @flow
 import * as React from "react";
-import { TouchableWithoutFeedback, View } from "react-native";
+import { TouchableOpacity, View } from "react-native";
 import style from "./style";
 import LinearGradient from "react-native-linear-gradient";
 import { AppStyles } from "../../App.style";
@@ -9,17 +9,19 @@ import Text from "../Text";
 import { Util } from "../../util";
 import { CardDetails } from "./cardDetails";
 import Card from "../Card";
+import { useTranslation } from "react-i18next";
 
 type Props = {
   type: "VISA" | "MADA" | "MASTER",
   img?: string,
   cardDetails?: { earned: number, renewedOn: string },
+  onDetailsPress?: ()=>void,
   cardNum: string,
   userName: string,
   style?: any
 };
 export const Cards_CreditCard = (props: Props) => {
-
+  const { t } = useTranslation();
   const renderCardType = () => {
     const { cardNum } = props;
     const icon = Util.Functions.RenderCardTypeIcon(cardNum);
@@ -70,14 +72,17 @@ export const Cards_CreditCard = (props: Props) => {
           </View>
         </LinearGradient>
       </View>
-      {props.showDetails ? (<View>
-          <View style={style.centerTab}><Card style={style.cardTab}>
-
-          </Card></View>
-
-          {props.cardDetails ? <CardDetails cardDetails={props.cardDetails} /> : null}
-        </View>
-      ) : null}
+      {
+        props.cardDetails ? (<TouchableOpacity onPress={props.onDetailsPress}><View><TouchableOpacity>
+            <View style={style.centerTab}><Card style={style.cardTab}>
+              <Text style={style.tabText}>{t("general.cardInformation")}
+              </Text>
+              <Icon name={"RightArrow"} width={10} height={10}
+                    fill={AppStyles.base_color_2} style={style.icon} />
+            </Card></View></TouchableOpacity>
+            <CardDetails cardDetails={props.cardDetails} />
+          </View></TouchableOpacity>
+        ) : null}
 
     </View>
   );

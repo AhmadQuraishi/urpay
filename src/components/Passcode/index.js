@@ -84,7 +84,7 @@ class Passcode extends React.Component<Props, State> {
                     {this.state.showOTPFields &&
                     <PasscodeAnimationsFields ref={this._inputField} onSubmit={this.props.onSubmit}/>}
                     {this.props.forgotPasswordVisable&&
-                    <TouchableOpacity onPress={this.props.forgotPasswordAction}>
+                    <TouchableOpacity style={{marginTop:200}} onPress={this.props.forgotPasswordAction}>
                         <Text weight={"bold"} size={5} style={style.forgot}>
                             Did you forget Your password?
                         </Text></TouchableOpacity>}

@@ -20,7 +20,7 @@ const style = StyleSheet.create({
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'flex-end',
-        paddingBottom: 10,
+        paddingBottom: 20,
         backgroundColor: AppStyles.body_bg_color_1,
         paddingLeft: AppStyles.page_padding,
         paddingRight: AppStyles.page_padding,

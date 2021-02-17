@@ -7,6 +7,8 @@ import {useTranslation} from 'react-i18next';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useDispatch, useSelector} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
+import {SliderModal} from '../../components/SliderModal';
+import {Util} from '../../util';
 
 
 type Props = {
@@ -45,11 +47,12 @@ export const Registration_AbsherVerification_OTP = (props: Props) => {
         }
     }, []);
     return (
-        <Modal visible={true} animationType={'slide'}>
+        <SliderModal heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}
+                     visible={true} animationType={'slide'} isModal={false}>
             <View style={{flex: 1}}>
                 <OTP close={close} onSubmit={onSubmit} title={t('authentication.absherVerification')}
                      message={t('authentication.messages.3')} submitting={submitting}/>
             </View>
-        </Modal>
+        </SliderModal>
     );
 };

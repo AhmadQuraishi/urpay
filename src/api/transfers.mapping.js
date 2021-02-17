@@ -2,11 +2,17 @@
 import type {APIResponseStructureType, APIResponseType} from '../util/types';
 import type {
     MoneyGiftReqType,
-    TransactionDetailsReqType, TransactionDetailsResType, TransactionHistoryReqType, TransactionHistoryResType,
+    TransactionDetailsReqType,
+    TransactionDetailsResType,
+    TransactionHistoryReqType,
+    TransactionHistoryResType, WalletToBankExecuteReqType, WalletToBankExecuteResType,
+    WalletToBankReqType, WalletToBankResType, WalletToBankValidateReqType, WalletToBankValidateResType,
     WalletToMerchantExecutionReqType,
     WalletToMerchantExecutionResType,
     WalletToMerchantValidationReqType,
-    WalletToMerchantValidationResType, WalletToMobileExecutionReqType, WalletToMobileExecutionResType,
+    WalletToMerchantValidationResType,
+    WalletToMobileExecutionReqType,
+    WalletToMobileExecutionResType,
     WalletToMobileValidationReqType,
     WalletToMobileValidationResType,
     WalletToWalletExecutionReqType,
@@ -448,6 +454,91 @@ class TransfersMapping {
                         value: body.vatAmount.value,
                         currency: body.vatAmount.currency,
                     },
+                },
+            }
+        );
+    }
+
+
+    walletToBankValidateReq(req: WalletToBankValidateReqType): any {
+        return ({
+            amount: {
+                value: req.amount,
+                currency: req.currency,
+            },
+            sourceWalletNumber: req.sourceWalletNumber,
+            targetAdhocBeneficiaryFullName: req.targetAdhocBeneficiaryFullName,
+            targetAdhocBeneficiaryIBAN: req.targetAdhocBeneficiaryIBAN,
+            transactionRequestType: req.transactionRequestType,
+        });
+    }
+
+    walletToBankValidateRes(res: any): { body: WalletToBankValidateResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: body.fees.map(fees => ({
+                    category: fees.category,
+                    feeAmt: {value: fees.feeAmount.value, currency: fees.feeAmount.currency},
+                    percentage: fees.percentage,
+                    paymentType: fees.type,
+                    vatAmt: {value: fees.vatAmount.value, currency: fees.vatAmount.currency},
+                })),
+            }
+        );
+    }
+
+
+    walletToBankExecuteReq(req: WalletToBankExecuteReqType): any {
+        return ({
+            amount: {
+                currency: req.currency,
+                value: req.amount,
+            },
+            sourceWalletNumber: req.sourceWalletNumber,
+            targetAdhocBeneficiaryBankCode: req.targetAdhocBeneficiaryBankCode,
+            targetAdhocBeneficiaryFullName: req.targetAdhocBeneficiaryFullName,
+            targetAdhocBeneficiaryIBAN: req.targetAdhocBeneficiaryIBAN,
+            transactionDescription: req.transactionDescription,
+            transactionPurpose: req.transactionPurpose,
+            transactionRequestType: req.transactionRequestType,
+        });
+    }
+
+    walletToBankExecuteRes(res: any): { body: WalletToBankExecuteResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    txnRef: body.transactionReferenceId,
+                    bankTxnId: body.bankTransactionId,
+                    transactionStatus: body.transactionStatus,
                 },
             }
         );

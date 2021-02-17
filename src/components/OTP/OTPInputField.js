@@ -1,6 +1,6 @@
 // @flow
 import React, {Component, useState, useEffect, useRef, useImperativeHandle} from 'react';
-import {View, TextInput, Animated, TouchableWithoutFeedback, TouchableOpacity,Platform} from 'react-native';
+import {View, TextInput, Animated, TouchableWithoutFeedback, TouchableOpacity, Platform} from 'react-native';
 import style from './style';
 import Text from '../Text';
 import {AppStyles} from '../../App.style';
@@ -62,8 +62,8 @@ export class OTPInputField extends Component<Props, States> {
      * @returns {Promise<void>}
      */
     onInputChange: * = async (somthong): * => {
-        const value =somthong
-        console.log("hrtr",value);
+        const value = somthong;
+
         const animationList = [];
         // loop over all fields views and create animation for each one based on the field status(active or not)
         for (let x = 0; x < this.props.count; x++) {
@@ -75,22 +75,23 @@ export class OTPInputField extends Component<Props, States> {
                 }),
             );
         }
-        console.log("hi")
+
         this.setState({passcode: value});
         if (value.length === this.props.count) {
             this.onSubmit(value);
         }
         //start the animation in parallel
         Animated.parallel(animationList).start();
-        console.log("hi2")
+
     };
 
     inputPressed: * = () => {
-      if(Platform.OS==="android"){
-        this.inputRef.current.blur();
-        setTimeout(()=>{
-            this.inputRef.current.focus();
-        },200);}
+        if (Platform.OS === 'android') {
+            this.inputRef.current.blur();
+            setTimeout(() => {
+                this.inputRef.current.focus();
+            }, 200);
+        }
 
     };
 
@@ -173,7 +174,7 @@ export class OTPInputField extends Component<Props, States> {
                 </TouchableWithoutFeedback>
                 {
                     typeof this.props.resendAction === 'function' &&
-                        <OTP_ResendAction action={this.resendAction}/>
+                    <OTP_ResendAction action={this.resendAction}/>
                 }
             </>
         );

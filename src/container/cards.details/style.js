@@ -4,14 +4,14 @@ import { AppStyles } from "../../App.style";
 const style = StyleSheet.create({
 
   mainContainer: {
-    flex: 1,
-    //position:'absolute',
-    //padding: 20,
-    //flexDirection: "column",
-    //marginBottom: 10,
-    backgroundColor: "transparent",
-    alignItems: "center",
+    fontSize: 10,
+    top: -90,
+    marginTop: 0,
 
+  },
+  appleButton: {
+    justifyContent: "center",
+    alignItems: "center",
   },
   addApple: {
     height: 60,
@@ -28,42 +28,55 @@ const style = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     paddingHorizontal: 15,
-    alignItems: "center",
-    alignSelf: "center",
     shadowOffset: { width: 0, height: 0 },
-    minWidth: 150,
+    minWidth: 200,
     shadowRadius: 5,
     shadowOpacity: 1,
-    shadowColor: `rgba(0, 0, 0, 0.3)`,
+    shadowColor: `rgba(0, 0, 0, 0.05)`,
     elevation: 5,
     marginHorizontal: AppStyles.page_padding,
     borderRadius: 60 / 2,
     height: 60,
     backgroundColor: AppStyles.base_color_10,
-    // transform: [{translateY: -30}],
-    top: 20,
-    zIndex: 1,
-  },
-  actionContainer: {
-    // marginHorizontal: 15,
-    flexDirection: "column",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  cardFunctionList: {
-    width: "100%",
-    borderTopLeftRadius: 15,
-    borderTopRightRadius: 15,
-  },
-  marketPlaceContainer: {
-    backgroundColor: AppStyles.base_color_10,
-    paddingTop: AppStyles.page_padding + 10,
-    paddingBottom: AppStyles.page_padding,
-    paddingHorizontal: 0,
-    borderRadius: 0,
-    marginBottom: 10,
+    transform: [{ translateY: -30 }],
+    top: 40,
+    //zIndex: 1,
 
   },
+  actionContainer: {
+    marginHorizontal: 15,
+    //flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    //width:"100%",
+    backgroundColor: "transparent",
+
+  },
+  cardFunctionList: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginHorizontal: 15,
+  },
+
+
+  functionPlaceContainer: {
+    backgroundColor: AppStyles.base_color_10,
+    //paddingTop: AppStyles.page_padding + 10,
+    // paddingBottom: AppStyles.page_padding,
+    paddingHorizontal: 0,
+    borderRadius: 0,
+    // marginBottom: 10,
+  },
+
+
+  functionItemBorder: {
+    height: 1,
+    backgroundColor: AppStyles.base_color_8,
+    marginHorizontal: 20,
+    marginVertical: 10,
+  },
+
 
 });
 

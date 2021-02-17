@@ -23,6 +23,7 @@ import {Profile_ChangeBiometricStatus_Passcode} from '../profile.changeBiometric
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 import {GradientContainer} from '../../components/GradientContainer';
 import SetUserDetails from '../../redux/redux.actions/setUserDetails';
+import {PrivateRoutes} from '../../routes/RoutesList';
 
 const Profile = (props) => {
     const {navigation} = props;
@@ -66,7 +67,16 @@ const Profile = (props) => {
         {
             label: t('profile.yourLimits'),
             icon: 'Preferences',
-            action: () => {navigateToTierLimits()},
+            action: () => {
+                navigateToTierLimits();
+            },
+        },
+        {
+            label: t('profile.manageDevices'),
+            icon: 'Preferences',
+            action: () => {
+                navigation.push(PrivateRoutes.DASHBOARD.PROFILE_MANAGE_DEVICES);
+            },
         },
     ];
 
@@ -310,7 +320,6 @@ const Profile = (props) => {
                     }}/>
                 </CustomToast>
             </Modal>
-
             {
                 showQR &&
                 <Modal visible={true} transparent={true}>

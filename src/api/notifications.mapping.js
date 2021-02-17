@@ -90,13 +90,10 @@ class NotificationMapping {
 
     notificationManageReq(req: NotificationManageReqType): any {
         return ({
-            functionId: req.functionId,
             messageId: req.messageId,
             messageReadFlag: req.messageReadFlag === true ? 'Y' : 'N',
             messageDeletedFlag: req.messageDeletedFlag === true ? 'Y' : 'N',
-            messageSnoozedFlag: req.messageSnoozedFlag === true ? 'Y' : 'N',
-            userAction: req.userAction,
-            notificationMethod: 'FinTech',
+            mode: req.mode,
         });
     }
 

@@ -38,8 +38,9 @@ export const EnterAmount_AmountSection = (props: Props) => {
         }
 
         if (props.decimalFormatted === false) {
-            props.amountToSendRef.current = value;
+
             if (calculateLimitProgress(value).reachMax === false) {
+                props.amountToSendRef.current = value;
                 setInputFieldVal(value);
                 setAmount(Util.Functions.MoneyFormat(value));
             } else {

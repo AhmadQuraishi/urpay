@@ -44,9 +44,9 @@ const Pages_KYC = (props: Props): any => {
                 ]}
             />
             <Form initialValues={{
-                email: reduxState.UserDetails.email,
-                incomeRange: reduxState.UserDetails.incomeRange,
-                jobCategory: reduxState.UserDetails.jobCategory,
+                email: reduxState.UserDetails.email || '',
+                incomeRange: reduxState.UserDetails.incomeRange || '',
+                jobCategory: reduxState.UserDetails.jobCategory || '',
             }} onSubmit={onSubmit}
                   validateSchema={Util.FormValidations.KYC}>
                 {

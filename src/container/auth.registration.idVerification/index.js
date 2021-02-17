@@ -30,7 +30,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
 
     setupCard: Array<OptionCardProps> = [
         //check if we are in registration flow and hide arb option in case of failed to verify before
-        ...this.props.route?.params.notARB === true ? [] : [
+        ...this.props.route?.params?.notARB === true ? [] : [
             {
                 primaryAction: {
                     label: this.props.t('authentication.verifyNow'),

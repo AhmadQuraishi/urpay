@@ -126,6 +126,7 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
                     await toLogin(passcode);
                 }
             } catch (e) {
+                setSubmitting(false);
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
 
             }

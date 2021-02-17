@@ -47,7 +47,7 @@ class API extends _APIErrorCodes {
             'X-Longitude': data.long || this.headerData.long || '456',
             'X-Client-Id': '1278490422',
             'X-Client-Secret ': '64',
-            'X-Security-Token ': data.securityToken || this.headerData.securityToken || '456',
+            'X-Security-Token ': data.securityToken || this.headerData.securityToken ||undefined,
             'X-Refresh-Security-Token': data.refreshSecurityToken || this.headerData.refreshSecurityToken,
             'X-OTP-Token': data.otpToken || this.headerData.otpToken,
             'X-Principle-Id': data.principleId || this.headerData.principleId,

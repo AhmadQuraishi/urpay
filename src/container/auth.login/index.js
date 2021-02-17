@@ -74,7 +74,7 @@ export const Login = (props: Props): any => {
         try {
             const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: mobile,
-                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE,
+                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN,
             });
 
             if (response.withError === true) {

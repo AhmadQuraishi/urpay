@@ -75,7 +75,7 @@ export const Registration = (props: Props) => {
             const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: mobile,
                 purpose: isURPayUser === true ?
-                    Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE
+             Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN
                     : Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION,
             });
 

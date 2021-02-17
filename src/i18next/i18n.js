@@ -16,6 +16,9 @@ const resources = {
     'ur': {
         translation: {...translationUR},
     },
+    'ti':{
+
+    }
 };
 
 

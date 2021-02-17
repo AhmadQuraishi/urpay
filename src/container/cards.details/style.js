@@ -5,8 +5,9 @@ const style = StyleSheet.create({
 
   mainContainer: {
     fontSize: 10,
-    top: 100,
+    top: -90,
     marginTop: 0,
+
   },
   appleButton: {
     justifyContent: "center",

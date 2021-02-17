@@ -125,8 +125,6 @@ import i18n from "../../i18next/i18n";
 import Delete from '../../assets/icons/delete.svg';
 import Android from '../../assets/icons/android.svg';
 import IOS from '../../assets/icons/apple.svg';
-import {Util} from '../../util';
-import i18n from '../../i18next/i18n';
 
 
 type Props = {

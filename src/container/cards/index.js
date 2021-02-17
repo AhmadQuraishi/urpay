@@ -22,7 +22,7 @@ import { bindActionCreators } from "redux";
 import { SetLoginStatus } from "../../redux/redux.actions/setLoginStatus";
 import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
 import { TapAndPay } from "./tapAndPay";
-import { LastTransactionList } from "./lastTransactionList";
+import { LastTransactionList } from "../cards.transactionList/lastTransactionList";
 
 type Props = {};
 
@@ -85,12 +85,14 @@ export const Cards = (props: Props) => {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
       } else {
         console.log("ERROR WHEN CALLING __________________");
-        setCardDetails(response.body);
+        setCardDetails(response);
         console.log(response.body);
         console.log("__________________");
-        console.log(response.body.accountDetailsList[0].accountDetails[0]);
-        // setCardDetailsProp({earned:response.body.accountDetailsList.accountDetails.availableBalanceToSpend,
-        //    renewedOn:response.body.cardDetailsList.cardDetails.expiryDate})
+        console.log(response.body.accountDetailsList[0].accountDetails);
+        setCardDetailsProp({
+          earned: response.body.accountDetailsList[0].accountDetails.availableBalance,
+          renewedOn: response.body.cardDetailsList[0].cardDetails.expiryDate,
+        });
       }
     } catch (e) {
       console.log("ERROR WHEN catch __________________");
@@ -147,25 +149,19 @@ export const Cards = (props: Props) => {
     // bindActionCreators({ SetIsTabsShowing}, dispatch);
     //dispatch(SetIsTabsShowing(false))
     await getCardDetails(vPanCard);
-    setHeightHead(300);
+    setHeightHead(200);
     //setShowDetails(true);
     const transformArray = [];
     const opacityArray = [];
     console.log(index);
     for (let x = 0; x < data.length; x++) {
-      if (x !== index) {
-        transformArray.push(Animated.spring(animationListTransform[index], {
-          toValue: { x: 0, y: 225 },
-          // duration: 1500,
-          useNativeDriver: true,
-        }));
-      } else {
-        transformArray.push(Animated.spring(animationListTransform[index], {
-          toValue: { x: 0, y: 200 },
-          // duration: 1500,
-          useNativeDriver: true,
-        }));
-      }
+
+
+      transformArray.push(Animated.spring(animationListTransform[index], {
+        toValue: { x: 0, y: -50 },
+        // duration: 1500,
+        useNativeDriver: true,
+      }));
 
       if (x !== index)
         opacityArray.push(Animated.spring(animationListOpacity[x], {
@@ -220,10 +216,10 @@ export const Cards = (props: Props) => {
                           <Cards_CreditCard type={"VISA"} cardNum={cardInfo.cardDetails.responseCardIdentifier.pan}
                                             userName={cardInfo.cardDetails.fullName}
                                             style={style.cards} key={index}
-                                            cardDetails={{ earned: 99, renewedOn: "string" }}
+                                            cardDetails={cardDetailsProp}
                                             onDetailsPress={navigateToDetails}
                           />
-
+                          {/*{cardDetails}*/}
                         </Animated.View>
                         {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
                       </TouchableOpacity>
@@ -247,7 +243,7 @@ export const Cards = (props: Props) => {
         {/*  <TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />}*/}
         {/*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
       </CardDetailsContext.Provider>
-      {cardDetails ? <LastTransactionList modalRef={modalRef2} /> :
+      {cardDetails ? <LastTransactionList modalRef={modalRef2} cardDetails={cardDetails} /> :
         <TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />}
     </>
 

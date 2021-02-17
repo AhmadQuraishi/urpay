@@ -26,31 +26,28 @@ const style = StyleSheet.create({
     color: AppStyles.base_color_6,
   },
   cardContainer: {
-    position: "absolute",
     flex: 1,
     paddingHorizontal: AppStyles.page_padding + 35,
-    marginTop: 20,
+    //marginTop:20,
     flexDirection: "row",
     justifyContent: "center",
     alignItems: "center",
     alignSelf: "center",
     elevation: 5,
     marginHorizontal: AppStyles.page_padding,
-    transform: [{ translateY: -75 }],
-
-    //top:-30,
-
-
+    height: 60,
+    backgroundColor: "transparent",
+    transform: [{ translateY: -100 }],
   },
-    addButton: {
-      position: "absolute",
-      //  height: 150,
-      // width: '100%',
-      alignItems: "center",
-      marginBottom: 20,
-      bottom: 11,
-      //backgroundColor: "pink"
-    },
+  addButton: {
+    //  position: "absolute",
+    //  height: 150,
+    // width: '100%',
+    alignItems: "center",
+    marginBottom: 20,
+    bottom: 11,
+    //backgroundColor: "pink"
+  },
   cards: {
     position: "absolute",
     height: 150,
@@ -69,9 +66,6 @@ const style = StyleSheet.create({
     borderColor: AppStyles.base_color_4,
     borderRadius: 50,
     marginHorizontal: "10%",
-    //height: 200,
-
-
   },
   lastTransactionHeader: {
     flexDirection: "row",

@@ -7,6 +7,7 @@ import type {
   CardClaimsInquiryReqType, CardPendingAuthorizationsInquiryReqType,
   CardPinManageReqType, CardRiskPreferencesInquiryReqType,
   CardFailoverManageReqType,
+  CreditCardTransactionsInquiryReqType
 } from "./cards.types";
 import type { APIConstantsInterface } from "./_constants.types";
 import type { MoneyRequestCreateReqType } from "./moneyRequest.types";
@@ -249,6 +250,26 @@ class Cards extends CardsMapping {
       return Promise.reject(e);
     }
   }
+
+  async creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): any {
+    const FUNCTION_URL = `/1/transactions`;
+
+    const requestData = this.creditCardTransactionsInquiryReq(req);
+    const msgRqHdr: APIHeaderType = {};
+
+    try {
+      const response = await this.CallAPI("get", {
+        url: FUNCTION_URL,
+        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+      }, {}, msgRqHdr, requestData);
+      return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+
+
 }
 
 export default Cards;

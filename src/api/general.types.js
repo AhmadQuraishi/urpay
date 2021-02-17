@@ -3,9 +3,14 @@ import type {APIResponseType, WalletTypes} from '../util/types';
 import {GetConsumerDetailsResType} from './consumerMng.types';
 
 export interface GeneralInterface {
+
+    consumerContactsFilter(req: ConsumerContactsFilterReqType): Promise<{ body: ConsumerContactsFilterResType } & APIResponseType>
+
     getPromotionsList(req: GetPromotionsListReqType): Promise<{ body: GetPromotionsListResType } & APIResponseType>
 
     updateProfileImg(req: UpdateProfileImgReqType): Promise<{ body: UpdateProfileImgResType } & APIResponseType>
+
+    getBanksList(req: GetBanksListReqType): Promise<{ body: GetBanksListResType } & APIResponseType>
 }
 
 export type GetPromotionsListReqType = {}
@@ -41,4 +46,21 @@ export type LOVResType = {
     nameEn: string,
     nameAr: string,
 }[]
+
+
+export type GetBanksListReqType = {}
+export type GetBanksListResType = {
+    code: string,
+    id: string,
+    nameAr: string,
+    nameEn: string
+}[];
+
+
+export type ConsumerContactsFilterReqType = {
+    mobileContacts: string[]
+}
+export type ConsumerContactsFilterResType = {
+    activeMobileContacts: string[]
+}
 

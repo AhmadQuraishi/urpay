@@ -1,7 +1,8 @@
 // @flow
 import * as React from 'react';
-import {View, Platform, PermissionsAndroid} from 'react-native';
+import {View, Platform, PermissionsAndroid, AppState} from 'react-native';
 import {useDispatch, useSelector} from 'react-redux';
+import AsyncStorage from '@react-native-community/async-storage';
 import messaging from '@react-native-firebase/messaging';
 import PushNotification from 'react-native-push-notification';
 import _ from 'lodash';
@@ -23,6 +24,8 @@ type Props = {};
 export const OnStart = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
+    const appState = React.useRef(AppState.currentState);
+
     React.useEffect(() => {
         let pushNotificationVar;
 

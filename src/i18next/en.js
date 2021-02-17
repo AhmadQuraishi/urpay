@@ -68,6 +68,8 @@ export const en = {
         personalizeLimits: "Personalize limits & security preferences",
         security: "SECURITY",
         managment: "MANAGMENT",
+        split: 'Split',
+        confirm: 'Confirm',
         transactionRequestType: {
             PAY: "PAY WALLET",
             PAY_WALLET: "PAY WALLET",

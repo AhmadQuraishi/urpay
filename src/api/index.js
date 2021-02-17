@@ -18,6 +18,7 @@ import {Util} from '../util';
 import MoneyRequest from './moneyRequest';
 import HelpCenter from './helpCenter';
 import General from './general';
+import Beneficiaries from './beneficiaries';
 import Cards from './cards';
 
 
@@ -47,8 +48,8 @@ class API extends _APIErrorCodes {
             'X-Latitude': data.lat || this.headerData.lat || '45',
             'X-Longitude': data.long || this.headerData.long || '456',
             'X-Client-Id': '1278490422',
-            'X-Client-Secret ': '64',
-            'X-Security-Token ': data.securityToken || this.headerData.securityToken || '456',
+            'X-Client-Secret': '64',
+            'X-Security-Token': data.securityToken || this.headerData.securityToken,
             'X-Refresh-Security-Token': data.refreshSecurityToken || this.headerData.refreshSecurityToken,
             'X-OTP-Token': data.otpToken || this.headerData.otpToken,
             'X-Principle-Id': data.principleId || this.headerData.principleId,
@@ -118,6 +119,8 @@ class API extends _APIErrorCodes {
                     return {base: this.CONSTANTS.API_URLS.WALLET_TOPUP_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.STRAPI:
                     return {base: this.CONSTANTS.API_URLS.STRAPI_API, path: apiURL.url};
+                case Constants.API_URL_TYPES.GENERAL:
+                    return {base: this.CONSTANTS.API_URLS.WALLET_CORE_API, path: apiURL.url};
                 default:
                     return this.CONSTANTS.API_URLS.WALLET_CORE_API;
             }
@@ -190,6 +193,7 @@ class API extends _APIErrorCodes {
         Notifications: new Notification(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         MoneyRequest: new MoneyRequest(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         HelpCenter: new HelpCenter(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
+        Beneficiaries: new Beneficiaries(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         General: new General(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         Cards: new Cards(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
     };

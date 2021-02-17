@@ -1,10 +1,11 @@
 // @flow
-
+import HelpCenterMapping from './helpCenter.mapping';
 import type {APIHeaderType} from '../util/types';
 import type {GetConsumerDetailsReqType} from './consumerMng.types';
 import type {APIConstantsInterface} from './_constants.types';
+import type {getMostViewedReqType} from './helpCenter.types';
 import GeneralMapping from './general.mapping';
-import type {GetPromotionsListReqType, LOVReqType, UpdateProfileImgReqType} from './general.types';
+import type {GetBanksListReqType, GetPromotionsListReqType, LOVReqType, UpdateProfileImgReqType} from './general.types';
 
 
 class General extends GeneralMapping {
@@ -16,6 +17,22 @@ class General extends GeneralMapping {
         super(validationFunction);
         this.CallAPI = callAPI;
         this.CONSTANTS = Constants;
+    }
+
+
+    async consumerContactsFilter(req: ConsumerContactsFilterReqType): Promise<> {
+        const FUNCTION_URL = `v1/consumers/mobiles/filter`;
+        const requestData = this.consumerContactsFilterReq(req);
+        const msgRqHdr: * = {};
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.GENERAL,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.consumerContactsFilterRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
 
     async getPromotionsList(req: GetPromotionsListReqType): any {
@@ -68,6 +85,24 @@ class General extends GeneralMapping {
             return Promise.reject(e);
         }
     }
+
+    async getBanksList(req: GetBanksListReqType): any {
+        const FUNCTION_URL = `v1/banks`;
+
+        const requestData = this.getBanksListReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getBanksListRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
 }
 
 export default General;

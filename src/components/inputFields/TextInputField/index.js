@@ -87,7 +87,7 @@ const InputField = (props: InputFieldProps) => {
 
     const isFieldDisabled = React.useCallback(() => {
         if (props.form) {
-            return props.form.isSubmitting === true;
+            return props.form.isSubmitting === true || props.disabled === true;
         } else {
             return props.disabled;
         }

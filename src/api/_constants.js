@@ -14,6 +14,7 @@ class Constants {
         WALLET_NOTIFICATIONS_API: Env.base_url_1,
         WALLET_TRANSFERS_API: Env.base_url_1,
         WALLET_TOPUP_API: Env.base_url_2,
+        WALLET_GENERAL_API: Env.base_url_2,
         STRAPI_API: Env.strapi_url,
     };
 
@@ -31,6 +32,7 @@ class Constants {
         NOTIFICATIONS: 'notifications',
         TRANSFERS: 'transfers',
         TOP_UP: 'top-up',
+        GENERAL: 'general',
         STRAPI: 'strapi',
     };
     TRANSACTIONS_SIGNS = {
@@ -52,6 +54,14 @@ class Constants {
         REJECTED: 'REJECTED',
         REQUESTED: 'REQUESTED',
     };
+    BENEFICIARIES_TYPE = {
+        LOCAL: 'LocalBeneficiary',
+    };
+
+    BENEFICIARIES_STATUS: {
+        ACTIVE: 'Active',
+        IN_ACTIVE: 'Inactive'
+    }
 
     HELP_CENTER_CHANNELS = {
         CONSUMER: Env.consumer_help_center_channel,

@@ -67,12 +67,7 @@ class Registration_YakeenVerification extends React.Component<Props, States> {
         }
 
         const diff = moment().diff(moment(values.date, 'DD/MM/YYYY'), 'days');
-        if (idType === Util.Constants.POI_TYPES.NATION_ID) {
-            if (diff >= 0) {
-                this.props.SetToast('Invalid Date', 'warning');
-                return;
-            }
-        } else {
+        if (idType === Util.Constants.POI_TYPES.IQAMA) {
             if (diff <= 0) {
                 this.props.SetToast('Invalid Date', 'warning');
                 return;

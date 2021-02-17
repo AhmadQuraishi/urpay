@@ -13,12 +13,17 @@ export const PrivateRoutes = {
         NOTIFICATIONS: 'Notification',
         SEND_MONEY: 'SendMoney',
         SEND_MONEY_ADD_BENEFICIARY: 'SendMoney_AddBeneficiary',
+        SEND_MONEY_ADD_BENEFICIARY_CONFIRM: 'addBeneficiary_confirm',
+        SEND_MONEY_ADD_BENEFICIARY_CONFIRM_OTP: 'addBeneficiary_confirm_otp',
+        SEND_MONEY_ADD_BENEFICIARY_CONFIRM_SUCCESS: 'addBeneficiary_confirm_success',
         VERIFICATIONS_LIST: 'VerificationsList',
         ABSHER_VERIFICATION_OTP: 'Registration_AbsherVerification_OTP',
         REQUEST_MONEY: 'RequestMoney',
         TRANSACTIONS_LIST: 'TransactionsList',
         TRANSACTION_DETAILS: 'TransactionsDetails',
         CAMERA_SCAN: 'CameraScan',
+        SPLIT_BILL: 'SplitBill',
+        PROFILE_MANAGE_DEVICES: 'ProfileManageDevices'
     },
 };
 export const PublicRoutes = {

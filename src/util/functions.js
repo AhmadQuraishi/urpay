@@ -734,8 +734,12 @@ class Functions {
     GetLanguageDirection(lang: string) {
         switch (lang) {
             case Constants.LANGUAGES.AR:
+            case Constants.LANGUAGES.UR:
                 return 'rtl';
             case Constants.LANGUAGES.EN:
+            case Constants.LANGUAGES.TL:
+            case Constants.LANGUAGES.HI:
+            case Constants.LANGUAGES.BN:
                 return 'ltr';
             default:
                 return 'ltr';
@@ -744,25 +748,14 @@ class Functions {
 
     async ChangeLanguage(lang, withAlert = true) {
         try {
-            //check the current language and toggle it to the other language.
-            let language = await AsyncStorage.getItem(Constants.ASYNC_STORAGE_KEYS.LANG);
-            if (language === Constants.LANGUAGES.EN) {
-                language = Constants.LANGUAGES.AR;
-            } else {
-                language = Constants.LANGUAGES.EN;
-            }
-
-            const direction = this.GetLanguageDirection(language);
-
-            await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, language);
-
+            console.log('lang', lang);
+            const direction = this.GetLanguageDirection(lang);
             if (withAlert) {
                 this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', i18n.t('general.yes'), i18n.t('general.cancel'), async (id, isSuccess) => {
                     if (isSuccess) {
+                        await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, lang);
                         await this.ChangeDirection(direction);
                     }
-
-
                 });
             } else {
                 await this.ChangeDirection(direction);
@@ -1137,7 +1130,7 @@ class Functions {
                             value2: this.MoneyFormat(txnData.vatAmount.value),
                         },
                     ],
-                    actionsList: [Constants.ACTIONS_LIST.SHARE],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE, Constants.ACTIONS_LIST.SPLIT],
                 };
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA:
@@ -1294,6 +1287,11 @@ class Functions {
 
         var h = hash % 360;
         return 'hsl(' + h + ', ' + 50 + '%, ' + 40 + '%)';
+    };
+
+    ValidIBAN = (ibanValue: string) => {
+        const iban = require('./ibanValidation');
+        return iban.isValid(ibanValue);
     };
 
     /**

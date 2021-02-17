@@ -58,14 +58,14 @@ export const Languages_Item = (props: Props) => {
         <TouchableOpacity onPress={onLanguageChange.bind(this, props.lang)}
                           style={{
                               flexDirection: 'row',
-                              alignItems: 'flex-end',
+                              alignItems: 'center',
                               justifyContent: 'space-between',
-                              marginVertical: 5,
+                              paddingVertical: 10,
                               borderBottomWidth: 1,
                               borderBottomColor: AppStyles.base_color_8,
                           }}>
             <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                <Icon name={getLanguageFlag()} width={45} height={45}/>
+                <Icon name={getLanguageFlag()} width={40} height={40}/>
                 <Text size={8} weight={'regular'} style={{marginLeft: 10}}>{getLanguageName()}</Text>
             </View>
             <RadioButton_Item size={25} isSelected={props.isSelected} onPress={onLanguageChange} id={props.lang}/>

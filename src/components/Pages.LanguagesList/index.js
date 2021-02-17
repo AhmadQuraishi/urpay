@@ -36,12 +36,14 @@ export const Pages_LanguagesList = (props: Props) => {
                                     isSelected={isSelected(Util.Constants.LANGUAGES.AR)}/>
                     <Languages_Item lang={Util.Constants.LANGUAGES.EN}
                                     isSelected={isSelected(Util.Constants.LANGUAGES.EN)}/>
+                    <Languages_Item lang={Util.Constants.LANGUAGES.UR}
+                                    isSelected={isSelected(Util.Constants.LANGUAGES.UR)}/>
                     <Languages_Item lang={Util.Constants.LANGUAGES.TL}
                                     isSelected={isSelected(Util.Constants.LANGUAGES.TL)}/>
                     <Languages_Item lang={Util.Constants.LANGUAGES.HI}
                                     isSelected={isSelected(Util.Constants.LANGUAGES.HI)}/>
-                    <Languages_Item lang={Util.Constants.LANGUAGES.UR}
-                                    isSelected={isSelected(Util.Constants.LANGUAGES.UR)}/>
+                    <Languages_Item lang={Util.Constants.LANGUAGES.BN}
+                                    isSelected={isSelected(Util.Constants.LANGUAGES.BN)}/>
                 </PageContainer>
             </PageContainer>
         </SliderModal>

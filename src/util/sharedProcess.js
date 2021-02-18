@@ -360,13 +360,21 @@ class SharedProcess {
                         console.log('---- FOUND', diffList[x]);
                     }
                 }
-                const response = await API.API_Calls.General.consumerContactsFilter({mobileContacts: diffList});
-                /*set current local urPayMobiles as the final and then will check the response if it succeed
-                 then will concatinate*/
-                if (response.withError === false) {
-                    finalURPayContactsList = _.concat(response.body.activeMobileContacts, localURPayMobiles);
+                //do multiple calls to get the list
+                const callsList = [];
+                const list = diffList.length / 200;
+                const allContacts = [...diffList];
+                for (let x = 0; x < list; x++) {
+                    const contactsToSend = allContacts.splice(0, 200);
+                    callsList.push(API.API_Calls.General.consumerContactsFilter({mobileContacts: contactsToSend}));
                 }
-                console.log('----->ACTIVE', finalURPayContactsList);
+
+                const responses = await Promise.all(callsList);
+                for (let x = 0; x < list; x++) {
+                    if (responses[x].withError === false) {
+                        finalURPayContactsList = _.concat(responses[x].body.activeMobileContacts, finalURPayContactsList);
+                    }
+                }
             } catch (e) {
                 console.log(e);
             }
@@ -377,6 +385,7 @@ class SharedProcess {
                 x.isURPay = finalURPayContactsList.indexOf(x.mobile) > -1;
                 return x.fullName;
             });
+            console.log('------FINA:: ', result);
             RootReducer.dispatch(SetContactsListAction(result));
             resolve();
         });

@@ -10,7 +10,7 @@ import type {
     ContactsListType, IsTabsShowingType,
     LoginProcessDataType,
     LoginStatusType,
-    ShowComingSoonType,
+    ShowComingSoonType, ToastType,
     UserDetailsType,
 } from '../types';
 import ContactsList from './contactsList';
@@ -24,7 +24,8 @@ export type ReducerTypes = {
     LoginStatus: LoginStatusType,
     ContactsList: ContactsListType,
     ShowComingSoon: ShowComingSoonType,
-    IsTabsShowing: IsTabsShowingType
+    IsTabsShowing: IsTabsShowingType,
+    Toast: ToastType
 
 }
 

@@ -561,11 +561,11 @@ class AuthenticationMapping {
                 body: null,
             });
         }
-
+        console.log("we are trying ",httpHeader.otpToken);
         return ({
             withError: false,
             body: {
-
+                OTPToken:httpHeader.otpToken
             }});
 
     }
@@ -601,7 +601,8 @@ class AuthenticationMapping {
         return({
             isAllowed: body.isAllowed,
             isOTPRequired: body.isOTPRequired,
-            validationFields: body?.validationFields?.map(element=>element)
+            validationFields: body?.validationFields?.map(element=>element),
+
         })
 
     }

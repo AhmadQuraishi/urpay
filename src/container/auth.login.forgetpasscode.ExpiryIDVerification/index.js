@@ -99,6 +99,8 @@ const  ForgetPassword=( props: Props)=>{
                 actions.setSubmitting(false);
                 return;
             }
+
+            API.setHeaderData({otpToken: result.body.OTPToken});
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "warning"));
             actions.setSubmitting(false);
@@ -112,7 +114,7 @@ const  ForgetPassword=( props: Props)=>{
                 console.log("start generating otp ")
                 const response = await API.API_Calls.Authentication.generateOTP({
                     mobileNumber:  reduxState.LoginProcessStatues.mobile,
-                    purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_RESET_PASSWORD,
+                    purpose: reduxState.LoginProcessStatues.otpPurpose,
                 });
 
 

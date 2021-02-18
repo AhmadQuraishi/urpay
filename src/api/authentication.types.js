@@ -112,7 +112,8 @@ export type ConsumerPreLoginReqType = {
 }
 
 export type ConsumerPreLoginResType = {
-    isRegistered: boolean
+    isRegistered: boolean,
+
 }
 
 
@@ -218,7 +219,9 @@ export type PasswordResetAuthorizationReqType = {
 
 }
 
-export type PasswordResetAuthorizationResType = {}
+export type PasswordResetAuthorizationResType = {
+    OTPToken: string,
+}
 
 
 export type PasswordResetRulesInquiryReqType = {

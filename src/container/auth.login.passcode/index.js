@@ -116,6 +116,7 @@ export const Login_Passcode = (props: Props) => {
                     dispatch(SetToast(API.getErrorMessage(authorizedState.errorCode), 'danger'));
                     return;
                 }
+                API.setHeaderData({otpToken: authorizedState.body.otpToken});
                 setSubmitting(false);
               return   props.navigation.navigate("ForgotPasscode_Passcode")
 

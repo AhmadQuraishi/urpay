@@ -26,9 +26,12 @@ export const Login_WithCamera_Passcode = (props: Props) => {
 
   const onOTPForgetPassword = React.useCallback(async () => {
     try {
+      dispatch(SetLoginProcessDataAction({
+        otpPurpose:OTP_GENERATION_PURPOSE.CONSUMER_LOGIN
+      }))
       const response = await API.API_Calls.Authentication.generateOTP({
         mobileNumber: reduxState.LoginProcessStatues.mobile,
-        purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_RESET_PASSWORD,
+        purpose:Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN,
       });
 
       if (response.withError === true) {
@@ -66,8 +69,9 @@ export const Login_WithCamera_Passcode = (props: Props) => {
         mobileNumber: reduxState.LoginProcessStatues.mobile,
         "poi.number": reduxState.LoginProcessStatues.poiNumber,
       });
-
+      console.log("walad",rulesInquiry);
       if (rulesInquiry.withError === true) {
+        console.log("Roro ");
         dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), "danger"));
         setSubmitting(false);
         return;
@@ -99,7 +103,7 @@ export const Login_WithCamera_Passcode = (props: Props) => {
           mobileNumber: reduxState.LoginProcessStatues.mobile,
           poiNumber: reduxState.LoginProcessStatues.poiNumber,
         });
-        if (authorizedState.withError == true) {
+        if (authorizedState.withError === true) {
 
           dispatch(SetToast(API.getErrorMessage(authorizedState.errorCode), "danger"));
           setSubmitting(false);
@@ -113,6 +117,7 @@ export const Login_WithCamera_Passcode = (props: Props) => {
 
 
     } catch (e) {
+      console.log("scfcd");
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
       setSubmitting(false);
       return;

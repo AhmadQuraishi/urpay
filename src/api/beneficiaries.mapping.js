@@ -43,7 +43,7 @@ class BeneficiariesMapping {
                 withError: false,
                 body: {
                     count: body.count,
-                    beneficiariesList: body.beneficiaries.map(x => {
+                    beneficiariesList: body.count === 0 ? [] : body.beneficiaries.map(x => {
                         return ({
                             fullName: x.nickName,
                             accountHolderName: x.accountHolderName,

@@ -12,9 +12,14 @@ const style = StyleSheet.create({
         height: 100,
         marginRight: 10,
     },
-    addressText:{
-        marginVertical:1
-    }
+    addressText: {
+        marginVertical: 1,
+    },
+    selectAddressContainer: {
+        flex: 1,
+        alignItems: 'center',
+        justifyContent: 'center'
+    },
 });
 
 export default style;

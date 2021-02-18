@@ -1,6 +1,7 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
+import _ from 'lodash';
 import API from '../../api';
 import PageContainer from '../../components/PageContainer';
 import {AppHeader} from '../../components/AppHeader';
@@ -16,14 +17,37 @@ import Button from '../../components/Button';
 import Switcher from '../../components/inputFields/Switcher';
 import Text from '../../components/Text';
 
+export type AddressCreationSubmitValuesType = {
+    region: { label: string, value: string },
+    city: { label: string, value: string },
+    district: { label: string, value: string },
+    buildingNo: string,
+    streetName: string,
+    postalCode: string,
+    additionalNo: string,
+    isDefault: boolean,
+}
+export type AddressCreationDetailsPropType = {
+    region: string,
+    city: string,
+    district: string,
+    buildingNo: string,
+    streetName: string,
+    postalCode: string,
+    additionalNo: string,
+    isDefault: boolean,
+
+}
 type Props = {
+    addressDetails: AddressCreationDetailsPropType,
     close: ()=>void,
+    onSubmit(values: AddressCreationSubmitValuesType): void,
 };
 export const Addresses_Create = (props: Props) => {
     const dispatch = useDispatch();
-    const [regionList, setRegionList] = React.useState([]);
-    const [cityList, setCityList] = React.useState([]);
-    const [districtList, setDistrictList] = React.useState([]);
+    const [regionList, setRegionList] = React.useState([{label: 'riyadh', value: 'ru'}]);
+    const [cityList, setCityList] = React.useState([{label: 'riyadh', value: 'ru'}]);
+    const [districtList, setDistrictList] = React.useState([{label: 'riyadh', value: 'ru'}]);
 
 
     React.useEffect(() => {
@@ -40,26 +64,45 @@ export const Addresses_Create = (props: Props) => {
     };
 
 
-    const onSubmit = (values: any) => {
-        console.log(values);
+    const onSubmit = (values: any, actions) => {
+        try {
+            const region = _.find(regionList, {value: values.region});
+            const city = _.find(cityList, {value: values.city});
+            const district = _.find(districtList, {value: values.district});
+
+            props.onSubmit({
+                additionalNo: values.additionalNo,
+                buildingNo: values.buildingNo,
+                city: city,
+                region: region,
+                district: district,
+                isDefault: values.isDefault === 'true',
+                postalCode: values.postalCode,
+                streetName: values.streetName,
+            });
+            actions.setSubmitting(false);
+            props.close();
+        } catch (e) {
+            console.log(e);
+            actions.setSubmitting(false);
+        }
     };
 
     return (
         <PageContainer withPadding={false}>
             <AppHeader headerText={'Add New Address'} leftIcon={{icon: 'Back', action: props.close}}/>
-            <Form initialValues={{}} onSubmit={onSubmit}
-                  validateSchema={Util.FormValidations.registration}>
+            <Form initialValues={{}} onSubmit={onSubmit}>
                 {
                     ({handleSubmit, isSubmitting}) => (
                         <FormBody handleKeyboard={true}>
                             <Field name={'region'} placeholder={'Select Region'}
-                                   style={style.fieldStyle} options={[{label: 'xx', value: 'xx'}]}
+                                   style={style.fieldStyle} options={regionList}
                                    label={'Region'} component={SelectInput}/>
                             <Field name={'city'} placeholder={'Select City'}
-                                   style={style.fieldStyle} options={[{label: 'xx', value: 'xx'}]}
+                                   style={style.fieldStyle} options={cityList}
                                    label={'City'} component={SelectInput}/>
                             <Field name={'district'} placeholder={'Select District'}
-                                   style={style.fieldStyle} options={[{label: 'xx', value: 'xx'}]}
+                                   style={style.fieldStyle} options={districtList}
                                    label={'District'} component={SelectInput}/>
                             <Field name={'buildingNo'} placeholder={'Enter building no.'}
                                    style={style.fieldStyle}
@@ -80,8 +123,7 @@ export const Addresses_Create = (props: Props) => {
                                        label={'Additional Number'} component={Switcher}/>
                             </View>
 
-
-                            <Button label={'Save'} action={handleSubmit}/>
+                            <Button label={'Save'} action={handleSubmit} disabled={isSubmitting}/>
                         </FormBody>
                     )
                 }

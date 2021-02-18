@@ -7,10 +7,14 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import {Util} from '../../util';
 import {useTranslation} from 'react-i18next';
 import PageContainer from '../../components/PageContainer';
+import {useDispatch, useSelector} from 'react-redux';
+import type {ReducerTypes} from '../../redux/redux.reducers';
 
 type Props = {};
 export const Registration_KYC = (props: Props) => {
     const {t} = useTranslation();
+    const reduxState: ReducerTypes = useSelector(state => state);
+    const dispatch = useDispatch();
 
     const onCancel = async () => {
         const isBioSupported = await Util.Functions.IsDeviceSupportBio();
@@ -35,7 +39,7 @@ export const Registration_KYC = (props: Props) => {
                     resolve();
                 } else {
                     dispatch(SetToast(t('KYC.messages.1'), 'success'));
-
+                    resolve();
                 }
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));

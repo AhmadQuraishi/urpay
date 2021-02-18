@@ -13,7 +13,7 @@
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		261A8968280C4F64B637F55C /* Cairo-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 45CC44DD1DB7469EAC720C4A /* Cairo-ExtraLight.ttf */; };
 		276BB006EA05EB53482072D8 /* libPods-DWP-tvOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 43B70810C334BF600B63DA27 /* libPods-DWP-tvOS.a */; };
-		2AAD884825DE6E94000F23AF /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2AAD884725DE6E94000F23AF /* GoogleService-Info.plist */; };
+		2AAD88B625DE9379000F23AF /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2AAD88B525DE9379000F23AF /* GoogleService-Info.plist */; };
 		2AF80951252DA8C90033670D /* assets in Resources */ = {isa = PBXBuildFile; fileRef = 2AF80950252DA8C90033670D /* assets */; };
 		2AF80957252DA8D40033670D /* main.jsbundle in Resources */ = {isa = PBXBuildFile; fileRef = 2AF80956252DA8D40033670D /* main.jsbundle */; };
 		2D02E4BC1E0B4A80006451C7 /* AppDelegate.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB01A68108700A75B9A /* AppDelegate.m */; };
@@ -64,7 +64,7 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = DWP/main.m; sourceTree = "<group>"; };
 		18BDFA84BB78468AB549E914 /* Cairo-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Cairo-Regular.ttf"; path = "../assets/fonts/Cairo-Regular.ttf"; sourceTree = "<group>"; };
 		2A3ED809D917CA22E359286E /* libPods-DWP.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-DWP.a"; sourceTree = BUILT_PRODUCTS_DIR; };
-		2AAD884725DE6E94000F23AF /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../Resources/CERTIFICATE/Firebase/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		2AAD88B525DE9379000F23AF /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../Resources/CERTIFICATE/Firebase/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		2AF8088C252B49C60033670D /* DWP.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = DWP.entitlements; path = DWP/DWP.entitlements; sourceTree = "<group>"; };
 		2AF80950252DA8C90033670D /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = assets; path = DWP/assets; sourceTree = "<group>"; };
 		2AF80956252DA8D40033670D /* main.jsbundle */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = main.jsbundle; path = DWP/main.jsbundle; sourceTree = "<group>"; };
@@ -194,7 +194,7 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
-				2AAD884725DE6E94000F23AF /* GoogleService-Info.plist */,
+				2AAD88B525DE9379000F23AF /* GoogleService-Info.plist */,
 				13B07FAE1A68108700A75B9A /* DWP */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
 				00E356EF1AD99517003FC87E /* DWPTests */,
@@ -388,7 +388,7 @@
 				AE7FCDEEDC0F453685108786 /* Cairo-Bold.ttf in Resources */,
 				261A8968280C4F64B637F55C /* Cairo-ExtraLight.ttf in Resources */,
 				4AE0AD7864B14B6C925ABD3A /* Cairo-Light.ttf in Resources */,
-				2AAD884825DE6E94000F23AF /* GoogleService-Info.plist in Resources */,
+				2AAD88B625DE9379000F23AF /* GoogleService-Info.plist in Resources */,
 				A6393A1572F14DB69E7DF069 /* Cairo-Regular.ttf in Resources */,
 				A0E56E9F44AF431E81A52EED /* Cairo-SemiBold.ttf in Resources */,
 			);

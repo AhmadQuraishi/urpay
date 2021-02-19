@@ -15,6 +15,7 @@ import {SetLoginProcessDataAction} from '../redux/redux.actions/loginProcessActi
 import Contacts from 'react-native-contacts';
 import _ from 'lodash';
 import {SetContactsListAction} from '../redux/redux.actions/setContactsList';
+import Env from '../../env';
 
 class SharedProcess {
 
@@ -355,17 +356,16 @@ class SharedProcess {
             let finalURPayContactsList = localURPayMobiles;
             try {
                 const diffList = _.filter(mobilesNumber, x => localURPayMobiles.indexOf(x) === -1);
-                for (let x = 0; x < diffList.length; x++) {
-                    if (diffList[x].length !== 13) {
-                        console.log('---- FOUND', diffList[x]);
-                    }
-                }
+
                 //do multiple calls to get the list
                 const callsList = [];
-                const list = diffList.length / 200;
+                //get how many calls we have to do
+                const maxNum: number = Env.contactsSearchAPIMaxLength;
+                const list = diffList.length / maxNum;
+                //mac a copy of the contacts list
                 const allContacts = [...diffList];
                 for (let x = 0; x < list; x++) {
-                    const contactsToSend = allContacts.splice(0, 200);
+                    const contactsToSend = allContacts.splice(0, maxNum);
                     callsList.push(API.API_Calls.General.consumerContactsFilter({mobileContacts: contactsToSend}));
                 }
 

@@ -77,6 +77,8 @@ class FormsValidations {
 
     localURPay: any = Yup.object().shape({
         mobile: this.mobileValidation,
+
+
     });
 
     //todo validate iban
@@ -85,7 +87,7 @@ class FormsValidations {
         iban: Yup.string().test('match', i18n.t('beneficiaries.messages.4'), function (value) {
             return Util.Functions.ValidIBAN(value);
         }),
-        fullName: Yup.string().required(i18n.t('general.messages.1')),
+        fullName: Yup.string().required(i18n.t('general.messages.1')+" "+i18n.t("general.messages.23",{limit:50})).max(50),
         relationship: Yup.string().required(i18n.t('general.messages.1')),
         nickname: Yup.string().test('match', i18n.t('general.messages.1'), function (value) {
             if (this.parent.isSaved === 'true') {
@@ -93,7 +95,7 @@ class FormsValidations {
             } else {
                 return true;
             }
-        }),
+        }).max(15),
     });
 
     requestMoney: any = Yup.object().shape({

@@ -768,12 +768,13 @@ class Functions {
     }
 
     async ChangeDirection(direction) {
+        console.log("here is direction",direction);
         if (direction === 'rtl') {
             await I18nManager.forceRTL(true);
         } else {
             await I18nManager.forceRTL(false);
         }
-        RNRestart.Restart();
+
     }
 
     FormatDateRelativeToToday(date: string): string {

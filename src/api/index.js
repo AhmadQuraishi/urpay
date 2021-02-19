@@ -18,8 +18,8 @@ import {Util} from '../util';
 import MoneyRequest from './moneyRequest';
 import HelpCenter from './helpCenter';
 import General from './general';
-import Cards from './cards';
 import Beneficiaries from './beneficiaries';
+import Cards from './cards';
 
 
 class API extends _APIErrorCodes {

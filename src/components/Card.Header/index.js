@@ -23,19 +23,22 @@ export const Card_Header = (props: Props) => {
 
   return (
    <>
-   <GradientContainer colors={AppStyles.gradiant_color_6} style={{height:props.height}} >
-<View style={style.header}>
+     <GradientContainer colors={AppStyles.gradiant_color_6}
+                        style={{ height: props.height, backgroundColor: "tranperant" }}>
+       <View style={style.header}>
 
-  <TouchableOpacity style={[{flex: 1,flexDirection:"row",  alignItems: 'flex-start',}]} hitSlop={{left:5,top:5,right:5,bottom:5}} onPress={props.leftIcon.action}>
-    <Icon name={props.leftIcon.icon} width={20} height={20} fill={AppStyles.base_color_10}/>
-    <Text style={style.textLeft}>{props.leftIcon.label}</Text>
-  </TouchableOpacity>
+         <TouchableOpacity style={[{ flex: 1, flexDirection: "row", alignItems: "flex-start" }]}
+                           hitSlop={{ left: 5, top: 5, right: 5, bottom: 5 }} onPress={props.leftIcon.action}>
+           <Icon name={props.leftIcon.icon} width={20} height={20} fill={AppStyles.base_color_10} />
+           <Text style={style.textLeft}>{props.leftIcon.label}</Text>
+         </TouchableOpacity>
 
-  <TouchableOpacity style={[{flex: 1,  alignItems: 'flex-end',}]} hitSlop={{left:5,top:5,right:5,bottom:5}} onPress={props.rightIcon.action}>
-    <Text style={style.textRight}>{props.rightIcon.label}</Text>
-  </TouchableOpacity>
+         <TouchableOpacity style={[{ flex: 1, alignItems: "flex-end" }]}
+                           hitSlop={{ left: 5, top: 5, right: 5, bottom: 5 }} onPress={props.rightIcon.action}>
+           <Text style={style.textRight}>{props.rightIcon.label}</Text>
+         </TouchableOpacity>
 
-</View>
+       </View>
    </GradientContainer>
   </>
   );

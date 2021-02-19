@@ -35,7 +35,7 @@ export interface IndexInterface {
         MoneyRequest: MoneyRequestInterface,
         HelpCenter: HelpCenterInterface,
         General: GeneralInterface,
-        Cards:CardsInterface
-        Beneficiaries: BeneficiariesInterface
+        Cards:CardsInterface,
+        Beneficiaries: BeneficiariesInterface,
     }
 }

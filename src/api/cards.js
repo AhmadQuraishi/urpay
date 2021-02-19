@@ -1,14 +1,17 @@
 import CardsMapping from "./cards.mapping";
 import type { APIHeaderType } from "../util/types";
 import type {
-  GetCardsDetailsReqType,
-  GetCardsListInquiryReqType,
-  GetCardFeeReqType,
-  GetCardEmbossingInfoReqType,
-  CardManageReqType,
+  GetCardsDetailsReqType, GetCardsListInquiryReqType,
+  GetCardFeeReqType, GetCardEmbossingInfoReqType, CardManageReqType,
+  CardCancelReqType, CardClaimManageReqType,
+  CardClaimsInquiryReqType, CardPendingAuthorizationsInquiryReqType,
+  CardPinManageReqType, CardRiskPreferencesInquiryReqType,
+  CardFailoverManageReqType,
+  CreditCardTransactionsInquiryReqType
 } from "./cards.types";
 import type { APIConstantsInterface } from "./_constants.types";
 import type { MoneyRequestCreateReqType } from "./moneyRequest.types";
+import { CardIssuanceReqType } from "./cards.types";
 
 
 class Cards extends CardsMapping {
@@ -93,7 +96,7 @@ class Cards extends CardsMapping {
   }
 
 
-  async cardManag(req: CardManageReqType): any {
+  async cardManage(req: CardManageReqType): any {
     const FUNCTION_URL = `v1/cards/manage`;
 
     const requestData = this.cardManageReq(req);
@@ -110,6 +113,161 @@ class Cards extends CardsMapping {
       return Promise.reject(e);
     }
   }
+
+  async cardCancel(req: CardCancelReqType): any {
+    const FUNCTION_URL = `/v1/cards/embossing-information`;
+
+    const requestData = this.cardCancelReq(req);
+    const msgRqHdr: APIHeaderType = {};
+
+    try {
+      const response = await this.CallAPI("get", {
+        url: FUNCTION_URL,
+        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+      }, {}, msgRqHdr, requestData);
+      return Promise.resolve(this.cardCancelRes(response));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  async cardClaimManage(req: CardClaimManageReqType): any {
+    const FUNCTION_URL = `/v1/cards/embossing-information`;
+
+    const requestData = this.cardClaimManageReq(req);
+    const msgRqHdr: APIHeaderType = {};
+
+    try {
+      const response = await this.CallAPI("get", {
+        url: FUNCTION_URL,
+        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+      }, {}, msgRqHdr, requestData);
+      return Promise.resolve(this.cardClaimManageRes(response));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  async cardClaimsInquiry(req: CardClaimsInquiryReqType): any {
+    const FUNCTION_URL = `/v1/cards/embossing-information`;
+
+    const requestData = this.cardClaimsInquiryReq(req);
+    const msgRqHdr: APIHeaderType = {};
+
+    try {
+      const response = await this.CallAPI("get", {
+        url: FUNCTION_URL,
+        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+      }, {}, msgRqHdr, requestData);
+      return Promise.resolve(this.cardClaimsInquiryRes(response));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  async cardPendingAuthorizationsInquiry(req: CardPendingAuthorizationsInquiryReqType): any {
+    const FUNCTION_URL = `/v1/cards/embossing-information`;
+
+    const requestData = this.cardPendingAuthorizationsInquiryReq(req);
+    const msgRqHdr: APIHeaderType = {};
+
+    try {
+      const response = await this.CallAPI("get", {
+        url: FUNCTION_URL,
+        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+      }, {}, msgRqHdr, requestData);
+      return Promise.resolve(this.cardPendingAuthorizationsInquiryRes(response));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+
+  async cardPinManage(req: CardPinManageReqType): any {
+    const FUNCTION_URL = `/v1/cards/embossing-information`;
+
+    const requestData = this.cardPinManageReq(req);
+    const msgRqHdr: APIHeaderType = {};
+
+    try {
+      const response = await this.CallAPI("get", {
+        url: FUNCTION_URL,
+        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+      }, {}, msgRqHdr, requestData);
+      return Promise.resolve(this.cardPinManageRes(response));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  async cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): any {
+    const FUNCTION_URL = `/v1/cards/embossing-information`;
+
+    const requestData = this.cardRiskPreferencesInquiryReq(req);
+    const msgRqHdr: APIHeaderType = {};
+
+    try {
+      const response = await this.CallAPI("get", {
+        url: FUNCTION_URL,
+        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+      }, {}, msgRqHdr, requestData);
+      return Promise.resolve(this.cardRiskPreferencesInquiryRes(response));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  async cardFailoverManage(req: CardFailoverManageReqType): any {
+    const FUNCTION_URL = `/v1/cards/embossing-information`;
+
+    const requestData = this.cardRiskPreferencesInquiryReq(req);
+    const msgRqHdr: APIHeaderType = {};
+
+    try {
+      const response = await this.CallAPI("get", {
+        url: FUNCTION_URL,
+        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+      }, {}, msgRqHdr, requestData);
+      return Promise.resolve(this.cardRiskPreferencesInquiryRes(response));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  async cardIssuance(req: CardIssuanceReqType): any {
+    const FUNCTION_URL = `/v1/cards/embossing-information`;
+
+    const requestData = this.cardIssuanceReq(req);
+    const msgRqHdr: APIHeaderType = {};
+
+    try {
+      const response = await this.CallAPI("get", {
+        url: FUNCTION_URL,
+        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+      }, {}, msgRqHdr, requestData);
+      return Promise.resolve(this.cardIssuanceRes(response));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  async creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): any {
+    const FUNCTION_URL = `/1/transactions`;
+
+    const requestData = this.creditCardTransactionsInquiryReq(req);
+    const msgRqHdr: APIHeaderType = {};
+
+    try {
+      const response = await this.CallAPI("get", {
+        url: FUNCTION_URL,
+        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+      }, {}, msgRqHdr, requestData);
+      return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
 
 
 }

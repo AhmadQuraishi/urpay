@@ -4,35 +4,79 @@ import { AppStyles } from "../../App.style";
 const style = StyleSheet.create({
 
   mainContainer: {
-    position:'absolute',
-    padding: 20,
-    flexDirection: "column",
-    marginBottom: 10,
-    top: 150,
-  },
-  columnOne: {
+    fontSize: 10,
+    top: -90,
+    marginTop: 0,
 
-    color: "red",
   },
-  columnTwo: {
-    paddingLeft: 5,
-    color: "red",
+  appleButton: {
+    justifyContent: "center",
+    alignItems: "center",
   },
-  title: {
-    color: AppStyles.body_bg_color_8,
+  addApple: {
+    height: 60,
+    width: 160,
+    borderRadius: 10,
+    backgroundColor: "black",
+    justifyContent: "center",
+    alignItems: "center",
   },
-  title2: {
-    color: AppStyles.body_bg_color_7,
+  appleText: {
+    color: "white",
   },
-  rowContainer: {
-    padding: 10,
+  actionsContainer: {
     flexDirection: "row",
-    justifyContent: "space-around",
+    justifyContent: "space-between",
+    paddingHorizontal: 15,
+    shadowOffset: { width: 0, height: 0 },
+    minWidth: 200,
+    shadowRadius: 5,
+    shadowOpacity: 1,
+    shadowColor: `rgba(0, 0, 0, 0.05)`,
+    elevation: 5,
+    marginHorizontal: AppStyles.page_padding,
+    borderRadius: 60 / 2,
+    height: 60,
+    backgroundColor: AppStyles.base_color_10,
+    transform: [{ translateY: -30 }],
+    top: 40,
+    //zIndex: 1,
+
   },
-  columnLine: {
-    borderRightWidth: 1,
-    borderRightColor: AppStyles.body_bg_color_7,
+  actionContainer: {
+    marginHorizontal: 15,
+    //flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    //width:"100%",
+    backgroundColor: "transparent",
+
   },
+  cardFunctionList: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginHorizontal: 15,
+  },
+
+
+  functionPlaceContainer: {
+    backgroundColor: AppStyles.base_color_10,
+    //paddingTop: AppStyles.page_padding + 10,
+    // paddingBottom: AppStyles.page_padding,
+    paddingHorizontal: 0,
+    borderRadius: 0,
+    // marginBottom: 10,
+  },
+
+
+  functionItemBorder: {
+    height: 1,
+    backgroundColor: AppStyles.base_color_8,
+    marginHorizontal: 20,
+    marginVertical: 10,
+  },
+
 
 });
 

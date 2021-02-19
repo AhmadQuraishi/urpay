@@ -73,7 +73,7 @@ export const CardsList_CardsType = (props: Props): * => {
                     <Card onPress={addressToggle}
                           style={{with: '100%', minHeight: 60, marginTop: 20, paddingHorizontal: 20}}>
                         {
-                            address !== null ?
+                            address === null ?
                                 <View style={style.selectAddressContainer}>
                                     <Text size={5} weight={'bold'} style={{color: AppStyles.primary_color_2}}>
                                         Select Address

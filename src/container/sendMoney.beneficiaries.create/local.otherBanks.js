@@ -200,7 +200,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                                        keyboardType={'numeric'} style={style.fieldStyle} disabled={banksList === null}
                                        label={t('beneficiaries.bankCode')} component={SelectInput} options={banksList}/>
                                 <Field name={'iban'} placeholder={'SAXX XXXX XXXX XXXX XXXX XXXX'} type={'default'}
-                                       keyboardType={'default'} style={style.fieldStyle}
+                                       keyboardType={'default'} style={style.fieldStyle}maxLength={50}
                                        label={t('beneficiaries.iban')} component={InputField}/>
 
                                 <Field name={'fullName'} placeholder={t('beneficiaries.messages.1')} type={'text'}
@@ -208,13 +208,13 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                                        label={t('beneficiaries.fullName')} style={style.fieldStyle}
                                        component={InputField}/>
                                 <Field name={'relationship'} placeholder={t('beneficiaries.messages.2')}
-                                       options={Util.Constants.RELATION_SHIP_LIST}
+                                       options={Util.Constants.RELATION_SHIP_LIST}maxLength={50}
                                        label={t('beneficiaries.relationship')} style={style.fieldStyle}
                                        component={SelectInput}/>
                                 {
                                     values.relationship === '005' &&
                                     <Field name={'other'} placeholder={t('beneficiaries.messages.5')} type={'text'}
-                                           keyboardType={'default'}
+                                           keyboardType={'default'}maxLength={50}
                                            label={t('beneficiaries.other')} style={style.fieldStyle}
                                            component={InputField}/>
                                 }

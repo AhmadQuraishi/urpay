@@ -100,6 +100,7 @@ export const tl = {
             19: 'For a richer and more secure experience we have enabled notifications on this device',
             20: 'For a richer and more secure experience please enable the notifications on this device',
             21: 'Card number must be at least 13 digits',
+            23: 'Limit characters {{limit}}',
         },
     },
     dashboard: {

@@ -102,6 +102,7 @@ export const ar = {
             20: 'For a richer and more secure experience please enable the notifications on this device',
             21: 'Card number must be at least 13 digits',
             22: 'Device has been removed',
+            23: 'Limit characters {{limit}}',
         },
     },
     dashboard: {

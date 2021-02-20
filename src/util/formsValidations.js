@@ -83,13 +83,13 @@ class FormsValidations {
 
     //todo validate iban
     walletToBank = Yup.object().shape({
-        bankCode: Yup.string().required(i18n.t('general.messages.1')),
-        iban: Yup.string().test('match', i18n.t('beneficiaries.messages.4'), function (value) {
+        bankCode: Yup.string().required(i18n.t('general.messages.1')+" "+i18n.t("general.messages.23",{limit:50})).max(50),
+        iban: Yup.string().test('match', i18n.t('beneficiaries.messages.4')+" "+i18n.t("general.messages.23",{limit:50}), function (value) {
             return Util.Functions.ValidIBAN(value);
-        }),
+        }).max(50),
         fullName: Yup.string().required(i18n.t('general.messages.1')+" "+i18n.t("general.messages.23",{limit:50})).max(50),
-        relationship: Yup.string().required(i18n.t('general.messages.1')),
-        nickname: Yup.string().test('match', i18n.t('general.messages.1'), function (value) {
+        relationship: Yup.string().required(i18n.t('general.messages.1')+" "+i18n.t("general.messages.23",{limit:50})).max(50),
+        nickname: Yup.string().test('match', i18n.t('general.messages.1')+" "+i18n.t("general.messages.23",{limit:15}), function (value) {
             if (this.parent.isSaved === 'true') {
                 return value !== undefined;
             } else {
@@ -99,7 +99,7 @@ class FormsValidations {
     });
 
     requestMoney: any = Yup.object().shape({
-        comment: Yup.string().required(i18n.t('general.messages.1')),
+        comment: Yup.string().required(i18n.t('general.messages.1')+" "+i18n.t("general.messages.23",{limit:50})).max(50),
     });
 
 

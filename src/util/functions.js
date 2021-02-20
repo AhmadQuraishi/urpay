@@ -1043,7 +1043,7 @@ class Functions {
             actionsList: string[],
         };
 
-        let dateTimeFormat, txnReqType, txnType, receiverSenderLabel, receiverSenderBottomContainerLabel, isExpense;
+        let dateTimeFormat, txnReqType, txnType, receiverSenderLabel,receiverSenderValue, receiverSenderBottomContainerLabel, isExpense;
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
@@ -1054,6 +1054,7 @@ class Functions {
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
                 receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderValue = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.senderMobile') : i18n.t('transactions.receiverMobile');
                 isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
@@ -1068,7 +1069,7 @@ class Functions {
                         },
                         {
                             key1: receiverSenderLabel,
-                            value1: txnData.counterpartPartyNameEn,
+                            value1: receiverSenderValue,
                             key2: `Amount in ${txnData.amount.currency}`,
                             value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
                         },
@@ -1096,6 +1097,7 @@ class Functions {
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
                 receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderValue = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.senderMobile') : i18n.t('transactions.receiverMobile');
                 isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
@@ -1110,7 +1112,7 @@ class Functions {
                         },
                         {
                             key1: receiverSenderLabel,
-                            value1: txnData.counterpartPartyNameEn,
+                            value1: receiverSenderValue,
                             key2: `Amount in ${txnData.amount.currency}`,
                             value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
                         },
@@ -1138,6 +1140,7 @@ class Functions {
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
                 receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderValue = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
@@ -1152,7 +1155,7 @@ class Functions {
                         },
                         {
                             key1: receiverSenderLabel,
-                            value1: txnData.counterpartPartyNameEn,
+                            value1: receiverSenderValue,
                             key2: `Amount in ${txnData.amount.currency}`,
                             value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
                         },

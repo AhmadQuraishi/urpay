@@ -114,7 +114,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         ) {
             this.setState({
                 contacts_beneficiaries_list: [
-                    ...this.state.contacts_beneficiaries_list,
+                    ...this.props.ContactsList,
                     ...this.state.beneficiariesList,
                 ],
             });

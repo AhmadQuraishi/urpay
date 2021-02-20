@@ -88,7 +88,7 @@ class FormsValidations {
             return Util.Functions.ValidIBAN(value);
         }),
         fullName: Yup.string().required(i18n.t('general.messages.1')),
-        relationship: Yup.string().required(i18n.t('general.messages.1')+" "+i18n.t("general.messages.23",{limit:50})).max(50),
+        relationship: Yup.string().required(i18n.t('general.messages.1')),
         nickname: Yup.string().test('match', i18n.t('general.messages.1'), function (value) {
             if (this.parent.isSaved === 'true') {
                 return value !== undefined;

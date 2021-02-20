@@ -257,6 +257,7 @@ export const tl = {
     successPage: {
         //Pages_SuccessPage.js
         wasSuccessful: 'was successful',
+        wasSuccessful2:'was successfully added'
     },
     profile: {
         profile: ' PROFILYON',

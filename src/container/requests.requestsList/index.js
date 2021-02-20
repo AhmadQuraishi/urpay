@@ -14,6 +14,7 @@ import {Util} from '../../util';
 import {Tabs} from '../../components/Tabs';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {ManageRequest} from './manageRequest';
+import {PrivateRoutes} from '../../routes/RoutesList';
 
 type Props = {};
 export const Requests_RequestList = (props: Props) => {
@@ -143,6 +144,10 @@ export const Requests_RequestList = (props: Props) => {
         }
     }, []);
 
+    const openDetails = (id) => {
+        props.navigation.push(PrivateRoutes.REQUEST_MONEY.DETAILS, {id: id});
+    };
+
 
     const itemRender = React.useCallback(({item}) => {
         const actionsList = [];
@@ -173,7 +178,7 @@ export const Requests_RequestList = (props: Props) => {
         }
 
         return (
-            <ListView_FlatListItemTransactional iconType={'text'} leftIcon={''}
+            <ListView_FlatListItemTransactional id={item.id} onPress={openDetails} iconType={'text'} leftIcon={''}
                                                 firstRow={{
                                                     leftValue: title,
                                                     rightValue: {

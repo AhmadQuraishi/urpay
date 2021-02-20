@@ -1043,7 +1043,8 @@ class Functions {
             actionsList: string[],
         };
 
-        let dateTimeFormat, txnReqType, txnType, receiverSenderLabel,receiverSenderValue, receiverSenderBottomContainerLabel, isExpense;
+        let dateTimeFormat, txnReqType, txnType, receiverSenderLabel, receiverSenderValue,
+            receiverSenderBottomContainerLabel, isExpense;
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
@@ -1377,6 +1378,9 @@ class Functions {
     async ReadNotificationMessages() {
         const unsubscribe = messaging().onMessage(async remoteMessage => {
             console.log('NOTIFICATION: ', JSON.stringify(remoteMessage));
+            if (remoteMessage.notification) {
+                Util.SharedProcess.GetNotificationsCounter();
+            }
             try {
                 PushNotification.localNotification({
                     id: '33',

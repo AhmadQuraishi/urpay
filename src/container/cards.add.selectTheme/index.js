@@ -1,6 +1,7 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
+import API from '../../api';
 import {AppHeader} from '../../components/AppHeader';
 import PageContainer from '../../components/PageContainer';
 import {Title} from '../../components/Title';
@@ -8,6 +9,12 @@ import {Cards_SelectCard_CardsList} from './cardsList';
 import Button from '../../components/Button';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import {CardsList_CardsType} from './cardType';
+import type {AddressCreationSubmitValuesType} from '../addresses.create';
+import type {CardType, SetAddressPropType} from './cardType';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {useDispatch, useSelector} from 'react-redux';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {TransferProcess} from '../../components/TransferProcess';
 
 type Props = {
     route: {
@@ -17,7 +24,11 @@ type Props = {
     }
 };
 export const Cards_Add_SelectTheme = (props: Props) => {
+    const reduxState: ReducerTypes = useSelector(state => state);
+    const dispatch = useDispatch();
     const [selectedCardIndex, setSelectedCardIndex] = React.useState(0);
+    const [showTxn, setTxn] = React.useState(false);
+    const [address, setAddress] = React.useState<SetAddressPropType>({type: 'digital', address: null});
 
     const goBack = () => {
         if (props.navigation.canGoBack()) {
@@ -31,23 +42,53 @@ export const Cards_Add_SelectTheme = (props: Props) => {
         setSelectedCardIndex(index);
     };
 
-    const submit = () => {
+    const submit = async () => {
+        try {
+            const cardType = address.type === 'plastic' ? API.CONSTANTS.CARDS_TYPE.PLASTIC : API.CONSTANTS.CARDS_TYPE.DIGITAL;
+            const addressRole = address.address.isDefault === true ? API.CONSTANTS.CARDS_ADDRESS_ROLE.DEFAULT : API.CONSTANTS.CARDS_ADDRESS_ROLE.OTHER;
+            const response = await API.API_Calls.Cards.cardIssuance({
+                applicationAddress: {
+                    city: address.address.city.value,
+                    addressRole: addressRole,
+                },
+                cardProduct: API.CONSTANTS.CARDS_PRODUCTS.VISA_PLATINUM_MULTI_CURRENCY,
+                cardType: cardType,
+                embossingName: reduxState.UserDetails.consumerName.en,
+                userId: reduxState.UserDetails.consumerId,
+                walletNumber: reduxState.UserDetails.wallets[0].id,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+            }
+
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+        }
         props.navigation.push(PrivateRoutes.CARDS.ADD_NEW_ADDRESS);
     };
 
     return (
-        <PageContainer withPadding={false}>
-            <AppHeader headerText={'Product Type'} leftIcon={{icon: 'Back', action: goBack}}/>
-            <PageContainer withPadding={true} withScroll={true} style={{paddingTop: 20, paddingBottom: 20, flex: 1}}>
-                <View style={{flex: 1}}>
-                    <Title title={'SELECT THEME'}/>
-                    <Cards_SelectCard_CardsList setSelectedCardIndex={setSelectedCard}
-                                                selectedCardIndex={props.route.params.cardIndex}/>
-                    <CardsList_CardsType/>
-                    {/*<Cards_SelectCard_Features selectedCardIndex={selectedCardIndex}/>*/}
-                </View>
-                <Button label={'Select'} action={submit} type={'primary'} style={{marginTop: 20}}/>
+        <>
+            <PageContainer withPadding={false}>
+                <AppHeader headerText={'Product Type'} leftIcon={{icon: 'Back', action: goBack}}/>
+                <PageContainer withPadding={true} withScroll={true}
+                               style={{paddingTop: 20, paddingBottom: 20, flex: 1}}>
+                    <View style={{flex: 1}}>
+                        <Title title={'SELECT THEME'}/>
+                        <Cards_SelectCard_CardsList setSelectedCardIndex={setSelectedCard}
+                                                    selectedCardIndex={props.route.params.cardIndex}/>
+                        <CardsList_CardsType setAddress={setAddress}/>
+                        {/*<Cards_SelectCard_Features selectedCardIndex={selectedCardIndex}/>*/}
+                    </View>
+                    <Button label={'Select'} action={submit}
+                            disabled={address.type === 'plastic' && address.address === null} type={'primary'}
+                            style={{marginTop: 20}}/>
+                </PageContainer>
             </PageContainer>
-        </PageContainer>
+            {/*{*/}
+            {/*    showTxn === true &&*/}
+            {/*        <TransferProcess transferType={'issueNewCard'} sendTo={{} amount={} close={}/>*/}
+            {/*}*/}
+        </>
     );
 };

@@ -91,7 +91,7 @@ export const Addresses_Create = (props: Props) => {
     return (
         <PageContainer withPadding={false}>
             <AppHeader headerText={'Add New Address'} leftIcon={{icon: 'Back', action: props.close}}/>
-            <Form initialValues={{}} onSubmit={onSubmit}>
+            <Form initialValues={props.addressDetails ? props.addressDetails : {}} onSubmit={onSubmit}>
                 {
                     ({handleSubmit, isSubmitting}) => (
                         <FormBody handleKeyboard={true}>

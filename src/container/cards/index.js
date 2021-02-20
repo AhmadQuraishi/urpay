@@ -257,9 +257,9 @@ export const Cards = (props: Props) => {
         </CardDetailsContext.Provider>
             {cardDetails ?
                 <Cards_Info
-                    cardInfo={{cardName: 'string', cardNumber: 'string', expirationDate: 'string', cvv: 'string'}},
-                modalRef={modalRef3} /> :
-                <TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />}
+                    cardInfo={{cardName: 'string', cardNumber: 'string', expirationDate: 'string', cvv: 'string'}}
+                    modalRef={modalRef3}/> :
+                <TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus}/>}
         </>
 
     );

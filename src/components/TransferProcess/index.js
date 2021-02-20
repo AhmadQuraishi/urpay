@@ -24,9 +24,12 @@ export type TransferProcessType =
     | 'toMerchant'
     | 'toBeneficiary'
     | 'requestMoney'
-    | 'splitBill';
+    | 'splitBill'
+    | 'issueNewCard';
 type TransferProcessSendToType = string |
+    //IBAN - Beneficiary
     { iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string } |
+    //wallet to wallet, split bill, request money
     { merchantName: string, txnAmt: { value: number, currency: string }, billRef: string, note: string, purpose: string, contactsList: { mobile: string, amt: number, currency: string }[] };
 export type TransferProcessPropsType = {
     transferType: TransferProcessType,

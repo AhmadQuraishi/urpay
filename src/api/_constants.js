@@ -77,6 +77,15 @@ class Constants {
         ALL:'A',
         SINGLE:'S'
     }
+
+    CARDS_TYPE: {
+        DIGITAL: 'VIRTUAL',
+        PLASTIC: 'PHYSICAL'
+    }
+    CARDS_ADDRESS_ROLE: {
+        DEFAULT: 0,
+        OTHER: 1,
+    }
 }
 
 module.exports = new Constants();

@@ -72,4 +72,17 @@ export interface APIConstantsInterface {
         SINGLE: string,
     }
 
+    CARDS_PRODUCTS: {
+        VISA_PLATINUM_MULTI_CURRENCY: '0001',
+        VISA_PREPAID_STANDARD: '0002',
+    }
+    CARDS_TYPE: {
+        DIGITAL: string,
+        PLASTIC: string
+    }
+    CARDS_ADDRESS_ROLE: {
+        DEFAULT: number,
+        OTHER: number,
+    }
+
 }

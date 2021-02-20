@@ -477,7 +477,7 @@ export const en = {
         'E430020': 'Technical error while performing the operation, please try again later!',
         'E430021': 'Technical error while performing the operation, please try again later!',
         'E430022': 'Invalid Amount',
-        'E430023': 'Wallet is not active',
+        'E430023': 'Your wallet is not active, kindly complete customer information to use the wallet.',
         'E430025': 'Insufficient balance',
         'E430027': 'Technical error while performing the operation, please try again later!',
         'E430028': 'Technical error while performing the operation, please try again later!',

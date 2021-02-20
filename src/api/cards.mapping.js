@@ -1047,13 +1047,29 @@ class CardsMapping {
   }
 
   async creditCardTransactionsInquiryReq(req: CreditCardTransactionsInquiryReqType): any {
-    return ({});
+    return ({
+      cardId: req.cardId,
+      pageSize: req.pageSize,
+      pageNumber: req.pageNumber,
+      transactionDateFrom: req.transactionDateFrom,
+      transactionDateTo: req.transactionDateTo,
+      transactionAmountFrom: req.transactionAmountFrom,
+      transactionAmountTo: req.transactionAmountTo,
+      ISOAlphaCodeList: req.ISOAlphaCodeList,
+      transactionStatusList: req.transactionStatusList,
+      rrn: req.rrn,
+      itemId: req.itemId,
+      postedFlag: req.postedFlag,
+      creditDebitFlag: req.creditDebitFlag,
+      mccList: req.mccList,
+
+    });
   }
 
-  async creditCardTransactionsInquiryRes(res: any): { body: CreditCardTransactionsInquiryReqType } & APIResponseType {
+  async creditCardTransactionsInquiryRes(res: any): { body: CreditCardTransactionsInquiryResType } & APIResponseType {
     const body = res.body;
     const header = res.header;
-
+    console.log("______________in the mapping________________");
     const validate = this.validate(header);
 
     if (validate !== null) {
@@ -1091,10 +1107,10 @@ class CardsMapping {
                 },
               },
               TransactionAmount: {
-                Amount: element.CreditTransactionDetails.BillingAmount.TransactionAmount,
+                Amount: element.CreditTransactionDetails.TransactionAmount,
                 Currency: {
-                  CurrCode: element.CreditTransactionDetails.BillingAmount.TransactionAmount.Currency,
-                  AlphaCode: element.CreditTransactionDetails.BillingAmount.TransactionAmount.AlphaCode,
+                  CurrCode: element.CreditTransactionDetails.TransactionAmount.Currency,
+                  AlphaCode: element.CreditTransactionDetails.TransactionAmount.AlphaCode,
                 },
               },
               LocalDate: element.CreditTransactionDetails.LocalDate,

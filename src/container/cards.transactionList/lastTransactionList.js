@@ -1,7 +1,6 @@
 // @flow
 import * as React from "react";
 import { Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions } from "react-native";
-
 import { SliderModal_Expandable } from "../../components/SliderModal.Expandable";
 import style from "./style";
 import Icon from "../../components/Icons";
@@ -9,49 +8,55 @@ import { ListView_FlatListItemTransactional } from "../../components/listView.Fl
 import API from "../../api";
 import { SetToast } from "../../redux/redux.actions/setToast";
 import { Util } from "../../util";
+import { useDispatch } from "react-redux";
 
 type Props = {
-  cardDetails: string,
-  modalRef: string,
+  cardDetails?: string,
+  modalRef?: string,
+  cardId: string
 
 };
 
 //export const TapAndPay = React.createContext(null);
 export const LastTransactionList = (props) => {
   const [data, setData] = React.useState(null);
-
+  const dispatch = useDispatch();
 
   React.useEffect(() => {
+    callAPI(props.cardId);
+  }, []);
 
-    callAPI();
-  });
-  const callAPI = () => {
-    // try {
-    //   const response = await API.API_Calls.Cards.getCardsListInquiry(
-    //     { consumerId: reduxState.UserDetails.consumerId },
-    //   );
-    //   if (response.withError === true) {
-    //     dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
-    //   } else {
-    //     const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
-    //     setData(newData);
-    //   }
-    // } catch (e) {
-    //   if (e?.errorCode === "E430063") {
-    //     if (data === null) {
-    //       setData([]);
-    //     }
-    //   } else {
-    //     dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
-    //   }
-    // }
+  const callAPI = async (cardId, pageSize = 5, pageNumber = 1) => {
+    try {
+      const response = await API.API_Calls.Cards.creditCardTransactionsInquiry(
+        {
+          cardId: cardId,
+          pageSize: pageSize,
+          pageNumber: pageNumber,
+        },
+      );
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+      } else {
+        setData(response.body);
+      }
+    } catch (e) {
+      if (e?.errorCode === "E430063") {
+        if (data === null) {
+          setData([]);
+        }
+      } else {
+        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+      }
+    }
   };
+
 
   return (
     <SliderModal_Expandable ref={props.modalRef} showingHeight={160} totalHeight={150} blurBG={10} bgColor={"#fff"}
                             bgOpacity={1}>
       <View style={style.lastTransactionHeader}><Text>Last Transaction</Text><Text>See All</Text></View>
-      {/*<View style={style.lastTransactionHeader}>*/}
+      {/*<View style={style._________________________}>*/}
       {/*  <View style={style.transactionsDetailsCompany}>*/}
       {/*    <Icon name={"RightArrow"} width={20} height={20} />*/}
       {/*    <View>*/}

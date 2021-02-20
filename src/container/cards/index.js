@@ -77,6 +77,7 @@ export const Cards = (props: Props) => {
 
   const getCardDetails = async (cardVpan) => {
     try {
+      console.log("try __________________");
       const response = await API.API_Calls.Cards.getCardsDetails({
         cardId: cardVpan,
         customerCode: reduxState.UserDetails.consumerId,
@@ -86,7 +87,7 @@ export const Cards = (props: Props) => {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
       } else {
         console.log("ERROR WHEN CALLING __________________");
-        setCardDetails(response);
+        setCardDetails(response.body);
         console.log(response.body);
         console.log("__________________");
         console.log(response.body.accountDetailsList[0].accountDetails);
@@ -214,8 +215,8 @@ export const Cards = (props: Props) => {
 
                         }} key={index}>
 
-                          <Cards_CreditCard type={"VISA"} cardNum={cardInfo.cardDetails.responseCardIdentifier.pan}
-                                            userName={cardInfo.cardDetails.fullName}
+                          <Cards_CreditCard type={"VISA"} cardNum={cardInfo.cardDetails.responseCardIdentifier.vPan}
+                                            userName={cardInfo.cardDetails.embossingName}
                                             style={style.cards} key={index}
                                             cardDetails={cardDetailsProp}
                                             onDetailsPress={navigateToDetails}
@@ -243,10 +244,19 @@ export const Cards = (props: Props) => {
         {/*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
 
       </CardDetailsContext.Provider>
-      {cardDetails ?
-        <Cards_Info cardInfo={{ cardName: "string", cardNumber: "string", expirationDate: "string", cvv: "string" }},
-        modalRef={modalRef3} /> :
+      {/*{console.log(cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan)}*/}
+      {cardDetails ? <LastTransactionList modalRef={modalRef2}
+                                          cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} /> :
         <TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />}
+      {(cardDetails && showCardDetails) ? <Cards_Info cardInfo={{
+        cardName: cardDetails.cardDetailsList[0].cardDetails.embossingName,
+        cardNumber: cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan
+        ,
+        expirationDate: cardDetails.cardDetailsList[0].cardDetails.expiryDate,
+        cvv: "string",
+      }}
+                                                      modalRef={modalRef3} /> : null}
+
     </>
 
   )

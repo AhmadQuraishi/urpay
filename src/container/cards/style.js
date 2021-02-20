@@ -4,7 +4,7 @@ import {AppStyles} from "../../App.style";
 const btHeight = 40;
 const style = StyleSheet.create({
   activity: {
-    backgroundColor: "pink",
+    //backgroundColor: "pink",
   },
   mainContainer: {
     flex: 1,
@@ -36,7 +36,7 @@ const style = StyleSheet.create({
     elevation: 5,
     marginHorizontal: AppStyles.page_padding,
     height: 60,
-    backgroundColor: "transparent",
+    //backgroundColor: "transparent",
     transform: [{ translateY: -100 }],
   },
   addButton: {
@@ -56,6 +56,8 @@ const style = StyleSheet.create({
   },
   containerCardDetail: {
     position: "relative",
+    backgroundColor: "transparent",
+
 
   },
   appleButton: {

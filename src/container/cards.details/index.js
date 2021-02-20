@@ -86,7 +86,7 @@ export const Cards_Details = (props: Props) => {
 
   };
   return (
-    <PageContainer withScroll={false} withPadding={false} style={{ top: -90 }}>
+    <PageContainer withScroll={false} withPadding={false} style={{ top: -90, backgroundColor: "transparent" }}>
       <ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom: 100 }}>
         <View style={style.appleButton}>
           <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>

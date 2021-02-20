@@ -26,9 +26,36 @@ export const Cards_Info = (props: Props) => {
   const [data, setData] = React.useState(null);
   const reduxState: ReducerTypes = useSelector(state => state);
 
-  // React.useEffect(() => {
-  //   console.log(cardDetailsContext.cardDetails);
-  // }, []);
+  React.useEffect(() => {
+
+    callAPI(props.cardInfo.cardNumber);
+  }, []);
+
+
+  const callAPI = async (cardId) => {
+    try {
+      const response = await API.API_Calls.Cards.creditCardTransactionsInquiry(
+        {
+          cardId: cardId,
+          pageSize: pageSize,
+          pageNumber: pageNumber,
+        },
+      );
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+      } else {
+        setData(response.body);
+      }
+    } catch (e) {
+      if (e?.errorCode === "E430063") {
+        if (data === null) {
+          setData([]);
+        }
+      } else {
+        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+      }
+    }
+  };
 
 
   return (

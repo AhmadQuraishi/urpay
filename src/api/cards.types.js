@@ -742,17 +742,17 @@ export type CreditCardTransactionsInquiryReqType = {
   cardId: string,
   pageSize: number,
   pageNumber: number,
-  transactionDateFrom: string,
-  transactionDateTo: string,
-  transactionAmountFrom: number,
-  transactionAmountTo: number,
-  ISOAlphaCodeList: string,
-  transactionStatusList: string,
-  rrn: string,
-  itemId: number,
-  postedFlag: boolean,
-  creditDebitFlag: string,
-  mccList: string
+  transactionDateFrom?: string,
+  transactionDateTo?: string,
+  transactionAmountFrom?: number,
+  transactionAmountTo?: number,
+  ISOAlphaCodeList?: string,
+  transactionStatusList?: string,
+  rrn?: string,
+  itemId?: number,
+  postedFlag?: boolean,
+  creditDebitFlag?: string,
+  mccList?: string
 }
 export type CreditCardTransactionsInquiryResType = {
   PageDetails: {

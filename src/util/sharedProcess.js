@@ -385,7 +385,6 @@ class SharedProcess {
                 x.isURPay = finalURPayContactsList.indexOf(x.mobile) > -1;
                 return x.fullName;
             });
-            console.log('------FINA:: ', result);
             RootReducer.dispatch(SetContactsListAction(result));
             resolve();
         });

@@ -43,6 +43,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
                 header: {text: this.props.t('authentication.messages.6')},
                 subHeader: {text: this.props.t('authentication.messages.7')},
                 subTitle: {text: `${this.props.t('authentication.option')} 1`},
+                BenefitType:this.props.t("authentication.fullBenefit")
             }],
         {
             primaryAction: {
@@ -56,6 +57,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
             header: {text: this.props.t('authentication.messages.8')},
             subHeader: {text: this.props.t('authentication.messages.9')},
             subTitle: {text: `${this.props.t('authentication.option')} 2`},
+            BenefitType:this.props.t("authentication.fullBenefit")
         },
         ...this.props.UserDetails.wallets[0].tier === Util.Constants.TIERS_LIST.B ? [] : [
             {
@@ -70,6 +72,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
                 header: {text: this.props.t('authentication.messages.10')},
                 subHeader: {text: this.props.t('authentication.messages.11')},
                 subTitle: {text: `${this.props.t('authentication.option')} 3`},
+                BenefitType:this.props.t("authentication.lightBenefit")
             },
         ],
     ];

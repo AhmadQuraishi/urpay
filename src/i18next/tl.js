@@ -302,7 +302,9 @@ export const tl = {
         dateOfBirth: ' Araw ng kapanganakan',
         expiryDate: 'Expiry Date',
         resend: 'Resend',
-        enableBio: 'Enable Biometric',
+        enableBio: 'Enable Biometric', lightBenefit:"Light Benefit",
+        fullBenefit: "Full Benefit",
+
         messages: {
             1: 'You don\'t have an account?',
             2: 'User is not registered',

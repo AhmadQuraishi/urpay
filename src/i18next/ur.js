@@ -303,6 +303,8 @@ export const ur = {
         expiryDate: 'Expiry Date',
         resend: 'دوبارہ بھیجیں',
         enableBio: 'Enable Biometric',
+        lightBenefit:"Light Benefit",
+        fullBenefit: "Full Benefit",
         messages: {
             1: 'آپ کا اکاؤنٹ نہیں ہے؟',
             2: 'صارف رجسٹرڈ نہیں ہے',

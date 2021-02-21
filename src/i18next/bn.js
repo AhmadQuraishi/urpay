@@ -303,6 +303,8 @@ export const bn = {
         expiryDate: 'সমাপ্তির তারিখ',
         resend: 'পুনরায় পাঠান',
         enableBio: 'বায়োমেট্রিক সক্ষম করুন',
+        lightBenefit:"Light Benefit",
+        fullBenefit: "Full Benefit",
         messages: {
             1: 'আপনার কোন অ্যাকাউন্ট নেই?',
             2: 'ব্যবহারকারী নিবন্ধিত নয়',

@@ -732,15 +732,10 @@ class Functions {
     }
 
     GetLanguageDirection(lang: string) {
+        console.log("language+++++++++",lang);
         switch (lang) {
-            case Constants.LANGUAGES.AR:
-            case Constants.LANGUAGES.UR:
+            case Constants.LANGUAGES.AR||Constants.LANGUAGES.UR:
                 return 'rtl';
-            case Constants.LANGUAGES.EN:
-            case Constants.LANGUAGES.TL:
-            case Constants.LANGUAGES.HI:
-            case Constants.LANGUAGES.BN:
-                return 'ltr';
             default:
                 return 'ltr';
         }
@@ -750,6 +745,7 @@ class Functions {
         try {
             console.log('lang', lang);
             const direction = this.GetLanguageDirection(lang);
+            console.log("=======Direction",direction);
             if (withAlert) {
                 this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', i18n.t('general.yes'), i18n.t('general.cancel'), async (id, isSuccess) => {
                     if (isSuccess) {
@@ -772,9 +768,11 @@ class Functions {
         if (direction === 'rtl') {
             await I18nManager.forceRTL(true);
         } else {
+            console.log('here ');
             await I18nManager.forceRTL(false);
+            await I18nManager.allowRTL(false)
         }
-
+        RNRestart.Restart();
     }
 
     FormatDateRelativeToToday(date: string): string {

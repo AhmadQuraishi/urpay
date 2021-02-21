@@ -35,6 +35,7 @@ export const ErrorMappingErrors = {
 };
 
 export const EngineErrors = {
+    ' E430031': {message: i18n.t('errorCodes.E430031')},
     'E430049': {message: i18n.t('errorCodes.E430049')},
     'E430050': {message: i18n.t('errorCodes.E430050')},
     'E430051': {message: i18n.t('errorCodes.E430051')},

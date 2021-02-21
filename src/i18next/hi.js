@@ -303,6 +303,8 @@ export const hi = {
         expiryDate: 'Expiry Date',
         resend: 'Resend',
         enableBio: 'Enable Biometric',
+        lightBenefit:"Light Benefit",
+        fullBenefit: "Full Benefit",
         messages: {
             1: 'आपका कोई खाता नहीं है?',
             2: 'उपयोगकर्ता पंजीकृत नहीं है',

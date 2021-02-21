@@ -21,6 +21,7 @@ export type OptionCardProps = {
     benefitType:string,
 };
 export const Cards_OptionCard = (props: OptionCardProps) => {
+    console.log("here is your benefitType",props.benefitType);
     return (
         <Animated.View style={props.style}>
             <TouchableWithoutFeedback onPress={props.onPress}>

@@ -737,7 +737,6 @@ class Functions {
     }
 
     GetLanguageDirection(lang: string) {
-        console.log("language+++++++++",lang);
         switch (lang) {
             case Constants.LANGUAGES.AR||Constants.LANGUAGES.UR:
                 return 'rtl';
@@ -748,9 +747,9 @@ class Functions {
 
     async ChangeLanguage(lang, withAlert = true) {
         try {
-            console.log('lang', lang);
+
             const direction = this.GetLanguageDirection(lang);
-            console.log("=======Direction",direction);
+
             if (withAlert) {
                 this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', i18n.t('general.yes'), i18n.t('general.cancel'), async (id, isSuccess) => {
                     if (isSuccess) {
@@ -769,12 +768,11 @@ class Functions {
     }
 
     async ChangeDirection(direction) {
-        console.log("here is direction",direction);
         if (direction === 'rtl') {
             await I18nManager.forceRTL(true);
             await I18nManager.allowRTL(true)
         } else {
-            console.log('here ');
+
             await I18nManager.forceRTL(false);
             await I18nManager.allowRTL(false)
         }

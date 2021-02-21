@@ -82,16 +82,7 @@ class App extends React.Component<{}, StatesTypes> {
         global.deviceName = deviceName;
 
         let lang = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG);
-        console.log("here are both languages", Util.Constants.LANGUAGES.EN==lang);
-        console.log("here is waht inside",!
-          [
-              Util.Constants.LANGUAGES.EN,
-              Util.Constants.LANGUAGES.AR,
-              Util.Constants.LANGUAGES.UR,
-              Util.Constants.LANGUAGES.BN,
-              Util.Constants.LANGUAGES.HI,
-              Util.Constants.LANGUAGES.TL,
-          ].includes(lang));
+
 
         if (!
             [

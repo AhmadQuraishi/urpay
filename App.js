@@ -102,7 +102,6 @@ class App extends React.Component<{}, StatesTypes> {
                 Util.Constants.LANGUAGES.HI,
                 Util.Constants.LANGUAGES.TL,
             ].includes(lang)) {
-            console.log("it dose Include it");
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, Util.Constants.LANGUAGES.EN);
             lang = Util.Constants.LANGUAGES.EN;
         }

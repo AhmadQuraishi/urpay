@@ -767,6 +767,7 @@ class Functions {
         console.log("here is direction",direction);
         if (direction === 'rtl') {
             await I18nManager.forceRTL(true);
+            await I18nManager.allowRTL(true)
         } else {
             console.log('here ');
             await I18nManager.forceRTL(false);

@@ -43,7 +43,7 @@ export const Tour = (props: Props) => {
                     },
 
                 ]}
-                indicatorColor={AppStyles.color_1}/>
+                indicatorColor={AppStyles.primary_color_2}/>
         </>
     );
 };

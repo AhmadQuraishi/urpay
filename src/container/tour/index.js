@@ -27,23 +27,23 @@ export const Tour = (props: Props) => {
             <Carousel
                 action={getStarted}
                 data={[{
-                    img: require('../../assets/img/make_money.png'),
+                    img: require('../../assets/img/0-TourA.png'),
                     title: 'No Hassle Payment',
                     subTitle: 'Conveniently make payment for product and services',
                 },
                     {
-                        img: require('../../assets/img/TourB.png'),
+                        img: require('../../assets/img/0-TourB.png'),
                         title: 'Send money fast',
                         subTitle: 'Transfer money as simple as pulling up your contacts',
                     },
                     {
-                        img: require('../../assets/img/TourC.png'),
+                        img: require('../../assets/img/0-TourC.png'),
                         title: 'Best of both worlds',
                         subTitle: 'No compromise on your preferred payment method',
                     },
 
                 ]}
-                indicatorColor={AppStyles.color_1}/>
+                indicatorColor={AppStyles.primary_color_2}/>
         </>
     );
 };

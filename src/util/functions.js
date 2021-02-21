@@ -389,6 +389,12 @@ class Functions {
             }
         };
 
+        let startingTime = moment()
+        let endingTime = moment().add(3, 'm');
+        startingTime = startingTime.format('YYYYDDMMThhmmss')
+        endingTime = endingTime.format('YYYYDDMMThhmmss')
+        let dateAndTime = `B${startingTime}${endingTime}`
+            //unique id to be time by milli sec
 
         const list = [
             {
@@ -406,7 +412,7 @@ class Functions {
             {name: 'SAQRid', maxLength: 16, id: '01', mandatory: true, value: QR.SAQRid},//id from sama
             {name: 'ver', maxLength: 6, id: '02', mandatory: true, value: QR.ver},//version from sama
             {name: 'InstanceID', maxLength: 2, id: '03', mandatory: true, value: QR.InstanceID},//from sama
-            {name: 'dateAndTime', maxLength: 31, id: '04', mandatory: true, value: QR.dateAndTime},//should be start and end date of qr : ByyyymmddThhmmnnyyyymmddThhmmss
+            {name: 'dateAndTime', maxLength: 31, id: '04', mandatory: true, value: dateAndTime},//should be start and end date of qr : ByyyymmddThhmmssyyyymmddThhmmss
             {name: 'CategoryCode', maxLength: 4, id: '52', mandatory: true, value: QR.CategoryCode},//category of merchant(ex:fastfood resturant) we get from the list of codes provided in the document
             {name: 'currencyCode', maxLength: 3, id: '53', mandatory: true, value: '682'},
             {name: 'transAmount', maxLength: 13, id: '54', mandatory: false, value: QR.transAmount},
@@ -445,7 +451,6 @@ class Functions {
 
         for (const item of list) {
             if (item.mandatory == true && item.value === undefined) {
-                console.log(item.name);
                 return false;
             } else if (item.value !== undefined) {
                 const Length = item.value.toString().length;
@@ -1043,7 +1048,8 @@ class Functions {
             actionsList: string[],
         };
 
-        let dateTimeFormat, txnReqType, txnType, receiverSenderLabel, receiverSenderBottomContainerLabel, isExpense;
+        let dateTimeFormat, txnReqType, txnType, receiverSenderLabel, receiverSenderValue,
+            receiverSenderBottomContainerLabel, isExpense;
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
@@ -1054,6 +1060,7 @@ class Functions {
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
                 receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderValue = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.senderMobile') : i18n.t('transactions.receiverMobile');
                 isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
@@ -1068,7 +1075,7 @@ class Functions {
                         },
                         {
                             key1: receiverSenderLabel,
-                            value1: txnData.counterpartPartyNameEn,
+                            value1: receiverSenderValue,
                             key2: `Amount in ${txnData.amount.currency}`,
                             value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
                         },
@@ -1096,6 +1103,7 @@ class Functions {
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
                 receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderValue = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.senderMobile') : i18n.t('transactions.receiverMobile');
                 isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
@@ -1110,7 +1118,7 @@ class Functions {
                         },
                         {
                             key1: receiverSenderLabel,
-                            value1: txnData.counterpartPartyNameEn,
+                            value1: receiverSenderValue,
                             key2: `Amount in ${txnData.amount.currency}`,
                             value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
                         },
@@ -1138,6 +1146,7 @@ class Functions {
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
                 receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderValue = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
@@ -1152,7 +1161,7 @@ class Functions {
                         },
                         {
                             key1: receiverSenderLabel,
-                            value1: txnData.counterpartPartyNameEn,
+                            value1: receiverSenderValue,
                             key2: `Amount in ${txnData.amount.currency}`,
                             value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
                         },
@@ -1374,6 +1383,9 @@ class Functions {
     async ReadNotificationMessages() {
         const unsubscribe = messaging().onMessage(async remoteMessage => {
             console.log('NOTIFICATION: ', JSON.stringify(remoteMessage));
+            if (remoteMessage.notification) {
+                Util.SharedProcess.GetNotificationsCounter();
+            }
             try {
                 PushNotification.localNotification({
                     id: '33',

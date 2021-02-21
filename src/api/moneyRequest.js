@@ -56,7 +56,7 @@ class MoneyRequest extends MoneyRequestMapping {
     }
 
     async moneyRequestDetailsInquiry(req: MoneyRequestDetailsInquiryReqType): any {
-        const FUNCTION_URL = `v1/transfers/money-request/${req.moneyRequestId}`;
+        const FUNCTION_URL = `v1/transfers/money-requests/${req.moneyRequestId}`;
 
         const requestData = this.moneyRequestDetailsInquiryReq(req);
         const msgRqHdr: APIHeaderType = {};

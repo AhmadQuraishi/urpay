@@ -3,6 +3,8 @@
 import * as React from 'react';
 import {Platform, PanResponder, View, AppState} from 'react-native';
 import AsyncStorage from '@react-native-community/async-storage';
+import axios from 'axios';
+import {getUniqueId} from 'react-native-device-info';
 import PublicNavigation from './routes.public';
 import {NavigationContainer} from '@react-navigation/native';
 import {useDispatch, useSelector} from 'react-redux';
@@ -19,15 +21,32 @@ import {RootReducer} from '../../App';
 import BackgroundTimer from 'react-native-background-timer';
 import SetUserDetails from '../redux/redux.actions/setUserDetails';
 import Env from '../../env';
+import {BlockedDevice} from './blocked';
 
 const MainRoutes = (props) => {
     const reduxState: ReducerTypes = useSelector((state) => state);
     const dispatch = useDispatch();
+    const [isAllowed, setIsAllowed] = React.useState(null);
     const showTourStatus = React.useRef(null);
     const appState = React.useRef(AppState.currentState);
     const isLoggedOut = React.useRef(false);
     const timerId = React.useRef();
 
+
+    React.useEffect(() => {
+        axios.get(Env.strap_url2, {params: {deviceId: getUniqueId()}})
+            .then(response => {
+                if (response.data?.length === 0) {
+                    setIsAllowed(false);
+                } else {
+                    setIsAllowed(true);
+                }
+            })
+            .catch(e => {
+                setIsAllowed(false);
+                console.log(e);
+            });
+    }, []);
 
     React.useEffect(() => {
         getAsyncStorageData();
@@ -165,8 +184,10 @@ const MainRoutes = (props) => {
         }
     };
 
-    if (reduxState.LoginStatus === null) {
+    if (reduxState.LoginStatus === null || isAllowed === null) {
         return <Splashscreen/>;
+    } else if (isAllowed === false) {
+        return (<BlockedDevice/>);
     } else {
         return (
             <View style={{flex: 1}} {...panResponder.panHandlers}>

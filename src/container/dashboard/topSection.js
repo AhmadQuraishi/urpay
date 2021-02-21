@@ -28,7 +28,7 @@ export const Dashboard_TopSection = (props: Props): * => {
     const [notificationsCount, setNotificationsCount] = React.useState(null);
 
     React.useEffect(() => {
-        getNotificationCounter();
+        // getNotificationCounter();
     }, []);
 
     const onTopSectionIconClicked = (action: string) => {
@@ -129,10 +129,10 @@ export const Dashboard_TopSection = (props: Props): * => {
                                      color={AppStyles.base_color_10}
                                      onPress={onTopSectionIconClicked.bind(this, 'notifications')}/>
                         {
-                            notificationsCount !== null && notificationsCount > 0 &&
+                            reduxState.NotificationsCounter !== null && reduxState.NotificationsCounter > 0 &&
                             <View style={style.bubbleContainer}>
                                 <Text weight={'bold'} size={2} style={style.bubbleValue}>
-                                    {notificationsCount}
+                                    {reduxState.NotificationsCounter}
                                 </Text>
                             </View>
                         }

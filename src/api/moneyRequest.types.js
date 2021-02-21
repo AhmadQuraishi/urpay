@@ -66,29 +66,27 @@ export type MoneyRequestDetailsInquiryReqType = {
 }
 
 export type MoneyRequestDetailsInquiryResType = {
-    moneyRequest: {
-        amount: {
-            currency: string,
-            value: number
-        },
-        receiverComments: string,
-        receiverLogo: string,
-        receiverMobileNumber: string,
-        receiverNameAr: string,
-        receiverNameEn: string,
-        receiverWalletNumber: number,
-        requestDateAndTime: string,
-        requesterLogo: string,
-        requesterMerchantId: number,
-        requesterMobileNumber: string,
-        requesterNameAr: string,
-        requesterNameEn: string,
-        requesterTerminalId: number,
-        requesterWalletNumber: number,
-        status: number,
-        transactionDescription: number,
-        transactionPurpose: number
-    }
+    amount: {
+        currency: string,
+        value: number
+    },
+    receiverComments: string,
+    receiverLogo: string,
+    receiverMobileNumber: string,
+    receiverNameAr: string,
+    receiverNameEn: string,
+    receiverWalletNumber: number,
+    requestDateAndTime: string,
+    requesterLogo: string,
+    requesterMerchantId: number,
+    requesterMobileNumber: string,
+    requesterNameAr: string,
+    requesterNameEn: string,
+    requesterTerminalId: number,
+    requesterWalletNumber: number,
+    status: number,
+    transactionDescription: number,
+    transactionPurpose: number
 }
 
 export type MoneyRequestValidateReqType = {

@@ -35,6 +35,7 @@ import {Profile_ManageDevices} from '../container/profile.manageDevices';
 import {Beneficiaries_SendMoney_Confirm} from '../container/sendMoney.beneficiaries.confirm';
 import {CreateBeneficiary_OTP} from '../container/sendMoney.beneficiaries.otp';
 import {CreateBeneficiary_Success} from '../container/sendMoney.beneficiaries.success';
+import {Requests_RequestDetails} from '../container/requests.requestDetails';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -123,6 +124,7 @@ const RequestsList = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'requestsList'} component={Requests_RequestList}/>
+            <StackNavigation.Screen name={'requestMoneyDetails'} component={Requests_RequestDetails}/>
         </StackNavigation.Navigator>
     );
 };

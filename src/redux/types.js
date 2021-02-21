@@ -18,7 +18,7 @@ export type LoginProcessDataType = {
     deviceId: string,
     securityToken?: string,
     refreshSecurityToken?: string,
-    requiredFields?:Array<string>
+    requiredFields?: Array<string>
 }
 
 export type ShowComingSoonType = boolean
@@ -83,4 +83,8 @@ export type UserDetailsType = {
 export type IsTabsShowingType = boolean;
 
 
-export type ContactsListType = null | Array<{ fullName: string, firstName: string, middleName?: string, lastName?: string, letterThum: string, mobile: string, mobileLabel: string, email: Array<string>, img: string, isURPay?: boolean }>
+export type ContactsListType =
+    null
+    | Array<{ fullName: string, firstName: string, middleName?: string, lastName?: string, letterThum: string, mobile: string, mobileLabel: string, email: Array<string>, img: string, isURPay?: boolean }>
+
+export type NotificationCounterType = number;

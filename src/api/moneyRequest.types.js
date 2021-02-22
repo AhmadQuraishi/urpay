@@ -50,6 +50,8 @@ export type MoneyRequestListInquiryResType = {
                 currency: string,
                 value: number
             },
+            receiverLogo:string,
+            requesterLogo:string,
             receiverNameAr: string,
             receiverNameEn: string,
             requestDateAndTime: string,

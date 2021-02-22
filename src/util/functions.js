@@ -900,6 +900,23 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
+                title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
+                showData = {
+                    id: txnData.transactionReferenceId,
+                    title: title,
+                    subTitle: this.GetTxnType(txnData.transactionRequestType),
+                    amount: this.MoneyFormat(txnData.amount.value),
+                    currency: txnData.amount.currency,
+                    icon: {
+                        icon: txnData.logo ? Util.Functions.GetProfileImageURI(txnData.logo) : null,
+                        bg: this.GetNameBgColor(title),
+                        color: AppStyles.base_color_10,
+                    },
+                    logoType: txnData.logo ? 'img' : 'text',
+                    type: txnData.transactionType,
+                    dateTime: txnData.timeFormat,
+                };
+                break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
                 title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;

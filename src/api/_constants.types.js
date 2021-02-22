@@ -85,8 +85,8 @@ export interface APIConstantsInterface {
     };
 
     EXECUTE_ARB_RES_STATUS: {
-        CONFIRMATION_PENDING: string,
-        VERIFICATION_FAILED: string,
+        SUCCESS: string,
+        FAILED: string,
         NO_NEED_VERIFICATION: string,
         NOT_ALLOWED_TO_CHANGE_MOBILE: string
     };

@@ -48,6 +48,7 @@ export const Registration = (props: Props) => {
         //check if the user is registered and based on that we will redirect the user
         let isURPayUser: boolean;
         let preLoginResponse;
+        let otpPurpose;
         try {
             //check if the user is registered in
             preLoginResponse = await API.API_Calls.Authentication.preLogin({
@@ -62,8 +63,10 @@ export const Registration = (props: Props) => {
                 return;
             } else if (preLoginResponse.body.isRegistered === true) {
                 isURPayUser = true;
+                otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN;
             } else {
                 isURPayUser = false;
+                otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION;
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
@@ -71,6 +74,7 @@ export const Registration = (props: Props) => {
             return;
         }
 
+        //check if the user is trying to change mobile number.
         if (isURPayUser === true && preLoginResponse.body.isMobileChanged === true) {
             try {
                 const response = await API.API_Calls.Authentication.validateMobileChange({
@@ -86,23 +90,37 @@ export const Registration = (props: Props) => {
                     dispatch(SetToast('You are not allowed to change mobile number. You have to verify your account', 'warning'));
                     return;
                 } else if (response.body.changeRule === API.CONSTANTS.VALIDATE_CHANGE_MOBILE_RULES.ALLOWED) {
-
+                    otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
+                    dispatch(SetLoginProcessDataAction({
+                            isChangeMobile: true,
+                            isChangeMobileRequireVerification: false,
+                        }),
+                    );
+                } else if (response.body.changeRule === API.CONSTANTS.VALIDATE_CHANGE_MOBILE_RULES.VERIFICATION_REQUIRED) {
+                    otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
+                    dispatch(SetLoginProcessDataAction({
+                            isChangeMobile: true,
+                            isChangeMobileRequireVerification: true,
+                        }),
+                    );
+                } else {
+                    dispatch(SetLoginProcessDataAction({isChangeMobile: undefined}));
+                    dispatch(SetToast('Something wrong', 'danger'));
+                    return;
                 }
             } catch (e) {
                 console.log(e);
                 dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+                return;
             }
         }
-
 
 
         //send the OTP
         try {
             const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: mobile,
-                purpose: isURPayUser === true ?
-                    Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE
-                    : Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION,
+                purpose: otpPurpose,
             });
 
             if (response.withError === true) {

@@ -21,6 +21,9 @@ import {ForgotPasscode_ConfirmPasscode} from '../container/auth.forgotPasscode.p
 import {ForgotPasscode_Passcode} from '../container/auth.forgotPasscode.passcode';
 import {ForgotPasscode_OTP} from '../container/auth.forgetPasscode.otp';
 import {Registration_KYC} from '../container/auth.registration.kyc';
+import Login_ChangeMobile_Verification from '../container/auth.login.changeMobile.verification';
+import {Login_ChangeMobile_AbsherVerification} from '../container/auth.login.absherVerification';
+import {Login_ChangeMobile_AbsherVerification_OTP} from '../container/auth.login.absherVerification.otp';
 
 const StackNavigation = createStackNavigator();
 
@@ -134,8 +137,27 @@ const PublicRoutes = [
         label: '',
         visible: false,
     },
-
-
+    {
+        name: 'Login_ChangeMobile_Verification',
+        component: Login_ChangeMobile_Verification,
+        iconName: '',
+        label: '',
+        visible: false,
+    },
+    {
+        name: 'Login_ChangeMobile_AbsherVerification',
+        component: Login_ChangeMobile_AbsherVerification,
+        iconName: '',
+        label: '',
+        visible: false,
+    },
+    {
+        name: 'Login_ChangeMobile_AbsherVerification_OTP',
+        component: Login_ChangeMobile_AbsherVerification_OTP,
+        iconName: '',
+        label: '',
+        visible: false,
+    },
 ];
 
 type PublicNavigationType = {

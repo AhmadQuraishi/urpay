@@ -10,6 +10,7 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
 import {Util} from '../../util';
+import {PublicRoutes} from '../../routes/RoutesList';
 
 
 type Props = {
@@ -30,20 +31,32 @@ export const Login_OTP = (props: Props): any => {
             try {
                 setSubmitting(true);
                 //call OTP API
+                //check if we are trying to change the mobile number
+
+                let otpPurpose = reduxState.LoginProcessStatues.isChangeMobile === true ?
+                    Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE :
+                    Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN;
+
                 const response = await API.API_Calls.Authentication.validateOTP({
-                    purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE,
+                    purpose: otpPurpose,
                     mobileNumber: reduxState.LoginProcessStatues.mobile,
                     otp: OTP,
                     otpRef: reduxState.LoginProcessStatues.otpRef,
                     otpToken: reduxState.LoginProcessStatues.otpToken,
                 });
+
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 } else {
                     //set OTP in reducer
                     API.setHeaderData({otpToken: response.body.otpToken});
                     dispatch(SetLoginProcessDataAction({otp: OTP}));
-                    props.navigation.navigate('Login_Passcode');
+
+                    if (reduxState.LoginProcessStatues.isChangeMobile === true) {
+                        changeMobile();
+                    } else {
+                        props.navigation.navigate('Login_Passcode');
+                    }
                 }
                 setSubmitting(false);
                 resolve();
@@ -54,6 +67,31 @@ export const Login_OTP = (props: Props): any => {
             }
         });
     }, []);
+
+
+    const changeMobile = async () => {
+        if (reduxState.LoginProcessStatues.isChangeMobileRequireVerification === true) {
+            try {
+                const response = await API.API_Calls.Authentication.executeARBChangeMobile({
+                    consumerId: reduxState.LoginProcessStatues.poiNumber,
+                    newMobileNumber: reduxState.LoginProcessStatues.mobile,
+                });
+                if (response.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                } else {
+                    if (response.body.status === API.CONSTANTS.EXECUTE_ARB_RES_STATUS.SUCCESS) {
+                        props.navigation.navigate(PublicRoutes.AUTHENTICATION.LOGIN_PASSCODE);
+                    } else {
+                        props.navigation.navigate(PublicRoutes.AUTHENTICATION.LOGIN_CHANGE_MOBILE_VERIFICATION);
+                    }
+                }
+            } catch (e) {
+                props.navigation.navigate(PublicRoutes.AUTHENTICATION.LOGIN_CHANGE_MOBILE_VERIFICATION);
+            }
+        } else {
+            props.navigation.navigate(PublicRoutes.AUTHENTICATION.LOGIN_PASSCODE);
+        }
+    };
 
     const resendAction = async () => {
         try {

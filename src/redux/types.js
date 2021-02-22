@@ -18,7 +18,9 @@ export type LoginProcessDataType = {
     deviceId: string,
     securityToken?: string,
     refreshSecurityToken?: string,
-    requiredFields?: Array<string>
+    requiredFields?: Array<string>,
+    isChangeMobile: boolean,
+    isChangeMobileRequireVerification: boolean,
 }
 
 export type ShowComingSoonType = boolean

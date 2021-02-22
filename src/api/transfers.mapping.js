@@ -334,6 +334,7 @@ class TransfersMapping {
                 transactionReferenceId: item.transactionReferenceId,
                 transactionRequestType: item.transactionRequestType,
                 transactionType: item.transactionType,
+                logo: item.counterpartPartyImage,
                 vatAmount: {
                     currency: item.vatAmount.currency,
                     value: item.vatAmount.value,

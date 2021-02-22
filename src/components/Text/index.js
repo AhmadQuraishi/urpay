@@ -47,14 +47,14 @@ class Text extends Component<Props> {
         const {style, size, ...rest} = this.props;
         if (this.props.withAnimation) {
             return (
-                <Animated.Text {...rest}
+                <Animated.Text allowFontScaling={false} {...rest}
                                style={[this.getFontFamily(), {textAlign: 'center'}, this.fontWeight(), ...style.length ? style : [style], {fontSize: Util.Functions.FontSize(size)}]}>
                     {this.props.children}
                 </Animated.Text>
             );
         } else {
             return (
-                <ReactText {...rest} numberOfLines={this.props.numberOfLines}
+                <ReactText allowFontScaling={false} {...rest} numberOfLines={this.props.numberOfLines}
                            style={[this.getFontFamily(), {textAlign: 'left'}, this.fontWeight(), {fontSize: Util.Functions.FontSize(size)}, ...style && style.length ? style : [style]]}>
                     {this.props.children}
                 </ReactText>

@@ -3,16 +3,30 @@ import AuthenticationMapping from './authentication.mapping';
 import type {
     ConfirmAbsherConsumerVerificationReqType,
     ConfirmARBConsumerVerificationReqType,
-    ConsumerOnBoardingReqType, ConsumerPreLoginReqType, ConsumerPreLoginResType, ConsumerRegisterDeviceReqType,
-    ExecuteYakeenConsumerVerificationReqType, GenerateOTPReqType,
+    ConsumerOnBoardingReqType,
+    ConsumerPreLoginReqType,
+    ConsumerPreLoginResType,
+    ConsumerRegisterDeviceReqType,
+    ExecuteYakeenConsumerVerificationReqType,
+    GenerateOTPReqType,
     InitiateAbsherConsumerVerificationReqType,
     InitiateARBConsumerVerificationReqType,
-    LoginReqType, LoginResType, ResendOTPReqType,
-    UpdateKYCReqType, ValidateOTPReqType,
-    PasswordResetAuthorizationResType, PasswordResetAuthorizationReqType,
+    LoginReqType,
+    LoginResType,
+    ResendOTPReqType,
+    UpdateKYCReqType,
+    ValidateOTPReqType,
+    PasswordResetAuthorizationResType,
+    PasswordResetAuthorizationReqType,
     PasswordResetRulesInquiryReqType,
     PasswordResetRulesInquiryResType,
-    ChangeConsumerPasscodeResType, ChangeConsumerPasscodeReqType, GetDevicesListReqType, RemoveDeviceReqType,
+    ChangeConsumerPasscodeResType,
+    ChangeConsumerPasscodeReqType,
+    GetDevicesListReqType,
+    RemoveDeviceReqType,
+    InitiateAbsherChangeMobileVerificationReqType,
+    ConfirmAbsherChangeMobileVerificationReqType,
+    ExecuteARBChangeMobileVerificationReqType, ValidateMobileChangeReqType, ChangeMobileNumberReqType,
 } from './authentication.types';
 import type {APIHeaderType} from '../util/types';
 import type {APIConstantsInterface} from './_constants.types';
@@ -361,6 +375,82 @@ class Authentication extends AuthenticationMapping {
             return Promise.reject(e);
         }
     }
+
+    async initiateAbsherChangeMobile(req: InitiateAbsherChangeMobileVerificationReqType): any {
+        const FUNCTION_URL = `v1/consumers/mobile-change-verification/absher/initiate`;
+        let requestData = this.initiateAbsherChangeMobileVerificationReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.initiateAbsherChangeMobileVerificationRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async confirmAbsherChangeMobile(req: ConfirmAbsherChangeMobileVerificationReqType): any {
+        const FUNCTION_URL = `v1/consumers/mobile-change-verification/absher/confirm`;
+        let requestData = this.confirmAbsherChangeMobileVerificationReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.confirmAbsherChangeMobileVerificationRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async executeARBChangeMobile(req: ExecuteARBChangeMobileVerificationReqType): any {
+        const FUNCTION_URL = `v1/consumers/mobile-verification/arb`;
+        let requestData = this.executeARBChangeMobileVerificationReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.executeARBChangeMobileVerificationRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async validateMobileChange(req: ValidateMobileChangeReqType): any {
+        const FUNCTION_URL = `v1/consumers/mobile/change-validate`;
+        let requestData = this.validateMobileChangeReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.validateMobileChangeRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async changeMobile(req: ChangeMobileNumberReqType): any {
+        const FUNCTION_URL = `v1/consumers/mobile/change-validate`;
+        let requestData = this.changeMobileReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('put', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.changeMobileRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
 
 }
 

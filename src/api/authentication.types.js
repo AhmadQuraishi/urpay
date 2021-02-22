@@ -45,6 +45,16 @@ export interface AuthenticationInterface {
 
     removeDevice(req: RemoveDeviceReqType): Promise<{ body: RemoveDeviceResType } & APIResponseType>,
 
+    initiateAbsherChangeMobile(req: InitiateAbsherChangeMobileVerificationReqType): Promise<{ body: InitiateAbsherChangeMobileVerificationResType } & APIResponseType>,
+
+    confirmAbsherChangeMobile(req: ConfirmAbsherChangeMobileVerificationReqType): Promise<{ body: ConfirmAbsherChangeMobileVerificationResType } & APIResponseType>,
+
+    executeARBChangeMobile(req: ExecuteARBChangeMobileVerificationReqType): Promise<{ body: ExecuteARBChangeMobileVerificationResType } & APIResponseType>,
+
+    validateMobileChange(req: ValidateMobileChangeReqType): Promise<{ body: ValidateMobileChangeResType } & APIResponseType>,
+
+    changeMobile(req: ChangeMobileNumberReqType): Promise<{ body: ChangeMobileNumberResType } & APIResponseType>,
+
 };
 
 
@@ -116,7 +126,10 @@ export type ConsumerPreLoginReqType = {
 }
 
 export type ConsumerPreLoginResType = {
-    isRegistered: boolean
+    isRegistered: boolean,
+    isMobileChanged: boolean,
+    isResetPasswordRequired: boolean,
+    isBlocked: boolean,
 }
 
 
@@ -266,3 +279,49 @@ export type RemoveDeviceReqType = {
 export type RemoveDeviceResType = {
     isSuccess: boolean
 }
+
+export type InitiateAbsherChangeMobileVerificationReqType = {
+    consumerId: string,
+    newMobile: string,
+}
+
+export type InitiateAbsherChangeMobileVerificationResType = {
+    otpReference: string,
+    status: string,
+}
+
+export type ConfirmAbsherChangeMobileVerificationReqType = {
+    newMobileNumber: string,
+    otpReference: string,
+    otpValue: string
+}
+
+export type ConfirmAbsherChangeMobileVerificationResType = {
+    status: string,
+}
+
+export type ExecuteARBChangeMobileVerificationReqType = {
+    newMobileNumber: string,
+    consumerId: string
+}
+export type ExecuteARBChangeMobileVerificationResType = {
+    status: string
+}
+
+export type ValidateMobileChangeReqType = {
+    newMobileNumber: string,
+    consumerId: string
+}
+
+export type ValidateMobileChangeResType = {
+    changeRule: string,
+}
+
+export type ChangeMobileNumberReqType = {
+    newMobileNumber: string,
+    consumerId: string
+}
+
+export type ChangeMobileNumberResType = {}
+
+

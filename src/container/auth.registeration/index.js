@@ -47,19 +47,20 @@ export const Registration = (props: Props) => {
 
         //check if the user is registered and based on that we will redirect the user
         let isURPayUser: boolean;
+        let preLoginResponse;
         try {
             //check if the user is registered in
-            const result = await API.API_Calls.Authentication.preLogin({
+            preLoginResponse = await API.API_Calls.Authentication.preLogin({
                 mobile: mobile,
                 poiNum: values.id,
             });
 
             //check if there is an error
-            if (result.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(result.errorCode), 'danger'));
+            if (preLoginResponse.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(preLoginResponse.errorCode), 'danger'));
                 actions.setSubmitting(false);
                 return;
-            } else if (result.body.isRegistered === true) {
+            } else if (preLoginResponse.body.isRegistered === true) {
                 isURPayUser = true;
             } else {
                 isURPayUser = false;
@@ -69,6 +70,31 @@ export const Registration = (props: Props) => {
             actions.setSubmitting(false);
             return;
         }
+
+        if (isURPayUser === true && preLoginResponse.body.isMobileChanged === true) {
+            try {
+                const response = await API.API_Calls.Authentication.validateMobileChange({
+                    consumerId: values.id,
+                    newMobileNumber: mobile,
+                });
+                if (response.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                    actions.setSubmitting(false);
+                    return;
+                }
+                if (response.body.changeRule === API.CONSTANTS.VALIDATE_CHANGE_MOBILE_RULES.NOT_ALLOWED) {
+                    dispatch(SetToast('You are not allowed to change mobile number. You have to verify your account', 'warning'));
+                    return;
+                } else if (response.body.changeRule === API.CONSTANTS.VALIDATE_CHANGE_MOBILE_RULES.ALLOWED) {
+
+                }
+            } catch (e) {
+                console.log(e);
+                dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+            }
+        }
+
+
 
         //send the OTP
         try {

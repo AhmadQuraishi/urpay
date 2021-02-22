@@ -61,7 +61,7 @@ class Constants {
     BENEFICIARIES_STATUS: {
         ACTIVE: 'Active',
         IN_ACTIVE: 'Inactive'
-    }
+    };
 
     HELP_CENTER_CHANNELS = {
         CONSUMER: Env.consumer_help_center_channel,
@@ -73,9 +73,34 @@ class Constants {
         TERM_ID: 'TERMINAL_ID',
     };
 
-    NOTIFICATION_MANAGE_MODE={
-        ALL:'A',
-        SINGLE:'S'
+    NOTIFICATION_MANAGE_MODE = {
+        ALL: 'A',
+        SINGLE: 'S',
+    };
+
+    INITIATE_ABSHER_RES_STATUS: {
+        CONFIRMATION_PENDING: '001',
+        VERIFICATION_FAILED: '002',
+        NO_NEED_VERIFICATION: '003',
+        NOT_ALLOWED_TO_CHANGE_MOBILE: '004'
+    };
+
+    CONFIRM_ABSHER_RES_STATUS: {
+        SUCCESS: '001',
+        FAILED: '002',
+    };
+
+    EXECUTE_ARB_RES_STATUS: {
+        CONFIRMATION_PENDING: '001',
+        VERIFICATION_FAILED: '002',
+        NO_NEED_VERIFICATION: '003',
+        NOT_ALLOWED_TO_CHANGE_MOBILE: '004'
+    };
+
+    VALIDATE_CHANGE_MOBILE_RULES: {
+        ALLOWED: 'ALLOWED',
+        NOT_ALLOWED: 'NOT_ALLOWED',
+        VERIFICATION_REQUIRED: 'VERIFICATION_REQUIRED',
     }
 }
 

@@ -54,12 +54,14 @@ export const Login_OTP = (props: Props): any => {
 
                     if (reduxState.LoginProcessStatues.isChangeMobile === true) {
                         changeMobile();
+                        resolve();
                     } else {
                         props.navigation.navigate('Login_Passcode');
+                        setSubmitting(false);
+                        resolve();
                     }
                 }
-                setSubmitting(false);
-                resolve();
+
             } catch (e) {
                 setSubmitting(false);
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -76,6 +78,7 @@ export const Login_OTP = (props: Props): any => {
                     consumerId: reduxState.LoginProcessStatues.poiNumber,
                     newMobileNumber: reduxState.LoginProcessStatues.mobile,
                 });
+                setSubmitting(false);
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 } else {
@@ -86,9 +89,11 @@ export const Login_OTP = (props: Props): any => {
                     }
                 }
             } catch (e) {
+                setSubmitting(false);
                 props.navigation.navigate(PublicRoutes.AUTHENTICATION.LOGIN_CHANGE_MOBILE_VERIFICATION);
             }
         } else {
+            setSubmitting(false);
             props.navigation.navigate(PublicRoutes.AUTHENTICATION.LOGIN_PASSCODE);
         }
     };

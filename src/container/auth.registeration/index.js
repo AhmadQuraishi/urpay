@@ -28,6 +28,15 @@ export const Registration = (props: Props) => {
     const {t} = useTranslation();
     const idRef = React.useRef();
 
+    React.useEffect(() => {
+        //clear flag in case the user cancel change mobile number
+        dispatch(SetLoginProcessDataAction({
+                isChangeMobile: undefined,
+                isChangeMobileRequireVerification: undefined,
+            }),
+        );
+    }, []);
+
     const goBack = React.useCallback(() => {
         props.navigation.navigate('Tour');
     }, []);

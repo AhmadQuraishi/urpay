@@ -38,7 +38,7 @@ class Login_ChangeMobile_Verification extends React.Component<Props, State> {
             },
             secondaryAction: {
                 label: this.props.t('authentication.no'),
-                action: this.cancel,
+                action: this.cancel.bind(this, 'absher'),
             },
             header: {text: this.props.t('authentication.messages.8')},
             subHeader: {text: this.props.t('authentication.messages.9')},
@@ -60,8 +60,13 @@ class Login_ChangeMobile_Verification extends React.Component<Props, State> {
         this.props.SetIsTabsShowing(true);
     }
 
-    cancel = () => {
-        console.log('Alert');
+    cancel() {
+        Util.Functions.Alert(this.props.t('authentication.cancelChangeMobileAlertTitle'), this.props.t('authentication.messages.23'), '34',
+            this.props.t('general.yes'), this.props.t('general.cancel'), (id, isSuccess) => {
+                if (isSuccess) {
+                    this.props.navigation.reset({index: 0, routes: [{name: PublicRoutes.AUTHENTICATION.REGISTRATION}]});
+                }
+            });
     };
 
     verify(type: 'arb' | 'absher' | 'yakeen') {
@@ -160,7 +165,7 @@ class Login_ChangeMobile_Verification extends React.Component<Props, State> {
         return (
             <>
                 <Pages_IDVerification changeOptionMode={'in-order'} close={this.close()}
-                                      pageHeaderText={t('authentication.messages.15')}
+                                      pageHeaderText={t('authentication.messages.24')}
                                       options={this.setupCard} activeOption={this.state.activeOptionIndex}/>
                 {
                     this.state.verificationType === 'absher' &&

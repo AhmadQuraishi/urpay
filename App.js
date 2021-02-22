@@ -83,7 +83,8 @@ class App extends React.Component<{}, StatesTypes> {
 
         let lang = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG);
 
-        if (
+
+        if (!
             [
                 Util.Constants.LANGUAGES.EN,
                 Util.Constants.LANGUAGES.AR,
@@ -91,7 +92,7 @@ class App extends React.Component<{}, StatesTypes> {
                 Util.Constants.LANGUAGES.BN,
                 Util.Constants.LANGUAGES.HI,
                 Util.Constants.LANGUAGES.TL,
-            ].indexOf(lang) === -1) {
+            ].includes(lang)) {
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, Util.Constants.LANGUAGES.EN);
             lang = Util.Constants.LANGUAGES.EN;
         }

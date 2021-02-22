@@ -204,7 +204,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                                        label={t('beneficiaries.iban')} component={InputField}/>
 
                                 <Field name={'fullName'} placeholder={t('beneficiaries.messages.1')} type={'text'}
-                                       keyboardType={'default'}
+                                       keyboardType={'default'} maxLength={50}
                                        label={t('beneficiaries.fullName')} style={style.fieldStyle}
                                        component={InputField}/>
                                 <Field name={'relationship'} placeholder={t('beneficiaries.messages.2')}
@@ -234,6 +234,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                                     values.isSaved === 'true' &&
                                     <Field name={'nickname'} placeholder={t('beneficiaries.nickname')} type={'text'}
                                            keyboardType={'default'}
+                                           maxLength={15}
                                            label={t('beneficiaries.nickname')} style={style.fieldStyle}
                                            component={InputField}/>
                                 }

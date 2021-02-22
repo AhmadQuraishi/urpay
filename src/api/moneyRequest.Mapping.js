@@ -89,7 +89,8 @@ class MoneyRequestMapping {
             receiverNameEn: element.receiverNameEn,
             requestDateAndTime: moment(element.requestDateAndTime, 'YYYY-MM-DD HH:mm:ss.sss'),
             timeFormat: moment().diff(moment(element.requestDateAndTime, 'YYYY-MM-DD HH:mm:ss.sss'), 'days') > 0 ? moment(element.requestDateAndTime, 'YYYY-MM-DD HH:mm:ss.sss').format('HH:mm A') : moment(element.requestDateAndTime, 'YYYY-MM-DD HH:mm:ss.sss').fromNow(),
-
+            receiverLogo:element.receiverLogo ,
+            requesterLogo:element.requesterLogo,
             requesterNameAr: element.requesterNameAr,
             requesterNameEn: element.requesterNameEn,
             status: element.status,

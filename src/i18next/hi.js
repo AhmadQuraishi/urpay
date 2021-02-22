@@ -100,6 +100,7 @@ export const hi = {
             19: 'For a richer and more secure experience we have enabled notifications on this device',
             20: 'For a richer and more secure experience please enable the notifications on this device',
             21: 'Card number must be at least 13 digits',
+            23: 'Limit characters {{limit}}',
         },
     },
     dashboard: {
@@ -302,6 +303,8 @@ export const hi = {
         expiryDate: 'Expiry Date',
         resend: 'Resend',
         enableBio: 'Enable Biometric',
+        lightBenefit:"Light Benefit",
+        fullBenefit: "Full Benefit",
         messages: {
             1: 'आपका कोई खाता नहीं है?',
             2: 'उपयोगकर्ता पंजीकृत नहीं है',

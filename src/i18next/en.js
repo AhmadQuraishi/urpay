@@ -104,6 +104,7 @@ export const en = {
             20: 'For a richer and more secure experience please enable the notifications on this device',
             21: 'Card number must be at least 13 digits',
             22: 'Device has been removed',
+            23: 'Limit characters {{limit}}',
         },
     },
     dashboard: {
@@ -308,6 +309,8 @@ export const en = {
         expiryDate: 'Expiry Date',
         resend: 'Resend',
         enableBio: 'Enable Biometric',
+        lightBenefit:"Light Benefit",
+        fullBenefit: "Full Benefit",
         messages: {
             1: 'You don\'t have an account?',
             2: 'User is not registered',
@@ -483,7 +486,7 @@ export const en = {
         'E430028': 'Technical error while performing the operation, please try again later!',
         'E430029': 'Technical error while performing the operation, please try again later!',
         'E430030': 'Amount entered above the allowed limit!',
-        'E430031': 'Amount entered above the allowed limit',
+        'E430031': 'Amount entered above the sender monthly limit',
         'E430032': 'Amount entered above the allowed limit',
         'E430033': 'Merchant does not exist',
         'E430034': 'Technical error while performing the operation, please try again later!',

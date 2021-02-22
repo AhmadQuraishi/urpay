@@ -68,10 +68,11 @@ export const Login_WithCamera_Passcode = (props: Props) => {
       const rulesInquiry = await API.API_Calls.Authentication.passwordResetRulesInquiry({
         mobileNumber: reduxState.LoginProcessStatues.mobile,
         "poi.number": reduxState.LoginProcessStatues.poiNumber,
+        isLogedIn:true
       });
-      console.log("walad",rulesInquiry);
+
       if (rulesInquiry.withError === true) {
-        console.log("Roro ");
+
         dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), "danger"));
         setSubmitting(false);
         return;

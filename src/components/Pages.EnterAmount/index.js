@@ -34,7 +34,7 @@ import {EnterAmount_LimitInfo} from './limitInfo';
 
 export type EnterAmountExtraFieldsType = { includeFees?: boolean, purposeOfTransfer?: string, description?: stting }
 export type EnterAmountActionType = (enteredAmt: string, formatedAmt: string, extraFields: EnterAmountExtraFieldsType) => void
-export type InfoLimitsType = { groupInMaxLimit: number, groupOutMaxLimit: number }
+export type InfoLimitsType = { groupInMaxLimit: number, groupOutMaxLimit: number, walletInLimit: number, walletOutLimit: number }
 type Props = {
     headerTitle: string,
     showAccountInfo?: boolean,
@@ -98,6 +98,8 @@ const Pages_EnterAmt = (props: Props) => {
                         infoLimitsDetails.current = {
                             groupInMaxLimit: groupDetails.incomingMonthlyLimit,
                             groupOutMaxLimit: groupDetails.outgoingMonthlyLimit,
+                            walletInLimit: reduxState.UserDetails.tierDetails.incomingMonthlyLimit,
+                            walletOutLimit: reduxState.UserDetails.tierDetails.outgoingMonthlyLimit,
                         };
                     }
                 } else {

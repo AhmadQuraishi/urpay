@@ -37,19 +37,16 @@ class Functions {
     }
 
     FontSize(size: number) {
-        const {
-            width: SCREEN_WIDTH,
-            height: SCREEN_HEIGHT,
-        } = Dimensions.get('window');
+        const {width: SCREEN_WIDTH, height: SCREEN_HEIGHT} = Dimensions.get('window');
 
 // based on iphone 5s's scale
         const scale = SCREEN_WIDTH / 400;
 
         const newSize = (size + 10) * scale;
         if (Platform.OS === 'ios') {
-            return Math.round(PixelRatio.roundToNearestPixel(newSize));
+            return Math.round(newSize);
         } else {
-            return Math.round(PixelRatio.roundToNearestPixel(newSize)) - 2;
+            return Math.round(newSize) - 2;
         }
     }
 
@@ -738,7 +735,7 @@ class Functions {
 
     GetLanguageDirection(lang: string) {
         switch (lang) {
-            case Constants.LANGUAGES.AR||Constants.LANGUAGES.UR:
+            case Constants.LANGUAGES.AR || Constants.LANGUAGES.UR:
                 return 'rtl';
             default:
                 return 'ltr';
@@ -770,11 +767,11 @@ class Functions {
     async ChangeDirection(direction) {
         if (direction === 'rtl') {
             await I18nManager.forceRTL(true);
-            await I18nManager.allowRTL(true)
+            await I18nManager.allowRTL(true);
         } else {
 
             await I18nManager.forceRTL(false);
-            await I18nManager.allowRTL(false)
+            await I18nManager.allowRTL(false);
         }
         RNRestart.Restart();
     }

@@ -131,6 +131,7 @@ const InputField = (props: InputFieldProps) => {
             }
             <View style={{justifyContent: 'center'}}>
                 <TextInput
+                    allowFontScaling={false}
                     ref={props.forwardRef}
                     value={fieldValue()}
                     onChangeText={handleText}

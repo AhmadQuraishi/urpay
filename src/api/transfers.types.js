@@ -162,6 +162,7 @@ export type TransactionHistoryResType = {
             transactionReferenceId: number,
             transactionRequestType: string,
             transactionType: string,
+            logo?: string,
             vatAmount: {
                 currency: string,
                 value: number

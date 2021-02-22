@@ -389,12 +389,12 @@ class Functions {
             }
         };
 
-        let startingTime = moment()
+        let startingTime = moment();
         let endingTime = moment().add(3, 'm');
-        startingTime = startingTime.format('YYYYDDMMThhmmss')
-        endingTime = endingTime.format('YYYYDDMMThhmmss')
-        let dateAndTime = `B${startingTime}${endingTime}`
-            //unique id to be time by milli sec
+        startingTime = startingTime.format('YYYYDDMMThhmmss');
+        endingTime = endingTime.format('YYYYDDMMThhmmss');
+        let dateAndTime = `B${startingTime}${endingTime}`;
+        //unique id to be time by milli sec
 
         const list = [
             {
@@ -911,8 +911,12 @@ class Functions {
                     subTitle: this.GetTxnType(txnData.transactionRequestType),
                     amount: this.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
-                    icon: {bg: this.GetNameBgColor(title), color: AppStyles.base_color_10},
-                    logoType: 'text',
+                    icon: {
+                        icon: txnData.logo ? Util.Functions.GetProfileImageURI(txnData.logo) : null,
+                        bg: this.GetNameBgColor(title),
+                        color: AppStyles.base_color_10,
+                    },
+                    logoType: txnData.logo ? 'img' : 'text',
                     type: txnData.transactionType,
                     dateTime: txnData.timeFormat,
                 };
@@ -926,8 +930,12 @@ class Functions {
                     subTitle: this.GetTxnType(txnData.transactionRequestType),
                     amount: this.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
-                    icon: {bg: this.GetNameBgColor(title), color: AppStyles.base_color_10},
-                    logoType: 'text',
+                    icon: {
+                        icon: txnData.logo ? Util.Functions.GetProfileImageURI(txnData.logo) : null,
+                        bg: this.GetNameBgColor(title),
+                        color: AppStyles.base_color_10,
+                    },
+                    logoType: txnData.logo ? 'img' : 'text',
                     type: txnData.transactionType,
                     dateTime: txnData.timeFormat,
                 };

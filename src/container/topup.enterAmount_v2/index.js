@@ -80,7 +80,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                             return;
                         }
                         paymentProcess.complete('success');
-                        this.onSuccess();
+                        this.onSuccess(value);
                     } catch (e) {
                         console.log(e);
                         //finish the process and close the modal
@@ -96,9 +96,9 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
     };
 
 
-    onSuccess = (amount:string) => {
+    onSuccess = (amount: string) => {
         this.setState({showPaymentProcess: false});
-        this.props.navigation.navigate('TopupSuccess', {amt: amount});
+        this.props.navigation.navigate('TopupSuccess', {amt: Util.Functions.MoneyFormat(amount)});
     };
 
     onClose = () => {

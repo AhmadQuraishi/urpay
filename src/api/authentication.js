@@ -280,7 +280,7 @@ class Authentication extends AuthenticationMapping {
         let requestData = this.passwordResetAuthorizationReq(req);
         const msgRqHdr: APIHeaderType = {};
         try {
-            requestData={...requestData,deviceStatus: "TRUSTED", otpTokenStatus: "SUCCESS",sessionStatus: "INACTIVE",}
+            requestData={...requestData,action: "reset"}
             console.log("here is requestData",requestData);
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,

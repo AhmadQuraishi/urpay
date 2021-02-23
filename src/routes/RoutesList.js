@@ -23,18 +23,28 @@ export const PrivateRoutes = {
         TRANSACTION_DETAILS: 'TransactionsDetails',
         CAMERA_SCAN: 'CameraScan',
         SPLIT_BILL: 'SplitBill',
-        PROFILE_MANAGE_DEVICES: 'ProfileManageDevices'
+        PROFILE_MANAGE_DEVICES: 'ProfileManageDevices',
+    },
+    CARDS: {
+        ADD_NEW: 'addNewCard',
+        ADD_NEW_SELECT_THEME: 'card_select_theme',
+        ADD_NEW_ADDRESS: 'add_new_address',
+    },
+    REQUEST_MONEY: {
+        REQUEST: 'requestMoney',
+        LIST: 'requestsList',
+        DETAILS: 'requestMoneyDetails',
     },
 };
 export const PublicRoutes = {
-    AUTHENTICATION:{
-        LOGIN:'Login',
-        LOGIN_OTP:'Login_OTP',
-        LOGIN_PASSCODE:'Login_Passcode',
-        REGISTRATION:'Registration',
-        REGISTRATION_OTP:'Registration_OTP',
-        REGISTRATION_PASSCODE:'Registration_Passcode',
-        REGISTRATION_PASSCODE_CONFIRM:'Registration_ConfirmPasscode',
-        REGISTRATION_KYC:'Registration_KYC',
-    }
+    AUTHENTICATION: {
+        LOGIN: 'Login',
+        LOGIN_OTP: 'Login_OTP',
+        LOGIN_PASSCODE: 'Login_Passcode',
+        REGISTRATION: 'Registration',
+        REGISTRATION_OTP: 'Registration_OTP',
+        REGISTRATION_PASSCODE: 'Registration_Passcode',
+        REGISTRATION_PASSCODE_CONFIRM: 'Registration_ConfirmPasscode',
+        REGISTRATION_KYC: 'Registration_KYC',
+    },
 };

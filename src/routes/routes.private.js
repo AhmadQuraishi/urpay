@@ -6,6 +6,7 @@ import {createDrawerNavigator} from '@react-navigation/drawer';
 import i18n from '../i18next/i18n';
 import {DrawerContent} from '../components/Navigation.DrawerNav/drawerContent';
 import TabNavigationContent from '../components/Navigation.TabNav';
+import {PrivateRoutes as PRV_Routes} from './RoutesList';
 
 import Profile from '../container/profile';
 import {TopupList} from '../container/topup.list';
@@ -27,14 +28,18 @@ import {Registration_AbsherVerification_OTP} from '../container/auth.registratio
 import {Dashboard_Camera} from '../container/dashboard/camera';
 import HelpCenter from '../container/helpCenter';
 import {Cards} from '../container/cards';
-import {View} from "react-native"
+import {View} from 'react-native';
 import {Profile_Limits} from '../container/profile.limits';
 import FAQList from '../container/helpCenter.FAQ';
+import {Cards_AddNewCard} from '../container/cards.add.selectCard';
+import {Cards_Add_SelectTheme} from '../container/cards.add.selectTheme';
 import {SplitBill} from '../container/splitBill';
 import {Profile_ManageDevices} from '../container/profile.manageDevices';
 import {Beneficiaries_SendMoney_Confirm} from '../container/sendMoney.beneficiaries.confirm';
 import {CreateBeneficiary_OTP} from '../container/sendMoney.beneficiaries.otp';
 import {CreateBeneficiary_Success} from '../container/sendMoney.beneficiaries.success';
+import {Requests_RequestDetails} from '../container/requests.requestDetails';
+import {Addresses_Create} from '../container/addresses.create';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -105,7 +110,9 @@ const CardsListRoutes = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'Cards'} component={Cards}/>
-            {/*<StackNavigation.Screen name={'transactionDetails'} component={TransactionDetails}/>*/}
+            <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW} component={Cards_AddNewCard}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_SELECT_THEME} component={Cards_Add_SelectTheme}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_ADDRESS} component={Addresses_Create}/>
         </StackNavigation.Navigator>
     );
 };
@@ -123,11 +130,10 @@ const RequestsList = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'requestsList'} component={Requests_RequestList}/>
+            <StackNavigation.Screen name={'requestMoneyDetails'} component={Requests_RequestDetails}/>
         </StackNavigation.Navigator>
     );
 };
-
-
 
 
 const PrivateRoutes = () => ([
@@ -165,7 +171,7 @@ const PrivateRoutes = () => ([
     {
         iconName: 'More',
         label: i18n.t('general.more'),
-        component: "",
+        component: '',
         name: 'MoreNav',
 
     },

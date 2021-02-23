@@ -58,10 +58,10 @@ class Constants {
         LOCAL: 'LocalBeneficiary',
     };
 
-    BENEFICIARIES_STATUS: {
+    BENEFICIARIES_STATUS = {
         ACTIVE: 'Active',
-        IN_ACTIVE: 'Inactive'
-    }
+        IN_ACTIVE: 'Inactive',
+    };
 
     HELP_CENTER_CHANNELS = {
         CONSUMER: Env.consumer_help_center_channel,
@@ -74,8 +74,17 @@ class Constants {
     };
 
     NOTIFICATION_MANAGE_MODE = {
-        ALL: "A",
-        SINGLE: "S",
+        ALL: 'A',
+        SINGLE: 'S',
+    };
+
+    CARDS_TYPE: {
+        DIGITAL: 'VIRTUAL',
+        PLASTIC: 'PHYSICAL'
+    };
+    CARDS_ADDRESS_ROLE: {
+        DEFAULT: 0,
+        OTHER: 1,
     };
     CREDIT_CARD_TYPES = {
         Multicurrency_Card: "0001",

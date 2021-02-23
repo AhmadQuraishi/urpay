@@ -90,6 +90,8 @@ import CardBubbleLG from '../../assets/icons/9.1-card-bubble-large.svg';
 import CardBubbleSM from '../../assets/icons/9.2-card-bubble-small.svg';
 import SIM from '../../assets/icons/8-sim.svg';
 import LOGO from '../../assets/icons/10-URPay-logo-01.svg';
+import DigitalCard from '../../assets/icons/79-Digital-card.svg';
+import PlasticCard from '../../assets/icons/78-plastic-card.svg';
 
 import AlrjahiLOGO from '../../assets/icons/alrajhi-logo.png';
 
@@ -364,6 +366,12 @@ function Icon(props: Props): any {
         case 'Pakistan_Flag':
             return <Pakistan_Flag {...props} width={width} height={height} fill={fill}
                                   style={[style]}/>;
+        case 'DigitalCard':
+            return <DigitalCard {...props} width={width} height={height} fill={fill}
+                                style={[style]}/>;
+        case 'PlasticCard':
+            return <PlasticCard {...props} width={width} height={height} fill={fill}
+                                style={[style]}/>;
 
         //=================================== LOTTIE ========================
         case 'Animation_Profile':

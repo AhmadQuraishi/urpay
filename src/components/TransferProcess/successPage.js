@@ -73,6 +73,7 @@ export const TransferProcess_SuccessPage = (props: Props) => {
     const messageGenerator = React.useCallback(() => {
         switch (props.transferType) {
             case 'requestMoney':
+            case 'splitBill':
                 return 'transfer.messages.4';
             default:
                 return 'transfer.messages.1';

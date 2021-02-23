@@ -106,7 +106,7 @@ export const Profile_ManageDevices = (props: Props) => {
                         <ActivityIndicator/>
                         :
                         devicesList.map(device => (
-                            <ManageDevices_Item type={device.os} name={device.name} dateTime={device.dateTime}
+                            <ManageDevices_Item id={device.id} type={device.os} name={device.name} dateTime={device.dateTime}
                                                 removeAction={onRemoveAlert.bind(this, device.id)}/>
                         ))
                 }

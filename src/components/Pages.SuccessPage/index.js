@@ -17,7 +17,7 @@ type Props = {
     amt?: ?string,
     id?: ?string,
     closeAction: ()=>void,
-    type: 'topUp' | 'transfer' | 'beneficiary',
+    type: 'topUp' | 'transfer' | 'beneficiary' | 'requestMoney',
     message: string,
     tabsActions?: { label: string, action: ()=>void, icon: string, }[],
     actionButton?: { label: string, action: ()=>void }[],
@@ -44,7 +44,9 @@ export const Pages_SuccessPage = (props: Props): any => {
             case 'transfer':
                 return (`${props.message}\n ${props.amt} ${Util.Constants.CURRENCY} ${t('successPage.wasSuccessful')}`);
             case 'beneficiary':
-                return (`${props.message}\n ${props.id} ${t('successPage.wasSuccessful')}`);
+                return (`${props.message}\n ${props.id} ${t('successPage.wasSuccessful2')}`);
+            case 'requestMoney':
+                return (`${props.message}\n ${props.id} ${t('successPage.wasSuccessful2')}`);
             default:
                 return (`${props.message}\n ${props.amt} ${Util.Constants.CURRENCY} ${t('successPage.wasSuccessful')}`);
         }
@@ -71,7 +73,7 @@ export const Pages_SuccessPage = (props: Props): any => {
                 </Text>
                 <View style={style.lineSeparator}/>
                 <Text size={6} weight={'regular'} style={[style.bigText, {marginBottom: 10}]}>
-                    {Util.Functions.DateTimeFormat(new Date())}
+                    {Util.Functions.DateTimeFormat(new Date(),true)}
 
                 </Text>
                 {

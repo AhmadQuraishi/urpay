@@ -51,7 +51,7 @@ class Cards extends CardsMapping {
     try {
       const response = await this.CallAPI("get", {
         url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+        type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
       }, {}, msgRqHdr, requestData);
       console.log(response);
       return Promise.resolve(this.getCardsListInquiryRes(response));

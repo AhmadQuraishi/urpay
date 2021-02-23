@@ -192,6 +192,14 @@ export const Login_WithCamera = (props: Props): * => {
         }
     };
 
+    const getQRType = () => {
+        if (txnDetails.PointofInitiationMethod === '12') {
+            return ('dynamic');
+        } else {
+            return ('static');
+        }
+    };
+
 
     const getProfileImg = (img) => {
         if (img) {
@@ -233,7 +241,7 @@ export const Login_WithCamera = (props: Props): * => {
                     <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toWallet'}
                                      amount={txnDetails.PointofInitiationMethod === '12' ? parseFloat(txnDetails.transAmount) : null}
                                      sendTo={txnDetails.to === 'merchant' ? txnDetails.additionalData.TerminalLabel : txnDetails?.templateContent?.SAQRid}
-                                     close={closeTransferModal}/>
+                                     close={closeTransferModal} qrType={txnDetails.to === 'merchant' ? getQRType() : null}/>
                 </View>
             }
         </>

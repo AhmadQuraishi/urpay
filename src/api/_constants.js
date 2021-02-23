@@ -54,6 +54,12 @@ class Constants {
         REJECTED: 'REJECTED',
         REQUESTED: 'REQUESTED',
     };
+
+    WALLET_TO_MERCHANT_VALIDATE_QR_TYPE: {
+        STATIC: 'STATIC',
+        DYNAMIC: 'DYNAMIC'
+    }
+
     BENEFICIARIES_TYPE = {
         LOCAL: 'LocalBeneficiary',
     };

@@ -23,7 +23,9 @@ export interface CardsInterface {
 
   cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
 
-  cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): Promise<{ body: CardRiskPreferencesInquiryResType } & APIResponseType>,
+  cardEmbossingInfoInquiry(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
+
+  cardRiskPreferencesInquiry(req: GetCardEmbossingInfoReqType): Promise<{ body: GetCardEmbossingInfoResType } & APIResponseType>,
 
   creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>
 }
@@ -243,6 +245,7 @@ export type GetCardFeeResType = {
 
 
 }
+
 export type GetCardEmbossingInfoReqType = {
 
   customerCode?: string,
@@ -251,7 +254,6 @@ export type GetCardEmbossingInfoReqType = {
   expiryDate?: string,
 
 }
-
 export type GetCardEmbossingInfoResType = {
 
   track1: string,
@@ -267,14 +269,13 @@ export type GetCardEmbossingInfoResType = {
   pvv: string
 
 }
+
 export type CardManageReqType = {
   action: number,
   institutionCode: string,
   vPan: string,
   customerCode: string
 }
-
-
 export type CardManageResType = {
 
   customerDetails: {
@@ -383,7 +384,6 @@ export type CardCancelReqType = {
   VPAN: string
 
 }
-
 export type CardCancelResType = {}
 
 export type CardClaimManageReqType = {
@@ -433,18 +433,17 @@ export type CardClaimsInquiryReqType = {
   claimReason: string,
   claimStatus: string,
 }
-export type CardClaimsInquiryResType =
-  {
-    ClaimId: number,
+export type CardClaimsInquiryResType = {
+  ClaimId: number,
+  TlogId: number,
+  ClaimStatus: number,
+  ResponseCardIdentifier: {
+    MaskedPan: string,
+    VPan: string,
+    Seqno: number
+  },
+  TransactionDetails: {
     TlogId: number,
-    ClaimStatus: number,
-    ResponseCardIdentifier: {
-      MaskedPan: string,
-      VPan: string,
-      Seqno: number
-    },
-    TransactionDetails: {
-      TlogId: number,
       Stan: number,
       RetreivalReferenceNumber: string,
       ResponseCardIdentifier: {
@@ -517,22 +516,19 @@ export type CardClaimsInquiryResType =
 
   }[]
 
-
-export type CardFailoverManageReqType =
+export type CardFailoverManageReqType = {
+  Vpan: string,
+  customerCode: string,
+  accountPriorityEntryList:
     {
-      Vpan: string,
-      customerCode: string,
-      accountPriorityEntryList:
-        {
-          accountIdentifier: {
-            accountNumber: string,
-            institutionCode: string
-          },
-          priority: number
-        }[]
+      accountIdentifier: {
+        accountNumber: string,
+        institutionCode: string
+      },
+      priority: number
+    }[]
 
     }
-
 export type CardFailoverManageResType = {}
 
 export type CardIssuanceReqType = {
@@ -706,6 +702,7 @@ export type CardPinManageReqType = {
   customerCode: string
 }
 export type CardPinManageResType = {}
+
 export type  CardRiskPreferencesInquiryReqType = {
   cardId: string
 }
@@ -738,6 +735,7 @@ export type  CardRiskPreferencesInquiryResType = {
     }
   }[]
 }
+
 export type CreditCardTransactionsInquiryReqType = {
   cardId: string,
   pageSize: number,

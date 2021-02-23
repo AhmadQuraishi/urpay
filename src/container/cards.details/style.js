@@ -4,9 +4,9 @@ import { AppStyles } from "../../App.style";
 const style = StyleSheet.create({
 
   mainContainer: {
-    fontSize: 10,
-    top: -90,
-    marginTop: 0,
+    //fontSize: 10,
+    //top: -150,
+    //marginTop: 0,
 
   },
   appleButton: {
@@ -50,7 +50,6 @@ const style = StyleSheet.create({
     alignItems: "center",
     //width:"100%",
     // backgroundColor: "transparent",
-
   },
   cardFunctionList: {
     flexDirection: "row",
@@ -67,6 +66,8 @@ const style = StyleSheet.create({
     paddingHorizontal: 0,
     borderRadius: 0,
     // marginBottom: 10,
+    //flex:1,
+    //top:-200
   },
 
 

@@ -3,7 +3,7 @@ import * as React from "react";
 import { Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions } from "react-native";
 import { useTranslation } from "react-i18next";
 import { AppHeader } from "../../components/AppHeader";
-import { Cards_CreditCard } from "../../components/Cards.CreditCard";
+import { Cards_CreditCard2 } from "../../components/Cards.CreditCard2";
 import { Card_Header } from "../../components/Card.Header";
 import { Cards_Details } from "../cards.details";
 import { AddCardButton } from "../../components/AddCardButton";
@@ -24,6 +24,8 @@ import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
 import { TapAndPay } from "./tapAndPay";
 import { LastTransactionList } from "../cards.transactionList/lastTransactionList";
 import { Cards_Info } from "../cards.info";
+import { Cards_Pockets } from "../cards.pockets";
+
 type Props = {};
 
 export const CardDetailsContext = React.createContext(null);
@@ -77,19 +79,15 @@ export const Cards = (props: Props) => {
 
   const getCardDetails = async (cardVpan) => {
     try {
-      console.log("try __________________");
       const response = await API.API_Calls.Cards.getCardsDetails({
         cardId: cardVpan,
         customerCode: reduxState.UserDetails.consumerId,
       });
       if (response.withError === true) {
-        console.log("ERROR WITH RESPONSE __________________");
         dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
       } else {
-        console.log("ERROR WHEN CALLING __________________");
         setCardDetails(response.body);
         console.log(response.body);
-        console.log("__________________");
         console.log(response.body.accountDetailsList[0].accountDetails);
         setCardDetailsProp({
           earned: response.body.accountDetailsList[0].accountDetails.availableBalance,
@@ -97,11 +95,9 @@ export const Cards = (props: Props) => {
         });
       }
     } catch (e) {
-      console.log("ERROR WHEN catch __________________");
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
     }
   };
-
 
   const startAnimation = (lengthOfAnimation: number) => {
     const transformArray = [];
@@ -109,7 +105,7 @@ export const Cards = (props: Props) => {
     const transformArray2 = [];
     const opacityArray2 = [];
     const xSize = 0;
-    let ySize = 175;
+    let ySize = 40;
     for (let x = 0; x < lengthOfAnimation; x++) {
       transformArray.push(new Animated.ValueXY({ x: 0, y: 0 }));
       opacityArray.push(new Animated.Value(0));
@@ -127,7 +123,7 @@ export const Cards = (props: Props) => {
           // duration: 1000,
           useNativeDriver: true,
         }));
-      ySize = ySize + 175;
+      ySize = ySize + 100;
     }
     setAnimationListTransform(transformArray);
     setAnimationListOpacity(opacityArray);
@@ -160,7 +156,7 @@ export const Cards = (props: Props) => {
 
 
       transformArray.push(Animated.spring(animationListTransform[index], {
-        toValue: { x: 0, y: -50 },
+        toValue: { x: 0, y: -(index * 60) - 20 },
         // duration: 1500,
         useNativeDriver: true,
       }));
@@ -190,77 +186,91 @@ export const Cards = (props: Props) => {
 
   return (
     <>
+      <ScrollView contentContainerStyle={{
+        paddingBottom: 150 + AppStyles.tabs_height,
+        backgroundColor: AppStyles.body_bg_color_4,
 
-          {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
-      <Card_Header leftIcon={{ icon: "Back", action: goBack, label: t("general.urPayCards") }}
-                   rightIcon={{ action: goBack, label: t("general.benefits") }} height={heightHead} />
-      <CardDetailsContext.Provider value={{ cardDetails: cardDetails }}>
-
-        {
-          data === null ?
-            <ActivityIndicator />
-            : <View style={style.cardContainer}>
-              <ScrollView contentContainerStyle={{ height: 250 * data.length }} showsVerticalScrollIndicator={false}
-                          ref={scrollRef}>
+      }} showsVerticalScrollIndicator={false}
+                  ref={scrollRef} style={{}}>
+        {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
+        <Card_Header leftIcon={{ icon: "Back", action: goBack, label: t("general.urPayCards") }}
+                     rightIcon={{ action: goBack, label: t("general.benefits") }} height={heightHead}>
+          {cardDetails ? <Cards_BalanceCards amt={"33"} label={"Available Limit"} action={goBack}
+                                             actionText={"+ Add Money"} /> : null}
+        </Card_Header>
+        <CardDetailsContext.Provider value={{ cardDetails: cardDetails }}>
+          {
+            data === null ?
+              <ActivityIndicator />
+              :
+              <>
+                {/*//  contentContainerStyle={{ height: 200 * data.length }}*/}
+                {/*  <ScrollView  showsVerticalScrollIndicator={false}*/}
+                {/*              ref={scrollRef}>*/}
                 {/*<View style={style.cardContainer}>*/}
                 {
                   animationListTransform.map((card, index) => {
-                    const cardInfo = data[index];
-                    const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
-                    return (
-                      <TouchableOpacity onPress={() => moveCard(index, vPanCard)} disabled={disabled}>
-                        <Animated.View style={{
-                          opacity: animationListOpacity[index],
-                          transform: card.getTranslateTransform(),
+                      const cardInfo = data[index];
+                      const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
+                      return (
+                        <>
+                          <TouchableOpacity onPress={() => moveCard(index, vPanCard)} disabled={disabled}>
+                            <Animated.View style={{
+                              opacity: animationListOpacity[index],
+                              transform: card.getTranslateTransform(),
+                              zIndex: 1,
+                            }} key={index}>
 
-                        }} key={index}>
 
-                          <Cards_CreditCard type={"VISA"} cardNum={cardInfo.cardDetails.responseCardIdentifier.vPan}
-                                            userName={cardInfo.cardDetails.embossingName}
-                                            style={style.cards} key={index}
-                                            cardDetails={cardDetailsProp}
-                                            onDetailsPress={navigateToDetails}
-                          />
-                          {/*{cardDetails}*/}
-                        </Animated.View>
-                        {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
-                      </TouchableOpacity>
-                    );
-                  })
+                              <Cards_CreditCard2 type={"VISA"} cardNum={cardInfo.cardDetails.responseCardIdentifier.vPan}
+                                                 userName={cardInfo.cardDetails.embossingName}
+                                                 maskPan={cardInfo.cardDetails.responseCardIdentifier.maskedPan}
+                                                 style={style.cards} key={index}
+                                                 cardDetails={cardDetailsProp}
+                                                 onDetailsPress={navigateToDetails}
+                              />
 
+                              {cardDetails ? null : <Cards_Pockets availableBalance={cardInfo.cardDetails} />}
+
+                            </Animated.View>
+                            {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
+                          </TouchableOpacity>
+                          {/*{cardDetails ? null : <Cards_Pockets availableBalance={cardInfo.cardDetails} />}*/}
+                        </>
+                      );
+                    },
+                  )
                 }
-
-
-                {cardDetails ? null :
-                  <View style={style.addButton}><AddCardButton title={"Add New Card"} onPress={goBack} /></View>}
-
-              </ScrollView></View>}
-        {cardDetails ? <Cards_Details vPan={vPan} /> : null}
-        {/*{cardDetailsProp ? null :*/}
-        {/*  <View style={style.addButton}><AddCardButton title={"Add New Card"} onPress={goBack} /></View>}*/}
-        {/*</PageContainer>*/}
-        {/*{cardDetails ? <LastTransactionList modalRef={modalRef2} /> :*/}
-        {/*  <TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />}*/}
-        {/*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
-
-      </CardDetailsContext.Provider>
-      {/*{console.log(cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan)}*/}
+                {
+                  cardDetails ? null :
+                    <View style={style.addButton}>
+                      <AddCardButton title={"Add New Card"} onPress={goBack} />
+                    </View>
+                }
+                {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
+                {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
+              </>
+          }
+          {cardDetails ? <Cards_Details vPan={vPan} /> : null}
+        </CardDetailsContext.Provider>
+        {/*{cardDetails ? <LastTransactionList modalRef={modalRef2}*/}
+        {/*                                    cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} /> :*/}
+        {/*  null}*/}
+        {/*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />*/}
+        {/*{(cardDetails && showCardDetails) ? <Cards_Info cardInfo={{*/}
+        {/*  cardName: cardDetails.cardDetailsList[0].cardDetails.embossingName,*/}
+        {/*  cardNumber: cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,*/}
+        {/*  expirationDate: cardDetails.cardDetailsList[0].cardDetails.expiryDate,*/}
+        {/*  cvv: "string",*/}
+        {/*}} modalRef={modalRef3} /> : null}*/}
+      </ScrollView>
       {cardDetails ? <LastTransactionList modalRef={modalRef2}
                                           cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} /> :
-        <TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />}
-      {(cardDetails && showCardDetails) ? <Cards_Info cardInfo={{
-        cardName: cardDetails.cardDetailsList[0].cardDetails.embossingName,
-        cardNumber: cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan
-        ,
-        expirationDate: cardDetails.cardDetailsList[0].cardDetails.expiryDate,
-        cvv: "string",
-      }}
-                                                      modalRef={modalRef3} /> : null}
-
+        null}
     </>
 
-  )
-}
+  );
+};
 
 
 

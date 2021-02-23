@@ -11,11 +11,9 @@ const style = StyleSheet.create({
     height: 210,
     // alignItems:"flex-start",
     justifyContent: "space-evenly",
-
   },
   tapAndPayText: {
     // marginTop: 20,
-
     padding: 10,
     textAlign: "left",
     color: AppStyles.base_color_6,

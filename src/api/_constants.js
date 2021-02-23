@@ -68,15 +68,19 @@ class Constants {
     };
 
     NOTIFICATION_RELATION_TYPES = {
-        PARTY_ID: 'PARTY_ID',
-        WALLET_NUM: 'WALLET_NUMBER',
-        TERM_ID: 'TERMINAL_ID',
+        PARTY_ID: "PARTY_ID",
+        WALLET_NUM: "WALLET_NUMBER",
+        TERM_ID: "TERMINAL_ID",
     };
 
-    NOTIFICATION_MANAGE_MODE={
-        ALL:'A',
-        SINGLE:'S'
-    }
+    NOTIFICATION_MANAGE_MODE = {
+        ALL: "A",
+        SINGLE: "S",
+    };
+    CREDIT_CARD_TYPES = {
+        Multicurrency_Card: "0001",
+        Classic_Prepaid: "0002",
+    };
 }
 
 module.exports = new Constants();

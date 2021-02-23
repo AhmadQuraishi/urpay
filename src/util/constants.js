@@ -247,12 +247,24 @@ VwIDAQAB
     ];
 
     RELATION_SHIP_LIST = [
-        {label: 'My Own', value: '001'},
-        {label: 'My family', value: '002'},
-        {label: 'My friend', value: '003'},
-        {label: 'Service provider', value: '004'},
-        {label: 'Other', value: '005'},
+        { label: "My Own", value: "001" },
+        { label: "My family", value: "002" },
+        { label: "My friend", value: "003" },
+        { label: "Service provider", value: "004" },
+        { label: "Other", value: "005" },
     ];
+
+    PRODUCTS = {
+        MULTI_CURRENCY: { label: "Multi_currency", value: "0001" },
+    };
+
+    CARD_TYPES = {
+        PHYSICAL_CARD: { label: "Physical Card", value: 1 | 2 },
+        DIGITAL_CARD: { label: "Digital Card", value: 4 },
+    };
+
+    //________________________________________ Cards ______________________________
+
 
 }
 

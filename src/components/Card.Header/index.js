@@ -24,7 +24,10 @@ export const Card_Header = (props: Props) => {
   return (
    <>
      <GradientContainer colors={AppStyles.gradiant_color_6}
-                        style={{ height: props.height, backgroundColor: "tranperant" }}>
+                        style={{
+                          height: props.height, backgroundColor: "transparant", alignItems: "flex-start",
+                          justifyContent: "flex-start",
+                        }}>
        <View style={style.header}>
 
          <TouchableOpacity style={[{ flex: 1, flexDirection: "row", alignItems: "flex-start" }]}
@@ -37,9 +40,12 @@ export const Card_Header = (props: Props) => {
                            hitSlop={{ left: 5, top: 5, right: 5, bottom: 5 }} onPress={props.rightIcon.action}>
            <Text style={style.textRight}>{props.rightIcon.label}</Text>
          </TouchableOpacity>
-
        </View>
-   </GradientContainer>
+       <View style={style.childOne}>
+         {props.children}
+       </View>
+
+     </GradientContainer>
   </>
   );
 };

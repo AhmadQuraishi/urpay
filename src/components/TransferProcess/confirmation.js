@@ -41,6 +41,8 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                 return t('transfer.requestMoneyFrom');
             case 'splitBill':
                 return t('transfer.splitBill');
+            case 'issueNewCard':
+                return t('transfer.service');
             default:
                 return t('transfer.sendMoneyTo');
         }
@@ -67,7 +69,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                         </Text>
                         <View style={{marginHorizontal: 10}}>
                             <Amount
-                                amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.txnAmt)}
+                                amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.total)}
                                 amountStyle={[style.headerColor, style.headerAmtStyle]}
                                 currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
                         </View>
@@ -203,15 +205,18 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                             transferProcessContext.txnDetails === null ? <ActivityIndicator/>
                                 :
                                 <>
-                                    <View style={style.row}>
-                                        <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
-                                            {t('transfer.transferAmt')}
-                                        </Text>
-                                        <Amount currencyStyle={style.rowSubHeaderColor}
-                                                amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.txnAmt)}
-                                                amountStyle={style.rowHeaderColor}
-                                                amountSize={4} currencySize={1}/>
-                                    </View>
+                                    {
+                                        transferProcessContext.txnDetails.txnAmt !== null &&
+                                        <View style={style.row}>
+                                            <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
+                                                {t('transfer.transferAmt')}
+                                            </Text>
+                                            <Amount currencyStyle={style.rowSubHeaderColor}
+                                                    amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.txnAmt)}
+                                                    amountStyle={style.rowHeaderColor}
+                                                    amountSize={4} currencySize={1}/>
+                                        </View>
+                                    }
                                     <View style={style.row}>
                                         <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
                                             {t('transfer.fee')}

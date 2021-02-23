@@ -91,6 +91,13 @@ class Constants {
         DEFAULT: 0,
         OTHER: 1,
     };
+    CARDS_FEE_CODES = {
+        ISSUE_NEW_CARD: '2010',
+        REPLACE_DAMAGE: '2012',
+        REPLACE_LOST: '2013',
+        CARD_ACTIVATION: '2017',
+        ANNUAL_FEE: '5000',
+    };
 }
 
 module.exports = new Constants();

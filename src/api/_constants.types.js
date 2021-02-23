@@ -83,6 +83,13 @@ export interface APIConstantsInterface {
     CARDS_ADDRESS_ROLE: {
         DEFAULT: number,
         OTHER: number,
+    },
+    CARDS_FEE_CODES: {
+        ISSUE_NEW_CARD: string,
+        REPLACE_DAMAGE: string,
+        REPLACE_LOST: string,
+        CARD_ACTIVATION: string,
+        ANNUAL_FEE: string
     }
 
 }

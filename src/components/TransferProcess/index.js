@@ -1,10 +1,11 @@
 // @flow
 import * as React from 'react';
+import {useDispatch, useSelector} from 'react-redux';
+import _ from 'lodash';
 import {RootReducer} from '../../../App';
 import API from '../../api';
 import {Loader} from '../Loader';
 import type {ReducerTypes} from '../../redux/redux.reducers';
-import {useDispatch, useSelector} from 'react-redux';
 import {Util} from '../../util';
 import {TransferProcess_Confirmation} from './confirmation';
 import {SetToast} from '../../redux/redux.actions/setToast';
@@ -26,8 +27,18 @@ export type TransferProcessType =
     | 'requestMoney'
     | 'splitBill'
     | 'issueNewCard';
+
+export type CardDetailsStateType = {
+    cardProduct: string,
+    cardType: string,
+    applicationAddress: { city: string, addressRole: string } | {},
+    embossingName: string,
+    userId: string,
+    walletNumber: string,
+}
+
 type TransferProcessSendToType = string |
-    { cardType: string, name: string, address: string, productCode: string, feeCode: string, vpan: string } |
+    CardDetailsStateType |
     //IBAN - Beneficiary
     { iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string } |
     //wallet to wallet, split bill, request money
@@ -116,8 +127,9 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 //do nothing
                 setSendToDetails({
                     value1: 'New Card Issuance',
-                    value2: props.sendTo.name,
-                    value3: props.sendTo.address,
+                    value2: _.find(Util.Constants.CARDS_PRODUCTS_LIST, {id: props.sendTo.cardProduct}).title,
+                    value3: props.sendTo.embossingName,
+                    value4: props.sendTo.applicationAddress.city || '---',
                 });
             } else {
                 await getConsumerDisplayView();
@@ -423,11 +435,26 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 contactsList: props.sendTo.contactsList,
             });
         } else if (props.transferType === 'issueNewCard') {
-            const response = await API.API_Calls.Cards.getCardFee({
-                cardProductCode: '',
-                feeCode: '',
-                vpan: '',
-            });
+            try {
+                const response = await API.API_Calls.Cards.getCardFee({
+                    cardProductCode: props.sendTo.cardProduct,
+                    feeCode: API.CONSTANTS.CARDS_FEE_CODES.ISSUE_NEW_CARD,
+                });
+                if (response.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                    return;
+                }
+                setTxnDetails({
+                    txnAmt: null,
+                    vatAmt: 12,
+                    feeAmt: 3,
+                    total: props.amount,
+                });
+            } catch (e) {
+                confirmModalRef.current.onClose();
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            }
+
         } else {
             try {
                 if (userNotFound === true) {
@@ -554,6 +581,16 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                             receiverMobileNumber: x.mobile,
                         })),
                     });
+                } else if (props.transferType === 'issueNewCard') {
+                    response = await API.API_Calls.Cards.cardIssuance({
+                        applicationAddress: props.sendTo.applicationAddress,
+                        cardProduct: props.sendTo.cardProduct,
+                        cardType: props.sendTo.cardType,
+                        embossingName: props.sendTo.embossingName,
+                        userId: props.sendTo.userId,
+                        walletNumber: props.sendTo.walletNumber,
+                    });
+
                 } else {
                     //to mobile
                     if (userNotFound === true) {

@@ -64,6 +64,8 @@ export type UserDetailsType = {
         id: string,
         code: string,
         description: { en: string, ar: string },
+        incomingMonthlyLimit: number,
+        outgoingMonthlyLimit: number,
         allowedTransactionGroups: {
             incomingMonthlyLimit: number,
             outgoingMonthlyLimit: number,

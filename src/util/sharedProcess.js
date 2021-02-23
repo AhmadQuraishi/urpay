@@ -23,7 +23,7 @@ class SharedProcess {
 
     async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string, walletId: string, profilePic: string, poiNumber: string, mobile: string }): Promise<any> {
         const requestList = [];
-        console.log('data.isL', data, data.isLoggedIn);
+
         if (data.deviceToken) {
             requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN, data.deviceToken));
         }

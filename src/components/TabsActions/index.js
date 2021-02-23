@@ -7,13 +7,13 @@ import {AppStyles} from '../../App.style';
 import Text from '../Text';
 
 type Props = {
-    actions: { label: string, action(): void }[]
+    actions: { label: string, action(): void, icon: string }[]
 };
 export const TabsActions = (props: Props) => {
     return (
         <View style={style.actionsContainer}>
             {
-                props.tabsActions.map((action, index) => (
+                props.actions.map((action, index) => (
                     <TouchableOpacity key={index} onPress={action.action}
                                       style={style.actionContainer}>
                         <Icon name={action.icon} width={20} height={20}

@@ -41,6 +41,10 @@ export interface AuthenticationInterface {
 
     changeConsumerPasscode(req: ChangeConsumerPasscodeReqType): Promise<{ body: ChangeConsumerPasscodeResType } & APIResponseType>,
 
+    getDevicesList(req: GetDevicesListReqType): Promise<{ body: GetDevicesListResType } & APIResponseType>,
+
+    removeDevice(req: RemoveDeviceReqType): Promise<{ body: RemoveDeviceResType } & APIResponseType>,
+
 };
 
 
@@ -139,7 +143,7 @@ export type InitiateAbsherConsumerVerificationReqType = {
 export type InitiateAbsherConsumerVerificationResType = {
     otpReference: string,
     otpEcho: string
-    otpToken:string,
+    otpToken: string,
 }
 
 export type ConfirmAbsherConsumerVerificationReqType = {
@@ -240,8 +244,29 @@ export type ChangeConsumerPasscodeReqType = {
     action: string,
     currentPasscode?: number,
     newPasscode?: number,
-    userName:string
+    userName: string
 
 }
 
 export type ChangeConsumerPasscodeResType = {}
+
+
+export type GetDevicesListReqType = {
+    poiNumber: string,
+}
+
+export type GetDevicesListResType = {
+    id: string,
+    deviceToken: string,
+    lastSeenDateTime: string,
+    name: string,
+    os: 'Android' | 'IOS',
+}[]
+
+export type RemoveDeviceReqType = {
+    deviceId: string,
+    poiNumber: string,
+}
+export type RemoveDeviceResType = {
+    isSuccess: boolean
+}

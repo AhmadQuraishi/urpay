@@ -20,6 +20,7 @@ import {
 }
     from './moneyRequest.types';
 import {Util} from '../util';
+import type {MoneyRequestBulkReqType} from './moneyRequest.types';
 
 
 class MoneyRequestMapping {
@@ -88,7 +89,8 @@ class MoneyRequestMapping {
             receiverNameEn: element.receiverNameEn,
             requestDateAndTime: moment(element.requestDateAndTime, 'YYYY-MM-DD HH:mm:ss.sss'),
             timeFormat: moment().diff(moment(element.requestDateAndTime, 'YYYY-MM-DD HH:mm:ss.sss'), 'days') > 0 ? moment(element.requestDateAndTime, 'YYYY-MM-DD HH:mm:ss.sss').format('HH:mm A') : moment(element.requestDateAndTime, 'YYYY-MM-DD HH:mm:ss.sss').fromNow(),
-
+            receiverLogo:element.receiverLogo ,
+            requesterLogo:element.requesterLogo,
             requesterNameAr: element.requesterNameAr,
             requesterNameEn: element.requesterNameEn,
             status: element.status,
@@ -144,29 +146,27 @@ class MoneyRequestMapping {
         return ({
                 withError: false,
                 body: {
-                    moneyRequest: {
-                        amount: {
-                            currency: body.moneyRequest.amount.currency,
-                            value: body.moneyRequest.amount.value,
-                        },
-                        receiverComments: body.moneyRequest.receiverComments,
-                        receiverLogo: body.moneyRequest.receiverLogo,
-                        receiverMobileNumber: body.moneyRequest.receiverMobileNumber,
-                        receiverNameAr: body.moneyRequest.receiverNameAr,
-                        receiverNameEn: body.moneyRequest.receiverNameEn,
-                        receiverWalletNumber: body.moneyRequest.receiverWalletNumber,
-                        requestDateAndTime: body.moneyRequest.requestDateAndTime,
-                        requesterLogo: body.moneyRequest.requesterLogo,
-                        requesterMerchantId: body.moneyRequest.requesterMerchantId,
-                        requesterMobileNumber: body.moneyRequest.requesterMobileNumber,
-                        requesterNameAr: body.moneyRequest.requesterNameAr,
-                        requesterNameEn: body.moneyRequest.requesterNameEn,
-                        requesterTerminalId: body.moneyRequest.requesterTerminalId,
-                        requesterWalletNumber: body.moneyRequest.requesterWalletNumber,
-                        status: body.moneyRequest.status,
-                        transactionDescription: body.moneyRequest.transactionDescription,
-                        transactionPurpose: body.moneyRequest.transactionPurpose,
+                    amount: {
+                        currency: body.moneyRequest.amount.currency,
+                        value: body.moneyRequest.amount.value,
                     },
+                    receiverComments: body.moneyRequest.receiverComments,
+                    receiverLogo: body.moneyRequest.receiverLogo,
+                    receiverMobileNumber: body.moneyRequest.receiverMobileNumber,
+                    receiverNameAr: body.moneyRequest.receiverNameAr,
+                    receiverNameEn: body.moneyRequest.receiverNameEn,
+                    receiverWalletNumber: body.moneyRequest.receiverWalletNumber,
+                    requestDateAndTime: moment(body.moneyRequest.requestDateAndTime, 'YYYY-MM-DD HH:mm:ss.sss'),
+                    requesterLogo: body.moneyRequest.requesterLogo,
+                    requesterMerchantId: body.moneyRequest.requesterMerchantId,
+                    requesterMobileNumber: body.moneyRequest.requesterMobileNumber,
+                    requesterNameAr: body.moneyRequest.requesterNameAr,
+                    requesterNameEn: body.moneyRequest.requesterNameEn,
+                    requesterTerminalId: body.moneyRequest.requesterTerminalId,
+                    requesterWalletNumber: body.moneyRequest.requesterWalletNumber,
+                    status: body.moneyRequest.status,
+                    transactionDescription: body.moneyRequest.transactionDescription,
+                    transactionPurpose: body.moneyRequest.transactionPurpose,
                 },
             }
 
@@ -271,6 +271,49 @@ class MoneyRequestMapping {
         );
 
     }
+
+    moneyRequestBulkReq(req: MoneyRequestBulkReqType) {
+        return ({
+            parentTransactionReferenceId: req.parentTransactionReferenceId,
+            requesterMobileNumber: req.requesterMobileNumber,
+            requesterWalletNumber: req.requesterWalletNumber,
+            subMoneyRequests: req.subMoneyRequests.map((x) => ({
+                    amount: {
+                        currency: x.amount.currency,
+                        value: x.amount.value,
+                    },
+                    receiverMobileNumber: x.receiverMobileNumber,
+                }),
+            ),
+            transactionDescription: req.transactionDescription,
+            transactionPurpose: req.transactionPurpose,
+            transactionRequestType: req.transactionRequestType,
+        });
+    }
+
+    moneyRequestBulkRes(res: any) {
+        const header = res.header;
+        const body = res.body;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+                withError: false,
+                body: body.subMoneyRequestsResponses.map(x => ({
+                    mobile: x.receiverMobileNumber,
+                    requestId: x.requestId,
+                    isSuccess: x.statusCode === 'I000000',
+                })),
+            }
+        );
+
+    }
+
 }
 
 export default MoneyRequestMapping;

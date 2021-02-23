@@ -25,7 +25,7 @@ import type {
     PasswordResetRulesInquiryReqType,
     PasswordResetRulesInquiryResType,
     ChangeConsumerPasscodeReqType,
-    ChangeConsumerPasscodeResType
+    ChangeConsumerPasscodeResType, GetDevicesListReqType, RemoveDeviceReqType,
 } from './authentication.types';
 import type {APIResponseHeaderType, APIResponseStructureType, APIResponseType} from '../util/types';
 
@@ -530,24 +530,25 @@ class AuthenticationMapping {
         });
 
     }
-    passwordResetAuthorizationReq(req:PasswordResetAuthorizationReqType ){
+
+    passwordResetAuthorizationReq(req: PasswordResetAuthorizationReqType) {
 
         return({
 
             mobileNumber: req.mobileNumber,
 
 
-
             poi: {
                 poiNumber: req.poiNumber,
-                poiType: Util.Functions.GetIDType(req.poiNumber)
+                poiType: Util.Functions.GetIDType(req.poiNumber),
             },
 
 
-            validationFields: req.validationFields
-        })
+            validationFields: req.validationFields,
+        });
     }
-    passwordResetAuthorizationRes(res:*): { body: PasswordResetAuthorizationResType | null } & APIResponseType {
+
+    passwordResetAuthorizationRes(res: *): { body: PasswordResetAuthorizationResType | null } & APIResponseType {
         const body = res.body;
         const header = res.header;
         const httpHeader = res.http_header;
@@ -561,7 +562,7 @@ class AuthenticationMapping {
                 body: null,
             });
         }
-        console.log("we are trying ",httpHeader.otpToken);
+
         return ({
             withError: false,
             body: {
@@ -636,8 +637,73 @@ class AuthenticationMapping {
         return({
 
             withError: false,
-            body: {}})
+            body: {},
+        });
 
+    }
+
+    getDevicesListReq(req: GetDevicesListReqType) {
+        return ({
+            'poi.number': req.poiNumber,
+            'poi.type': Util.Functions.GetIDType(req.poiNumber),
+        });
+    }
+
+    getDevicesListRes(res: any) {
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: body.userDevices.map(device => ({
+                id: device.id,
+                deviceToken: device.deviceToken,
+                lastSeenDateTime: device.lastSeenDateAndTime,
+                name: device.name,
+                os: device.os,
+            })),
+        });
+    }
+
+    removeDeviceReq(req: RemoveDeviceReqType) {
+        return ({
+            poi: {
+                poiNumber: req.poiNumber,
+                poiType: Util.Functions.GetIDType(req.poiNumber),
+            },
+        });
+    }
+
+    removeDeviceRes(res: any) {
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: {
+                isSuccess: body.status === '000',
+            },
+        });
     }
 
 

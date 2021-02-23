@@ -19,6 +19,7 @@ type Props = {
     bgColor: string,
     titleContainerStyle?: any,
     heightSizes?: Array<number>,
+    animationType: 'slide' | 'bounce',
     selectedHeightIndex: number,//index start from 1
 };
 export const SliderModal: any = React.forwardRef((props: Props, ref: any): any => {
@@ -33,10 +34,18 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
                 useNativeDriver: true,
             }).start();
         } else {
-            Animated.spring(animationVar, {
-                toValue: -props.heightSizes[props.selectedHeightIndex - 1],
-                useNativeDriver: true,
-            }).start();
+            if (props.animationType === 'bounce') {
+                Animated.spring(animationVar, {
+                    toValue: -props.heightSizes[props.selectedHeightIndex - 1],
+                    useNativeDriver: true,
+                }).start();
+            } else {
+                Animated.timing(animationVar, {
+                    toValue: -props.heightSizes[props.selectedHeightIndex - 1],
+                    duration: 300,
+                    useNativeDriver: true,
+                }).start();
+            }
         }
     }, [props.selectedHeightIndex]);
 
@@ -130,4 +139,5 @@ SliderModal.defaultProps = {
     bgColor: AppStyles.base_color_9,
     selectedHeightIndex: 0,
     isModal: true,
+    animationType: 'bounce',
 };

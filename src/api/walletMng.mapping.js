@@ -105,13 +105,15 @@ class WalletMngMapping {
             });
         }
 
-        console.log('BBBBB', body.tier);
+        console.log('BODY: ', body);
         return ({
             withError: false,
             body: {
                 id: body.tier.id,
                 code: body.tier.code,
                 description: {en: body.tier.descriptionEn, ar: body.tier.descriptionAr},
+                incomingMonthlyLimit: body.tier.incomingMonthlyLimit,
+                outgoingMonthlyLimit: body.tier.outgoingMonthlyLimit,
                 allowedTransactionGroups: body.tier.allowedTransactionGroups.map(group => ({
                     incomingMonthlyLimit: group.incomingMonthlyLimit,
                     outgoingMonthlyLimit: group.outgoingMonthlyLimit,

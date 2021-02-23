@@ -17,9 +17,11 @@ import {FieldLabelStyle, SharedStyles, StyleFieldBasedOnProps} from '../_sharedS
 import {useTranslation} from 'react-i18next';
 import {AppStyles} from '../../../App.style';
 import Icon from '../../Icons';
+import {SelectInput_Searchable} from './searchableList';
 
 
 type Props = {
+    type: 'native' | 'searchable',
     name: string,
     label: string,
     form?: any,
@@ -42,6 +44,7 @@ export const SelectInput = (props: Props) => {
     const {t} = useTranslation();
 
     const close = () => {
+        console.log('xxx');
         setShowPicker(false);
         if (props.onCancel) {
             props.onCancel();
@@ -54,7 +57,7 @@ export const SelectInput = (props: Props) => {
         }
         if (Platform.OS === 'ios' && props.form) {
             //set first option once we open the picker.
-            props.form.setFieldValue(props.field.name, props.options[0].value);
+            // props.form.setFieldValue(props.field.name, props.options[0].value);
         }
         setShowPicker(true);
     };
@@ -70,7 +73,7 @@ export const SelectInput = (props: Props) => {
             props.onValueChange(value);
         }
 
-        if (Platform.OS !== 'ios') {
+        if (Platform.OS !== 'ios' || props.type === 'searchable') {
             setShowPicker(false);
         }
     };
@@ -168,31 +171,56 @@ export const SelectInput = (props: Props) => {
         }
     };
 
+    const renderField = () => {
+        return (
+            <TouchableWithoutFeedback onPress={openPicker}>
+                <View>
+                    {
+                        props.label &&
+                        <Text size={5} weight={'regular'} style={[SharedStyles.label, getLabelStyleFromType()]}>
+                            {props.label || 'Select'}
+                        </Text>
+                    }
+                    <View style={[...InputStyle(), {
+                        flexDirection: 'row',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                    }, props.inputFieldStyle]}>
+                        <Text
+                            style={[SharedStyles.selectInputField, props.inputFieldFontStyle]}>
+                            {props.field ? getSelectedValue(props.field.value) : getSelectedValue(props.selectedValue)}
+                        </Text>
+                        <Icon name={'DownArrow'} width={10} height={10} fill={AppStyles.base_color_1}
+                              style={{marginRight: 5}}/>
+                    </View>
+                </View>
+            </TouchableWithoutFeedback>
+        );
+    };
+
+
+    if (props.type === 'searchable') {
+        return (
+            <View style={props.style}>
+                {
+                    renderField()
+                }
+                {
+                    validationMessage()
+                }
+                <SelectInput_Searchable visible={showPicker} onClose={close} list={props.options} title={'Please enter'}
+                                        onSelect={onSelect}
+                                        description={'XXXX'}/>
+            </View>
+        );
+    }
+
     if (Platform.OS === 'ios') {
         return (
             <View style={[props.style]}>
-                <TouchableWithoutFeedback onPress={openPicker}>
-                    <View>
-                        {
-                            props.label &&
-                            <Text size={5} weight={'regular'} style={[SharedStyles.label, getLabelStyleFromType()]}>
-                                {props.label || 'Select'}
-                            </Text>
-                        }
-                        <View style={[...InputStyle(), {
-                            flexDirection: 'row',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                        }, props.inputFieldStyle]}>
-                            <Text
-                                style={[SharedStyles.selectInputField, props.inputFieldFontStyle]}>
-                                {props.field ? getSelectedValue(props.field.value) : getSelectedValue(props.selectedValue)}
-                            </Text>
-                            <Icon name={'DownArrow'} width={10} height={10} fill={AppStyles.base_color_1}
-                                  style={{marginRight: 5}}/>
-                        </View>
-                    </View>
-                </TouchableWithoutFeedback>
+                {
+                    renderField()
+                }
                 {
                     validationMessage()
                 }
@@ -219,28 +247,9 @@ export const SelectInput = (props: Props) => {
     } else {
         return (
             <View style={[props.style]}>
-                <TouchableWithoutFeedback onPress={openPicker}>
-                    <View style={style.inputContainer}>
-                        {
-                            //label
-                            props.label &&
-                            <Text size={5} weight={'regular'} style={[SharedStyles.label, getLabelStyleFromType()]}>
-                                {props.label || 'Select'}
-                            </Text>
-                        }
-                        <View style={[...InputStyle(), {
-                            flexDirection: 'row',
-                            justifyContent: 'space-between',
-                            alignItems: 'center',
-                        }, props.inputFieldStyle]}>
-                            <Text style={[SharedStyles.selectInputField, props.inputFieldFontStyle]}>
-                                {props.field ? getSelectedValue(props.field.value) : getSelectedValue(props.selectedValue)}
-                            </Text>
-                            <Icon name={'DownArrow'} width={10} height={10} fill={AppStyles.base_color_1}
-                                  style={{marginRight: 5}}/>
-                        </View>
-                    </View>
-                </TouchableWithoutFeedback>
+                {
+                    renderField()
+                }
                 {
                     validationMessage()
                 }
@@ -276,6 +285,7 @@ export const SelectInput = (props: Props) => {
 };
 
 SelectInput.defaultProps = {
+    type: 'native',
     disabled: false,
     styleType: 1,
     initialValue: '',

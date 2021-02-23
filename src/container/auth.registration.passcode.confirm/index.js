@@ -137,7 +137,7 @@ export const Registration_ConfirmPasscode = (props: Props) => {
                     routes: [{name: PublicRoutes.AUTHENTICATION.REGISTRATION_KYC}],
                 });
             } else {
-                props.navigation.navigate('Registration_SelectVerificationType');
+                props.navigation.navigate('Registration_SelectVerificationType', {notARB: true});
             }
         });
     }, []);

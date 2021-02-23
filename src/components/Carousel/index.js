@@ -118,22 +118,13 @@ class Carousel extends React.Component<Props, State> {
                                         alignSelf:"center"
                                     }}>
 
-                                        <Image source={require('../../assets/img/sliderBG.png')}
-                                               resizeMode={'cover'}
-                                               style={[{
-                                                   width: this._deviceWidth + 100,
-                                                   position: 'absolute',
-                                                   top: 30,
-                                               }, index % 2 === 0 ? {left: -100} : {
-                                                   right: -100,
-                                                   transform: [{rotate: '300deg'}]
-                                               }]}/>
-                                        <View style={{ justifyContent: 'space-between',flex:1}}>
+
+                                        <View style={{ justifyContent: 'center',flex:1}}>
                                             <Image source={dt.img}
-                                                   style={{height: 250, width: 250, left: 10, alignSelf: 'center', marginTop: 120,}}
+                                                       style={{height: this._deviceHeight/3, width: this._deviceWidth, left: 10, alignSelf: 'center',marginTop:120}}
                                                    resizeMode={'contain'}/>
                                             <View style={style.textContainer}>
-                                                <Text size={9} weight={'bold'} style={style.title}>{dt.title}</Text>
+                                                    <Text size={12} weight={'bold'} style={style.title}>{dt.title}</Text>
                                                 <Text size={7} weight={'regular'} style={style.subTitle}>{dt.subTitle}</Text>
                                             </View>
 

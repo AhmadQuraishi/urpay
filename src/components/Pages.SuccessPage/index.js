@@ -14,15 +14,43 @@ import {TabsActions} from '../TabsActions';
 
 
 type Props = {
-    amt: ?string,
+    amt?: ?string,
+    id?: ?string,
     closeAction: ()=>void,
-    type: 'topUp' | 'transfer',
+    type: 'topUp' | 'transfer' | 'beneficiary' | 'requestMoney',
     message: string,
-    tabsActions?: { label: string, action: ()=>void }[],
+    tabsActions?: { label: string, action: ()=>void, icon: string, }[],
     actionButton?: { label: string, action: ()=>void }[],
 };
 export const Pages_SuccessPage = (props: Props): any => {
     const {t} = useTranslation();
+
+    const icon = () => {
+        switch (props.type) {
+            case 'topUp':
+                return (<Icon name={'Animation_Payment_Success'}/>);
+            case 'transfer':
+            case 'beneficiary':
+                return (<Icon name={'Animation_TransactionSuccess'}/>);
+            default:
+                return (<Icon name={'Animation_TransactionSuccess'}/>);
+        }
+    };
+
+    const message = () => {
+        switch (props.type) {
+            case 'topUp':
+                return (`${props.message}\n ${props.amt} ${Util.Constants.CURRENCY} ${t('successPage.wasSuccessful')}`);
+            case 'transfer':
+                return (`${props.message}\n ${props.amt} ${Util.Constants.CURRENCY} ${t('successPage.wasSuccessful')}`);
+            case 'beneficiary':
+                return (`${props.message}\n ${props.id} ${t('successPage.wasSuccessful2')}`);
+            case 'requestMoney':
+                return (`${props.message}\n ${props.id} ${t('successPage.wasSuccessful2')}`);
+            default:
+                return (`${props.message}\n ${props.amt} ${Util.Constants.CURRENCY} ${t('successPage.wasSuccessful')}`);
+        }
+    };
 
     return (
         <GradientContainer colors={AppStyles.gradiant_color_1} style={style.mainContainer}>
@@ -34,21 +62,18 @@ export const Pages_SuccessPage = (props: Props): any => {
                 }
                 <View style={style.animationIcon}>
                     {
-                        props.type === 'transfer' ?
-                            <Icon name={'Animation_TransactionSuccess'}/>
-                            :
-                            <Icon name={'Animation_Payment_Success'}/>
+                        icon()
                     }
 
                 </View>
                 <Text size={9} weight={'bold'} style={style.bigText}>
                     {
-                        `${props.message}\n ${props.amt} ${Util.Constants.CURRENCY} ${t('successPage.wasSuccessful')}`
+                        message()
                     }
                 </Text>
                 <View style={style.lineSeparator}/>
-                <Text size={6} weight={'regular'} style={style.bigText}>
-                    {Util.Functions.DateTimeFormat(new Date())}
+                <Text size={6} weight={'regular'} style={[style.bigText, {marginBottom: 10}]}>
+                    {Util.Functions.DateTimeFormat(new Date(),true)}
 
                 </Text>
                 {

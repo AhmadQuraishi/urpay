@@ -21,6 +21,10 @@ export interface TransfersInterface {
     transactionDetails(req: TransactionDetailsReqType): Promise<{ body: TransactionDetailsResType } & APIResponseType>,
 
     moneyGift(req: MoneyGiftReqType): Promise<{ body: MoneyGiftResType } & APIResponseType>,
+
+    walletToBankValidation(req: WalletToBankValidateReqType): Promise<{ body: WalletToBankValidateResType } & APIResponseType>,
+
+    walletToBankExecute(req: WalletToBankExecuteReqType): Promise<{ body: WalletToBankExecuteResType } & APIResponseType>,
 }
 
 export type WalletToWalletValidationReqType = {
@@ -158,6 +162,7 @@ export type TransactionHistoryResType = {
             transactionReferenceId: number,
             transactionRequestType: string,
             transactionType: string,
+            logo?: string,
             vatAmount: {
                 currency: string,
                 value: number
@@ -206,4 +211,40 @@ export type TransactionDetailsResType = {
         currency: string,
     },
 }
+
+export type WalletToBankValidateReqType = {
+    amount: number,
+    currency: string,
+    sourceWalletNumber: string,
+    targetAdhocBeneficiaryFullName: string,
+    targetAdhocBeneficiaryIBAN: string,
+    transactionRequestType: string,
+}
+
+export type WalletToBankValidateResType = {
+    feeCategory: string,
+    feeAmt: { value: number, currency: string },
+    percentage?: number,
+    paymentType: string,
+    vatAmt: { value: number, currency: string }
+}[]
+
+export type WalletToBankExecuteReqType = {
+    amount: number,
+    currency: string,
+    sourceWalletNumber: string,
+    targetAdhocBeneficiaryFullName: string,
+    targetAdhocBeneficiaryIBAN: string,
+    transactionRequestType: string,
+    targetAdhocBeneficiaryBankCode: string,
+    transactionDescription: string,
+    transactionPurpose: string,
+}
+
+export type WalletToBankExecuteResType = {
+    txnRef: string,
+    bankTxnId: string,
+    transactionStatus: string,
+}
+
 

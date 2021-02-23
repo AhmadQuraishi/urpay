@@ -28,7 +28,6 @@ class FormsValidations {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
                 return (
                     Yup.object().shape({
                         purposeOfTransfer: Yup.string().required(i18n.t('general.messages.1')),
@@ -78,6 +77,25 @@ class FormsValidations {
 
     localURPay: any = Yup.object().shape({
         mobile: this.mobileValidation,
+
+
+    });
+
+    //todo validate iban
+    walletToBank = Yup.object().shape({
+        bankCode: Yup.string().required(i18n.t('general.messages.1')),
+        iban: Yup.string().test('match', i18n.t('beneficiaries.messages.4'), function (value) {
+            return Util.Functions.ValidIBAN(value);
+        }),
+        fullName: Yup.string().required(i18n.t('general.messages.1')),
+        relationship: Yup.string().required(i18n.t('general.messages.1')),
+        nickname: Yup.string().test('match', i18n.t('general.messages.1'), function (value) {
+            if (this.parent.isSaved === 'true') {
+                return value !== undefined;
+            } else {
+                return true;
+            }
+        }),
     });
 
     requestMoney: any = Yup.object().shape({

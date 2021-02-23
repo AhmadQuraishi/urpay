@@ -87,7 +87,7 @@ const InputField = (props: InputFieldProps) => {
 
     const isFieldDisabled = React.useCallback(() => {
         if (props.form) {
-            return props.form.isSubmitting === true;
+            return props.form.isSubmitting === true || props.disabled === true;
         } else {
             return props.disabled;
         }
@@ -131,6 +131,7 @@ const InputField = (props: InputFieldProps) => {
             }
             <View style={{justifyContent: 'center'}}>
                 <TextInput
+                    allowFontScaling={false}
                     ref={props.forwardRef}
                     value={fieldValue()}
                     onChangeText={handleText}

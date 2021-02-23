@@ -22,6 +22,13 @@ import Back from '../../assets/icons/back.svg';
 import GovPayments from '../../assets/icons/17-GovtPayments-01.svg';
 import GovPayment from '../../assets/icons/17-GovtPayments-01.svg';
 
+import KSA_Flag from '../../assets/icons/saudi.svg';
+import Bangladesh_Flag from '../../assets/icons/bangladesh.svg';
+import India_Flag from '../../assets/icons/india.svg';
+import Pakistan_Flag from '../../assets/icons/pakistan.svg';
+import Philippines_Flag from '../../assets/icons/philippines.svg';
+import United_Flag from '../../assets/icons/united.svg';
+
 import SendMoney from '../../assets/icons/14-sendmoney-01.svg';
 
 import SendMoney2 from '../../assets/icons/29-SendMoney-01.svg';
@@ -107,6 +114,9 @@ import Gov_Menu from '../../assets/icons/68-Govt-p.svg';
 import SADAD from '../../assets/icons/brands_logo_sadad.svg';
 import STC from '../../assets/icons/stc.svg';
 import Info from '../../assets/icons/infoIcon.svg';
+import Delete from '../../assets/icons/delete.svg';
+import Android from '../../assets/icons/android.svg';
+import IOS from '../../assets/icons/apple.svg';
 import {Util} from '../../util';
 import i18n from '../../i18next/i18n';
 
@@ -311,10 +321,38 @@ function Icon(props: Props): any {
                          style={[style]}/>;
         case 'SplitBill':
             return <SplitBill {...props} width={width} height={height} fill={fill}
-                         style={[style]}/>;
+                              style={[style]}/>;
         case 'TickMark':
             return <TickMark {...props} width={width} height={height} fill={fill}
-                              style={[style]}/>;
+                             style={[style]}/>;
+        case 'Delete':
+            return <Delete {...props} width={width} height={height} fill={fill}
+                           style={[style]}/>;
+        case 'Android':
+            return <Android {...props} width={width} height={height} fill={fill}
+                            style={[style]}/>;
+        case 'IOS':
+            return <IOS {...props} width={width} height={height} fill={fill}
+                        style={[style]}/>;
+        case 'KSA_Flag':
+            return <KSA_Flag {...props} width={width} height={height} fill={fill}
+                             style={[style]}/>;
+        case 'Bangladesh_Flag':
+            return <Bangladesh_Flag {...props} width={width} height={height} fill={fill}
+                                    style={[style]}/>;
+        case 'India_Flag':
+            return <India_Flag {...props} width={width} height={height} fill={fill}
+                               style={[style]}/>;
+        case 'Philippines_Flag':
+            return <Philippines_Flag {...props} width={width} height={height} fill={fill}
+                                     style={[style]}/>;
+        case 'United_Flag':
+            return <United_Flag {...props} width={width} height={height} fill={fill}
+                                style={[style]}/>;
+        case 'Pakistan_Flag':
+            return <Pakistan_Flag {...props} width={width} height={height} fill={fill}
+                                  style={[style]}/>;
+
 
         //=================================== LOTTIE ========================
         case 'Animation_Profile':

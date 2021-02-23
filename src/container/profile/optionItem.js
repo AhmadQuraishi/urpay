@@ -36,12 +36,12 @@ export const Profile_OptionItem = (props: Props) => {
                             <Text size={4} weight={'light'} style={[style.subLabel]}>{props.subLabel}</Text>
                         }
                     </View>
-                    <View style={{marginRight: 25}}>
+                    <View style={{}}>
                         <Icon
                             name={'Next'}
                             width={15}
                             height={15}
-                            fill={AppStyles.icon_color_3}
+                            fill={AppStyles.base_color_2}
                         />
                     </View>
                 </TouchableOpacity>

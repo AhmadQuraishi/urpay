@@ -14,6 +14,8 @@ export interface MoneyRequestInterface {
 
     moneyRequestCreate(req: MoneyRequestCreateReqType): Promise<{ body: MoneyRequestCreateResType } & APIResponseType>;
 
+    moneyRequestBulkCreate(req: MoneyRequestBulkReqType): Promise<{ body: MoneyRequestBulkResType } & APIResponseType>;
+
 }
 
 
@@ -48,6 +50,8 @@ export type MoneyRequestListInquiryResType = {
                 currency: string,
                 value: number
             },
+            receiverLogo:string,
+            requesterLogo:string,
             receiverNameAr: string,
             receiverNameEn: string,
             requestDateAndTime: string,
@@ -64,29 +68,27 @@ export type MoneyRequestDetailsInquiryReqType = {
 }
 
 export type MoneyRequestDetailsInquiryResType = {
-    moneyRequest: {
-        amount: {
-            currency: string,
-            value: number
-        },
-        receiverComments: string,
-        receiverLogo: string,
-        receiverMobileNumber: string,
-        receiverNameAr: string,
-        receiverNameEn: string,
-        receiverWalletNumber: number,
-        requestDateAndTime: string,
-        requesterLogo: string,
-        requesterMerchantId: number,
-        requesterMobileNumber: string,
-        requesterNameAr: string,
-        requesterNameEn: string,
-        requesterTerminalId: number,
-        requesterWalletNumber: number,
-        status: number,
-        transactionDescription: number,
-        transactionPurpose: number
-    }
+    amount: {
+        currency: string,
+        value: number
+    },
+    receiverComments: string,
+    receiverLogo: string,
+    receiverMobileNumber: string,
+    receiverNameAr: string,
+    receiverNameEn: string,
+    receiverWalletNumber: number,
+    requestDateAndTime: string,
+    requesterLogo: string,
+    requesterMerchantId: number,
+    requesterMobileNumber: string,
+    requesterNameAr: string,
+    requesterNameEn: string,
+    requesterTerminalId: number,
+    requesterWalletNumber: number,
+    status: number,
+    transactionDescription: number,
+    transactionPurpose: number
 }
 
 export type MoneyRequestValidateReqType = {
@@ -134,3 +136,23 @@ export type MoneyRequestCreateReqType = {
 export type MoneyRequestCreateResType = {
     requestId: string
 }
+
+export type MoneyRequestBulkReqType = {
+    parentTransactionReferenceId: string,
+    requesterMobileNumber: string,
+    requesterWalletNumber: string,
+    subMoneyRequests: {
+        amount: {
+            currency: string,
+            value: number
+        },
+        receiverMobileNumber: string
+    }[],
+    transactionDescription: string,
+    transactionPurpose: string,
+    transactionRequestType: string
+}
+
+export type MoneyRequestBulkResType = {
+    mobile: string, requestId: string, isSuccess: boolean
+}[]

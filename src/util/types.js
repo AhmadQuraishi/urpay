@@ -105,6 +105,8 @@ export interface FunctionsInterface {
     //function will return the unsubscribe function
     ReadNotificationMessages(): Promise<*>,
 
+    ValidIBAN(iban: string): boolean,
+
     LayoutAnimation(animationType: 'easeInEaseOut' | 'spring'): void,
 
     SendWhatsappMessage(phone: string, message: string): void

@@ -29,19 +29,22 @@ type State = {
 class Registration_IDVerification extends React.Component<Props, State> {
 
     setupCard: Array<OptionCardProps> = [
-        {
-            primaryAction: {
-                label: this.props.t('authentication.verifyNow'),
-                action: this.verify.bind(this, 'arb'),
-            },
-            secondaryAction: {
-                label: this.props.t('authentication.no'),
-                action: this.notCustomerOf.bind(this, 'arb'),
-            },
-            header: {text: this.props.t('authentication.messages.6')},
-            subHeader: {text: this.props.t('authentication.messages.7')},
-            subTitle: {text: `${this.props.t('authentication.option')} 1`},
-        },
+        //check if we are in registration flow and hide arb option in case of failed to verify before
+        ...this.props.route?.params?.notARB === true ? [] : [
+            {
+                primaryAction: {
+                    label: this.props.t('authentication.verifyNow'),
+                    action: this.verify.bind(this, 'arb'),
+                },
+                secondaryAction: {
+                    label: this.props.t('authentication.no'),
+                    action: this.notCustomerOf.bind(this, 'arb'),
+                },
+                header: {text: this.props.t('authentication.messages.6')},
+                subHeader: {text: this.props.t('authentication.messages.7')},
+                subTitle: {text: `${this.props.t('authentication.option')} 1`},
+                benefitType:this.props.t("authentication.fullBenefit")
+            }],
         {
             primaryAction: {
                 label: this.props.t('authentication.verifyNow'),
@@ -54,6 +57,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
             header: {text: this.props.t('authentication.messages.8')},
             subHeader: {text: this.props.t('authentication.messages.9')},
             subTitle: {text: `${this.props.t('authentication.option')} 2`},
+            benefitType:this.props.t("authentication.fullBenefit")
         },
         ...this.props.UserDetails.wallets[0].tier === Util.Constants.TIERS_LIST.B ? [] : [
             {
@@ -68,12 +72,14 @@ class Registration_IDVerification extends React.Component<Props, State> {
                 header: {text: this.props.t('authentication.messages.10')},
                 subHeader: {text: this.props.t('authentication.messages.11')},
                 subTitle: {text: `${this.props.t('authentication.option')} 3`},
+                benefitType:this.props.t("authentication.lightBenefit")
             },
         ],
     ];
 
     constructor(props) {
         super(props);
+        const {route} = this.props;
         this.state = {
             activeOptionIndex: null,
             verificationType: null,
@@ -161,7 +167,9 @@ class Registration_IDVerification extends React.Component<Props, State> {
                         this.props.SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN);
                     }
                 } else {
-                    this.setState({activeOptionIndex: 2});
+                    const {route} = this.props;
+
+                    this.setState({activeOptionIndex: route?.params?.notARB === true ? 1 : 2});
                 }
                 break;
             case 'yakeen':

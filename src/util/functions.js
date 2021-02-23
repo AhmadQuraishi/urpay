@@ -37,19 +37,16 @@ class Functions {
     }
 
     FontSize(size: number) {
-        const {
-            width: SCREEN_WIDTH,
-            height: SCREEN_HEIGHT,
-        } = Dimensions.get('window');
+        const {width: SCREEN_WIDTH, height: SCREEN_HEIGHT} = Dimensions.get('window');
 
 // based on iphone 5s's scale
         const scale = SCREEN_WIDTH / 400;
 
         const newSize = (size + 10) * scale;
         if (Platform.OS === 'ios') {
-            return Math.round(PixelRatio.roundToNearestPixel(newSize));
+            return Math.round(newSize);
         } else {
-            return Math.round(PixelRatio.roundToNearestPixel(newSize)) - 2;
+            return Math.round(newSize) - 2;
         }
     }
 
@@ -389,6 +386,12 @@ class Functions {
             }
         };
 
+        let startingTime = moment();
+        let endingTime = moment().add(3, 'm');
+        startingTime = startingTime.format('YYYYDDMMThhmmss');
+        endingTime = endingTime.format('YYYYDDMMThhmmss');
+        let dateAndTime = `B${startingTime}${endingTime}`;
+        //unique id to be time by milli sec
 
         const list = [
             {
@@ -406,7 +409,7 @@ class Functions {
             {name: 'SAQRid', maxLength: 16, id: '01', mandatory: true, value: QR.SAQRid},//id from sama
             {name: 'ver', maxLength: 6, id: '02', mandatory: true, value: QR.ver},//version from sama
             {name: 'InstanceID', maxLength: 2, id: '03', mandatory: true, value: QR.InstanceID},//from sama
-            {name: 'dateAndTime', maxLength: 31, id: '04', mandatory: true, value: QR.dateAndTime},//should be start and end date of qr : ByyyymmddThhmmnnyyyymmddThhmmss
+            {name: 'dateAndTime', maxLength: 31, id: '04', mandatory: true, value: dateAndTime},//should be start and end date of qr : ByyyymmddThhmmssyyyymmddThhmmss
             {name: 'CategoryCode', maxLength: 4, id: '52', mandatory: true, value: QR.CategoryCode},//category of merchant(ex:fastfood resturant) we get from the list of codes provided in the document
             {name: 'currencyCode', maxLength: 3, id: '53', mandatory: true, value: '682'},
             {name: 'transAmount', maxLength: 13, id: '54', mandatory: false, value: QR.transAmount},
@@ -445,7 +448,6 @@ class Functions {
 
         for (const item of list) {
             if (item.mandatory == true && item.value === undefined) {
-                console.log(item.name);
                 return false;
             } else if (item.value !== undefined) {
                 const Length = item.value.toString().length;
@@ -733,10 +735,8 @@ class Functions {
 
     GetLanguageDirection(lang: string) {
         switch (lang) {
-            case Constants.LANGUAGES.AR:
+            case Constants.LANGUAGES.AR || Constants.LANGUAGES.UR:
                 return 'rtl';
-            case Constants.LANGUAGES.EN:
-                return 'ltr';
             default:
                 return 'ltr';
         }
@@ -744,25 +744,15 @@ class Functions {
 
     async ChangeLanguage(lang, withAlert = true) {
         try {
-            //check the current language and toggle it to the other language.
-            let language = await AsyncStorage.getItem(Constants.ASYNC_STORAGE_KEYS.LANG);
-            if (language === Constants.LANGUAGES.EN) {
-                language = Constants.LANGUAGES.AR;
-            } else {
-                language = Constants.LANGUAGES.EN;
-            }
 
-            const direction = this.GetLanguageDirection(language);
-
-            await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, language);
+            const direction = this.GetLanguageDirection(lang);
 
             if (withAlert) {
                 this.Alert(i18n.t('general.changeLanguage'), i18n.t('general.messages.8'), '33', i18n.t('general.yes'), i18n.t('general.cancel'), async (id, isSuccess) => {
                     if (isSuccess) {
+                        await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.LANG, lang);
                         await this.ChangeDirection(direction);
                     }
-
-
                 });
             } else {
                 await this.ChangeDirection(direction);
@@ -777,8 +767,11 @@ class Functions {
     async ChangeDirection(direction) {
         if (direction === 'rtl') {
             await I18nManager.forceRTL(true);
+            await I18nManager.allowRTL(true);
         } else {
+
             await I18nManager.forceRTL(false);
+            await I18nManager.allowRTL(false);
         }
         RNRestart.Restart();
     }
@@ -904,6 +897,23 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
+                title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
+                showData = {
+                    id: txnData.transactionReferenceId,
+                    title: title,
+                    subTitle: this.GetTxnType(txnData.transactionRequestType),
+                    amount: this.MoneyFormat(txnData.amount.value),
+                    currency: txnData.amount.currency,
+                    icon: {
+                        icon: txnData.logo ? Util.Functions.GetProfileImageURI(txnData.logo) : null,
+                        bg: this.GetNameBgColor(title),
+                        color: AppStyles.base_color_10,
+                    },
+                    logoType: txnData.logo ? 'img' : 'text',
+                    type: txnData.transactionType,
+                    dateTime: txnData.timeFormat,
+                };
+                break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
                 title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
@@ -913,8 +923,12 @@ class Functions {
                     subTitle: this.GetTxnType(txnData.transactionRequestType),
                     amount: this.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
-                    icon: {bg: this.GetNameBgColor(title), color: AppStyles.base_color_10},
-                    logoType: 'text',
+                    icon: {
+                        icon: txnData.logo ? Util.Functions.GetProfileImageURI(txnData.logo) : null,
+                        bg: this.GetNameBgColor(title),
+                        color: AppStyles.base_color_10,
+                    },
+                    logoType: txnData.logo ? 'img' : 'text',
                     type: txnData.transactionType,
                     dateTime: txnData.timeFormat,
                 };
@@ -928,8 +942,12 @@ class Functions {
                     subTitle: this.GetTxnType(txnData.transactionRequestType),
                     amount: this.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
-                    icon: {bg: this.GetNameBgColor(title), color: AppStyles.base_color_10},
-                    logoType: 'text',
+                    icon: {
+                        icon: txnData.logo ? Util.Functions.GetProfileImageURI(txnData.logo) : null,
+                        bg: this.GetNameBgColor(title),
+                        color: AppStyles.base_color_10,
+                    },
+                    logoType: txnData.logo ? 'img' : 'text',
                     type: txnData.transactionType,
                     dateTime: txnData.timeFormat,
                 };
@@ -1050,18 +1068,19 @@ class Functions {
             actionsList: string[],
         };
 
-        let dateTimeFormat, txnReqType, txnType, receiverSenderLabel, receiverSenderBottomContainerLabel, isExpense;
+        let dateTimeFormat, txnReqType, txnType, receiverSenderLabel, receiverSenderValue,
+            receiverSenderBottomContainerLabel, isExpense;
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
                 receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderValue = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.senderMobile') : i18n.t('transactions.receiverMobile');
                 isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
@@ -1076,7 +1095,7 @@ class Functions {
                         },
                         {
                             key1: receiverSenderLabel,
-                            value1: txnData.counterpartPartyNameEn,
+                            value1: receiverSenderValue,
                             key2: `Amount in ${txnData.amount.currency}`,
                             value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
                         },
@@ -1098,13 +1117,14 @@ class Functions {
                     actionsList: [Constants.ACTIONS_LIST.SHARE],
                 };
                 break;
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
+
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
                 receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
-                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderValue = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
+                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.senderMobile') : i18n.t('transactions.receiverMobile');
                 isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
                     id: txnData.transactionReferenceId,
@@ -1118,7 +1138,7 @@ class Functions {
                         },
                         {
                             key1: receiverSenderLabel,
-                            value1: txnData.counterpartPartyNameEn,
+                            value1: receiverSenderValue,
                             key2: `Amount in ${txnData.amount.currency}`,
                             value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
                         },
@@ -1137,7 +1157,50 @@ class Functions {
                             value2: this.MoneyFormat(txnData.vatAmount.value),
                         },
                     ],
-                    actionsList: [Constants.ACTIONS_LIST.SHARE],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE, Constants.ACTIONS_LIST.SPLIT],
+                };
+                break;
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
+                dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
+                txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
+                txnType = i18n.t(`transactions.${txnData.transactionType}`);
+                receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderValue = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
+                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
+                finalData = {
+                    id: txnData.transactionReferenceId,
+                    topContainer: [
+                        {key1: 'Type', value1: txnReqType, key2: 'Category', value2: txnType},
+                        {
+                            key1: 'Reference Number',
+                            value1: txnData.transactionReferenceId,
+                            key2: 'Date',
+                            value2: dateTimeFormat,
+                        },
+                        {
+                            key1: receiverSenderLabel,
+                            value1: receiverSenderValue,
+                            key2: `Amount in ${txnData.amount.currency}`,
+                            value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
+                        },
+                    ],
+                    bottomContainer: [
+                        {
+                            key1: receiverSenderBottomContainerLabel,
+                            value1: txnData.counterpartMobileNumber,
+                            key2: '',
+                            value2: ' ',
+                        },
+                        {
+                            key1: `Fees in ${txnData.feeAmount.currency}`,
+                            value1: this.MoneyFormat(txnData.feeAmount.value),
+                            key2: `Vat in ${txnData.feeAmount.currency}`,
+                            value2: this.MoneyFormat(txnData.vatAmount.value),
+                        },
+                    ],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE, Constants.ACTIONS_LIST.SPLIT],
                 };
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA:
@@ -1296,6 +1359,11 @@ class Functions {
         return 'hsl(' + h + ', ' + 50 + '%, ' + 40 + '%)';
     };
 
+    ValidIBAN = (ibanValue: string) => {
+        const iban = require('./ibanValidation');
+        return iban.isValid(ibanValue);
+    };
+
     /**
      * second paramter will return if first time or not
      * @param askForPermission
@@ -1335,6 +1403,9 @@ class Functions {
     async ReadNotificationMessages() {
         const unsubscribe = messaging().onMessage(async remoteMessage => {
             console.log('NOTIFICATION: ', JSON.stringify(remoteMessage));
+            if (remoteMessage.notification) {
+                Util.SharedProcess.GetNotificationsCounter();
+            }
             try {
                 PushNotification.localNotification({
                     id: '33',

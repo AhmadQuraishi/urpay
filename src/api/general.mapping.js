@@ -31,6 +31,31 @@ class GeneralMapping {
         this.validate = validateFun;
     }
 
+    consumerContactsFilterReq(req: ConsumerContactsFilterReqType) {
+        return ({
+            mobileContacts: req.mobileContacts,
+        });
+    }
+
+    consumerContactsFilterRes(res: *): { body: ConsumerContactsFilterResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: {
+                activeMobileContacts: body.activeMobileContacts,
+            },
+        });
+    }
+
     getPromotionsListReq(req) {
         return req;
     }
@@ -90,6 +115,33 @@ class GeneralMapping {
 
     }
 
+    getBanksListReq(req) {
+        return req;
+    }
+
+    getBanksListRes(res) {
+        const header = res.header;
+        const body = res.body;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+                withError: false,
+                body: body.banks.map(x => ({
+                        code: x.code,
+                        id: x.id,
+                        nameAr: x.nameAr,
+                        nameEn: x.nameEn,
+                    }),
+                ),
+            }
+        );
+    }
 }
 
 export default GeneralMapping;

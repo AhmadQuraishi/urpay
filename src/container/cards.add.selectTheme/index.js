@@ -60,11 +60,11 @@ export const Cards_Add_SelectTheme = (props: Props) => {
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             }
-
+            props.navigation.push(PrivateRoutes.CARDS.ADD_NEW_ADDRESS);
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
         }
-        props.navigation.push(PrivateRoutes.CARDS.ADD_NEW_ADDRESS);
+
     };
 
     return (
@@ -85,10 +85,11 @@ export const Cards_Add_SelectTheme = (props: Props) => {
                             style={{marginTop: 20}}/>
                 </PageContainer>
             </PageContainer>
-            {/*{*/}
-            {/*    showTxn === true &&*/}
-            {/*        <TransferProcess transferType={'issueNewCard'} sendTo={{} amount={} close={}/>*/}
-            {/*}*/}
+            {
+                showTxn === true &&
+                <TransferProcess transferType={'issueNewCard'} sendTo={{}} amount={} close={}/>
+            }
         </>
     );
-};
+}
+;

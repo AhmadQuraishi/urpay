@@ -31,6 +31,7 @@ type TransferProcessSendToType = string |
     { iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string } |
     //wallet to wallet, split bill, request money
     { merchantName: string, txnAmt: { value: number, currency: string }, billRef: string, note: string, purpose: string, contactsList: { mobile: string, amt: number, currency: string }[] };
+
 export type TransferProcessPropsType = {
     transferType: TransferProcessType,
     /*

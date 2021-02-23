@@ -113,14 +113,14 @@ export const CardsList_CardsType = (props: Props): * => {
                                  animationType={'slide'} isModal={true} onClose={closeAddress}>
                         <Addresses_Create close={addressToggle}
                                           addressDetails={{
-                                              streetName: address.streetName,
-                                              additionalNo: address.additionalNo,
-                                              buildingNo: address.buildingNo,
-                                              city: address.city.value,
-                                              district: address.district.value,
-                                              isDefault: address.isDefault === true ? 'true' : 'false',
-                                              postalCode: address.postalCode,
-                                              region: address.region.value,
+                                              streetName: address?.streetName,
+                                              additionalNo: address?.additionalNo,
+                                              buildingNo: address?.buildingNo,
+                                              city: address?.city.value,
+                                              district: address?.district.value,
+                                              isDefault: address?.isDefault === true ? 'true' : 'false',
+                                              postalCode: address?.postalCode,
+                                              region: address?.region.value,
                                           }}
                                           onSubmit={onAddressSubmit}/>
                     </SliderModal>

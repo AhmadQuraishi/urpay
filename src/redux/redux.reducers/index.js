@@ -26,7 +26,7 @@ export type ReducerTypes = {
     ContactsList: ContactsListType,
     ShowComingSoon: ShowComingSoonType,
     IsTabsShowing: IsTabsShowingType,
-    Toast: ToastType
+    Toast: ToastType,
     NotificationsCounter: NotificationCounterType
 }
 

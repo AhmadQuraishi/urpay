@@ -78,11 +78,16 @@ class Constants {
         SINGLE: 'S',
     };
 
-    CARDS_TYPE: {
-        DIGITAL: 'VIRTUAL',
-        PLASTIC: 'PHYSICAL'
+    CARDS_PRODUCTS = {
+        VISA_PLATINUM_MULTI_CURRENCY: '0001',
+        VISA_PREPAID_STANDARD: '0002',
     };
-    CARDS_ADDRESS_ROLE: {
+
+    CARDS_TYPE = {
+        DIGITAL: 'VIRTUAL',
+        PLASTIC: 'PHYSICAL',
+    };
+    CARDS_ADDRESS_ROLE = {
         DEFAULT: 0,
         OTHER: 1,
     };

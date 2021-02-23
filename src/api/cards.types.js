@@ -8,7 +8,8 @@ export interface CardsInterface {
 
     cardManage(req: CardManageReqType): Promise<{ body: CardManageResType } & APIResponseType>,
 
-    //getCardFee(req: GetCardFeeReqType): Promise<{ body: GetCardFeeResType } & APIResponseType>,
+    getCardFee(req: GetCardFeeReqType): Promise<{ body: GetCardFeeResType } & APIResponseType>,
+
     cardCancel(req: CardCancelReqType): Promise<{ body: CardCancelResType } & APIResponseType>,
 
     cardClaimManage(req: CardClaimManageReqType): Promise<{ body: CardClaimManageResType } & APIResponseType>,

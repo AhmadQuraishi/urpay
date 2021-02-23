@@ -27,6 +27,7 @@ export type TransferProcessType =
     | 'splitBill'
     | 'issueNewCard';
 type TransferProcessSendToType = string |
+    { cardType: string, name: string, address: string, productCode: string, feeCode: string, vpan: string } |
     //IBAN - Beneficiary
     { iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string } |
     //wallet to wallet, split bill, request money
@@ -110,6 +111,13 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 setSendToDetails({
                     value1: props.sendTo.merchantName,
                     value2: `${Util.Functions.MoneyFormat(props.sendTo.txnAmt.value)} ${props.sendTo.txnAmt.currency}`,
+                });
+            } else if (props.transferType === 'issueNewCard') {
+                //do nothing
+                setSendToDetails({
+                    value1: 'New Card Issuance',
+                    value2: props.sendTo.name,
+                    value3: props.sendTo.address,
                 });
             } else {
                 await getConsumerDisplayView();
@@ -413,6 +421,12 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 feeAmt: 0,
                 total: props.amount,
                 contactsList: props.sendTo.contactsList,
+            });
+        } else if (props.transferType === 'issueNewCard') {
+            const response = await API.API_Calls.Cards.getCardFee({
+                cardProductCode: '',
+                feeCode: '',
+                vpan: '',
             });
         } else {
             try {

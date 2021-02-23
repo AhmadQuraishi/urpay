@@ -1,1180 +1,1180 @@
 // @flow
-import type { APIResponseStructureType, APIResponseType, WalletTypes } from "../util/types";
+import type {APIResponseStructureType, APIResponseType, WalletTypes} from '../util/types';
 import type {
-  GetCardsDetailsResType, GetCardsDetailsReqType,
-  GetCardsListInquiryReqType, GetCardsListInquiryResType,
-  GetCardFeeResType, GetCardFeeReqType,
-  GetCardEmbossingInfoResType, GetCardEmbossingInfoReqType,
-  CardManageResType, CardManageReqType,
-  CardCancelReqType, CardCancelResType,
-  CardClaimManageReqType, CardClaimManageResType,
-  CardClaimsInquiryResType, CardClaimsInquiryReqType,
-  CardPendingAuthorizationsInquiryReqType,
-  CardPendingAuthorizationsInquiryResType,
-  CardPinManageReqType, CardPinManageResType,
-  CardRiskPreferencesInquiryReqType, CardRiskPreferencesInquiryResType,
-  CardFailoverManageReqType, CardFailoverManageResType, CardIssuanceResType,
-  CardIssuanceReqType, CreditCardTransactionsInquiryReqType,
-  CreditCardTransactionsInquiryResType,
+    GetCardsDetailsResType, GetCardsDetailsReqType,
+    GetCardsListInquiryReqType, GetCardsListInquiryResType,
+    GetCardFeeResType, GetCardFeeReqType,
+    GetCardEmbossingInfoResType, GetCardEmbossingInfoReqType,
+    CardManageResType, CardManageReqType,
+    CardCancelReqType, CardCancelResType,
+    CardClaimManageReqType, CardClaimManageResType,
+    CardClaimsInquiryResType, CardClaimsInquiryReqType,
+    CardPendingAuthorizationsInquiryReqType,
+    CardPendingAuthorizationsInquiryResType,
+    CardPinManageReqType, CardPinManageResType,
+    CardRiskPreferencesInquiryReqType, CardRiskPreferencesInquiryResType,
+    CardFailoverManageReqType, CardFailoverManageResType, CardIssuanceResType,
+    CardIssuanceReqType, CreditCardTransactionsInquiryReqType,
+    CreditCardTransactionsInquiryResType,
 
-} from "./cards.types";
+} from './cards.types';
 
 
 class CardsMapping {
-  validate: (res: APIResponseStructureType)=>*;
+    validate: (res: APIResponseStructureType)=>*;
 
-  constructor(validateFun: any) {
-    this.validate = validateFun;
-  }
-
-  getCardsDetailsReq(req: GetCardsDetailsReqType): any {
-    return ({
-      cardId: req.cardId,
-      customerCode: req.customerCode,
-    });
-  }
-
-  getCardsDetailsRes(res: any): { body: GetCardsDetailsResType } & APIResponseType {
-    const body = res.body;
-    const header = res.header;
-    const validate = this.validate(header);
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
+    constructor(validateFun: any) {
+        this.validate = validateFun;
     }
 
-    return (
-      {
-        withError: false,
-        body: {
+    getCardsDetailsReq(req: GetCardsDetailsReqType): any {
+        return ({
+            cardId: req.cardId,
+            customerCode: req.customerCode,
+        });
+    }
 
-          accountDetailsList: body.AccountDetailsList.map(x => (
+    getCardsDetailsRes(res: any): { body: GetCardsDetailsResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
             {
-              accountDetails:
-                {
-                  institutionCode: x.AccountDetails.InstitutionCode
-                  , accountNumber: x.AccountDetails.AccountNumber,
-                  currency: {
-                    currCode: x.AccountDetails.Currency.CurrCode,
-                    alphaCode: x.AccountDetails.Currency.AlphaCode,
-                  },
-                  accountTypeCode: x.AccountDetails.AccountTypeCode,
-                  classId: x.AccountDetails.ClassId,
-                  accountStatus: x.AccountDetails.AccountStatus,
-                  vipFlag: x.AccountDetails.VipFlag,
-                  blockedAmount: x.AccountDetails.BlockedAmount,
-                  unclearCredit: x.AccountDetails.UnclearCredit,
-                  availableBalance: x.AccountDetails.AvailableBalance,
-                  availableBalanceToSpend: x.AccountDetails.AvailableBalanceToSpend,
-                  creditLimit: x.AccountDetails.CreditLimit,
-                  remainingCashLimit: x.AccountDetails.RemainingCashLimit,
-                  userData1: x.AccountDetails.UserData1,
-                  userData2: x.AccountDetails.UserData2,
-                  userData3: x.AccountDetails.UserData3,
-                  userData: x.AccountDetails.UserData,
-                  userData5: x.AccountDetails.UserData5,
+                withError: false,
+                body: {
+
+                    accountDetailsList: body.AccountDetailsList.map(x => (
+                        {
+                            accountDetails:
+                                {
+                                    institutionCode: x.AccountDetails.InstitutionCode
+                                    , accountNumber: x.AccountDetails.AccountNumber,
+                                    currency: {
+                                        currCode: x.AccountDetails.Currency.CurrCode,
+                                        alphaCode: x.AccountDetails.Currency.AlphaCode,
+                                    },
+                                    accountTypeCode: x.AccountDetails.AccountTypeCode,
+                                    classId: x.AccountDetails.ClassId,
+                                    accountStatus: x.AccountDetails.AccountStatus,
+                                    vipFlag: x.AccountDetails.VipFlag,
+                                    blockedAmount: x.AccountDetails.BlockedAmount,
+                                    unclearCredit: x.AccountDetails.UnclearCredit,
+                                    availableBalance: x.AccountDetails.AvailableBalance,
+                                    availableBalanceToSpend: x.AccountDetails.AvailableBalanceToSpend,
+                                    creditLimit: x.AccountDetails.CreditLimit,
+                                    remainingCashLimit: x.AccountDetails.RemainingCashLimit,
+                                    userData1: x.AccountDetails.UserData1,
+                                    userData2: x.AccountDetails.UserData2,
+                                    userData3: x.AccountDetails.UserData3,
+                                    userData: x.AccountDetails.UserData,
+                                    userData5: x.AccountDetails.UserData5,
+                                },
+                        })),
+                    cardDetailsList: body.CardDetailsList.map(elm => ({
+                        cardDetails: {
+                            responseCardIdentifier: {
+                                pan: elm.CardDetails.ResponseCardIdentifier.Pan,
+                                maskedPan: elm.CardDetails.ResponseCardIdentifier.MaskedPan,
+                                vPan: elm.CardDetails.ResponseCardIdentifier.VPan,
+                                seqno: elm.CardDetails.ResponseCardIdentifier.Seqno,
+                            },
+                            expiryDate: elm.CardDetails.ExpiryDate,
+                            effectiveDate: elm.CardDetails.EffectiveDate,
+                            cardStatus: elm.CardDetails.CardStatus,
+                            oldPlasticExpiryDate: elm.CardDetails.OldPlasticExpiryDate,
+                            oldPlasticCardStatus: elm.CardDetails.OldPlasticCardStatus,
+                            embossingName: elm.CardDetails.EmbossingName,
+                            title: elm.CardDetails.Title,
+                            firstName: elm.CardDetails.FirstName,
+                            lastName: elm.CardDetails.LastName,
+                            fullName: elm.CardDetails.FirstName + ' ' + elm.CardDetails.LastName,
+                            additional: elm.CardDetails.Additional,
+                            batchNumber: elm.CardDetails.BatchNumber,
+                            serviceCode: elm.CardDetails.ServiceCode,
+                            kinship: elm.CardDetails.Kinship,
+                            dateOfBirth: elm.CardDetails.DateOfBirth,
+                            lastActivity: elm.CardDetails.LastActivity,
+                            lastStatusChangeDate: elm.CardDetails.LastStatusChangeDate,
+                            activationDate: elm.CardDetails.ActivationDate,
+                            dateLastIssued: elm.CardDetails.DateLastIssued,
+                            PVV: elm.CardDetails.PVV,
+                            userData: elm.CardDetails.UserData,
+                            userData1: elm.CardDetails.UserData1,
+                            userData2: elm.CardDetails.UserData2,
+                            userData3: elm.CardDetails.UserData3,
+                            userData4: elm.CardDetails.UserData4,
+                            userData5: elm.CardDetails.UserData5,
+                            memo: elm.CardDetails.Memo,
+                            cardAuthorizationParameters: elm.CardDetails.CardAuthorizationParameters.map(element => (
+                                {
+                                    position: element.Position,
+                                    value: element.Value,
+                                }))
+                            ,
+                            l10NTitle: elm.CardDetails.L10NTitle,
+                            l10NFirstName: elm.CardDetails.L10NFirstName,
+                            l10NLastName: elm.CardDetails.L10NLastName,
+                        },
+                        cardPinDetailsList: elm.CardPinDetailsList.map(xyz => ({
+                            pinTries: xyz.PinTries,
+                            pinType: xyz.PinType,
+                            dateSet: xyz.DateSet,
+                            dateChanged: xyz.DateChanged,
+                        })),
+                        cardProduct: {
+                            institutionCode: elm.CardProduct.InstitutionCode,
+                            productCode: elm.CardProduct.ProductCode,
+                            description: elm.CardProduct.Description,
+                            bin: elm.CardProduct.Bin,
+                            deniedServices: elm.CardProduct.DeniedServices,
+                            localeDescriptionsList: elm.CardProduct.LocaleDescriptionsList.map(asd => (
+                                {
+                                    locale: asd.Locale,
+                                    shortDescription: asd.ShortDescription,
+                                    description: asd.Description,
+                                })),
+
+
+                        },
+                    })),
                 },
-            })),
-          cardDetailsList: body.CardDetailsList.map(elm => ({
-            cardDetails: {
-              responseCardIdentifier: {
-                pan: elm.CardDetails.ResponseCardIdentifier.Pan,
-                maskedPan: elm.CardDetails.ResponseCardIdentifier.MaskedPan,
-                vPan: elm.CardDetails.ResponseCardIdentifier.VPan,
-                seqno: elm.CardDetails.ResponseCardIdentifier.Seqno,
-              },
-              expiryDate: elm.CardDetails.ExpiryDate,
-              effectiveDate: elm.CardDetails.EffectiveDate,
-              cardStatus: elm.CardDetails.CardStatus,
-              oldPlasticExpiryDate: elm.CardDetails.OldPlasticExpiryDate,
-              oldPlasticCardStatus: elm.CardDetails.OldPlasticCardStatus,
-              embossingName: elm.CardDetails.EmbossingName,
-              title: elm.CardDetails.Title,
-              firstName: elm.CardDetails.FirstName,
-              lastName: elm.CardDetails.LastName,
-              fullName: elm.CardDetails.FirstName + " " + elm.CardDetails.LastName,
-              additional: elm.CardDetails.Additional,
-              batchNumber: elm.CardDetails.BatchNumber,
-              serviceCode: elm.CardDetails.ServiceCode,
-              kinship: elm.CardDetails.Kinship,
-              dateOfBirth: elm.CardDetails.DateOfBirth,
-              lastActivity: elm.CardDetails.LastActivity,
-              lastStatusChangeDate: elm.CardDetails.LastStatusChangeDate,
-              activationDate: elm.CardDetails.ActivationDate,
-              dateLastIssued: elm.CardDetails.DateLastIssued,
-              PVV: elm.CardDetails.PVV,
-              userData: elm.CardDetails.UserData,
-              userData1: elm.CardDetails.UserData1,
-              userData2: elm.CardDetails.UserData2,
-              userData3: elm.CardDetails.UserData3,
-              userData4: elm.CardDetails.UserData4,
-              userData5: elm.CardDetails.UserData5,
-              memo: elm.CardDetails.Memo,
-              cardAuthorizationParameters: elm.CardDetails.CardAuthorizationParameters.map(element => (
-                {
-                  position: element.Position,
-                  value: element.Value,
-                }))
-              ,
-              l10NTitle: elm.CardDetails.L10NTitle,
-              l10NFirstName: elm.CardDetails.L10NFirstName,
-              l10NLastName: elm.CardDetails.L10NLastName,
+            }
+        );
+    }
+
+    getCardsListInquiryReq(req: GetCardsListInquiryReqType): any {
+        return ({
+            ConsumerId: req.consumerId,
+        });
+    }
+
+    getCardsListInquiryRes(res: any): { body: GetCardsListInquiryResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    cardDetailsList: body.CardDetailsList.map(x => ({
+                        cardDetails: {
+                            responseCardIdentifier: {
+                                pan: x.CardDetails.ResponseCardIdentifier.Pan,
+                                maskedPan: x.CardDetails.ResponseCardIdentifier.MaskedPan,
+                                vPan: x.CardDetails.ResponseCardIdentifier.VPan,
+                                seqno: x.CardDetails.ResponseCardIdentifier.Seqno,
+                            },
+                            expiryDate: x.CardDetails.ExpiryDate,
+                            effectiveDate: x.CardDetails.EffectiveDate,
+                            cardStatus: x.CardDetails.CardStatus,
+                            oldPlasticExpiryDate: x.CardDetails.OldPlasticExpiryDate,
+                            oldPlasticCardStatus: x.CardDetails.OldPlasticCardStatus,
+                            embossingName: x.CardDetails.EmbossingName,
+                            title: x.CardDetails.Title,
+                            firstName: x.CardDetails.FirstName,
+                            lastName: x.CardDetails.LastName,
+                            fullName: x.CardDetails.FirstName + ' ' + x.CardDetails.LastName,
+                            additional: x.CardDetails.Additional,
+                            batchNumber: x.CardDetails.BatchNumber,
+                            serviceCode: x.CardDetails.ServiceCode,
+                            kinship: x.CardDetails.Kinship,
+                            dateOfBirth: x.CardDetails.DateOfBirth,
+                            lastActivity: x.CardDetails.LastActivity,
+                            lastStatusChangeDate: x.CardDetails.LastStatusChangeDate,
+                            activationDate: x.CardDetails.ActivationDate,
+                            dateLastIssued: x.CardDetails.DateLastIssued,
+                            PVV: x.CardDetails.PVV,
+                            userData: x.CardDetails.UserData,
+                            userData1: x.CardDetails.UserData1,
+                            userData2: x.CardDetails.UserData2,
+                            userData3: x.CardDetails.UserData3,
+                            userData4: x.CardDetails.UserData4,
+                            userData5: x.CardDetails.UserData5,
+                            memo: x.CardDetails.Memo,
+                            cardAuthorizationParameters: x.CardDetails.CardAuthorizationParameters.map(elm => (
+                                {
+                                    position: elm.Position,
+                                    value: elm.Value,
+                                }))
+                            ,
+                            l10NTitle: x.CardDetails.L10NTitle,
+                            l10NFirstName: x.CardDetails.L10NFirstName,
+                            l10NLastName: x.CardDetails.L10NLastName,
+                        },
+                    })),
+
+                },
+            }
+        );
+    }
+
+    getCardFeeReq(req: GetCardFeeReqType): any {
+        return ({
+            cardProductCode: req.CardProductCode,
+            feeCode: req.FeeCode,
+            vpan: req.Vpan,
+        });
+    }
+
+
+    getCardFeeRes(res: any): { body: GetCardFeeResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+
+                    responseCardIdentifier: {
+                        pan: body.ResponseCardIdentifier.Pan,
+                        maskedPan: body.ResponseCardIdentifier.MaskedPan,
+                        vPan: body.ResponseCardIdentifier.VPan,
+                        seqno: body.ResponseCardIdentifier.Seqno,
+                    },
+                    applicableFeeList: body.ApplicableFeeList.map(elm => ({
+                        feeProfileCode: elm.FeeProfileCode,
+                        feeProfileDescription: elm.FeeProfileDescription,
+                        feeOperation: {
+                            feeCode: elm.FeeOperation.FeeCode,
+                            description: elm.FeeOperation.Description,
+                            cyclic: elm.FeeOperation.Cyclic,
+                        },
+                        description: elm.Description,
+                        cycleDetails: {
+                            code: elm.CycleDetails.Code,
+                            description: elm.CycleDetails.Description,
+                            cycleBase: elm.CycleDetails.CycleBase,
+                            cycleMultiplier: elm.CycleDetails.CycleMultiplier,
+                            cycleStart: elm.CycleDetails.CycleStart,
+                            cycleDay: elm.CycleDetails.CycleDay,
+                            cycleMonth: elm.CycleDetails.CycleMonth,
+                        },
+                        feeDateField: elm.FeeDateField,
+                        feeAmount: elm.FeeAmount,
+                        supplementaryFeeAmount: elm.SupplementaryFeeAmount,
+                        additionalConditionList: elm.AdditionalConditionList.map(x => ({
+                            conditionCode: x.ConditionCode,
+                            conditionValue: x.ConditionValue,
+                        })),
+                        feeOverrideList: elm.FeeOverrideList.map(y => ({
+                            description: y.Description,
+                            enabled: y.Enabled,
+                            priority: y.Priority,
+                            overrideAmount: y.OverrideAmount,
+                            overrideSupplementaryAmount: y.OverrideSupplementaryAmount,
+                            startDate: y.StartDate,
+                            endDate: y.EndDate,
+                            applyToAll: y.ApplyToAll,
+                            feeOverrideScopeList: y.FeeOverrideScopeList.map(l => (
+                                {
+                                    overrideScopeType: l.OverrideScopeType,
+                                    overrideValue: l.OverrideValue,
+                                })),
+
+                        })),
+
+                    })),
+
+
+                },
+            }
+        );
+    }
+
+    getCardsEmbossingInfosReq(req: GetCardEmbossingInfoReqType): any {
+        return ({
+            customerCode: res.CustomerCode,
+            vpan: res.Vpan,
+            sequenceNumber: res.SequenceNumber,
+            expiryDate: res.ExpiryDate,
+        });
+    }
+
+    getCardsEmbossingInfosRes(res: any): { body: GetCardEmbossingInfoResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    track1: body.Track1,
+                    track2: body.Track2,
+                    track3: body.Track3,
+                    emvTrack1: body.EmvTrack1,
+                    emvTrack2: body.EmvTrack2,
+                    clearPan: body.ClearPan,
+                    pinBlock: body.PinBlock,
+                    cvv: body.Cvv,
+                    cvv2: body.Cvv2,
+                    iCvv: body.iCvv,
+                    pvv: body.Pvv,
+
+                },
+            }
+        );
+    }
+
+
+    cardManageRes(res: any): { body: CardManageResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    customerDetails: {
+                        customerCode: body.CustomerDetails.CustomerCode,
+                        idNumber: body.CustomerDetails.IdNumber,
+                        typeId: body.CustomerDetails.TypeId,
+                        preferredLanguage: body.CustomerDetails.P,
+                        externalCustomerCode: body.CustomerDetails.ExternalCustomerCode,
+                        title: body.CustomerDetails.Title,
+                        firstName: body.CustomerDetails.FirstName,
+                        lastName: body.CustomerDetails.LastName,
+                        dateOfBirth: body.CustomerDetails.DateOfBirth,//date
+                        userData1: body.CustomerDetails.UserData1,
+                        userData2: body.CustomerDetails.UserData2,
+                        userData3: body.CustomerDetails.UserData3,
+                        userData4: body.CustomerDetails.UserData4,
+                        customerSegment: body.CustomerDetails.CustomerSegment,
+                    },
+                    accountDetailsList: body.AccountDetailsList.map(elm => ({
+
+                        institutionCode: elm.InstitutionCode,
+                        accountNumber: elm.AccountNumber,
+                        currency: {
+                            currCode: elm.Currency.CurrCode,
+                            alphaCode: elm.Currency.AlphaCode,
+                        },
+                        accountTypeCode: elm.AccountTypeCode,
+                        classId: elm.ClassId,
+                        accountStatus: elm.AccountStatus,
+                        vipFlag: elm.VipFlag,
+                        blockedAmount: elm.BlockedAmount,
+                        unclearCredit: elm.UnclearCredit,
+                        availableBalance: elm.AvailableBalance,
+                        availableBalanceToSpend: elm.AvailableBalanceToSpend,
+                        creditLimit: elm.CreditLimit,
+                        remainingCashLimit: elm.RemainingCashLimit,
+                        userData1: elm.UserData1,
+                        userData2: elm.UserData2,
+                        userData3: elm.UserData3,
+                        userData4: elm.UserData4,
+                        userData5: elm.UserData5,
+
+                    })),
+                    cardDetailsList: body.CardDetailsList.map(x => ({
+
+                        cardDetails: x.CardDetails.map(elm => ({
+                            responseCardIdentifier: {
+                                maskedPan: elm.ResponseCardIdentifier.MaskedPan,
+                                vPan: elm.ResponseCardIdentifier.VPan,
+                                seqno: elm.ResponseCardIdentifier.Seqno,
+                            },
+                            expiryDate: elm.ExpiryDate,//date
+                            effectiveDate: elm.EffectiveDate,//date
+                            cardStatus: elm.CardStatus,
+                            oldPlasticExpiryDate: elm.OldPlasticExpiryDate,//date
+                            oldPlasticCardStatus: elm.OldPlasticCardStatus,
+                            embossingName: elm.EmbossingName,
+                            title: elm.Title,
+                            firstName: elm.FirstName,
+                            lastName: elm.LastName,
+                            additional: elm.Additional,
+                            batchNumber: elm.BatchNumber,
+                            serviceCode: elm.ServiceCode,
+                            kinship: elm.Kinship,
+                            dateOfBirth: elm.DateOfBirth,//date
+                            lastActivity: elm.LastActivity,//date
+                            lastStatusChangeDate: elm.LastStatusChangeDate,//date
+                            activationDate: elm.ActivationDate,//date
+                            dateLastIssued: elm.DateLastIssued,//date
+                            PVV: elm.PVV,
+                            userData: elm.UserData,
+                            userData1: elm.UserData1,
+                            userData2: elm.UserData2,
+                            userData3: elm.UserData3,
+                            userData4: elm.UserData4,
+                            userData5: elm.UserData5,
+                            memo: elm.Memo,
+                            cardAuthorizationParameters: elm.CardAuthorizationParameters.map(x => (
+                                {
+                                    position: x.Position,
+                                    value: x.Value,
+                                }))
+                            ,
+                            l10NTitle: elm.L10NTitle,
+                            l10NFirstName: elm.L10NFirstName,
+                            l10NLastName: elm.L10NLastName,
+                        })),
+                        cardProduct: {
+                            institutionCode: elm.CardProduct.InstitutionCode,
+                            productCode: elm.CardProduct.ProductCode,
+                            description: elm.CardProduct.Description,
+                            bin: elm.CardProduct.Bin,
+                            deniedServices: elm.CardProduct.DeniedServices.map(el => ({el})),
+                            localeDescriptionsList: elm.CardProduct.LocaleDescriptionsList.map(y => ({
+                                locale: y.Locale,
+                                shortDescription: y.ShortDescription,
+                                description: y.Description,
+                            })),
+
+                        },
+                    })),
+
+
+                },
+            }
+        );
+
+
+    }
+
+    cardManageReq(res: any): { body: CardManageReqType } & APIResponseType {
+
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    action: body.Action,
+                    institutionCode: body.InstitutionCode,
+                    vPan: body.VPan,
+                    customerCode: body.CustomerCode,
+                },
+            }
+        );
+
+    }
+
+    cardCancelReq(req: CardCancelReqType): any {
+        return ({
+            userId: req.userId,
+            customerId: req.customerId,
+            VPAN: req.VPAN,
+        });
+
+    }
+
+    cardCancelRes(res: any): { body: CardCancelResType } & APIResponseType {
+
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {},
+            }
+        );
+
+    }
+
+    cardClaimManageReq(req: CardClaimManageReqType): any {
+        return ({
+            operationMode: req.operationMode,
+            cardIdentifier: {
+                pan: req.cardIdentifier.pan,
+                Vpan: req.cardIdentifier.Vpan,
+                sequenceNumber: req.cardIdentifier.sequenceNumber,
+                expiryDate: req.cardIdentifier.expiryDate,
             },
-            cardPinDetailsList: elm.CardPinDetailsList.map(xyz => ({
-              pinTries: xyz.PinTries,
-              pinType: xyz.PinType,
-              dateSet: xyz.DateSet,
-              dateChanged: xyz.DateChanged,
-            })),
-            cardProduct: {
-              institutionCode: elm.CardProduct.InstitutionCode,
-              productCode: elm.CardProduct.ProductCode,
-              description: elm.CardProduct.Description,
-              bin: elm.CardProduct.Bin,
-              deniedServices: elm.CardProduct.DeniedServices,
-              localeDescriptionsList: elm.CardProduct.LocaleDescriptionsList.map(asd => (
-                {
-                  locale: asd.Locale,
-                  shortDescription: asd.ShortDescription,
-                  description: asd.Description,
+            accountIdentifier: {
+                accountNumber: req.accountIdentifier.accountNumber,
+                institutionCode: req.accountIdentifier.institutionCode,
+                currency: {
+                    currCode: req.accountIdentifier.currency.currCode,
+                    alphaCode: req.accountIdentifier.currency.alphaCode,
+                },
+                uniqueId: req.accountIdentifier.uniqueId,
+            },
+            TlogId: req.TlogId,
+            claimId: req.claimId,
+            newClaimStatus: req.newClaimStatus,
+            claimAmount: {
+                amount: req.claimAmount.amount,
+                currency: {
+                    currCode: req.claimAmount.currency.currCode,
+                    alphaCode: req.claimAmount.currency.alphaCode,
+                },
+            },
+            claimReason: req.claimReason,
+            userMemo: {
+                userName: req.userMemo.userName,
+                memo: req.userMemo.memo,
+                externalReference: req.userMemo.externalReference,
+            },
+        });
+
+    }
+
+    cardClaimManageRes(res: any): { body: CardClaimManageResType } & APIResponseType {
+
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    claimId: body.claimId,
+                },
+            }
+        );
+
+    }
+
+    cardClaimsInquiryReq(req: CardClaimsInquiryReqType): any {
+        return ({
+            cardId: req.cardId,
+            customerCode: req.customerCode,
+            claimId: req.claimId,
+            TlogId: req.TlogId,
+            claimReason: req.claimReason,
+            claimStatus: req.claimStatus,
+
+
+        });
+    }
+
+    cardClaimsInquiryRes(res: any): { body: CardClaimsInquiryResType } & APIResponseType {
+
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: body.map(outerElement => ({
+
+                    claimId: outerElement.ClaimId,
+                    TlogId: outerElement.TlogId,
+                    ClaimStatus: outerElement.ClaimStatus,
+                    ResponseCardIdentifier: {
+                        MaskedPan: outerElement.ResponseCardIdentifier.MaskedPan,
+                        VPan: outerElement.ResponseCardIdentifier.VPan,
+                        Seqno: outerElement.ResponseCardIdentifier.Seqno,
+                    },
+                    TransactionDetails: {
+                        TlogId: outerElement.TransactionDetails.TlogId,
+                        stan: outerElement.TransactionDetails.Stan,
+                        retreivalReferenceNumber: outerElement.TransactionDetails.RetreivalReferenceNumber,
+                        responseCardIdentifier: {
+                            MaskedPan: outerElement.TransactionDetails,
+                            VPan: outerElement.TransactionDetails.responseCardIdentifier.VPan,
+                            seqno: outerElement.TransactionDetails.responseCardIdentifier.seqno,
+                        },
+                        cardAcceptorLocation: outerElement.TransactionDetails.CardAcceptorLocation,
+                        mcc: outerElement.TransactionDetails.Mcc,
+                        acquirerCountry: outerElement.TransactionDetails.AcquirerCountry,
+                        acquirerCountryDetails: {
+                            isoCode: outerElement.TransactionDetails.AcquirerCountryDetails.IsoCode,
+                            alpha3: outerElement.TransactionDetails.AcquirerCountryDetails.Alpha3,
+                            alpha2: outerElement.TransactionDetails.AcquirerCountryDetails.Alpha2,
+                            defaultCurrency: {
+                                currCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.CurrCode,
+                                alphaCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
+                            },
+                            description: outerElement.TransactionDetails.AcquirerCountryDetails.Description.map(element => ({
+
+                                language: element.Language,
+                                description: element.Description,
+
+
+                            })),
+
+                        },
+                        transmissionDate: outerElement.TransactionDetails.TransmissionDate,
+                        transmissionTime: outerElement.TransactionDetails.TransmissionTime,
+                        dateLocal: outerElement.TransactionDetails.DateLocal,
+                        timeLocal: outerElement.TransactionDetails.TimeLocal,
+                        transactionStatus: outerElement.TransactionDetails.TransactionStatus,
+                        transactionAmount: {
+                            amount: outerElement.TransactionDetails.TransactionAmount.Amount,
+                            currency: {
+                                currCode: outerElement.TransactionDetails.TransactionAmount.Currency.CurrCode,
+                                alphaCode: outerElement.TransactionDetails.TransactionAmount.Currency.AlphaCode,
+                            },
+                        },
+                        billingAmount: {
+                            amount: outerElement.TransactionDetails.BillingAmount.Amount,
+                            currency: {
+                                currCode: outerElement.TransactionDetails.BillingAmount.Currency.CurrCode,
+                                alphaCode: outerElement.TransactionDetails.BillingAmount.Currency.AlphaCode,
+                            },
+                        },
+                        actionCode: outerElement.TransactionDetails.ActionCode,
+                        responseCode: outerElement.TransactionDetails.ResponseCode,
+                        systemDate: outerElement.TransactionDetails.SystemDate,
+                        messageClass: outerElement.TransactionDetails.MessageClass,
+                        transctionCode: outerElement.TransactionDetails.TransctionCode,
+                        cardAcceptorId: outerElement.TransactionDetails.CardAcceptorId,
+                        cardAcceptorName: outerElement.TransactionDetails.CardAcceptorName,
+                        cardAcceptorCity: outerElement.TransactionDetails.CardAcceptorCity,
+                        approvalCode: outerElement.TransactionDetails.ApprovalCode,
+                        acquirerId: outerElement.TransactionDetails.AcquirerId,
+                        originalTransmissionDate: outerElement.TransactionDetails.OriginalTransmissionDate,
+                        originalTransmissionTime: outerElement.TransactionDetails.OriginalTransmissionTime,
+                        originalMessageClass: outerElement.TransactionDetails.OriginalMessageClass,
+                        rejectionReason: outerElement.TransactionDetails.RejectionReason,
+                        accountNumber: outerElement.TransactionDetails.AccountNumber,
+                        commissionAmount: {
+                            amount: outerElement.TransactionDetails.commissionAmount,
+                            currency: {
+                                currCode: outerElement.TransactionDetails.commissionAmount,
+                                alphaCode: outerElement.TransactionDetails.commissionAmount,
+                            },
+                        },
+                        pending: outerElement.TransactionDetails.Pending,
+                        rejectionDebugText: outerElement.TransactionDetails.RejectionDebugText,
+                    },
                 })),
 
 
-            },
-          })),
-        },
-      }
-    );
-  }
+            }
 
-  getCardsListInquiryReq(req: GetCardsListInquiryReqType): any {
-    return ({
-      consumerId: req.consumerId,
-    });
-  }
+        );
 
-  getCardsListInquiryRes(res: any): { body: GetCardsListInquiryResType } & APIResponseType {
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
     }
 
-    return (
-      {
-        withError: false,
-        body: {
-          cardDetailsList: body.CardDetailsList.map(x => ({
-            cardDetails: {
-              responseCardIdentifier: {
-                pan: x.CardDetails.ResponseCardIdentifier.Pan,
-                maskedPan: x.CardDetails.ResponseCardIdentifier.MaskedPan,
-                vPan: x.CardDetails.ResponseCardIdentifier.VPan,
-                seqno: x.CardDetails.ResponseCardIdentifier.Seqno,
-              },
-              expiryDate: x.CardDetails.ExpiryDate,
-              effectiveDate: x.CardDetails.EffectiveDate,
-              cardStatus: x.CardDetails.CardStatus,
-              oldPlasticExpiryDate: x.CardDetails.OldPlasticExpiryDate,
-              oldPlasticCardStatus: x.CardDetails.OldPlasticCardStatus,
-              embossingName: x.CardDetails.EmbossingName,
-              title: x.CardDetails.Title,
-              firstName: x.CardDetails.FirstName,
-              lastName: x.CardDetails.LastName,
-              fullName: x.CardDetails.FirstName + " " + x.CardDetails.LastName,
-              additional: x.CardDetails.Additional,
-              batchNumber: x.CardDetails.BatchNumber,
-              serviceCode: x.CardDetails.ServiceCode,
-              kinship: x.CardDetails.Kinship,
-              dateOfBirth: x.CardDetails.DateOfBirth,
-              lastActivity: x.CardDetails.LastActivity,
-              lastStatusChangeDate: x.CardDetails.LastStatusChangeDate,
-              activationDate: x.CardDetails.ActivationDate,
-              dateLastIssued: x.CardDetails.DateLastIssued,
-              PVV: x.CardDetails.PVV,
-              userData: x.CardDetails.UserData,
-              userData1: x.CardDetails.UserData1,
-              userData2: x.CardDetails.UserData2,
-              userData3: x.CardDetails.UserData3,
-              userData4: x.CardDetails.UserData4,
-              userData5: x.CardDetails.UserData5,
-              memo: x.CardDetails.Memo,
-              cardAuthorizationParameters: x.CardDetails.CardAuthorizationParameters.map(elm => (
-                {
-                  position: elm.Position,
-                  value: elm.Value,
-                }))
-              ,
-              l10NTitle: x.CardDetails.L10NTitle,
-              l10NFirstName: x.CardDetails.L10NFirstName,
-              l10NLastName: x.CardDetails.L10NLastName,
-            },
-          })),
+    cardPendingAuthorizationsInquiryReq(req: CardPendingAuthorizationsInquiryReqType): any {
+        return ({
+            cardId: req.cardId,
+            customerCode: req.customerCode,
+            authorizationSearchLevel: req.authorizationSearchLevel,
+            dateStart: req.dateStart,
+            minimumTransactionAmount: req.minimumTransactionAmount,
+            maximumTransactionAmount: req.maximumTransactionAmount,
+            transactionCurrency: req.transactionCurrency,
+            approvalCode: req.approvalCode,
+            pageSize: req.approvalCode,
+            pageNumber: req.approvalCode,
 
-        },
-      }
-    );
-  }
-
-  getCardFeeReq(req: GetCardFeeReqType): any {
-    return ({
-      cardProductCode: req.CardProductCode,
-      feeCode: req.FeeCode,
-      vpan: req.Vpan,
-    });
-  }
-
-
-  getCardFeeRes(res: any): { body: GetCardFeeResType } & APIResponseType {
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
+        });
     }
 
-    return (
-      {
-        withError: false,
-        body: {
+    cardPendingAuthorizationsInquiryRes(res: any): { body: CardPendingAuthorizationsInquiryResType } & APIResponseType {
 
-          responseCardIdentifier: {
-            pan: body.ResponseCardIdentifier.Pan,
-            maskedPan: body.ResponseCardIdentifier.MaskedPan,
-            vPan: body.ResponseCardIdentifier.VPan,
-            seqno: body.ResponseCardIdentifier.Seqno,
-          },
-          applicableFeeList: body.ApplicableFeeList.map(elm => ({
-            feeProfileCode: elm.FeeProfileCode,
-            feeProfileDescription: elm.FeeProfileDescription,
-            feeOperation: {
-              feeCode: elm.FeeOperation.FeeCode,
-              description: elm.FeeOperation.Description,
-              cyclic: elm.FeeOperation.Cyclic,
-            },
-            description: elm.Description,
-            cycleDetails: {
-              code: elm.CycleDetails.Code,
-              description: elm.CycleDetails.Description,
-              cycleBase: elm.CycleDetails.CycleBase,
-              cycleMultiplier: elm.CycleDetails.CycleMultiplier,
-              cycleStart: elm.CycleDetails.CycleStart,
-              cycleDay: elm.CycleDetails.CycleDay,
-              cycleMonth: elm.CycleDetails.CycleMonth,
-            },
-            feeDateField: elm.FeeDateField,
-            feeAmount: elm.FeeAmount,
-            supplementaryFeeAmount: elm.SupplementaryFeeAmount,
-            additionalConditionList: elm.AdditionalConditionList.map(x => ({
-              conditionCode: x.ConditionCode,
-              conditionValue: x.ConditionValue,
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: body.map(element => ({
+                    pagingDetails: {
+                        pageSize: element.PagingDetails.PageSize,
+                        totalNumberOfResults: element.PagingDetails.TotalNumberOfResults,
+                        currentNumberOfResults: element.PagingDetails.CurrentNumberOfResults,
+                        totalNumberOfPages: element.PagingDetails.TotalNumberOfPages,
+                        currentPageNumber: element.PagingDetails.CurrentPageNumber,
+
+                    },
+                    pendingAuthorizationList:
+                        {
+                            pendingAuthorizationId: element.PendingAuthorizationList.pendingAuthorizationId,
+                            institutionCode: element.PendingAuthorizationList.InstitutionCode,
+                            accountNumber: element.PendingAuthorizationList.AccountNumber,
+                            responseCardIdentifier: {
+                                pan: element.PendingAuthorizationList.ResponseCardIdentifier.Pan,
+                                maskedPan: element.PendingAuthorizationList.ResponseCardIdentifier.MaskedPan,
+                                VPan: element.PendingAuthorizationList.ResponseCardIdentifier.VPan,
+                                seqno: element.PendingAuthorizationList.ResponseCardIdentifier.Seqno,
+                            },
+                            approvalCode: element.ApprovalCode,
+                            approvalDate: element.ApprovalDate,
+                            approvalTime: element.ApprovalTime,
+                            approvalExpiryDate: element.ApprovalExpiryDate,
+                            billingAmount: {
+                                amount: element.BillingAmount.Amount,
+                                currency: {
+                                    currCode: element.BillingAmount.Currency.CurrCode,
+                                    alphaCode: element.BillingAmount.Currency.AlphaCode,
+                                },
+                            },
+                            actionCode: element.ActionCode,
+                            responseCode: element.ResponseCode,
+                            user: element.User,
+                            acquirerIID: element.AcquirerIID,
+                            merchantCode: element.MerchantCode,
+                            rrn: element.Rrn,
+                            transactionAmount: {
+                                amount: element.TransactionAmount.amount,
+                                currency: {
+                                    currCode: element.TransactionAmount.Currency.CurrCode,
+                                    alphaCode: element.TransactionAmount.Currency.AlphaCode,
+                                },
+                            },
+                            transactionCode: element.TransactionCode,
+                            mcc: element.Mcc,
+                            responseSource: element.ResponseSource,
+                            authorizationStatus: element.AuthorizationStatus,
+                            authorizationStatusDate: element.AuthorizationStatusDate,
+                            messageClass: element.MessageClass,
+                            transactionLogId: element.TransactionLogId,
+                            blockedAmount: {
+                                amount: element.BlockedAmount.Amount,
+                                currency: {
+                                    currCode: element.BlockedAmount.Currency.CurrCode,
+                                    alphaCode: element.BlockedAmount.Currency.AlphaCode,
+                                },
+                            },
+                            subTransactionCode: element.SubTransactionCode,
+                            transactionReferenceNumber: element.TransactionReferenceNumber,
+                            originalBlockedAmount: {
+                                amount: element.OriginalBlockedAmount.Amount,
+                                currency: {
+                                    currCode: element.OriginalBlockedAmount.Currency.CurrCode,
+                                    alphaCode: element.OriginalBlockedAmount.Currency.AlphaCode,
+                                },
+                            },
+                            cardAcceptorLocation: element.CardAcceptorLocation,
+                            cardAcceptorId: element.CardAcceptorId,
+                            cardAcceptorName: element.CardAcceptorName,
+                            cardAcceptorCity: element.cardAcceptorCity,
+                        },
+                })),
+            }
+        );
+
+    }
+
+    cardRiskPreferencesInquiryReq(req: CardRiskPreferencesInquiryReqType): any {
+        return ({
+            cardId: req.cardId,
+        });
+    }
+
+    cardRiskPreferencesInquiryRes(res: any): { body: CardRiskPreferencesInquiryResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            RiskPreferences: body.RiskPreferences.map(element => ({
+                RestrictionPeriod: {
+                    DateTimeFrom: element.RestrictionPeriod.DateTimeFrom,
+                    DateTimeTo: element.RestrictionPeriod.DateTimeTo,
+                },
+                CountryRestrictions: {
+                    AllAllowed: element.CountryRestrictions.AllAllowed,
+                    NoneAllowed: element.CountryRestrictions.NoneAllowed,
+                    AllowedList: [
+                        element.CountryRestrictions.AllowedList.map(innerElement => (innerElement
+
+                        )),
+                    ],
+                },
+                MccRestrictions: {
+                    AllAllowed: element.MccRestrictions.AllAllowed,
+                    NoneAllowed: element.MccRestrictions.AllAllowed,
+                    AllowedList: element.MccRestrictions.AllowedList.map(innerElement => (innerElement)),
+
+                },
+                TransactionTypeRestrictions: {
+                    AllAllowed: element.TransactionTypeRestrictions.AllAllowed,
+                    NoneAllowed: element.TransactionTypeRestrictions.NoneAllowed,
+                    AllowedList: element.TransactionTypeRestrictions.AllowedList.map(innerElement => (innerElement)),
+                },
             })),
-            feeOverrideList: elm.FeeOverrideList.map(y => ({
-              description: y.Description,
-              enabled: y.Enabled,
-              priority: y.Priority,
-              overrideAmount: y.OverrideAmount,
-              overrideSupplementaryAmount: y.OverrideSupplementaryAmount,
-              startDate: y.StartDate,
-              endDate: y.EndDate,
-              applyToAll: y.ApplyToAll,
-              feeOverrideScopeList: y.FeeOverrideScopeList.map(l => (
+        });
+    }
+
+    cardPinManageReq(req: CardPinManageReqType): any {
+        return ({
+            Vpan: req.Vpan,
+            expiryDate: req.expiryDate,
+            oldPin: req.oldPin,
+            newPin: req.newPin,
+            customerCode: req.customerCode,
+        });
+    }
+
+    cardPinManageRes(res: any): { body: CardPinManageResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            body: {},
+        });
+
+    }
+
+    cardFailoverManageReq(req: CardFailoverManageReqType): any {
+        return ({
+            Vpan: req.Vpan,
+            customerCode: req.customerCode,
+            accountPriorityEntryList: req.accountPriorityEntryList.map(element => (
                 {
-                  overrideScopeType: l.OverrideScopeType,
-                  overrideValue: l.OverrideValue,
+                    accountIdentifier: {
+                        accountNumber: element.accountIdentifier.accountNumber,
+                        institutionCode: element.accountIdentifier.institutionCode,
+                    },
+                    priority: element.priority,
                 })),
 
-            })),
+        });
 
-          })),
-
-
-        },
-      }
-    );
-  }
-
-  getCardsEmbossingInfosReq(req: GetCardEmbossingInfoReqType): any {
-    return ({
-      customerCode: res.CustomerCode,
-      vpan: res.Vpan,
-      sequenceNumber: res.SequenceNumber,
-      expiryDate: res.ExpiryDate,
-    });
-  }
-
-  getCardsEmbossingInfosRes(res: any): { body: GetCardEmbossingInfoResType } & APIResponseType {
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
     }
 
-    return (
-      {
-        withError: false,
-        body: {
-          track1: body.Track1,
-          track2: body.Track2,
-          track3: body.Track3,
-          emvTrack1: body.EmvTrack1,
-          emvTrack2: body.EmvTrack2,
-          clearPan: body.ClearPan,
-          pinBlock: body.PinBlock,
-          cvv: body.Cvv,
-          cvv2: body.Cvv2,
-          iCvv: body.iCvv,
-          pvv: body.Pvv,
+    cardFailoverManageRes(res: any): { body: CardFailoverManageResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
 
-        },
-      }
-    );
-  }
+        const validate = this.validate(header);
 
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            body: {},
+        });
 
-  cardManageRes(res: any): { body: CardManageResType } & APIResponseType {
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
     }
 
-    return (
-      {
-        withError: false,
-        body: {
-          customerDetails: {
-            customerCode: body.CustomerDetails.CustomerCode,
-            idNumber: body.CustomerDetails.IdNumber,
-            typeId: body.CustomerDetails.TypeId,
-            preferredLanguage: body.CustomerDetails.P,
-            externalCustomerCode: body.CustomerDetails.ExternalCustomerCode,
-            title: body.CustomerDetails.Title,
-            firstName: body.CustomerDetails.FirstName,
-            lastName: body.CustomerDetails.LastName,
-            dateOfBirth: body.CustomerDetails.DateOfBirth,//date
-            userData1: body.CustomerDetails.UserData1,
-            userData2: body.CustomerDetails.UserData2,
-            userData3: body.CustomerDetails.UserData3,
-            userData4: body.CustomerDetails.UserData4,
-            customerSegment: body.CustomerDetails.CustomerSegment,
-          },
-          accountDetailsList: body.AccountDetailsList.map(elm => ({
-
-            institutionCode: elm.InstitutionCode,
-            accountNumber: elm.AccountNumber,
-            currency: {
-              currCode: elm.Currency.CurrCode,
-              alphaCode: elm.Currency.AlphaCode,
-            },
-            accountTypeCode: elm.AccountTypeCode,
-            classId: elm.ClassId,
-            accountStatus: elm.AccountStatus,
-            vipFlag: elm.VipFlag,
-            blockedAmount: elm.BlockedAmount,
-            unclearCredit: elm.UnclearCredit,
-            availableBalance: elm.AvailableBalance,
-            availableBalanceToSpend: elm.AvailableBalanceToSpend,
-            creditLimit: elm.CreditLimit,
-            remainingCashLimit: elm.RemainingCashLimit,
-            userData1: elm.UserData1,
-            userData2: elm.UserData2,
-            userData3: elm.UserData3,
-            userData4: elm.UserData4,
-            userData5: elm.UserData5,
-
-          })),
-          cardDetailsList: body.CardDetailsList.map(x => ({
-
-            cardDetails: x.CardDetails.map(elm => ({
-              responseCardIdentifier: {
-                maskedPan: elm.ResponseCardIdentifier.MaskedPan,
-                vPan: elm.ResponseCardIdentifier.VPan,
-                seqno: elm.ResponseCardIdentifier.Seqno,
-              },
-              expiryDate: elm.ExpiryDate,//date
-              effectiveDate: elm.EffectiveDate,//date
-              cardStatus: elm.CardStatus,
-              oldPlasticExpiryDate: elm.OldPlasticExpiryDate,//date
-              oldPlasticCardStatus: elm.OldPlasticCardStatus,
-              embossingName: elm.EmbossingName,
-              title: elm.Title,
-              firstName: elm.FirstName,
-              lastName: elm.LastName,
-              additional: elm.Additional,
-              batchNumber: elm.BatchNumber,
-              serviceCode: elm.ServiceCode,
-              kinship: elm.Kinship,
-              dateOfBirth: elm.DateOfBirth,//date
-              lastActivity: elm.LastActivity,//date
-              lastStatusChangeDate: elm.LastStatusChangeDate,//date
-              activationDate: elm.ActivationDate,//date
-              dateLastIssued: elm.DateLastIssued,//date
-              PVV: elm.PVV,
-              userData: elm.UserData,
-              userData1: elm.UserData1,
-              userData2: elm.UserData2,
-              userData3: elm.UserData3,
-              userData4: elm.UserData4,
-              userData5: elm.UserData5,
-              memo: elm.Memo,
-              cardAuthorizationParameters: elm.CardAuthorizationParameters.map(x => (
-                {
-                  position: x.Position,
-                  value: x.Value,
-                }))
-              ,
-              l10NTitle: elm.L10NTitle,
-              l10NFirstName: elm.L10NFirstName,
-              l10NLastName: elm.L10NLastName,
-            })),
-            cardProduct: {
-              institutionCode: elm.CardProduct.InstitutionCode,
-              productCode: elm.CardProduct.ProductCode,
-              description: elm.CardProduct.Description,
-              bin: elm.CardProduct.Bin,
-              deniedServices: elm.CardProduct.DeniedServices.map(el => ({ el })),
-              localeDescriptionsList: elm.CardProduct.LocaleDescriptionsList.map(y => ({
-                locale: y.Locale,
-                shortDescription: y.ShortDescription,
-                description: y.Description,
-              })),
+    cardIssuanceReq(req: CardIssuanceReqType): any {
+        return ({
+            userId: req.userId,
+            walletNumber: req.walletNumber,
+            cardProduct: req.cardProduct,
+            cardType: req.cardType,
+            embossingName: req.embossingName,
+            applicationAddress: {
+                addressLine1: req.applicationAddress.addressLine1,
+                addressLine2: req.applicationAddress.addressLine2,
+                addressLine3: req.applicationAddress.addressLine3,
+                addressLine4: req.applicationAddress.addressLine4,
+                addressLine5: req.applicationAddress.addressLine5,
+                directions: req.applicationAddress.directions,
+                city: req.applicationAddress.city,
+                postalCode: req.applicationAddress.postalCode,
+                province: req.applicationAddress.province,
+                territory: req.applicationAddress.territory,
+                state: req.applicationAddress.state,
+                region: req.applicationAddress.region,
+                county: req.applicationAddress.county,
+                country: req.applicationAddress.country,
+                PoBox: req.applicationAddress.PoBox,
+                addressRole: req.applicationAddress.addressRole,
 
             },
-          })),
-
-
-        },
-      }
-    );
-
-
-  }
-
-  cardManageReq(res: any): { body: CardManageReqType } & APIResponseType {
-
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
+        });
     }
 
-    return (
-      {
-        withError: false,
-        body: {
-          action: body.Action,
-          institutionCode: body.InstitutionCode,
-          vPan: body.VPan,
-          customerCode: body.CustomerCode,
-        },
-      }
-    );
+    cardIssuanceRes(res: any): { body: CardIssuanceResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
 
-  }
+        const validate = this.validate(header);
 
-  cardCancelReq(req: CardCancelReqType): any {
-    return ({
-      userId: req.userId,
-      customerId: req.customerId,
-      VPAN: req.VPAN,
-    });
-
-  }
-
-  cardCancelRes(res: any): { body: CardCancelResType } & APIResponseType {
-
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
-    }
-
-    return (
-      {
-        withError: false,
-        body: {},
-      }
-    );
-
-  }
-
-  cardClaimManageReq(req: CardClaimManageReqType): any {
-    return ({
-      operationMode: req.operationMode,
-      cardIdentifier: {
-        pan: req.cardIdentifier.pan,
-        Vpan: req.cardIdentifier.Vpan,
-        sequenceNumber: req.cardIdentifier.sequenceNumber,
-        expiryDate: req.cardIdentifier.expiryDate,
-      },
-      accountIdentifier: {
-        accountNumber: req.accountIdentifier.accountNumber,
-        institutionCode: req.accountIdentifier.institutionCode,
-        currency: {
-          currCode: req.accountIdentifier.currency.currCode,
-          alphaCode: req.accountIdentifier.currency.alphaCode,
-        },
-        uniqueId: req.accountIdentifier.uniqueId,
-      },
-      TlogId: req.TlogId,
-      claimId: req.claimId,
-      newClaimStatus: req.newClaimStatus,
-      claimAmount: {
-        amount: req.claimAmount.amount,
-        currency: {
-          currCode: req.claimAmount.currency.currCode,
-          alphaCode: req.claimAmount.currency.alphaCode,
-        },
-      },
-      claimReason: req.claimReason,
-      userMemo: {
-        userName: req.userMemo.userName,
-        memo: req.userMemo.memo,
-        externalReference: req.userMemo.externalReference,
-      },
-    });
-
-  }
-
-  cardClaimManageRes(res: any): { body: CardClaimManageResType } & APIResponseType {
-
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
-    }
-
-    return (
-      {
-        withError: false,
-        body: {
-          claimId: body.claimId,
-        },
-      }
-    );
-
-  }
-
-  cardClaimsInquiryReq(req: CardClaimsInquiryReqType): any {
-    return ({
-      cardId: req.cardId,
-      customerCode: req.customerCode,
-      claimId: req.claimId,
-      TlogId: req.TlogId,
-      claimReason: req.claimReason,
-      claimStatus: req.claimStatus,
-
-
-    });
-  }
-
-  cardClaimsInquiryRes(res: any): { body: CardClaimsInquiryResType } & APIResponseType {
-
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
-    }
-
-    return (
-      {
-        withError: false,
-        body: body.map(outerElement => ({
-
-          claimId: outerElement.ClaimId,
-          TlogId: outerElement.TlogId,
-          ClaimStatus: outerElement.ClaimStatus,
-          ResponseCardIdentifier: {
-            MaskedPan: outerElement.ResponseCardIdentifier.MaskedPan,
-            VPan: outerElement.ResponseCardIdentifier.VPan,
-            Seqno: outerElement.ResponseCardIdentifier.Seqno,
-          },
-          TransactionDetails: {
-            TlogId: outerElement.TransactionDetails.TlogId,
-            stan: outerElement.TransactionDetails.Stan,
-            retreivalReferenceNumber: outerElement.TransactionDetails.RetreivalReferenceNumber,
-            responseCardIdentifier: {
-              MaskedPan: outerElement.TransactionDetails,
-              VPan: outerElement.TransactionDetails.responseCardIdentifier.VPan,
-              seqno: outerElement.TransactionDetails.responseCardIdentifier.seqno,
-            },
-            cardAcceptorLocation: outerElement.TransactionDetails.CardAcceptorLocation,
-            mcc: outerElement.TransactionDetails.Mcc,
-            acquirerCountry: outerElement.TransactionDetails.AcquirerCountry,
-            acquirerCountryDetails: {
-              isoCode: outerElement.TransactionDetails.AcquirerCountryDetails.IsoCode,
-              alpha3: outerElement.TransactionDetails.AcquirerCountryDetails.Alpha3,
-              alpha2: outerElement.TransactionDetails.AcquirerCountryDetails.Alpha2,
-              defaultCurrency: {
-                currCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.CurrCode,
-                alphaCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
-              },
-              description: outerElement.TransactionDetails.AcquirerCountryDetails.Description.map(element => ({
-
-                language: element.Language,
-                description: element.Description,
-
-
-              })),
-
-            },
-            transmissionDate: outerElement.TransactionDetails.TransmissionDate,
-            transmissionTime: outerElement.TransactionDetails.TransmissionTime,
-            dateLocal: outerElement.TransactionDetails.DateLocal,
-            timeLocal: outerElement.TransactionDetails.TimeLocal,
-            transactionStatus: outerElement.TransactionDetails.TransactionStatus,
-            transactionAmount: {
-              amount: outerElement.TransactionDetails.TransactionAmount.Amount,
-              currency: {
-                currCode: outerElement.TransactionDetails.TransactionAmount.Currency.CurrCode,
-                alphaCode: outerElement.TransactionDetails.TransactionAmount.Currency.AlphaCode,
-              },
-            },
-            billingAmount: {
-              amount: outerElement.TransactionDetails.BillingAmount.Amount,
-              currency: {
-                currCode: outerElement.TransactionDetails.BillingAmount.Currency.CurrCode,
-                alphaCode: outerElement.TransactionDetails.BillingAmount.Currency.AlphaCode,
-              },
-            },
-            actionCode: outerElement.TransactionDetails.ActionCode,
-            responseCode: outerElement.TransactionDetails.ResponseCode,
-            systemDate: outerElement.TransactionDetails.SystemDate,
-            messageClass: outerElement.TransactionDetails.MessageClass,
-            transctionCode: outerElement.TransactionDetails.TransctionCode,
-            cardAcceptorId: outerElement.TransactionDetails.CardAcceptorId,
-            cardAcceptorName: outerElement.TransactionDetails.CardAcceptorName,
-            cardAcceptorCity: outerElement.TransactionDetails.CardAcceptorCity,
-            approvalCode: outerElement.TransactionDetails.ApprovalCode,
-            acquirerId: outerElement.TransactionDetails.AcquirerId,
-            originalTransmissionDate: outerElement.TransactionDetails.OriginalTransmissionDate,
-            originalTransmissionTime: outerElement.TransactionDetails.OriginalTransmissionTime,
-            originalMessageClass: outerElement.TransactionDetails.OriginalMessageClass,
-            rejectionReason: outerElement.TransactionDetails.RejectionReason,
-            accountNumber: outerElement.TransactionDetails.AccountNumber,
-            commissionAmount: {
-              amount: outerElement.TransactionDetails.commissionAmount,
-              currency: {
-                currCode: outerElement.TransactionDetails.commissionAmount,
-                alphaCode: outerElement.TransactionDetails.commissionAmount,
-              },
-            },
-            pending: outerElement.TransactionDetails.Pending,
-            rejectionDebugText: outerElement.TransactionDetails.RejectionDebugText,
-          },
-        })),
-
-
-      }
-
-    );
-
-  }
-
-  cardPendingAuthorizationsInquiryReq(req: CardPendingAuthorizationsInquiryReqType): any {
-    return ({
-      cardId: req.cardId,
-      customerCode: req.customerCode,
-      authorizationSearchLevel: req.authorizationSearchLevel,
-      dateStart: req.dateStart,
-      minimumTransactionAmount: req.minimumTransactionAmount,
-      maximumTransactionAmount: req.maximumTransactionAmount,
-      transactionCurrency: req.transactionCurrency,
-      approvalCode: req.approvalCode,
-      pageSize: req.approvalCode,
-      pageNumber: req.approvalCode,
-
-    });
-  }
-
-  cardPendingAuthorizationsInquiryRes(res: any): { body: CardPendingAuthorizationsInquiryResType } & APIResponseType {
-
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
-    }
-
-    return (
-      {
-        withError: false,
-        body: body.map(element => ({
-          pagingDetails: {
-            pageSize: element.PagingDetails.PageSize,
-            totalNumberOfResults: element.PagingDetails.TotalNumberOfResults,
-            currentNumberOfResults: element.PagingDetails.CurrentNumberOfResults,
-            totalNumberOfPages: element.PagingDetails.TotalNumberOfPages,
-            currentPageNumber: element.PagingDetails.CurrentPageNumber,
-
-          },
-          pendingAuthorizationList:
-            {
-              pendingAuthorizationId: element.PendingAuthorizationList.pendingAuthorizationId,
-              institutionCode: element.PendingAuthorizationList.InstitutionCode,
-              accountNumber: element.PendingAuthorizationList.AccountNumber,
-              responseCardIdentifier: {
-                pan: element.PendingAuthorizationList.ResponseCardIdentifier.Pan,
-                maskedPan: element.PendingAuthorizationList.ResponseCardIdentifier.MaskedPan,
-                VPan: element.PendingAuthorizationList.ResponseCardIdentifier.VPan,
-                seqno: element.PendingAuthorizationList.ResponseCardIdentifier.Seqno,
-              },
-              approvalCode: element.ApprovalCode,
-              approvalDate: element.ApprovalDate,
-              approvalTime: element.ApprovalTime,
-              approvalExpiryDate: element.ApprovalExpiryDate,
-              billingAmount: {
-                amount: element.BillingAmount.Amount,
-                currency: {
-                  currCode: element.BillingAmount.Currency.CurrCode,
-                  alphaCode: element.BillingAmount.Currency.AlphaCode,
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            body: {
+                CardDetails: {
+                    ResponseCardIdentifier: {
+                        Pan: body.CardDetails.ResponseCardIdentifier.Pan,
+                        MaskedPan: body.CardDetails.ResponseCardIdentifier.MaskedPan,
+                        VPan: body.CardDetails.ResponseCardIdentifier.VPan,
+                        Seqno: body.CardDetails.ResponseCardIdentifier.Seqno,
+                    },
+                    ExpiryDate: body.CardDetails.ExpiryDate,
+                    EffectiveDate: body.CardDetails.EffectiveDate,
+                    CardStatus: body.CardDetails.CardStatus,
+                    OldPlasticExpiryDate: body.CardDetails.OldPlasticExpiryDate,
+                    OldPlasticCardStatus: body.CardDetails.OldPlasticCardStatus,
+                    EmbossingName: body.CardDetails.EmbossingName,
+                    Title: body.CardDetails.Title,
+                    FirstName: body.CardDetails.FirstName,
+                    LastName: body.CardDetails.LastName,
+                    Additional: body.CardDetails.Additional,
+                    BatchNumber: body.CardDetails.BatchNumber,
+                    ServiceCode: body.CardDetails.ServiceCode,
+                    Kinship: body.CardDetails.Kinship,
+                    DateOfBirth: body.CardDetails.DateOfBirth,
+                    LastActivity: body.CardDetails.LastActivity,
+                    LastStatusChangeDate: body.CardDetails.LastStatusChangeDate,
+                    ActivationDate: body.CardDetails.ActivationDate,
+                    DateLastIssued: body.CardDetails.DateLastIssued,
+                    PVV: body.CardDetails.PVV,
+                    UserData: body.CardDetails.UserData,
+                    UserData1: body.CardDetails.UserData1,
+                    UserData2: body.CardDetails.UserData2,
+                    UserData3: body.CardDetails.UserData3,
+                    UserData4: body.CardDetails.UserData4,
+                    UserData5: body.CardDetails.UserData5,
+                    Memo: body.CardDetails.Memo,
+                    CardAuthorizationParameters: body.CardDetails.CardAuthorizationParameters.map(element => ({
+                        Position: element.Position,
+                        Value: element.Value,
+                    })),
+                    L1numberNTitle: body.CardDetails.L1numberNTitle,
+                    L1numberNFirstName: body.CardDetails.L1numberNFirstName,
+                    L1numberNLastName: body.CardDetails.L1numberNLastName,
                 },
-              },
-              actionCode: element.ActionCode,
-              responseCode: element.ResponseCode,
-              user: element.User,
-              acquirerIID: element.AcquirerIID,
-              merchantCode: element.MerchantCode,
-              rrn: element.Rrn,
-              transactionAmount: {
-                amount: element.TransactionAmount.amount,
-                currency: {
-                  currCode: element.TransactionAmount.Currency.CurrCode,
-                  alphaCode: element.TransactionAmount.Currency.AlphaCode,
-                },
-              },
-              transactionCode: element.TransactionCode,
-              mcc: element.Mcc,
-              responseSource: element.ResponseSource,
-              authorizationStatus: element.AuthorizationStatus,
-              authorizationStatusDate: element.AuthorizationStatusDate,
-              messageClass: element.MessageClass,
-              transactionLogId: element.TransactionLogId,
-              blockedAmount: {
-                amount: element.BlockedAmount.Amount,
-                currency: {
-                  currCode: element.BlockedAmount.Currency.CurrCode,
-                  alphaCode: element.BlockedAmount.Currency.AlphaCode,
-                },
-              },
-              subTransactionCode: element.SubTransactionCode,
-              transactionReferenceNumber: element.TransactionReferenceNumber,
-              originalBlockedAmount: {
-                amount: element.OriginalBlockedAmount.Amount,
-                currency: {
-                  currCode: element.OriginalBlockedAmount.Currency.CurrCode,
-                  alphaCode: element.OriginalBlockedAmount.Currency.AlphaCode,
-                },
-              },
-              cardAcceptorLocation: element.CardAcceptorLocation,
-              cardAcceptorId: element.CardAcceptorId,
-              cardAcceptorName: element.CardAcceptorName,
-              cardAcceptorCity: element.cardAcceptorCity,
+
             },
-        })),
-      }
-    );
-
-  }
-
-  cardRiskPreferencesInquiryReq(req: CardRiskPreferencesInquiryReqType): any {
-    return ({
-      cardId: req.cardId,
-    });
-  }
-
-  cardRiskPreferencesInquiryRes(res: any): { body: CardRiskPreferencesInquiryResType } & APIResponseType {
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
+        });
     }
-    return ({
-      RiskPreferences: body.RiskPreferences.map(element => ({
-        RestrictionPeriod: {
-          DateTimeFrom: element.RestrictionPeriod.DateTimeFrom,
-          DateTimeTo: element.RestrictionPeriod.DateTimeTo,
-        },
-        CountryRestrictions: {
-          AllAllowed: element.CountryRestrictions.AllAllowed,
-          NoneAllowed: element.CountryRestrictions.NoneAllowed,
-          AllowedList: [
-            element.CountryRestrictions.AllowedList.map(innerElement => (innerElement
 
-            )),
-          ],
-        },
-        MccRestrictions: {
-          AllAllowed: element.MccRestrictions.AllAllowed,
-          NoneAllowed: element.MccRestrictions.AllAllowed,
-          AllowedList: element.MccRestrictions.AllowedList.map(innerElement => (innerElement)),
-
-        },
-        TransactionTypeRestrictions: {
-          AllAllowed: element.TransactionTypeRestrictions.AllAllowed,
-          NoneAllowed: element.TransactionTypeRestrictions.NoneAllowed,
-          AllowedList: element.TransactionTypeRestrictions.AllowedList.map(innerElement => (innerElement)),
-        },
-      })),
-    });
-  }
-
-  cardPinManageReq(req: CardPinManageReqType): any {
-    return ({
-      Vpan: req.Vpan,
-      expiryDate: req.expiryDate,
-      oldPin: req.oldPin,
-      newPin: req.newPin,
-      customerCode: req.customerCode,
-    });
-  }
-
-  cardPinManageRes(res: any): { body: CardPinManageResType } & APIResponseType {
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
+    async creditCardTransactionsInquiryReq(req: CreditCardTransactionsInquiryReqType): any {
+        return ({});
     }
-    return ({
-      body: {},
-    });
 
-  }
+    async creditCardTransactionsInquiryRes(res: any): { body: CreditCardTransactionsInquiryReqType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
 
-  cardFailoverManageReq(req: CardFailoverManageReqType): any {
-    return ({
-      Vpan: req.Vpan,
-      customerCode: req.customerCode,
-      accountPriorityEntryList: req.accountPriorityEntryList.map(element => (
-        {
-          accountIdentifier: {
-            accountNumber: element.accountIdentifier.accountNumber,
-            institutionCode: element.accountIdentifier.institutionCode,
-          },
-          priority: element.priority,
-        })),
+        const validate = this.validate(header);
 
-    });
-
-  }
-
-  cardFailoverManageRes(res: any): { body: CardFailoverManageResType } & APIResponseType {
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
-    }
-    return ({
-      body: {},
-    });
-
-  }
-
-  cardIssuanceReq(req: CardIssuanceReqType): any {
-    return ({
-      userId: req.userId,
-      walletNumber: req.walletNumber,
-      cardProduct: req.cardProduct,
-      cardType: req.cardType,
-      embossingName: req.embossingName,
-      applicationAddress: {
-        addressLine1: req.applicationAddress.addressLine1,
-        addressLine2: req.applicationAddress.addressLine2,
-        addressLine3: req.applicationAddress.addressLine3,
-        addressLine4: req.applicationAddress.addressLine4,
-        addressLine5: req.applicationAddress.addressLine5,
-        directions: req.applicationAddress.directions,
-        city: req.applicationAddress.city,
-        postalCode: req.applicationAddress.postalCode,
-        province: req.applicationAddress.province,
-        territory: req.applicationAddress.territory,
-        state: req.applicationAddress.state,
-        region: req.applicationAddress.region,
-        county: req.applicationAddress.county,
-        country: req.applicationAddress.country,
-        PoBox: req.applicationAddress.PoBox,
-        addressRole: req.applicationAddress.addressRole,
-
-      },
-    });
-  }
-
-  cardIssuanceRes(res: any): { body: CardIssuanceResType } & APIResponseType {
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
-    }
-    return ({
-      body: {
-        CardDetails: {
-          ResponseCardIdentifier: {
-            Pan: body.CardDetails.ResponseCardIdentifier.Pan,
-            MaskedPan: body.CardDetails.ResponseCardIdentifier.MaskedPan,
-            VPan: body.CardDetails.ResponseCardIdentifier.VPan,
-            Seqno: body.CardDetails.ResponseCardIdentifier.Seqno,
-          },
-          ExpiryDate: body.CardDetails.ExpiryDate,
-          EffectiveDate: body.CardDetails.EffectiveDate,
-          CardStatus: body.CardDetails.CardStatus,
-          OldPlasticExpiryDate: body.CardDetails.OldPlasticExpiryDate,
-          OldPlasticCardStatus: body.CardDetails.OldPlasticCardStatus,
-          EmbossingName: body.CardDetails.EmbossingName,
-          Title: body.CardDetails.Title,
-          FirstName: body.CardDetails.FirstName,
-          LastName: body.CardDetails.LastName,
-          Additional: body.CardDetails.Additional,
-          BatchNumber: body.CardDetails.BatchNumber,
-          ServiceCode: body.CardDetails.ServiceCode,
-          Kinship: body.CardDetails.Kinship,
-          DateOfBirth: body.CardDetails.DateOfBirth,
-          LastActivity: body.CardDetails.LastActivity,
-          LastStatusChangeDate: body.CardDetails.LastStatusChangeDate,
-          ActivationDate: body.CardDetails.ActivationDate,
-          DateLastIssued: body.CardDetails.DateLastIssued,
-          PVV: body.CardDetails.PVV,
-          UserData: body.CardDetails.UserData,
-          UserData1: body.CardDetails.UserData1,
-          UserData2: body.CardDetails.UserData2,
-          UserData3: body.CardDetails.UserData3,
-          UserData4: body.CardDetails.UserData4,
-          UserData5: body.CardDetails.UserData5,
-          Memo: body.CardDetails.Memo,
-          CardAuthorizationParameters: body.CardDetails.CardAuthorizationParameters.map(element => ({
-            Position: element.Position,
-            Value: element.Value,
-          })),
-          L1numberNTitle: body.CardDetails.L1numberNTitle,
-          L1numberNFirstName: body.CardDetails.L1numberNFirstName,
-          L1numberNLastName: body.CardDetails.L1numberNLastName,
-        },
-
-      },
-    });
-  }
-
-  async creditCardTransactionsInquiryReq(req: CreditCardTransactionsInquiryReqType): any {
-    return ({});
-  }
-
-  async creditCardTransactionsInquiryRes(res: any): { body: CreditCardTransactionsInquiryReqType } & APIResponseType {
-    const body = res.body;
-    const header = res.header;
-
-    const validate = this.validate(header);
-
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
-    }
-    return ({
-      body: {
-        PageDetails: {
-          PageSize: body.PageDetails.PageSize,
-          TotalNumberOfResults: body.PageDetails.TotalNumberOfResults,
-          CurrentNumberOfResults: body.PageDetails.CurrentNumberOfResults,
-          TotalNumberOfPages: body.PageDetails.TotalNumberOfPages,
-          CurrentPageNumber: body.PageDetails.CurrentPageNumber,
-        },
-        CreditCardTransactionList: body.CreditCardTransactionList.map(element => (
-          {
-            CreditTransactionDetails: {
-              ItemId: element.CreditTransactionDetails.ItemId,
-              TlogId: element.CreditTransactionDetails.TlogId,
-              AccountNumber: element.CreditTransactionDetails.AccountNumber,
-              ResponseCardIdentifier: {
-                MaskedPan: element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
-                VPan: element.CreditTransactionDetails.ResponseCardIdentifier.VPan,
-                Seqno: element.CreditTransactionDetails.ResponseCardIdentifier.Seqno,
-              },
-              BillingAmount: {
-                Amount: element.CreditTransactionDetails.BillingAmount.Amount,
-                Currency: {
-                  CurrCode: element.CreditTransactionDetails.BillingAmount.Currency.CurrCode,
-                  AlphaCode: element.CreditTransactionDetails.BillingAmount.Currency.AlphaCode,
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            body: {
+                PageDetails: {
+                    PageSize: body.PageDetails.PageSize,
+                    TotalNumberOfResults: body.PageDetails.TotalNumberOfResults,
+                    CurrentNumberOfResults: body.PageDetails.CurrentNumberOfResults,
+                    TotalNumberOfPages: body.PageDetails.TotalNumberOfPages,
+                    CurrentPageNumber: body.PageDetails.CurrentPageNumber,
                 },
-              },
-              TransactionAmount: {
-                Amount: element.CreditTransactionDetails.BillingAmount.TransactionAmount,
-                Currency: {
-                  CurrCode: element.CreditTransactionDetails.BillingAmount.TransactionAmount.Currency,
-                  AlphaCode: element.CreditTransactionDetails.BillingAmount.TransactionAmount.AlphaCode,
-                },
-              },
-              LocalDate: element.CreditTransactionDetails.LocalDate,
-              TransmissionDate: element.CreditTransactionDetails.TransmissionDate,
-              TransmissionTime: element.CreditTransactionDetails.TransmissionTime,
-              SystemDate: element.CreditTransactionDetails.SystemDate,
-              StatementDate: element.CreditTransactionDetails.StatementDate,
-              TransactionDate: element.CreditTransactionDetails.TransactionDate,
-              Description: element.CreditTransactionDetails.Description,
-              TransctionCode: element.CreditTransactionDetails.TransctionCode,
-              TransactionStatus: element.CreditTransactionDetails.TransactionStatus,
-              MessageClass: element.CreditTransactionDetails.MessageClass,
-              FunctionCode: element.CreditTransactionDetails.FunctionCode,
-              Mcc: element.CreditTransactionDetails.Mcc,
-              CardAcceptorId: element.CreditTransactionDetails.CardAcceptorId,
-              AcquirerId: element.CreditTransactionDetails.AcquirerId,
-              AcquirerCountry: element.CreditTransactionDetails.AcquirerCountry,
-              AcquirerCountryDetails: {
-                IsoCode: element.CreditTransactionDetails.AcquirerCountryDetails.IsoCode,
-                Alpha3: element.CreditTransactionDetails.AcquirerCountryDetails.Alpha3,
-                Alpha2: element.CreditTransactionDetails.AcquirerCountryDetails.Alpha2,
-                DefaultCurrency: {
-                  CurrCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.CurrCode,
-                  AlphaCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
-                },
-                Description: element.CreditTransactionDetails.AcquirerCountryDetails.Description.map(innerElement => (
-                  {
-                    Language: innerElement.Language,
-                    Description: innerElement.Language,
-                  }
+                CreditCardTransactionList: body.CreditCardTransactionList.map(element => (
+                    {
+                        CreditTransactionDetails: {
+                            ItemId: element.CreditTransactionDetails.ItemId,
+                            TlogId: element.CreditTransactionDetails.TlogId,
+                            AccountNumber: element.CreditTransactionDetails.AccountNumber,
+                            ResponseCardIdentifier: {
+                                MaskedPan: element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
+                                VPan: element.CreditTransactionDetails.ResponseCardIdentifier.VPan,
+                                Seqno: element.CreditTransactionDetails.ResponseCardIdentifier.Seqno,
+                            },
+                            BillingAmount: {
+                                Amount: element.CreditTransactionDetails.BillingAmount.Amount,
+                                Currency: {
+                                    CurrCode: element.CreditTransactionDetails.BillingAmount.Currency.CurrCode,
+                                    AlphaCode: element.CreditTransactionDetails.BillingAmount.Currency.AlphaCode,
+                                },
+                            },
+                            TransactionAmount: {
+                                Amount: element.CreditTransactionDetails.BillingAmount.TransactionAmount,
+                                Currency: {
+                                    CurrCode: element.CreditTransactionDetails.BillingAmount.TransactionAmount.Currency,
+                                    AlphaCode: element.CreditTransactionDetails.BillingAmount.TransactionAmount.AlphaCode,
+                                },
+                            },
+                            LocalDate: element.CreditTransactionDetails.LocalDate,
+                            TransmissionDate: element.CreditTransactionDetails.TransmissionDate,
+                            TransmissionTime: element.CreditTransactionDetails.TransmissionTime,
+                            SystemDate: element.CreditTransactionDetails.SystemDate,
+                            StatementDate: element.CreditTransactionDetails.StatementDate,
+                            TransactionDate: element.CreditTransactionDetails.TransactionDate,
+                            Description: element.CreditTransactionDetails.Description,
+                            TransctionCode: element.CreditTransactionDetails.TransctionCode,
+                            TransactionStatus: element.CreditTransactionDetails.TransactionStatus,
+                            MessageClass: element.CreditTransactionDetails.MessageClass,
+                            FunctionCode: element.CreditTransactionDetails.FunctionCode,
+                            Mcc: element.CreditTransactionDetails.Mcc,
+                            CardAcceptorId: element.CreditTransactionDetails.CardAcceptorId,
+                            AcquirerId: element.CreditTransactionDetails.AcquirerId,
+                            AcquirerCountry: element.CreditTransactionDetails.AcquirerCountry,
+                            AcquirerCountryDetails: {
+                                IsoCode: element.CreditTransactionDetails.AcquirerCountryDetails.IsoCode,
+                                Alpha3: element.CreditTransactionDetails.AcquirerCountryDetails.Alpha3,
+                                Alpha2: element.CreditTransactionDetails.AcquirerCountryDetails.Alpha2,
+                                DefaultCurrency: {
+                                    CurrCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.CurrCode,
+                                    AlphaCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
+                                },
+                                Description: element.CreditTransactionDetails.AcquirerCountryDetails.Description.map(innerElement => (
+                                    {
+                                        Language: innerElement.Language,
+                                        Description: innerElement.Language,
+                                    }
+                                )),
+                            },
+                            Posted: element.CreditTransactionDetails.Posted,
+                            Stan: element.CreditTransactionDetails.Stan,
+                            RetreivalReferenceNumber: element.CreditTransactionDetails.RetreivalReferenceNumber,
+                            CardAcceptorLocation: element.CreditTransactionDetails.CardAcceptorLocation,
+                            ItemType: element.CreditTransactionDetails.ItemType,
+                            TerminalCode: element.CreditTransactionDetails.TerminalCode,
+                            ApplicationRule: element.CreditTransactionDetails.ApplicationRule,
+                            UserData: element.CreditTransactionDetails.UserData,
+                            AuthorizationAccountNumber: element.CreditTransactionDetails.AuthorizationAccountNumber,
+                            Description2: element.CreditTransactionDetails.Description2,
+                            Description3: element.CreditTransactionDetails.Description3,
+                            ItemCategory: {
+                                CategoryCode: element.CreditTransactionDetails.ItemCategory.CategoryCode,
+                                LocaleDescriptionsList: element.CreditTransactionDetails.ItemCategory.LocaleDescriptionsList.map(innerElement => (
+                                    {
+                                        Locale: innerElement.Locale,
+                                        ShortDescription: innerElement.ShortDescription,
+                                        Description: innerElement.Description,
+                                    }
+                                )),
+                            },
+                            ItemSrouce: element.CreditTransactionDetails.ItemSrouce,
+                            ReferenceCode: element.CreditTransactionDetails.ReferenceCode,
+                            ReferenceType: element.CreditTransactionDetails.ReferenceType,
+                            CreditDebit: element.CreditTransactionDetails.CreditDebit,
+                            CreditTransactionMarkup: {
+                                MinimumMarkupAmount: {
+                                    Amount: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Amount,
+                                    Currency: {
+                                        CurrCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.CurrCode,
+                                        AlphaCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.AlphaCode,
+                                    },
+                                },
+                                MarkupPercentage: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupPercentage,
+                                MarkupAmount: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupAmount,
+                                ConversionRate: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.ConversionRate,
+                            },
+                        },
+                        AdditionalTransactionDetails: {
+                            ApprovalCode: element.AdditionalTransactionDetails.ApprovalCode,
+                            CardAcceptorName: element.AdditionalTransactionDetails.CardAcceptorName,
+                            CardAcceptorCity: element.AdditionalTransactionDetails.CardAcceptorCity,
+                        },
+                    }
                 )),
-              },
-              Posted: element.CreditTransactionDetails.Posted,
-              Stan: element.CreditTransactionDetails.Stan,
-              RetreivalReferenceNumber: element.CreditTransactionDetails.RetreivalReferenceNumber,
-              CardAcceptorLocation: element.CreditTransactionDetails.CardAcceptorLocation,
-              ItemType: element.CreditTransactionDetails.ItemType,
-              TerminalCode: element.CreditTransactionDetails.TerminalCode,
-              ApplicationRule: element.CreditTransactionDetails.ApplicationRule,
-              UserData: element.CreditTransactionDetails.UserData,
-              AuthorizationAccountNumber: element.CreditTransactionDetails.AuthorizationAccountNumber,
-              Description2: element.CreditTransactionDetails.Description2,
-              Description3: element.CreditTransactionDetails.Description3,
-              ItemCategory: {
-                CategoryCode: element.CreditTransactionDetails.ItemCategory.CategoryCode,
-                LocaleDescriptionsList: element.CreditTransactionDetails.ItemCategory.LocaleDescriptionsList.map(innerElement => (
-                  {
-                    Locale: innerElement.Locale,
-                    ShortDescription: innerElement.ShortDescription,
-                    Description: innerElement.Description,
-                  }
-                )),
-              },
-              ItemSrouce: element.CreditTransactionDetails.ItemSrouce,
-              ReferenceCode: element.CreditTransactionDetails.ReferenceCode,
-              ReferenceType: element.CreditTransactionDetails.ReferenceType,
-              CreditDebit: element.CreditTransactionDetails.CreditDebit,
-              CreditTransactionMarkup: {
-                MinimumMarkupAmount: {
-                  Amount: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Amount,
-                  Currency: {
-                    CurrCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.CurrCode,
-                    AlphaCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.AlphaCode,
-                  },
-                },
-                MarkupPercentage: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupPercentage,
-                MarkupAmount: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupAmount,
-                ConversionRate: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.ConversionRate,
-              },
             },
-            AdditionalTransactionDetails: {
-              ApprovalCode: element.AdditionalTransactionDetails.ApprovalCode,
-              CardAcceptorName: element.AdditionalTransactionDetails.CardAcceptorName,
-              CardAcceptorCity: element.AdditionalTransactionDetails.CardAcceptorCity,
-            },
-          }
-        )),
-      },
-    });
-  }
+        });
+    }
 }
 
 export default CardsMapping;

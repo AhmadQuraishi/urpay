@@ -1,275 +1,272 @@
-import CardsMapping from "./cards.mapping";
-import type { APIHeaderType } from "../util/types";
+import CardsMapping from './cards.mapping';
+import type {APIHeaderType} from '../util/types';
 import type {
-  GetCardsDetailsReqType, GetCardsListInquiryReqType,
-  GetCardFeeReqType, GetCardEmbossingInfoReqType, CardManageReqType,
-  CardCancelReqType, CardClaimManageReqType,
-  CardClaimsInquiryReqType, CardPendingAuthorizationsInquiryReqType,
-  CardPinManageReqType, CardRiskPreferencesInquiryReqType,
-  CardFailoverManageReqType,
-  CreditCardTransactionsInquiryReqType
-} from "./cards.types";
-import type { APIConstantsInterface } from "./_constants.types";
-import type { MoneyRequestCreateReqType } from "./moneyRequest.types";
-import { CardIssuanceReqType } from "./cards.types";
+    GetCardsDetailsReqType, GetCardsListInquiryReqType,
+    GetCardFeeReqType, GetCardEmbossingInfoReqType, CardManageReqType,
+    CardCancelReqType, CardClaimManageReqType,
+    CardClaimsInquiryReqType, CardPendingAuthorizationsInquiryReqType,
+    CardPinManageReqType, CardRiskPreferencesInquiryReqType,
+    CardFailoverManageReqType,
+    CreditCardTransactionsInquiryReqType,
+} from './cards.types';
+import type {APIConstantsInterface} from './_constants.types';
+import type {MoneyRequestCreateReqType} from './moneyRequest.types';
+import {CardIssuanceReqType} from './cards.types';
 
 
 class Cards extends CardsMapping {
 
-  CallAPI: any;
-  CONSTANTS: APIConstantsInterface;
+    CallAPI: any;
+    CONSTANTS: APIConstantsInterface;
 
-  constructor(validationFunction: any, callAPI: any, Constants): any {
-    super(validationFunction);
-    this.CallAPI = callAPI;
-    this.CONSTANTS = Constants;
-  }
-
-
-  async getCardsDetails(req: GetCardsDetailsReqType): any {
-    const FUNCTION_URL = `v1/cards/${req.cardId}`;
-    const requestData = this.getCardsDetailsReq(req);
-    const msgRqHdr: APIHeaderType = {};
-    try {
-      const response = await this.CallAPI("get", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, {}, msgRqHdr, requestData);
-      console.log(requestData);
-      return Promise.resolve(this.getCardsDetailsRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+    constructor(validationFunction: any, callAPI: any, Constants): any {
+        super(validationFunction);
+        this.CallAPI = callAPI;
+        this.CONSTANTS = Constants;
     }
-  }
 
 
-  async getCardsListInquiry(req: GetCardsListInquiryReqType): any {
-    const FUNCTION_URL = `v1/cards/list`;
-    const requestData = this.getCardsListInquiryReq(req);
-    console.log(req);
-    const msgRqHdr: APIHeaderType = {};
-    try {
-      const response = await this.CallAPI("get", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
-      }, {}, msgRqHdr, requestData);
-      console.log(response);
-      return Promise.resolve(this.getCardsListInquiryRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+    async getCardsDetails(req: GetCardsDetailsReqType): any {
+        const FUNCTION_URL = `v1/cards/${req.cardId}`;
+        const requestData = this.getCardsDetailsReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            console.log(requestData);
+            return Promise.resolve(this.getCardsDetailsRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
 
 
-  async getCardFee(req: GetCardFeeReqType): any {
-    const FUNCTION_URL = `/v1/cards/fees`;
-
-    const requestData = this.getCardFeeReq(req);
-    const msgRqHdr: APIHeaderType = {};
-
-    try {
-      const response = await this.CallAPI("get", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, {}, msgRqHdr, requestData);
-      return Promise.resolve(this.getCardFeeRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+    async getCardsListInquiry(req: GetCardsListInquiryReqType): any {
+        const FUNCTION_URL = `v1/cards/list`;
+        const requestData = this.getCardsListInquiryReq(req);
+        console.log(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, {}, msgRqHdr, requestData);
+            console.log(response);
+            return Promise.resolve(this.getCardsListInquiryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
 
-  async getCardsEmbossingInfo(req: GetCardEmbossingInfoReqType): any {
-    const FUNCTION_URL = `/v1/cards/embossing-information`;
 
-    const requestData = this.getCardsEmbossingInfosReq(req);
-    const msgRqHdr: APIHeaderType = {};
+    async getCardFee(req: GetCardFeeReqType): any {
+        const FUNCTION_URL = `v1/cards/fees`;
 
-    try {
-      const response = await this.CallAPI("get", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, {}, msgRqHdr, requestData);
-      return Promise.resolve(this.getCardsEmbossingInfosRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+        const requestData = this.getCardFeeReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getCardFeeRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
 
+    async getCardsEmbossingInfo(req: GetCardEmbossingInfoReqType): any {
+        const FUNCTION_URL = `v1/cards/embossing-information`;
 
-  async cardManage(req: CardManageReqType): any {
-    const FUNCTION_URL = `v1/cards/manage`;
+        const requestData = this.getCardsEmbossingInfosReq(req);
+        const msgRqHdr: APIHeaderType = {};
 
-    const requestData = this.cardManageReq(req);
-    const msgRqHdr: APIHeaderType = {};
-
-    console.log("---->", requestData);
-    try {
-      const response = await this.CallAPI("post", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, requestData, msgRqHdr);
-      return Promise.resolve(this.cardManageRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getCardsEmbossingInfosRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
 
-  async cardCancel(req: CardCancelReqType): any {
-    const FUNCTION_URL = `/v1/cards/embossing-information`;
 
-    const requestData = this.cardCancelReq(req);
-    const msgRqHdr: APIHeaderType = {};
+    async cardManage(req: CardManageReqType): any {
+        const FUNCTION_URL = `v1/cards/manage`;
 
-    try {
-      const response = await this.CallAPI("get", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, {}, msgRqHdr, requestData);
-      return Promise.resolve(this.cardCancelRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+        const requestData = this.cardManageReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        console.log('---->', requestData);
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.cardManageRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
 
-  async cardClaimManage(req: CardClaimManageReqType): any {
-    const FUNCTION_URL = `/v1/cards/embossing-information`;
+    async cardCancel(req: CardCancelReqType): any {
+        const FUNCTION_URL = `v1/cards/embossing-information`;
 
-    const requestData = this.cardClaimManageReq(req);
-    const msgRqHdr: APIHeaderType = {};
+        const requestData = this.cardCancelReq(req);
+        const msgRqHdr: APIHeaderType = {};
 
-    try {
-      const response = await this.CallAPI("get", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, {}, msgRqHdr, requestData);
-      return Promise.resolve(this.cardClaimManageRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.cardCancelRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
 
-  async cardClaimsInquiry(req: CardClaimsInquiryReqType): any {
-    const FUNCTION_URL = `/v1/cards/embossing-information`;
+    async cardClaimManage(req: CardClaimManageReqType): any {
+        const FUNCTION_URL = `v1/cards/embossing-information`;
 
-    const requestData = this.cardClaimsInquiryReq(req);
-    const msgRqHdr: APIHeaderType = {};
+        const requestData = this.cardClaimManageReq(req);
+        const msgRqHdr: APIHeaderType = {};
 
-    try {
-      const response = await this.CallAPI("get", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, {}, msgRqHdr, requestData);
-      return Promise.resolve(this.cardClaimsInquiryRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.cardClaimManageRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
 
-  async cardPendingAuthorizationsInquiry(req: CardPendingAuthorizationsInquiryReqType): any {
-    const FUNCTION_URL = `/v1/cards/embossing-information`;
+    async cardClaimsInquiry(req: CardClaimsInquiryReqType): any {
+        const FUNCTION_URL = `v1/cards/embossing-information`;
 
-    const requestData = this.cardPendingAuthorizationsInquiryReq(req);
-    const msgRqHdr: APIHeaderType = {};
+        const requestData = this.cardClaimsInquiryReq(req);
+        const msgRqHdr: APIHeaderType = {};
 
-    try {
-      const response = await this.CallAPI("get", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, {}, msgRqHdr, requestData);
-      return Promise.resolve(this.cardPendingAuthorizationsInquiryRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.cardClaimsInquiryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
 
+    async cardPendingAuthorizationsInquiry(req: CardPendingAuthorizationsInquiryReqType): any {
+        const FUNCTION_URL = `v1/cards/embossing-information`;
 
-  async cardPinManage(req: CardPinManageReqType): any {
-    const FUNCTION_URL = `/v1/cards/embossing-information`;
+        const requestData = this.cardPendingAuthorizationsInquiryReq(req);
+        const msgRqHdr: APIHeaderType = {};
 
-    const requestData = this.cardPinManageReq(req);
-    const msgRqHdr: APIHeaderType = {};
-
-    try {
-      const response = await this.CallAPI("get", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, {}, msgRqHdr, requestData);
-      return Promise.resolve(this.cardPinManageRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.cardPendingAuthorizationsInquiryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
 
-  async cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): any {
-    const FUNCTION_URL = `/v1/cards/embossing-information`;
 
-    const requestData = this.cardRiskPreferencesInquiryReq(req);
-    const msgRqHdr: APIHeaderType = {};
+    async cardPinManage(req: CardPinManageReqType): any {
+        const FUNCTION_URL = `v1/cards/embossing-information`;
 
-    try {
-      const response = await this.CallAPI("get", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, {}, msgRqHdr, requestData);
-      return Promise.resolve(this.cardRiskPreferencesInquiryRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+        const requestData = this.cardPinManageReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.cardPinManageRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
 
-  async cardFailoverManage(req: CardFailoverManageReqType): any {
-    const FUNCTION_URL = `/v1/cards/embossing-information`;
+    async cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): any {
+        const FUNCTION_URL = `v1/cards/embossing-information`;
 
-    const requestData = this.cardRiskPreferencesInquiryReq(req);
-    const msgRqHdr: APIHeaderType = {};
+        const requestData = this.cardRiskPreferencesInquiryReq(req);
+        const msgRqHdr: APIHeaderType = {};
 
-    try {
-      const response = await this.CallAPI("get", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, {}, msgRqHdr, requestData);
-      return Promise.resolve(this.cardRiskPreferencesInquiryRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.cardRiskPreferencesInquiryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
 
-  async cardIssuance(req: CardIssuanceReqType): any {
-    const FUNCTION_URL = `/v1/cards/embossing-information`;
+    async cardFailoverManage(req: CardFailoverManageReqType): any {
+        const FUNCTION_URL = `v1/cards/embossing-information`;
 
-    const requestData = this.cardIssuanceReq(req);
-    const msgRqHdr: APIHeaderType = {};
+        const requestData = this.cardRiskPreferencesInquiryReq(req);
+        const msgRqHdr: APIHeaderType = {};
 
-    try {
-      const response = await this.CallAPI("get", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, {}, msgRqHdr, requestData);
-      return Promise.resolve(this.cardIssuanceRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.cardRiskPreferencesInquiryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
 
-  async creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): any {
-    const FUNCTION_URL = `/1/transactions`;
+    async cardIssuance(req: CardIssuanceReqType): any {
+        const FUNCTION_URL = `v1/cards/issue-card`;
 
-    const requestData = this.creditCardTransactionsInquiryReq(req);
-    const msgRqHdr: APIHeaderType = {};
+        const requestData = this.cardIssuanceReq(req);
+        const msgRqHdr: APIHeaderType = {};
 
-    try {
-      const response = await this.CallAPI("get", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, {}, msgRqHdr, requestData);
-      return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.cardIssuanceRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
 
+    async creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): any {
+        const FUNCTION_URL = `v1/transactions`;
 
+        const requestData = this.creditCardTransactionsInquiryReq(req);
+        const msgRqHdr: APIHeaderType = {};
 
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
 }
 
 export default Cards;

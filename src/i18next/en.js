@@ -573,7 +573,7 @@ export const en = {
         'E700009': 'Incorrect password format',
         'E700010': 'User already exists',
         'E700011': 'Technical error while performing the operation, please try again later!',
-        'E700012': 'رمز المرور غير صحيح',
+        'E700012': 'Invalid passcode',
         'E700014': 'Account is locked',
         'E700015': 'Invalid verification code',
         'E700016': 'User does not exist',

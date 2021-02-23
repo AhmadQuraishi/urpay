@@ -16,12 +16,14 @@ import Contacts from 'react-native-contacts';
 import _ from 'lodash';
 import {SetContactsListAction} from '../redux/redux.actions/setContactsList';
 import Env from '../../env';
+import SetNotificationsCounter from '../redux/redux.actions/setNotificationsCounter';
+import type {ReducerTypes} from '../redux/redux.reducers';
 
 class SharedProcess {
 
     async SaveLoggedInUserInLocalStorage(data: { securityToken: string, refreshSecurityToken: string, deviceToken: string, refreshDeviceToken: string, isLoggedIn: string, userName: { en: string, ar: string }, consumerId: string, walletId: string, profilePic: string, poiNumber: string, mobile: string }): Promise<any> {
         const requestList = [];
-        console.log('data.isL', data, data.isLoggedIn);
+
         if (data.deviceToken) {
             requestList.push(AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.DEVICE_TOKEN, data.deviceToken));
         }
@@ -128,6 +130,8 @@ class SharedProcess {
                     API.API_Calls.WalletManage.getWalletDts({walletId: response.body.wallets[0].id}),
                     API.API_Calls.WalletManage.getTierDetails({tierId: response.body.wallets[0].tier}),
                 ]);
+                //get notifications counter
+                this.GetNotificationsCounter(response.body.wallets[0].id);
 
                 if (consumerDetails.withError === true) {
                     RootReducer.dispatch(SetToast(API.getErrorMessage(consumerDetails.errorCode), 'danger'));
@@ -385,7 +389,6 @@ class SharedProcess {
                 x.isURPay = finalURPayContactsList.indexOf(x.mobile) > -1;
                 return x.fullName;
             });
-            console.log('------FINA:: ', result);
             RootReducer.dispatch(SetContactsListAction(result));
             resolve();
         });
@@ -420,6 +423,30 @@ class SharedProcess {
         });
 
 
+    };
+
+    GetNotificationsCounter = async (walletId: string) => {
+        try {
+            let id = walletId;
+            if (!id) {
+                const state: ReducerTypes = RootReducer.getState();
+                id = state.UserDetails.wallets[0].id;
+            }
+            const response = await API.API_Calls.Notifications.notificationRetained({
+                notificationMethod: 'INBOX',
+                offset: 0,
+                limit: 10,
+                // includeReadMessages: false,
+                // includeDeletedMessages: false,
+                relationType: API.CONSTANTS.NOTIFICATION_RELATION_TYPES.WALLET_NUM,
+                relationValue: id,
+            });
+            if (response.withError === false) {
+                RootReducer.dispatch(SetNotificationsCounter(response.body.transactionsCountDetails.recordsCount));
+            }
+        } catch (e) {
+            console.log(e);
+        }
     };
 }
 

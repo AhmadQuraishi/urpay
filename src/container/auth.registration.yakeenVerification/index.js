@@ -60,6 +60,11 @@ class Registration_YakeenVerification extends React.Component<Props, States> {
             consumerId: UserDetails.consumerId,
         };
 
+        if (parseInt(day) > 31 || parseInt(month) > 12) {
+            this.props.SetToast('Invalid Date', 'warning');
+            return;
+        }
+
         if (idType === Util.Constants.POI_TYPES.NATION_ID) {
             sendData.idExpiryDate = `${year}-${month}-${day}`;
         } else {

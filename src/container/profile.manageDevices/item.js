@@ -1,6 +1,7 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
+import {getUniqueId} from 'react-native-device-info';
 import style from './style';
 import {CircleIconView} from '../../components/CircleIconView';
 import {Util} from '../../util';
@@ -13,6 +14,7 @@ import Button from '../../components/Button';
 import {useTranslation} from 'react-i18next';
 
 type Props = {
+    id: string,
     type: 'Android' | 'IOS',
     name: string,
     dateTime: string,
@@ -42,10 +44,13 @@ export const ManageDevices_Item = (props: Props) => {
                     {Util.Functions.DateTimeFormat(new Date(props.dateTime), true, true)}
                 </Text>
             </View>
-            <View style={style.item_leftIconsContainer}>
-                <Button label={t('profile.remove')} action={props.removeAction} type={'tertiary'}
-                        style={style.actionButt} fontStyle={style.actionButtLabel}/>
-            </View>
+            {
+                getUniqueId() !== props.id &&
+                <View style={style.item_leftIconsContainer}>
+                    <Button label={t('profile.remove')} action={props.removeAction} type={'tertiary'}
+                            style={style.actionButt} fontStyle={style.actionButtLabel}/>
+                </View>
+            }
         </View>
     );
 };

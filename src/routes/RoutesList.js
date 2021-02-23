@@ -30,6 +30,11 @@ export const PrivateRoutes = {
         ADD_NEW_SELECT_THEME: 'card_select_theme',
         ADD_NEW_ADDRESS: 'add_new_address',
     },
+    REQUEST_MONEY: {
+        REQUEST: 'requestMoney',
+        LIST: 'requestsList',
+        DETAILS: 'requestMoneyDetails',
+    },
 };
 export const PublicRoutes = {
     AUTHENTICATION: {

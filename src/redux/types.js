@@ -64,6 +64,8 @@ export type UserDetailsType = {
         id: string,
         code: string,
         description: { en: string, ar: string },
+        incomingMonthlyLimit: number,
+        outgoingMonthlyLimit: number,
         allowedTransactionGroups: {
             incomingMonthlyLimit: number,
             outgoingMonthlyLimit: number,
@@ -86,6 +88,8 @@ export type IsTabsShowingType = boolean;
 export type ContactsListType =
     null
     | Array<{ fullName: string, firstName: string, middleName?: string, lastName?: string, letterThum: string, mobile: string, mobileLabel: string, email: Array<string>, img: string, isURPay?: boolean }>
+
+export type NotificationCounterType = number;
 
 export type ToastType = {
     message: string,

@@ -77,6 +77,8 @@ class FormsValidations {
 
     localURPay: any = Yup.object().shape({
         mobile: this.mobileValidation,
+
+
     });
 
     //todo validate iban

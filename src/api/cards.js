@@ -33,7 +33,7 @@ class Cards extends CardsMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
             console.log(requestData);
             return Promise.resolve(this.getCardsDetailsRes(response));
@@ -70,7 +70,7 @@ class Cards extends CardsMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.getCardFeeRes(response));
         } catch (e) {
@@ -87,7 +87,7 @@ class Cards extends CardsMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.getCardsEmbossingInfosRes(response));
         } catch (e) {
@@ -106,7 +106,7 @@ class Cards extends CardsMapping {
         try {
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.cardManageRes(response));
         } catch (e) {
@@ -123,7 +123,7 @@ class Cards extends CardsMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.cardCancelRes(response));
         } catch (e) {
@@ -140,7 +140,7 @@ class Cards extends CardsMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.cardClaimManageRes(response));
         } catch (e) {
@@ -157,7 +157,7 @@ class Cards extends CardsMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.cardClaimsInquiryRes(response));
         } catch (e) {
@@ -174,7 +174,7 @@ class Cards extends CardsMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.cardPendingAuthorizationsInquiryRes(response));
         } catch (e) {
@@ -192,7 +192,7 @@ class Cards extends CardsMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.cardPinManageRes(response));
         } catch (e) {
@@ -209,7 +209,7 @@ class Cards extends CardsMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.cardRiskPreferencesInquiryRes(response));
         } catch (e) {
@@ -226,7 +226,7 @@ class Cards extends CardsMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.cardRiskPreferencesInquiryRes(response));
         } catch (e) {
@@ -243,7 +243,7 @@ class Cards extends CardsMapping {
         try {
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.cardIssuanceRes(response));
         } catch (e) {
@@ -260,7 +260,7 @@ class Cards extends CardsMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
         } catch (e) {

@@ -29,7 +29,6 @@ class CardsMapping {
 
     getCardsDetailsReq(req: GetCardsDetailsReqType): any {
         return ({
-            cardId: req.cardId,
             customerCode: req.customerCode,
         });
     }
@@ -159,6 +158,8 @@ class CardsMapping {
     getCardsListInquiryRes(res: any): { body: GetCardsListInquiryResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
+        const httpHeader = res.http_header;
+        console.log('-------httpHeader: ', httpHeader);
 
         const validate = this.validate(header);
 
@@ -170,10 +171,12 @@ class CardsMapping {
             });
         }
 
+        console.log('------>', JSON.stringify(body.CardDetailsList));
         return (
             {
                 withError: false,
                 body: {
+                    cardsListToken: httpHeader.cardsToken,
                     cardDetailsList: body.CardDetailsList.map(x => ({
                         cardDetails: {
                             responseCardIdentifier: {
@@ -209,7 +212,7 @@ class CardsMapping {
                             userData4: x.CardDetails.UserData4,
                             userData5: x.CardDetails.UserData5,
                             memo: x.CardDetails.Memo,
-                            cardAuthorizationParameters: x.CardDetails.CardAuthorizationParameters.map(elm => (
+                            cardAuthorizationParameters: x.CardDetails.CardAuthorizationParameters?.map(elm => (
                                 {
                                     position: elm.Position,
                                     value: elm.Value,
@@ -1047,29 +1050,29 @@ class CardsMapping {
     }
 
     async creditCardTransactionsInquiryReq(req: CreditCardTransactionsInquiryReqType): any {
-    return ({
-      cardId: req.cardId,
-      pageSize: req.pageSize,
-      pageNumber: req.pageNumber,
-      transactionDateFrom: req.transactionDateFrom,
-      transactionDateTo: req.transactionDateTo,
-      transactionAmountFrom: req.transactionAmountFrom,
-      transactionAmountTo: req.transactionAmountTo,
-      ISOAlphaCodeList: req.ISOAlphaCodeList,
-      transactionStatusList: req.transactionStatusList,
-      rrn: req.rrn,
-      itemId: req.itemId,
-      postedFlag: req.postedFlag,
-      creditDebitFlag: req.creditDebitFlag,
-      mccList: req.mccList,
+        return ({
+            cardId: req.cardId,
+            pageSize: req.pageSize,
+            pageNumber: req.pageNumber,
+            transactionDateFrom: req.transactionDateFrom,
+            transactionDateTo: req.transactionDateTo,
+            transactionAmountFrom: req.transactionAmountFrom,
+            transactionAmountTo: req.transactionAmountTo,
+            ISOAlphaCodeList: req.ISOAlphaCodeList,
+            transactionStatusList: req.transactionStatusList,
+            rrn: req.rrn,
+            itemId: req.itemId,
+            postedFlag: req.postedFlag,
+            creditDebitFlag: req.creditDebitFlag,
+            mccList: req.mccList,
 
-    });
+        });
     }
 
-  async creditCardTransactionsInquiryRes(res: any): { body: CreditCardTransactionsInquiryResType } & APIResponseType {
+    async creditCardTransactionsInquiryRes(res: any): { body: CreditCardTransactionsInquiryResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
-    console.log("______________in the mapping________________");
+        console.log('______________in the mapping________________');
         const validate = this.validate(header);
 
         if (validate !== null) {
@@ -1107,10 +1110,10 @@ class CardsMapping {
                                 },
                             },
                             TransactionAmount: {
-                Amount: element.CreditTransactionDetails.TransactionAmount,
+                                Amount: element.CreditTransactionDetails.TransactionAmount,
                                 Currency: {
-                  CurrCode: element.CreditTransactionDetails.TransactionAmount.Currency,
-                  AlphaCode: element.CreditTransactionDetails.TransactionAmount.AlphaCode,
+                                    CurrCode: element.CreditTransactionDetails.TransactionAmount.Currency,
+                                    AlphaCode: element.CreditTransactionDetails.TransactionAmount.AlphaCode,
                                 },
                             },
                             LocalDate: element.CreditTransactionDetails.LocalDate,

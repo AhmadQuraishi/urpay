@@ -15,6 +15,7 @@ import Icon from "../../components/Icons";
 import { CardDetailsContext } from "../cards";
 import { SliderModal_Expandable } from "../../components/SliderModal.Expandable";
 import PageContainer from "../../components/PageContainer";
+import { PrivateRoutes } from "../../routes/RoutesList";
 
 type Props = {};
 
@@ -31,6 +32,8 @@ export const Cards_Details = (props: Props) => {
 
 
   const changePin = () => {
+
+    props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN);
 
   };
   const lockCard = () => {

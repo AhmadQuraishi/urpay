@@ -12,11 +12,11 @@ import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessA
 import { Util } from "../../util";
 import { LOGIN_STATUS } from "../../redux/redux.actions/setLoginStatus";
 
-
 type Props = {
     navigation: any,
     route: any,
 };
+
 export const ForgotPasscode_OTP = (props: Props) => {
     const {t} = useTranslation();
     const dispatch = useDispatch();

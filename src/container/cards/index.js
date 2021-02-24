@@ -25,58 +25,58 @@ import { TapAndPay } from "./tapAndPay";
 import { LastTransactionList } from "../cards.transactionList/lastTransactionList";
 import { Cards_Info } from "../cards.info";
 import { Cards_Pockets } from "../cards.pockets";
-import {PrivateRoutes} from '../../routes/RoutesList';
+import { PrivateRoutes } from "../../routes/RoutesList";
 
 type Props = {};
 
 export const CardDetailsContext = React.createContext(null);
 export const Cards = (props: Props) => {
-    const {t} = useTranslation();
-    const {height, width} = Dimensions.get('window');
-    const [disabled, setDisabled] = React.useState(false);
-    const [animationListTransform, setAnimationListTransform] = React.useState([]);
-    const [animationListOpacity, setAnimationListOpacity] = React.useState([]);
-    const dispatch = useDispatch();
-    const [data, setData] = React.useState(null);
-    const reduxState: ReducerTypes = useSelector(state => state);
-    const scrollRef = React.useRef();
-    const [heightHead, setHeightHead] = React.useState(100);
-    const [showCardDetails, setShowCardDetails] = React.useState(false);
-    const [vPan, setvPan] = React.useState(null);
-    const [cardDetails, setCardDetails] = React.useState(null);
-    const [cardDetailsProp, setCardDetailsProp] = React.useState(null);
-    const modalRef = React.useRef();
-    const modalRef2 = React.useRef();
-    const modalRef3 = React.useRef();
-    const disableTxnModalSlider = React.useRef(false);
+  const { t } = useTranslation();
+  const { height, width } = Dimensions.get("window");
+  const [disabled, setDisabled] = React.useState(false);
+  const [animationListTransform, setAnimationListTransform] = React.useState([]);
+  const [animationListOpacity, setAnimationListOpacity] = React.useState([]);
+  const dispatch = useDispatch();
+  const [data, setData] = React.useState(null);
+  const reduxState: ReducerTypes = useSelector(state => state);
+  const scrollRef = React.useRef();
+  const [heightHead, setHeightHead] = React.useState(100);
+  const [showCardDetails, setShowCardDetails] = React.useState(false);
+  const [vPan, setvPan] = React.useState(null);
+  const [cardDetails, setCardDetails] = React.useState(null);
+  const [cardDetailsProp, setCardDetailsProp] = React.useState(null);
+  const modalRef = React.useRef();
+  const modalRef2 = React.useRef();
+  const modalRef3 = React.useRef();
+  const disableTxnModalSlider = React.useRef(false);
 
-    React.useEffect(() => {
-        callAPI(0);
-    }, []);
+  React.useEffect(() => {
+    callAPI(0);
+  }, []);
 
-    const callAPI = async (pageNumber = 0) => {
-        try {
-            const response = await API.API_Calls.Cards.getCardsListInquiry(
-                {consumerId: reduxState.UserDetails.consumerId},
-            );
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-            } else {
+  const callAPI = async (pageNumber = 0) => {
+    try {
+      const response = await API.API_Calls.Cards.getCardsListInquiry(
+        { consumerId: reduxState.UserDetails.consumerId },
+      );
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+      } else {
 
-                const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
-                setData(newData);
-                startAnimation(newData.length);
-            }
-        } catch (e) {
-            if (e?.errorCode === 'E430063') {
-                if (data === null) {
-                    setData([]);
-                }
-            } else {
-                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-            }
+        const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
+        setData(newData);
+        startAnimation(newData.length);
+      }
+    } catch (e) {
+      if (e?.errorCode === "E430063") {
+        if (data === null) {
+          setData([]);
         }
-    };
+      } else {
+        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+      }
+    }
+  };
 
   const getCardDetails = async (cardVpan) => {
     try {
@@ -107,112 +107,110 @@ export const Cards = (props: Props) => {
     const opacityArray2 = [];
     const xSize = 0;
     let ySize = 40;
-        for (let x = 0; x < lengthOfAnimation; x++) {
-            transformArray.push(new Animated.ValueXY({x: 0, y: 0}));
-            opacityArray.push(new Animated.Value(0));
-        }
-        for (let x = 0; x < lengthOfAnimation; x++) {
-            transformArray2.push(
-                Animated.spring(transformArray[x], {
-                    toValue: {x: xSize, y: ySize},
-                    // duration: 1500,
-                    useNativeDriver: true,
-                }));
-            opacityArray2.push(
-                Animated.spring(opacityArray[x], {
-                    toValue: 1,
-                    // duration: 1000,
-                    useNativeDriver: true,
-                }));
-            ySize = ySize + 100;
-        }
-        setAnimationListTransform(transformArray);
-        setAnimationListOpacity(opacityArray);
-        Animated.parallel(transformArray2).start();
-        Animated.parallel(opacityArray2).start();
-    };
-
-    const addMoney = () => {
-    };
-
-    const addNewCard = () => {
-        props.navigation.push(PrivateRoutes.CARDS.ADD_NEW);
-    };
-
-    const goBack = () => {
-        props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
-    };
-    const transactionsListStatus = (isEmpty: booelan) => {
-        if (isEmpty === false) {
-            disableTxnModalSlider.current = true;
-        }
-    };
-    const moveCard = async (index, vPanCard) => {
-
-        // bindActionCreators({ SetIsTabsShowing}, dispatch);
-        //dispatch(SetIsTabsShowing(false))
-        await getCardDetails(vPanCard);
-        setHeightHead(200);
-        //setShowDetails(true);
-        const transformArray = [];
-        const opacityArray = [];
-        console.log(index);
-        for (let x = 0; x < data.length; x++) {
+    for (let x = 0; x < lengthOfAnimation; x++) {
+      transformArray.push(new Animated.ValueXY({ x: 0, y: 0 }));
+      opacityArray.push(new Animated.Value(0));
+    }
+    for (let x = 0; x < lengthOfAnimation; x++) {
+      transformArray2.push(
+        Animated.spring(transformArray[x], {
+          toValue: { x: xSize, y: ySize },
+          // duration: 1500,
+          useNativeDriver: true,
+        }));
+      opacityArray2.push(
+        Animated.spring(opacityArray[x], {
+          toValue: 1,
+          // duration: 1000,
+          useNativeDriver: true,
+        }));
+      ySize = ySize + 100;
+    }
+    setAnimationListTransform(transformArray);
+    setAnimationListOpacity(opacityArray);
+    Animated.parallel(transformArray2).start();
+    Animated.parallel(opacityArray2).start();
+  };
 
 
-            transformArray.push(Animated.spring(animationListTransform[index], {
-                toValue: {x: 0, y: -(index * 60) - 20},
-                // duration: 1500,
-                useNativeDriver: true,
-            }));
-            if (x !== index) {
-                opacityArray.push(Animated.spring(animationListOpacity[x], {
-                    toValue: 0,
-                    // duration: 1000,
-                    useNativeDriver: true,
-                }));
-            }
-            Animated.parallel(transformArray).start();
-            Animated.parallel(opacityArray).start();
+  const addNewCard = () => {
+    props.navigation.push(PrivateRoutes.CARDS.ADD_NEW);
+  };
 
-        }
-        scrollRef.current?.scrollTo({
-            y: 0,
-            animated: true,
-        });
-        setDisabled(true);
+  const goBack = () => {
+    props.navigation.reset({ index: 0, routes: [{ name: "Cards" }] });
+  };
+  const transactionsListStatus = (isEmpty: booelan) => {
+    if (isEmpty === false) {
+      disableTxnModalSlider.current = true;
+    }
+  };
+  const moveCard = async (index, vPanCard) => {
+
+    // bindActionCreators({ SetIsTabsShowing}, dispatch);
+    //dispatch(SetIsTabsShowing(false))
+    await getCardDetails(vPanCard);
+    setHeightHead(200);
+    //setShowDetails(true);
+    const transformArray = [];
+    const opacityArray = [];
+    console.log(index);
+    for (let x = 0; x < data.length; x++) {
 
 
-    };
-    const navigateToDetails = () => {
-        setShowCardDetails(true);
+      transformArray.push(Animated.spring(animationListTransform[index], {
+        toValue: { x: 0, y: -(index * 60) - 20 },
+        // duration: 1500,
+        useNativeDriver: true,
+      }));
+      if (x !== index) {
+        opacityArray.push(Animated.spring(animationListOpacity[x], {
+          toValue: 0,
+          // duration: 1000,
+          useNativeDriver: true,
+        }));
+      }
+      Animated.parallel(transformArray).start();
+      Animated.parallel(opacityArray).start();
 
-    };
+    }
+    scrollRef.current?.scrollTo({
+      y: 0,
+      animated: true,
+    });
+    setDisabled(true);
 
-    return (
-        <>
+
+  };
+  const navigateToDetails = () => {
+    setShowCardDetails(true);
+
+  };
+
+  return (
+    <>
       <ScrollView contentContainerStyle={{
         paddingBottom: 150 + AppStyles.tabs_height,
         backgroundColor: AppStyles.body_bg_color_4,
 
-        }} showsVerticalScrollIndicator={false}
+      }} showsVerticalScrollIndicator={false}
                   ref={scrollRef} style={{}}>
         {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
-        <Card_Header leftIcon={{ icon: 'Back', action: goBack, label: t('general.urPayCards') }}
-                     rightIcon={{ action: goBack, label: t('general.benefits') }} height={heightHead}>
+        <Card_Header leftIcon={{ icon: "Back", action: goBack, label: t("general.urPayCards") }}
+                     rightIcon={{ action: goBack, label: t("general.benefits") }} height={heightHead}>
           {cardDetails ? <Cards_BalanceCards amt={"33"} label={"Available Limit"} action={goBack}
                                              actionText={"+ Add Money"} /> : null}
         </Card_Header>
         <CardDetailsContext.Provider value={{ cardDetails: cardDetails }}>
           {
-                data === null ?
+            data === null ?
               <ActivityIndicator />
               :
               <>
                 {/*//  contentContainerStyle={{ height: 200 * data.length}}
                                    */}
                 {/*  <ScrollView  showsVerticalScrollIndicator={false}*/}
-                          {/*              ref={scrollRef}>*/}
+                {/*              ref={scrollRef}>*/}
                 {/*<View style={style.cardContainer}>*/}
                 {
                   animationListTransform.map((card, index) => {
@@ -257,7 +255,7 @@ export const Cards = (props: Props) => {
                 {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
               </>
           }
-          {cardDetails ? <Cards_Details vPan={vPan} /> : null}
+          {cardDetails ? <Cards_Details navigation={props.navigation} vPan={vPan} /> : null}
         </CardDetailsContext.Provider>
         {/*{cardDetails ? <LastTransactionList modalRef={modalRef2}*/}
         {/*                                    cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} /> :*/}
@@ -270,12 +268,15 @@ export const Cards = (props: Props) => {
         {/*  cvv: "string",*/}
         {/*}} modalRef={modalRef3} /> : null}*/}
       </ScrollView>
-      {cardDetails ? <LastTransactionList modalRef={modalRef2}
-                                          cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} /> :
-        null}
+      {
+        cardDetails ?
+          <LastTransactionList modalRef={modalRef2}
+                               cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} />
+          : null
+      }
     </>
 
-    );
+  );
 };
 
 

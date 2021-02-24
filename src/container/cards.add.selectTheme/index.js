@@ -76,19 +76,19 @@ export const Cards_Add_SelectTheme = (props: Props) => {
                     <View style={{flex: 1}}>
                         <Title title={'SELECT THEME'}/>
                         <Cards_SelectCard_CardsList setSelectedCardIndex={setSelectedCard}
-                                                    selectedCardIndex={props.route.params.cardIndex}/>
-                        <CardsList_CardsType setAddress={setAddress}/>
+                                                    selectedCardIndex={props.route.params.cardIndex} />
+                        <CardsList_CardsType setAddress={setAddress} />
                         {/*<Cards_SelectCard_Features selectedCardIndex={selectedCardIndex}/>*/}
                     </View>
-                    <Button label={'Select'} action={submit}
-                            disabled={address.type === 'plastic' && address.address === null} type={'primary'}
-                            style={{marginTop: 20}}/>
+                    <Button label={"Select"} action={submit}
+                            disabled={address.type === "plastic" && address.address === null} type={"primary"}
+                            style={{ marginTop: 20 }} />
                 </PageContainer>
             </PageContainer>
-            {
-                showTxn === true &&
-                <TransferProcess transferType={'issueNewCard'} sendTo={{}} amount={} close={}/>
-            }
+            {/*{*/}
+            {/*    showTxn === true &&*/}
+            {/*    <TransferProcess transferType={'issueNewCard'} sendTo={{}} amount={} close={}/>*/}
+            {/*}*/}
         </>
     );
 }

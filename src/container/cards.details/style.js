@@ -4,9 +4,9 @@ import { AppStyles } from "../../App.style";
 const style = StyleSheet.create({
 
   mainContainer: {
-    fontSize: 10,
-    top: -90,
-    marginTop: 0,
+    //fontSize: 10,
+    //top: -150,
+    //marginTop: 0,
 
   },
   appleButton: {
@@ -31,7 +31,7 @@ const style = StyleSheet.create({
     shadowOffset: { width: 0, height: 0 },
     minWidth: 200,
     shadowRadius: 5,
-    shadowOpacity: 1,
+    shadowOpacity: 5,
     shadowColor: `rgba(0, 0, 0, 0.05)`,
     elevation: 5,
     marginHorizontal: AppStyles.page_padding,
@@ -40,7 +40,7 @@ const style = StyleSheet.create({
     backgroundColor: AppStyles.base_color_10,
     transform: [{ translateY: -30 }],
     top: 40,
-    //zIndex: 1,
+    zIndex: 1,
 
   },
   actionContainer: {
@@ -49,8 +49,7 @@ const style = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
     //width:"100%",
-    backgroundColor: "transparent",
-
+    // backgroundColor: "transparent",
   },
   cardFunctionList: {
     flexDirection: "row",
@@ -67,6 +66,8 @@ const style = StyleSheet.create({
     paddingHorizontal: 0,
     borderRadius: 0,
     // marginBottom: 10,
+    //flex:1,
+    //top:-200
   },
 
 

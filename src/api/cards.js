@@ -252,7 +252,7 @@ class Cards extends CardsMapping {
     }
 
     async creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): any {
-        const FUNCTION_URL = `v1/transactions`;
+    const FUNCTION_URL = `v1/cards/${req.cardId}/transactions`;
 
         const requestData = this.creditCardTransactionsInquiryReq(req);
         const msgRqHdr: APIHeaderType = {};

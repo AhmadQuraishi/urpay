@@ -107,8 +107,8 @@ export const Cards_Add_SelectTheme = (props: Props) => {
                             <CardsList_CardsType setAddress={setAddress}/>
                             {/*<Cards_SelectCard_Features selectedCardIndex={selectedCardIndex}/>*/}
                         </View>
-                        <Button label={'Select'} action={submit}
-                                disabled={address.type === 'plastic' && address.address === null} type={'primary'}
+                    <Button label={"Select"} action={submit}
+                            disabled={address.type === "plastic" && address.address === null} type={"primary"}
                                 style={{marginTop: 20}}/>
                     </PageContainer>
                 </PageContainer>

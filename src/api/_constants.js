@@ -104,6 +104,10 @@ class Constants {
         CARD_ACTIVATION: '2017',
         ANNUAL_FEE: '5000',
     };
+    CREDIT_CARD_TYPES = {
+        Multicurrency_Card: '0001',
+        Classic_Prepaid: '0002',
+    };
 }
 
 module.exports = new Constants();

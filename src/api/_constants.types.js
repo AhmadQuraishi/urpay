@@ -75,6 +75,11 @@ export interface APIConstantsInterface {
     NOTIFICATION_MANAGE_MODE: {
         ALL: string,
         SINGLE: string,
+    };
+
+    CREDIT_CARD_TYPES: {
+        Multicurrency_Card: string,
+        Classic_Prepaid: string,
     }
 
     CARDS_PRODUCTS: {

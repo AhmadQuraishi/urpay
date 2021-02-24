@@ -26,9 +26,34 @@ export const Cards_Info = (props: Props) => {
   const [data, setData] = React.useState(null);
   const reduxState: ReducerTypes = useSelector(state => state);
 
-  // React.useEffect(() => {
-  //   console.log(cardDetailsContext.cardDetails);
-  // }, []);
+  React.useEffect(() => {
+
+    callAPI(props.cardInfo.cardNumber);
+  }, []);
+
+
+  const callAPI = async (cardId) => {
+    try {
+      const response = await API.API_Calls.Cards.cardEmbossingInfoInquiry(
+        {
+          cardId: cardId,
+        },
+      );
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+      } else {
+        setData(response.body);
+      }
+    } catch (e) {
+      if (e?.errorCode === "E430063") {
+        if (data === null) {
+          setData([]);
+        }
+      } else {
+        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+      }
+    }
+  };
 
 
   return (
@@ -53,6 +78,7 @@ export const Cards_Info = (props: Props) => {
           <View><Text style={style.tapAndPayText}>{t("general.cvv")}</Text>
             <Text style={style.apiText}>{props.cardInfo.cvv}</Text>
           </View>
+          {data ? console.log(data) : null}
         </View>
       </View>
     </SliderModal_Expandable>

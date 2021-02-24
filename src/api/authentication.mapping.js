@@ -533,7 +533,7 @@ class AuthenticationMapping {
 
     passwordResetAuthorizationReq(req: PasswordResetAuthorizationReqType) {
 
-        return ({
+        return({
 
             mobileNumber: req.mobileNumber,
 
@@ -565,60 +565,31 @@ class AuthenticationMapping {
 
         return ({
             withError: false,
-            body: {},
-        });
+            body: {
+                OTPToken:httpHeader.otpToken
+            }});
 
     }
+    passwordResetRulesInquiryReq(req:PasswordResetRulesInquiryReqType){
+        if(req.isLogedIn){
+            return({
+                mobileNumber : req.mobileNumber
 
-    passwordResetRulesInquiryReq(req: PasswordResetRulesInquiryReqType) {
-        return ({
-
-            mobileNumber: req.mobileNumber,
-            'poi.number': req['poi.number'],
-            'poi.type': Util.Functions.GetIDType(req['poi.number']),
-
-
-        });
-
-    }
-
-
-    passwordResetRulesInquiryRes(res: *): { body: PasswordResetRulesInquiryResType | null } & APIResponseType {
-        const body = res.body;
-        const header = res.header;
-        const httpHeader = res.http_header;
-
-        const validate = this.validate(header);
-
-        if (validate !== null) {
-            return ({
-                withError: true,
-                errorCode: validate,
-                body: null,
-            });
+            })
         }
+        return({
+
+            mobileNumber : req.mobileNumber,
+            "poi.number": req["poi.number"],
+            "poi.type":  Util.Functions.GetIDType(req["poi.number"]),
 
 
-        return ({
-            isAllowed: body.isAllowed,
-            isOTPRequired: body.isOTPRequired,
-            validationFields: body?.validationFields?.map(element=>element)
         })
 
     }
 
-    changeConsumerPasscodeReq(req: ChangeConsumerPasscodeReqType) {
-        return ({
-            action: req.action,
-            currentPasscode: req.currentPasscode,
-            newPasscode: req?.newPasscode,
-            userName: req.userName,
 
-        });
-
-    }
-
-    changeConsumerPasscodeRes(res: *): { body: ChangeConsumerPasscodeResType | null } & APIResponseType {
+    passwordResetRulesInquiryRes(res:*): { body: PasswordResetRulesInquiryResType | null } & APIResponseType{
         const body = res.body;
         const header = res.header;
         const httpHeader = res.http_header;
@@ -632,7 +603,41 @@ class AuthenticationMapping {
                 body: null,
             });
         }
-        return ({
+
+
+        return({
+            isAllowed: body.isAllowed,
+            isOTPRequired: body.isOTPRequired,
+            validationFields: body?.validationFields?.map(element=>element),
+
+        })
+
+    }
+    changeConsumerPasscodeReq(req :ChangeConsumerPasscodeReqType){
+        return({
+            action:req.action ,
+            currentPasscode: req.currentPasscode,
+            newPasscode: req?.newPasscode,
+            userName:req.userName
+
+        })
+
+    }
+    changeConsumerPasscodeRes(res:*): { body: ChangeConsumerPasscodeResType | null } & APIResponseType{
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return({
 
             withError: false,
             body: {},

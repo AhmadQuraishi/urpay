@@ -42,6 +42,7 @@ export type TransferProcessPropsType = {
     sendTo: TransferProcessSendToType,
     amount: number | null,
     close: (isFinished: boolean)=>void,//used to know if the process is finished successfully
+    qrType: 'dynamic' | 'static',
 };
 
 type TxnDetailsType = { txnAmt: number, vatAmt: number, feeAmt: number, total: number, contactsList?: { mobile: string, amt: number, currency: string }[] }
@@ -256,8 +257,9 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     amt: parseFloat(amount),
                     consumerId: consumerId,
                     currency: 'SAR',
-                    paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
+                    paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR,
                     targetTerminalId: props.sendTo,
+                    qrType: props.qrType === 'static' ? API.CONSTANTS.WALLET_TO_MERCHANT_VALIDATE_QR_TYPE.STATIC : API.CONSTANTS.WALLET_TO_MERCHANT_VALIDATE_QR_TYPE.DYNAMIC,
                 });
 
                 if (response.withError === true) {
@@ -486,7 +488,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         currency: Util.Constants.CURRENCY,
                         paymentDescription: 'Testing',
                         paymentPurposeCode: enterAmtScreenDetails.purposeOfTransfer || '001',
-                        paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
+                        paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                         targetTerminalId: props.sendTo,
                     });

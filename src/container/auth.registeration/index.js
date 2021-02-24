@@ -46,7 +46,7 @@ export const Registration = (props: Props) => {
         const mobile = Util.Constants.COUNTRY_CODE + values.mobile.substring(1);
 
         //check if the user is registered and based on that we will redirect the user
-        let isURPayUser: boolean;
+        let registrationInfo: { isRegistered:boolean,isMobileChanged:boolean };
         try {
             //check if the user is registered in
             const result = await API.API_Calls.Authentication.preLogin({
@@ -59,10 +59,11 @@ export const Registration = (props: Props) => {
                 dispatch(SetToast(API.getErrorMessage(result.errorCode), 'danger'));
                 actions.setSubmitting(false);
                 return;
-            } else if (result.body.isRegistered === true) {
-                isURPayUser = true;
             } else {
-                isURPayUser = false;
+                registrationInfo={
+                    isRegistered:result.body.isRegistered,
+                    isMobileChanged:result.body.mobileChanged
+                }
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
@@ -72,11 +73,20 @@ export const Registration = (props: Props) => {
 
         //send the OTP
         try {
+            let otpPurpose;
+            if(registrationInfo.isRegistered === false){
+                otpPurpose= Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION
+            }else{
+                if(registrationInfo.isMobileChanged === true){
+                    otpPurpose= Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE
+                }else{
+                    otpPurpose= Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN
+                }
+            }
+
             const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: mobile,
-                purpose: isURPayUser === true ?
-                    Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE
-                    : Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION,
+                purpose: otpPurpose
             });
 
             if (response.withError === true) {
@@ -92,9 +102,10 @@ export const Registration = (props: Props) => {
                     poiNumber: values.id,
                     otpRef: response.body.OTPReference,
                     otpToken: response.body.OTPToken,
+                    otpPurpose:otpPurpose
                 }));
                 API.setHeaderData({otpToken: response.body.OTPToken});
-                if (isURPayUser === false) {
+                if (registrationInfo.isRegistered === false) {
                     props.navigation.push('Registration_OTP');
                 } else {
                     props.navigation.push('Login_OTP');

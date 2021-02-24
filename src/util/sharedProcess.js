@@ -440,6 +440,8 @@ class SharedProcess {
                 // includeDeletedMessages: false,
                 relationType: API.CONSTANTS.NOTIFICATION_RELATION_TYPES.WALLET_NUM,
                 relationValue: id,
+                includeDeletedMessages: 'N',
+                includeReadMessages: 'N',
             });
             if (response.withError === false) {
                 RootReducer.dispatch(SetNotificationsCounter(response.body.transactionsCountDetails.recordsCount));

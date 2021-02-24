@@ -26,9 +26,12 @@ export const Login_WithCamera_Passcode = (props: Props) => {
 
   const onOTPForgetPassword = React.useCallback(async () => {
     try {
+      dispatch(SetLoginProcessDataAction({
+        otpPurpose:Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN
+      }))
       const response = await API.API_Calls.Authentication.generateOTP({
         mobileNumber: reduxState.LoginProcessStatues.mobile,
-        purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_RESET_PASSWORD,
+        purpose:Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_RESET_PASSWORD,
       });
 
       if (response.withError === true) {
@@ -45,6 +48,7 @@ export const Login_WithCamera_Passcode = (props: Props) => {
           poiNumber: reduxState.LoginProcessStatues.poiNumber,
           otpRef: response.body.OTPReference,
           otpToken: response.body.OTPToken,
+          otpPurpose:Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_RESET_PASSWORD
         }));
         setSubmitting(false);
         close();
@@ -65,16 +69,18 @@ export const Login_WithCamera_Passcode = (props: Props) => {
       const rulesInquiry = await API.API_Calls.Authentication.passwordResetRulesInquiry({
         mobileNumber: reduxState.LoginProcessStatues.mobile,
         "poi.number": reduxState.LoginProcessStatues.poiNumber,
+        isLogedIn:true
       });
 
       if (rulesInquiry.withError === true) {
-        dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), "danger"));
+
+        dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), "danger",false));
         setSubmitting(false);
         return;
       }
       console.log("here is the rulesInquiry", rulesInquiry);
       if (!rulesInquiry.isAllowed) {
-        dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), "danger"));
+        dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), "danger",false));
         setSubmitting(false);
         return;
       }
@@ -99,9 +105,8 @@ export const Login_WithCamera_Passcode = (props: Props) => {
           mobileNumber: reduxState.LoginProcessStatues.mobile,
           poiNumber: reduxState.LoginProcessStatues.poiNumber,
         });
-        if (authorizedState.withError == true) {
-
-          dispatch(SetToast(API.getErrorMessage(authorizedState.errorCode), "danger"));
+        if (authorizedState.withError === true) {
+          dispatch(SetToast(API.getErrorMessage(authorizedState.errorCode), "danger", false));
           setSubmitting(false);
           return;
         }
@@ -113,8 +118,11 @@ export const Login_WithCamera_Passcode = (props: Props) => {
 
 
     } catch (e) {
-      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+      console.log("scfcd");
+      console.log(e.errorCode);
       setSubmitting(false);
+      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger", false));
+
       return;
     }
   }, []);

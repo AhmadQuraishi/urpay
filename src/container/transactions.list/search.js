@@ -47,8 +47,7 @@ export const TransactionSearch = (props: Props) => {
                     Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA,
                     Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
                     Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
-                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
-                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR,
                 ];
                 break;
             case Util.Constants.TRANSACTION_TYPES.DEBIT:
@@ -56,8 +55,7 @@ export const TransactionSearch = (props: Props) => {
                     Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY,
                     Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
                     Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
-                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
-                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR,
                 ];
                 break;
             default:
@@ -69,8 +67,7 @@ export const TransactionSearch = (props: Props) => {
                     Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY,
                     Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
                     Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
-                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
-                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
+                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR,
                 ];
 
         }

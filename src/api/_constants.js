@@ -54,11 +54,17 @@ class Constants {
         REJECTED: 'REJECTED',
         REQUESTED: 'REQUESTED',
     };
+
+    WALLET_TO_MERCHANT_VALIDATE_QR_TYPE = {
+        STATIC: 'STATIC',
+        DYNAMIC: 'DYNAMIC',
+    };
+
     BENEFICIARIES_TYPE = {
         LOCAL: 'LocalBeneficiary',
     };
 
-    BENEFICIARIES_STATUS = {
+    BENEFICIARIES_STATUS: {
         ACTIVE: 'Active',
         IN_ACTIVE: 'Inactive',
     };
@@ -89,6 +95,10 @@ class Constants {
     CREDIT_CARD_TYPES = {
         Multicurrency_Card: "0001",
         Classic_Prepaid: "0002",
+    };
+    NOTIFICATION_MANAGE_MODE = {
+        ALL: 'A',
+        SINGLE: 'S',
     };
 }
 

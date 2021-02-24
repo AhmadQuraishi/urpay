@@ -14,6 +14,7 @@ import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessA
 import AsyncStorage from '@react-native-community/async-storage';
 import {Util} from '../../util';
 import {PublicRoutes} from '../../routes/RoutesList';
+import type { APIHeaderType } from "../../util/types";
 
 
 type Props = {
@@ -67,6 +68,9 @@ export const Login_Passcode = (props: Props) => {
     const onForgotPassword =React.useCallback(async()=>{
         try {
             setSubmitting(true);
+
+
+
             const rulesInquiry = await API.API_Calls.Authentication.passwordResetRulesInquiry({
                 mobileNumber : reduxState.LoginProcessStatues.mobile,
                 "poi.number": reduxState.LoginProcessStatues.poiNumber,
@@ -77,6 +81,7 @@ export const Login_Passcode = (props: Props) => {
                 setSubmitting(false);
                 return;
             }
+
             if(!rulesInquiry.isAllowed===true){
                 dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), 'danger'));
                 setSubmitting(false);
@@ -111,6 +116,7 @@ export const Login_Passcode = (props: Props) => {
                     dispatch(SetToast(API.getErrorMessage(authorizedState.errorCode), 'danger'));
                     return;
                 }
+                API.setHeaderData({otpToken: authorizedState.body.otpToken});
                 setSubmitting(false);
               return   props.navigation.navigate("ForgotPasscode_Passcode")
 
@@ -118,6 +124,7 @@ export const Login_Passcode = (props: Props) => {
 
 
         } catch (e) {
+            setSubmitting(false);
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             return;
         }

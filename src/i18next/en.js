@@ -1,3 +1,5 @@
+import {Util} from '../util';
+
 export const en = {
     general: {
         mobile: 'Mobile',
@@ -80,6 +82,7 @@ export const en = {
             SEND_MONEY: 'SEND MONEY',
             COUT_BANK_ACCOUNT: 'COUT BANK ACCOUNT',
             PARTNER: 'PARTNER',
+            PAY_MERCHANT_QR:'Merchant QR Payment',
         },
         messages: {
             1: 'This field is required',

@@ -49,6 +49,7 @@ export const Notifications = (props: Props) => {
                 limit: 10,
                 relationType: API.CONSTANTS.NOTIFICATION_RELATION_TYPES.WALLET_NUM,
                 relationValue: reduxState.UserDetails.wallets[0].id,
+                includeDeletedMessages: 'N',
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -126,6 +127,7 @@ export const Notifications = (props: Props) => {
                 dispatch(SetToast(t('notifications.messages.2'), 'success'));
             }
             setIsLoaderShowing(false);
+            callAPI(0);
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             setIsLoaderShowing(false);

@@ -68,6 +68,7 @@ export type WalletToMerchantValidationReqType = {
     paymentType: string,
     sourceWalletNum?: string,
     targetTerminalId: number,
+    qrType: string,
 }
 
 export type WalletToMerchantValidationResType = {

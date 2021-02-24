@@ -48,7 +48,7 @@ class API extends _APIErrorCodes {
             'X-Longitude': data.long || this.headerData.long || '456',
             'X-Client-Id': '1278490422',
             'X-Client-Secret': '64',
-            'X-Security-Token': data.securityToken || this.headerData.securityToken,
+            'X-Security-Token': data.securityToken || this.headerData.securityToken ||undefined,
             'X-Refresh-Security-Token': data.refreshSecurityToken || this.headerData.refreshSecurityToken,
             'X-OTP-Token': data.otpToken || this.headerData.otpToken,
             'X-Principle-Id': data.principleId || this.headerData.principleId,
@@ -56,6 +56,18 @@ class API extends _APIErrorCodes {
         };
         //update previous header if there is any update
         this.headerData = {...this.headerData, data};
+        for(const hed in this.headerData){
+            if(this.headerData[hed] === undefined){
+                delete this.headerData[hed];
+            }
+        }
+        for(const hed in newHeader){
+            if(newHeader[hed] === undefined){
+                delete newHeader[hed];
+            }
+        }
+        console.log("gkfdgjiodjfgopiSEHfioHOFGIhdOFIhfioddHOI",this.headerData);
+        console.log("newHeader",newHeader);
         return (newHeader);
     };
 

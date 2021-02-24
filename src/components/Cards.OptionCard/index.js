@@ -18,7 +18,7 @@ export type OptionCardProps = {
     primaryAction: { label: string, action: ()=>void, type?: string, isDisabled?: boolean },
     secondaryAction: { label: string, action: ()=>void, style?: string, isDisabled?: boolean, },
     style?: *,
-    benefitType:string,
+    benefitType?:string,
 };
 export const Cards_OptionCard = (props: OptionCardProps) => {
     console.log("here is your benefitType",props.benefitType);
@@ -31,7 +31,9 @@ export const Cards_OptionCard = (props: OptionCardProps) => {
                         props.icon &&
                         <View style={style.badgeContainer}>
                             <Icon name={'Badge'} fill={'#F6B6B6'} width={40} height={40}/>
-                            <Text size={1} weight={'light'} style={{fontSize: 10, marginTop: 5, color: 'white'}}>{props.benefitType}</Text>
+                            <Text size={1} weight={'light'} style={{fontSize: 10, marginTop: 5, color: 'white'}}>
+                                {props.benefitType}
+                            </Text>
                         </View>
                     }
                     <View style={style.textContainer}>

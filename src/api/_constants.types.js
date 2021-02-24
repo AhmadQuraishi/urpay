@@ -51,6 +51,11 @@ export interface APIConstantsInterface {
         REQUESTED: string,
     };
 
+    WALLET_TO_MERCHANT_VALIDATE_QR_TYPE: {
+        STATIC: string,
+        DYNAMIC: string
+    }
+
     BENEFICIARIES_TYPE: {
         LOCAL: string,
     };

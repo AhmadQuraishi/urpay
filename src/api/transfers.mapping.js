@@ -125,11 +125,11 @@ class TransfersMapping {
             transactionRequestType: req.paymentType,
             sourceWalletNumber: req.sourceWalletNum,
             targetTerminalId: req.targetTerminalId,
+            qrType: req.qrType,
         });
     }
 
     walletToMerchantValidationRes(res: any): { body: WalletToMerchantValidationResType } & APIResponseType {
-        console.log('----', res);
         const body = res.body;
         const header = res.header;
 

@@ -27,7 +27,7 @@ export const Registration_OTP = (props: Props) => {
                 setSubmitting(true);
                 //call OTP API
                 const response = await API.API_Calls.Authentication.validateOTP({
-                    purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION,
+                    purpose: reduxState.LoginProcessStatues.otpPurpose,
                     mobileNumber: reduxState.LoginProcessStatues.mobile,
                     otp: OTP,
                     otpRef: reduxState.LoginProcessStatues.otpRef,
@@ -61,7 +61,7 @@ export const Registration_OTP = (props: Props) => {
             const response = await API.API_Calls.Authentication.resendOTP({
                 otpRef: reduxState.LoginProcessStatues.otpRef,
                 mobileNumber: reduxState.LoginProcessStatues.mobile,
-                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION,
+                purpose:reduxState.LoginProcessStatues.otpPurpose,
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));

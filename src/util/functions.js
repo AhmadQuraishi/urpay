@@ -823,6 +823,8 @@ class Functions {
                 return i18n.t('general.transactionRequestType.CONSUMER_MONEY_REQUEST');
             case Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
                 return i18n.t('general.transactionRequestType.MERCHANT_PAYMENT_REQUEST');
+            case Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR:
+                return i18n.t('general.transactionRequestType.PAY_MERCHANT_QR');
             default:
                 return '---';
         }
@@ -933,8 +935,7 @@ class Functions {
                     dateTime: txnData.timeFormat,
                 };
                 break;
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR:
                 title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 showData = {
                     id: txnData.transactionReferenceId,
@@ -1160,8 +1161,7 @@ class Functions {
                     actionsList: [Constants.ACTIONS_LIST.SHARE, Constants.ACTIONS_LIST.SPLIT],
                 };
                 break;
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);

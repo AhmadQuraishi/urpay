@@ -572,7 +572,10 @@ class AuthenticationMapping {
     }
     passwordResetRulesInquiryReq(req:PasswordResetRulesInquiryReqType){
         if(req.isLogedIn){
-            return({})
+            return({
+                mobileNumber : req.mobileNumber
+
+            })
         }
         return({
 

@@ -68,8 +68,8 @@ export const Login_Passcode = (props: Props) => {
     const onForgotPassword =React.useCallback(async()=>{
         try {
             setSubmitting(true);
-            console.log("helllo");
-            API.setHeaderData({"X-Security-Token":undefined})
+
+
 
             const rulesInquiry = await API.API_Calls.Authentication.passwordResetRulesInquiry({
                 mobileNumber : reduxState.LoginProcessStatues.mobile,

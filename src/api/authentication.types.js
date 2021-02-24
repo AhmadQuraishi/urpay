@@ -229,13 +229,13 @@ export type PasswordResetAuthorizationResType = {
 
 
 export type PasswordResetRulesInquiryReqType = {
-    mobileNumber: string,
+    mobileNumber?: string,
     isLogedIn:boolean
 }
 
 export type PasswordResetRulesInquiryResType = {
-    isAllowed: boolean,
-    isOTPRequired: boolean,
+    isAllowed?: boolean,
+    isOTPRequired?: boolean,
     validationFields?: Array<string>
 }
 

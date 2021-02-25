@@ -29,7 +29,7 @@ class CardsMapping {
 
     getCardsDetailsReq(req: GetCardsDetailsReqType): any {
         return ({
-            customerCode: req.customerCode,
+            CustomerCode: req.customerCode,
         });
     }
 
@@ -159,7 +159,6 @@ class CardsMapping {
         const body = res.body;
         const header = res.header;
         const httpHeader = res.http_header;
-        console.log('-------httpHeader: ', httpHeader);
 
         const validate = this.validate(header);
 
@@ -171,7 +170,6 @@ class CardsMapping {
             });
         }
 
-        console.log('------>', JSON.stringify(body.CardDetailsList));
         return (
             {
                 withError: false,
@@ -231,9 +229,9 @@ class CardsMapping {
 
     getCardFeeReq(req: GetCardFeeReqType): any {
         return ({
-            cardProductCode: req.CardProductCode,
-            feeCode: req.FeeCode,
-            vpan: req.Vpan,
+            CardProductCode: req.cardProductCode,
+            FeeCode: req.feeCode,
+            Vpan: req.vpan,
         });
     }
 

@@ -74,20 +74,20 @@ export const Cards_Add_SelectTheme = (props: Props) => {
                     userId: reduxState.UserDetails.consumerId || '',
                     walletNumber: reduxState.UserDetails.wallets[0].id,
                 });
-                const response = await API.API_Calls.Cards.cardIssuance({
-                    applicationAddress: address.type === 'plastic' ? {
-                        city: address.address.city.value,
-                        addressRole: addressRole,
-                    } : {},
-                    cardProduct: cardProduct,
-                    cardType: cardType,
-                    embossingName: reduxState.UserDetails.consumerName.en,
-                    userId: reduxState.UserDetails.consumerId,
-                    walletNumber: reduxState.UserDetails.wallets[0].id,
-                });
-                if (response.withError === true) {
-                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                }
+                // const response = await API.API_Calls.Cards.cardIssuance({
+                //     applicationAddress: address.type === 'plastic' ? {
+                //         city: address.address.city.value,
+                //         addressRole: addressRole,
+                //     } : {},
+                //     cardProduct: cardProduct,
+                //     cardType: cardType,
+                //     embossingName: reduxState.UserDetails.consumerName.en,
+                //     userId: reduxState.UserDetails.consumerId,
+                //     walletNumber: reduxState.UserDetails.wallets[0].id,
+                // });
+                // if (response.withError === true) {
+                //     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                // }
                 // props.navigation.push(PrivateRoutes.CARDS.ADD_NEW_ADDRESS);
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));

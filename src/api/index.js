@@ -54,7 +54,7 @@ class API extends _APIErrorCodes {
             'X-OTP-Token': data.otpToken || this.headerData.otpToken,
             'X-Principle-Id': data.principleId || this.headerData.principleId,
             'X-Principle-Type': data.principleType || this.headerData.principleType,
-            'X-List-Vpan-Token': data.cardsToken || this.headerData.cardsToken,
+            'X-List-VPAN-Token': data.cardsToken || this.headerData.cardsToken,
         };
         //update previous header if there is any update
         this.headerData = {...this.headerData, data};

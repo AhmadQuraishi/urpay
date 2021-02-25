@@ -251,7 +251,7 @@ export const Cards = (props: Props) => {
                                 {
                                     cardDetails ? null :
                                         <View style={style.addButton}>
-                                            <AddCardButton title={'Add New Card'} onPress={goBack}/>
+                                            <AddCardButton title={'Add New Card'} onPress={addNewCard}/>
                                         </View>
                                 }
                                 {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}

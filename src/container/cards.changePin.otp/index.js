@@ -11,20 +11,26 @@ import type { ReducerTypes } from "../../redux/redux.reducers";
 import { useDispatch, useSelector } from "react-redux";
 import { PrivateRoutes, PublicRoutes } from "../../routes/RoutesList";
 import OTP from "../../components/OTP";
+import { SetCardsFlow } from "../../redux/redux.actions/setCardsFlow";
 
 
-export const Change_PinCode = (props: Props) => {
+export const Change_PinCode_OTP = (props: Props) => {
   const { t, i18n } = useTranslation();
   const reduxState: ReducerTypes = useSelector(state => state);
   const dispatch = useDispatch();
   const [submitting, setSubmitting] = React.useState(false);
+  const otpRef = React.useRef();
+
+  React.useEffect(() => {
+    generateOTP();
+  }, []);
 
 
   const generateOTP = async () => {
     try {
       const response = await API.API_Calls.Authentication.generateOTP({
         mobileNumber: reduxState.UserDetails.mobile,
-        purpose: Util.Constants.OTP_GENERATION_PURPOSE.CREATE_BENEFICIARY,
+        purpose: Util.Constants.OTP_GENERATION_PURPOSE.CARD_CHANGE_PIN,
       });
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
@@ -41,7 +47,7 @@ export const Change_PinCode = (props: Props) => {
       setSubmitting(true);
       const response = await API.API_Calls.Authentication.resendOTP({
         mobileNumber: reduxState.UserDetails.mobile,
-        purpose: Util.Constants.OTP_GENERATION_PURPOSE.CREATE_BENEFICIARY,
+        purpose: Util.Constants.OTP_GENERATION_PURPOSE.CARD_CHANGE_PIN,
         otpRef: otpRef.current,
       });
       if (response.withError === true) {
@@ -63,12 +69,16 @@ export const Change_PinCode = (props: Props) => {
         otp: otp,
         otpRef: otpRef.current,
         mobileNumber: reduxState.UserDetails.mobile,
-        purpose: Util.Constants.OTP_GENERATION_PURPOSE.CREATE_BENEFICIARY,
+        purpose: Util.Constants.OTP_GENERATION_PURPOSE.CARD_CHANGE_PIN,
       });
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
         setSubmitting(false);
         return;
+      } else {
+        //set OTP in reducer
+        dispatch(SetCardsFlow({ vPan: props.route.params.vPan }));
+        props.navigation.navigate("Login_Passcode");
       }
     } catch (e) {
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
@@ -76,32 +86,31 @@ export const Change_PinCode = (props: Props) => {
       return;
     }
 
-    try {
-      const reqData = props.route.params.data;
-      const response = await API.API_Calls.Beneficiaries.createBeneficiary({
-        accountHolderName: reqData.fullName,
-        bankId: reqData.bankCode,
-        iban: reqData.iban,
-        nickName: reqData.nickName,
-        relationship: reqData.relationship,
-        type: reqData.type,
-      });
-      if (response.withError === true) {
-        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
-        setSubmitting(false);
-      }
-      setSubmitting(false);
-      props.navigation.push(PrivateRoutes.DASHBOARD.SEND_MONEY_ADD_BENEFICIARY_CONFIRM_SUCCESS, {
-        id: response.body.id,
-        data: props.route.params.data,
-      });
-    } catch (e) {
-      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
-    }
+    // try {
+    //   const reqData = props.route.params.data;
+    //   const response = await API.API_Calls.Cards.cardPinManage({
+    //     Vpan: reqData.Vpan,
+    //     expiryDate: reqData.ExpiryDate,
+    //     oldPin:  reqData.OldPin,
+    //     newPin:  reqData.NewPin,
+    //     customerCode:  reqData.CustomerCode
+    //   });
+    //   if (response.withError === true) {
+    //     dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+    //     setSubmitting(false);
+    //   }
+    //   setSubmitting(false);
+    //   props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE, {
+    //     id: response.body.id,
+    //     data: props.route.params.data,
+    //   });
+    // } catch (e) {
+    //   dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+    // }
   };
   const close = () => {
     //if the user clicks on back we will redirect to Cards page
-    props.navigation.push("Cards");
+    props.navigation.push("Cards", {});
   };
 
 
@@ -113,7 +122,6 @@ export const Change_PinCode = (props: Props) => {
       {/*          forgotPasswordVisable={true}*/}
       {/*          forgotPasswordAction={onForgotPassword}*/}
       {/*          title={t('authentication.passcode')} />*/}
-
       <OTP close={close} onSubmit={onSubmit} resendAction={resendOTP} submitting={submitting} />
 
       <Loader visible={submitting} />

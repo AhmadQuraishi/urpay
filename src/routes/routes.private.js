@@ -7,7 +7,6 @@ import i18n from '../i18next/i18n';
 import {DrawerContent} from '../components/Navigation.DrawerNav/drawerContent';
 import TabNavigationContent from '../components/Navigation.TabNav';
 import {PrivateRoutes as PRV_Routes} from './RoutesList';
-
 import Profile from '../container/profile';
 import {TopupList} from '../container/topup.list';
 import {Topup_Success} from '../container/topup.success';
@@ -30,17 +29,19 @@ import HelpCenter from '../container/helpCenter';
 import {Cards} from '../container/cards';
 import {View} from 'react-native';
 import {Profile_Limits} from '../container/profile.limits';
-import FAQList from '../container/helpCenter.FAQ';
-import {Cards_AddNewCard} from '../container/cards.add.selectCard';
-import {Cards_Add_SelectTheme} from '../container/cards.add.selectTheme';
-import {SplitBill} from '../container/splitBill';
-import {Profile_ManageDevices} from '../container/profile.manageDevices';
-import {Beneficiaries_SendMoney_Confirm} from '../container/sendMoney.beneficiaries.confirm';
-import {CreateBeneficiary_OTP} from '../container/sendMoney.beneficiaries.otp';
-import {CreateBeneficiary_Success} from '../container/sendMoney.beneficiaries.success';
-import {Requests_RequestDetails} from '../container/requests.requestDetails';
+import FAQList from "../container/helpCenter.FAQ";
+import { Cards_AddNewCard } from "../container/cards.add.selectCard";
+import { Cards_Add_SelectTheme } from "../container/cards.add.selectTheme";
+import { SplitBill } from "../container/splitBill";
+import { Profile_ManageDevices } from "../container/profile.manageDevices";
+import { Beneficiaries_SendMoney_Confirm } from "../container/sendMoney.beneficiaries.confirm";
+import { CreateBeneficiary_OTP } from "../container/sendMoney.beneficiaries.otp";
+import { CreateBeneficiary_Success } from "../container/sendMoney.beneficiaries.success";
+import { Requests_RequestDetails } from "../container/requests.requestDetails";
 import { Addresses_Create } from "../container/addresses.create";
-import { Change_PinCode } from "../container/cards.changePin.otp";
+import { Change_PinCode_OTP } from "../container/cards.changePin.otp";
+import { Change_PinCode_Passcode } from "../container/cards.changePin.passcode";
+import { Change_PinCode_Passcode_Confirm } from "../container/cards.changePin.passcode.confirmation";
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -48,9 +49,9 @@ const Drawer = createDrawerNavigator();
 
 
 const DashboardRoutes = () => {
-    return (
-        <StackNavigation.Navigator headerMode={'none'}>
-            <StackNavigation.Screen name={'dashboard'} component={Dashboard}/>
+  return (
+    <StackNavigation.Navigator headerMode={"none"}>
+      <StackNavigation.Screen name={"dashboard"} component={Dashboard} />
             <StackNavigation.Screen name={'Profile'} component={Profile}/>
             <StackNavigation.Screen name={'TopupList'} component={TopupList}/>
             <StackNavigation.Screen name={'TopupEnterAmount'} component={Topup_EnterAmount_V2}/>
@@ -109,13 +110,16 @@ const TransactionsListRoutes = () => {
 
 const CardsListRoutes = () => {
     return (
-        <StackNavigation.Navigator headerMode={'none'}>
-            <StackNavigation.Screen name={'Cards'} component={Cards}/>
-            <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW} component={Cards_AddNewCard}/>
-            <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_SELECT_THEME} component={Cards_Add_SelectTheme}/>
-          <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_ADDRESS} component={Addresses_Create} />
-          <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN} component={Change_PinCode} />
-        </StackNavigation.Navigator>
+      <StackNavigation.Navigator headerMode={"none"}>
+        <StackNavigation.Screen name={"Cards"} component={Cards} />
+        <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW} component={Cards_AddNewCard} />
+        <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_SELECT_THEME} component={Cards_Add_SelectTheme} />
+        <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_ADDRESS} component={Addresses_Create} />
+        <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_OTP} component={Change_PinCode_OTP} />
+        <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_PASSCODE} component={Change_PinCode_Passcode} />
+        <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_PASSCODE_CONFIRM}
+                                component={Change_PinCode_Passcode_Confirm} />
+      </StackNavigation.Navigator>
     );
 };
 

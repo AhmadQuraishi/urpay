@@ -605,6 +605,17 @@ export const en = {
     },
     cards: {
         verificationCode: "Verification Code",
+        messages: {
+            1: "Please enter the code sent to mobile number",
+            2: "Please set your 4 digit pin code",
+            3: "Please re-enter your 4 digit pin code",
+            4: "Customer should not disclose PIN to any-body,including to bank officials. Customers should change the PIN" +
+              " at regular intervals ",
+            5: "",
+            6: "",
+
+
+        },
     },
 };
 

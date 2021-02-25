@@ -41,7 +41,7 @@ export const Question = (props) => {
         <>
             <TouchableWithoutFeedback onPress={() => setshowanswer(!Answer)}>
                 <View style={style.questionContainer}>
-                    <Text style={{color: AppStyles.base_color_4, maxWidth: '90%'}} weight={'bold'}
+                    <Text style={{color: AppStyles.base_color_2, maxWidth: '90%'}} weight={'bold'}
                           size={5}>{item.question.text.en}</Text>
 
                     <Icon name={'DownArrow'} width={10} height={10} fill={'black'}/>

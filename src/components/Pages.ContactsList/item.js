@@ -127,6 +127,13 @@ export const SendMoney_Item = (props: ContactItemPropsType) => {
                         props.isUrPay === false && props.type === 'mobile' &&
                         <Button label={'Invite'} action={invite} type={'tertiary'} style={style.actionButt}/>
                     }
+                    {
+                        props.type === 'beneficiaries' &&
+                        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                            <Icon name={'SarieLogo'} width={25} height={25} fill={AppStyles.primary_color_2}/>
+                            <Flag size={24} code={'SA'} type={'flat'} style={{marginLeft: 5}}/>
+                        </View>
+                    }
                 </View>
             </View>
             <Loader visible={loading}/>

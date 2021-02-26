@@ -116,6 +116,7 @@ import STC from '../../assets/icons/stc.svg';
 import Info from '../../assets/icons/infoIcon.svg';
 import Delete from '../../assets/icons/delete.svg';
 import Android from '../../assets/icons/android.svg';
+import SarieLogo from '../../assets/icons/SARIE-logoicon.svg';
 import IOS from '../../assets/icons/apple.svg';
 import {Util} from '../../util';
 import i18n from '../../i18next/i18n';
@@ -352,6 +353,10 @@ function Icon(props: Props): any {
         case 'Pakistan_Flag':
             return <Pakistan_Flag {...props} width={width} height={height} fill={fill}
                                   style={[style]}/>;
+        case 'SarieLogo':
+            return <SarieLogo {...props} width={width} height={height} fill={fill}
+                              style={[style]}/>;
+
 
 
         //=================================== LOTTIE ========================

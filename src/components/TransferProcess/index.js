@@ -446,11 +446,12 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     return;
                 }
+                console.log('RESPONS: ', response.body);
                 setTxnDetails({
                     txnAmt: null,
-                    vatAmt: 12,
-                    feeAmt: 3,
-                    total: props.amount,
+                    vatAmt: 0,
+                    feeAmt: response.body.applicableFeeList ? response.body.applicableFeeList[0].feeAmount : 0,
+                    total: response.body.applicableFeeList ? response.body.applicableFeeList[0].feeAmount : 0,
                 });
             } catch (e) {
                 confirmModalRef.current.onClose();

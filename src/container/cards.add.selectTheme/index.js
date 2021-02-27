@@ -115,7 +115,7 @@ export const Cards_Add_SelectTheme = (props: Props) => {
                 {
                     txnDetails !== null &&
                     <TransferProcess transferType={'issueNewCard'}
-                                     sendTo={txnDetails} amount={15}
+                                     sendTo={txnDetails} amount={0}
                                      close={closeTxn}/>
                 }
             </>

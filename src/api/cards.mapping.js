@@ -80,10 +80,10 @@ class CardsMapping {
                     cardDetailsList: body.CardDetailsList?.map(elm => ({
                         cardDetails: {
                             responseCardIdentifier: {
-                                pan: elm.CardDetails.ResponseCardIdentifier.Pan,
-                                maskedPan: elm.CardDetails.ResponseCardIdentifier.MaskedPan,
-                                vPan: elm.CardDetails.ResponseCardIdentifier.VPan,
-                                seqno: elm.CardDetails.ResponseCardIdentifier.Seqno,
+                                pan: elm.CardDetails.ResponseCardIdentifier?.Pan,
+                                maskedPan: elm.CardDetails.ResponseCardIdentifier?.MaskedPan,
+                                vPan: elm.CardDetails.ResponseCardIdentifier?.VPan,
+                                seqno: elm.CardDetails.ResponseCardIdentifier?.Seqno,
                             },
                             expiryDate: elm.CardDetails.ExpiryDate,
                             effectiveDate: elm.CardDetails.EffectiveDate,
@@ -256,12 +256,12 @@ class CardsMapping {
                 body: {
 
                     responseCardIdentifier: {
-                        pan: body.ResponseCardIdentifier.Pan,
-                        maskedPan: body.ResponseCardIdentifier.MaskedPan,
-                        vPan: body.ResponseCardIdentifier.VPan,
-                        seqno: body.ResponseCardIdentifier.Seqno,
+                        pan: body.ResponseCardIdentifier?.Pan,
+                        maskedPan: body.ResponseCardIdentifier?.MaskedPan,
+                        vPan: body.ResponseCardIdentifier?.VPan,
+                        seqno: body.ResponseCardIdentifier?.Seqno,
                     },
-                    applicableFeeList: body.ApplicableFeeList.map(elm => ({
+                    applicableFeeList: body.ApplicableFeeList?.map(elm => ({
                         feeProfileCode: elm.FeeProfileCode,
                         feeProfileDescription: elm.FeeProfileDescription,
                         feeOperation: {

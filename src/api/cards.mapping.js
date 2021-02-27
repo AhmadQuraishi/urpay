@@ -50,7 +50,7 @@ class CardsMapping {
                 withError: false,
                 body: {
 
-                    accountDetailsList: body.AccountDetailsList.map(x => (
+                    accountDetailsList: body.AccountDetailsList?.map(x => (
                         {
                             accountDetails:
                                 {
@@ -77,7 +77,7 @@ class CardsMapping {
                                     userData5: x.AccountDetails.UserData5,
                                 },
                         })),
-                    cardDetailsList: body.CardDetailsList.map(elm => ({
+                    cardDetailsList: body.CardDetailsList?.map(elm => ({
                         cardDetails: {
                             responseCardIdentifier: {
                                 pan: elm.CardDetails.ResponseCardIdentifier.Pan,
@@ -112,7 +112,7 @@ class CardsMapping {
                             userData4: elm.CardDetails.UserData4,
                             userData5: elm.CardDetails.UserData5,
                             memo: elm.CardDetails.Memo,
-                            cardAuthorizationParameters: elm.CardDetails.CardAuthorizationParameters.map(element => (
+                            cardAuthorizationParameters: elm.CardDetails.CardAuthorizationParameters?.map(element => (
                                 {
                                     position: element.Position,
                                     value: element.Value,
@@ -122,7 +122,7 @@ class CardsMapping {
                             l10NFirstName: elm.CardDetails.L10NFirstName,
                             l10NLastName: elm.CardDetails.L10NLastName,
                         },
-                        cardPinDetailsList: elm.CardPinDetailsList.map(xyz => ({
+                        cardPinDetailsList: elm.CardPinDetailsList?.map(xyz => ({
                             pinTries: xyz.PinTries,
                             pinType: xyz.PinType,
                             dateSet: xyz.DateSet,
@@ -134,7 +134,7 @@ class CardsMapping {
                             description: elm.CardProduct.Description,
                             bin: elm.CardProduct.Bin,
                             deniedServices: elm.CardProduct.DeniedServices,
-                            localeDescriptionsList: elm.CardProduct.LocaleDescriptionsList.map(asd => (
+                            localeDescriptionsList: elm.CardProduct.LocaleDescriptionsList?.map(asd => (
                                 {
                                     locale: asd.Locale,
                                     shortDescription: asd.ShortDescription,
@@ -449,7 +449,7 @@ class CardsMapping {
                             userData4: elm.UserData4,
                             userData5: elm.UserData5,
                             memo: elm.Memo,
-                            cardAuthorizationParameters: elm.CardAuthorizationParameters.map(x => (
+                            cardAuthorizationParameters: elm.CardAuthorizationParameters?.map(x => (
                                 {
                                     position: x.Position,
                                     value: x.Value,
@@ -1034,7 +1034,7 @@ class CardsMapping {
                     UserData4: body.CardDetails.UserData4,
                     UserData5: body.CardDetails.UserData5,
                     Memo: body.CardDetails.Memo,
-                    CardAuthorizationParameters: body.CardDetails.CardAuthorizationParameters.map(element => ({
+                    CardAuthorizationParameters: body.CardDetails.CardAuthorizationParameters?.map(element => ({
                         Position: element.Position,
                         Value: element.Value,
                     })),

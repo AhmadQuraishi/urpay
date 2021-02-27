@@ -27,7 +27,7 @@ import {Registration_AbsherVerification_OTP} from '../container/auth.registratio
 import {Dashboard_Camera} from '../container/dashboard/camera';
 import HelpCenter from '../container/helpCenter';
 import {Cards} from '../container/cards';
-import {View} from "react-native"
+import {View} from 'react-native';
 import {Profile_Limits} from '../container/profile.limits';
 import FAQList from '../container/helpCenter.FAQ';
 import {SplitBill} from '../container/splitBill';
@@ -36,6 +36,7 @@ import {Beneficiaries_SendMoney_Confirm} from '../container/sendMoney.beneficiar
 import {CreateBeneficiary_OTP} from '../container/sendMoney.beneficiaries.otp';
 import {CreateBeneficiary_Success} from '../container/sendMoney.beneficiaries.success';
 import {Requests_RequestDetails} from '../container/requests.requestDetails';
+import {Requests_BulkRequest} from '../container/requests.bulkRequest';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -116,6 +117,7 @@ const RequestMoneyRoutes = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'requestMoney'} component={RequestMoney}/>
+            <StackNavigation.Screen name={'bulkRequest'} component={Requests_BulkRequest}/>
         </StackNavigation.Navigator>
     );
 };
@@ -128,8 +130,6 @@ const RequestsList = () => {
         </StackNavigation.Navigator>
     );
 };
-
-
 
 
 const PrivateRoutes = () => ([
@@ -167,7 +167,7 @@ const PrivateRoutes = () => ([
     {
         iconName: 'More',
         label: i18n.t('general.more'),
-        component: "",
+        component: '',
         name: 'MoreNav',
 
     },

@@ -29,6 +29,7 @@ export const PrivateRoutes = {
         REQUEST: 'requestMoney',
         LIST: 'requestsList',
         DETAILS: 'requestMoneyDetails',
+        BULK_REQUEST: 'bulkRequest',
     },
 };
 export const PublicRoutes = {

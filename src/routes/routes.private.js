@@ -111,8 +111,8 @@ const TransactionsListRoutes = () => {
 
 const CardsListRoutes = () => {
     return (
-      <StackNavigation.Navigator headerMode={"none"}>
-        <StackNavigation.Screen name={"Cards"} component={Cards} />
+        <StackNavigation.Navigator headerMode={'none'}>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.CARDS_LIST} component={Cards}/>
         <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW} component={Cards_AddNewCard} />
         <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_SELECT_THEME} component={Cards_Add_SelectTheme} />
         <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_ADDRESS} component={Addresses_Create} />

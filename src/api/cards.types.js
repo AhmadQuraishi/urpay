@@ -8,7 +8,8 @@ export interface CardsInterface {
 
     cardManage(req: CardManageReqType): Promise<{ body: CardManageResType } & APIResponseType>,
 
-    //getCardFee(req: GetCardFeeReqType): Promise<{ body: GetCardFeeResType } & APIResponseType>,
+    getCardFee(req: GetCardFeeReqType): Promise<{ body: GetCardFeeResType } & APIResponseType>,
+
     cardCancel(req: CardCancelReqType): Promise<{ body: CardCancelResType } & APIResponseType>,
 
     cardClaimManage(req: CardClaimManageReqType): Promise<{ body: CardClaimManageResType } & APIResponseType>,
@@ -25,7 +26,7 @@ export interface CardsInterface {
 
     cardEmbossingInfoInquiry(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
 
-  cardRiskPreferencesInquiry(req: GetCardEmbossingInfoReqType): Promise<{ body: GetCardEmbossingInfoResType } & APIResponseType>,
+    cardRiskPreferencesInquiry(req: GetCardEmbossingInfoReqType): Promise<{ body: GetCardEmbossingInfoResType } & APIResponseType>,
 
     creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>
 }
@@ -132,6 +133,7 @@ export type GetCardsListInquiryReqType = {
     consumerId: string
 }
 export type GetCardsListInquiryResType = {
+    cardsListToken: string,
     cardDetailsList:
         {
             cardDetails: {
@@ -435,100 +437,100 @@ export type CardClaimsInquiryReqType = {
 }
 export type CardClaimsInquiryResType = {
     ClaimId: number,
-  TlogId: number,
-  ClaimStatus: number,
-  ResponseCardIdentifier: {
-    MaskedPan: string,
-    VPan: string,
-    Seqno: number
-  },
-  TransactionDetails: {
     TlogId: number,
-      Stan: number,
-      RetreivalReferenceNumber: string,
-      ResponseCardIdentifier: {
+    ClaimStatus: number,
+    ResponseCardIdentifier: {
         MaskedPan: string,
         VPan: string,
         Seqno: number
-      },
-      CardAcceptorLocation: string,
-      Mcc: number,
-      AcquirerCountry: string,
-      AcquirerCountryDetails: {
-        IsoCode: string,
-        Alpha3: string,
-        Alpha2: string,
-        DefaultCurrency: {
-          CurrCode: string,
-          AlphaCode: string
+    },
+    TransactionDetails: {
+        TlogId: number,
+        Stan: number,
+        RetreivalReferenceNumber: string,
+        ResponseCardIdentifier: {
+            MaskedPan: string,
+            VPan: string,
+            Seqno: number
         },
-        Description:
-          {
-            Language: string,
-            Description: string
-          }[]
+        CardAcceptorLocation: string,
+        Mcc: number,
+        AcquirerCountry: string,
+        AcquirerCountryDetails: {
+            IsoCode: string,
+            Alpha3: string,
+            Alpha2: string,
+            DefaultCurrency: {
+                CurrCode: string,
+                AlphaCode: string
+            },
+            Description:
+                {
+                    Language: string,
+                    Description: string
+                }[]
 
-            },
-            TransmissionDate: string,
-            TransmissionTime: string,
-            DateLocal: string,
-            TimeLocal: string,
-            TransactionStatus: number,
-            TransactionAmount: {
-                Amount: number,
-                Currency: {
-                    CurrCode: string,
-                    AlphaCode: string
-                }
-            },
-            BillingAmount: {
-                Amount: number,
-                Currency: {
-                    CurrCode: string,
-                    AlphaCode: string
-                }
-            },
-            ActionCode: number,
-            ResponseCode: string,
-            SystemDate: string,
-            MessageClass: 1,
-            TransctionCode: number,
-            CardAcceptorId: string,
-            CardAcceptorName: string,
-            CardAcceptorCity: string,
-            ApprovalCode: string,
-            AcquirerId: string,
-            OriginalTransmissionDate: string,
-            OriginalTransmissionTime: string,
-            OriginalMessageClass: number,
-            RejectionReason: number,
-            AccountNumber: string,
-            CommissionAmount: {
-                Amount: number,
-                Currency: {
-                    CurrCode: string,
-                    AlphaCode: string
-                }
-            },
-            Pending: boolean,
-            RejectionDebugText: string
-        }
+        },
+        TransmissionDate: string,
+        TransmissionTime: string,
+        DateLocal: string,
+        TimeLocal: string,
+        TransactionStatus: number,
+        TransactionAmount: {
+            Amount: number,
+            Currency: {
+                CurrCode: string,
+                AlphaCode: string
+            }
+        },
+        BillingAmount: {
+            Amount: number,
+            Currency: {
+                CurrCode: string,
+                AlphaCode: string
+            }
+        },
+        ActionCode: number,
+        ResponseCode: string,
+        SystemDate: string,
+        MessageClass: 1,
+        TransctionCode: number,
+        CardAcceptorId: string,
+        CardAcceptorName: string,
+        CardAcceptorCity: string,
+        ApprovalCode: string,
+        AcquirerId: string,
+        OriginalTransmissionDate: string,
+        OriginalTransmissionTime: string,
+        OriginalMessageClass: number,
+        RejectionReason: number,
+        AccountNumber: string,
+        CommissionAmount: {
+            Amount: number,
+            Currency: {
+                CurrCode: string,
+                AlphaCode: string
+            }
+        },
+        Pending: boolean,
+        RejectionDebugText: string
+    }
 
-    }[]
+}[]
 
 export type CardFailoverManageReqType = {
-  Vpan: string,
-  customerCode: string,
-  accountPriorityEntryList:
-    {
-      accountIdentifier: {
-        accountNumber: string,
-        institutionCode: string
-      },
-      priority: number
-    }[]
+    Vpan: string,
+    customerCode: string,
+    accountPriorityEntryList:
+        {
+            accountIdentifier: {
+                accountNumber: string,
+                institutionCode: string
+            },
+            priority: number
+        }[]
 
-    }
+}
 export type CardFailoverManageResType = {}
 
 export type CardIssuanceReqType = {

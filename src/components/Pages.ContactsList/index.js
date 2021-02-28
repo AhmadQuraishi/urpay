@@ -156,7 +156,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         return new Promise(async (resolve, reject) => {
             try {
                 const response = await API.API_Calls.Beneficiaries.getBeneficiaries({
-                    limit: 100,
+                    limit: 20,
                     offset: 0,
                     type: API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL,
                 });

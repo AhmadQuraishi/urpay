@@ -129,6 +129,7 @@ export type APIHeaderType = {
     otpToken?: string,
     principleId?: string,
     principleType?: string,
+    cardsToken?:string,
 }
 
 export type IDTypeTyps = string;
@@ -143,6 +144,7 @@ export type APIResponseHeaderType = {
     otpToken?: string,
     principleId?: string,
     principleType?: string,
+    cardsToken?:string,
 }
 
 export type APIResponseType = {

@@ -3,6 +3,7 @@
 import {ScrollView} from 'react-native';
 import React from 'react';
 import Keychain from 'react-native-keychain';
+import API from '../api';
 import {Util} from './index';
 
 class Constants {
@@ -272,7 +273,7 @@ VwIDAQAB
 
     CARDS_PRODUCTS_LIST = [
         {
-            id: 'a',
+            id: API.CONSTANTS.CARDS_PRODUCTS.VISA_PLATINUM_MULTI_CURRENCY,
             title: 'Platinum',
             subTitle: 'Multi Currency Card',
             type: this.CREDIT_CARD_TYPES.VISA,
@@ -300,14 +301,14 @@ VwIDAQAB
             themes: [
                 {
                     id: 'aa',
-                    title:'Platinum - Royal',
+                    title: 'Platinum - Royal',
                     bg: '',
                     bgType: 'static',
                     type: this.CREDIT_CARD_TYPES.VISA,
                 },
                 {
                     id: 'bb',
-                    title:'Platinum - Royal',
+                    title: 'Platinum - Royal',
                     bg: '',
                     bgType: 'static',
                     type: this.CREDIT_CARD_TYPES.VISA,
@@ -315,7 +316,7 @@ VwIDAQAB
             ],
         },
         {
-            id: 'b',
+            id: API.CONSTANTS.CARDS_PRODUCTS.VISA_PREPAID_STANDARD,
             title: 'Royal',
             subTitle: 'Multi Currency Card',
             type: this.CREDIT_CARD_TYPES.MASTER,
@@ -343,14 +344,14 @@ VwIDAQAB
             themes: [
                 {
                     id: 'aa',
-                    title:'Platinum - Royal',
+                    title: 'Platinum - Royal',
                     bg: '',
                     bgType: 'static',
                     type: this.CREDIT_CARD_TYPES.VISA,
                 },
                 {
                     id: 'bb',
-                    title:'Platinum - Royal',
+                    title: 'Platinum - Royal',
                     bg: '',
                     bgType: 'static',
                     type: this.CREDIT_CARD_TYPES.VISA,

@@ -83,8 +83,8 @@ export interface APIConstantsInterface {
     }
 
     CARDS_PRODUCTS: {
-        VISA_PLATINUM_MULTI_CURRENCY: '0001',
-        VISA_PREPAID_STANDARD: '0002',
+        VISA_PLATINUM_MULTI_CURRENCY: string,
+        VISA_PREPAID_STANDARD: string,
     }
     CARDS_TYPE: {
         DIGITAL: string,
@@ -93,6 +93,13 @@ export interface APIConstantsInterface {
     CARDS_ADDRESS_ROLE: {
         DEFAULT: number,
         OTHER: number,
+    },
+    CARDS_FEE_CODES: {
+        ISSUE_NEW_CARD: string,
+        REPLACE_DAMAGE: string,
+        REPLACE_LOST: string,
+        CARD_ACTIVATION: string,
+        ANNUAL_FEE: string
     }
 
 }

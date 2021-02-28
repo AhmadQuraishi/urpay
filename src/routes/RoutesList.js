@@ -26,7 +26,7 @@ export const PrivateRoutes = {
         PROFILE_MANAGE_DEVICES: 'ProfileManageDevices',
     },
     CARDS: {
-      ADD_NEW: "addNewCard",
+      CARDS_LIST: 'Cards',ADD_NEW: "addNewCard",
       ADD_NEW_SELECT_THEME: "card_select_theme",
       ADD_NEW_ADDRESS: "add_new_address",
       CHANGE_PIN: "change_pin",

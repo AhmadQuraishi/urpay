@@ -64,7 +64,7 @@ class Constants {
         LOCAL: 'LocalBeneficiary',
     };
 
-    BENEFICIARIES_STATUS: {
+    BENEFICIARIES_STATUS = {
         ACTIVE: 'Active',
         IN_ACTIVE: 'Inactive',
     };
@@ -74,9 +74,9 @@ class Constants {
     };
 
     NOTIFICATION_RELATION_TYPES = {
-        PARTY_ID: "PARTY_ID",
-        WALLET_NUM: "WALLET_NUMBER",
-        TERM_ID: "TERMINAL_ID",
+        PARTY_ID: 'PARTY_ID',
+        WALLET_NUM: 'WALLET_NUMBER',
+        TERM_ID: 'TERMINAL_ID',
     };
 
     NOTIFICATION_MANAGE_MODE = {
@@ -84,21 +84,29 @@ class Constants {
         SINGLE: 'S',
     };
 
-    CARDS_TYPE: {
-        DIGITAL: 'VIRTUAL',
-        PLASTIC: 'PHYSICAL'
+    CARDS_PRODUCTS = {
+        VISA_PLATINUM_MULTI_CURRENCY: '0001',
+        VISA_PREPAID_STANDARD: '0002',
     };
-    CARDS_ADDRESS_ROLE: {
+
+    CARDS_TYPE = {
+        DIGITAL: 'VIRTUAL',
+        PLASTIC: 'PHYSICAL',
+    };
+    CARDS_ADDRESS_ROLE = {
         DEFAULT: 0,
         OTHER: 1,
     };
-    CREDIT_CARD_TYPES = {
-        Multicurrency_Card: "0001",
-        Classic_Prepaid: "0002",
+    CARDS_FEE_CODES = {
+        ISSUE_NEW_CARD: '2010',
+        REPLACE_DAMAGE: '2012',
+        REPLACE_LOST: '2013',
+        CARD_ACTIVATION: '2017',
+        ANNUAL_FEE: '5000',
     };
-    NOTIFICATION_MANAGE_MODE = {
-        ALL: 'A',
-        SINGLE: 'S',
+    CREDIT_CARD_TYPES = {
+        Multicurrency_Card: '0001',
+        Classic_Prepaid: '0002',
     };
 }
 

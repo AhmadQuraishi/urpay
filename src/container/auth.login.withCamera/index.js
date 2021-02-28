@@ -57,8 +57,6 @@ export const Login_WithCamera = (props: Props): * => {
                 AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.MOBILE),
             ]);
 
-            console.log('---->', poi, mobile, name);
-
             if (name) {
                 const {en, ar} = JSON.parse(name);
                 if (i18n.language === 'en') {
@@ -106,8 +104,8 @@ export const Login_WithCamera = (props: Props): * => {
         const result = Util.Functions.GetDataFromQR(code);
         if (result) {
             scannedQRCodeDetails.current = result;
-            await onLogin(true);
-            if (reduxState.UserDetails.consumerStatus === Util.Constants.USER_STATUS.INACTIVE) {
+            const isActive = await onLogin(true);
+            if (isActive === false) {
                 dispatch(SetToast('Your wallet is not active', 'warning'));
                 setEnableQRScanning(true);
                 return;
@@ -183,10 +181,15 @@ export const Login_WithCamera = (props: Props): * => {
         if (deviceId && password) {
             try {
                 setSubmitting(true);
-                await Util.SharedProcess.LoginProcess({passcode: password, lang: i18n.language});
+                const response = await Util.SharedProcess.LoginProcess({passcode: password, lang: i18n.language});
+
                 setSubmitting(false);
                 if (isQRScanning !== true) {
                     dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
+                } else {
+                    if (response.consumerStatus === Util.Constants.USER_STATUS.INACTIVE) {
+                        return Promise.resolve(false);
+                    }
                 }
             } catch (e) {
                 setSubmitting(false);

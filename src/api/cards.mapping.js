@@ -482,30 +482,14 @@ class CardsMapping {
 
     }
 
-    cardManageReq(res: any): { body: CardManageReqType } & APIResponseType {
-
-        const body = res.body;
-        const header = res.header;
-
-        const validate = this.validate(header);
-
-        if (validate !== null) {
-            return ({
-                withError: true,
-                errorCode: validate,
-                body: null,
-            });
-        }
+  cardManageReq(req: any): { body: CardManageReqType } & APIResponseType {
 
         return (
             {
-                withError: false,
-                body: {
-                    action: body.Action,
-                    institutionCode: body.InstitutionCode,
-                    vPan: body.VPan,
-                    customerCode: body.CustomerCode,
-                },
+        Action: req.body.Action,
+        InstitutionCode: req.body.InstitutionCode,
+        VPan: req.body.VPan,
+        CustomerCode: req.body.CustomerCode,
             }
         );
 

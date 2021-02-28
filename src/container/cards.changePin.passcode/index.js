@@ -13,7 +13,7 @@ import { LOGIN_STATUS } from "../../redux/redux.actions/setLoginStatus";
 
 
 type Props = {};
-export const ForgotPasscode_Passcode = (props: Props) => {
+export const Change_PinCode_Passcode = (props: Props) => {
   const { t } = useTranslation();
   const dispatch = useDispatch();
   const reduxState: ReducerTypes = useSelector(state => state);
@@ -48,8 +48,8 @@ export const ForgotPasscode_Passcode = (props: Props) => {
   return (
     <View style={{ flex: 1 }}>
       <Passcode submitting={false} navigation={props.navigation} close={close}
-                message={t("authentication.messages.4")} onSubmit={onSubmit} route={props.route}
-                title={t(" Enter New PassCode")} />
+                message={t("cards.messages.2")} onSubmit={onSubmit} route={props.route}
+                title={t("Enter New PassCode")} />
     </View>
   );
 };

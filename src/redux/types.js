@@ -95,5 +95,12 @@ export type NotificationCounterType = number;
 
 export type ToastType = {
     message: string,
-    status: 'success' | 'danger' | 'warning'
+    status: "success" | "danger" | "warning"
+}
+export type CardsFlowType = {
+    vPan?: string,
+    oldPinCode?: string,
+    pinCode?: string,
+    newPinCode?: string,
+
 }

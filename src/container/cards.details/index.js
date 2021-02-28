@@ -17,7 +17,9 @@ import { SliderModal_Expandable } from "../../components/SliderModal.Expandable"
 import PageContainer from "../../components/PageContainer";
 import { PrivateRoutes } from "../../routes/RoutesList";
 
-type Props = {};
+type Props = {
+  vPan: string,
+};
 
 export const Cards_Details = (props: Props) => {
   const { t } = useTranslation();
@@ -33,7 +35,9 @@ export const Cards_Details = (props: Props) => {
 
   const changePin = () => {
 
-    props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN);
+    props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN_OTP, {
+      vPan: props.vPan,
+    });
 
   };
   const lockCard = () => {

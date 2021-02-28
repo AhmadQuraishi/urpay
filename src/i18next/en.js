@@ -593,7 +593,7 @@ export const en = {
         'E700009': 'Incorrect password format',
         'E700010': 'User already exists',
         'E700011': 'Technical error while performing the operation, please try again later!',
-        'E700012': 'Invalid username/password',
+        'E700012': 'Invalid passcode',
         'E700014': 'Account is locked',
         "E700015": "Invalid verification code",
         "E700016": "User does not exist",
@@ -607,6 +607,17 @@ export const en = {
     },
     cards: {
         verificationCode: "Verification Code",
+        messages: {
+            1: "Please enter the code sent to mobile number",
+            2: "Please set your 4 digit pin code",
+            3: "Please re-enter your 4 digit pin code",
+            4: "Customer should not disclose PIN to any-body,including to bank officials. Customers should change the PIN" +
+              " at regular intervals ",
+            5: "",
+            6: "",
+
+
+        },
     },
 };
 

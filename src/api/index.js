@@ -91,7 +91,6 @@ class API extends _APIErrorCodes {
      */
     getValuesFromHeader(header: any): APIResponseHeaderType {
         if (header) {
-            console.log('------ HEADER', header['x-list-vpan-token'.toLowerCase()]);
             return ({
                 deviceToken: header['X-Device-Token'.toLowerCase()],
                 refreshDeviceToken: header['X-Refresh-Device-Token'.toLowerCase()],

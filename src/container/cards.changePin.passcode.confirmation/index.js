@@ -14,10 +14,11 @@ import { Util } from "../../util";
 import { SetLoginProcessDataAction } from "../../redux/redux.actions/loginProcessActions";
 import i18n from "../../i18next/i18n";
 import { useTranslation } from "react-i18next";
+import { PrivateRoutes } from "../../routes/RoutesList";
 
 
 type Props = {};
-export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
+export const Change_PinCode_Passcode_Confirm = (props: Props) => {
   const { t, i18n } = useTranslation();
   const reduxState: ReducerTypes = useSelector(state => state);
   const dispatch = useDispatch();
@@ -100,34 +101,27 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
       try {
         setSubmitting(true);
         //validate passcode if match the original passcode
-        if (passcode !== reduxState.LoginProcessStatues.passcode) {
-          dispatch(SetToast(t("authentication.messages.22"), "warning"));
+
+        try {
+
+          const response = await API.API_Calls.Cards.cardPinManage({
+            Vpan: reduxState.CardsFlow.vPan,
+            oldPin: reduxState.CardsFlow.oldPinCode,
+            newPin: reduxState.CardsFlow.newPinCode,
+            customerCode: reduxState.UserDetails.consumerId,
+          });
+          if (response.withError === true) {
+            dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+            setSubmitting(false);
+          }
           setSubmitting(false);
-          reject();
-
-          return;
+          props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE, {
+            id: response.body.id,
+            data: props.route.params.data,
+          });
+        } catch (e) {
+          dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
         }
-
-
-        const response = await API.API_Calls.Authentication.changeConsumerPasscode({
-          action: "reset",
-          newPasscode: passcode,
-          userName: reduxState.LoginProcessStatues.poiNumber,
-        });
-
-        if (response.withError === true) {
-          dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
-          //stop loader
-          setSubmitting(false);
-          return;
-        } else {
-          dispatch(SetToast("Password Successfully Updated", "success"));
-          await toLogin(passcode);
-        }
-      } catch (e) {
-        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
-
-      }
 
 
     });
@@ -139,7 +133,7 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
   return (
     <View style={{ flex: 1 }}>
       <Passcode submitting={submitting} navigation={props.navigation} close={close}
-                message={"Please enter card pin"} onSubmit={onSubmit} route={props.route}
+                message={t("cards.messages.2")} onSubmit={onSubmit} route={props.route}
                 title={"Conform New Password"} />
     </View>
   );

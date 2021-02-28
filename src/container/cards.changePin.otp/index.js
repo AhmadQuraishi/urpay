@@ -78,7 +78,8 @@ export const Change_PinCode_OTP = (props: Props) => {
       } else {
         //set OTP in reducer
         dispatch(SetCardsFlow({ vPan: props.route.params.vPan }));
-        props.navigation.navigate("Login_Passcode");
+        setSubmitting(false);
+        props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_OLD_PASSCODE);
       }
     } catch (e) {
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));

@@ -40,7 +40,8 @@ import { CreateBeneficiary_Success } from "../container/sendMoney.beneficiaries.
 import { Requests_RequestDetails } from "../container/requests.requestDetails";
 import { Addresses_Create } from "../container/addresses.create";
 import { Change_PinCode_OTP } from "../container/cards.changePin.otp";
-import { Change_PinCode_Passcode } from "../container/cards.changePin.passcode";
+import { Change_PinCode_OLD_Passcode } from "../container/cards.changePin.oldpasscode";
+import { Change_PinCode_NEW_Passcode } from "../container/cards.changePin.newpasscode";
 import { Change_PinCode_Passcode_Confirm } from "../container/cards.changePin.passcode.confirmation";
 
 const Tabs = createBottomTabNavigator();
@@ -116,7 +117,10 @@ const CardsListRoutes = () => {
         <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_SELECT_THEME} component={Cards_Add_SelectTheme} />
         <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_ADDRESS} component={Addresses_Create} />
         <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_OTP} component={Change_PinCode_OTP} />
-        <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_PASSCODE} component={Change_PinCode_Passcode} />
+        <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_OLD_PASSCODE}
+                                component={Change_PinCode_OLD_Passcode} />
+        <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_NEW_PASSCODE}
+                                component={Change_PinCode_NEW_Passcode} />
         <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_PASSCODE_CONFIRM}
                                 component={Change_PinCode_Passcode_Confirm} />
       </StackNavigation.Navigator>

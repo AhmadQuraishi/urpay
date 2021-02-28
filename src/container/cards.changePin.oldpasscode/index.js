@@ -10,46 +10,49 @@ import { SetLoginProcessDataAction } from "../../redux/redux.actions/loginProces
 import { Util } from "../../util";
 import { SetToast } from "../../redux/redux.actions/setToast";
 import { LOGIN_STATUS } from "../../redux/redux.actions/setLoginStatus";
+import { SetCardsFlow } from "../../redux/redux.actions/setCardsFlow";
+import { PrivateRoutes } from "../../routes/RoutesList";
 
 
 type Props = {};
-export const Change_PinCode_Passcode = (props: Props) => {
-  const { t } = useTranslation();
-  const dispatch = useDispatch();
+export const Change_PinCode_OLD_Passcode = (props: Props) => {
+  const { t, i18n } = useTranslation();
   const reduxState: ReducerTypes = useSelector(state => state);
-  const onSubmit = React.useCallback(async (passcode) => {
+  const dispatch = useDispatch();
+
+  const onSubmit = React.useCallback(async (oldPinCode) => {
+    //compare old to entered
+
     return new Promise((resolve, reject) => {
       try {
-        if (Util.Functions.PasscodeValidation(passcode) === false) {
-          reject();
-          dispatch(SetToast(t("authentication.messages.21"), "warning"));
-          return;
-        }
-        dispatch(SetLoginProcessDataAction({ passcode: passcode }));
-        props.navigation.push("ForgotPasscode_ConfirmPasscode");
+        // if (Util.Functions.PasscodeValidation(oldPinCode) === false) {
+        //   reject();
+        //   dispatch(SetToast(t("authentication.messages.21"), "warning"));
+        //   return;
+        // }
+        dispatch(SetCardsFlow({ oldPinCode: oldPinCode }));
+        props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_NEW_PASSCODE);
       } catch (e) {
         console.log(e);
         reject();
       }
     });
+    //_______________________
+
+
   }, []);
 
   const close = () => {
-    //if the user clicks on back we will redirect to login page
-    if (reduxState.LoginStatus === LOGIN_STATUS.DEVICE_LOGGED_IN) {
-      return props.navigation.navigate("LoginWithCamera");
-    }
-    return props.navigation.navigate("Registration");
-  };
-  const close1 = () => {
+
     props.navigation.goBack();
   };
+
 
   return (
     <View style={{ flex: 1 }}>
       <Passcode submitting={false} navigation={props.navigation} close={close}
-                message={t("cards.messages.2")} onSubmit={onSubmit} route={props.route}
-                title={t("Enter New PassCode")} />
+                message={t("cards.messages.5")} onSubmit={onSubmit} route={props.route}
+                title={t("cards.oldPinCode")} />
     </View>
   );
 };

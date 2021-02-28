@@ -100,7 +100,7 @@ export type ToastType = {
 export type CardsFlowType = {
     vPan?: string,
     oldPinCode?: string,
-    pinCode?: string,
-    newPinCode?: string,
+
+  newPinCode?: string,
 
 }

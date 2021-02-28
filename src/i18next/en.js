@@ -82,7 +82,7 @@ export const en = {
             SEND_MONEY: 'SEND MONEY',
             COUT_BANK_ACCOUNT: 'COUT BANK ACCOUNT',
             PARTNER: 'PARTNER',
-            PAY_MERCHANT_QR:'Merchant QR Payment',
+            PAY_MERCHANT_QR: 'Merchant QR Payment',
         },
         messages: {
             1: 'This field is required',
@@ -199,7 +199,7 @@ export const en = {
         cards_description: 'No fee, quick and easy steps!',
         bankTransfer: 'Bank Transfer',
         bankTransfer_description: 'Transfer money from your Bank account to your wallet',
-        applePayProductLabel: 'Top up using applePay',
+        applePayProductLabel: 'Top UP AMOUNT',
         receiverName: 'Receiver Name',
         iban: 'IBAN',
         bankAccountNumber: 'Bank Account Number',
@@ -210,6 +210,8 @@ export const en = {
         loyaltyCashback_description: 'Fund your wallet by redeeming your loyalty points.',
         voucher: 'Voucher',
         voucher_description: 'Fund your wallet using a gift voucher.',
+        fees: 'FEES',
+        vat: 'VAT',
         messages: {
             1: 'Your topUp in the amount',
             2: 'User closed MicroSite',
@@ -312,8 +314,8 @@ export const en = {
         expiryDate: 'Expiry Date',
         resend: 'Resend',
         enableBio: 'Enable Biometric',
-        lightBenefit:"Light Benefit",
-        fullBenefit: "Full Benefit",
+        lightBenefit: 'Light Benefit',
+        fullBenefit: 'Full Benefit',
         messages: {
             1: 'You don\'t have an account?',
             2: 'User is not registered',
@@ -378,7 +380,7 @@ export const en = {
         type: 'Type',
         paymentRequest: 'Payment Request',
         category: 'Category',
-        sent:'Sent',
+        sent: 'Sent',
         received: 'Received',
         regNo: 'Reference Number',
         date: 'Date',
@@ -444,6 +446,7 @@ export const en = {
         contribution: 'My contribution',
         messages: {
             1: 'Entered amount is grater than transaction amount !',
+            2: 'The maximum allowed contacts to select are 10',
         },
     },
     errorCodes: {
@@ -489,7 +492,7 @@ export const en = {
         'E430028': 'Technical error while performing the operation, please try again later!',
         'E430029': 'Technical error while performing the operation, please try again later!',
         'E430030': 'Amount entered above the allowed limit!',
-        'E430031': 'Amount entered above the sender monthly limit',
+        'E430031': 'This user can not receive money at the moment, please try again later!',
         'E430032': 'Amount entered above the allowed limit',
         'E430033': 'Merchant does not exist',
         'E430034': 'Technical error while performing the operation, please try again later!',
@@ -529,7 +532,7 @@ export const en = {
         'E430068': 'Technical error while performing the operation, please try again later!',
         'E430102': 'You exceed number of wrong attempts',
         'E430093': 'you have reached to the maximum allowed number of devices, please delink one of your devices in order to be able to link a new device',
-        'E440001':'The entered nickname already exists, please try to enter a new one.',
+        'E440001': 'The entered nickname already exists, please try to enter a new one.',
         //==============================
         'E200888': 'Technical error while performing the operation, please try again later!',
         'E200989': 'Technical error while performing the operation, please try again later!',

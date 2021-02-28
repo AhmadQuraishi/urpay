@@ -60,7 +60,7 @@ export interface FunctionsInterface {
 
     GetDataFromQR(QR: string): QRType;
 
-    SetApplePayPaymentDetails(id: string, displayItemLabel: string, displayItemPrice: string, totalLabel: string, totalAmt: string): { show: ()=>Promise<{ details: { paymentToken: string } }>, abort: ()=>void, };
+    SetApplePayPaymentDetails(data: { id: string, totalLabel: string, totalAmt: string, itemsList: { label: string, value: string }[] }): { show: ()=>Promise<{ details: { paymentToken: string } }>, abort: ()=>void, };
 
     MoneyFormatRemove(amount: string): string;
 

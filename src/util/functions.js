@@ -714,18 +714,19 @@ class Functions {
         }
     }
 
-    SetApplePayPaymentDetails(id: string, displayItemLabel: string, displayItemPrice: string, totalLabel: string, totalAmt: string) {
+    SetApplePayPaymentDetails(data: { id: string, totalLabel: string, totalAmt: string, itemsList: { label: string, value: string }[] }) {
         const details = {
-            id: id,
-            displayItems: [
-                {
-                    label: displayItemLabel,
-                    amount: {currency: 'SAR', value: displayItemPrice},
-                },
-            ],
+            id: data.id,
+            displayItems: data.itemsList.map(x => (
+                    {
+                        label: x.label,
+                        amount: {currency: 'SAR', value: x.value},
+                    }
+                ),
+            ),
             total: {
-                label: totalLabel,
-                amount: {currency: 'SAR', value: totalAmt},
+                label: data.totalLabel,
+                amount: {currency: 'SAR', value: data.totalAmt},
             },
         };
 

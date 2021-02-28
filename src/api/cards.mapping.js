@@ -959,28 +959,28 @@ class CardsMapping {
 
     cardIssuanceReq(req: CardIssuanceReqType): any {
         return ({
-            userId: req.userId,
-            walletNumber: req.walletNumber,
-            cardProduct: req.cardProduct,
-            cardType: req.cardType,
-            embossingName: req.embossingName,
-            applicationAddress: {
+            UserId: req.userId,
+            WalletNumber: req.walletNumber,
+            CardProduct: req.cardProduct,
+            CardType: req.cardType,
+            EmbossingName: req.embossingName,
+            ApplicationAddress: {
                 addressLine1: req.applicationAddress.addressLine1,
                 addressLine2: req.applicationAddress.addressLine2,
                 addressLine3: req.applicationAddress.addressLine3,
                 addressLine4: req.applicationAddress.addressLine4,
                 addressLine5: req.applicationAddress.addressLine5,
                 directions: req.applicationAddress.directions,
-                city: req.applicationAddress.city,
+                City: req.applicationAddress.city || 'Riyadh',
                 postalCode: req.applicationAddress.postalCode,
                 province: req.applicationAddress.province,
                 territory: req.applicationAddress.territory,
                 state: req.applicationAddress.state,
                 region: req.applicationAddress.region,
                 county: req.applicationAddress.county,
-                country: req.applicationAddress.country,
+                Country: req.applicationAddress.country || '682',
                 PoBox: req.applicationAddress.PoBox,
-                addressRole: req.applicationAddress.addressRole,
+                AddressRole: req.applicationAddress.addressRole || 0,
 
             },
         });

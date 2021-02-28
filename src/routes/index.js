@@ -22,6 +22,9 @@ import BackgroundTimer from 'react-native-background-timer';
 import SetUserDetails from '../redux/redux.actions/setUserDetails';
 import Env from '../../env';
 import {BlockedDevice} from './blocked';
+import {PrivateRoutes} from './RoutesList';
+import PushNotification from 'react-native-push-notification';
+import PushNotificationIOS from '@react-native-community/push-notification-ios';
 
 const MainRoutes = (props) => {
     const reduxState: ReducerTypes = useSelector((state) => state);
@@ -31,13 +34,15 @@ const MainRoutes = (props) => {
     const appState = React.useRef(AppState.currentState);
     const isLoggedOut = React.useRef(false);
     const timerId = React.useRef();
+    //will be used to call navigation from this component
+    const navigationRef = React.useRef();
 
 
     React.useEffect(() => {
         axios.get(Env.strap_url2, {params: {deviceId: getUniqueId()}})
             .then(response => {
                 if (response.data?.length === 0) {
-                    setIsAllowed(false);
+                    setIsAllowed(true);
                 } else {
                     setIsAllowed(true);
                 }
@@ -56,23 +61,28 @@ const MainRoutes = (props) => {
 
 
         AppState.addEventListener('change', _handleAppStateChange);
-
+        // setupNotification();
         return () => {
             AppState.removeEventListener('change', _handleAppStateChange);
         };
         //that mean the user is logged in before
     }, []);
 
+    //set navigation in Functions class
+    React.useEffect(() => {
+        Util.Functions.setNavigation(navigationRef.current);
+    }, [navigationRef.current]);
+
 
     React.useEffect(() => {
         resetInactivityTimeout();
     }, []);
 
+
     const _handleAppStateChange = async (nextAppState) => {
         if (
             appState.current.match(/inactive|background/) &&
             nextAppState === 'active') {
-
             //check last time user click when the user open the app
             let lastTime = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.LAST_ACTION_TIME);
             if (lastTime) {
@@ -91,6 +101,15 @@ const MainRoutes = (props) => {
                 dispatch(SetUserDetails({isNotificationAlertShowing: false, isNotificationsAllowed: true}));
             } else {
                 dispatch(SetUserDetails({isNotificationsAllowed: false}));
+            }
+
+
+
+            /*check if we have a notification on localstorage, if yes read it and clear it at the same time*/
+            let notificationData = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NOTIFICATION_DATA);
+            AsyncStorage.removeItem(Util.Constants.ASYNC_STORAGE_KEYS.NOTIFICATION_DATA);
+            if (notificationData) {
+                Util.Functions.PushNotificationNavigation(JSON.parse(notificationData));
             }
         }
         appState.current = nextAppState;
@@ -184,6 +203,7 @@ const MainRoutes = (props) => {
         }
     };
 
+
     if (reduxState.LoginStatus === null || isAllowed === null) {
         return <Splashscreen/>;
     } else if (isAllowed === false) {
@@ -191,7 +211,7 @@ const MainRoutes = (props) => {
     } else {
         return (
             <View style={{flex: 1}} {...panResponder.panHandlers}>
-                <NavigationContainer>
+                <NavigationContainer ref={navigationRef}>
                     {
                         reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? navigationType('tab')
                             : <PublicNavigation initialRouteName={initialRoute(reduxState.LoginStatus)}/>

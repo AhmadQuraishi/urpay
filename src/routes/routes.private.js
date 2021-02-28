@@ -66,6 +66,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'CameraScan'} component={Dashboard_Camera}/>
             <StackNavigation.Screen name={'ProfileLimits'} component={Profile_Limits}/>
             <StackNavigation.Screen name={'ProfileManageDevices'} component={Profile_ManageDevices}/>
+            <StackNavigation.Screen name={'requestMoneyDetails'} component={Requests_RequestDetails}/>
             <StackNavigation.Screen name={'Registration_AbsherVerification_OTP'}
                                     component={Registration_AbsherVerification_OTP}/>
 
@@ -176,7 +177,7 @@ const PrivateRoutes = () => ([
         iconName: 'GovPayment2',
         label: i18n.t('general.requestList'),
         component: RequestsList,
-        name: 'RequestsList',
+        name: 'requestsList',
 
     },
     {

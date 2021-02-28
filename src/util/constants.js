@@ -173,6 +173,7 @@ VwIDAQAB
         POI: 'poiNumber',
         MOBILE: 'mobile',
         URPAY_CONTACTS_MOBILE: 'urpay-contacts',
+        NOTIFICATION_DATA: 'notificationData',
     };
 
     APPLE_PAY_METHOD_DATA = [{

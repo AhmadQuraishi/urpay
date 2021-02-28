@@ -6,6 +6,9 @@ import {Util} from './index';
 export interface FunctionsInterface {
     //used to unsubscribe from fcm notifications. this will be set after we call ReadNotificationMessages
     notificationHandler: Object,
+    navigation: Object,
+
+    setNavigation(nav: any): any,
 
     FontSize(size: number): number;
 
@@ -104,6 +107,10 @@ export interface FunctionsInterface {
 
     //function will return the unsubscribe function
     ReadNotificationMessages(): Promise<*>,
+
+    PushNotificationNavigation(payload, notification): any,
+
+    PushNotificationGetIdFromPayload(action: string, payload: Object): string,
 
     ValidIBAN(iban: string): boolean,
 

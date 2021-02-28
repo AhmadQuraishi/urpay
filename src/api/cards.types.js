@@ -697,7 +697,7 @@ export type CardPendingAuthorizationsInquiryResType = {
 
 
 export type CardPinManageReqType = {
-    Vpan: string,
+    vPan: string,
     expiryDate: string,
     oldPin: string,
     newPin: string,

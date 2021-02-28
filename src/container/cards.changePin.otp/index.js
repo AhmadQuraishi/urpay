@@ -11,7 +11,7 @@ import type { ReducerTypes } from "../../redux/redux.reducers";
 import { useDispatch, useSelector } from "react-redux";
 import { PrivateRoutes, PublicRoutes } from "../../routes/RoutesList";
 import OTP from "../../components/OTP";
-import { SetCardsFlow } from "../../redux/redux.actions/setCardsFlow";
+import { SetVPanAction } from "../../redux/redux.actions/setCardsFlow";
 
 
 export const Change_PinCode_OTP = (props: Props) => {
@@ -77,7 +77,9 @@ export const Change_PinCode_OTP = (props: Props) => {
         return;
       } else {
         //set OTP in reducer
-        dispatch(SetCardsFlow({ vPan: props.route.params.vPan }));
+        console.log(props.route.params);
+
+        dispatch(SetVPanAction(props.route.params.vPan));
         setSubmitting(false);
         props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_OLD_PASSCODE);
       }

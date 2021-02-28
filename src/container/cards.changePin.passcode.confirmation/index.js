@@ -31,6 +31,8 @@ export const Change_PinCode_Passcode_Confirm = (props: Props) => {
     return new Promise(async (resolve, reject) => {
 
 
+      console.log("NEW BIN: ", reduxState.CardsFlow.newPinCode.newPinCode);
+      console.log("NEW BIN: ", passcode);
       if (passcode !== reduxState.CardsFlow.newPinCode) {
         reject();
         dispatch(SetToast(t("authentication.messages.22"), "warning"));
@@ -39,6 +41,12 @@ export const Change_PinCode_Passcode_Confirm = (props: Props) => {
       }
 
       try {
+        console.log({
+          vPan: reduxState.CardsFlow.vPan,
+          oldPin: reduxState.CardsFlow.oldPinCode,
+          newPin: reduxState.CardsFlow.newPinCode,
+          customerCode: reduxState.UserDetails.consumerId,
+        });
         const response = await API.API_Calls.Cards.cardPinManage({
           vPan: reduxState.CardsFlow.vPan,
           oldPin: reduxState.CardsFlow.oldPinCode,

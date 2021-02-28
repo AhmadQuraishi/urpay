@@ -11,7 +11,7 @@ import { Util } from "../../util";
 import { SetToast } from "../../redux/redux.actions/setToast";
 import { LOGIN_STATUS } from "../../redux/redux.actions/setLoginStatus";
 import { PrivateRoutes } from "../../routes/RoutesList";
-import { SetCardsFlow } from "../../redux/redux.actions/setCardsFlow";
+import { SetNewPinAction } from "../../redux/redux.actions/setCardsFlow";
 
 
 type Props = {};
@@ -29,7 +29,7 @@ export const Change_PinCode_NEW_Passcode = (props: Props) => {
           dispatch(SetToast(t("authentication.messages.21"), "warning"));
           return;
         }
-        dispatch(SetCardsFlow({ newPinCode: passcode }));
+        dispatch(SetNewPinAction(passcode));
         props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_CONFIRM);
       } catch (e) {
         console.log(e);

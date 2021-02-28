@@ -79,6 +79,7 @@ export const Cards = (props: Props) => {
     };
 
     const getCardDetails = async (cardVpan) => {
+        setvPan(cardVpan);
         try {
             const response = await API.API_Calls.Cards.getCardsDetails({
                 cardId: cardVpan,

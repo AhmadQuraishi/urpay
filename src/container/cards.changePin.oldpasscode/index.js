@@ -10,7 +10,7 @@ import { SetLoginProcessDataAction } from "../../redux/redux.actions/loginProces
 import { Util } from "../../util";
 import { SetToast } from "../../redux/redux.actions/setToast";
 import { LOGIN_STATUS } from "../../redux/redux.actions/setLoginStatus";
-import { SetCardsFlow } from "../../redux/redux.actions/setCardsFlow";
+import { SetOldPinAction } from "../../redux/redux.actions/setCardsFlow";
 import { PrivateRoutes } from "../../routes/RoutesList";
 
 
@@ -30,7 +30,7 @@ export const Change_PinCode_OLD_Passcode = (props: Props) => {
         //   dispatch(SetToast(t("authentication.messages.21"), "warning"));
         //   return;
         // }
-        dispatch(SetCardsFlow({ oldPinCode: oldPinCode }));
+        dispatch(SetOldPinAction(oldPinCode));
         props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_NEW_PASSCODE);
       } catch (e) {
         console.log(e);

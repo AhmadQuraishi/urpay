@@ -878,11 +878,11 @@ class CardsMapping {
 
     cardPinManageReq(req: CardPinManageReqType): any {
         return ({
-            Vpan: req.Vpan,
-            expiryDate: req.expiryDate,
-            oldPin: req.oldPin,
-            newPin: req.newPin,
-            customerCode: req.customerCode,
+            Vpan: req.vPan,
+            ExpiryDate: req.expiryDate,
+            OldPin: req.oldPin,
+            NewPin: req.newPin,
+            CustomerCode: req.customerCode,
         });
     }
 
@@ -1031,7 +1031,7 @@ class CardsMapping {
         });
     }
 
-    async creditCardTransactionsInquiryReq(req: CreditCardTransactionsInquiryReqType): any {
+    creditCardTransactionsInquiryReq(req: CreditCardTransactionsInquiryReqType): any {
         return ({
             cardId: req.cardId,
             pageSize: req.pageSize,
@@ -1051,10 +1051,10 @@ class CardsMapping {
         });
     }
 
-    async creditCardTransactionsInquiryRes(res: any): { body: CreditCardTransactionsInquiryResType } & APIResponseType {
+    creditCardTransactionsInquiryRes(res: any): { body: CreditCardTransactionsInquiryResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
-        console.log('______________in the mapping________________');
+        console.log("______________in the mapping________________");
         const validate = this.validate(header);
 
         if (validate !== null) {

@@ -46,7 +46,7 @@ class Functions {
         if (Platform.OS === 'ios') {
             return Math.round(newSize);
         } else {
-            return Math.round(newSize) - 2;
+            return Math.round(newSize) - 0;
         }
     }
 
@@ -1001,67 +1001,6 @@ class Functions {
 
 
     GetTransactionDetailsData(txnData: any) {
-        /*
-        //first one is the default for non know types
-
-        ----Pay Wallet / PAY_MOBILE /SEND_MONEY/PAY_STATIC_QR / PAY_DYNAMIC_QR
-            type: transactionRequestType - FE mapping
-            Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
-            Reference: transactionReferenceId
-            date: transactionDateAndTime
-            Receiver/Sender (this will be changed based on "transactionType": counterpartPartyNameEn/AR
-            Amount In (Currency -> will be taken from the response): transaction.amount
-            -------------------------------------------
-            Receiver/Sender Mobile (this will be changed based on transactionType. we are showing mobile using "counterpartMobileNumber")
-            Fee Amount: "feeAmount"
-            Vat Amount: "vatAmount"
-            -----------------------
-            Actions: Share
-
-        ----CIN_CARD_VISA / CIN_CARD_MASTER / CIN_CARD_MADA /CIN_APPLEPAY
-            type: Add Money - Static
-            Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
-            Reference: transactionReferenceId
-            date: transactionDateAndTime
-            Method: transactionRequestType (this is from FE to translate)
-            Amount In (Currency -> will be taken from the response): transaction.amount
-            -------------------------------------------
-            Card Ending with: cardSuffix
-            Fee Amount: "feeAmount"
-            Vat Amount: "vatAmount"
-            -----------------------
-            Actions: <No Actions>
-
-        ----COUT_SARIE
-            type: transactionRequestType - FE mapping
-            Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
-            Reference: transactionReferenceId
-            date: transactionDateAndTime
-            Receiver/Sender (this will be changed based on "transactionType": counterpartPartyNameEn/AR
-            Amount In (Currency -> will be taken from the response): transaction.amount
-            -------------------------------------------
-            Receiver/Sender IBAN: counterpartIBAN
-            Fee Amount: "feeAmount"
-            Vat Amount: "vatAmount"
-            -----------------------
-            Actions: Share
-
-        ----COUT_BANK_ACCOUNT:
-            type: transactionRequestType - FE mapping
-            Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
-            Reference: transactionReferenceId
-            date: transactionDateAndTime
-            Receiver/Sender (this will be changed based on "transactionType": counterpartPartyNameEn/AR
-            Amount In (Currency -> will be taken from the response): transaction.amount
-            -------------------------------------------
-            Receiver/Sender IBAN: counterpartIBAN
-            Fee Amount: "feeAmount"
-            Vat Amount: "vatAmount"
-            -----------------------
-            Actions: Share
-
-         */
-
         let finalData: {
             id: string,
             topContainer: { key1: string, value1: string, key2: string, value2: string }[],

@@ -115,16 +115,16 @@ class Cards extends CardsMapping {
     }
 
     async cardCancel(req: CardCancelReqType): any {
-        const FUNCTION_URL = `v1/cards/embossing-information`;
+        const FUNCTION_URL = `v1/cards/card-cancel`;
 
         const requestData = this.cardCancelReq(req);
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('get', {
+            const response = await this.CallAPI("post", {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
-            }, {}, msgRqHdr, requestData);
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.cardCancelRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -184,16 +184,16 @@ class Cards extends CardsMapping {
 
 
     async cardPinManage(req: CardPinManageReqType): any {
-        const FUNCTION_URL = `v1/cards/embossing-information`;
+        const FUNCTION_URL = `v1/cards/pin/manage`;
 
         const requestData = this.cardPinManageReq(req);
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('get', {
+            const response = await this.CallAPI("post", {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
-            }, {}, msgRqHdr, requestData);
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.cardPinManageRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -262,6 +262,8 @@ class Cards extends CardsMapping {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
+
+
             return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
         } catch (e) {
             return Promise.reject(e);

@@ -381,8 +381,8 @@ export type CardManageResType = {
 
 export type CardCancelReqType = {
 
-    userId: string,
-    customerId: string,
+    UserId: string,
+    CustomerId: string,
     VPAN: string
 
 }
@@ -754,6 +754,7 @@ export type CreditCardTransactionsInquiryReqType = {
     creditDebitFlag?: string,
     mccList?: string
 }
+
 export type CreditCardTransactionsInquiryResType = {
     PageDetails: {
         PageSize: number,
@@ -762,17 +763,17 @@ export type CreditCardTransactionsInquiryResType = {
         TotalNumberOfPages: number,
         CurrentPageNumber: number
     },
-    CreditCardTransactionList: [
-        {
-            CreditTransactionDetails: {
-                ItemId: number,
-                TlogId: number,
-                AccountNumber: string,
-                ResponseCardIdentifier: {
-                    MaskedPan: string,
-                    VPan: string,
-                    Seqno: number
-                },
+    CreditCardTransactionList:
+      {
+          CreditTransactionDetails: {
+              ItemId: number,
+              TlogId: number,
+              AccountNumber: string,
+              ResponseCardIdentifier: {
+                  MaskedPan: string,
+                  VPan: string,
+                  Seqno: number
+              },
                 BillingAmount: {
                     Amount: number,
                     Currency: {
@@ -854,14 +855,13 @@ export type CreditCardTransactionsInquiryResType = {
                     MarkupAmount: number,
                     ConversionRate: number
                 }
-            },
-            AdditionalTransactionDetails: {
-                ApprovalCode: string,
-                CardAcceptorName: string,
-                CardAcceptorCity: string
-            }
-        }
-    ]
+          },
+          AdditionalTransactionDetails: {
+              ApprovalCode: string,
+              CardAcceptorName: string,
+              CardAcceptorCity: string
+          }
+      }[]
 }
 
 

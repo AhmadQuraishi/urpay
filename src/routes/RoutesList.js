@@ -26,7 +26,7 @@ export const PrivateRoutes = {
         PROFILE_MANAGE_DEVICES: 'ProfileManageDevices',
     },
     CARDS: {
-      CARDS_LIST: 'Cards',ADD_NEW: "addNewCard",
+      CARDS_LIST: "Cards", ADD_NEW: "addNewCard",
       ADD_NEW_SELECT_THEME: "card_select_theme",
       ADD_NEW_ADDRESS: "add_new_address",
       CHANGE_PIN: "change_pin",
@@ -34,7 +34,7 @@ export const PrivateRoutes = {
       CHANGE_PIN_NEW_PASSCODE: "change_pin_new_passcode",
       CHANGE_PIN_OLD_PASSCODE: "change_pin_old_passcode",
       CHANGE_PIN_PASSCODE_CONFIRM: "Registration_ConfirmPasscode",
-      CANCEL_CARD: "",
+      CANCEL_CARD: "cancel_card",
       LOCK_CARD: "",
     },
     REQUEST_MONEY: {

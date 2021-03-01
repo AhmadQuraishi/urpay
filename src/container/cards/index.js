@@ -249,17 +249,18 @@ export const Cards = (props: Props) => {
                                         },
                                     )
                                 }
-                                {
-                                    cardDetails ? null :
-                                        <View style={style.addButton}>
-                                            <AddCardButton title={'Add New Card'} onPress={addNewCard}/>
-                                        </View>
-                                }
-                                {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
-                                {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
+                              {
+                                cardDetails ? null :
+                                  <View style={style.addButton}>
+                                    <AddCardButton title={"Add New Card"} onPress={addNewCard} />
+                                  </View>
+                              }
+                              {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
+                              {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
                             </>
                     }
-                    {cardDetails ? <Cards_Details navigation={props.navigation} vPan={vPan}/> : null}
+                  {cardDetails ?
+                    <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails} /> : null}
                 </CardDetailsContext.Provider>
                 {/*{cardDetails ? <LastTransactionList modalRef={modalRef2}*/}
                 {/*                                    cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} /> :*/}

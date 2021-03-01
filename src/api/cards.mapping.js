@@ -497,8 +497,8 @@ class CardsMapping {
 
     cardCancelReq(req: CardCancelReqType): any {
         return ({
-            userId: req.userId,
-            customerId: req.customerId,
+            UserId: req.UserId,
+            CustomerId: req.CustomerId,
             VPAN: req.VPAN,
         });
 
@@ -1073,17 +1073,17 @@ class CardsMapping {
                     TotalNumberOfPages: body.PageDetails.TotalNumberOfPages,
                     CurrentPageNumber: body.PageDetails.CurrentPageNumber,
                 },
-                CreditCardTransactionList: body.CreditCardTransactionList.map(element => (
-                    {
-                        CreditTransactionDetails: {
-                            ItemId: element.CreditTransactionDetails.ItemId,
-                            TlogId: element.CreditTransactionDetails.TlogId,
-                            AccountNumber: element.CreditTransactionDetails.AccountNumber,
-                            ResponseCardIdentifier: {
-                                MaskedPan: element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
-                                VPan: element.CreditTransactionDetails.ResponseCardIdentifier.VPan,
-                                Seqno: element.CreditTransactionDetails.ResponseCardIdentifier.Seqno,
-                            },
+                CreditCardTransactionList: body.CreditCardTransactionList === null ? [] : body.CreditCardTransactionList.map(element => (
+                  {
+                      CreditTransactionDetails: {
+                          ItemId: element.CreditTransactionDetails.ItemId,
+                          TlogId: element.CreditTransactionDetails.TlogId,
+                          AccountNumber: element.CreditTransactionDetails.AccountNumber,
+                          ResponseCardIdentifier: {
+                              MaskedPan: element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
+                              VPan: element.CreditTransactionDetails.ResponseCardIdentifier.VPan,
+                              Seqno: element.CreditTransactionDetails.ResponseCardIdentifier.Seqno,
+                          },
                             BillingAmount: {
                                 Amount: element.CreditTransactionDetails.BillingAmount.Amount,
                                 Currency: {
@@ -1092,10 +1092,10 @@ class CardsMapping {
                                 },
                             },
                             TransactionAmount: {
-                                Amount: element.CreditTransactionDetails.TransactionAmount,
+                                Amount: element.CreditTransactionDetails.TransactionAmount.Amount,
                                 Currency: {
-                                    CurrCode: element.CreditTransactionDetails.TransactionAmount.Currency,
-                                    AlphaCode: element.CreditTransactionDetails.TransactionAmount.AlphaCode,
+                                    CurrCode: element.CreditTransactionDetails.TransactionAmount.Currency.CurrCode,
+                                    AlphaCode: element.CreditTransactionDetails.TransactionAmount.Currency.AlphaCode,
                                 },
                             },
                             LocalDate: element.CreditTransactionDetails.LocalDate,
@@ -1122,10 +1122,10 @@ class CardsMapping {
                                     AlphaCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
                                 },
                                 Description: element.CreditTransactionDetails.AcquirerCountryDetails.Description.map(innerElement => (
-                                    {
-                                        Language: innerElement.Language,
-                                        Description: innerElement.Language,
-                                    }
+                                  {
+                                      Language: innerElement.Language,
+                                      Description: innerElement.Description,
+                                  }
                                 )),
                             },
                             Posted: element.CreditTransactionDetails.Posted,

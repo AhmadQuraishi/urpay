@@ -19,6 +19,7 @@ import { PrivateRoutes } from "../../routes/RoutesList";
 
 type Props = {
   vPan: string,
+  cardDetails: {}
 };
 
 export const Cards_Details = (props: Props) => {
@@ -44,7 +45,10 @@ export const Cards_Details = (props: Props) => {
 
   };
   const cancelCard = () => {
-
+    props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
+      vPan: props.vPan,
+      cardDetails: props.cardDetails,
+    });
   };
   const actions = [
     {

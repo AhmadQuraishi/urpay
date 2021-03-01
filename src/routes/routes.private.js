@@ -43,6 +43,7 @@ import { Change_PinCode_OTP } from "../container/cards.changePin.otp";
 import { Change_PinCode_OLD_Passcode } from "../container/cards.changePin.oldpasscode";
 import { Change_PinCode_NEW_Passcode } from "../container/cards.changePin.newpasscode";
 import { Change_PinCode_Passcode_Confirm } from "../container/cards.changePin.passcode.confirmation";
+import { Card_Cancel } from "../container/cards.cancelCard";
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -121,8 +122,9 @@ const CardsListRoutes = () => {
                                 component={Change_PinCode_OLD_Passcode} />
         <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_NEW_PASSCODE}
                                 component={Change_PinCode_NEW_Passcode} />
-        <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_PASSCODE_CONFIRM}
-                                component={Change_PinCode_Passcode_Confirm} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_PASSCODE_CONFIRM}
+                                  component={Change_PinCode_Passcode_Confirm} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD} component={Card_Cancel} />
       </StackNavigation.Navigator>
     );
 };

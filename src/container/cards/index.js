@@ -59,6 +59,7 @@ export const Cards = (props: Props) => {
             const response = await API.API_Calls.Cards.getCardsListInquiry(
                 {consumerId: reduxState.UserDetails.consumerId},
             );
+            console.log("HERE IS THE API___", response);
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
@@ -199,8 +200,8 @@ export const Cards = (props: Props) => {
                 {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
                 <Card_Header leftIcon={{icon: 'Back', action: goBack, label: t('general.urPayCards')}}
                              rightIcon={{action: goBack, label: t('general.benefits')}} height={heightHead}>
-                    {cardDetails ? <Cards_BalanceCards amt={'33'} label={'Available Limit'} action={goBack}
-                                                       actionText={'+ Add Money'}/> : null}
+                    {cardDetails ? <Cards_BalanceCards amt={"33"} label={"Available Limit"} action={goBack}
+                                                       actionText={"+ Transfer"} /> : null}
                 </Card_Header>
                 <CardDetailsContext.Provider value={{cardDetails: cardDetails}}>
                     {
@@ -238,7 +239,7 @@ export const Cards = (props: Props) => {
                                                             />
 
                                                             {cardDetails ? null :
-                                                                <Cards_Pockets availableBalance={cardInfo.cardDetails}/>}
+                                                              <Cards_Pockets cardInfo={cardInfo} />}
 
                                                         </Animated.View>
                                                         {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}

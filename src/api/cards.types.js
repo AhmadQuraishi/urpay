@@ -133,54 +133,80 @@ export type GetCardsListInquiryReqType = {
     consumerId: string
 }
 export type GetCardsListInquiryResType = {
-    cardsListToken: string,
-    cardDetailsList:
+
+
+  cardDetailsList:
         {
             cardDetails: {
                 responseCardIdentifier: {
                     pan: string,
                     maskedPan: string,
-                    vPan: string,
-                    seqno: number
+                  vPan: string,
+                  seqno: number
                 },
-                expiryDate: string,
-                effectiveDate: string,
-                cardStatus: string,
-                oldPlasticExpiryDate: string,
-                oldPlasticCardStatus: string,
-                embossingName: string,
-                title: string,
-                firstName: string,
-                lastName: string,
-                additional: boolean,
-                fullName: string,
-                additional: boolean,
-                batchNumber: number,
-                serviceCode: string,
-                kinship: string,
-                dateOfBirth: string,
-                lastActivity: string,
-                lastStatusChangeDate: string,
-                activationDate: string,
-                dateLastIssued: string,
-                PVV: string,
-                userData: string,
-                userData1: string,
-                userData2: string,
-                userData3: string,
-                userData4: string,
-                userData5: string,
-                memo: string,
-                cardAuthorizationParameters:
-                    {
-                        position: number,
-                        value: string
-                    }[],
-                l10NTitle: string,
-                l10NFirstName: string,
-                l10NLastName: string
+              expiryDate: string,
+              effectiveDate: string,
+              cardStatus: string,
+              oldPlasticExpiryDate: string,
+              oldPlasticCardStatus: string,
+              embossingName: string,
+              title: string,
+              firstName: string,
+              lastName: string,
+              additional: boolean,
+              batchNumber: number,
+              serviceCode: string,
+              kinship: string,
+              dateOfBirth: string,
+              lastActivity: string,
+              lastStatusChangeDate: string,
+              activationDate: string,
+              dateLastIssued: string,
+              PVV: string,
+              userData: string,
+              userData1: string,
+              userData2: string,
+              userData3: string,
+              userData4: string,
+              userData5: string,
+              cemo: string,
+              cardAuthorizationParameters:
+                {
+                  position: number,
+                  value: string
+                }[],
+              l10NTitle: string,
+              l10NFirstName: string,
+              l10NLastName: string
             }
-        }[]
+        }[],
+  accountDetailsList:
+    {
+      accountDetails: {
+        institutionCode: string,
+        accountNumber: string,
+        currency: {
+          currCode: string,
+          alphaCode: string
+        },
+        accountTypeCode: string,
+        classId: string,
+        accountStatus: string,
+        vipFlag: string,
+        blockedAmount: number,
+        unclearCredit: number,
+        availableBalance: number,
+        availableBalanceToSpend: number,
+        creditLimit: number,
+        remainingCashLimit: number,
+        userData1: string,
+        userData2: string,
+        userData3: string,
+        userData4: string,
+        userData5: string
+      }
+    }[]
+
 
 }
 

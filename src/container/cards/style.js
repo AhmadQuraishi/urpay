@@ -9,7 +9,8 @@ const style = StyleSheet.create({
   mainContainer: {
     flex: 1,
     flexDirection: "column",
-     // backgroundColor:"blue",
+    // backgroundColor:"blue",
+    backgroundColor: "transparent",
     //height:100,
   },
   tapAndPay: {
@@ -48,13 +49,13 @@ const style = StyleSheet.create({
     marginHorizontal: AppStyles.page_padding,
     // marginBottom: 40,
     //bottom: 30,
-    //top:200,
+    top: 400,
     //backgroundColor: "pink"
   },
   cards: {
     position: "absolute",
     height: 120,
-    width: "90%",
+    width: "75%",
     alignSelf: "center",
     zIndex: 3,
 

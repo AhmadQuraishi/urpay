@@ -196,13 +196,33 @@ VwIDAQAB
     };
 
     LANGUAGES = {
-        EN: 'en',
-        AR: 'ar',
-        UR: 'ur',
-        HI: 'hi',
-        BN: 'bn',
-        TL: 'tl',
+        EN: "en",
+        AR: "ar",
+        UR: "ur",
+        HI: "hi",
+        BN: "bn",
+        TL: "tl",
     };
+    CARDS_STATUS = [
+        { value: "00", label: "NORMAL" },
+        { value: "01", label: "PIN TRIES EXCEEDED" },
+        { value: "02", label: "NOT YET ISSUED" },
+        { value: "03", label: "CARD EXPIRED" },
+        { value: "04", label: "LOST" },
+        { value: "05", label: "STOLEN" },
+        { value: "06", label: "CUSTOMER CLOSE" },
+        { value: "07", label: "BANK CANCELLED" },
+        { value: "08", label: "FRAUD" },
+        { value: "09", label: "DAMAGED" },
+        { value: "20", label: "PENDING_ISSUANCE" },
+        { value: "21", label: "CARD_EXTRACTED" },
+        { value: "22", label: "EXTRACTION_FAILED" },
+        { value: "23", label: "FAILED PRINTING BULK" },
+        { value: "24", label: "FAILED PRINTING INST" },
+        { value: "30", label: "PENDING_ACTIVATION" },
+        { value: "50", label: "Safe Block" },
+        { value: "51", label: "Temporary Block" },
+    ];
 
     OTP_GENERATION_PURPOSE = {
         CONSUMER_REGISTRATION: "001",

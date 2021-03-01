@@ -97,7 +97,7 @@ export const Cards_Details = (props: Props) => {
 
   };
   return (
-    <PageContainer withScroll={false} withPadding={false} style={{ top: 80, backgroundColor: "transparent" }}>
+    <PageContainer withScroll={false} withPadding={false} style={{ top: 120, backgroundColor: "transparent" }}>
       {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
       <View style={style.appleButton}>
         <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
@@ -105,9 +105,9 @@ export const Cards_Details = (props: Props) => {
       <View style={style.actionsContainer}>
         {
           actions.map((action, index) => (
-              <TouchableOpacity key={index} onPress={action.action}
-                                style={style.actionContainer}>
-                <Icon name={action.icon} width={20} height={20}
+            <TouchableOpacity key={index} onPress={action.action}
+                              style={style.actionContainer}>
+              <Icon name={action.icon} width={20} height={20}
                       fill={AppStyles.base_color_2} />
                 <Text weight={"regular"} size={5}
                       style={{ color: AppStyles.base_color_2, marginTop: 2 }}>

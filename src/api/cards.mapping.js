@@ -179,7 +179,7 @@ class CardsMapping {
                         cardDetails: {
                             responseCardIdentifier: {
                                 pan: x.CardDetails.ResponseCardIdentifier.Pan,
-                                maskedPan: x.CardDetails.ResponseCardIdentifier.MaskedPan,
+                                maskedPan: x.CardDetails.ResponseCardIdentifier.MaskedPan.replace("_", "***"),
                                 vPan: x.CardDetails.ResponseCardIdentifier.VPan,
                                 seqno: x.CardDetails.ResponseCardIdentifier.Seqno,
                             },
@@ -211,17 +211,41 @@ class CardsMapping {
                             userData5: x.CardDetails.UserData5,
                             memo: x.CardDetails.Memo,
                             cardAuthorizationParameters: x.CardDetails.CardAuthorizationParameters?.map(elm => (
-                                {
-                                    position: elm.Position,
-                                    value: elm.Value,
-                                }))
+                              {
+                                  position: elm.Position,
+                                  value: elm.Value,
+                              }))
                             ,
                             l10NTitle: x.CardDetails.L10NTitle,
                             l10NFirstName: x.CardDetails.L10NFirstName,
                             l10NLastName: x.CardDetails.L10NLastName,
                         },
                     })),
-
+                    accountDetailsList: body.AccountDetailsList.map(x => ({
+                        accountDetails: {
+                            institutionCode: x.AccountDetails.InstitutionCode,
+                            accountNumber: x.AccountDetails.AccountNumber,
+                            currency: {
+                                currCode: x.AccountDetails.Currency.CurrCode,
+                                alphaCode: x.AccountDetails.Currency.AlphaCode,
+                            },
+                            accountTypeCode: x.AccountDetails.AccountTypeCode,
+                            classId: x.AccountDetails.ClassId,
+                            accountStatus: x.AccountDetails.AccountStatus,
+                            vipFlag: x.AccountDetails.VipFlag,
+                            blockedAmount: x.AccountDetails.BlockedAmount,
+                            unclearCredit: x.AccountDetails.UnclearCredit,
+                            availableBalance: x.AccountDetails.AvailableBalance,
+                            availableBalanceToSpend: x.AccountDetails.AvailableBalanceToSpend,
+                            creditLimit: x.AccountDetails.CreditLimit,
+                            remainingCashLimit: x.AccountDetails.RemainingCashLimit,
+                            userData1: x.AccountDetails.UserData1,
+                            userData2: x.AccountDetails.UserData2,
+                            userData3: x.AccountDetails.UserData3,
+                            userData4: x.AccountDetails.UserData4,
+                            userData5: x.AccountDetails.UserData5,
+                        },
+                    })),
                 },
             }
         );

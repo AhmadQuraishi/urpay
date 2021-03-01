@@ -45,10 +45,12 @@ export const Cards_Details = (props: Props) => {
 
   };
   const cancelCard = () => {
-    props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
-      vPan: props.vPan,
-      cardDetails: props.cardDetails,
-    });
+    // props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
+    //   vPan: props.vPan,
+    //   cardDetails: props.cardDetails,
+    // });
+    console.log("WHATS  IN THIS PROP________----_-");
+    console.log(props.cardDetails);
   };
   const actions = [
     {
@@ -97,7 +99,7 @@ export const Cards_Details = (props: Props) => {
 
   };
   return (
-    <PageContainer withScroll={false} withPadding={false} style={{ top: 120, backgroundColor: "transparent" }}>
+    <PageContainer withScroll={false} withPadding={false} style={{ top: 60, backgroundColor: "transparent" }}>
       {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
       <View style={style.appleButton}>
         <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>

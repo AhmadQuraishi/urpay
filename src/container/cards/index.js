@@ -198,18 +198,20 @@ export const Cards = (props: Props) => {
             }} showsVerticalScrollIndicator={false}
                         ref={scrollRef} style={{}}>
                 {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
-                <Card_Header leftIcon={{icon: 'Back', action: goBack, label: t('general.urPayCards')}}
-                             rightIcon={{action: goBack, label: t('general.benefits')}} height={heightHead}>
-                    {cardDetails ? <Cards_BalanceCards amt={"33"} label={"Available Limit"} action={goBack}
-                                                       actionText={"+ Transfer"} /> : null}
+                <Card_Header leftIcon={{ icon: "Back", action: goBack, label: t("general.urPayCards") }}
+                             rightIcon={{ action: goBack, label: t("general.benefits") }} height={heightHead}>
+                    {cardDetails ?
+                      <Cards_BalanceCards amt={cardDetails.accountDetailsList[0].accountDetails.availableBalance}
+                                          label={"Available Limit"} action={goBack}
+                                          actionText={"+ Transfer"} /> : null}
                 </Card_Header>
-                <CardDetailsContext.Provider value={{cardDetails: cardDetails}}>
+                <CardDetailsContext.Provider value={{ cardDetails: cardDetails }}>
                     {
                         data === null ?
-                            <ActivityIndicator/>
-                            :
-                            <>
-                                {/*//  contentContainerStyle={{ height: 200 * data.length}}
+                          <ActivityIndicator />
+                          :
+                          <>
+                              {/*//  contentContainerStyle={{ height: 200 * data.length}}
                                    */}
                                 {/*  <ScrollView  showsVerticalScrollIndicator={false}*/}
                                 {/*              ref={scrollRef}>*/}

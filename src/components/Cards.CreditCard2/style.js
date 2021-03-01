@@ -103,6 +103,14 @@ const style = StyleSheet.create({
     fontWeight: "bold",
     fontSize: 12,
   },
+  dateContainer: {
+    flexDirection: "row",
+    alignItems: "flex-end",
+  },
+  dateText: {
+    alignItems: "center",
+    justifyContent: "center",
+  },
 });
 
 export default style;

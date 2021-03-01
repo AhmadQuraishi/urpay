@@ -60,16 +60,20 @@ export const Cards_CreditCard2 = (props: Props) => {
                 fill={"#000"} />
 
           <View style={style.textContainer}>
-            <Text size={7} weight={"bold"} style={style.cardNumber}>
-              {
-                props.cardNum.split("").map((num, index) => {
-                  if ((index + 1) % 4 === 0) {
-                    return num + " ";
-                  }
-                  return num;
-                })
-              }
-            </Text>
+            <View style={style.dateContainer}>
+              <View>
+                <Text size={0.1} weight={"bold"} style={style.cardNumber}>
+                  {"Expires"}
+                </Text>
+                <Text size={0.1} weight={"bold"} style={style.cardNumber}>
+                  {"on"}
+                </Text
+                ></View>
+              <Text size={0.1} weight={"bold"} style={style.cardNumber}>
+                {props.cardDetails ? (<>{(new Date(props.cardDetails.renewedOn).toString().slice(4, 7)) + "/"}
+                  {new Date(props.cardDetails.renewedOn).toString().slice(13, 16)}</>) : null}
+              </Text>
+            </View>
             <Text size={3} style={style.name}>
               {props.userName}
             </Text>

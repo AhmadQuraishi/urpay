@@ -25,9 +25,9 @@ export const Card_Cancel = (props: Props) => {
   const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
   const dispatch = useDispatch();
   //if the user clicks on back we will redirect to login page
-  React.useEffect(() => {
-    callAPI();
-  }, []);
+  // React.useEffect(() => {
+  //   callAPI();
+  // }, []);
 
   const callAPI = async () => {
 
@@ -70,14 +70,14 @@ export const Card_Cancel = (props: Props) => {
     <View style={{ flex: 1 }}>
       <AppHeader headerText={t("cards.cancelCard")} leftIcon={{ icon: "Back", action: goBack }}
                  style={{ backgroundColor: AppStyles.primary_color_2 }}>
-        {/*<Cards_CreditCard2 type={"VISA"}*/}
-        {/*                   cardNum={cardInfo.cardDetails.responseCardIdentifier.vPan}*/}
-        {/*                   userName={cardInfo.cardDetails.embossingName}*/}
-        {/*                   maskPan={cardInfo.cardDetails.responseCardIdentifier.maskedPan}*/}
-        {/*                   style={style.cards} key={index}*/}
-        {/*                   cardDetails={cardDetailsProp}*/}
-        {/*                   onDetailsPress={navigateToDetails}*/}
-        {/*/>*/}
+        <Cards_CreditCard2 type={"VISA"}
+                           cardNum={props.cardDetails.cardDetailsList[0].responseCardIdentifier.vPan}
+                           userName={props.cardDetails.embossingName}
+                           maskPan={props.cardDetails.responseCardIdentifier.maskedPan}
+                           style={style.cards} key={index}
+                           onDetailsPress={callAPI}
+
+        />
 
       </AppHeader>
 

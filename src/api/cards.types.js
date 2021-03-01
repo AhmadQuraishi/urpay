@@ -64,23 +64,24 @@ export type GetCardsDetailsResType = {
     cardDetailsList:
         {
             cardDetails: {
-                responseCardIdentifier: {
-                    pan: string,
-                    maskedPan: string,
-                    vPan: string,
-                    seqno: number
-                },
-                expiryDate: string,
-                effectiveDate: string,
-                cardStatus: string,
-                oldPlasticExpiryDate: string,
-                oldPlasticCardStatus: string,
-                embossingName: string,
-                title: string,
-                firstName: string,
-                lastName: string,
-                fullName: string,
-                additional: boolean,
+              responseCardIdentifier: {
+                pan: string,
+                maskedPan: string,
+                vPan: string,
+                seqno: number
+              },
+              expiryDate: string,
+              renewsOn: string,
+              effectiveDate: string,
+              cardStatus: string,
+              oldPlasticExpiryDate: string,
+              oldPlasticCardStatus: string,
+              embossingName: string,
+              title: string,
+              firstName: string,
+              lastName: string,
+              fullName: string,
+              additional: boolean,
                 batchNumber: number,
                 serviceCode: string,
                 kinship: string,

@@ -14,6 +14,7 @@ import moment from 'moment';
 import Keychain from 'react-native-keychain';
 import CryptoJS from 'react-native-crypto-js';
 import {sha256} from 'react-native-sha256';
+
 import {RSA} from 'react-native-rsa-native';
 import {RootReducer} from '../../App';
 import PushNotification from 'react-native-push-notification';
@@ -31,6 +32,7 @@ import messaging from '@react-native-firebase/messaging';
 import {PrivateRoutes} from '../routes/RoutesList';
 import type {ReducerTypes} from '../redux/redux.reducers';
 import {LOGIN_STATUS} from '../redux/redux.actions/setLoginStatus';
+
 
 class Functions {
 
@@ -181,6 +183,28 @@ class Functions {
         console.log(encrypted);
         return encrypted;
     }
+
+    GenerateRandomKey(length: number = 16): string {
+        const randomChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let result = '';
+        for (let i = 0; i < length; i++) {
+            result += randomChars.charAt(Math.floor(Math.random() * randomChars.length));
+        }
+        return result;
+    }
+
+    EncryptCard(dataToEncrypt: string): string {
+        const key = CryptoJS.enc.Utf8.parse(dataToEncrypt);
+        let encrypted = CryptoJS.AES.encrypt(payload, key);
+        encrypted = CryptoJS.enc.Hex.stringify(encrypted.ciphertext);
+        return encrypted;
+    }
+
+    DecryptCard(encryptedInfo: string, key: string): string {
+        let decryptedData = CryptoJS.AES.decrypt(encryptedInfo, key);
+        return decryptedData;
+    }
+
 
     Logging(text: string, type: 'log' | 'info' | 'error' = 'log') {
         switch (type) {

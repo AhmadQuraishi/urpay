@@ -30,6 +30,12 @@ export interface FunctionsInterface {
 
     ResetBio(): Promise<any>;
 
+    GenerateRandomKey(): string;
+
+    EncryptCard(dataToEncrypt: string): string;
+
+    DecryptCard(encryptedInfo: string, key: string): string;
+
     Logging(text: string, type: 'log' | 'info' | 'error'): void;
 
     HashPassword(password: string): Promise<string>;

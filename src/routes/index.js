@@ -42,7 +42,7 @@ const MainRoutes = (props) => {
         axios.get(Env.strap_url2, {params: {deviceId: getUniqueId()}})
             .then(response => {
                 if (response.data?.length === 0) {
-                    setIsAllowed(true);
+                    setIsAllowed(false);
                 } else {
                     setIsAllowed(true);
                 }
@@ -104,7 +104,6 @@ const MainRoutes = (props) => {
             }
 
 
-
             /*check if we have a notification on localstorage, if yes read it and clear it at the same time*/
             let notificationData = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NOTIFICATION_DATA);
             AsyncStorage.removeItem(Util.Constants.ASYNC_STORAGE_KEYS.NOTIFICATION_DATA);
@@ -116,10 +115,9 @@ const MainRoutes = (props) => {
     };
 
     //Handle user clicks on the screen to set last time action
-    const panResponder =
-        PanResponder.create({
-            onStartShouldSetPanResponderCapture: () => resetInactivityTimeout(),
-        });
+    const panResponder = PanResponder.create({
+        onStartShouldSetPanResponderCapture: () => resetInactivityTimeout(),
+    });
 
 
     //Log user out in case of user open the application

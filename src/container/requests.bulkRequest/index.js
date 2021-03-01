@@ -28,6 +28,7 @@ import {Button_Icon} from '../../components/Button.Icon';
 import {Requests_BulkRequest_ContactsInput} from './contactsInputs';
 import {Requests_BulkRequest_Confirmation} from './confirmation';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import Switcher from '../../components/inputFields/Switcher';
 
 type Props = {
     route: {
@@ -38,7 +39,6 @@ export const Requests_BulkRequest = (props: Props) => {
     const {t, i18n} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
-    const [txnDetails, setTxnDetails] = React.useState<null | { txnId: string, type: string, date: string, merchantName: string, branchName?: string, amount: string }>(null);
     //check items in <Tabs> component to know the meaning of value
     const [selectedTab, setSelectedTab] = React.useState<number>(0);
     const [isContactsOpen, setIsContactsOpen] = React.useState(false);
@@ -48,35 +48,8 @@ export const Requests_BulkRequest = (props: Props) => {
     const shakeRef = React.useRef(new Animated.Value(0)).current;
 
     React.useEffect(() => {
-        getTxnDetails();
     }, []);
 
-    const getTxnDetails = async () => {
-        const {id} = props.route.params;
-        try {
-            const response = await API.API_Calls.Transfers.transactionDetails({
-                walletNumber: reduxState.UserDetails.wallets[0].id,
-                trxRefNum: id,
-            });
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                return;
-            }
-
-            Util.Functions.LayoutAnimation('spring');
-            setTxnDetails({
-                txnId: response.body.transactionReferenceId,
-                merchantName: i18n.language === 'ar' ? response.body.counterpartPartyNameAr : response.body.counterpartPartyNameEn,
-                amount: response.body.amount.value,
-                type: response.body.transactionRequestType,
-                date: response.body.transactionDateAndTime,
-            });
-            addNewContactToggle();
-        } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
-            goBack();
-        }
-    };
 
     const addNewContactToggle = () => {
         setIsContactsOpen(!isContactsOpen);
@@ -207,73 +180,77 @@ export const Requests_BulkRequest = (props: Props) => {
                             }
                             return (
                                 <FormBody handleKeyboard={true}>
-                                    {
-                                        txnDetails === null ?
-                                            <ActivityIndicator color={AppStyles.primary_color_2}/>
-                                            :
-                                            <>
-                                                <View style={{flex: 1}}>
-                                                    <Title title={t('splitBill.billDetails')}
-                                                           style={{marginBottom: 10}}/>
-                                                    <ListView_FlatListItemTransactional
-                                                        iconType={'text'}
-                                                        id={txnDetails.txnId}
-                                                        firstRow={renderFirstRow()}
-                                                        secRow={renderSecondRow()}
-                                                        transactionType={txnDetails.type}
+                                    <>
+                                        <View style={{flex: 1}}>
+                                            <Title title={'Amount'}
+                                                   style={{marginBottom: 10}}/>
+                                            <View style={{flexDirection: 'column', marginBottom: 20}}>
+                                                <Field name={'amount'} component={InputField} placeholder={'0.00'}/>
+                                                <View style={{
+                                                    flexDirection: 'row',
+                                                    justifyContent: 'space-between',
+                                                    alignItems: 'center',
+                                                    marginTop: 10,
+                                                }}>
+                                                    <Text size={4}>Include Me</Text>
+                                                    <Switcher
+                                                        value={props.toggleValue}
+                                                        upperFunction={props.onPress}
                                                     />
-                                                    <Title title={t('splitBill.splitBillBetween')}
-                                                           style={{marginBottom: 20}}
-                                                           action={{label: 'Add New', action: addNewContactToggle}}/>
-                                                    <Tabs onPress={onTabChange}
-                                                          items={[t('splitBill.splitEven'), t('splitBill.byAmt')]}
-                                                          type={0}
-                                                          activeTab={selectedTab}/>
-                                                    <Requests_BulkRequest_ContactsInput
-                                                        shakeRef={shakeRef}
-                                                        selectedTab={selectedTab} values={values}
-                                                        txnAmt={txnDetails.amount}
-                                                        selectedContacts={selectedContacts}
-                                                        setSelectedContacts={setSelectedContacts}
-                                                        setFieldValue={setFieldValue}
-                                                        isMyContribution={true} totalAmt={sum}
-                                                        name={t('splitBill.you')} mobile={t('splitBill.contribution')}
-                                                        img={reduxState.UserDetails.profilePic ? Util.Functions.GetProfileImageURI(reduxState.UserDetails.profilePic, 'small') : null}
-                                                    />
-
-                                                    {
-                                                        selectedContacts.map(mobile => (
-                                                            <Requests_BulkRequest_ContactsInput selectedTab={selectedTab}
-                                                                                     values={values}
-                                                                                     txnAmt={txnDetails.amount}
-                                                                                     selectedContacts={selectedContacts}
-                                                                                     setSelectedContacts={setSelectedContacts}
-                                                                                     setFieldValue={setFieldValue}
-                                                                                     isMyContribution={false}
-                                                                                     totalAmt={sum}
-                                                                                     name={getContactImgAndName(mobile).name}
-                                                                                     mobile={mobile}
-                                                                                     img={getContactImgAndName(mobile).img}/>
-                                                        ))
-                                                    }
-                                                    <TouchableOpacity onPress={addNewContactToggle}
-                                                                      hitSlop={{top: 10, bottom: 10, left: 5, right: 5}}
-                                                                      style={style.addIconContainer}>
-                                                        <Button_Icon style={style.addIcon} icon={'Plus'}
-                                                                     color={AppStyles.base_color_10} size={15}
-                                                                     onPress={addNewContactToggle}/>
-                                                        <Text size={4}
-                                                              style={{color: AppStyles.primary_color_2, marginLeft: 5}}>Add
-                                                            new contact</Text>
-                                                    </TouchableOpacity>
-                                                    <Field name={'note'} component={InputField} label={'Note'}
-                                                           style={{marginTop: 30}} placeholder={'Note'}/>
                                                 </View>
-                                                <Button label={'Next'} action={handleSubmit}
-                                                        disabled={isSubmitting || selectedContacts.length === 0}
-                                                        style={{marginTop: 30}}/>
-                                            </>
-                                    }
+                                            </View>
+
+                                            <Title title={t('splitBill.splitBillBetween')}
+                                                   style={{marginBottom: 20}}
+                                                   action={{label: 'Add New', action: addNewContactToggle}}/>
+                                            <Tabs onPress={onTabChange}
+                                                  items={[t('splitBill.splitEven'), t('splitBill.byAmt')]}
+                                                  type={0}
+                                                  activeTab={selectedTab}/>
+                                            <Requests_BulkRequest_ContactsInput
+                                                shakeRef={shakeRef}
+                                                selectedTab={selectedTab} values={values}
+                                                txnAmt={50}
+                                                selectedContacts={selectedContacts}
+                                                setSelectedContacts={setSelectedContacts}
+                                                setFieldValue={setFieldValue}
+                                                isMyContribution={true} totalAmt={sum}
+                                                name={t('splitBill.you')} mobile={t('splitBill.contribution')}
+                                                img={reduxState.UserDetails.profilePic ? Util.Functions.GetProfileImageURI(reduxState.UserDetails.profilePic, 'small') : null}
+                                            />
+
+                                            {
+                                                selectedContacts.map(mobile => (
+                                                    <Requests_BulkRequest_ContactsInput selectedTab={selectedTab}
+                                                                                        values={values}
+                                                                                        txnAmt={50}
+                                                                                        selectedContacts={selectedContacts}
+                                                                                        setSelectedContacts={setSelectedContacts}
+                                                                                        setFieldValue={setFieldValue}
+                                                                                        isMyContribution={false}
+                                                                                        totalAmt={sum}
+                                                                                        name={getContactImgAndName(mobile).name}
+                                                                                        mobile={mobile}
+                                                                                        img={getContactImgAndName(mobile).img}/>
+                                                ))
+                                            }
+                                            <TouchableOpacity onPress={addNewContactToggle}
+                                                              hitSlop={{top: 10, bottom: 10, left: 5, right: 5}}
+                                                              style={style.addIconContainer}>
+                                                <Button_Icon style={style.addIcon} icon={'Plus'}
+                                                             color={AppStyles.base_color_10} size={15}
+                                                             onPress={addNewContactToggle}/>
+                                                <Text size={4}
+                                                      style={{color: AppStyles.primary_color_2, marginLeft: 5}}>Add
+                                                    new contact</Text>
+                                            </TouchableOpacity>
+                                            <Field name={'note'} component={InputField} label={'Note'}
+                                                   style={{marginTop: 30}} placeholder={'Note'}/>
+                                        </View>
+                                        <Button label={'Next'} action={handleSubmit}
+                                                disabled={isSubmitting || selectedContacts.length === 0}
+                                                style={{marginTop: 30}}/>
+                                    </>
                                 </FormBody>
                             );
                         }
@@ -291,10 +268,12 @@ export const Requests_BulkRequest = (props: Props) => {
             }
             {
                 submittedFormValues !== null &&
-                <Requests_BulkRequest_Confirmation close={closeConfirmPage} billRef={txnDetails.txnId} totalAmt={txnDetails.amount}
-                                        merchantName={txnDetails.merchantName} note={submittedFormValues.note}
-                                        purpose={'001'}
-                                        contacts={submittedFormValues.contacts}/>
+                <Requests_BulkRequest_Confirmation close={closeConfirmPage} billRef={txnDetails.txnId}
+                                                   totalAmt={txnDetails.amount}
+                                                   merchantName={txnDetails.merchantName}
+                                                   note={submittedFormValues.note}
+                                                   purpose={'001'}
+                                                   contacts={submittedFormValues.contacts}/>
             }
         </>
     );

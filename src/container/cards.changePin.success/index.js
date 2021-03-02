@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import { Beneficiaries_SendMoney } from "../sendMoney.beneficiaries.create";
 import type { BeneficiaryDataTobeSharedType } from "../sendMoney.beneficiaries.create/local.otherBanks";
 import { Beneficiary_Send } from "../sendMoney.beneficiaries.send";
-import { PrivateRoutes } from "../../routes/RoutesList";
+import { PrivateRoutes as PRV_Routes, PrivateRoutes } from "../../routes/RoutesList";
 
 type Props = {
   route: {
@@ -19,36 +19,23 @@ type Props = {
 export const Change_PinCode_Passcode_Success = (props: Props) => {
   const { t } = useTranslation();
   const [showSendMoney, setShowSendMoney] = React.useState(false);
-  const amount = props.route.params.amt;
+  // const amount = props.route.params.amt;
 
   const closePage = () => {
-    props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_NEW_PASSCODE);
+    props.navigation.navigate(PRV_Routes.CARDS.CARDS_LIST);
   };
 
   const sendMoney = () => {
-    setShowSendMoney(true);
+    // setShowSendMoney(true);
   };
 
 
   return (
     <>
-      <Pages_SuccessPage amt={amount} closeAction={closePage} id={props.route.params.id} type={"beneficiary"}
-                         message={t("beneficiaries.messages.6")}
-                         actionButton={[
-                           { label: "Done", action: closePage },
-                         ]}
-                         tabsActions={[
-                           { label: "Send", action: sendMoney, icon: "SendMoney_Menu" },
-                         ]} />
-      {
-        showSendMoney === true &&
-        <Beneficiary_Send onClose={closePage}
-                          bankCode={props.route.params.data.bankCode}
-                          bankName={props.route.params.data.bankName}
-                          fullName={props.route.params.data.fullName}
-                          relationShip={props.route.params.data.relationship}
-                          iban={props.route.params.data.iban} />
-      }
+      <Pages_SuccessPage closeAction={closePage} type={"changePin"}
+                         message={t("cards.messages.6")}
+      />
+
     </>
   );
 };

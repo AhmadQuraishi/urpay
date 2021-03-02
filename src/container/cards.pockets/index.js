@@ -68,11 +68,9 @@ export const Cards_Pockets = (props: Props) => {
 
     <View style={style.pocketContainer}>
       <View style={style.cardStatus}>
-        {console.log("__________________________")}
+
         {cardStatus(props.cardInfo.cardDetails.cardStatus)}
-        {console.log(props.cardInfo)}
-        {console.log("__________________________")}
-        {console.log(props.cardInfo)}
+
         {/*{cardStatus === "pending"?<Text>{"Pending Activation"}</Text>:<Text>{props.availableBalance}</Text>}*/}
       </View>
       <View style={style.cardType}>

@@ -30,11 +30,11 @@ export const CardDetails = (props) => {
 
   return (
     <View style={style.rowContainer}>
-      <View style={style.columnOne}>
-        <Text style={style.title}>{t("general.cashBackEarned")}</Text>
-        <Text style={style.title2}>{props.cardDetails.earned}</Text>
-      </View>
-      <View style={style.columnLine}></View>
+      {/*<View style={style.columnOne}>*/}
+      {/*  <Text style={style.title}>{t("general.cashBackEarned")}</Text>*/}
+      {/*  <Text style={style.title2}>{props.cardDetails.earned}</Text>*/}
+      {/*</View>*/}
+      {/*<View style={style.columnLine}></View>*/}
       <View style={style.columnTwo}>
         <Text style={style.title}>{t("general.renewsOn")}</Text>
         {console.log("________________JJJJJ______")}

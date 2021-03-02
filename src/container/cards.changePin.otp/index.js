@@ -1,3 +1,4 @@
+//@flow
 import * as React from "react";
 import { View } from "react-native";
 import Passcode from "../../components/Passcode";
@@ -12,6 +13,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { PrivateRoutes, PublicRoutes } from "../../routes/RoutesList";
 import OTP from "../../components/OTP";
 import { SetVPanAction } from "../../redux/redux.actions/setCardsFlow";
+import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
 
 
 export const Change_PinCode_OTP = (props: Props) => {
@@ -20,6 +22,13 @@ export const Change_PinCode_OTP = (props: Props) => {
   const dispatch = useDispatch();
   const [submitting, setSubmitting] = React.useState(false);
   const otpRef = React.useRef();
+
+  React.useEffect(() => {
+    dispatch(SetIsTabsShowing(false));
+    return (() => {
+      dispatch(SetIsTabsShowing(true));
+    });
+  }, []);
 
   React.useEffect(() => {
     generateOTP();

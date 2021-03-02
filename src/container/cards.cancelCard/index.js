@@ -1,6 +1,6 @@
 // @flow
 import * as React from "react";
-import { Animated, View } from "react-native";
+import { Animated, View, Text } from "react-native";
 import Passcode from "../../components/Passcode";
 import { Loader } from "../../components/Loader";
 import API from "../../api";
@@ -15,8 +15,11 @@ import { AppStyles } from "../../App.style";
 import { AppHeader } from "../../components/AppHeader";
 import { Tabs } from "../../components/Tabs";
 import { Cards_CreditCard2 } from "../../components/Cards.CreditCard2";
+import { Cards_Pockets } from "../cards.pockets";
 import style from "../cards/style";
-
+import { Field } from "formik";
+import i18n from "../../i18next/i18n";
+import Button from "../../components/Button";
 
 
 export const Card_Cancel = (props: Props) => {
@@ -24,11 +27,11 @@ export const Card_Cancel = (props: Props) => {
   const { t } = useTranslation();
   const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
   const dispatch = useDispatch();
-  //if the user clicks on back we will redirect to login page
-  // React.useEffect(() => {
-  //   callAPI();
-  // }, []);
 
+
+  const cancel = () => {
+    callAPI();
+  };
   const callAPI = async () => {
 
 
@@ -46,42 +49,96 @@ export const Card_Cancel = (props: Props) => {
         VPAN: props.route.params.vPan,
       });
 
-        if (response.withError === true) {
-          dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
 
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
 
-          return;
-        } else {
-
-        }
-      } catch (e) {
-        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
 
         return;
+      } else {
+        props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
+
       }
+    } catch (e) {
+      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+
+      return;
+    }
 
   };
 
 
   const goBack = () => {
-    props.navigation.goBack();
+    props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
   };
   return (
     <View style={{ flex: 1 }}>
       <AppHeader headerText={t("cards.cancelCard")} leftIcon={{ icon: "Back", action: goBack }}
-                 style={{ backgroundColor: AppStyles.primary_color_2 }}>
-        <Cards_CreditCard2 type={"VISA"}
-                           cardNum={props.cardDetails.cardDetailsList[0].responseCardIdentifier.vPan}
-                           userName={props.cardDetails.embossingName}
-                           maskPan={props.cardDetails.responseCardIdentifier.maskedPan}
-                           style={style.cards} key={index}
-                           onDetailsPress={callAPI}
+                 style={{ backgroundColor: AppStyles.primary_color_2 }} />
+      <View>
+        <View style={{ paddingVertical: 20 }}>
+          <Text size={6} weight={"bold"} style={{ color: AppStyles.base_color_5, marginLeft: 20, padding: 15 }}>"SELECTED
+            CARD"</Text>
+          <View>
+            <Cards_CreditCard2 type={"VISA"}
+                               cardNum={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
+                               userName={props.route.params.cardDetails.cardDetailsList[0].cardDetails.fullName}
+                               maskPan={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan}
+                               style={style.cards} key={0}
+              // onDetailsPress={callAPI}
+            />
+            <Cards_Pockets isAmount={true} cardInfo={props.route.params.cardDetails.cardDetailsList[0]} />
+          </View>
+        </View>
+      </View>
+      <View style={{ borderTopWidth: 1, marginTop: 100, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
+        <View style={{
+          borderRadius: 5,
+          backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
+          paddingVertical: 10,
+          paddingHorizontal: 5,
+          marginBottom: 20,
+        }}>
+          <Text size={4} weight={"regular"}
+                style={{
+                  textAlign: "center",
+                }}>Are You Sure?</Text>
+          <Text size={4} weight={"regular"}
+                style={{
+                  textAlign: "center",
+                }}>Cancelling your card is irreversible and will prevent you from preforming
+            any transaction in the future.A new card will need to be issued if required</Text>
+        </View>
+        {/*<View style={{*/}
+        {/*  flexDirection: 'row',*/}
+        {/*  justifyContent: 'space-between',*/}
+        {/*  alignItems: 'center',*/}
+        {/*  marginBottom: 10,*/}
+        {/*  padding: 10*/}
+        {/*}}>*/}
+        {/*  <Text size={6} type={'label'}>Reason for cancellation</Text>*/}
 
+        {/*</View>*/}
+        {/*{*/}
+        {/*  switchList.limit &&*/}
+        {/*  <Form initialValues={{}} onSubmit={()=>consloe.log('')}>*/}
+        {/*    {({handleSubmit, isSubmitting}) => (*/}
+        {/*      <FormBody handleKeyboard={false} backgroundColor={'transparent'}>*/}
+        {/*        <Field name={'spendingLimit'} component={InputField} label={'Monthly spending limit'}*/}
+        {/*               placeholder={'Please enter amount'} style={{marginBottom: 10, flex: 1}}/>*/}
+        {/*        <Button label={'Confirm'} action={handleSubmit} style={'primary'}/>*/}
+        {/*      </FormBody>*/}
+        {/*    )*/}
+        {/*    }*/}
+        {/*  </Form>*/}
+        {/*}*/}
+
+        <Button label={i18n.t("cards.cancelCard")} action={cancel}
+                shape={"round"}
+                type={"primary"}
+                style={{ width: "50%", marginTop: 20, alignSelf: "center" }}
         />
-
-      </AppHeader>
-
-
+      </View>
     </View>
   );
 };

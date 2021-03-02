@@ -431,7 +431,7 @@ class Authentication extends AuthenticationMapping {
     }
 
     async changeMobile(req: ChangeMobileNumberReqType): any {
-        const FUNCTION_URL = `v1/consumers/mobile/change-validate`;
+        const FUNCTION_URL = `v1/consumers/mobile`;
         let requestData = this.changeMobileReq(req);
         const msgRqHdr: APIHeaderType = {};
         try {

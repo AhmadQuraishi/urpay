@@ -134,23 +134,6 @@ class Login_ChangeMobile_Verification extends React.Component<Props, State> {
         }
     }
 
-    changeMobile = async () => {
-        try {
-            const response = await API.API_Calls.Authentication.changeMobile({
-                consumerId: this.props.LoginProcessStatues.poiNumber,
-                newMobileNumber: this.props.LoginProcessStatues.mobile,
-            });
-            if (response.withError === true) {
-                this.props.SetToast(API.getErrorMessage(response.errorCode), 'danger');
-                return;
-            }
-            this.props.navigation.reset({index: 0, routes: [{name: PublicRoutes.AUTHENTICATION.LOGIN_PASSCODE}]});
-        } catch (e) {
-            console.log(e);
-            this.props.SetToast(API.getErrorMessage(e.errorCode, e), 'danger');
-        }
-    };
-
 
     close = () => {
         if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {

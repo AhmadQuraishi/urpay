@@ -14,7 +14,7 @@ import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessA
 import AsyncStorage from '@react-native-community/async-storage';
 import {Util} from '../../util';
 import {PublicRoutes} from '../../routes/RoutesList';
-import type { APIHeaderType } from "../../util/types";
+import type {APIHeaderType} from '../../util/types';
 
 
 type Props = {
@@ -64,7 +64,6 @@ export const Login_Passcode = (props: Props) => {
     const onForgotPassword = React.useCallback(async () => {
         try {
             setSubmitting(true);
-
 
 
             const rulesInquiry = await API.API_Calls.Authentication.passwordResetRulesInquiry({
@@ -122,6 +121,7 @@ export const Login_Passcode = (props: Props) => {
             return;
         }
     }, []);
+
     const onSubmit = React.useCallback(async (passcode) => {
         return new Promise(async (resolve, reject) => {
             setSubmitting(true);
@@ -177,8 +177,30 @@ export const Login_Passcode = (props: Props) => {
                 setSubmitting(false);
             }
 
+            if (reduxState.LoginProcessStatues.isChangeMobile === true) {
+                changeMobile();
+            }
+
+
         });
     }, []);
+
+    const changeMobile = async () => {
+        try {
+            const response = await API.API_Calls.Authentication.changeMobile({
+                consumerId: reduxState.LoginProcessStatues.poiNumber,
+                newMobileNumber: reduxState.LoginProcessStatues.mobile,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                return;
+            }
+            props.navigation.reset({index: 0, routes: [{name: PublicRoutes.AUTHENTICATION.LOGIN_PASSCODE}]});
+        } catch (e) {
+            console.log(e);
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+        }
+    };
 
     const close = () => {
         //if the user clicks on back we will redirect to login page

@@ -55,7 +55,7 @@ export const Registration = (props: Props) => {
         const mobile = Util.Constants.COUNTRY_CODE + values.mobile.substring(1);
 
         //check if the user is registered and based on that we will redirect the user
-        let registrationInfo: { isRegistered:boolean,isMobileChanged:boolean };
+        let registrationInfo: { isRegistered: boolean, isMobileChanged: boolean };
         let preLoginResponse;
         let otpPurpose;
         try {
@@ -71,15 +71,15 @@ export const Registration = (props: Props) => {
                 actions.setSubmitting(false);
                 return;
             } else if (preLoginResponse.body.isRegistered === true) {
-                isURPayUser = true;
-                otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN;
+                registrationInfo = {
+                    isRegistered: true,
+                    isMobileChanged: preLoginResponse.body.isMobileChanged,
+                };
             } else {
-                isURPayUser = false;
-                otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION;
-                registrationInfo={
-                    isRegistered:result.body.isRegistered,
-                    isMobileChanged:result.body.mobileChanged
-                }
+                registrationInfo = {
+                    isRegistered: false,
+                    isMobileChanged: false,
+                };
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
@@ -87,8 +87,9 @@ export const Registration = (props: Props) => {
             return;
         }
 
+        console.log('RES: ', registrationInfo);
         //check if the user is trying to change mobile number.
-        if (isURPayUser === true && preLoginResponse.body.isMobileChanged === true) {
+        if (registrationInfo.isRegistered === true && registrationInfo.isMobileChanged === true) {
             try {
                 const response = await API.API_Calls.Authentication.validateMobileChange({
                     consumerId: values.id,
@@ -132,13 +133,13 @@ export const Registration = (props: Props) => {
         //send the OTP
         try {
             let otpPurpose;
-            if(registrationInfo.isRegistered === false){
-                otpPurpose= Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION
-            }else{
-                if(registrationInfo.isMobileChanged === true){
-                    otpPurpose= Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE
-                }else{
-                    otpPurpose= Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN
+            if (registrationInfo.isRegistered === false) {
+                otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION;
+            } else {
+                if (registrationInfo.isMobileChanged === true) {
+                    otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
+                } else {
+                    otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN;
                 }
             }
 
@@ -160,7 +161,7 @@ export const Registration = (props: Props) => {
                     poiNumber: values.id,
                     otpRef: response.body.OTPReference,
                     otpToken: response.body.OTPToken,
-                    otpPurpose:otpPurpose
+                    otpPurpose: otpPurpose,
                 }));
                 API.setHeaderData({otpToken: response.body.OTPToken});
                 if (registrationInfo.isRegistered === false) {

@@ -48,15 +48,15 @@ export const ForgotPasscode_OTP = (props: Props) => {
                 else {
 
 
+
                 resolve();
                 //set OTP in reducer
                 API.setHeaderData({otpToken: response.body.otpToken});
                 dispatch(SetLoginProcessDataAction({otp: OTP}))
                 if(reduxState.LoginProcessStatues.requiredFields?.length){
+                  setSubmitting(false);
                     return  props.navigation.navigate('ExpiryIDVerification');
                 }
-
-
                   const result = await API.API_Calls.Authentication.passwordResetAuthorization({
                     mobileNumber: reduxState.LoginProcessStatues.mobile,
                     poiNumber: reduxState.LoginProcessStatues.poiNumber,
@@ -70,10 +70,11 @@ export const ForgotPasscode_OTP = (props: Props) => {
                   }
                   else if (result.body.status === "Denied") {
                     dispatch(SetToast(t('API ERROR'), 'warning'));
-                 setSubmitting(false);
-                    return goBack();
+                  setSubmitting(false);
+                    return;
                   }
-                  API.setHeaderData({otpToken: result.body.OTPToken});
+                  setSubmitting(false);
+                  API.setHeaderData({otpToken: result.body.OTPToken})
                 props.navigation.navigate("ForgotPasscode_Passcode")
                     return;
 

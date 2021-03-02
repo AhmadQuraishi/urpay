@@ -239,7 +239,8 @@ export const SplitBill = (props: Props) => {
                                                         selectedContacts={selectedContacts}
                                                         setSelectedContacts={setSelectedContacts}
                                                         setFieldValue={setFieldValue}
-                                                        isMyContribution={true} totalAmt={sum}
+                                                        isMyContribution={true}
+                                                        totalAmt={sum}
                                                         name={t('splitBill.you')} mobile={t('splitBill.contribution')}
                                                         img={reduxState.UserDetails.profilePic ? Util.Functions.GetProfileImageURI(reduxState.UserDetails.profilePic, 'small') : null}
                                                     />

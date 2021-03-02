@@ -17,7 +17,8 @@ urpay-contacts | Array<string> | list of all mobiles have urPay wallet
 last-action-time | string | time for the last time user click on the app
 poiNumber | string | POI number
 poiNumber | string | POI number
-mobile | string | mobile Number 
+mobile | string | mobile Number
+notificationData | Object | actionable notification
 
 
 

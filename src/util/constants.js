@@ -3,6 +3,8 @@
 import {ScrollView} from 'react-native';
 import React from 'react';
 import Keychain from 'react-native-keychain';
+import API from '../api';
+import {Util} from './index';
 
 class Constants {
 
@@ -173,6 +175,7 @@ VwIDAQAB
         POI: 'poiNumber',
         MOBILE: 'mobile',
         URPAY_CONTACTS_MOBILE: 'urpay-contacts',
+        NOTIFICATION_DATA: 'notificationData',
     };
 
     APPLE_PAY_METHOD_DATA = [{
@@ -194,21 +197,43 @@ VwIDAQAB
     };
 
     LANGUAGES = {
-        EN: 'en',
-        AR: 'ar',
-        UR: 'ur',
-        HI: 'hi',
-        BN: 'bn',
-        TL: 'tl',
+        EN: "en",
+        AR: "ar",
+        UR: "ur",
+        HI: "hi",
+        BN: "bn",
+        TL: "tl",
     };
+    CARDS_STATUS = [
+        { value: "00", label: "NORMAL" },
+        { value: "01", label: "PIN TRIES EXCEEDED" },
+        { value: "02", label: "NOT YET ISSUED" },
+        { value: "03", label: "CARD EXPIRED" },
+        { value: "04", label: "LOST" },
+        { value: "05", label: "STOLEN" },
+        { value: "06", label: "CUSTOMER CLOSE" },
+        { value: "07", label: "BANK CANCELLED" },
+        { value: "08", label: "FRAUD" },
+        { value: "09", label: "DAMAGED" },
+        { value: "20", label: "PENDING_ISSUANCE" },
+        { value: "21", label: "CARD_EXTRACTED" },
+        { value: "22", label: "EXTRACTION_FAILED" },
+        { value: "23", label: "FAILED PRINTING BULK" },
+        { value: "24", label: "FAILED PRINTING INST" },
+        { value: "30", label: "PENDING_ACTIVATION" },
+        { value: "50", label: "Safe Block" },
+        { value: "51", label: "Temporary Block" },
+    ];
 
     OTP_GENERATION_PURPOSE = {
-        CONSUMER_REGISTRATION: '001',
-        CONSUMER_LOGIN: '002',
-        CONSUMER_LOGIN_NEW_MOBILE: '003',
-        CONSUMER_RESET_PASSWORD: '005',
-        MERCHANT_ADMIN_LOGIN: '004',
-        CREATE_BENEFICIARY: '006',
+        CONSUMER_REGISTRATION: "001",
+        CONSUMER_LOGIN: "002",
+        CONSUMER_LOGIN_NEW_MOBILE: "003",
+        CONSUMER_RESET_PASSWORD: "005",
+        MERCHANT_ADMIN_LOGIN: "004",
+        CREATE_BENEFICIARY: "006",
+        CARD_CHANGE_PIN: "008",
+
     };
 
 
@@ -248,11 +273,112 @@ VwIDAQAB
     ];
 
     RELATION_SHIP_LIST = [
-        {label: 'My Own', value: '001'},
-        {label: 'My family', value: '002'},
-        {label: 'My friend', value: '003'},
-        {label: 'Service provider', value: '004'},
-        {label: 'Other', value: '005'},
+        { label: "My Own", value: "001" },
+        { label: "My family", value: "002" },
+        { label: "My friend", value: "003" },
+        { label: "Service provider", value: "004" },
+        { label: "Other", value: "005" },
+    ];
+
+    PRODUCTS = {
+        MULTI_CURRENCY: { label: "Multi_currency", value: "0001" },
+    };
+
+    CARD_TYPES = {
+        PHYSICAL_CARD: { label: "Physical Card", value: 1 | 2 },
+        DIGITAL_CARD: { label: "Digital Card", value: 4 },
+    };
+
+    //________________________________________ Cards ______________________________
+
+
+    CARDS_PRODUCTS_LIST = [
+        {
+            id: API.CONSTANTS.CARDS_PRODUCTS.VISA_PLATINUM_MULTI_CURRENCY,
+            title: 'Platinum',
+            subTitle: 'Multi Currency Card',
+            type: this.CREDIT_CARD_TYPES.VISA,
+            features: [
+                {
+                    title: 'Yearly Subscription',
+                    subTitle: 'First card annual membership fee - digital Card',
+                    valueType: 'currency',
+                    value: '200',
+                    currency: 'SAR',
+                },
+                {
+                    title: 'Yearly Subscription',
+                    subTitle: 'First card annual membership fee - digital Card',
+                    valueType: 'percentage',
+                    value: '0.5',
+                },
+                {
+                    title: 'Yearly Subscription',
+                    subTitle: 'First card annual membership fee - digital Card',
+                    valueType: 'percentage',
+                    value: '0.2',
+                },
+            ],
+            themes: [
+                {
+                    id: 'aa',
+                    title: 'Platinum - Royal',
+                    bg: '',
+                    bgType: 'static',
+                    type: this.CREDIT_CARD_TYPES.VISA,
+                },
+                {
+                    id: 'bb',
+                    title: 'Platinum - Royal',
+                    bg: '',
+                    bgType: 'static',
+                    type: this.CREDIT_CARD_TYPES.VISA,
+                },
+            ],
+        },
+        {
+            id: API.CONSTANTS.CARDS_PRODUCTS.VISA_PREPAID_STANDARD,
+            title: 'Royal',
+            subTitle: 'Multi Currency Card',
+            type: this.CREDIT_CARD_TYPES.MASTER,
+            features: [
+                {
+                    title: 'Yearly Subscription',
+                    subTitle: 'First card annual membership fee - digital Card',
+                    valueType: 'currency',
+                    value: '200',
+                    currency: 'SAR',
+                },
+                {
+                    title: 'Yearly Subscription',
+                    subTitle: 'First card annual membership fee - digital Card',
+                    valueType: 'percentage',
+                    value: '10',
+                },
+                {
+                    title: 'Yearly Subscription',
+                    subTitle: 'First card annual membership fee - digital Card',
+                    valueType: 'percentage',
+                    value: '15.2',
+                },
+            ],
+            themes: [
+                {
+                    id: 'aa',
+                    title: 'Platinum - Royal',
+                    bg: '',
+                    bgType: 'static',
+                    type: this.CREDIT_CARD_TYPES.VISA,
+                },
+                {
+                    id: 'bb',
+                    title: 'Platinum - Royal',
+                    bg: '',
+                    bgType: 'static',
+                    type: this.CREDIT_CARD_TYPES.VISA,
+                },
+            ],
+        },
     ];
 
 }

@@ -573,7 +573,9 @@ class AuthenticationMapping {
     passwordResetRulesInquiryReq(req:PasswordResetRulesInquiryReqType){
         if(req.isLogedIn){
             return({
-                mobileNumber : req.mobileNumber
+                mobileNumber : req.mobileNumber,
+                "poi.number": req["poi.number"],
+                "poi.type":  Util.Functions.GetIDType(req["poi.number"]),
 
             })
         }

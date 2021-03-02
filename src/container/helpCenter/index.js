@@ -25,6 +25,8 @@ import {Util} from '../../util';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import PageContainer from '../../components/PageContainer';
 import {GradientContainer} from '../../components/GradientContainer';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
+import {PrivateRoutes} from '../../routes/RoutesList';
 
 
 const HelpCenter = (props) => {
@@ -38,7 +40,12 @@ const HelpCenter = (props) => {
 
     React.useEffect(() => {
         getData();
+        dispatch(SetIsTabsShowing(false));
+        return (() => {
+            dispatch(SetIsTabsShowing(true));
+        });
     }, []);
+
     const onSelectSearch = (id) => {
         openSearch(false);
         setAPIData(searchKey);
@@ -178,7 +185,6 @@ const HelpCenter = (props) => {
                         </>
                 }
             </ScrollView>
-
         </>
     );
 };

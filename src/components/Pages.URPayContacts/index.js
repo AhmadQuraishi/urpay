@@ -8,11 +8,12 @@ import {AppStyles} from '../../App.style';
 import {useTranslation} from 'react-i18next';
 import Icon from '../Icons';
 import type {ReducerTypes} from '../../redux/redux.reducers';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {URPayContacts_Item} from './item';
 import _ from 'lodash';
 import {Util} from '../../util';
 import Button from '../Button';
+import {SetToast} from '../../redux/redux.actions/setToast';
 
 type Props = {
     txnType: string,
@@ -21,6 +22,7 @@ type Props = {
 };
 export const Pages_URPayContacts = (props: Props) => {
     const {t} = useTranslation();
+    const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
     const [urPayContacts, setUrPayContacts] = React.useState([]);
     const [filteredContacts, setFilteredContacts] = React.useState(null);
@@ -31,6 +33,10 @@ export const Pages_URPayContacts = (props: Props) => {
     }, []);
 
     const onFinish = () => {
+        if (selectedContacts.length > 10) {
+            dispatch(SetToast(t('splitBill.messages.2'), 'warning', false));
+            return;
+        }
         props.close(selectedContacts);
     };
 

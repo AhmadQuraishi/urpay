@@ -12,6 +12,7 @@ import type {MoneyRequestInterface} from './moneyRequest.types';
 import type {GeneralInterface} from './general.types';
 import type {BeneficiariesInterface} from './beneficiaries.types';
 import type {HelpCenterInterface} from './helpCenter.types';
+import type { CardsInterface } from "./cards.types";
 
 export interface IndexInterface {
     getErrorMessage(error?: string, e?: any): string,
@@ -33,7 +34,8 @@ export interface IndexInterface {
         Notifications: NotificationInterface
         MoneyRequest: MoneyRequestInterface,
         HelpCenter: HelpCenterInterface,
-        General: GeneralInterface
-        Beneficiaries: BeneficiariesInterface
+        General: GeneralInterface,
+        Cards:CardsInterface,
+        Beneficiaries: BeneficiariesInterface,
     }
 }

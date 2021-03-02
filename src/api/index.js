@@ -19,6 +19,7 @@ import MoneyRequest from './moneyRequest';
 import HelpCenter from './helpCenter';
 import General from './general';
 import Beneficiaries from './beneficiaries';
+import Cards from './cards';
 
 
 class API extends _APIErrorCodes {
@@ -48,26 +49,27 @@ class API extends _APIErrorCodes {
             'X-Longitude': data.long || this.headerData.long || '456',
             'X-Client-Id': '1278490422',
             'X-Client-Secret': '64',
-            'X-Security-Token': data.securityToken || this.headerData.securityToken ||undefined,
+            'X-Security-Token': data.securityToken || this.headerData.securityToken || undefined,
             'X-Refresh-Security-Token': data.refreshSecurityToken || this.headerData.refreshSecurityToken,
             'X-OTP-Token': data.otpToken || this.headerData.otpToken,
             'X-Principle-Id': data.principleId || this.headerData.principleId,
             'X-Principle-Type': data.principleType || this.headerData.principleType,
+            'X-List-VPAN-Token': data.cardsToken || this.headerData.cardsToken,
         };
         //update previous header if there is any update
         this.headerData = {...this.headerData, data};
-        for(const hed in this.headerData){
-            if(this.headerData[hed] === undefined){
-                delete this.headerData[hed];
-            }
-        }
-        for(const hed in newHeader){
-            if(newHeader[hed] === undefined){
-                delete newHeader[hed];
-            }
-        }
-        console.log("gkfdgjiodjfgopiSEHfioHOFGIhdOFIhfioddHOI",this.headerData);
-        console.log("newHeader",newHeader);
+        // for (const hed in this.headerData) {
+        //     if (this.headerData[hed] === undefined) {
+        //         delete this.headerData[hed];
+        //     }
+        // }
+        // for (const hed in newHeader) {
+        //     if (newHeader[hed] === undefined) {
+        //         delete newHeader[hed];
+        //     }
+        // }
+        console.log('gkfdgjiodjfgopiSEHfioHOFGIhdOFIhfioddHOI', this.headerData);
+        console.log('newHeader', newHeader);
         return (newHeader);
     };
 
@@ -99,6 +101,7 @@ class API extends _APIErrorCodes {
                 sessionId: header['X-Session-Id'.toLowerCase()],
                 principleId: header['X-Principle-Id'.toLowerCase()],
                 principleType: header['X-Principle-Type'.toLowerCase()],
+                cardsToken: header['x-list-vpan-token'.toLowerCase()],
             });
         } else {
             return ({});
@@ -206,6 +209,7 @@ class API extends _APIErrorCodes {
         HelpCenter: new HelpCenter(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         Beneficiaries: new Beneficiaries(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         General: new General(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
+        Cards: new Cards(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
     };
 }
 

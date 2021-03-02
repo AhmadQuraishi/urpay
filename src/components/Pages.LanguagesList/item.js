@@ -51,7 +51,7 @@ export const Languages_Item = (props: Props) => {
             case Util.Constants.LANGUAGES.BN:
                 return ('Bangaly');
             case Util.Constants.LANGUAGES.TL:
-                return ('Philippie');
+                return ('Tagalog');
         }
     };
     return (

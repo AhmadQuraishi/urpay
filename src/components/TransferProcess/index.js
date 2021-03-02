@@ -1,10 +1,11 @@
 // @flow
 import * as React from 'react';
+import {useDispatch, useSelector} from 'react-redux';
+import _ from 'lodash';
 import {RootReducer} from '../../../App';
 import API from '../../api';
 import {Loader} from '../Loader';
 import type {ReducerTypes} from '../../redux/redux.reducers';
-import {useDispatch, useSelector} from 'react-redux';
 import {Util} from '../../util';
 import {TransferProcess_Confirmation} from './confirmation';
 import {SetToast} from '../../redux/redux.actions/setToast';
@@ -24,10 +25,25 @@ export type TransferProcessType =
     | 'toMerchant'
     | 'toBeneficiary'
     | 'requestMoney'
-    | 'splitBill';
+    | 'splitBill'
+    | 'issueNewCard';
+
+export type CardDetailsStateType = {
+    cardProduct: string,
+    cardType: string,
+    applicationAddress: { city: string, addressRole: string } | {},
+    embossingName: string,
+    userId: string,
+    walletNumber: string,
+}
+
 type TransferProcessSendToType = string |
+    CardDetailsStateType |
+    //IBAN - Beneficiary
     { iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string } |
+    //wallet to wallet, split bill, request money
     { merchantName: string, txnAmt: { value: number, currency: string }, billRef: string, note: string, purpose: string, contactsList: { mobile: string, amt: number, currency: string }[] };
+
 export type TransferProcessPropsType = {
     transferType: TransferProcessType,
     /*
@@ -107,6 +123,14 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 setSendToDetails({
                     value1: props.sendTo.merchantName,
                     value2: `${Util.Functions.MoneyFormat(props.sendTo.txnAmt.value)} ${props.sendTo.txnAmt.currency}`,
+                });
+            } else if (props.transferType === 'issueNewCard') {
+                //do nothing
+                setSendToDetails({
+                    value1: 'New Card Issuance',
+                    value2: _.find(Util.Constants.CARDS_PRODUCTS_LIST, {id: props.sendTo.cardProduct}).title,
+                    value3: props.sendTo.embossingName,
+                    value4: props.sendTo.applicationAddress.city || '---',
                 });
             } else {
                 await getConsumerDisplayView();
@@ -412,6 +436,28 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 total: props.amount,
                 contactsList: props.sendTo.contactsList,
             });
+        } else if (props.transferType === 'issueNewCard') {
+            try {
+                const response = await API.API_Calls.Cards.getCardFee({
+                    cardProductCode: props.sendTo.cardProduct,
+                    feeCode: API.CONSTANTS.CARDS_FEE_CODES.ISSUE_NEW_CARD,
+                });
+                if (response.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                    return;
+                }
+                console.log('RESPONS: ', response.body);
+                setTxnDetails({
+                    txnAmt: null,
+                    vatAmt: 0,
+                    feeAmt: response.body.applicableFeeList ? response.body.applicableFeeList[0].feeAmount : 0,
+                    total: response.body.applicableFeeList ? response.body.applicableFeeList[0].feeAmount : 0,
+                });
+            } catch (e) {
+                confirmModalRef.current.onClose();
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            }
+
         } else {
             try {
                 if (userNotFound === true) {
@@ -538,6 +584,16 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                             receiverMobileNumber: x.mobile,
                         })),
                     });
+                } else if (props.transferType === 'issueNewCard') {
+                    response = await API.API_Calls.Cards.cardIssuance({
+                        applicationAddress: props.sendTo.applicationAddress,
+                        cardProduct: props.sendTo.cardProduct,
+                        cardType: props.sendTo.cardType,
+                        embossingName: props.sendTo.embossingName,
+                        userId: props.sendTo.userId,
+                        walletNumber: props.sendTo.walletNumber,
+                    });
+
                 } else {
                     //to mobile
                     if (userNotFound === true) {

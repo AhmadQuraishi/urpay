@@ -57,11 +57,12 @@ class AppStyles {
     body_bg_color_7 = '#2a3036';
     body_bg_color_8 = '#000000';
 
-    gradiant_color_1 = ['#6f0091', '#1445b9'];
+    gradiant_color_1 = ['#7133ce', '#1236ba'];
     gradiant_color_2 = ['#6f0091', '#f02b3a'];
     gradiant_color_3 = ['#e00000', '#fdb725'];
     gradiant_color_4 = ['#198300', '#5de000'];
     gradiant_color_5 = ['#1445b9', '#47c7ec'];
+    gradiant_color_6 = ['#1445b9','#1445b9','#47c7ec'];
 
 
     disabled_opacity: number = 0.5;

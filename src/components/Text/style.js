@@ -6,7 +6,7 @@ const style = StyleSheet.create({
         fontFamily: 'Cairo-Regular',
     },
     bold: {
-        fontWeight: '600',
+        fontWeight: Util.Functions.IsIOS() === true ? '600' : '700',
         fontFamily: I18nManager.isRTL === true ? 'Cairo-Bold' : null,
     },
     regular: {

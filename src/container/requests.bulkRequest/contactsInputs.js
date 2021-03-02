@@ -28,7 +28,10 @@ type Props = {
 }
 export const Requests_BulkRequest_ContactsInput = (props: Props) => {
     const profileImgType = props.img ? 'img' : 'text';
-    const evenSplitAmt = parseFloat(props.txnAmt) / (props.selectedContacts.length + (props.includeMe === true ? 1 : 0));
+    let evenSplitAmt = parseFloat(props.txnAmt) / (props.selectedContacts.length + (props.includeMe === true ? 1 : 0));
+    // if (isNaN(evenSplitAmt)) {
+    //     evenSplitAmt = 0;
+    // }
     const fieldValue = props.values.amt ? parseFloat(props.values.amt[props.mobile]) : 0;
 
     if (props.selectedTab === 0 && props.isMyContribution !== true && fieldValue.toFixed(2) !== evenSplitAmt.toFixed(2)) {
@@ -75,7 +78,9 @@ export const Requests_BulkRequest_ContactsInput = (props: Props) => {
                             </Animated.View>
                             :
                             <>
-                                <Text style={style.splitBillItemCurrency}>{Util.Constants.CURRENCY}</Text>
+                                <Text style={style.splitBillItemCurrency}>
+                                    {Util.Constants.CURRENCY}
+                                </Text>
                                 <Field name={`amt.${props.mobile}`} disabled={props.selectedTab === 0}
                                        inputFieldStyle={{height: 40, minWidth: 90}}
                                        component={InputField} keyboardType={'numeric'}

@@ -183,28 +183,32 @@ export const Requests_BulkRequest = (props: Props) => {
                             //calculate total entered amount and pass it to my contribution row
                             let sum = 0;
                             for (const mob in values.amt) {
+                                console.log('AMU: ', values.amt);
                                 sum += parseFloat(values.amt[mob]);
+                            }
+
+                            if (isNaN(sum)) {
+                                sum = 0;
                             }
                             return (
                                 <FormBody handleKeyboard={true}>
                                     <>
                                         <View style={{flex: 1}}>
-                                            <Title title={'Amount'}
-                                                   style={{marginBottom: 10}}/>
-                                            <View style={{flexDirection: 'column', marginBottom: 20}}>
-                                                <Field name={'txnAmt'} component={InputField} placeholder={'0.00'}/>
-                                                <View style={{
-                                                    flexDirection: 'row',
-                                                    justifyContent: 'space-between',
-                                                    alignItems: 'center',
-                                                    marginTop: 10,
-                                                }}>
-                                                    <Text size={4}>Include Me</Text>
-                                                    <Switcher
-                                                        value={includeMe}
-                                                        upperFunction={changeIncludeMeFlag}
-                                                    />
-                                                </View>
+                                            <View style={{
+                                                flexDirection: 'row',
+                                                justifyContent: 'space-between',
+                                                alignItems: 'center',
+                                                marginBottom: 20,
+                                            }}>
+                                                <Title title={'Total Amount'}/>
+                                                {
+                                                    selectedTab === 1 ?
+                                                        <Text weight={'bold'}>{sum}</Text>
+                                                        :
+                                                        <Field name={'txnAmt'} component={InputField}
+                                                               placeholder={'0.00'}
+                                                               style={{minWidth: 100}}/>
+                                                }
                                             </View>
 
                                             {
@@ -234,7 +238,6 @@ export const Requests_BulkRequest = (props: Props) => {
                                                 />
                                             }
 
-                                            <Field name={'txnAmt'} component={InputField} placeholder={'0.00'}/>
                                             {
                                                 selectedContacts.map(mobile => (
                                                     <Requests_BulkRequest_ContactsInput selectedTab={selectedTab}
@@ -251,6 +254,18 @@ export const Requests_BulkRequest = (props: Props) => {
                                                                                         img={getContactImgAndName(mobile).img}/>
                                                 ))
                                             }
+                                            <View style={{
+                                                flexDirection: 'row',
+                                                justifyContent: 'space-between',
+                                                alignItems: 'center',
+                                                marginTop: 10,
+                                            }}>
+                                                <Text size={5}>Include Me</Text>
+                                                <Switcher
+                                                    value={includeMe}
+                                                    upperFunction={changeIncludeMeFlag}
+                                                />
+                                            </View>
                                             <TouchableOpacity onPress={addNewContactToggle}
                                                               hitSlop={{top: 10, bottom: 10, left: 5, right: 5}}
                                                               style={style.addIconContainer}>

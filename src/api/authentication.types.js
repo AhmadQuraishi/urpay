@@ -242,7 +242,7 @@ export type PasswordResetAuthorizationResType = {
 
 export type PasswordResetRulesInquiryReqType = {
     mobileNumber?: string,
-    isLogedIn:boolean
+    isLogedIn: boolean
 }
 
 export type PasswordResetRulesInquiryResType = {
@@ -301,6 +301,7 @@ export type ConfirmAbsherChangeMobileVerificationReqType = {
 
 export type ConfirmAbsherChangeMobileVerificationResType = {
     status: string,
+    otpToken: string,
 }
 
 export type ExecuteARBChangeMobileVerificationReqType = {

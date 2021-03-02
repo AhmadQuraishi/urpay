@@ -87,93 +87,100 @@ export const Registration = (props: Props) => {
             return;
         }
 
-        console.log('RES: ', registrationInfo);
         //check if the user is trying to change mobile number.
         if (registrationInfo.isRegistered === true && registrationInfo.isMobileChanged === true) {
-            try {
-                const response = await API.API_Calls.Authentication.validateMobileChange({
-                    consumerId: values.id,
-                    newMobileNumber: mobile,
-                });
-                if (response.withError === true) {
-                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+            Util.Functions.Alert('Change Mobile', 'Are you sure you want to change mobile number?', '33', 'Yes', 'Cancel', async (id, isSuccess) => {
+                if (isSuccess) {
+                    try {
+                        const response = await API.API_Calls.Authentication.validateMobileChange({
+                            consumerId: values.id,
+                            newMobileNumber: mobile,
+                        });
+                        if (response.withError === true) {
+                            dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                            actions.setSubmitting(false);
+                            return;
+                        }
+                        if (response.body.changeRule === API.CONSTANTS.VALIDATE_CHANGE_MOBILE_RULES.NOT_ALLOWED) {
+                            dispatch(SetToast('You are not allowed to change mobile number. You have to verify your account', 'warning'));
+                            return;
+                        } else if (response.body.changeRule === API.CONSTANTS.VALIDATE_CHANGE_MOBILE_RULES.ALLOWED) {
+                            otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
+                            dispatch(SetLoginProcessDataAction({
+                                    isChangeMobile: true,
+                                    isChangeMobileRequireVerification: false,
+                                }),
+                            );
+                        } else if (response.body.changeRule === API.CONSTANTS.VALIDATE_CHANGE_MOBILE_RULES.VERIFICATION_REQUIRED) {
+                            otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
+                            dispatch(SetLoginProcessDataAction({
+                                    isChangeMobile: true,
+                                    isChangeMobileRequireVerification: true,
+                                }),
+                            );
+                        } else {
+                            dispatch(SetLoginProcessDataAction({isChangeMobile: undefined}));
+                            dispatch(SetToast('Something wrong', 'danger'));
+                            return;
+                        }
+                    } catch (e) {
+                        console.log(e);
+                        dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+                        return;
+                    }
+
+                } else {
+                    return;
+                }
+                //send the OTP
+                try {
+                    let otpPurpose;
+                    if (registrationInfo.isRegistered === false) {
+                        otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION;
+                    } else {
+                        if (registrationInfo.isMobileChanged === true) {
+                            otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
+                        } else {
+                            otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN;
+                        }
+                    }
+
+                    const response = await API.API_Calls.Authentication.generateOTP({
+                        mobileNumber: mobile,
+                        purpose: otpPurpose,
+                    });
+
+                    if (response.withError === true) {
+                        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                        actions.setSubmitting(false);
+                        return;
+                    } else {
+                        actions.setSubmitting(false);
+
+                        //set data in reducer
+                        dispatch(SetLoginProcessDataAction({
+                            mobile: mobile,
+                            poiNumber: values.id,
+                            otpRef: response.body.OTPReference,
+                            otpToken: response.body.OTPToken,
+                            otpPurpose: otpPurpose,
+                        }));
+                        API.setHeaderData({otpToken: response.body.OTPToken});
+                        if (registrationInfo.isRegistered === false) {
+                            props.navigation.push('Registration_OTP');
+                        } else {
+                            props.navigation.push('Login_OTP');
+                        }
+                    }
+                } catch (e) {
+                    dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
                     actions.setSubmitting(false);
-                    return;
                 }
-                if (response.body.changeRule === API.CONSTANTS.VALIDATE_CHANGE_MOBILE_RULES.NOT_ALLOWED) {
-                    dispatch(SetToast('You are not allowed to change mobile number. You have to verify your account', 'warning'));
-                    return;
-                } else if (response.body.changeRule === API.CONSTANTS.VALIDATE_CHANGE_MOBILE_RULES.ALLOWED) {
-                    otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
-                    dispatch(SetLoginProcessDataAction({
-                            isChangeMobile: true,
-                            isChangeMobileRequireVerification: false,
-                        }),
-                    );
-                } else if (response.body.changeRule === API.CONSTANTS.VALIDATE_CHANGE_MOBILE_RULES.VERIFICATION_REQUIRED) {
-                    otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
-                    dispatch(SetLoginProcessDataAction({
-                            isChangeMobile: true,
-                            isChangeMobileRequireVerification: true,
-                        }),
-                    );
-                } else {
-                    dispatch(SetLoginProcessDataAction({isChangeMobile: undefined}));
-                    dispatch(SetToast('Something wrong', 'danger'));
-                    return;
-                }
-            } catch (e) {
-                console.log(e);
-                dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
-                return;
-            }
-        }
-
-
-        //send the OTP
-        try {
-            let otpPurpose;
-            if (registrationInfo.isRegistered === false) {
-                otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION;
-            } else {
-                if (registrationInfo.isMobileChanged === true) {
-                    otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
-                } else {
-                    otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN;
-                }
-            }
-
-            const response = await API.API_Calls.Authentication.generateOTP({
-                mobileNumber: mobile,
-                purpose: otpPurpose,
             });
 
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                actions.setSubmitting(false);
-                return;
-            } else {
-                actions.setSubmitting(false);
-
-                //set data in reducer
-                dispatch(SetLoginProcessDataAction({
-                    mobile: mobile,
-                    poiNumber: values.id,
-                    otpRef: response.body.OTPReference,
-                    otpToken: response.body.OTPToken,
-                    otpPurpose: otpPurpose,
-                }));
-                API.setHeaderData({otpToken: response.body.OTPToken});
-                if (registrationInfo.isRegistered === false) {
-                    props.navigation.push('Registration_OTP');
-                } else {
-                    props.navigation.push('Login_OTP');
-                }
-            }
-        } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
-            actions.setSubmitting(false);
         }
+
+
     }, []);
 
     return (

@@ -12,6 +12,7 @@ const style = StyleSheet.create({
   appleButton: {
     justifyContent: "center",
     alignItems: "center",
+    opacity:0
   },
   addApple: {
     height: 60,

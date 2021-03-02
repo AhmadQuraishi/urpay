@@ -15,6 +15,7 @@ import Keychain from 'react-native-keychain';
 import CryptoJS from 'react-native-crypto-js';
 import {sha256} from 'react-native-sha256';
 import {RSA} from 'react-native-rsa-native';
+import {RootReducer} from '../../App';
 import PushNotification from 'react-native-push-notification';
 import API from '../api';
 import Constants from './constants';
@@ -27,13 +28,21 @@ import {AppStyles} from '../App.style';
 import Icon from '../components/Icons';
 import React from 'react';
 import messaging from '@react-native-firebase/messaging';
+import {PrivateRoutes} from '../routes/RoutesList';
+import type {ReducerTypes} from '../redux/redux.reducers';
+import {LOGIN_STATUS} from '../redux/redux.actions/setLoginStatus';
 
 class Functions {
 
     notificationHandler;
+    navigation: any;
 
 
     constructor() {
+    }
+
+    setNavigation(nav) {
+        this.navigation = nav;
     }
 
     FontSize(size: number) {
@@ -46,7 +55,7 @@ class Functions {
         if (Platform.OS === 'ios') {
             return Math.round(newSize);
         } else {
-            return Math.round(newSize) - 2;
+            return Math.round(newSize) - 0;
         }
     }
 
@@ -705,18 +714,19 @@ class Functions {
         }
     }
 
-    SetApplePayPaymentDetails(id: string, displayItemLabel: string, displayItemPrice: string, totalLabel: string, totalAmt: string) {
+    SetApplePayPaymentDetails(data: { id: string, totalLabel: string, totalAmt: string, itemsList: { label: string, value: string }[] }) {
         const details = {
-            id: id,
-            displayItems: [
-                {
-                    label: displayItemLabel,
-                    amount: {currency: 'SAR', value: displayItemPrice},
-                },
-            ],
+            id: data.id,
+            displayItems: data.itemsList.map(x => (
+                    {
+                        label: x.label,
+                        amount: {currency: 'SAR', value: x.value},
+                    }
+                ),
+            ),
             total: {
-                label: totalLabel,
-                amount: {currency: 'SAR', value: totalAmt},
+                label: data.totalLabel,
+                amount: {currency: 'SAR', value: data.totalAmt},
             },
         };
 
@@ -823,6 +833,8 @@ class Functions {
                 return i18n.t('general.transactionRequestType.CONSUMER_MONEY_REQUEST');
             case Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
                 return i18n.t('general.transactionRequestType.MERCHANT_PAYMENT_REQUEST');
+            case Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR:
+                return i18n.t('general.transactionRequestType.PAY_MERCHANT_QR');
             default:
                 return '---';
         }
@@ -933,8 +945,7 @@ class Functions {
                     dateTime: txnData.timeFormat,
                 };
                 break;
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR:
                 title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 showData = {
                     id: txnData.transactionReferenceId,
@@ -1000,67 +1011,6 @@ class Functions {
 
 
     GetTransactionDetailsData(txnData: any) {
-        /*
-        //first one is the default for non know types
-
-        ----Pay Wallet / PAY_MOBILE /SEND_MONEY/PAY_STATIC_QR / PAY_DYNAMIC_QR
-            type: transactionRequestType - FE mapping
-            Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
-            Reference: transactionReferenceId
-            date: transactionDateAndTime
-            Receiver/Sender (this will be changed based on "transactionType": counterpartPartyNameEn/AR
-            Amount In (Currency -> will be taken from the response): transaction.amount
-            -------------------------------------------
-            Receiver/Sender Mobile (this will be changed based on transactionType. we are showing mobile using "counterpartMobileNumber")
-            Fee Amount: "feeAmount"
-            Vat Amount: "vatAmount"
-            -----------------------
-            Actions: Share
-
-        ----CIN_CARD_VISA / CIN_CARD_MASTER / CIN_CARD_MADA /CIN_APPLEPAY
-            type: Add Money - Static
-            Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
-            Reference: transactionReferenceId
-            date: transactionDateAndTime
-            Method: transactionRequestType (this is from FE to translate)
-            Amount In (Currency -> will be taken from the response): transaction.amount
-            -------------------------------------------
-            Card Ending with: cardSuffix
-            Fee Amount: "feeAmount"
-            Vat Amount: "vatAmount"
-            -----------------------
-            Actions: <No Actions>
-
-        ----COUT_SARIE
-            type: transactionRequestType - FE mapping
-            Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
-            Reference: transactionReferenceId
-            date: transactionDateAndTime
-            Receiver/Sender (this will be changed based on "transactionType": counterpartPartyNameEn/AR
-            Amount In (Currency -> will be taken from the response): transaction.amount
-            -------------------------------------------
-            Receiver/Sender IBAN: counterpartIBAN
-            Fee Amount: "feeAmount"
-            Vat Amount: "vatAmount"
-            -----------------------
-            Actions: Share
-
-        ----COUT_BANK_ACCOUNT:
-            type: transactionRequestType - FE mapping
-            Category: transactionType - i have to change the labels to credit -> Income & debit -> Expense
-            Reference: transactionReferenceId
-            date: transactionDateAndTime
-            Receiver/Sender (this will be changed based on "transactionType": counterpartPartyNameEn/AR
-            Amount In (Currency -> will be taken from the response): transaction.amount
-            -------------------------------------------
-            Receiver/Sender IBAN: counterpartIBAN
-            Fee Amount: "feeAmount"
-            Vat Amount: "vatAmount"
-            -----------------------
-            Actions: Share
-
-         */
-
         let finalData: {
             id: string,
             topContainer: { key1: string, value1: string, key2: string, value2: string }[],
@@ -1160,8 +1110,7 @@ class Functions {
                     actionsList: [Constants.ACTIONS_LIST.SHARE, Constants.ACTIONS_LIST.SPLIT],
                 };
                 break;
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
@@ -1314,8 +1263,13 @@ class Functions {
         });
     }
 
-    RenderCardTypeIcon = (cardNum: string, size: number = 40, fill?: string = '#fff') => {
-        const type: string = this.GetCreditCardType(cardNum);
+    RenderCardTypeIcon = (cardNum: string, size: number = 40, fill?: string = '#fff', cardType?: string) => {
+        let type: string;
+        if (cardType) {
+            type = cardType;
+        } else {
+            type = this.GetCreditCardType(cardNum);
+        }
 
         switch (type) {
             case Util.Constants.CREDIT_CARD_TYPES.MADA:
@@ -1411,6 +1365,7 @@ class Functions {
                     id: '33',
                     title: 'Notification',
                     message: remoteMessage.notification.body,
+                    userInfo: remoteMessage.data,
                 });
             } catch (e) {
                 console.log(e);
@@ -1422,6 +1377,42 @@ class Functions {
 
         this.notificationHandler = unsubscribe;
         return unsubscribe;
+    }
+
+
+    /**
+     * used to navigate to specific page when user click on the push notification
+     * @param pushPayload
+     * @constructor
+     */
+    PushNotificationNavigation = (pushPayload) => {
+        const reduxState: ReducerTypes = RootReducer.getState();
+        if (!pushPayload && reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
+            return;
+        }
+        switch (pushPayload.action) {
+            case 'RequestDetails':
+                this.navigation.navigate(PrivateRoutes.REQUEST_MONEY.DETAILS, {id: pushPayload.id});
+                break;
+            default:
+                return;
+        }
+    };
+
+    /**
+     * used to extract the key from push notification based on notification action
+     * @param action
+     * @param payload
+     * @returns {null|*}
+     * @constructor
+     */
+    PushNotificationGetIdFromPayload(action: string, payload) {
+        switch (action) {
+            case 'RequestDetails':
+                return payload.RequestId;
+            default:
+                return null;
+        }
     }
 
     LayoutAnimation(animationType: 'easeInEaseOut' | 'spring') {

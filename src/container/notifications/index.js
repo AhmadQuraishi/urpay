@@ -16,6 +16,7 @@ import Text from '../../components/Text';
 import {Loader} from '../../components/Loader';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import PageContainer from '../../components/PageContainer';
+import SetNotificationsCounter from '../../redux/redux.actions/setNotificationsCounter';
 
 type Props = {};
 export const Notifications = (props: Props) => {
@@ -49,11 +50,13 @@ export const Notifications = (props: Props) => {
                 limit: 10,
                 relationType: API.CONSTANTS.NOTIFICATION_RELATION_TYPES.WALLET_NUM,
                 relationValue: reduxState.UserDetails.wallets[0].id,
+                includeDeletedMessages: 'N',
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
                 //update number of records
+                dispatch(SetNotificationsCounter(response.body.transactionsCountDetails.recordsCount));
                 pageDetails.current = {
                     ...pageDetails.current,
                     pageNumber: pageDetails.current.pageNumber + 1,
@@ -126,6 +129,7 @@ export const Notifications = (props: Props) => {
                 dispatch(SetToast(t('notifications.messages.2'), 'success'));
             }
             setIsLoaderShowing(false);
+            callAPI(0);
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             setIsLoaderShowing(false);

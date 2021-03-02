@@ -55,7 +55,7 @@ export const Registration = (props: Props) => {
         const mobile = Util.Constants.COUNTRY_CODE + values.mobile.substring(1);
 
         //check if the user is registered and based on that we will redirect the user
-        let isURPayUser: boolean;
+        let registrationInfo: { isRegistered:boolean,isMobileChanged:boolean };
         let preLoginResponse;
         let otpPurpose;
         try {
@@ -76,6 +76,10 @@ export const Registration = (props: Props) => {
             } else {
                 isURPayUser = false;
                 otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION;
+                registrationInfo={
+                    isRegistered:result.body.isRegistered,
+                    isMobileChanged:result.body.mobileChanged
+                }
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
@@ -127,6 +131,17 @@ export const Registration = (props: Props) => {
 
         //send the OTP
         try {
+            let otpPurpose;
+            if(registrationInfo.isRegistered === false){
+                otpPurpose= Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION
+            }else{
+                if(registrationInfo.isMobileChanged === true){
+                    otpPurpose= Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE
+                }else{
+                    otpPurpose= Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN
+                }
+            }
+
             const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: mobile,
                 purpose: otpPurpose,
@@ -145,9 +160,10 @@ export const Registration = (props: Props) => {
                     poiNumber: values.id,
                     otpRef: response.body.OTPReference,
                     otpToken: response.body.OTPToken,
+                    otpPurpose:otpPurpose
                 }));
                 API.setHeaderData({otpToken: response.body.OTPToken});
-                if (isURPayUser === false) {
+                if (registrationInfo.isRegistered === false) {
                     props.navigation.push('Registration_OTP');
                 } else {
                     props.navigation.push('Login_OTP');

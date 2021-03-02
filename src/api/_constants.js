@@ -54,13 +54,19 @@ class Constants {
         REJECTED: 'REJECTED',
         REQUESTED: 'REQUESTED',
     };
+
+    WALLET_TO_MERCHANT_VALIDATE_QR_TYPE = {
+        STATIC: 'STATIC',
+        DYNAMIC: 'DYNAMIC',
+    };
+
     BENEFICIARIES_TYPE = {
         LOCAL: 'LocalBeneficiary',
     };
 
-    BENEFICIARIES_STATUS: {
+    BENEFICIARIES_STATUS = {
         ACTIVE: 'Active',
-        IN_ACTIVE: 'Inactive'
+        IN_ACTIVE: 'Inactive',
     };
 
     HELP_CENTER_CHANNELS = {
@@ -101,6 +107,31 @@ class Constants {
         ALLOWED: 'ALLOWED',
         NOT_ALLOWED: 'NOT_ALLOWED',
         VERIFICATION_REQUIRED: 'VERIFICATION_REQUIRED',
+    };
+
+    CARDS_PRODUCTS = {
+        VISA_PLATINUM_MULTI_CURRENCY: '0001',
+        VISA_PREPAID_STANDARD: '0002',
+    };
+
+    CARDS_TYPE = {
+        DIGITAL: 'VIRTUAL',
+        PLASTIC: 'PHYSICAL',
+    };
+    CARDS_ADDRESS_ROLE = {
+        DEFAULT: 0,
+        OTHER: 1,
+    };
+    CARDS_FEE_CODES = {
+        ISSUE_NEW_CARD: '2010',
+        REPLACE_DAMAGE: '2012',
+        REPLACE_LOST: '2013',
+        CARD_ACTIVATION: '2017',
+        ANNUAL_FEE: '5000',
+    };
+    CREDIT_CARD_TYPES = {
+        Multicurrency_Card: '0001',
+        Classic_Prepaid: '0002',
     };
 }
 

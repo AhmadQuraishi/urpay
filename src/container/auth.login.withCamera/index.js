@@ -10,7 +10,7 @@ import {Util} from '../../util';
 import Button from '../../components/Button';
 import CustomToast from '../../components/customToast';
 import {LOGIN_STATUS, SetLoginStatus} from '../../redux/redux.actions/setLoginStatus';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {Loader} from '../../components/Loader';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {Login_WithCamera_Passcode} from '../auth.login.withCamera.passcode';
@@ -23,11 +23,13 @@ import {useTranslation} from 'react-i18next';
 import {TransferProcess} from '../../components/TransferProcess';
 import type {QRType} from '../../util/types';
 import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
+import type {ReducerTypes} from '../../redux/redux.reducers';
 
 
 type Props = {};
 export const Login_WithCamera = (props: Props): * => {
     const dispatch = useDispatch();
+    const reduxState: ReducerTypes = useSelector(state => state);
     const {t, i18n} = useTranslation();
     const [showQR, setShowQR] = React.useState(false);
     const [isPasscodeVisible, setIsPasscodeVisible] = React.useState(false);
@@ -54,8 +56,6 @@ export const Login_WithCamera = (props: Props): * => {
                 AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.POI),
                 AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.MOBILE),
             ]);
-
-            console.log('---->', poi, mobile, name);
 
             if (name) {
                 const {en, ar} = JSON.parse(name);
@@ -104,7 +104,12 @@ export const Login_WithCamera = (props: Props): * => {
         const result = Util.Functions.GetDataFromQR(code);
         if (result) {
             scannedQRCodeDetails.current = result;
-            await onLogin(true);
+            const isActive = await onLogin(true);
+            if (isActive === false) {
+                dispatch(SetToast('Your wallet is not active', 'warning'));
+                setEnableQRScanning(true);
+                return;
+            }
             if (scannedQRCodeDetails.current === null) {
                 setTxnDetails(result);
             }
@@ -176,10 +181,15 @@ export const Login_WithCamera = (props: Props): * => {
         if (deviceId && password) {
             try {
                 setSubmitting(true);
-                await Util.SharedProcess.LoginProcess({passcode: password, lang: i18n.language});
+                const response = await Util.SharedProcess.LoginProcess({passcode: password, lang: i18n.language});
+
                 setSubmitting(false);
                 if (isQRScanning !== true) {
                     dispatch(SetLoginStatus(LOGIN_STATUS.USER_LOGGED_IN));
+                } else {
+                    if (response.consumerStatus === Util.Constants.USER_STATUS.INACTIVE) {
+                        return Promise.resolve(false);
+                    }
                 }
             } catch (e) {
                 setSubmitting(false);
@@ -189,6 +199,14 @@ export const Login_WithCamera = (props: Props): * => {
             dispatch(SetToast(API.getErrorMessage(''), 'danger'));
             setSubmitting(false);
             setEnableQRScanning(false);
+        }
+    };
+
+    const getQRType = () => {
+        if (txnDetails.PointofInitiationMethod === '12') {
+            return ('dynamic');
+        } else {
+            return ('static');
         }
     };
 
@@ -233,7 +251,8 @@ export const Login_WithCamera = (props: Props): * => {
                     <TransferProcess transferType={txnDetails.to === 'merchant' ? 'toMerchant' : 'toWallet'}
                                      amount={txnDetails.PointofInitiationMethod === '12' ? parseFloat(txnDetails.transAmount) : null}
                                      sendTo={txnDetails.to === 'merchant' ? txnDetails.additionalData.TerminalLabel : txnDetails?.templateContent?.SAQRid}
-                                     close={closeTransferModal}/>
+                                     close={closeTransferModal}
+                                     qrType={txnDetails.to === 'merchant' ? getQRType() : null}/>
                 </View>
             }
         </>

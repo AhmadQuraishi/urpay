@@ -103,7 +103,7 @@ export const Login_OTP = (props: Props): any => {
             const response = await API.API_Calls.Authentication.resendOTP({
                 otpRef: reduxState.LoginProcessStatues.otpRef,
                 mobileNumber: reduxState.LoginProcessStatues.mobile,
-                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE,
+                purpose:Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN,
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));

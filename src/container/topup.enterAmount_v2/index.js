@@ -60,7 +60,17 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                 case Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY:
                     try {
                         this.setState({enteredAmt: value, formattedAmt: formattedAmt});
-                        const paymentRequest = await Util.Functions.SetApplePayPaymentDetails('apple_pay_payment', this.props.t('topUp.applePayProductLabel'), formattedAmt, this.props.t('topUp.applePayProductLabel'), formattedAmt);
+                        const validateResponse = await this.validateApplePayTxn(value);
+                        const paymentRequest = await Util.Functions.SetApplePayPaymentDetails({
+                            id: 'apple_pay_payment',
+                            totalAmt: validateResponse.total,
+                            totalLabel: 'Total',
+                            itemsList: [
+                                {label: this.props.t('topUp.applePayProductLabel'), value: value},
+                                {label: this.props.t('topUp.fees'), value: validateResponse.fees},
+                                {label: this.props.t('topUp.vat'), value: validateResponse.vat},
+                            ],
+                        });
                         var paymentProcess = await paymentRequest.show();
                         const {transactionIdentifier, paymentData, paymentMethod} = paymentProcess.details;
                         const response = await API.API_Calls.Payments.executeApplePay({
@@ -80,7 +90,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                             return;
                         }
                         paymentProcess.complete('success');
-                        this.onSuccess();
+                        this.onSuccess(value);
                     } catch (e) {
                         console.log(e);
                         //finish the process and close the modal
@@ -91,14 +101,39 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
         }
     };
 
+
+    validateApplePayTxn = async (txnAmt: string): Promsie<{ fees: string, vat: string, total: string }> => {
+        try {
+            const response = await API.API_Calls.Payments.validateCardTopUp({
+                amt: parseFloat(txnAmt),
+                cardNetwork: Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY,
+                currency: Util.Constants.CURRENCY,
+                walletNum: this.props.UserDetails.wallets[0].id,
+            });
+            if (response.withError === true) {
+                this.props.SetToast(API.getErrorMessage(response.errorCode), 'danger');
+            } else {
+                console.log('RES: ', response.body[0]);
+                const fees = parseFloat(response.body[0].feeAmt.value);
+                const vat = parseFloat(response.body[0].vatAmt.value);
+                const total = parseFloat(txnAmt) + fees + vat;
+                return Promise.resolve({fees, vat, total});
+            }
+        } catch (e) {
+            console.log(e);
+            this.props.SetToast(API.getErrorMessage(e.errorCode), 'danger');
+            return Promise.reject(e);
+        }
+    };
+
     closePaymentProcess = () => {
         this.setState({showPaymentProcess: false});
     };
 
 
-    onSuccess = (amount:string) => {
+    onSuccess = (amount: string) => {
         this.setState({showPaymentProcess: false});
-        this.props.navigation.navigate('TopupSuccess', {amt: amount});
+        this.props.navigation.navigate('TopupSuccess', {amt: Util.Functions.MoneyFormat(amount)});
     };
 
     onClose = () => {

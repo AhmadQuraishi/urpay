@@ -18,6 +18,7 @@ import {SetContactsListAction} from '../redux/redux.actions/setContactsList';
 import Env from '../../env';
 import SetNotificationsCounter from '../redux/redux.actions/setNotificationsCounter';
 import type {ReducerTypes} from '../redux/redux.reducers';
+import type {UserDetailsType} from '../redux/types';
 
 class SharedProcess {
 
@@ -61,7 +62,7 @@ class SharedProcess {
         return Promise.resolve();
     }
 
-    async LoginProcess(req: { passcode: string, lang: string, otpToken?: string, mobileNum?: string, poiNum?: string }): Promise<{ deviceId: string }> {
+    async LoginProcess(req: { passcode: string, lang: string, otpToken?: string, mobileNum?: string, poiNum?: string }): Promise<UserDetailsType> {
         return new Promise(async (resolve, reject) => {
             let mobile;
             try {
@@ -133,6 +134,7 @@ class SharedProcess {
                 //get notifications counter
                 this.GetNotificationsCounter(response.body.wallets[0].id);
 
+                let userDetails;
                 if (consumerDetails.withError === true) {
                     RootReducer.dispatch(SetToast(API.getErrorMessage(consumerDetails.errorCode), 'danger'));
                     reject(consumerDetails);
@@ -142,30 +144,32 @@ class SharedProcess {
                     reject(walletDetails);
                     return;
                 } else {
-                    RootReducer.dispatch(SetUserDetails({
-                        consumerName: {en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar},
-                        consumerFirstName: {
-                            en: consumerDetails.body.firstName.en,
-                            ar: consumerDetails.body.firstName.ar,
-                        },
-                        status: consumerDetails.body.status,
-                        consumerStatus: consumerDetails.body.status,
-                        showingNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.name.en : consumerDetails.body.name.ar,
-                        showingFirstNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.firstName.en : consumerDetails.body.firstName.ar,
-                        showProfilePic: consumerDetails.body.showProfilePic,
-                        poiNumber: consumerDetails.body.poiNumber,
-                        allowPromotions: consumerDetails.body.allowPromotions,
-                        allowQRCodePaymentBeforeLogin: consumerDetails.body.allowQRCodePaymentBeforeLogin,
-                        incomeRange: consumerDetails.body.incomeRange,
-                        email: consumerDetails.body.email,
-                        isIdExpired: consumerDetails.body.isIdExpired,
-                        jobCategory: consumerDetails.body.jobCategory,
-                        profilePic: consumerDetails.body.profilePic,
-                        showName: consumerDetails.body.showName,
-                        availableBalance: walletDetails.body.availableBalance,
-                        virtualIBAN: walletDetails.body.virtualIBAN,
-                        tierDetails: tierDetails.body,
-                    }));
+                    userDetails =
+                        {
+                            consumerName: {en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar},
+                            consumerFirstName: {
+                                en: consumerDetails.body.firstName.en,
+                                ar: consumerDetails.body.firstName.ar,
+                            },
+                            status: consumerDetails.body.status,
+                            consumerStatus: consumerDetails.body.status,
+                            showingNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.name.en : consumerDetails.body.name.ar,
+                            showingFirstNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.firstName.en : consumerDetails.body.firstName.ar,
+                            showProfilePic: consumerDetails.body.showProfilePic,
+                            poiNumber: consumerDetails.body.poiNumber,
+                            allowPromotions: consumerDetails.body.allowPromotions,
+                            allowQRCodePaymentBeforeLogin: consumerDetails.body.allowQRCodePaymentBeforeLogin,
+                            incomeRange: consumerDetails.body.incomeRange,
+                            email: consumerDetails.body.email,
+                            isIdExpired: consumerDetails.body.isIdExpired,
+                            jobCategory: consumerDetails.body.jobCategory,
+                            profilePic: consumerDetails.body.profilePic,
+                            showName: consumerDetails.body.showName,
+                            availableBalance: walletDetails.body.availableBalance,
+                            virtualIBAN: walletDetails.body.virtualIBAN,
+                            tierDetails: tierDetails.body,
+                        };
+                    RootReducer.dispatch(SetUserDetails(userDetails));
 
                     //store security key , device token & set IsDeviceLoggedIn as true in async storage
                     RootReducer.dispatch(SetLoginProcessDataAction({
@@ -187,7 +191,7 @@ class SharedProcess {
 
                     //navigate to
                     const {UserDetails} = RootReducer.getState();
-                    resolve({});
+                    resolve(userDetails);
 
                     const isAuthorized = await Util.Functions.CheckContactsPermission(false);
                     if (isAuthorized) {
@@ -440,6 +444,8 @@ class SharedProcess {
                 // includeDeletedMessages: false,
                 relationType: API.CONSTANTS.NOTIFICATION_RELATION_TYPES.WALLET_NUM,
                 relationValue: id,
+                includeDeletedMessages: 'N',
+                includeReadMessages: 'N',
             });
             if (response.withError === false) {
                 RootReducer.dispatch(SetNotificationsCounter(response.body.transactionsCountDetails.recordsCount));

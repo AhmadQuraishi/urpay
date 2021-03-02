@@ -91,8 +91,8 @@ class NotificationMapping {
     notificationManageReq(req: NotificationManageReqType): any {
         return ({
             messageId: req.messageId,
-            messageReadFlag: req.messageReadFlag === true ? 'Y' : 'N',
-            messageDeletedFlag: req.messageDeletedFlag === true ? 'Y' : 'N',
+            messageReadFlag: req.messageReadFlag !== undefined ? req.messageReadFlag === true ? 'Y' : 'N' : undefined,
+            messageDeletedFlag: req.messageDeletedFlag !== undefined ? req.messageDeletedFlag === true ? 'Y' : 'N' : undefined,
             mode: req.mode,
         });
     }

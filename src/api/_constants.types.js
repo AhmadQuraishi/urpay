@@ -51,6 +51,11 @@ export interface APIConstantsInterface {
         REQUESTED: string,
     };
 
+    WALLET_TO_MERCHANT_VALIDATE_QR_TYPE: {
+        STATIC: string,
+        DYNAMIC: string
+    }
+
     BENEFICIARIES_TYPE: {
         LOCAL: string,
     };
@@ -95,6 +100,31 @@ export interface APIConstantsInterface {
         ALLOWED: string,
         NOT_ALLOWED: string,
         VERIFICATION_REQUIRED: string,
+    };
+
+    CREDIT_CARD_TYPES: {
+        Multicurrency_Card: string,
+        Classic_Prepaid: string,
+    }
+
+    CARDS_PRODUCTS: {
+        VISA_PLATINUM_MULTI_CURRENCY: string,
+        VISA_PREPAID_STANDARD: string,
+    }
+    CARDS_TYPE: {
+        DIGITAL: string,
+        PLASTIC: string
+    }
+    CARDS_ADDRESS_ROLE: {
+        DEFAULT: number,
+        OTHER: number,
+    },
+    CARDS_FEE_CODES: {
+        ISSUE_NEW_CARD: string,
+        REPLACE_DAMAGE: string,
+        REPLACE_LOST: string,
+        CARD_ACTIVATION: string,
+        ANNUAL_FEE: string
     }
 
 }

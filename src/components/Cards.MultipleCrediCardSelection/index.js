@@ -3,46 +3,49 @@
 import * as React from 'react';
 import {View, Animated, Dimensions} from 'react-native';
 import {PanGestureHandler, State} from 'react-native-gesture-handler';
-import {Cards_CreditCard} from "../Cards.CreditCard";
+import {Cards_CreditCard} from '../Cards.CreditCard';
+import {Util} from '../../util';
 
+type CardsListType = {
+    cardNumber?: string,
+    name?: string,
+    type: string,
+    bg: string,
+    bgType: 'static' | 'url',
+}[]
 type Props = {
+    cardsList: CardsListType,
+    setSelectedCardId: (id: string)=>void,
     style?: *
 };
 type States = {};
 
 export class Cards_MultipleCreditCardsSelection extends React.Component<Props, States> {
+    static defaultProps = {
+        type: Util.Constants.CREDIT_CARD_TYPES.VISA,
+    };
+
+
     _xTranslateAnimation = new Animated.Value(0);
     _screenWidth = Dimensions.get('window').width;
-    _initialValues = [
-        {opacity: 1, translateX: 0, scale: 1},
-        {opacity: 0.8, translateX: 25, scale: 0.9},
-        {opacity: 0.7, translateX: 50, scale: 0.8},
-        {opacity: 0, translateX: 75, scale: 0.7}
-    ]
+    _initialValues = this.props.cardsList.map((x, index) => ({
+        opacity: index === 0 ? 1 : index === 1 ? 0.8 : index === 2 ? 0.7 : 0,
+        translateX: index === 0 ? 0 : index === 1 ? 25 : index === 2 ? 50 : 75,
+        scale: index === 0 ? 1 : index === 1 ? 0.9 : index === 2 ? 0.8 : 0.7,
+
+    }));
 
     constructor(props) {
         super(props);
-        this.state = {
-            cardsList: [
-                {
-                    name: 'khaled jabari',
-                    cardNum: '223 2334 234 23423 4 23423 4'
-                },
-                {
-                    name: 'Ahemd sldkfj ',
-                    cardNum: '223 2334 234 23423 4 23423 4'
-                },
-                {
-                    name: 'Ali Bashiti',
-                    cardNum: '223 2334 234 23423 4 23423 4'
-                },
-                {
-                    name: 'Mohamed Arqum',
-                    cardNum: '223 2334 234 23423 4 23423 4'
-                },
+        this._initialValues = this.props.cardsList.map((x, index) => ({
+            opacity: index === 0 ? 1 : index === 1 ? 0.8 : index === 2 ? 0.7 : 0,
+            translateX: index === 0 ? 0 : index === 1 ? 25 : index === 2 ? 50 : 75,
+            scale: index === 0 ? 1 : index === 1 ? 0.9 : index === 2 ? 0.8 : 0.7,
 
-            ],
-        }
+        }));
+        this.state = {
+            cardsList: this.props.cardsList,
+        };
     }
 
     onMove() {
@@ -50,11 +53,11 @@ export class Cards_MultipleCreditCardsSelection extends React.Component<Props, S
             Animated.event([
                 {
                     nativeEvent: {
-                        translationX: this._xTranslateAnimation
-                    }
-                }
-            ])
-        )
+                        translationX: this._xTranslateAnimation,
+                    },
+                },
+            ],{useNativeDriver:false})
+        );
     }
 
     onStateChange({nativeEvent}) {
@@ -68,6 +71,9 @@ export class Cards_MultipleCreditCardsSelection extends React.Component<Props, S
                     const cards = [...this.state.cardsList];
                     const removedItem = cards.shift();
                     cards.push(removedItem);
+                    if (typeof this.props.setSelectedCardId === 'function') {
+                        this.props.setSelectedCardId(cards[0].id);
+                    }
                     this.setState({cardsList: cards});
                     this._xTranslateAnimation.setValue(0);
                 });
@@ -88,9 +94,9 @@ export class Cards_MultipleCreditCardsSelection extends React.Component<Props, S
         return (
             this._xTranslateAnimation.interpolate({
                 inputRange: [-this._screenWidth, 0, this._screenWidth],
-                outputRange: [this._initialValues[Math.abs(index - 1)].opacity, this._initialValues[index].opacity, this._initialValues[index].opacity]
+                outputRange: [this._initialValues[Math.abs(index - 1)].opacity, this._initialValues[index].opacity, this._initialValues[index].opacity],
             })
-        )
+        );
     }
 
     transformTransition(index: number): * {
@@ -98,16 +104,16 @@ export class Cards_MultipleCreditCardsSelection extends React.Component<Props, S
             {
                 translateX: this._xTranslateAnimation.interpolate({
                     inputRange: [-this._screenWidth, 0, this._screenWidth],
-                    outputRange: [index === 0 ? -this._screenWidth : this._initialValues[Math.abs(index - 1)].translateX, this._initialValues[index].translateX, this._initialValues[index].translateX]
-                })
+                    outputRange: [index === 0 ? -this._screenWidth : this._initialValues[Math.abs(index - 1)].translateX, this._initialValues[index].translateX, this._initialValues[index].translateX],
+                }),
             },
             {
                 scale: this._xTranslateAnimation.interpolate({
                     inputRange: [-this._screenWidth, 0, this._screenWidth],
-                    outputRange: [this._initialValues[Math.abs(index - 1)].scale, this._initialValues[index].scale, this._initialValues[index].scale]
-                })
-            }
-        ])
+                    outputRange: [this._initialValues[Math.abs(index - 1)].scale, this._initialValues[index].scale, this._initialValues[index].scale],
+                }),
+            },
+        ]);
     }
 
 
@@ -124,13 +130,13 @@ export class Cards_MultipleCreditCardsSelection extends React.Component<Props, S
                                     width: '100%',
                                     zIndex: 3 - index,
                                     opacity: this.opacity(index),
-                                    transform: this.transformTransition(index)
+                                    transform: this.transformTransition(index),
                                 }}>
-                                    <Cards_CreditCard type={'VISA'} userName={card.name}
-                                                      cardNum={card.cardNum}/>
+                                    <Cards_CreditCard type={card.type} userName={card.name}
+                                                      cardNum={card.cardNumber}/>
                                 </Animated.View>
                             </PanGestureHandler>
-                        )
+                        );
                     })
                 }
 

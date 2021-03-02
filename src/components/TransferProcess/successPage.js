@@ -13,6 +13,7 @@ import {useSelector} from 'react-redux';
 import Button from '../Button';
 import {useNavigation} from '@react-navigation/core';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import {LOGIN_STATUS} from '../../redux/redux.actions/setLoginStatus';
 
 
 type Props = {
@@ -40,10 +41,6 @@ export const TransferProcess_SuccessPage = (props: Props) => {
         }
     };
 
-    const onClose = React.useCallback(() => {
-        // passCodeModalRef.current.onClose();
-    }, []);
-
     const share = () => {
         Util.Functions.Share('Shared Success');
     };
@@ -61,7 +58,11 @@ export const TransferProcess_SuccessPage = (props: Props) => {
             case 'toMerchant':
                 return ([
                     {label: t('general.share'), icon: 'Share', action: share},
-                    {label: t('general.split'), icon: 'SplitBill', action: splitBill},
+                    ...reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? [{
+                        label: t('general.split'),
+                        icon: 'SplitBill',
+                        action: splitBill,
+                    }] : [],
                 ]);
             default:
                 return ([
@@ -75,15 +76,28 @@ export const TransferProcess_SuccessPage = (props: Props) => {
             case 'requestMoney':
             case 'splitBill':
                 return 'transfer.messages.4';
+            case 'issueNewCard':
+                return 'transfer.messages.5'
+                return
             default:
                 return 'transfer.messages.1';
         }
     }, [props.transferType]);
+
+    const getTxnType = ()=>{
+        switch (props.transferType){
+            case 'issueNewCard':
+                return 'issueNewCard'
+            default:
+                return 'transfer'
+        }
+    }
+
     return (
         <SliderModal ref={passCodeModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
             <Pages_SuccessPage amt={Util.Functions.MoneyFormat(TransferProcess.txnDetails.total)}
-                               closeAction={props.close} type={'transfer'} tabsActions={actionsList()}
+                               closeAction={props.close} type={getTxnType()} tabsActions={actionsList()}
                                actionButton={[
                                    {
                                        label: t('transfer.done'),

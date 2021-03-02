@@ -6,6 +6,9 @@ import {Util} from './index';
 export interface FunctionsInterface {
     //used to unsubscribe from fcm notifications. this will be set after we call ReadNotificationMessages
     notificationHandler: Object,
+    navigation: Object,
+
+    setNavigation(nav: any): any,
 
     FontSize(size: number): number;
 
@@ -57,7 +60,7 @@ export interface FunctionsInterface {
 
     GetDataFromQR(QR: string): QRType;
 
-    SetApplePayPaymentDetails(id: string, displayItemLabel: string, displayItemPrice: string, totalLabel: string, totalAmt: string): { show: ()=>Promise<{ details: { paymentToken: string } }>, abort: ()=>void, };
+    SetApplePayPaymentDetails(data: { id: string, totalLabel: string, totalAmt: string, itemsList: { label: string, value: string }[] }): { show: ()=>Promise<{ details: { paymentToken: string } }>, abort: ()=>void, };
 
     MoneyFormatRemove(amount: string): string;
 
@@ -104,6 +107,10 @@ export interface FunctionsInterface {
 
     //function will return the unsubscribe function
     ReadNotificationMessages(): Promise<*>,
+
+    PushNotificationNavigation(payload, notification): any,
+
+    PushNotificationGetIdFromPayload(action: string, payload: Object): string,
 
     ValidIBAN(iban: string): boolean,
 

@@ -44,6 +44,7 @@ import { Change_PinCode_OLD_Passcode } from "../container/cards.changePin.oldpas
 import { Change_PinCode_NEW_Passcode } from "../container/cards.changePin.newpasscode";
 import { Change_PinCode_Passcode_Confirm } from "../container/cards.changePin.passcode.confirmation";
 import { Card_Cancel } from "../container/cards.cancelCard";
+import {Requests_BulkRequest} from '../container/requests.bulkRequest';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -73,6 +74,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'CameraScan'} component={Dashboard_Camera}/>
             <StackNavigation.Screen name={'ProfileLimits'} component={Profile_Limits}/>
             <StackNavigation.Screen name={'ProfileManageDevices'} component={Profile_ManageDevices}/>
+            <StackNavigation.Screen name={'requestMoneyDetails'} component={Requests_RequestDetails}/>
             <StackNavigation.Screen name={'Registration_AbsherVerification_OTP'}
                                     component={Registration_AbsherVerification_OTP}/>
 
@@ -134,6 +136,7 @@ const RequestMoneyRoutes = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={'requestMoney'} component={RequestMoney}/>
+            <StackNavigation.Screen name={'bulkRequest'} component={Requests_BulkRequest}/>
         </StackNavigation.Navigator>
     );
 };
@@ -192,7 +195,7 @@ const PrivateRoutes = () => ([
         iconName: 'GovPayment2',
         label: i18n.t('general.requestList'),
         component: RequestsList,
-        name: 'RequestsList',
+        name: 'requestsList',
 
     },
     {

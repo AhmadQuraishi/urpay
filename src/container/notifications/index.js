@@ -16,6 +16,7 @@ import Text from '../../components/Text';
 import {Loader} from '../../components/Loader';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import PageContainer from '../../components/PageContainer';
+import SetNotificationsCounter from '../../redux/redux.actions/setNotificationsCounter';
 
 type Props = {};
 export const Notifications = (props: Props) => {
@@ -55,6 +56,7 @@ export const Notifications = (props: Props) => {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
                 //update number of records
+                dispatch(SetNotificationsCounter(response.body.transactionsCountDetails.recordsCount));
                 pageDetails.current = {
                     ...pageDetails.current,
                     pageNumber: pageDetails.current.pageNumber + 1,

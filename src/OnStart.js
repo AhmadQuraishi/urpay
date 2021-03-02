@@ -12,6 +12,7 @@ import type {ReducerTypes} from './redux/redux.reducers';
 import {SetContactsListAction} from './redux/redux.actions/setContactsList';
 import {Util} from './util';
 import SetUserDetails from './redux/redux.actions/setUserDetails';
+import PushNotificationIOS from '@react-native-community/push-notification-ios';
 
 
 type Props = {};
@@ -32,7 +33,7 @@ export const OnStart = (props: Props) => {
         Util.Functions.CheckNotificationPermission(false)
             .then(({enabled, isFirstTime}) => {
                 if (enabled === true) {
-                    Util.Functions.ReadNotificationMessages();
+                    // Util.Functions.ReadNotificationMessages();
                     dispatch(SetUserDetails({isNotificationAlertShowing: false, isNotificationsAllowed: true}));
                 } else {
                     dispatch(SetUserDetails({isNotificationAlertShowing: true, isNotificationsAllowed: false}));
@@ -50,6 +51,8 @@ export const OnStart = (props: Props) => {
     React.useEffect(() => {
         return (Util.Functions.notificationHandler);
     }, [Util.Functions.notificationHandler]);
+
+
 
     return (
         props.children

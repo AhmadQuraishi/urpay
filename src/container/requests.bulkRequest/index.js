@@ -40,9 +40,11 @@ export const Requests_BulkRequest = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
     //check items in <Tabs> component to know the meaning of value
+    const [requestAmount, setRequestAmount] = React.useState('0');
     const [selectedTab, setSelectedTab] = React.useState<number>(0);
     const [isContactsOpen, setIsContactsOpen] = React.useState(false);
     const [selectedContacts, setSelectedContacts] = React.useState([]);
+    const [includeMe, setIncludeMe] = React.useState(true);
     const [submittedFormValues, setSubmittedFormValues] = React.useState<null | { note: string, contacts: { name: string, amt: number, currency: string }[] }>(null);
     const contactsListRef = React.useRef();
     const shakeRef = React.useRef(new Animated.Value(0)).current;
@@ -111,6 +113,11 @@ export const Requests_BulkRequest = (props: Props) => {
     };
 
 
+    const changeIncludeMeFlag = () => {
+        Util.Functions.LayoutAnimation('easeInEaseOut');
+        setIncludeMe(!includeMe);
+    };
+
     const renderFirstRow = () => {
         //todo check with BE - branch name is not coming
         return (
@@ -167,7 +174,7 @@ export const Requests_BulkRequest = (props: Props) => {
     return (
         <>
             <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
-                <AppHeader leftIcon={{icon: 'Back', action: goBack}} headerText={t('splitBill.splitBill')}/>
+                <AppHeader leftIcon={{icon: 'Back', action: goBack}} headerText={'Request Money'}/>
                 <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}>
                     {
                         ({handleSubmit, isSubmitting, values, setFieldValue}) => {
@@ -185,7 +192,7 @@ export const Requests_BulkRequest = (props: Props) => {
                                             <Title title={'Amount'}
                                                    style={{marginBottom: 10}}/>
                                             <View style={{flexDirection: 'column', marginBottom: 20}}>
-                                                <Field name={'amount'} component={InputField} placeholder={'0.00'}/>
+                                                <Field name={'txnAmt'} component={InputField} placeholder={'0.00'}/>
                                                 <View style={{
                                                     flexDirection: 'row',
                                                     justifyContent: 'space-between',
@@ -194,36 +201,46 @@ export const Requests_BulkRequest = (props: Props) => {
                                                 }}>
                                                     <Text size={4}>Include Me</Text>
                                                     <Switcher
-                                                        value={props.toggleValue}
-                                                        upperFunction={props.onPress}
+                                                        value={includeMe}
+                                                        upperFunction={changeIncludeMeFlag}
                                                     />
                                                 </View>
                                             </View>
 
-                                            <Title title={t('splitBill.splitBillBetween')}
-                                                   style={{marginBottom: 20}}
-                                                   action={{label: 'Add New', action: addNewContactToggle}}/>
-                                            <Tabs onPress={onTabChange}
-                                                  items={[t('splitBill.splitEven'), t('splitBill.byAmt')]}
-                                                  type={0}
-                                                  activeTab={selectedTab}/>
-                                            <Requests_BulkRequest_ContactsInput
-                                                shakeRef={shakeRef}
-                                                selectedTab={selectedTab} values={values}
-                                                txnAmt={50}
-                                                selectedContacts={selectedContacts}
-                                                setSelectedContacts={setSelectedContacts}
-                                                setFieldValue={setFieldValue}
-                                                isMyContribution={true} totalAmt={sum}
-                                                name={t('splitBill.you')} mobile={t('splitBill.contribution')}
-                                                img={reduxState.UserDetails.profilePic ? Util.Functions.GetProfileImageURI(reduxState.UserDetails.profilePic, 'small') : null}
-                                            />
+                                            {
+                                                ((includeMe === true && selectedContacts.length > 0) || (selectedContacts.length > 1)) &&
+                                                <>
+                                                    <Title title={'Split Between'}
+                                                           style={{marginBottom: 20}}/>
+                                                    <Tabs onPress={onTabChange}
+                                                          items={[t('splitBill.splitEven'), t('splitBill.byAmt')]}
+                                                          type={0}
+                                                          activeTab={selectedTab}/>
+                                                </>
+                                            }
 
+                                            {
+                                                includeMe === true &&
+                                                <Requests_BulkRequest_ContactsInput
+                                                    shakeRef={shakeRef}
+                                                    selectedTab={selectedTab} values={values}
+                                                    txnAmt={values.txnAmt}
+                                                    selectedContacts={selectedContacts}
+                                                    setSelectedContacts={setSelectedContacts}
+                                                    setFieldValue={setFieldValue}
+                                                    isMyContribution={true} totalAmt={sum}
+                                                    name={t('splitBill.you')} mobile={t('splitBill.contribution')}
+                                                    img={reduxState.UserDetails.profilePic ? Util.Functions.GetProfileImageURI(reduxState.UserDetails.profilePic, 'small') : null}
+                                                />
+                                            }
+
+                                            <Field name={'txnAmt'} component={InputField} placeholder={'0.00'}/>
                                             {
                                                 selectedContacts.map(mobile => (
                                                     <Requests_BulkRequest_ContactsInput selectedTab={selectedTab}
+                                                                                        includeMe={includeMe}
                                                                                         values={values}
-                                                                                        txnAmt={50}
+                                                                                        txnAmt={values.txnAmt}
                                                                                         selectedContacts={selectedContacts}
                                                                                         setSelectedContacts={setSelectedContacts}
                                                                                         setFieldValue={setFieldValue}

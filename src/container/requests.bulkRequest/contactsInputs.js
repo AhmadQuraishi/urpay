@@ -12,6 +12,7 @@ import InputField from '../../components/inputFields/TextInputField';
 import {Button_Icon} from '../../components/Button.Icon';
 
 type Props = {
+    includeMe: boolean,
     shakeRef?: any,
     selectedTab: number,
     selectedContacts: any,
@@ -27,7 +28,7 @@ type Props = {
 }
 export const Requests_BulkRequest_ContactsInput = (props: Props) => {
     const profileImgType = props.img ? 'img' : 'text';
-    const evenSplitAmt = parseFloat(props.txnAmt) / (props.selectedContacts.length + 1);
+    const evenSplitAmt = parseFloat(props.txnAmt) / (props.selectedContacts.length + (props.includeMe === true ? 1 : 0));
     const fieldValue = props.values.amt ? parseFloat(props.values.amt[props.mobile]) : 0;
 
     if (props.selectedTab === 0 && props.isMyContribution !== true && fieldValue.toFixed(2) !== evenSplitAmt.toFixed(2)) {

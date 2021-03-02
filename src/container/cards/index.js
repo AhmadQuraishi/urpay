@@ -51,7 +51,7 @@ export const Cards = (props: Props) => {
   const modalRef3 = React.useRef();
   const disableTxnModalSlider = React.useRef(false);
   const [top, setTop] = React.useState(0);
-
+  const [left, setLeft] = React.useState(null);
 
   React.useEffect(() => {
     const unsubscribe = props.navigation.addListener("focus", () => {
@@ -64,6 +64,7 @@ export const Cards = (props: Props) => {
       setAnimationListTransform([]);
       setAnimationListOpacity([]);
       setCardDetailsProp(null);
+      setLeft(null);
       dispatch(SetIsTabsShowing(true));
       callAPI(0);
     });
@@ -183,6 +184,7 @@ export const Cards = (props: Props) => {
     await getCardDetails(vPanCard);
     setHeightHead(200);
     setTop(50);
+    setLeft({ icon: "Back", action: navigateToList, label: t("general.urPayCards") });
     //setShowDetails(true);
     const transformArray = [];
     const opacityArray = [];
@@ -231,7 +233,7 @@ export const Cards = (props: Props) => {
       }} showsVerticalScrollIndicator={false}
                   ref={scrollRef} style={{}}>
         {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
-        <Card_Header leftIcon={{ action: navigateToList, label: t("general.cards") }}
+        <Card_Header leftIcon={left}
                      rightIcon={{ action: benefits, label: t("general.benefits") }} height={heightHead}>
           {cardDetails ?
             <Cards_BalanceCards amt={cardDetails.accountDetailsList[0].accountDetails.availableBalance}

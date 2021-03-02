@@ -58,7 +58,11 @@ class Pages_ContactsList extends React.Component<Props, State> {
         };
 
         this.focusEvent = this.props.navigation.addListener('focus', () => {
-            this.getBeneficiariesList();
+            if (this.props.type !== 'requestMoney') {
+                this.getBeneficiariesList();
+            } else {
+                this.setState({beneficiariesList: []});
+            }
         });
     }
 

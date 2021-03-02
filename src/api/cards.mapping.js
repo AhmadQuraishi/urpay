@@ -95,7 +95,7 @@ class CardsMapping {
                             title: elm.CardDetails.Title,
                             firstName: elm.CardDetails.FirstName,
                             lastName: elm.CardDetails.LastName,
-                            fullName: elm.CardDetails.FirstName + " " + elm.CardDetails.LastName,
+                            fullName: elm.CardDetails.FirstName + ' ' + elm.CardDetails.LastName,
                             additional: elm.CardDetails.Additional,
                             batchNumber: elm.CardDetails.BatchNumber,
                             serviceCode: elm.CardDetails.ServiceCode,
@@ -180,7 +180,7 @@ class CardsMapping {
                         cardDetails: {
                             responseCardIdentifier: {
                                 pan: x.CardDetails.ResponseCardIdentifier.Pan,
-                                maskedPan: x.CardDetails.ResponseCardIdentifier.MaskedPan.replace("_", "***"),
+                                maskedPan: x.CardDetails.ResponseCardIdentifier.MaskedPan.replace('_', '***'),
                                 vPan: x.CardDetails.ResponseCardIdentifier.VPan,
                                 seqno: x.CardDetails.ResponseCardIdentifier.Seqno,
                             },
@@ -212,10 +212,10 @@ class CardsMapping {
                             userData5: x.CardDetails.UserData5,
                             memo: x.CardDetails.Memo,
                             cardAuthorizationParameters: x.CardDetails.CardAuthorizationParameters?.map(elm => (
-                              {
-                                  position: elm.Position,
-                                  value: elm.Value,
-                              }))
+                                {
+                                    position: elm.Position,
+                                    value: elm.Value,
+                                }))
                             ,
                             l10NTitle: x.CardDetails.L10NTitle,
                             l10NFirstName: x.CardDetails.L10NFirstName,
@@ -507,14 +507,14 @@ class CardsMapping {
 
     }
 
-  cardManageReq(req: any): { body: CardManageReqType } & APIResponseType {
+    cardManageReq(req: any): { body: CardManageReqType } & APIResponseType {
 
         return (
             {
-        Action: req.body.Action,
-        InstitutionCode: req.body.InstitutionCode,
-        VPan: req.body.VPan,
-        CustomerCode: req.body.CustomerCode,
+                Action: req.body.Action,
+                InstitutionCode: req.body.InstitutionCode,
+                VPan: req.body.VPan,
+                CustomerCode: req.body.CustomerCode,
             }
         );
 
@@ -1079,7 +1079,7 @@ class CardsMapping {
     creditCardTransactionsInquiryRes(res: any): { body: CreditCardTransactionsInquiryResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
-        console.log("______________in the mapping________________");
+        console.log('______________in the mapping________________');
         const validate = this.validate(header);
 
         if (validate !== null) {
@@ -1099,16 +1099,16 @@ class CardsMapping {
                     CurrentPageNumber: body.PageDetails.CurrentPageNumber,
                 },
                 CreditCardTransactionList: body.CreditCardTransactionList === null ? [] : body.CreditCardTransactionList.map(element => (
-                  {
-                      CreditTransactionDetails: {
-                          ItemId: element.CreditTransactionDetails.ItemId,
-                          TlogId: element.CreditTransactionDetails.TlogId,
-                          AccountNumber: element.CreditTransactionDetails.AccountNumber,
-                          ResponseCardIdentifier: {
-                              MaskedPan: element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
-                              VPan: element.CreditTransactionDetails.ResponseCardIdentifier.VPan,
-                              Seqno: element.CreditTransactionDetails.ResponseCardIdentifier.Seqno,
-                          },
+                    {
+                        CreditTransactionDetails: {
+                            ItemId: element.CreditTransactionDetails.ItemId,
+                            TlogId: element.CreditTransactionDetails.TlogId,
+                            AccountNumber: element.CreditTransactionDetails.AccountNumber,
+                            ResponseCardIdentifier: {
+                                MaskedPan: element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
+                                VPan: element.CreditTransactionDetails.ResponseCardIdentifier.VPan,
+                                Seqno: element.CreditTransactionDetails.ResponseCardIdentifier.Seqno,
+                            },
                             BillingAmount: {
                                 Amount: element.CreditTransactionDetails.BillingAmount.Amount,
                                 Currency: {
@@ -1147,10 +1147,10 @@ class CardsMapping {
                                     AlphaCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
                                 },
                                 Description: element.CreditTransactionDetails.AcquirerCountryDetails.Description.map(innerElement => (
-                                  {
-                                      Language: innerElement.Language,
-                                      Description: innerElement.Description,
-                                  }
+                                    {
+                                        Language: innerElement.Language,
+                                        Description: innerElement.Description,
+                                    }
                                 )),
                             },
                             Posted: element.CreditTransactionDetails.Posted,

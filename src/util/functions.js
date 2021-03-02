@@ -15,6 +15,7 @@ import Keychain from 'react-native-keychain';
 import CryptoJS from 'react-native-crypto-js';
 import {sha256} from 'react-native-sha256';
 import {RSA} from 'react-native-rsa-native';
+import {RootReducer} from '../../App';
 import PushNotification from 'react-native-push-notification';
 import API from '../api';
 import Constants from './constants';
@@ -27,13 +28,21 @@ import {AppStyles} from '../App.style';
 import Icon from '../components/Icons';
 import React from 'react';
 import messaging from '@react-native-firebase/messaging';
+import {PrivateRoutes} from '../routes/RoutesList';
+import type {ReducerTypes} from '../redux/redux.reducers';
+import {LOGIN_STATUS} from '../redux/redux.actions/setLoginStatus';
 
 class Functions {
 
     notificationHandler;
+    navigation: any;
 
 
     constructor() {
+    }
+
+    setNavigation(nav) {
+        this.navigation = nav;
     }
 
     FontSize(size: number) {
@@ -705,18 +714,19 @@ class Functions {
         }
     }
 
-    SetApplePayPaymentDetails(id: string, displayItemLabel: string, displayItemPrice: string, totalLabel: string, totalAmt: string) {
+    SetApplePayPaymentDetails(data: { id: string, totalLabel: string, totalAmt: string, itemsList: { label: string, value: string }[] }) {
         const details = {
-            id: id,
-            displayItems: [
-                {
-                    label: displayItemLabel,
-                    amount: {currency: 'SAR', value: displayItemPrice},
-                },
-            ],
+            id: data.id,
+            displayItems: data.itemsList.map(x => (
+                    {
+                        label: x.label,
+                        amount: {currency: 'SAR', value: x.value},
+                    }
+                ),
+            ),
             total: {
-                label: totalLabel,
-                amount: {currency: 'SAR', value: totalAmt},
+                label: data.totalLabel,
+                amount: {currency: 'SAR', value: data.totalAmt},
             },
         };
 
@@ -1355,6 +1365,7 @@ class Functions {
                     id: '33',
                     title: 'Notification',
                     message: remoteMessage.notification.body,
+                    userInfo: remoteMessage.data,
                 });
             } catch (e) {
                 console.log(e);
@@ -1366,6 +1377,42 @@ class Functions {
 
         this.notificationHandler = unsubscribe;
         return unsubscribe;
+    }
+
+
+    /**
+     * used to navigate to specific page when user click on the push notification
+     * @param pushPayload
+     * @constructor
+     */
+    PushNotificationNavigation = (pushPayload) => {
+        const reduxState: ReducerTypes = RootReducer.getState();
+        if (!pushPayload && reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
+            return;
+        }
+        switch (pushPayload.action) {
+            case 'RequestDetails':
+                this.navigation.navigate(PrivateRoutes.REQUEST_MONEY.DETAILS, {id: pushPayload.id});
+                break;
+            default:
+                return;
+        }
+    };
+
+    /**
+     * used to extract the key from push notification based on notification action
+     * @param action
+     * @param payload
+     * @returns {null|*}
+     * @constructor
+     */
+    PushNotificationGetIdFromPayload(action: string, payload) {
+        switch (action) {
+            case 'RequestDetails':
+                return payload.RequestId;
+            default:
+                return null;
+        }
     }
 
     LayoutAnimation(animationType: 'easeInEaseOut' | 'spring') {

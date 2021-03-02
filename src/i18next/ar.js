@@ -80,6 +80,7 @@ export const ar = {
             SEND_MONEY: ' تحويل مالي',
             COUT_BANK_ACCOUNT: 'COUT BANK ACCOUNT',
             PARTNER: 'شريك',
+            PAY_MERCHANT_QR: 'Merchant QR Payment',
         },
         messages: {
             1: ' الرجاء ادخال البيانات المطلوبة',
@@ -207,6 +208,8 @@ export const ar = {
         loyaltyCashback_description: ' قم باضافة مبلغ لمحفظتك عن طريق استبدال نقاط ولاء',
         voucher: ' قسيمة',
         voucher_description: ' قم باضافة مبلغ لمحفظتك عن طريق قسيمة هدايا',
+        fees: 'FEES',
+        vat: 'VAT',
         messages: {
             1: ' المبلغ المضاف إلى محفظتك',
             2: 'أغلق المستخدم الموقع',
@@ -261,6 +264,7 @@ export const ar = {
     successPage: {
         //Pages_SuccessPage.js
         wasSuccessful: 'تم بنجاح',
+        wasSuccessful2: 'was successfully added',
     },
     profile: {
         profile: 'ملف التعريف',
@@ -439,6 +443,7 @@ export const ar = {
         contribution: 'My contribution',
         messages: {
             1: 'Entered amount is grater than transaction amount !',
+            2: 'The maximum allowed contacts to select are 10',
         },
     },
     errorCodes: {

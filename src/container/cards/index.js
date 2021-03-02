@@ -26,6 +26,7 @@ import {LastTransactionList} from '../cards.transactionList/lastTransactionList'
 import {Cards_Info} from '../cards.info';
 import {Cards_Pockets} from '../cards.pockets';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 
 type Props = {};
 
@@ -59,7 +60,7 @@ export const Cards = (props: Props) => {
             const response = await API.API_Calls.Cards.getCardsListInquiry(
                 {consumerId: reduxState.UserDetails.consumerId},
             );
-            console.log("HERE IS THE API___", response);
+            console.log('HERE IS THE API___', response);
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
@@ -142,6 +143,11 @@ export const Cards = (props: Props) => {
     const goBack = () => {
         props.navigation.reset({index: 0, routes: [{name: 'Cards'}]});
     };
+
+    const transferAction = () => {
+        dispatch(SetComingSoon(true));
+        return;
+    };
     const transactionsListStatus = (isEmpty: booelan) => {
         if (isEmpty === false) {
             disableTxnModalSlider.current = true;
@@ -198,20 +204,20 @@ export const Cards = (props: Props) => {
             }} showsVerticalScrollIndicator={false}
                         ref={scrollRef} style={{}}>
                 {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
-                <Card_Header leftIcon={{ icon: "Back", action: goBack, label: t("general.urPayCards") }}
-                             rightIcon={{ action: goBack, label: t("general.benefits") }} height={heightHead}>
+                <Card_Header leftIcon={{icon: 'Back', action: goBack, label: t('general.urPayCards')}}
+                             rightIcon={{action: goBack, label: t('general.benefits')}} height={heightHead}>
                     {cardDetails ?
-                      <Cards_BalanceCards amt={cardDetails.accountDetailsList[0].accountDetails.availableBalance}
-                                          label={"Available Limit"} action={goBack}
-                                          actionText={"+ Transfer"} /> : null}
+                        <Cards_BalanceCards amt={cardDetails.accountDetailsList[0].accountDetails.availableBalance}
+                                            label={'Available Limit'} action={transferAction}
+                                            actionText={'+ Transfer'}/> : null}
                 </Card_Header>
-                <CardDetailsContext.Provider value={{ cardDetails: cardDetails }}>
+                <CardDetailsContext.Provider value={{cardDetails: cardDetails}}>
                     {
                         data === null ?
-                          <ActivityIndicator />
-                          :
-                          <>
-                              {/*//  contentContainerStyle={{ height: 200 * data.length}}
+                            <ActivityIndicator/>
+                            :
+                            <>
+                                {/*//  contentContainerStyle={{ height: 200 * data.length}}
                                    */}
                                 {/*  <ScrollView  showsVerticalScrollIndicator={false}*/}
                                 {/*              ref={scrollRef}>*/}
@@ -241,7 +247,7 @@ export const Cards = (props: Props) => {
                                                             />
 
                                                             {cardDetails ? null :
-                                                              <Cards_Pockets cardInfo={cardInfo} />}
+                                                                <Cards_Pockets cardInfo={cardInfo}/>}
 
                                                         </Animated.View>
                                                         {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
@@ -252,18 +258,18 @@ export const Cards = (props: Props) => {
                                         },
                                     )
                                 }
-                              {
-                                cardDetails ? null :
-                                  <View style={style.addButton}>
-                                    <AddCardButton title={"Add New Card"} onPress={addNewCard} />
-                                  </View>
-                              }
-                              {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
-                              {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
+                                {
+                                    cardDetails ? null :
+                                        <View style={style.addButton}>
+                                            <AddCardButton title={'Add New Card'} onPress={addNewCard}/>
+                                        </View>
+                                }
+                                {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
+                                {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
                             </>
                     }
-                  {cardDetails ?
-                    <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails} /> : null}
+                    {cardDetails ?
+                        <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails}/> : null}
                 </CardDetailsContext.Provider>
                 {/*{cardDetails ? <LastTransactionList modalRef={modalRef2}*/}
                 {/*                                    cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} /> :*/}

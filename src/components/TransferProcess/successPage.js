@@ -13,6 +13,7 @@ import {useSelector} from 'react-redux';
 import Button from '../Button';
 import {useNavigation} from '@react-navigation/core';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import {LOGIN_STATUS} from '../../redux/redux.actions/setLoginStatus';
 
 
 type Props = {
@@ -57,7 +58,11 @@ export const TransferProcess_SuccessPage = (props: Props) => {
             case 'toMerchant':
                 return ([
                     {label: t('general.share'), icon: 'Share', action: share},
-                    {label: t('general.split'), icon: 'SplitBill', action: splitBill},
+                    ...reduxState.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN ? [{
+                        label: t('general.split'),
+                        icon: 'SplitBill',
+                        action: splitBill,
+                    }] : [],
                 ]);
             default:
                 return ([

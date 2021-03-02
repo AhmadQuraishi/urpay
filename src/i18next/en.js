@@ -97,7 +97,7 @@ export const en = {
             SEND_MONEY: 'SEND MONEY',
             COUT_BANK_ACCOUNT: 'COUT BANK ACCOUNT',
             PARTNER: 'PARTNER',
-            PAY_MERCHANT_QR:'Merchant QR Payment',
+            PAY_MERCHANT_QR: 'Merchant QR Payment',
         },
         messages: {
             1: 'This field is required',
@@ -214,7 +214,7 @@ export const en = {
         cards_description: 'No fee, quick and easy steps!',
         bankTransfer: 'Bank Transfer',
         bankTransfer_description: 'Transfer money from your Bank account to your wallet',
-        applePayProductLabel: 'Top up using applePay',
+        applePayProductLabel: 'Top UP AMOUNT',
         receiverName: 'Receiver Name',
         iban: 'IBAN',
         bankAccountNumber: 'Bank Account Number',
@@ -225,6 +225,8 @@ export const en = {
         loyaltyCashback_description: 'Fund your wallet by redeeming your loyalty points.',
         voucher: 'Voucher',
         voucher_description: 'Fund your wallet using a gift voucher.',
+        fees: 'FEES',
+        vat: 'VAT',
         messages: {
             1: "Your TopUp in the amount",
             2: "User closed MicroSite",
@@ -461,6 +463,7 @@ export const en = {
         contribution: 'My contribution',
         messages: {
             1: 'Entered amount is grater than transaction amount !',
+            2: 'The maximum allowed contacts to select are 10',
         },
     },
     errorCodes: {
@@ -506,7 +509,7 @@ export const en = {
         'E430028': 'Technical error while performing the operation, please try again later!',
         'E430029': 'Technical error while performing the operation, please try again later!',
         'E430030': 'Amount entered above the allowed limit!',
-        'E430031': 'Amount entered above the sender monthly limit',
+        'E430031': 'This user can not receive money at the moment, please try again later!',
         'E430032': 'Amount entered above the allowed limit',
         'E430033': 'Merchant does not exist',
         'E430034': 'Technical error while performing the operation, please try again later!',

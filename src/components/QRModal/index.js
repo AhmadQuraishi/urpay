@@ -48,8 +48,8 @@ export const QRModal = (props: Props) => {
         userName = i18n.language === 'ar' ? userName.ar : userName.en;
         const qr = Util.Functions.GenerateQRCodeDATA({
             to: 'consumer',
-            storeLabel: 'Al MALAZ STORE',
-            TerminalLabel: '2334334',
+            storeLabel: '---------',
+            TerminalLabel: '--------',
             tranVATamount: '0.00',
             dynamic: false,
             SAQRid: walletID,
@@ -57,10 +57,10 @@ export const QRModal = (props: Props) => {
             ver: '010000',
             InstanceID: '01',
             dateAndTime: 'B20200122T09000120210122T090001',
-            CategoryCode: '5814',
+            CategoryCode: '----',
             transAmount: 0,
-            merchantName: 'FALCON CAFE',
-            merchantCity: 'RIYADH',
+            merchantName: '------',
+            merchantCity: '-----',
             crc: 6304,
         });
         setQRCodeComp({qr: qr, userName: userName});

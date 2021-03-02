@@ -29,6 +29,7 @@ import {Requests_BulkRequest_ContactsInput} from './contactsInputs';
 import {Requests_BulkRequest_Confirmation} from './confirmation';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import Switcher from '../../components/inputFields/Switcher';
+import {Amount} from '../../components/Amount';
 
 type Props = {
     route: {
@@ -45,7 +46,7 @@ export const Requests_BulkRequest = (props: Props) => {
     const [isContactsOpen, setIsContactsOpen] = React.useState(false);
     const [selectedContacts, setSelectedContacts] = React.useState([]);
     const [includeMe, setIncludeMe] = React.useState(true);
-    const [submittedFormValues, setSubmittedFormValues] = React.useState<null | { note: string, contacts: { name: string, amt: number, currency: string }[] }>(null);
+    const [submittedFormValues, setSubmittedFormValues] = React.useState<null | { note: string, total: number | string, contacts: { name: string, amt: number, currency: string }[] }>(null);
     const contactsListRef = React.useRef();
     const shakeRef = React.useRef(new Animated.Value(0)).current;
 
@@ -80,6 +81,9 @@ export const Requests_BulkRequest = (props: Props) => {
     const onSubmit = (values) => {
         const selectedUsersInfo = [];
         for (const mobile in values.amt) {
+            if (mobile === 'myContribution') {
+                continue;
+            }
             const contactDetails = getContactImgAndName(mobile);
             selectedUsersInfo.push({
                 mobile: mobile,
@@ -88,14 +92,9 @@ export const Requests_BulkRequest = (props: Props) => {
                 currency: Util.Constants.CURRENCY,
             });
         }
+
         const total = _.sumBy(selectedUsersInfo, x => (parseFloat(x.amt)));
-
-        if (total > parseFloat(txnDetails.amount)) {
-            dispatch(SetToast(t('splitBill.messages.1'), 'warning'));
-            return Promise.resolve();
-        }
-
-        const x = {note: values.note, contacts: selectedUsersInfo};
+        const x = {note: values.note, contacts: selectedUsersInfo, total: total};
         setSubmittedFormValues(x);
         return Promise.resolve();
     };
@@ -118,27 +117,6 @@ export const Requests_BulkRequest = (props: Props) => {
         setIncludeMe(!includeMe);
     };
 
-    const renderFirstRow = () => {
-        //todo check with BE - branch name is not coming
-        return (
-            {
-                leftValue: `${txnDetails.merchantName}`,
-                rightValue: {
-                    val: Util.Functions.MoneyFormat(txnDetails.amount),
-                    currency: t('general.sar'),
-                },
-            }
-        );
-    };
-
-    const renderSecondRow = () => {
-        return (
-            {
-                leftValue: Util.Functions.GetTxnType(txnDetails.type),
-                rightValue: Util.Functions.DateTimeFormat(txnDetails.date, false),
-            }
-        );
-    };
 
     const getContactImgAndName = (mobile: string) => {
         const user = _.find(reduxState.ContactsList, {mobile: mobile});
@@ -163,6 +141,11 @@ export const Requests_BulkRequest = (props: Props) => {
                 finalList[mobileNumber] = values.amt[mobileNumber];
             }
         }
+
+        //don't remove myContribution from the list
+        if (values.amt?.myContribution && includeMe === true) {
+            finalList['myContribution'] = values.amt.myContribution;
+        }
         if (values.amt && Object.keys(values.amt).length !== Object.keys(finalList).length) {
             setFieldValue('amt', finalList);
             return true;
@@ -183,7 +166,6 @@ export const Requests_BulkRequest = (props: Props) => {
                             //calculate total entered amount and pass it to my contribution row
                             let sum = 0;
                             for (const mob in values.amt) {
-                                console.log('AMU: ', values.amt);
                                 sum += parseFloat(values.amt[mob]);
                             }
 
@@ -203,7 +185,11 @@ export const Requests_BulkRequest = (props: Props) => {
                                                 <Title title={'Total Amount'}/>
                                                 {
                                                     selectedTab === 1 ?
-                                                        <Text weight={'bold'}>{sum}</Text>
+                                                        <Amount amountSize={10} currencySize={3}
+                                                                amountStyle={{color: AppStyles.base_color_1}}
+                                                                currencyStyle={{color: AppStyles.base_color_1}}
+                                                                amount={Util.Functions.MoneyFormat(sum)}
+                                                                currency={'sar'}/>
                                                         :
                                                         <Field name={'txnAmt'} component={InputField}
                                                                placeholder={'0.00'}
@@ -227,31 +213,38 @@ export const Requests_BulkRequest = (props: Props) => {
                                                 includeMe === true &&
                                                 <Requests_BulkRequest_ContactsInput
                                                     shakeRef={shakeRef}
-                                                    selectedTab={selectedTab} values={values}
+                                                    selectedTab={selectedTab}
+                                                    values={values}
+                                                    includeMe={includeMe}
                                                     txnAmt={values.txnAmt}
+                                                    changeIncludeMe={changeIncludeMeFlag}
                                                     selectedContacts={selectedContacts}
                                                     setSelectedContacts={setSelectedContacts}
                                                     setFieldValue={setFieldValue}
-                                                    isMyContribution={true} totalAmt={sum}
-                                                    name={t('splitBill.you')} mobile={t('splitBill.contribution')}
+                                                    isMyContribution={true}
+                                                    totalAmt={sum}
+                                                    name={t('splitBill.you')}
+                                                    mobile={t('splitBill.contribution')}
                                                     img={reduxState.UserDetails.profilePic ? Util.Functions.GetProfileImageURI(reduxState.UserDetails.profilePic, 'small') : null}
                                                 />
                                             }
 
                                             {
-                                                selectedContacts.map(mobile => (
-                                                    <Requests_BulkRequest_ContactsInput selectedTab={selectedTab}
-                                                                                        includeMe={includeMe}
-                                                                                        values={values}
-                                                                                        txnAmt={values.txnAmt}
-                                                                                        selectedContacts={selectedContacts}
-                                                                                        setSelectedContacts={setSelectedContacts}
-                                                                                        setFieldValue={setFieldValue}
-                                                                                        isMyContribution={false}
-                                                                                        totalAmt={sum}
-                                                                                        name={getContactImgAndName(mobile).name}
-                                                                                        mobile={mobile}
-                                                                                        img={getContactImgAndName(mobile).img}/>
+                                                selectedContacts.map((mobile, index) => (
+                                                    <Requests_BulkRequest_ContactsInput
+                                                        key={index}
+                                                        selectedTab={selectedTab}
+                                                        includeMe={includeMe}
+                                                        values={values}
+                                                        txnAmt={values.txnAmt}
+                                                        selectedContacts={selectedContacts}
+                                                        setSelectedContacts={setSelectedContacts}
+                                                        setFieldValue={setFieldValue}
+                                                        isMyContribution={false}
+                                                        totalAmt={sum}
+                                                        name={getContactImgAndName(mobile).name}
+                                                        mobile={mobile}
+                                                        img={getContactImgAndName(mobile).img}/>
                                                 ))
                                             }
                                             <View style={{
@@ -300,9 +293,9 @@ export const Requests_BulkRequest = (props: Props) => {
             }
             {
                 submittedFormValues !== null &&
-                <Requests_BulkRequest_Confirmation close={closeConfirmPage} billRef={txnDetails.txnId}
-                                                   totalAmt={txnDetails.amount}
-                                                   merchantName={txnDetails.merchantName}
+                <Requests_BulkRequest_Confirmation close={closeConfirmPage} billRef={'11'}
+                                                   totalAmt={submittedFormValues.total}
+                                                   merchantName={'This request is not for a specific transaction'}
                                                    note={submittedFormValues.note}
                                                    purpose={'001'}
                                                    contacts={submittedFormValues.contacts}/>

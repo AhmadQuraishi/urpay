@@ -26,7 +26,8 @@ export type TransferProcessType =
     | 'toBeneficiary'
     | 'requestMoney'
     | 'splitBill'
-    | 'issueNewCard';
+    | 'issueNewCard'
+    | 'bulkRequest';
 
 export type CardDetailsStateType = {
     cardProduct: string,
@@ -42,7 +43,7 @@ type TransferProcessSendToType = string |
     //IBAN - Beneficiary
     { iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string } |
     //wallet to wallet, split bill, request money
-    { merchantName: string, txnAmt: { value: number, currency: string }, billRef: string, note: string, purpose: string, contactsList: { mobile: string, amt: number, currency: string }[] };
+    { merchantName?: string, txnAmt: { value: number, currency: string }, billRef?: string, note: string, purpose: string, contactsList: { mobile: string, amt: number, currency: string }[] };
 
 export type TransferProcessPropsType = {
     transferType: TransferProcessType,
@@ -123,6 +124,12 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 setSendToDetails({
                     value1: props.sendTo.merchantName,
                     value2: `${Util.Functions.MoneyFormat(props.sendTo.txnAmt.value)} ${props.sendTo.txnAmt.currency}`,
+                });
+            } else if (props.transferType === 'bulkRequest') {
+                //do nothing
+                setSendToDetails({
+                    value1: 'This request is not for a specific transaction',
+                    value2: ``,
                 });
             } else if (props.transferType === 'issueNewCard') {
                 //do nothing
@@ -436,6 +443,15 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 total: props.amount,
                 contactsList: props.sendTo.contactsList,
             });
+        } else if (props.transferType === 'bulkRequest') {
+            //todo check with BE - do nothing for now
+            setTxnDetails({
+                txnAmt: props.amount,
+                vatAmt: 0,
+                feeAmt: 0,
+                total: props.amount,
+                contactsList: props.sendTo.contactsList,
+            });
         } else if (props.transferType === 'issueNewCard') {
             try {
                 const response = await API.API_Calls.Cards.getCardFee({
@@ -571,6 +587,20 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         transactionDescription: '',
                     });
                 } else if (props.transferType === 'splitBill') {
+                    //request money from mobile number
+                    response = await API.API_Calls.MoneyRequest.moneyRequestBulkCreate({
+                        transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST,
+                        transactionPurpose: '001',
+                        transactionDescription: props.sendTo.note,
+                        requesterWalletNumber: reduxState.UserDetails.wallets[0].id,
+                        requesterMobileNumber: reduxState.UserDetails.mobile,
+                        parentTransactionReferenceId: props.sendTo.billRef,
+                        subMoneyRequests: props.sendTo.contactsList.map(x => ({
+                            amount: {value: parseFloat(x.amt), currency: x.currency},
+                            receiverMobileNumber: x.mobile,
+                        })),
+                    });
+                } else if (props.transferType === 'bulkRequest') {
                     //request money from mobile number
                     response = await API.API_Calls.MoneyRequest.moneyRequestBulkCreate({
                         transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST,

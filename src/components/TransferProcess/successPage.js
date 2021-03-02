@@ -74,24 +74,24 @@ export const TransferProcess_SuccessPage = (props: Props) => {
     const messageGenerator = React.useCallback(() => {
         switch (props.transferType) {
             case 'requestMoney':
+            case 'bulkRequest':
             case 'splitBill':
                 return 'transfer.messages.4';
             case 'issueNewCard':
-                return 'transfer.messages.5'
-                return
+                return 'transfer.messages.5';
             default:
                 return 'transfer.messages.1';
         }
     }, [props.transferType]);
 
-    const getTxnType = ()=>{
-        switch (props.transferType){
+    const getTxnType = () => {
+        switch (props.transferType) {
             case 'issueNewCard':
-                return 'issueNewCard'
+                return 'issueNewCard';
             default:
-                return 'transfer'
+                return 'transfer';
         }
-    }
+    };
 
     return (
         <SliderModal ref={passCodeModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}

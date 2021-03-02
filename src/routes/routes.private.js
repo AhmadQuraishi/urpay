@@ -117,7 +117,7 @@ const CardsListRoutes = () => {
 const RequestMoneyRoutes = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
-            <StackNavigation.Screen name={'requestMoney'} component={Requests_BulkRequest}/>
+            <StackNavigation.Screen name={'requestMoney'} component={RequestMoney}/>
             <StackNavigation.Screen name={'bulkRequest'} component={Requests_BulkRequest}/>
         </StackNavigation.Navigator>
     );

@@ -36,8 +36,8 @@ export const Cards_Info = (props: Props) => {
         try {
             const randomKey = Util.Functions.GenerateRandomKey(16, true);
             const encryptedData = await Util.Functions.RSAEncryption(randomKey, 'cardsEncryption');
-
-            API.setHeaderData({cardEncryption: encryptedData});
+            const base64Key = Util.Functions.Base64Converter(encryptedData);
+            API.setHeaderData({cardEncryption: base64Key});
             const response = await API.API_Calls.Cards.getCardsEmbossingInfo({
                 vpan: cardId,
             });

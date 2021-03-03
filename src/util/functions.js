@@ -198,6 +198,11 @@ class Functions {
         }
     }
 
+    Base64Converter(value: string) {
+        const x = CryptoJS.enc.Utf8.parse(value);
+        return CryptoJS.enc.Base64.stringify(x);
+    }
+
 
     Logging(text: string, type: 'log' | 'info' | 'error' = 'log') {
         switch (type) {

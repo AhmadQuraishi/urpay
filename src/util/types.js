@@ -32,6 +32,8 @@ export interface FunctionsInterface {
 
     GenerateRandomKey(length: number, base64: boolean): string;
 
+    Base64Converter(value: string): string;
+
     Logging(text: string, type: 'log' | 'info' | 'error'): void;
 
     HashPassword(password: string): Promise<string>;

@@ -7,9 +7,10 @@ import {AppStyles} from '../../App.style';
 
 
 type Props = {
-    title: string,
-    onPress: ()=>void,
-    style?: any,
+  title: string,
+  onPress: ()=>void,
+  style?: any,
+  top: number,
 
 };
 export const AddCardButton = (props: Props) => {

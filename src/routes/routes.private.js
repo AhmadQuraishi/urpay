@@ -44,7 +44,8 @@ import { Change_PinCode_OLD_Passcode } from "../container/cards.changePin.oldpas
 import { Change_PinCode_NEW_Passcode } from "../container/cards.changePin.newpasscode";
 import { Change_PinCode_Passcode_Confirm } from "../container/cards.changePin.passcode.confirmation";
 import { Card_Cancel } from "../container/cards.cancelCard";
-import {Requests_BulkRequest} from '../container/requests.bulkRequest';
+import { Requests_BulkRequest } from "../container/requests.bulkRequest";
+import { Change_PinCode_Passcode_Success } from "../container/cards.changePin.success";
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -116,18 +117,20 @@ const CardsListRoutes = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={PRV_Routes.CARDS.CARDS_LIST} component={Cards}/>
-        <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW} component={Cards_AddNewCard} />
-        <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_SELECT_THEME} component={Cards_Add_SelectTheme} />
-        <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_ADDRESS} component={Addresses_Create} />
-        <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_OTP} component={Change_PinCode_OTP} />
-        <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_OLD_PASSCODE}
-                                component={Change_PinCode_OLD_Passcode} />
-        <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_NEW_PASSCODE}
-                                component={Change_PinCode_NEW_Passcode} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW} component={Cards_AddNewCard} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_SELECT_THEME} component={Cards_Add_SelectTheme} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_ADDRESS} component={Addresses_Create} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_OTP} component={Change_PinCode_OTP} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_OLD_PASSCODE}
+                                  component={Change_PinCode_OLD_Passcode} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_NEW_PASSCODE}
+                                  component={Change_PinCode_NEW_Passcode} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_PASSCODE_CONFIRM}
                                   component={Change_PinCode_Passcode_Confirm} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS}
+                                  component={Change_PinCode_Passcode_Success} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD} component={Card_Cancel} />
-      </StackNavigation.Navigator>
+        </StackNavigation.Navigator>
     );
 };
 

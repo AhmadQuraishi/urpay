@@ -30,6 +30,7 @@ import {Requests_BulkRequest_Confirmation} from './confirmation';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import Switcher from '../../components/inputFields/Switcher';
 import {Amount} from '../../components/Amount';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 type Props = {
     route: {
@@ -51,6 +52,18 @@ export const Requests_BulkRequest = (props: Props) => {
     const shakeRef = React.useRef(new Animated.Value(0)).current;
 
     React.useEffect(() => {
+        const unmountOnFocus = props.navigation.addListener('focus', () => {
+            dispatch(SetIsTabsShowing(false));
+        });
+        const unmountOnBlur = props.navigation.addListener('blur', () => {
+            setSelectedContacts([]);
+            setIncludeMe(true);
+            dispatch(SetIsTabsShowing(true));
+        });
+        return (() => {
+            unmountOnBlur();
+            unmountOnFocus();
+        });
     }, []);
 
 

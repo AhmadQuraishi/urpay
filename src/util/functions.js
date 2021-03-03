@@ -184,25 +184,18 @@ class Functions {
         return encrypted;
     }
 
-    GenerateRandomKey(length: number = 16): string {
+    GenerateRandomKey(length: number = 16, base64: boolean): string {
         const randomChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
         let result = '';
         for (let i = 0; i < length; i++) {
             result += randomChars.charAt(Math.floor(Math.random() * randomChars.length));
         }
-        return result;
-    }
-
-    EncryptCard(dataToEncrypt: string): string {
-        const key = CryptoJS.enc.Utf8.parse(dataToEncrypt);
-        let encrypted = CryptoJS.AES.encrypt(payload, key);
-        encrypted = CryptoJS.enc.Hex.stringify(encrypted.ciphertext);
-        return encrypted;
-    }
-
-    DecryptCard(encryptedInfo: string, key: string): string {
-        let decryptedData = CryptoJS.AES.decrypt(encryptedInfo, key);
-        return decryptedData;
+        if (base64 === true) {
+            const x = CryptoJS.enc.Utf8.parse(result);
+            return CryptoJS.enc.Base64.stringify(x);
+        } else {
+            return result;
+        }
     }
 
 
@@ -233,10 +226,17 @@ class Functions {
         });
     };
 
-    RSAEncryption(text: string): * {
+    RSAEncryption(text: string, action: 'cardsEncryption'): * {
         return new Promise(async (resolve, reject) => {
             try {
-                const encryption = await RSA.encrypt(text, Constants.BE_DB_PUBLIC_KEY);
+                let encryption;
+                switch (action) {
+                    case 'cardsEncryption':
+                        encryption = await RSA.encrypt(text, Constants.CARDS_PUBLIC_KEY);
+                        break;
+                    default:
+                        encryption = await RSA.encrypt(text, Constants.BE_DB_PUBLIC_KEY);
+                }
                 resolve(encryption);
             } catch (e) {
                 reject(e);
@@ -418,11 +418,11 @@ class Functions {
             }
         };
 
-        let startingTime = moment()
+        let startingTime = moment();
         let endingTime = moment().add(3, 'm');
-        startingTime = startingTime.format('YYYYDDMMThhmmss')
-        endingTimÏe = endingTime.format('YYYYDDMMThhmmss')
-        let dateAndTime = `B${startingTime}${endingTime}`
+        startingTime = startingTime.format('YYYYDDMMThhmmss');
+        endingTimÏe = endingTime.format('YYYYDDMMThhmmss');
+        let dateAndTime = `B${startingTime}${endingTime}`;
         //unique id to be time by milli sec
 
         const list = [
@@ -540,9 +540,9 @@ class Functions {
         saqrDataObj.merchantCity +
         saqrDataObj.postalCode +
         additionalData +
-        tampleteLanguage}6304`
+        tampleteLanguage}6304`;
 
-        let CRC = this.CalulateCRC(getCRC)
+        let CRC = this.CalulateCRC(getCRC);
         let final =
             saqrDataObj.PayloadFormatIndicator +
             saqrDataObj.PointofInitiationMethod +
@@ -560,7 +560,7 @@ class Functions {
             saqrDataObj.postalCode +
             additionalData +
             tampleteLanguage +
-            `6304${CRC}`
+            `6304${CRC}`;
         return final;
     }
 

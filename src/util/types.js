@@ -30,17 +30,13 @@ export interface FunctionsInterface {
 
     ResetBio(): Promise<any>;
 
-    GenerateRandomKey(): string;
-
-    EncryptCard(dataToEncrypt: string): string;
-
-    DecryptCard(encryptedInfo: string, key: string): string;
+    GenerateRandomKey(length: number, base64: boolean): string;
 
     Logging(text: string, type: 'log' | 'info' | 'error'): void;
 
     HashPassword(password: string): Promise<string>;
 
-    RSAEncryption(text: string): Promise<string>;
+    RSAEncryption(text: string, action: 'cardsEncryption'): Promise<string>;
 
     GetHijriYearFromGregorian(gregorianDate: number | string): number;
 
@@ -142,7 +138,8 @@ export type APIHeaderType = {
     otpToken?: string,
     principleId?: string,
     principleType?: string,
-    cardsToken?:string,
+    cardsToken?: string,
+    cardEncryption?: string,
 }
 
 export type IDTypeTyps = string;
@@ -157,7 +154,8 @@ export type APIResponseHeaderType = {
     otpToken?: string,
     principleId?: string,
     principleType?: string,
-    cardsToken?:string,
+    cardsToken?: string,
+    cardEncryption?: string,
 }
 
 export type APIResponseType = {

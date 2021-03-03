@@ -48,7 +48,7 @@ export const Cards_Details = (props: Props) => {
     };
     const cancelCard = () => {
         console.log(props.cardDetails);
-        console.log("_________________________RUBA IS THE ");
+        console.log('_________________________RUBA IS THE ');
         props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
             vPan: props.vPan,
             cardDetails: props.cardDetails,
@@ -105,17 +105,17 @@ export const Cards_Details = (props: Props) => {
 
     };
     return (
-      <PageContainer withScroll={false} withPadding={false} style={{ top: -40, backgroundColor: "transparent" }}>
-          {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
-          <View style={style.appleButton}>
-              <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
-          </View>
-          <View style={style.actionsContainer}>
-              {
-                  actions.map((action, index) => (
-                      <TouchableOpacity key={index} onPress={action.action}
-                                        style={style.actionContainer}>
-                          <Icon name={action.icon} width={20} height={20}
+        <PageContainer withScroll={false} withPadding={false} style={{top: -40, backgroundColor: 'transparent'}}>
+            {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
+            <View style={style.appleButton}>
+                <View style={style.addApple}><Text style={style.appleText}>{'APPLE WALLET'}</Text></View>
+            </View>
+            <View style={style.actionsContainer}>
+                {
+                    actions.map((action, index) => (
+                            <TouchableOpacity key={index} onPress={action.action}
+                                              style={style.actionContainer}>
+                                <Icon name={action.icon} width={20} height={20}
                                       fill={AppStyles.base_color_2}/>
                                 <Text weight={'regular'} size={5}
                                       style={{color: AppStyles.base_color_2, marginTop: 2}}>

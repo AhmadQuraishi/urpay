@@ -35,8 +35,8 @@ export const Cards_Details = (props: Props) => {
     }, []);
 
     const changePin = () => {
-        dispatch(SetComingSoon(true));
-        return;
+        //dispatch(SetComingSoon(true));
+        //return;
         props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN_OTP, {
             vPan: props.vPan,
         });
@@ -47,14 +47,16 @@ export const Cards_Details = (props: Props) => {
         return;
     };
     const cancelCard = () => {
-        // props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
-        //   vPan: props.vPan,
-        //   cardDetails: props.cardDetails,
-        // });
-        dispatch(SetComingSoon(true));
-        return;
-        console.log('WHATS  IN THIS PROP________----_-');
         console.log(props.cardDetails);
+        console.log("_________________________RUBA IS THE ");
+        props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
+            vPan: props.vPan,
+            cardDetails: props.cardDetails,
+        });
+        // dispatch(SetComingSoon(true));
+        // return;
+        // console.log('WHATS  IN THIS PROP________----_-');
+        // console.log(props.cardDetails);
     };
     const actions = [
         {
@@ -103,17 +105,17 @@ export const Cards_Details = (props: Props) => {
 
     };
     return (
-        <PageContainer withScroll={false} withPadding={false} style={{top: 60, backgroundColor: 'transparent'}}>
-            {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
-            <View style={style.appleButton}>
-                <View style={style.addApple}><Text style={style.appleText}>{'APPLE WALLET'}</Text></View>
-            </View>
-            <View style={style.actionsContainer}>
-                {
-                    actions.map((action, index) => (
-                            <TouchableOpacity key={index} onPress={action.action}
-                                              style={style.actionContainer}>
-                                <Icon name={action.icon} width={20} height={20}
+      <PageContainer withScroll={false} withPadding={false} style={{ top: -40, backgroundColor: "transparent" }}>
+          {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
+          <View style={style.appleButton}>
+              <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
+          </View>
+          <View style={style.actionsContainer}>
+              {
+                  actions.map((action, index) => (
+                      <TouchableOpacity key={index} onPress={action.action}
+                                        style={style.actionContainer}>
+                          <Icon name={action.icon} width={20} height={20}
                                       fill={AppStyles.base_color_2}/>
                                 <Text weight={'regular'} size={5}
                                       style={{color: AppStyles.base_color_2, marginTop: 2}}>

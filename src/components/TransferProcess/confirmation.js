@@ -35,18 +35,34 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
     const onClose = () => {
         props.forwardRef.current.onClose();
     };
+
+    const renderHeader =()=>{
+        switch (props.transferType) {
+            case 'requestMoney':
+            case 'splitBill':
+            case 'bulkRequest':
+                return t('transfer.paymentRequest');
+            case 'issueNewCard':
+                return t('transfer.payment');
+            default:
+                return t('transfer.payment');
+        }
+    }
+
     const firstPart = React.useCallback(() => {
         switch (props.transferType) {
             case 'requestMoney':
-                return t('transfer.requestMoneyFrom');
             case 'splitBill':
                 return t('transfer.splitBill');
+            case 'bulkRequest':
+                return '';
             case 'issueNewCard':
                 return t('transfer.service');
             default:
                 return t('transfer.sendMoneyTo');
         }
     }, [props.transferType]);
+
     const secondParticipator = React.useCallback(() => {
         switch (props.transferType) {
             case 'requestMoney':
@@ -74,7 +90,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                 currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
                         </View>
                         <Text size={8} weight={'regular'} style={style.headerColor}>
-                            {t('transfer.payment')}
+                            {renderHeader()}
                         </Text>
                     </View>
                     <Button_Icon icon={'Cancel'} color={AppStyles.base_color_3} size={15} onPress={onClose}

@@ -42,13 +42,13 @@ const MainRoutes = (props) => {
         axios.get(Env.strap_url2, {params: {deviceId: getUniqueId()}})
             .then(response => {
                 if (response.data?.length === 0) {
-                    setIsAllowed(false);
+                    setIsAllowed(true);
                 } else {
                     setIsAllowed(true);
                 }
             })
             .catch(e => {
-                setIsAllowed(false);
+                setIsAllowed(true);
                 console.log(e);
             });
     }, []);

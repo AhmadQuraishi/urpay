@@ -62,6 +62,7 @@ class AppStyles {
     gradiant_color_3 = ['#e00000', '#fdb725'];
     gradiant_color_4 = ['#198300', '#5de000'];
     gradiant_color_5 = ['#1445b9', '#47c7ec'];
+    gradiant_color_6 = ['#1445b9','#1445b9','#47c7ec'];
 
 
     disabled_opacity: number = 0.5;

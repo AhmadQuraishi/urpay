@@ -2,6 +2,17 @@ import {Util} from '../util';
 
 export const en = {
     general: {
+        cardHolderName: 'Card Holder Name',
+        cardName: 'Card Name',
+        cardNumber: 'Card Number',
+        expirationDate: 'Expiration Date',
+        cvv: 'CVV',
+        renewsOn: 'Renews On',
+        cashBackEarned: 'CashBack Earned',
+        cancelCard: 'Cancel Card',
+        lockCard: 'Lock Card',
+        changePin: 'Change Pin',
+        cardInformation: 'Card Information',
         mobile: 'Mobile',
         id: 'ID',
         cancel: 'Cancel',
@@ -57,11 +68,15 @@ export const en = {
         theyPay: 'They Pay',
         enterAmt: 'Enter Amount',
         perMonth: 'Month',
+        paymentControl: 'Payment Control',
+        personalizeLimits: 'Personalize limits & security preferences',
+        security: 'SECURITY',
+        managment: 'MANAGMENT',
         split: 'Split',
         skip: 'Skip',
-        confirm: 'Confirm',
         urPayCards: 'URPay Cards',
         benefits: 'Benefits',
+        confirm: 'Confirm',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',
@@ -113,7 +128,7 @@ export const en = {
     dashboard: {
         goodMorning: 'Good Morning',
         hello: 'Hello there!',
-        addMoney: 'Add Money',
+        addMoney: 'Transfer',
         sendMoney: 'Send Money',
         requestMoney: 'Request Money',
         billPayment: 'Bill Payment',
@@ -213,7 +228,7 @@ export const en = {
         fees: 'FEES',
         vat: 'VAT',
         messages: {
-            1: 'Your topUp in the amount',
+            1: 'Your TopUp in the amount',
             2: 'User closed MicroSite',
             3: 'Add Money by one of the following methods:',
             4: 'Not able to generate Apple Pay Payment',
@@ -257,11 +272,14 @@ export const en = {
         last7Days: 'Last 7 days',
         dateRange: 'Date Range',
         splitBill: 'Split Bill',
+        service: 'Service',
+        paymentRequest: 'Payment Request',
         messages: {
             1: 'Your transfer in the amount',
             2: 'The recipient is not a URPay customer. The amount will be deducted from your wallet and reserved for 2 working days unless claimed by recipient.',
             3: `The number entered doesn't belong to URPay customer. Would you like to proceed by sending a request`,
             4: 'Your money request in the amount',
+            5: 'Your card request has been submitted successfully. You are on your way to richer banking experience.',
         },
     },
     successPage: {
@@ -590,6 +608,25 @@ export const en = {
         'E700006': 'Technical error while performing the operation, please try again later!',
         'E700007': 'Technical error while performing the operation, please try again later!',
         'E700008': 'Technical error while performing the operation, please try again later!',
+    },
+    cards: {
+      verificationCode: "Verification Code",
+      oldPinCode: "Old PIN code",
+      newPinCode: "Enter Card Pin",
+      renterNewPincode: "Re-enter Card Pin",
+      lastTransactions: "Last transactions",
+      cancelCard: "Cancel Card",
+      messages: {
+          1: "Please enter the code sent to mobile number",
+          2: "Please set your 4 digit pin code",
+          3: "Please re-enter your 4 digit pin code",
+          4: "Customer should not disclose PIN to any-body,including to bank officials. Customers should change the PIN" +
+            " at regular intervals",
+          5: "Please enter your old 4 digit pin code",
+          6: "Your Pin Code has been changed successfully",
+
+
+        },
     },
 };
 

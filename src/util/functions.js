@@ -401,7 +401,6 @@ class Functions {
         let additionalData = '';
         let AdditionalAmounts = '';
         let saqrDataObj = {};
-        let crc = '1111';
         //validating postal code should start with 1-8 only
         if (QR.postalCode) {
             let str = QR.postalCode.toString();
@@ -419,11 +418,11 @@ class Functions {
             }
         };
 
-        let startingTime = moment();
+        let startingTime = moment()
         let endingTime = moment().add(3, 'm');
-        startingTime = startingTime.format('YYYYDDMMThhmmss');
-        endingTime = endingTime.format('YYYYDDMMThhmmss');
-        let dateAndTime = `B${startingTime}${endingTime}`;
+        startingTime = startingTime.format('YYYYDDMMThhmmss')
+        endingTimÏe = endingTime.format('YYYYDDMMThhmmss')
+        let dateAndTime = `B${startingTime}${endingTime}`
         //unique id to be time by milli sec
 
         const list = [
@@ -455,7 +454,7 @@ class Functions {
             {name: 'lang', maxLength: 2, id: '00', mandatory: false, value: 'AR'},
             {name: 'ArName', maxLength: 25, id: '01', mandatory: false, value: QR.ArName},
             {name: 'ArCity', maxLength: 15, id: '02', mandatory: false, value: QR.ArCity},
-            {name: 'crc', maxLength: 4, id: '63', mandatory: true, value: crc},//idk....
+            //{name: 'crc', maxLength: 4, id: '63', mandatory: true, value:null},//idk....
             //from here bellow are addtional data .. not sure if it works 100%
             {name: 'billNo', maxLength: 25, id: '01', mandatory: false, value: QR.billNo},
             {name: 'mobileNo', maxLength: 25, id: '02', mandatory: false, value: QR.mobileNo},
@@ -525,6 +524,25 @@ class Functions {
             additionalData = `62${additionalDataLength}${saqrDataObj.billNo}${saqrDataObj.mobileNo}${saqrDataObj.storeLabel}${saqrDataObj.loyeltyNo}${saqrDataObj.RefLabel}${saqrDataObj.CustomerLabel}${saqrDataObj.TerminalLabel}${saqrDataObj.purposeOfTrans}${saqrDataObj.AdditionalConsumerDataReq}${saqrDataObj.MerchantTaxID}${saqrDataObj.MerchantChannel}${AdditionalAmounts}`;
         }
 
+
+        let getCRC = `${saqrDataObj.PayloadFormatIndicator +
+        saqrDataObj.PointofInitiationMethod +
+        saqrDataObj.visa +
+        saqrDataObj.masterCard +
+        saqrDataObj.unionPay +
+        tampleteContent +
+        saqrDataObj.CategoryCode +
+        saqrDataObj.currencyCode +
+        saqrDataObj.transAmount +
+        tipOrConvenienceIndecator +
+        saqrDataObj.countryCode +
+        saqrDataObj.merchantName +
+        saqrDataObj.merchantCity +
+        saqrDataObj.postalCode +
+        additionalData +
+        tampleteLanguage}6304`
+
+        let CRC = this.CalulateCRC(getCRC)
         let final =
             saqrDataObj.PayloadFormatIndicator +
             saqrDataObj.PointofInitiationMethod +
@@ -542,7 +560,7 @@ class Functions {
             saqrDataObj.postalCode +
             additionalData +
             tampleteLanguage +
-            saqrDataObj.crc;
+            `6304${CRC}`
         return final;
     }
 
@@ -1287,8 +1305,13 @@ class Functions {
         });
     }
 
-    RenderCardTypeIcon = (cardNum: string, size: number = 40, fill?: string = '#fff') => {
-        const type: string = this.GetCreditCardType(cardNum);
+    RenderCardTypeIcon = (cardNum: string, size: number = 40, fill?: string = '#fff', cardType?: string) => {
+        let type: string;
+        if (cardType) {
+            type = cardType;
+        } else {
+            type = this.GetCreditCardType(cardNum);
+        }
 
         switch (type) {
             case Util.Constants.CREDIT_CARD_TYPES.MADA:

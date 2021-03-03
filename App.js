@@ -63,7 +63,7 @@ class App extends React.Component<{}, StatesTypes> {
             if (['E200986'].indexOf(error?.response?.data?.header?.status?.code) > -1) {
                 RootReducer.dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_LOGGED_IN));
                 return Promise.reject(error);
-            } else if (['E700011'].indexOf(error?.response?.data?.header?.status?.code) > -1) {
+            } else if (['E700011','E700018'].indexOf(error?.response?.data?.header?.status?.code) > -1) {
                 this.logUserOut();
             } else {
                 return Promise.reject(error);

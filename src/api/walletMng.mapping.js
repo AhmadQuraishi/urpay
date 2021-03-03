@@ -1,5 +1,5 @@
 // @flow
-
+import _ from 'lodash';
 import type {APIResponseType} from './_types';
 import type {ExecuteApplePayResType} from './payments.types';
 import type {
@@ -105,7 +105,12 @@ class WalletMngMapping {
             });
         }
 
-        console.log('BODY: ', body);
+        const allowedTxnGroups = _.filter(body.tier.allowedTransactionGroups, (x) => {
+            return (x.incomingMonthlyLimit > -1 && x.outgoingMonthlyLimit > -1);
+        });
+        const allowedTxnRequest = _.filter(body.tier.allowedTransactionRequestTypes, (x) => {
+            return (x.maxTransactionAmountLimit > -1 && x.minTransactionAmountLimit > -1);
+        });
         return ({
             withError: false,
             body: {
@@ -114,13 +119,13 @@ class WalletMngMapping {
                 description: {en: body.tier.descriptionEn, ar: body.tier.descriptionAr},
                 incomingMonthlyLimit: body.tier.incomingMonthlyLimit,
                 outgoingMonthlyLimit: body.tier.outgoingMonthlyLimit,
-                allowedTransactionGroups: body.tier.allowedTransactionGroups.map(group => ({
+                allowedTransactionGroups: allowedTxnGroups.map(group => ({
                     incomingMonthlyLimit: group.incomingMonthlyLimit,
                     outgoingMonthlyLimit: group.outgoingMonthlyLimit,
                     transactionGroupCode: group.transactionGroupCode,
                     transactionGroupId: group.transactionGroupId,
                 })),
-                allowedTransactionRequestTypes: body.tier.allowedTransactionRequestTypes.map(type => ({
+                allowedTransactionRequestTypes: allowedTxnRequest.map(type => ({
                     maxTransactionAmountLimit: type.maxTransactionAmountLimit,
                     minTransactionAmountLimit: type.minTransactionAmountLimit,
                     transactionRequestTypeCode: type.transactionRequestTypeCode,

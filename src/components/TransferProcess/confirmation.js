@@ -35,16 +35,34 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
     const onClose = () => {
         props.forwardRef.current.onClose();
     };
+
+    const renderHeader =()=>{
+        switch (props.transferType) {
+            case 'requestMoney':
+            case 'splitBill':
+            case 'bulkRequest':
+                return t('transfer.paymentRequest');
+            case 'issueNewCard':
+                return t('transfer.payment');
+            default:
+                return t('transfer.payment');
+        }
+    }
+
     const firstPart = React.useCallback(() => {
         switch (props.transferType) {
             case 'requestMoney':
-                return t('transfer.requestMoneyFrom');
             case 'splitBill':
                 return t('transfer.splitBill');
+            case 'bulkRequest':
+                return '';
+            case 'issueNewCard':
+                return t('transfer.service');
             default:
                 return t('transfer.sendMoneyTo');
         }
     }, [props.transferType]);
+
     const secondParticipator = React.useCallback(() => {
         switch (props.transferType) {
             case 'requestMoney':
@@ -67,12 +85,12 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                         </Text>
                         <View style={{marginHorizontal: 10}}>
                             <Amount
-                                amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.txnAmt)}
+                                amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.total)}
                                 amountStyle={[style.headerColor, style.headerAmtStyle]}
                                 currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
                         </View>
                         <Text size={8} weight={'regular'} style={style.headerColor}>
-                            {t('transfer.payment')}
+                            {renderHeader()}
                         </Text>
                     </View>
                     <Button_Icon icon={'Cancel'} color={AppStyles.base_color_3} size={15} onPress={onClose}
@@ -203,15 +221,18 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                             transferProcessContext.txnDetails === null ? <ActivityIndicator/>
                                 :
                                 <>
-                                    <View style={style.row}>
-                                        <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
-                                            {t('transfer.transferAmt')}
-                                        </Text>
-                                        <Amount currencyStyle={style.rowSubHeaderColor}
-                                                amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.txnAmt)}
-                                                amountStyle={style.rowHeaderColor}
-                                                amountSize={4} currencySize={1}/>
-                                    </View>
+                                    {
+                                        transferProcessContext.txnDetails.txnAmt !== null &&
+                                        <View style={style.row}>
+                                            <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
+                                                {t('transfer.transferAmt')}
+                                            </Text>
+                                            <Amount currencyStyle={style.rowSubHeaderColor}
+                                                    amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.txnAmt)}
+                                                    amountStyle={style.rowHeaderColor}
+                                                    amountSize={4} currencySize={1}/>
+                                        </View>
+                                    }
                                     <View style={style.row}>
                                         <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
                                             {t('transfer.fee')}

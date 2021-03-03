@@ -92,3 +92,14 @@ export type ContactsListType =
     | Array<{ fullName: string, firstName: string, middleName?: string, lastName?: string, letterThum: string, mobile: string, mobileLabel: string, email: Array<string>, img: string, isURPay?: boolean }>
 
 export type NotificationCounterType = number;
+
+export type ToastType = {
+    message: string,
+    status: "success" | "danger" | "warning"
+}
+export type CardsFlowType = {
+    vPan?: string,
+    oldPinCode?: string,
+    newPinCode?: string,
+
+}

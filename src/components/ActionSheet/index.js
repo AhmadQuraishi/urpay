@@ -16,7 +16,7 @@ import style from './style';
 import Icon from '../Icons';
 import {AppStyles} from '../../App.style';
 import Text from '../Text';
-
+import {Util} from '../../util';
 type Props = {
     id?: number,
     icon: string,
@@ -75,16 +75,22 @@ export const ActionSheet = (props: Props) => {
      */
     const onLayoutReady = React.useCallback(({nativeEvent}) => {
         //get icon location on the screen
-        UIManager.measure(findNodeHandle(androidMenuRef.current), (x, y, iconWidthOnScreen, height, pageX, pageY) => {
-            const {width} = nativeEvent.layout;
+        //get icon location on the screen
+
+        androidMenuRef.current.measure((x, y, width, height, pageX, pageY) => {
+
+            const nativeWidth = nativeEvent.layout.width;
+
             const iconLeft = pageX;
             const iconTop = pageY;
-            const iconWidth = iconWidthOnScreen;
+            const iconWidth = width;
 
             //remove icon width + padding from the left location
             setMenuPosition({
-                top: iconTop, left: iconLeft - (width - iconWidth + containerPadding),
+                top: iconTop, left: iconLeft - (nativeWidth - iconWidth + containerPadding),
             });
+
+
             Animated.spring(androidAnimationRef, {
                 toValue: 1,
                 useNativeDriver: true,
@@ -93,7 +99,7 @@ export const ActionSheet = (props: Props) => {
     }, [menuPosition]);
 
     return (
-        <View ref={androidMenuRef}>
+        <View collapsable={Util.Functions.IsIOS()?true: false} ref={androidMenuRef}>
             <TouchableOpacity onPress={openMenu} style={{padding: 5}}>
                 <Icon name={props.icon} width={props.iconWidth} height={props.iconWidth}
                       fill={props.iconColor}/>

@@ -33,6 +33,7 @@ type Props = {};
 export const CardDetailsContext = React.createContext(null);
 export const Cards = (props: Props) => {
   const { t } = useTranslation();
+  const [isLoading,setIsLoading]=React.useState(false)
   const { height, width } = Dimensions.get("window");
   const [disabled, setDisabled] = React.useState(false);
   const [animationListTransform, setAnimationListTransform] = React.useState([]);
@@ -100,12 +101,15 @@ export const Cards = (props: Props) => {
   const getCardDetails = async (cardVpan) => {
     setvPan(cardVpan);
     try {
+      setIsLoading(true)
       const response = await API.API_Calls.Cards.getCardsDetails({
         cardId: cardVpan,
         customerCode: reduxState.UserDetails.consumerId,
       });
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+        setIsLoading(false)
+
       } else {
         setCardDetails(response.body);
         console.log(response.body);
@@ -117,6 +121,8 @@ export const Cards = (props: Props) => {
       }
     } catch (e) {
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+      setIsLoading(false)
+
     }
   };
 
@@ -227,6 +233,7 @@ export const Cards = (props: Props) => {
   return (
     <>
       <ScrollView contentContainerStyle={{
+      flex:1,
         paddingBottom: top + AppStyles.tabs_height,
         backgroundColor: AppStyles.body_bg_color_4,
 
@@ -243,9 +250,13 @@ export const Cards = (props: Props) => {
         <CardDetailsContext.Provider value={{ cardDetails: cardDetails }}>
           {
             data === null ?
-              <ActivityIndicator />
+              isLoading===true? <View style={{flex:1,alignItems:"center",justifyContent:"center"}}>
+              <ActivityIndicator  size={"large"} />
+              </View>:<View style={{flex:1,alignItems:"center",justifyContent:"center"}}>
+                  <Text>Network Error</Text>
+            </View>
               :
-              <>
+              <View >
                 {/*//  contentContainerStyle={{ height: 200 * data.length}}
                                    */}
                 {/*  <ScrollView  showsVerticalScrollIndicator={false}*/}
@@ -256,15 +267,15 @@ export const Cards = (props: Props) => {
                       const cardInfo = data[index];
                       const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
                       return (
-                        <>
+                        <View style={ {} }>
                           <TouchableOpacity onPress={() => moveCard(index, vPanCard)}
                                             disabled={disabled}>
+
                             <Animated.View style={{
                               opacity: animationListOpacity[index],
                               transform: card.getTranslateTransform(),
                               zIndex: 1,
                             }} key={index}>
-
 
                               <Cards_CreditCard2 type={"VISA"}
                                                  cardNum={cardInfo.cardDetails.responseCardIdentifier.vPan}
@@ -282,7 +293,7 @@ export const Cards = (props: Props) => {
                             {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
                           </TouchableOpacity>
                           {/*{cardDetails ? null : <Cards_Pockets availableBalance={cardInfo.cardDetails} />}*/}
-                        </>
+                        </View>
                       );
                     },
                   )
@@ -295,7 +306,7 @@ export const Cards = (props: Props) => {
                 }
                 {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
                 {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
-              </>
+              </View>
           }
           {cardDetails ?
             <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails} /> : null}

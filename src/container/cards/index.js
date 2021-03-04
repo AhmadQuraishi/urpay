@@ -39,6 +39,7 @@ export const Cards = (props: Props) => {
   const [animationListTransform, setAnimationListTransform] = React.useState([]);
   const [animationListOpacity, setAnimationListOpacity] = React.useState([]);
   const dispatch = useDispatch();
+  const [isCardDetailsPressed,setIsCardDetailsPressed]=React.useState(false)
   const [data, setData] = React.useState(null);
   const reduxState: ReducerTypes = useSelector(state => state);
   const scrollRef = React.useRef();
@@ -55,6 +56,7 @@ export const Cards = (props: Props) => {
   const [left, setLeft] = React.useState(null);
 
   React.useEffect(() => {
+    setIsCardDetailsPressed(false)
     const unsubscribe = props.navigation.addListener("focus", () => {
       setCardDetails(null);
       setHeightHead(100);
@@ -70,7 +72,10 @@ export const Cards = (props: Props) => {
       callAPI(0);
     });
 
-    return unsubscribe;
+    return ()=>{
+      setIsCardDetailsPressed(false)
+      unsubscribe();
+    }
   }, []);
 
   const callAPI = async (pageNumber = 0) => {
@@ -197,7 +202,7 @@ export const Cards = (props: Props) => {
     console.log(index);
     for (let x = 0; x < data.length; x++) {
 
-
+      setIsCardDetailsPressed(true)
       transformArray.push(Animated.spring(animationListTransform[index], {
         toValue: { x: 0, y: -(index * 60) },
         // duration: 1500,
@@ -233,7 +238,6 @@ export const Cards = (props: Props) => {
   return (
     <>
       <ScrollView contentContainerStyle={{
-      flex:1,
         paddingBottom: top + AppStyles.tabs_height,
         backgroundColor: AppStyles.body_bg_color_4,
 
@@ -267,9 +271,8 @@ export const Cards = (props: Props) => {
                       const cardInfo = data[index];
                       const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
                       return (
-                        <View style={ {} }>
-                          <TouchableOpacity onPress={() => moveCard(index, vPanCard)}
-                                            disabled={disabled}>
+                        <View style={ {marginTop:(index===0||isCardDetailsPressed)?-5:-160} }>
+
 
                             <Animated.View style={{
                               opacity: animationListOpacity[index],
@@ -277,6 +280,9 @@ export const Cards = (props: Props) => {
                               zIndex: 1,
                             }} key={index}>
 
+                              <TouchableOpacity onPress={() => moveCard(index, vPanCard)}
+                                                disabled={disabled}>
+                                <View>
                               <Cards_CreditCard2 type={"VISA"}
                                                  cardNum={cardInfo.cardDetails.responseCardIdentifier.vPan}
                                                  userName={cardInfo.cardDetails.embossingName}
@@ -288,10 +294,11 @@ export const Cards = (props: Props) => {
 
                               {cardDetails ? null :
                                 <Cards_Pockets cardInfo={cardInfo} />}
-
+                         </View>
+                              </TouchableOpacity>
                             </Animated.View>
                             {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
-                          </TouchableOpacity>
+
                           {/*{cardDetails ? null : <Cards_Pockets availableBalance={cardInfo.cardDetails} />}*/}
                         </View>
                       );

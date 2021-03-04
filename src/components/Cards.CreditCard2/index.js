@@ -81,13 +81,17 @@ export const Cards_CreditCard2 = (props: Props) => {
         </LinearGradient>
       </View>
       {
-        props.cardDetails ? (<TouchableOpacity onPress={props.onDetailsPress}><View><TouchableOpacity>
-            <View style={style.centerTab}><Card style={style.cardTab}>
-              <Text style={style.tabText}>{t("general.cardInformation")}
-              </Text>
-              <Icon name={"RightArrow"} width={10} height={10}
-                    fill={AppStyles.base_color_2} style={style.icon} />
-            </Card></View></TouchableOpacity>
+        props.cardDetails ? (<TouchableOpacity onPress={props.onDetailsPress}><View>
+            <TouchableOpacity>
+              <View style={style.centerTab}>
+                <Card style={style.cardTab}>
+                <Text style={style.tabText}>
+                  {t("general.cardInformation")}
+                </Text>
+                <Icon name={"RightArrow"} width={10} height={10}
+                      fill={AppStyles.base_color_2} style={style.icon} />
+              </Card>
+              </View></TouchableOpacity>
             <CardDetails cardDetails={props.cardDetails} />
           </View></TouchableOpacity>
         ) : null}

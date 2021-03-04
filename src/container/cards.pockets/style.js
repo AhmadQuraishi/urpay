@@ -8,7 +8,7 @@ const style = StyleSheet.create({
     width: "100%",
     backgroundColor: AppStyles.base_color_9,
     top: 40,
-    zIndex:2,
+zIndex:10,
 
 
   },

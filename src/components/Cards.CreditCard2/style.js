@@ -97,6 +97,8 @@ const style = StyleSheet.create({
   },
   icon: {
     top: 6,
+    right:5,
+
   },
   maskPan: {
     color: AppStyles.body_bg_color_5,

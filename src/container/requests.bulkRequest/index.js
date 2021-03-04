@@ -205,7 +205,7 @@ export const Requests_BulkRequest = (props: Props) => {
                                                                 currency={'sar'}/>
                                                         :
                                                         <Field name={'txnAmt'} component={InputField}
-                                                               placeholder={'0.00'}
+                                                               placeholder={'0.00'} keyboardType={'numeric'}
                                                                style={{minWidth: 100}}/>
                                                 }
                                             </View>

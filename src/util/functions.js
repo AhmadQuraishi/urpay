@@ -1,6 +1,7 @@
 // @flow
 
 import {
+    NativeModules,
     Dimensions,
     PixelRatio,
     Platform,
@@ -10,6 +11,8 @@ import {
     LayoutAnimation,
     Share as ReactShare, Animated, Linking,
 } from 'react-native';
+
+var Aes = NativeModules.Aes;
 import moment from 'moment';
 import Keychain from 'react-native-keychain';
 import CryptoJS from 'react-native-crypto-js';
@@ -184,18 +187,20 @@ class Functions {
         return encrypted;
     }
 
-    GenerateRandomKey(length: number = 16, base64: boolean): string {
+    GenerateRandomKey(length: number = 16): { key: string, base64Key: string } {
         const randomChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
         let result = '';
         for (let i = 0; i < length; i++) {
             result += randomChars.charAt(Math.floor(Math.random() * randomChars.length));
         }
-        if (base64 === true) {
-            const x = CryptoJS.enc.Utf8.parse(result);
-            return CryptoJS.enc.Base64.stringify(x);
-        } else {
-            return result;
-        }
+
+        const x = CryptoJS.enc.Utf8.parse(result);
+        const base64Key = CryptoJS.enc.Base64.stringify(x);
+        return ({
+            key: result,
+            base64Key: base64Key,
+
+        });
     }
 
     Base64Converter(value: string) {
@@ -231,6 +236,16 @@ class Functions {
         });
     };
 
+    DecryptCardInformation(encryptedInfo: string, key: string): string {
+        const utf8Key = CryptoJS.enc.Utf8.parse(key)
+        var decrypt = CryptoJS.AES.decrypt(encryptedInfo, utf8Key, {
+            iv: CryptoJS.enc.Hex.parse('0000000000000000'),
+            mode: CryptoJS.mode.CBC,
+            padding: CryptoJS.pad.Pkcs7
+        });
+        return decrypt.toString(CryptoJS.enc.Utf8);
+    }
+
     RSAEncryption(text: string, action: 'cardsEncryption'): * {
         return new Promise(async (resolve, reject) => {
             try {
@@ -238,6 +253,7 @@ class Functions {
                 switch (action) {
                     case 'cardsEncryption':
                         encryption = await RSA.encrypt(text, Constants.CARDS_PUBLIC_KEY);
+                        encryption = encryption.replace(/(\r\n|\n|\r)/gm, '');
                         break;
                     default:
                         encryption = await RSA.encrypt(text, Constants.BE_DB_PUBLIC_KEY);

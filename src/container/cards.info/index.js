@@ -23,7 +23,7 @@ export const Cards_Info = (props: Props) => {
     const {t} = useTranslation();
     const dispatch = useDispatch();
     // const cardDetailsContext = React.useContext(CardDetailsContext);
-    const [data, setData] = React.useState(null);
+    const [data, setData] = React.useState<{ name: string, cardNumber: string, expiryDate: string, cvv: string }>(null);
     const reduxState: ReducerTypes = useSelector(state => state);
 
     React.useEffect(() => {
@@ -34,17 +34,21 @@ export const Cards_Info = (props: Props) => {
 
     const callAPI = async (cardId) => {
         try {
-            const randomKey = Util.Functions.GenerateRandomKey(16, true);
-            const encryptedData = await Util.Functions.RSAEncryption(randomKey, 'cardsEncryption');
-            const base64Key = Util.Functions.Base64Converter(encryptedData);
-            API.setHeaderData({cardEncryption: base64Key});
+            const randomKey = Util.Functions.GenerateRandomKey(16);
+            const encryptedData = await Util.Functions.RSAEncryption(randomKey.base64Key, 'cardsEncryption');
+            API.setHeaderData({cardEncryption: encryptedData});
             const response = await API.API_Calls.Cards.getCardsEmbossingInfo({
                 vpan: cardId,
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
-                setData(response.body);
+                for (const val in response.body) {
+                    if (!response.body[val]) {
+                        continue;
+                    }
+                    console.log('---->', val, Util.Functions.DecryptCardInformation(response.body[val], randomKey.key));
+                }
             }
         } catch (e) {
             if (e?.errorCode === 'E430063') {

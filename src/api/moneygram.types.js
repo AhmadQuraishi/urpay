@@ -112,39 +112,39 @@ export type GetMoneyGramLookupResType =
 
 export type  ValidateMoneyGramTransferReqType = {
   request: {
-    sourceConsumerId: string,
-    sourceWalletNumber: string,
-    deliveryOption: "WILL_CALL" | "HDS_USD, HDS_LOCAL" | "HOME_DELIVERY" | "CARD_DEPOSIT" | "BANK_DEPOSIT" | "OTHER",
-    sendAmount: number,
-    sendCurrency: string,
-    transactionRequestType:"PAY_MONEY_GRAM",
-    promoCode: string,
-    purposeOfTransaction: string,
-    sourceOfIncome: string,
-    senderIntendedUseOfMGIServices: "BUSINESS_RELATED"|"CHARITY_SUPPORT"|"FAMILY_FRIENDS_SUPPORT"|"THIRD_PARTY",
-    destinationState: string,
-    receiveCountry: string,
-    receiveCurrency: string,
+    sourceConsumerId?: string,
+    sourceWalletNumber?: string,
+    deliveryOption?: "WILL_CALL" | "HDS_USD, HDS_LOCAL" | "HOME_DELIVERY" | "CARD_DEPOSIT" | "BANK_DEPOSIT" | "OTHER",
+    sendAmount?: number,
+    sendCurrency?: string,
+    transactionRequestType?:"PAY_MONEY_GRAM",
+    promoCode?: string,
+    purposeOfTransaction?: string,
+    sourceOfIncome?: string,
+    senderIntendedUseOfMGIServices?: "BUSINESS_RELATED"|"CHARITY_SUPPORT"|"FAMILY_FRIENDS_SUPPORT"|"THIRD_PARTY",
+    destinationState?: string,
+    receiveCountry?: string,
+    receiveCurrency?: string,
     receiverFirstName: string
-    receiverMiddleName: string,
-    receiverLastName: string,
-    receiverLastName2: string,
-    receiverAddress: string,
-    receiverCity: string,
-    receiverPhoneNumber: string,
-    receiverDateOfBirth: string,
-    receiverCountryOfBirth: string,
-    receivercitizenship: string,
-    receiverIdNumber: string,
-    receiverIdType: "National ID",
-    receiverIdIssuanceCountry: string,
-    receiverOccupation: string,
-    receiverRelationship: string,
-    receiverDynamicFields: {
-      keyValuePair:
+    receiverMiddleName?: string,
+    receiverLastName?: string,
+    receiverLastName2?: string,
+    receiverAddress?: string,
+    receiverCity?: string,
+    receiverPhoneNumber?: string,
+    receiverDateOfBirth?: string,
+    receiverCountryOfBirth?: string,
+    receivercitizenship?: string,
+    receiverIdNumber?: string,
+    receiverIdType?: string,
+    receiverIdIssuanceCountry?: string,
+    receiverOccupation?: string,
+    receiverRelationship?: string,
+    receiverDynamicFields?: {
+      keyValuePair?:
         {
-          fieldName: string,
-          fieldValue: string
+          fieldName?: string,
+          fieldValue?: string
         }[]
 
     }
@@ -152,67 +152,67 @@ export type  ValidateMoneyGramTransferReqType = {
 }
 
 export type ValidateMoneyGramTransferResType = {
-  sourceWalletNumber: string,
-  transactionRequestType:string,
-  promoCode: string,
-  deliveryOption: string,
-  receiveCountry:string,
-  receiveCurrency: string,
-  destinationState:string,
-  mgiTransactionSessionID: string,
-  purposeOfTransaction: string,
-  senderIntendedUseOfMGIServices:string,
-  receiverInfo: {
-    firstName: string,
-    middleName:string,
-    lastName: string,
-    lastName2: string,
-    address: string,
-    city:string,
-    phoneNumber: string,
-    dob:string,
-    countryOfBirth: string,
-    citizenship: string,
-    idNumber: string,
-    idType: string,
-    idIssuanceCountry: string,
-    occupation: string,
-    relationship: string,
-    dynamicFields: {
-      keyValuePair: [
+  sourceWalletNumber?: string,
+  transactionRequestType?:string,
+  promoCode?: string,
+  deliveryOption?: string,
+  receiveCountry?:string,
+  receiveCurrency?: string,
+  destinationState?:string,
+  mgiTransactionSessionID?: string,
+  purposeOfTransaction?: string,
+  senderIntendedUseOfMGIServices?:string,
+  receiverInfo?: {
+    firstName?: string,
+    middleName?:string,
+    lastName?: string,
+    lastName2?: string,
+    address?: string,
+    city?:string,
+    phoneNumber?: string,
+    dob?:string,
+    countryOfBirth?: string,
+    citizenship?: string,
+    idNumber?: string,
+    idType?: string,
+    idIssuanceCountry?: string,
+    occupation?: string,
+    relationship?: string,
+    dynamicFields?: {
+      keyValuePair?: [
         {
-          fieldName: string,
-          fieldValue: string
+          fieldName?: string,
+          fieldValue?: string
         }
       ]
     }
   },
-  "senderInfo": {
-    "firstName": string,
-    "lastName": string,
-    "address": string,
-    "city": string,
-    "phoneNumber": string,
-    "country": string,
-    "occupation": string,
-    "idNumber": string,
-    "idType": string,
-    "idIssuanceCountry": string,
-    "dob": string,
-    "countryOfBirth": string,
-    "nationality": string,
-    "gender": string,
-    "sourceOfIncome": string
+  senderInfo: {
+    firstName: string,
+    lastName: string,
+    address: string,
+    city: string,
+    phoneNumber: string,
+    country: string,
+    occupation: string,
+    idNumber: string,
+    idType: string,
+    idIssuanceCountry: string,
+    dob: string,
+    countryOfBirth: string,
+    nationality: string,
+    gender: string,
+    sourceOfIncome: string
   },
-  "feeInfo": {
-    "exchangeRateApplied": number,
-    "sendAmounts": {
-      "sendAmount": number,
-      "sendCurrency": string,
-      "totalSendFees": number,
-      "totalDiscountAmount": number,
-      "totalSendTaxes": number,
-      "totalAmountToCollect": number
+  feeInfo: {
+    exchangeRateApplied: number,
+    sendAmounts: {
+      sendAmount: number,
+      sendCurrency: string,
+      totalSendFees: number,
+      totalDiscountAmount: number,
+      totalSendTaxes: number,
+      totalAmountToCollect: number
     },
     receiveAmounts: {
       payoutCurrency: string,

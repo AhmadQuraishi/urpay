@@ -4,6 +4,8 @@ import type {
   GetMoneyGramBeneficiaryDynamicFieldsResType,
   GetMoneyGramLookupReqType,
   GetMoneyGramLookupResType,
+  ValidateMoneyGramTransferReqType,
+  ValidateMoneyGramTransferResType
 } from "./moneygram.types";
 
 
@@ -149,7 +151,23 @@ class MoneyGramMapping {
 
 }
 
+   validateMoneyGramTransferReq(req: ValidateMoneyGramTransferReqType): any {
 
+   }
+
+  validateMoneyGramTransferRes(res: any): { body: ValidateMoneyGramTransferResType } & APIResponseType {
+    const body = res.body;
+    const header = res.header;
+    const validate = this.validate(header);
+    if (validate !== null) {
+      return ({
+        withError: true,
+        errorCode: validate,
+        body: null,
+      });
+    }
+
+    return ({})}
 
 }
 

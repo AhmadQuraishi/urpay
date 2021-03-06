@@ -1,66 +1,70 @@
-import CardsMapping from "./cards.mapping";
-import type { APIConstantsInterface } from "./_constants.types";
-import type { GetMoneyGramBeneficiaryDynamicFieldsReqType,ValidateMoneyGramTransferReqType,GetMoneyGramLookupReqType } from "./moneygram.types";
-import type { APIHeaderType } from "../util/types";
+import CardsMapping from './cards.mapping';
+import type {APIConstantsInterface} from './_constants.types';
+import type {
+    GetMoneyGramBeneficiaryDynamicFieldsReqType,
+    ValidateMoneyGramTransferReqType,
+    GetMoneyGramLookupReqType,
+} from './moneygram.types';
+import type {APIHeaderType} from '../util/types';
 
 class Moneygram extends CardsMapping {
 
-  CallAPI: any;
-  CONSTANTS: APIConstantsInterface;
+    CallAPI: any;
+    CONSTANTS: APIConstantsInterface;
 
-  constructor(validationFunction: any, callAPI: any, Constants): any {
-    super(validationFunction);
-    this.CallAPI = callAPI;
-    this.CONSTANTS = Constants;
-  }
-  async getMoneyGramBeneficiaryDynamicFieldsRes(req: GetMoneyGramBeneficiaryDynamicFieldsReqType): any {
-    const FUNCTION_URL = `/v1/beneficiaries/moneygram`;
-    const requestData = this.getMoneyGramBeneficiaryDynamicFieldsReq(req);
-    const msgRqHdr: APIHeaderType = {};
-    try {
-      const response = await this.CallAPI('get', {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
-      }, {}, msgRqHdr, requestData);
-      console.log(requestData);
-      return Promise.resolve(this.getMoneyGramBeneficiaryDynamicFieldsRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+    constructor(validationFunction: any, callAPI: any, Constants): any {
+        super(validationFunction);
+        this.CallAPI = callAPI;
+        this.CONSTANTS = Constants;
     }
-  }
-  async getMoneyGramLookupResType(req: GetMoneyGramLookupReqType): any {
-    const FUNCTION_URL = `/v1/moneygram/lookup`;
-    const requestData = this.getMoneyGramLookupReq(req);
-    const msgRqHdr: APIHeaderType = {};
-    try {
-      const response = await this.CallAPI('get', {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
-      }, {}, msgRqHdr, requestData);
-      console.log(requestData);
-      return Promise.resolve(this.getMoneyGramLookupRes(response));
-    } catch (e) {
-      return Promise.reject(e);
+
+    async getMoneyGramBeneficiaryDynamicFields(req: GetMoneyGramBeneficiaryDynamicFieldsReqType): any {
+        const FUNCTION_URL = `/v1/beneficiaries/moneygram`;
+        const requestData = this.getMoneyGramBeneficiaryDynamicFieldsReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getMoneyGramBeneficiaryDynamicFieldsRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
+
+    async getMoneyGramLookup(req: GetMoneyGramLookupReqType): any {
+        const FUNCTION_URL = `/v1/moneygram/lookup`;
+        const requestData = this.getMoneyGramLookupReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getMoneyGramLookupRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+
+    async validateMoneyGramTransfer(req: ValidateMoneyGramTransferReqType): any {
+        const FUNCTION_URL = `v1/transfers/moneygram/validate`;
+        const requestData = this.validateMoneyGramTransferReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.validateMoneyGramTransferRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+
 }
 
-
-  async validateMoneyGramTransferReqType(req: ValidateMoneyGramTransferReqType): any {
-    const FUNCTION_URL = `v1/transfers/moneygram/validate`;
-    const requestData = this.validateMoneyGramTransferReq(req);
-    const msgRqHdr: APIHeaderType = {};
-    try {
-      const response = await this.CallAPI('get', {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
-      }, {}, msgRqHdr, requestData);
-      console.log(requestData);
-      return Promise.resolve(this.validateMoneyGramTransferRes(response));
-    } catch (e) {
-      return Promise.reject(e);
-    }
-  }
-
-
-}
-export default Moneygram
+export default Moneygram;

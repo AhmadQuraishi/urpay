@@ -108,6 +108,28 @@ class Constants {
         Multicurrency_Card: '0001',
         Classic_Prepaid: '0002',
     };
+
+    MONEYGRAM_DELIVERY_OPTIONS = {
+        WILL_CALL: 'WILL_CALL',
+        HDS_USD: 'HDS_USD',
+        HDS_LOCAL: 'HDS_LOCAL',
+        HOME_DELIVERY: 'HOME_DELIVERY',
+        CARD_DEPOSIT: 'CARD_DEPOSIT',
+        BANK_DEPOSIT: 'BANK_DEPOSIT',
+        OTHER: 'OTHER',
+
+    };
+    MONEYGRAM_FIELDS_VISIBILITY = {
+        REQUIRED: 'REQ',
+        OPTIONAL: 'OPT',
+    };
+
+    MONEYGRAM_SENDER_USAGE = {
+        BUSINESS_RELATED: 'BUSINESS_RELATED',
+        CHARITY_SUPPORT: 'CHARITY_SUPPORT',
+        FAMILY_FRIENDS_SUPPORT: 'FAMILY_FRIENDS_SUPPORT',
+        THIRD_PARTY: 'THIRD_PARTY',
+    };
 }
 
 module.exports = new Constants();

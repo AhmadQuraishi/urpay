@@ -20,6 +20,7 @@ import HelpCenter from './helpCenter';
 import General from './general';
 import Beneficiaries from './beneficiaries';
 import Cards from './cards';
+import Moneygram from './moneygram';
 
 
 class API extends _APIErrorCodes {
@@ -212,6 +213,7 @@ class API extends _APIErrorCodes {
         Beneficiaries: new Beneficiaries(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         General: new General(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         Cards: new Cards(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
+        MoneyGram: new Moneygram(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
     };
 }
 

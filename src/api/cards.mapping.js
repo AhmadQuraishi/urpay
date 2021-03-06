@@ -1240,21 +1240,22 @@ class CardsMapping {
                                 ConversionRate: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.ConversionRate,
                             },
                         },
-                        AdditionalTransactionDetails: {
-                            ApprovalCode: element.AdditionalTransactionDetails.ApprovalCode,
-                            CardAcceptorName: element.AdditionalTransactionDetails.CardAcceptorName,
-                            CardAcceptorCity: element.AdditionalTransactionDetails.CardAcceptorCity,
-                        },
+                      AdditionalTransactionDetails: {
+                        ApprovalCode: element.AdditionalTransactionDetails.ApprovalCode,
+                        CardAcceptorName: element.AdditionalTransactionDetails.CardAcceptorName,
+                        CardAcceptorCity: element.AdditionalTransactionDetails.CardAcceptorCity,
+                      },
                     }
                 )),
             },
         });
     }
-    return ({
-      body: body,
-    });
 
-  }
+  //   return ({
+  //     body: body,
+  //   });
+  //
+  // }
 
 
   creditCardStatusUpdateInquiryReq(req: CreditCardStatusUpdateInquiryReqType): any {

@@ -26,6 +26,10 @@ const style = StyleSheet.create({
     color: AppStyles.base_color_3,
     fontSize: 12,
   },
+  textColor2: {
+    color: AppStyles.base_color_5,
+    fontSize: 12,
+  },
 });
 
 export default style;

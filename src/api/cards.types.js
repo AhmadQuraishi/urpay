@@ -1,5 +1,6 @@
 // @flow
-import type {APIResponseType} from '../util/types';
+import type { APIResponseType } from "../util/types";
+import { object } from "yup";
 
 export interface CardsInterface {
     getCardsDetails(req: GetCardsDetailsReqType): Promise<{ body: GetCardsDetailsResType } & APIResponseType>,
@@ -184,6 +185,17 @@ export type GetCardsListInquiryResType = {
             },
           cardProduct:
             { productCode: string },
+          accountDetailsList: {
+            accountDetails: {
+              availableBalance: string,
+              currency: {
+                currCode: string,
+                alphaCode: string,
+
+              }
+
+            },
+          },
         }[],
 
   accountDetailsList:

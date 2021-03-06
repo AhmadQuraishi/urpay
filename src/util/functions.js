@@ -1455,24 +1455,24 @@ class Functions {
         return (sameNumRegExp.test(passcode) === false && sequenceCheck.indexOf(passcode) === -1);
     }
 
-    // search(cardsListDetail,accountDetailsList) {
-    //     // const cardsListDetail = [];
-    //     // const accountDetailsList = [];
-    //     const cardsListLinked =[];
-    //     cardsListDetail.map(singleCard => {
-    //         const linkedAccountsList = singleCard.LinkedAccountsList.map(account => {
-    //             const cardAccountDetails =_.find(accountDetailsList, (x)=>{
-    //                 return (x.AccountDetails.AccountNumber === account.AccountIdentifier.AccountNumber)
-    //             })
-    //
-    //            // account.cardDetails = cardAccountDetails;
-    //             cardsListLinked.push({singleCard,cardAccountDetails})
-    //             return account;
-    //         });
-    //         singleCard.accounts =linkedAccountsList;
-    //         return singleCard
-    //
-    //     });}
+    search(cardsListDetail, accountDetailsList) {
+        // const cardsListDetail = [];
+        // const accountDetailsList = [];
+        const cardsListLinked = [];
+        cardsListDetail.map(singleCard => {
+            const linkedAccountsList = singleCard.LinkedAccountsList.map(account => {
+                const cardAccountDetails = _.find(accountDetailsList, (x) => {
+                    return (x.AccountDetails.AccountNumber === account.AccountIdentifier.AccountNumber);
+                });
+                // account.cardDetails = cardAccountDetails;
+                cardsListLinked.push({ singleCard, cardAccountDetails });
+                return account;
+            });
+            singleCard.accounts = linkedAccountsList;
+            return singleCard;
+
+        });
+    }
 
 }
 

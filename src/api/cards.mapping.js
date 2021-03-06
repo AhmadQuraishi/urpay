@@ -18,7 +18,9 @@ import type {
   CreditCardTransactionsInquiryResType, CreditCardStatusUpdateInquiryReqType,
 
 } from "./cards.types";
+import { object } from "yup";
 
+let _ = require("lodash");
 
 class CardsMapping {
   validate: (res: APIResponseStructureType)=>*;
@@ -160,7 +162,8 @@ class CardsMapping {
     const body = res.body;
     const header = res.header;
     const httpHeader = res.http_header;
-
+    let curr;
+    let arrayOfAccounts;
     const validate = this.validate(header);
 
     if (validate !== null) {
@@ -224,6 +227,48 @@ class CardsMapping {
             cardProduct: {
               productCode: x.CardProduct.ProductCode,
             },
+
+            accountDetailsList: x.LinkedAccountsList.map((elm) => {
+                body.AccountDetailsList.map((linked) => {
+                  // body.AccountDetailsList
+
+                  if (linked.AccountDetails.AccountNumber === elm.AccountIdentifier.AccountNumber) {
+                    console.log(linked);
+                    console.log(elm);
+                  }
+
+                  return linked;
+
+                });
+              },
+            ),
+            // .map((details) => (
+            //   { accountDetails:details.map(elm=>(
+            //       {
+            //         availableBalance: elm.AvailableBalance,
+            //         currency: {
+            //           currCode: elm.Currency.CurrCode,
+            //           alphaCode:  elm.Currency.AlphaCode,
+            //
+            //         },
+            //       }
+            //     )) }
+            //
+            // )),
+
+            // _.find(body.AccountDetailsList,(accNumber)=>{
+            //  x.LinkedAccountsList.map((linked)=>{
+            //
+            //    if(accNumber.AccountDetails.AccountNumber === linked.AccountIdentifier.AccountNumber)
+            //      arrayOfAccounts.push(accNumber)
+            //
+            //  })
+            //   if(accNumber.AccountDetails.AccountNumber === x.LinkedAccountsList[0].AccountIdentifier.AccountNumber)
+            //     curr=accNumber.AccountDetails.Currency
+            //   return accNumber.AccountDetails.AccountNumber === x.LinkedAccountsList[0].AccountIdentifier.AccountNumber
+            //
+            // }).AccountDetails.AvailableBalance,
+
 
           })),
           accountDetailsList: body.AccountDetailsList.map(x => ({

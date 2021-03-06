@@ -68,8 +68,6 @@ class API extends _APIErrorCodes {
         //         delete newHeader[hed];
         //     }
         // }
-        console.log('gkfdgjiodjfgopiSEHfioHOFGIhdOFIhfioddHOI', this.headerData);
-        console.log('newHeader', newHeader);
         return (newHeader);
     };
 

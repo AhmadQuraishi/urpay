@@ -303,7 +303,7 @@ export const Cards = (props: Props) => {
         {/*{cardDetails ? <LastTransactionList modalRef={modalRef2}*/}
         {/*                                    cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} /> :*/}
         {/*  null}*/}
-        {/*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />*/}
+        {/*/!*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />*!/*/}
         {/*{(cardDetails && showCardDetails) ? <Cards_Info cardInfo={{*/}
         {/*  cardName: cardDetails.cardDetailsList[0].cardDetails.embossingName,*/}
         {/*  cardNumber: cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,*/}

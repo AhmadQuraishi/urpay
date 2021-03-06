@@ -43,8 +43,11 @@ export const Cards_Details = (props: Props) => {
 
     };
     const lockCard = () => {
-        dispatch(SetComingSoon(true));
-        return;
+      props.navigation.push(PrivateRoutes.CARDS.LOCK_CARD, {
+        vPan: props.vPan,
+        cardDetails: props.cardDetails,
+      });
+
     };
     const cancelCard = () => {
         console.log(props.cardDetails);

@@ -228,20 +228,22 @@ class CardsMapping {
               productCode: x.CardProduct.ProductCode,
             },
 
-            accountDetailsList: x.LinkedAccountsList.map((elm) => {
-                body.AccountDetailsList.map((linked) => {
-                  // body.AccountDetailsList
-
-                  if (linked.AccountDetails.AccountNumber === elm.AccountIdentifier.AccountNumber) {
-                    console.log(linked);
-                    console.log(elm);
-                  }
-
-                  return linked;
-
+            accountDetailsList: (x.LinkedAccountsList.map((elm) => {
+                return _.find(body.AccountDetailsList, (acc) => {
+                  return (acc.AccountDetails.AccountNumber === elm.AccountIdentifier.AccountNumber);
                 });
+
               },
-            ),
+            )).map((details) => ({
+              accountDetails: {
+                availableBalance: details.AccountDetails.AvailableBalance,
+                currency: {
+                  currCode: details.AccountDetails.Currency.CurrCode,
+                  alphaCode: details.AccountDetails.Currency.AlphaCode,
+                },
+
+              },
+            })),
             // .map((details) => (
             //   { accountDetails:details.map(elm=>(
             //       {

@@ -36,12 +36,14 @@ export const Cards_Pockets = (props: Props) => {
   };
   const cardStatus = (cardStatusCode) => {
     let l;
-    // if(cardStatusCode==="00")
-    //   return (<View>
-    //          <Text style={style.textColor}>{props.cardInfo.accountDetailsList.accountDetails.currency.alphaCode} {props.cardInfo.accountDetailsList.accountDetails.availableBalance}</Text>
-    //         <Text style={style.textColor2}>{t("cards.availableLimit")}</Text>
-    //         </View>);
-    console.log(Util.Constants.CARDS_STATUS);
+    if (cardStatusCode === "00" && props.cardInfo.accountDetailsList) {
+      return (<View>
+        <Text
+          style={style.textColor}>{props.cardInfo.accountDetailsList[0].accountDetails.currency.alphaCode} {props.cardInfo.accountDetailsList[0].accountDetails.availableBalance}</Text>
+        <Text style={style.textColor2}>{t("cards.availableLimit")}</Text>
+      </View>);
+    } else if (cardStatusCode === "00" && props.cardInfo.accountDetailsList)
+      console.log(Util.Constants.CARDS_STATUS);
     const label = Util.Constants.CARDS_STATUS.forEach((elm) => {
       if (elm.value === cardStatusCode)
         l = elm.label;
@@ -60,8 +62,6 @@ export const Cards_Pockets = (props: Props) => {
   };
 
   return (
-
-
     <View style={style.pocketContainer}>
       <View style={style.cardStatus}>
         <View>

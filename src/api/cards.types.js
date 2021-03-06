@@ -25,9 +25,9 @@ export interface CardsInterface {
 
   cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
 
-  cardEmbossingInfoInquiry(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
+    getCardsEmbossingInfo(req: GetCardEmbossingInfoReqType): Promise<{ body: GetCardEmbossingInfoResType } & APIResponseType>,
 
-  cardRiskPreferencesInquiry(req: GetCardEmbossingInfoReqType): Promise<{ body: GetCardEmbossingInfoResType } & APIResponseType>,
+    cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): Promise<{ body: CardRiskPreferencesInquiryResType } & APIResponseType>,
 
   creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>,
 
@@ -197,33 +197,32 @@ export type GetCardsListInquiryResType = {
             },
           },
         }[],
-
-  accountDetailsList:
-    {
-      accountDetails: {
-        institutionCode: string,
-        accountNumber: string,
-        currency: {
-          currCode: string,
-          alphaCode: string
-        },
-        accountTypeCode: string,
-        classId: string,
-        accountStatus: string,
-        vipFlag: string,
-        blockedAmount: number,
-        unclearCredit: number,
-        availableBalance: number,
-        availableBalanceToSpend: number,
-        creditLimit: number,
-        remainingCashLimit: number,
-        userData1: string,
-        userData2: string,
-        userData3: string,
-        userData4: string,
-        userData5: string
-      }
-    }[]
+    accountDetailsList:
+        {
+            accountDetails: {
+                institutionCode: string,
+                accountNumber: string,
+                currency: {
+                    currCode: string,
+                    alphaCode: string
+                },
+                accountTypeCode: string,
+                classId: string,
+                accountStatus: string,
+                vipFlag: string,
+                blockedAmount: number,
+                unclearCredit: number,
+                availableBalance: number,
+                availableBalanceToSpend: number,
+                creditLimit: number,
+                remainingCashLimit: number,
+                userData1: string,
+                userData2: string,
+                userData3: string,
+                userData4: string,
+                userData5: string
+            }
+        }[]
 
 
 }
@@ -293,7 +292,6 @@ export type GetCardFeeResType = {
 }
 
 export type GetCardEmbossingInfoReqType = {
-
     customerCode?: string,
     vpan?: string,
     sequenceNumber?: number,
@@ -808,16 +806,16 @@ export type CreditCardTransactionsInquiryResType = {
         CurrentPageNumber: number
     },
     CreditCardTransactionList:
-      {
-          CreditTransactionDetails: {
-              ItemId: number,
-              TlogId: number,
-              AccountNumber: string,
-              ResponseCardIdentifier: {
-                  MaskedPan: string,
-                  VPan: string,
-                  Seqno: number
-              },
+        {
+            CreditTransactionDetails: {
+                ItemId: number,
+                TlogId: number,
+                AccountNumber: string,
+                ResponseCardIdentifier: {
+                    MaskedPan: string,
+                    VPan: string,
+                    Seqno: number
+                },
                 BillingAmount: {
                     Amount: number,
                     Currency: {
@@ -899,13 +897,13 @@ export type CreditCardTransactionsInquiryResType = {
                     MarkupAmount: number,
                   ConversionRate: number
                 }
-          },
-        AdditionalTransactionDetails: {
-          ApprovalCode: string,
-          CardAcceptorName: string,
-          CardAcceptorCity: string
-        }
-      }[]
+            },
+            AdditionalTransactionDetails: {
+                ApprovalCode: string,
+                CardAcceptorName: string,
+                CardAcceptorCity: string
+            }
+        }[]
 }
 export type CreditCardStatusUpdateInquiryReqType = {
   CardIdentifier: {

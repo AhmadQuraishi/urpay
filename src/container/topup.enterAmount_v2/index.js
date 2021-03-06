@@ -75,7 +75,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                         const {transactionIdentifier, paymentData, paymentMethod} = paymentProcess.details;
                         const response = await API.API_Calls.Payments.executeApplePay({
                             walletNum: this.props.UserDetails.wallets[0].id,
-                            amt: value,
+                            amt: validateResponse.total,
                             currency: 'SAR',
                             applePayToken: transactionIdentifier,
                             paymentData: JSON.stringify(paymentData),

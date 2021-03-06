@@ -55,6 +55,7 @@ class API extends _APIErrorCodes {
             'X-Principle-Id': data.principleId || this.headerData.principleId,
             'X-Principle-Type': data.principleType || this.headerData.principleType,
             'X-List-VPAN-Token': data.cardsToken || this.headerData.cardsToken,
+            'X-Encryption-Key': data.cardEncryption || this.headerData.cardEncryption,
         };
         //update previous header if there is any update
         this.headerData = {...this.headerData, data};
@@ -100,6 +101,7 @@ class API extends _APIErrorCodes {
                 principleId: header['X-Principle-Id'.toLowerCase()],
                 principleType: header['X-Principle-Type'.toLowerCase()],
                 cardsToken: header['x-list-vpan-token'.toLowerCase()],
+                cardEncryption: header['X-Encryption-Key'.toLowerCase()],
             });
         } else {
             return ({});

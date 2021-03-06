@@ -24,9 +24,9 @@ export interface CardsInterface {
 
     cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
 
-    cardEmbossingInfoInquiry(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
+    getCardsEmbossingInfo(req: GetCardEmbossingInfoReqType): Promise<{ body: GetCardEmbossingInfoResType } & APIResponseType>,
 
-    cardRiskPreferencesInquiry(req: GetCardEmbossingInfoReqType): Promise<{ body: GetCardEmbossingInfoResType } & APIResponseType>,
+    cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): Promise<{ body: CardRiskPreferencesInquiryResType } & APIResponseType>,
 
     creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>
 }
@@ -64,24 +64,24 @@ export type GetCardsDetailsResType = {
     cardDetailsList:
         {
             cardDetails: {
-              responseCardIdentifier: {
-                pan: string,
-                maskedPan: string,
-                vPan: string,
-                seqno: number
-              },
-              expiryDate: string,
-              renewsOn: string,
-              effectiveDate: string,
-              cardStatus: string,
-              oldPlasticExpiryDate: string,
-              oldPlasticCardStatus: string,
-              embossingName: string,
-              title: string,
-              firstName: string,
-              lastName: string,
-              fullName: string,
-              additional: boolean,
+                responseCardIdentifier: {
+                    pan: string,
+                    maskedPan: string,
+                    vPan: string,
+                    seqno: number
+                },
+                expiryDate: string,
+                renewsOn: string,
+                effectiveDate: string,
+                cardStatus: string,
+                oldPlasticExpiryDate: string,
+                oldPlasticCardStatus: string,
+                embossingName: string,
+                title: string,
+                firstName: string,
+                lastName: string,
+                fullName: string,
+                additional: boolean,
                 batchNumber: number,
                 serviceCode: string,
                 kinship: string,
@@ -136,77 +136,77 @@ export type GetCardsListInquiryReqType = {
 export type GetCardsListInquiryResType = {
 
 
-  cardDetailsList:
+    cardDetailsList:
         {
             cardDetails: {
                 responseCardIdentifier: {
                     pan: string,
                     maskedPan: string,
-                  vPan: string,
-                  seqno: number
+                    vPan: string,
+                    seqno: number
                 },
-              expiryDate: string,
-              effectiveDate: string,
-              cardStatus: string,
-              oldPlasticExpiryDate: string,
-              oldPlasticCardStatus: string,
-              embossingName: string,
-              title: string,
-              firstName: string,
-              lastName: string,
-              additional: boolean,
-              batchNumber: number,
-              serviceCode: string,
-              kinship: string,
-              dateOfBirth: string,
-              lastActivity: string,
-              lastStatusChangeDate: string,
-              activationDate: string,
-              dateLastIssued: string,
-              PVV: string,
-              userData: string,
-              userData1: string,
-              userData2: string,
-              userData3: string,
-              userData4: string,
-              userData5: string,
-              cemo: string,
-              cardAuthorizationParameters:
-                {
-                  position: number,
-                  value: string
-                }[],
-              l10NTitle: string,
-              l10NFirstName: string,
-              l10NLastName: string
+                expiryDate: string,
+                effectiveDate: string,
+                cardStatus: string,
+                oldPlasticExpiryDate: string,
+                oldPlasticCardStatus: string,
+                embossingName: string,
+                title: string,
+                firstName: string,
+                lastName: string,
+                additional: boolean,
+                batchNumber: number,
+                serviceCode: string,
+                kinship: string,
+                dateOfBirth: string,
+                lastActivity: string,
+                lastStatusChangeDate: string,
+                activationDate: string,
+                dateLastIssued: string,
+                PVV: string,
+                userData: string,
+                userData1: string,
+                userData2: string,
+                userData3: string,
+                userData4: string,
+                userData5: string,
+                cemo: string,
+                cardAuthorizationParameters:
+                    {
+                        position: number,
+                        value: string
+                    }[],
+                l10NTitle: string,
+                l10NFirstName: string,
+                l10NLastName: string
             }
         }[],
-  accountDetailsList:
-    {
-      accountDetails: {
-        institutionCode: string,
-        accountNumber: string,
-        currency: {
-          currCode: string,
-          alphaCode: string
-        },
-        accountTypeCode: string,
-        classId: string,
-        accountStatus: string,
-        vipFlag: string,
-        blockedAmount: number,
-        unclearCredit: number,
-        availableBalance: number,
-        availableBalanceToSpend: number,
-        creditLimit: number,
-        remainingCashLimit: number,
-        userData1: string,
-        userData2: string,
-        userData3: string,
-        userData4: string,
-        userData5: string
-      }
-    }[]
+    accountDetailsList:
+        {
+            accountDetails: {
+                institutionCode: string,
+                accountNumber: string,
+                currency: {
+                    currCode: string,
+                    alphaCode: string
+                },
+                accountTypeCode: string,
+                classId: string,
+                accountStatus: string,
+                vipFlag: string,
+                blockedAmount: number,
+                unclearCredit: number,
+                availableBalance: number,
+                availableBalanceToSpend: number,
+                creditLimit: number,
+                remainingCashLimit: number,
+                userData1: string,
+                userData2: string,
+                userData3: string,
+                userData4: string,
+                userData5: string
+            }
+        }[]
 
 
 }
@@ -276,7 +276,6 @@ export type GetCardFeeResType = {
 }
 
 export type GetCardEmbossingInfoReqType = {
-
     customerCode?: string,
     vpan?: string,
     sequenceNumber?: number,
@@ -791,16 +790,16 @@ export type CreditCardTransactionsInquiryResType = {
         CurrentPageNumber: number
     },
     CreditCardTransactionList:
-      {
-          CreditTransactionDetails: {
-              ItemId: number,
-              TlogId: number,
-              AccountNumber: string,
-              ResponseCardIdentifier: {
-                  MaskedPan: string,
-                  VPan: string,
-                  Seqno: number
-              },
+        {
+            CreditTransactionDetails: {
+                ItemId: number,
+                TlogId: number,
+                AccountNumber: string,
+                ResponseCardIdentifier: {
+                    MaskedPan: string,
+                    VPan: string,
+                    Seqno: number
+                },
                 BillingAmount: {
                     Amount: number,
                     Currency: {
@@ -882,13 +881,13 @@ export type CreditCardTransactionsInquiryResType = {
                     MarkupAmount: number,
                     ConversionRate: number
                 }
-          },
-          AdditionalTransactionDetails: {
-              ApprovalCode: string,
-              CardAcceptorName: string,
-              CardAcceptorCity: string
-          }
-      }[]
+            },
+            AdditionalTransactionDetails: {
+                ApprovalCode: string,
+                CardAcceptorName: string,
+                CardAcceptorCity: string
+            }
+        }[]
 }
 
 

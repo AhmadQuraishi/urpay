@@ -338,10 +338,10 @@ class CardsMapping {
 
     getCardsEmbossingInfosReq(req: GetCardEmbossingInfoReqType): any {
         return ({
-            customerCode: res.CustomerCode,
-            vpan: res.Vpan,
-            sequenceNumber: res.SequenceNumber,
-            expiryDate: res.ExpiryDate,
+            CustomerCode: req.customerCode,
+            Vpan: req.vpan,
+            SequenceNumber: req.sequenceNumber,
+            ExpiryDate: req.expiryDate,
         });
     }
 

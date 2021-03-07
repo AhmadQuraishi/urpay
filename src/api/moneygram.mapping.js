@@ -49,7 +49,7 @@ class MoneyGramMapping {
                     dynamic: element.dynamic,
                     fieldMax: element.fieldMax,
                     fieldMin: element.fieldMin,
-                    dataType: element.dateType,
+                    dataType: element.dataType,
                     enumerated: element.enumerated,
                     defaultValue: element.defaultValue,
                     validationRegEx: element.validationRegEx,

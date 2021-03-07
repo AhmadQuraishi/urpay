@@ -22,6 +22,7 @@ import type {BeneficiaryDataTobeSharedType} from '../sendMoney.beneficiaries.cre
 type Props = {
     route: {
         params: {
+            type: 'local' | 'moneygram',
             pageTitle: string,
             profileShowingName: string,
             profileShowingLetters: string,
@@ -46,6 +47,7 @@ export const Beneficiaries_SendMoney_Confirm = (props: Props): * => {
     const onConfirm = async () => {
         //navigate to otp
         props.navigation.push(PrivateRoutes.DASHBOARD.SEND_MONEY_ADD_BENEFICIARY_CONFIRM_OTP, {
+            type: props.route.params.type,
             data: props.route.params.dataToSend,
         });
     };

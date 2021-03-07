@@ -376,6 +376,11 @@ export const en = {
         save: 'Save',
         relationship: 'Relationship',
         other: 'Other',
+        internationalCreation: {
+            country: 'Country',
+            currency: 'Currency',
+            deliveryOption: 'Delivery Option',
+        },
         messages: {
             1: 'Enter full name',
             2: 'Enter the relationship',

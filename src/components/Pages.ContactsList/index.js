@@ -280,10 +280,20 @@ class Pages_ContactsList extends React.Component<Props, State> {
     };
 
     renderItem = ({item}) => {
-        if (item.iban) {
+        console.log('---->', item.type);
+        if (item.type === API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL) {
             return (
                 <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                    <SendMoney_Item id={item.id} name={item.fullName} secondRow={item.bankName} type={'beneficiaries'}
+                    <SendMoney_Item id={item.id} name={item.fullName} countryCode={item.countryCode}
+                                    secondRow={item.bankName} type={'beneficiaries'}
+                                    isUrPay={false} refreshBeneficiaries={this.getBeneficiariesList}/>
+                </TouchableOpacity>
+            );
+        } else if (item.type === API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL) {
+            return (
+                <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
+                    <SendMoney_Item id={item.id} name={item.fullName} countryCode={item.countryCode}
+                                    secondRow={item.bankName} type={'internationalBenef'}
                                     isUrPay={false} refreshBeneficiaries={this.getBeneficiariesList}/>
                 </TouchableOpacity>
             );

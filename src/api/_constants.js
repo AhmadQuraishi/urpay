@@ -62,6 +62,7 @@ class Constants {
 
     BENEFICIARIES_TYPE = {
         LOCAL: 'LocalBeneficiary',
+        INTERNATIONAL: 'MoneyGram',
     };
 
     BENEFICIARIES_STATUS = {
@@ -129,6 +130,20 @@ class Constants {
         CHARITY_SUPPORT: 'CHARITY_SUPPORT',
         FAMILY_FRIENDS_SUPPORT: 'FAMILY_FRIENDS_SUPPORT',
         THIRD_PARTY: 'THIRD_PARTY',
+    };
+
+    MONEYGRAM_DATA_TYPES = {
+        BOOLEAN: 'boolean',
+        STRING: 'string',
+        INT: 'int',
+        DEC: 'decimal',
+        DATE: 'date',
+        DATE_TIME: 'datetime',
+        TIME: 'time',
+        TEXT: 'text',
+        COUNTRY_CODE: 'cntrycode',
+        LOV: 'enum',
+        BOOLEAN_STRING: 'stringbool',
     };
 }
 

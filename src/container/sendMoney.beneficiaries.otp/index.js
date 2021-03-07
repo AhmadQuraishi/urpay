@@ -90,15 +90,23 @@ export const CreateBeneficiary_OTP = (props: Props): * => {
         }
 
         try {
+            const txnType = props.route.params.type;
             const reqData = props.route.params.data;
-            const response = await API.API_Calls.Beneficiaries.createBeneficiary({
-                accountHolderName: reqData.fullName,
-                bankId: reqData.bankCode,
-                iban: reqData.iban,
-                nickName: reqData.nickName,
-                relationship: reqData.relationship,
-                type: reqData.type,
-            });
+            console.log('---->', reqData);
+
+            let response;
+            if (txnType === 'moneygram') {
+                response = await API.API_Calls.Beneficiaries.createBeneficiary(reqData);
+            } else {
+                response = await API.API_Calls.Beneficiaries.createBeneficiary({
+                    accountHolderName: reqData.fullName,
+                    bankId: reqData.bankCode,
+                    iban: reqData.iban,
+                    nickName: reqData.nickName,
+                    relationship: reqData.relationship,
+                    type: reqData.type,
+                });
+            }
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 setSubmitting(false);

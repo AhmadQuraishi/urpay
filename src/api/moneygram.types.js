@@ -4,7 +4,7 @@ import {GetBeneficiariesReqType, GetBeneficiariesResType} from './beneficiaries.
 
 
 export interface MoneyGramsInterface {
-    getMoneyGramBeneficiaryDynamicFields(req: GetMoneyGramBeneficiaryDynamicFieldsReqType): Promise<{ body: GetMoneyGramBeneficiaryDynamicFieldsReqType } & APIResponseType>,
+    getMoneyGramBeneficiaryDynamicFields(req: GetMoneyGramBeneficiaryDynamicFieldsReqType): Promise<{ body: GetMoneyGramBeneficiaryDynamicFieldsResType } & APIResponseType>,
 
     getMoneyGramLookup(req: GetMoneyGramLookupReqType): Promise<{ body: GetMoneyGramLookupResType } & APIResponseType>,
 
@@ -28,7 +28,7 @@ export type GetMoneyGramBeneficiaryDynamicFieldsResType = {
     dynamic: boolean,
     fieldMax: number,
     fieldMin: number,
-    dataType: boolean,
+    dataType: string,
     enumerated: boolean,
     defaultValue: string,
     validationRegEx: string,

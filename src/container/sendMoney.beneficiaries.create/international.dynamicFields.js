@@ -1,0 +1,176 @@
+// @flow
+import * as React from 'react';
+import {View} from 'react-native';
+import API from '../../api';
+import {ActivityIndicator} from '../../components/ActivityIndicator';
+import {AppStyles} from '../../App.style';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {Field} from 'formik';
+import style from './style';
+import {SelectInput} from '../../components/inputFields/SelectInput';
+import FormBody from '../../components/FormBody';
+import Switcher from '../../components/inputFields/Switcher';
+import Text from '../../components/Text';
+import InputField from '../../components/inputFields/TextInputField';
+import {DatePicker} from '../../components/inputFields/DatePicker';
+import {Util} from '../../util';
+
+
+type Props = {
+    values: Object,
+
+};
+export const InternationalTransfer_DynamicFields = (props: Props) => {
+
+    const [dynamicFields, setDynamicFields] = React.useState(null);
+
+    React.useEffect(() => {
+        getDynamicFields();
+    }, []);
+
+    const getDynamicFields = async () => {
+        try {
+            const response = await API.API_Calls.MoneyGram.getMoneyGramBeneficiaryDynamicFields({
+                deliveryOption: props.values._deliveryOption,
+                receiveCountry: props.values._countryCode,
+                receiveCurrency: props.values._currency,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                return;
+            }
+            const listToSet = response.body.map(field => {
+                return ({
+                    name: field.xmlTag,
+                    visibility: field.visibility,
+                    mandatory: field.visibility === API.CONSTANTS.MONEYGRAM_FIELDS_VISIBILITY.REQUIRED,
+                    label: field.fieldLabel,
+                    order: field.displayOrder,
+                    maxLength: field.fieldMax,
+                    minLength: field.fieldMin,
+                    fieldType: field.dataType,
+                    isLov: field.enumerated === true,
+                    validation: field.validationRegEx,
+                    lov: field.enumerated === true ? field.enumeratedValues.enumeratedValueInfo.map(val => ({
+                        label: val.label,
+                        value: val.value,
+                    })) : null,
+
+                });
+            });
+            setDynamicFields(listToSet);
+        } catch (e) {
+            console.log(e);
+        }
+    };
+
+
+    const validateDynamicField = (field, value) => {
+        let error;
+        const reg = new RegExp(field.validation);
+        if (reg.test(value) === false) {
+            error = 'Please enter a valid value';
+        }
+        if (!value && field.mandatory === true) {
+            error = 'Please enter';
+        }
+        return error;
+    };
+
+    const validateStaticFields = (validationType: 'mandatory' | 'email', value) => {
+        let error;
+        switch (validationType) {
+            case 'mandatory':
+                if (!value) {
+                    error = 'Please enter';
+                }
+        }
+        return error;
+    };
+
+
+    if (dynamicFields === null) {
+        return <ActivityIndicator color={AppStyles.primary_color_2}/>;
+    }
+    return (
+        <View>
+            <Field name={`_nickname`} label={'Nickname'} keyboardType={'default'}
+                   component={InputField} placeholder={'Please enter'}
+                   validate={validateStaticFields.bind(this, 'mandatory')}
+                   style={style.fieldStyle}/>
+            <Field name={`_firstName`} label={'First Name'} keyboardType={'default'}
+                   component={InputField} placeholder={'Please enter'}
+                   validate={validateStaticFields.bind(this, 'mandatory')}
+                   style={style.fieldStyle}/>
+            <Field name={`_middleName`} label={'Middle Name'} keyboardType={'default'}
+                   component={InputField} placeholder={'optional'}
+                   style={style.fieldStyle}/>
+            <Field name={`_lastName`} label={'Last Name'} keyboardType={'default'}
+                   component={InputField} placeholder={'Please enter'}
+                   validate={validateStaticFields.bind(this, 'mandatory')}
+                   style={style.fieldStyle}/>
+            <Field name={`_address`} label={'Address'} keyboardType={'default'}
+                   component={InputField} placeholder={'Please enter'}
+                   validate={validateStaticFields.bind(this, 'mandatory')}
+                   style={style.fieldStyle}/>
+            <Field name={`_citizenship`} label={'Citizenship'} keyboardType={'default'}
+                   component={InputField} placeholder={'Please enter'}
+                   validate={validateStaticFields.bind(this, 'mandatory')}
+                   style={style.fieldStyle}/>
+            <Field name={`_mobile`} label={'Mobile'} keyboardType={'default'}
+                   component={InputField} placeholder={'Please enter'}
+                   validate={validateStaticFields.bind(this, 'mandatory')}
+                   style={style.fieldStyle}/>
+            <Field name={`_purposeOfTransfer`} label={'Purpose Of Transfer'}
+                   component={SelectInput} options={Util.Constants.PURPOSE_OF_TRANSFER}
+                   validate={validateStaticFields.bind(this, 'mandatory')}
+                   style={style.fieldStyle}/>
+            <Field name={`_relationship`} label={'Purpose Of Transfer'}
+                   component={SelectInput} options={Util.Constants.RELATION_SHIP_LIST}
+                   validate={validateStaticFields.bind(this, 'mandatory')}
+                   style={style.fieldStyle}/>
+            {
+                dynamicFields.map((field, index) => {
+                    switch (field.fieldType) {
+                        case API.CONSTANTS.MONEYGRAM_DATA_TYPES.STRING:
+                        case API.CONSTANTS.MONEYGRAM_DATA_TYPES.TEXT:
+                        case API.CONSTANTS.MONEYGRAM_DATA_TYPES.DEC:
+                        case API.CONSTANTS.MONEYGRAM_DATA_TYPES.INT:
+                            let keyboardType;
+                            if (field.fiedlType === API.CONSTANTS.MONEYGRAM_DATA_TYPES.INT || API.CONSTANTS.MONEYGRAM_DATA_TYPES.DEC) {
+                                keyboardType = 'numeric';
+                            } else {
+                                keyboardType = 'default';
+                            }
+                            return (
+                                <Field name={`${field.name}`} label={field.label} keyboardType={keyboardType}
+                                       component={InputField}
+                                       validate={validateDynamicField.bind(this, field)}
+                                       style={style.fieldStyle}/>
+                            );
+                        case API.CONSTANTS.MONEYGRAM_DATA_TYPES.BOOLEAN:
+                        case API.CONSTANTS.MONEYGRAM_DATA_TYPES.BOOLEAN_STRING:
+                            return (
+                                <View style={[style.fieldStyle, {
+                                    flexDirection: 'row',
+                                    justifyContent: 'space-between',
+                                    alignItems: 'center',
+                                }]}>
+                                    <Text size={5}>{field.label}</Text>
+                                    <Field name={`${field.name}`} component={Switcher}/>
+                                </View>
+                            );
+                        case API.CONSTANTS.MONEYGRAM_DATA_TYPES.DATE:
+                        case API.CONSTANTS.MONEYGRAM_DATA_TYPES.DATE_TIME:
+                            return (
+                                <Field name={`${field.name}`} component={DatePicker}
+                                       label={field.label} placeholder={'dd-mm-yyyy'} style={style.fieldStyle}/>
+                            );
+                    }
+                })
+            }
+
+        </View>
+    );
+
+};

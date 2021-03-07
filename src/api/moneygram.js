@@ -6,8 +6,9 @@ import type {
     GetMoneyGramLookupReqType,
 } from './moneygram.types';
 import type {APIHeaderType} from '../util/types';
+import MoneyGramMapping from './moneygram.mapping';
 
-class Moneygram extends CardsMapping {
+class Moneygram extends MoneyGramMapping {
 
     CallAPI: any;
     CONSTANTS: APIConstantsInterface;
@@ -19,7 +20,7 @@ class Moneygram extends CardsMapping {
     }
 
     async getMoneyGramBeneficiaryDynamicFields(req: GetMoneyGramBeneficiaryDynamicFieldsReqType): any {
-        const FUNCTION_URL = `/v1/beneficiaries/moneygram`;
+        const FUNCTION_URL = `v1/beneficiaries/moneygram/fields`;
         const requestData = this.getMoneyGramBeneficiaryDynamicFieldsReq(req);
         const msgRqHdr: APIHeaderType = {};
         try {
@@ -34,7 +35,7 @@ class Moneygram extends CardsMapping {
     }
 
     async getMoneyGramLookup(req: GetMoneyGramLookupReqType): any {
-        const FUNCTION_URL = `/v1/moneygram/lookup`;
+        const FUNCTION_URL = `v1/moneygram/lookup`;
         const requestData = this.getMoneyGramLookupReq(req);
         const msgRqHdr: APIHeaderType = {};
         try {

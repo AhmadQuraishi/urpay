@@ -44,7 +44,6 @@ export const SelectInput = (props: Props) => {
     const {t} = useTranslation();
 
     const close = () => {
-        console.log('xxx');
         setShowPicker(false);
         if (props.onCancel) {
             props.onCancel();
@@ -114,7 +113,7 @@ export const SelectInput = (props: Props) => {
 
     const isFieldEditable = () => {
         if (props.form) {
-            return props.form.isSubmitting === false;
+            return props.form.isSubmitting === false && props.disabled !== true;
         } else {
             return props.disabled === false;
         }
@@ -139,7 +138,6 @@ export const SelectInput = (props: Props) => {
     };
 
     const validationMessage = () => {
-        console.log('props.form: ', props.form.touched);
         if (props.form && props.form.errors && props.form.errors[props.field.name] && props.form.submitCount > 0) {
             return (
                 <Text size={3} weight={'light'} style={SharedStyles.errorMessage}>

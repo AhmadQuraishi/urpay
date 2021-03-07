@@ -21,7 +21,8 @@ import {ContactDetails} from './contactDetails';
 export type ContactItemPropsType = {
     id: string,
     name: string,
-    type: 'mobile' | 'beneficiaries',
+    type: 'mobile' | 'beneficiaries' | 'internationalBenef',
+    countryCode?: string,
     secondRow: string,
     img?: string,
     isUrPay: boolean,
@@ -132,6 +133,13 @@ export const SendMoney_Item = (props: ContactItemPropsType) => {
                         <View style={{flexDirection: 'row', alignItems: 'center'}}>
                             <Icon name={'SarieLogo'} width={25} height={25} fill={AppStyles.primary_color_2}/>
                             <Flag size={24} code={'SA'} type={'flat'} style={{marginLeft: 5}}/>
+                        </View>
+                    }
+                    {
+                        props.type === 'internationalBenef' &&
+                        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                            <Icon name={'SarieLogo'} width={25} height={25} fill={AppStyles.primary_color_2}/>
+                            <Flag size={24} code={props.countryCode} type={'flat'} style={{marginLeft: 5}}/>
                         </View>
                     }
                 </View>

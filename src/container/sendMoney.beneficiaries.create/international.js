@@ -1,0 +1,245 @@
+// @flow
+import * as React from 'react';
+import {View} from 'react-native';
+import API from '../../api';
+import PageContainer from '../../components/PageContainer';
+import type {Beneficiaries_SendMoney_Context_Type} from './index';
+import {Beneficiaries_SendMoney_Context} from './index';
+import {Loader} from '../../components/Loader';
+import {useDispatch, useSelector} from 'react-redux';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {Util} from '../../util';
+import {Form} from '../../components/Form';
+import FormBody from '../../components/FormBody';
+import style from './style';
+import {SelectInput} from '../../components/inputFields/SelectInput';
+import {Field} from 'formik';
+import {useTranslation} from 'react-i18next';
+import {InternationalTransfer_DynamicFields} from './international.dynamicFields';
+import Button from '../../components/Button';
+import InputField from '../../components/inputFields/TextInputField';
+import {PrivateRoutes} from '../../routes/RoutesList';
+import {useNavigation} from '@react-navigation/core';
+
+
+export type InternationalStaticFields = {
+    _countryCode: string,
+    _currency: string,
+    _deliveryOption: string,
+    _nickname: string,
+    _firstName: string,
+    _middleName: string,
+    _lastName: string,
+    _address: string,
+    _citizenship: string,
+    _mobile: string,
+    _purposeOfTransfer: string,
+    _relationship: string,
+}
+
+type Props = {};
+export const InternationalTransfer = (props: Props): * => {
+    const dispatch = useDispatch();
+    const reduxState: ReducerTypes = useSelector(state => state);
+    const navigation = useNavigation();
+    const {t} = useTranslation();
+    const Beneficiaries_SendMoney_States: Beneficiaries_SendMoney_Context_Type = React.useContext(Beneficiaries_SendMoney_Context);
+    const [loading, setLoading] = React.useState(false);
+    const [countriesList, setCountriesList] = React.useState(null);
+    const [deliveryOption, setDeliveryOptions] = React.useState(null);
+    const [countryCurrencies, setCountryCurrencies] = React.useState(null);
+    const currentSelectedCountry = React.useRef(null);
+    const [formInitialState, setFormInitialState] = React.useState({});
+
+
+    React.useEffect(() => {
+        getCountriesList();
+    }, []);
+
+
+    const getCountriesList = async () => {
+        try {
+            setLoading(true);
+            const response = await API.API_Calls.MoneyGram.getMoneyGramLookup({returnCountriesList: true});
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                setLoading(false);
+                return;
+            }
+
+            //setup dropdown options
+            console.log(response.body.countriesList);
+            const countriesList = response.body.countriesList.map(country => ({
+                label: country.countryName,
+                value: country.countryCode,
+            }));
+            setCountriesList(countriesList);
+            setDeliveryOptions(null);
+            setCountryCurrencies(null);
+            setLoading(false);
+        } catch (e) {
+            console.log(e);
+            setLoading(false);
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+        }
+    };
+
+    const getDataRelatedToCountry = async (countryCode: string) => {
+        try {
+            // setLoading(true);
+            const response = await API.API_Calls.MoneyGram.getMoneyGramLookup({
+                countryCode: countryCode,
+                returnCountriesList: false,
+                returnCountryCurrenciesList: true,
+                returnDeliveryOptionsList: true,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                setLoading(false);
+                return;
+            }
+
+            //setup currencies dropdown options
+            const currenciesList = response.body.countryCurrenciesList.map(currency => ({
+                label: currency.receiveCurrency.toUpperCase(),
+                value: currency.receiveCurrency,
+            }));
+            //setup currencies dropdown options
+            const deliveriesList = response.body.deliveryOptionsList.map(delivery => ({
+                label: delivery.deliveryOptionName,
+                value: delivery.deliveryOptionId,
+            }));
+            setCountryCurrencies(currenciesList);
+            setDeliveryOptions(deliveriesList);
+            setLoading(false);
+        } catch (e) {
+            setLoading(false);
+            dispatch(SetToast(API.getErrorMessage(response.errorCode, e), 'danger'));
+        }
+    };
+
+    const validateFields = (value) => {
+        let error;
+        if (!value) {
+            error = 'Please enter';
+        }
+        return error;
+    };
+
+    /**
+     * used to extract dynamic fields from form values.
+     * we can know the dynamic fields by check if the key dont start with underscore "_"
+     * @param values
+     * @returns {[]}
+     */
+    const getDynamicFields = (values) => {
+        const list = [];
+        for (const x in values) {
+            if (x[0] !== '_') {
+                list.push({[x]: values[x]});
+            }
+        }
+        return list;
+    };
+
+    const onSubmit = (values: InternationalStaticFields) => {
+        return new Promise(async (resolve, reject) => {
+
+            //extract dynamic fields from values
+            const dynamicFields = getDynamicFields(values);
+            try {
+                navigation.push(PrivateRoutes.DASHBOARD.SEND_MONEY_ADD_BENEFICIARY_CONFIRM, {
+                    type: 'moneygram',
+                    pageTitle: 'Confirm',
+                    profileShowingName: values._nickname,
+                    profileShowingLetters: `${values._firstName} ${values._lastName}`,
+                    details: [
+                        {label: 'Nickname', value: values._nickname},
+                        {label: 'Citizenship', value: values._citizenship},
+                        {label: 'Country Code', value: values._countryCode},
+                    ],
+                    dataToSend: {
+                        address: values._address,
+                        citizenship: values._citizenship,
+                        countryCode: values._countryCode,
+                        currency: values._currency,
+                        fatherName: values._middleName,
+                        firstName: values._firstName,
+                        lastName: values._lastName,
+                        mobile: values._mobile,
+                        nickName: values._nickname,
+                        purposeOfTransaction: values._purposeOfTransfer,
+                        relationship: values._relationship,
+                        type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
+                        dynamicFields: {
+                            keyValuePair: dynamicFields,
+                        },
+                    },
+                });
+            } catch (e) {
+                console.log(e);
+                reject();
+            }
+        });
+    };
+
+
+    if (Beneficiaries_SendMoney_States.selectedTransferType === 0) {
+        return null;
+    }
+
+    return (
+        <>
+            <Form enableReinitialize={false}
+                  initialValues={{
+                      _countryCode: '',
+                      _currency: '',
+                      _deliveryOption: '',
+                  }} onSubmit={onSubmit}>
+                {
+                    ({handleSubmit, isSubmitting, values, setFieldValue}) => {
+                        //check if country is changed to get related data
+                        if (values._countryCode && (values._countryCode !== currentSelectedCountry.current)) {
+                            currentSelectedCountry.current = values._countryCode;
+                            getDataRelatedToCountry(values._countryCode);
+                            setFieldValue('_currency', '');
+                            setFieldValue('_deliveryOption', '');
+                        }
+
+                        return (
+                            <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
+                                <Field name={'_countryCode'} validate={validateFields}
+                                       label={t('beneficiaries.internationalCreation.country')}
+                                       placeholder={'Please Select'} type={'searchable'}
+                                       style={style.fieldStyle} disabled={countriesList === null}
+                                       component={SelectInput}
+                                       options={countriesList}/>
+                                <Field name={'_currency'}
+                                       label={t('beneficiaries.internationalCreation.currency')}
+                                       placeholder={'Please Select'} type={'searchable'}
+                                       style={style.fieldStyle} disabled={countryCurrencies === null}
+                                       component={SelectInput}
+                                       options={countryCurrencies}/>
+                                <Field name={'_deliveryOption'}
+                                       label={t('beneficiaries.internationalCreation.deliveryOption')}
+                                       placeholder={'Please Select'} type={'searchable'}
+                                       style={style.fieldStyle} disabled={deliveryOption === null}
+                                       component={SelectInput}
+                                       options={deliveryOption}/>
+                                {
+                                    values._currency !== '' && values._deliveryOption !== '' &&
+                                    <InternationalTransfer_DynamicFields values={values}/>
+                                }
+                                <Button label={'Next'} action={handleSubmit} style={{marginTop: 50}}/>
+                            </FormBody>
+                        );
+
+                    }
+                }
+
+            </Form>
+            <Loader visible={loading}/>
+        </>
+    );
+};

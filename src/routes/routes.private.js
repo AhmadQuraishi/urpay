@@ -44,6 +44,8 @@ import { Change_PinCode_OLD_Passcode } from "../container/cards.changePin.oldpas
 import { Change_PinCode_NEW_Passcode } from "../container/cards.changePin.newpasscode";
 import { Change_PinCode_Passcode_Confirm } from "../container/cards.changePin.passcode.confirmation";
 import { Card_Cancel } from "../container/cards.cancelCard";
+import { Cancel_Card_Passcode } from "../container/cards.cancelCard.pinCode";
+import { Lock_Card } from "../container/cards.lockCard";
 import { Requests_BulkRequest } from "../container/requests.bulkRequest";
 import { Change_PinCode_Passcode_Success } from "../container/cards.changePin.success";
 
@@ -130,6 +132,9 @@ const CardsListRoutes = () => {
           <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS}
                                   component={Change_PinCode_Passcode_Success} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD} component={Card_Cancel} />
+
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD_PASSCODE} component={Cancel_Card_Passcode} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD} component={Lock_Card} />
         </StackNavigation.Navigator>
     );
 };

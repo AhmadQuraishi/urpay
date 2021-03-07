@@ -15,19 +15,21 @@ import type {
     InitiateARBConsumerVerificationResType,
     LoginReqType,
     LoginResType, RefreshSessionResType,
-    ResendOTPReqType,
-    ResendOTPResType,
-    UpdateKYCReqType,
-    ValidateOTPReqType,
-    ValidateOTPResType,
-    PasswordResetAuthorizationReqType,
-    PasswordResetAuthorizationResType,
-    PasswordResetRulesInquiryReqType,
-    PasswordResetRulesInquiryResType,
-    ChangeConsumerPasscodeReqType,
-    ChangeConsumerPasscodeResType, GetDevicesListReqType, RemoveDeviceReqType,
+  ResendOTPReqType,
+  ResendOTPResType,
+  UpdateKYCReqType,
+  ValidateOTPReqType,
+  ValidateOTPResType,
+  PasswordResetAuthorizationReqType,
+  PasswordResetAuthorizationResType,
+  PasswordResetRulesInquiryReqType,
+  PasswordResetRulesInquiryResType,
+  ChangeConsumerPasscodeReqType,
+  ChangeConsumerPasscodeResType, GetDevicesListReqType, RemoveDeviceReqType, ConsumerPrivilegeReqType,
+  ConsumerPrivilegeResType,
 } from './authentication.types';
-import type {APIResponseHeaderType, APIResponseStructureType, APIResponseType} from '../util/types';
+import type { APIResponseHeaderType, APIResponseStructureType, APIResponseType } from "../util/types";
+import type { CreditCardTransactionsInquiryResType } from "./cards.types";
 
 class AuthenticationMapping {
     validate: (res: APIResponseStructureType)=>*;
@@ -700,17 +702,53 @@ class AuthenticationMapping {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: null,
+              body: null,
             });
         }
-        return ({
-            withError: false,
-            body: {
-                isSuccess: body.status === '000',
-            },
-        });
+      return ({
+        withError: false,
+        body: {
+          isSuccess: body.status === "000",
+        },
+      });
     }
 
+  consumerPrivilegeReq(req: ConsumerPrivilegeReqType) {
+    return ({
+
+      userName: req.userName,
+      password: req.password,
+
+
+    });
+  }
+
+  consumerPrivilegeRes(res: any): { body: ConsumerPrivilegeResType } & APIResponseType {
+    const body = res.body;
+    const header = res.header;
+    const httpHeader = res.http_header;
+
+    const validate = this.validate(header);
+
+    if (validate !== null) {
+      return ({
+        withError: true,
+        errorCode: validate,
+        body: null,
+      });
+    }
+    return ({
+      withError: false,
+      body: {
+        userId: body.userId,
+        phoneNumber: body.phoneNumber,
+        firstName: body.firstName,
+        familyName: body.familyName,
+        email: body.email,
+        partyId: body.partyId,
+      },
+    });
+  }
 
 }
 

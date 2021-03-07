@@ -1,20 +1,32 @@
 // @flow
 import AuthenticationMapping from './authentication.mapping';
 import type {
-    ConfirmAbsherConsumerVerificationReqType,
-    ConfirmARBConsumerVerificationReqType,
-    ConsumerOnBoardingReqType, ConsumerPreLoginReqType, ConsumerPreLoginResType, ConsumerRegisterDeviceReqType,
-    ExecuteYakeenConsumerVerificationReqType, GenerateOTPReqType,
-    InitiateAbsherConsumerVerificationReqType,
-    InitiateARBConsumerVerificationReqType,
-    LoginReqType, LoginResType, ResendOTPReqType,
-    UpdateKYCReqType, ValidateOTPReqType,
-    PasswordResetAuthorizationResType, PasswordResetAuthorizationReqType,
-    PasswordResetRulesInquiryReqType,
-    PasswordResetRulesInquiryResType,
-    ChangeConsumerPasscodeResType, ChangeConsumerPasscodeReqType, GetDevicesListReqType, RemoveDeviceReqType,
-} from './authentication.types';
-import type {APIHeaderType} from '../util/types';
+  ConfirmAbsherConsumerVerificationReqType,
+  ConfirmARBConsumerVerificationReqType,
+  ConsumerOnBoardingReqType,
+  ConsumerPreLoginReqType,
+  ConsumerPreLoginResType,
+  ConsumerRegisterDeviceReqType,
+  ExecuteYakeenConsumerVerificationReqType,
+  GenerateOTPReqType,
+  InitiateAbsherConsumerVerificationReqType,
+  InitiateARBConsumerVerificationReqType,
+  LoginReqType,
+  LoginResType,
+  ResendOTPReqType,
+  UpdateKYCReqType,
+  ValidateOTPReqType,
+  PasswordResetAuthorizationResType,
+  PasswordResetAuthorizationReqType,
+  PasswordResetRulesInquiryReqType,
+  PasswordResetRulesInquiryResType,
+  ChangeConsumerPasscodeResType,
+  ChangeConsumerPasscodeReqType,
+  GetDevicesListReqType,
+  RemoveDeviceReqType,
+  ConsumerPrivilegeReqType,
+} from "./authentication.types";
+import type { APIHeaderType } from "../util/types";
 import type {APIConstantsInterface} from './_constants.types';
 
 
@@ -345,16 +357,36 @@ class Authentication extends AuthenticationMapping {
         const FUNCTION_URL = `v1/devices/${req.deviceId}/remove`;
         let requestData = this.removeDeviceReq(req);
         const msgRqHdr: APIHeaderType = {};
-        try {
-            const response = await this.CallAPI('delete', {
-                url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-            }, requestData, msgRqHdr);
-            return Promise.resolve(this.removeDeviceRes(response));
-        } catch (e) {
-            return Promise.reject(e);
-        }
+      try {
+        const response = await this.CallAPI("delete", {
+          url: FUNCTION_URL,
+          type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+        }, requestData, msgRqHdr);
+        return Promise.resolve(this.removeDeviceRes(response));
+      } catch (e) {
+        return Promise.reject(e);
+      }
     }
+
+  async consumerPrivilege(req: ConsumerPrivilegeReqType): any {
+    console.log("Inside the mapping");
+    const FUNCTION_URL = `v1/consumers/privilage-request`;
+    let requestData = this.consumerPrivilegeReq(req);
+    const msgRqHdr: APIHeaderType = {};
+    try {
+      console.log("Inside the mapping _________22_________");
+
+      const response = await this.CallAPI("post", {
+        url: FUNCTION_URL,
+        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+      }, requestData, msgRqHdr);
+
+      return Promise.resolve(this.consumerPrivilegeRes(response));
+
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
 
 }
 

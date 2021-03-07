@@ -55,20 +55,20 @@ export const Cards = (props: Props) => {
 
     React.useEffect(() => {
         const unsubscribe = props.navigation.addListener('focus', () => {
-            setCardDetails(null);
-            setHeightHead(100);
-            setTop(0);
-            setvPan(null);
-            setData(null);
-            setDisabled(false);
-            setAnimationListTransform([]);
-            setAnimationListOpacity([]);
-            setCardDetailsProp(null);
-            setLeft(null);
-            dispatch(SetIsTabsShowing(true));
-            callAPI(0);
+            // setCardDetails(null);
+            // setHeightHead(100);
+            // setTop(0);
+            // setvPan(null);
+            // setData(null);
+            // setDisabled(false);
+            // setAnimationListTransform([]);
+            // setAnimationListOpacity([]);
+            // setCardDetailsProp(null);
+            // setLeft(null);
+            // dispatch(SetIsTabsShowing(true));
         });
 
+        callAPI(0);
         return unsubscribe;
     }, []);
 

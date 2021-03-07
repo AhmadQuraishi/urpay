@@ -1543,9 +1543,28 @@ class Functions {
 
     PasscodeValidation(passcode: string): boolean {
         //check same number
-        const sequenceCheck = '0123456789012345789';
-        const sameNumRegExp = new RegExp('^([0-9])\\1*$');
+        const sequenceCheck = "0123456789012345789";
+        const sameNumRegExp = new RegExp("^([0-9])\\1*$");
         return (sameNumRegExp.test(passcode) === false && sequenceCheck.indexOf(passcode) === -1);
+    }
+
+    search(cardsListDetail, accountDetailsList) {
+        // const cardsListDetail = [];
+        // const accountDetailsList = [];
+        const cardsListLinked = [];
+        cardsListDetail.map(singleCard => {
+            const linkedAccountsList = singleCard.LinkedAccountsList.map(account => {
+                const cardAccountDetails = _.find(accountDetailsList, (x) => {
+                    return (x.AccountDetails.AccountNumber === account.AccountIdentifier.AccountNumber);
+                });
+                // account.cardDetails = cardAccountDetails;
+                cardsListLinked.push({ singleCard, cardAccountDetails });
+                return account;
+            });
+            singleCard.accounts = linkedAccountsList;
+            return singleCard;
+
+        });
     }
 
 }

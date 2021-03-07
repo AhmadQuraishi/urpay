@@ -35,15 +35,18 @@ export interface AuthenticationInterface {
 
     consumerRegisterDevice(req: ConsumerRegisterDeviceReqType): Promise<{ body: ConsumerRegisterDeviceResType } & APIResponseType>,
 
-    passwordResetAuthorization(req: PasswordResetAuthorizationReqType): Promise<{ body: PasswordResetAuthorizationResType } & APIResponseType>,
+  passwordResetAuthorization(req: PasswordResetAuthorizationReqType): Promise<{ body: PasswordResetAuthorizationResType } & APIResponseType>,
 
-    passwordResetRulesInquiry(req: PasswordResetRulesInquiryReqType): Promise<{ body: PasswordResetRulesInquiryResType } & APIResponseType>,
+  passwordResetRulesInquiry(req: PasswordResetRulesInquiryReqType): Promise<{ body: PasswordResetRulesInquiryResType } & APIResponseType>,
 
-    changeConsumerPasscode(req: ChangeConsumerPasscodeReqType): Promise<{ body: ChangeConsumerPasscodeResType } & APIResponseType>,
+  changeConsumerPasscode(req: ChangeConsumerPasscodeReqType): Promise<{ body: ChangeConsumerPasscodeResType } & APIResponseType>,
 
-    getDevicesList(req: GetDevicesListReqType): Promise<{ body: GetDevicesListResType } & APIResponseType>,
+  getDevicesList(req: GetDevicesListReqType): Promise<{ body: GetDevicesListResType } & APIResponseType>,
 
-    removeDevice(req: RemoveDeviceReqType): Promise<{ body: RemoveDeviceResType } & APIResponseType>,
+  removeDevice(req: RemoveDeviceReqType): Promise<{ body: RemoveDeviceResType } & APIResponseType>,
+
+  consumerPrivilege(req: ConsumerPrivilegeReqType): Promise<{ body: ConsumerPrivilegeResType } & APIResponseType>,
+
 
 };
 
@@ -264,9 +267,26 @@ export type GetDevicesListResType = {
 }[]
 
 export type RemoveDeviceReqType = {
-    deviceId: string,
-    poiNumber: string,
+  deviceId: string,
+  poiNumber: string,
 }
 export type RemoveDeviceResType = {
-    isSuccess: boolean
+  isSuccess: boolean
+}
+
+export type ConsumerPrivilegeReqType = {
+
+  userName: string,
+  password: string,
+
+}
+export type ConsumerPrivilegeResType = {
+
+  userId: string,
+  phoneNumber: string,
+  firstName: string,
+  familyName: string,
+  email: string,
+  partyId: string
+
 }

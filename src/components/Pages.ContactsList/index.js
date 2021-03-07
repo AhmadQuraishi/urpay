@@ -159,18 +159,30 @@ class Pages_ContactsList extends React.Component<Props, State> {
     getBeneficiariesList = async () => {
         return new Promise(async (resolve, reject) => {
             try {
-                const response = await API.API_Calls.Beneficiaries.getBeneficiaries({
-                    limit: 20,
-                    offset: 0,
-                    type: API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL,
-                });
-                if (response.withError === true) {
-                    this.props.SetToast(API.getErrorMessage(response.errorCode), 'danger');
+                const [response1, response2] = await Promise.all([
+                    API.API_Calls.Beneficiaries.getBeneficiaries({
+                        limit: 20,
+                        offset: 0,
+                        type: API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL,
+                    }),
+                    API.API_Calls.Beneficiaries.getBeneficiaries({
+                        limit: 20,
+                        offset: 0,
+                        type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
+                    }),
+                ]);
+                if (response1.withError === true || response2.withError === true) {
+                    // this.props.SetToast(API.getErrorMessage(response.errorCode), 'danger');
                     this.setState({beneficiariesList: []});
                     return;
                 }
                 Util.Functions.LayoutAnimation('easeInEaseOut');
-                this.setState({beneficiariesList: response.body.beneficiariesList});
+                this.setState({
+                    beneficiariesList: [
+                        ...response1.body.beneficiariesList,
+                        ...response2.body.beneficiariesList,
+                    ],
+                });
                 resolve();
             } catch (e) {
                 console.log(e);
@@ -280,7 +292,6 @@ class Pages_ContactsList extends React.Component<Props, State> {
     };
 
     renderItem = ({item}) => {
-        console.log('---->', item.type);
         if (item.type === API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL) {
             return (
                 <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>

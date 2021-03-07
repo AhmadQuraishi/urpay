@@ -1,6 +1,7 @@
 // @flow
 import * as React from 'react';
 import {View, Keyboard, Modal} from 'react-native';
+import API from '../../api';
 import Pages_ContactsList from '../../components/Pages.ContactsList';
 import {TransferProcess_EnterAmt} from '../../components/TransferProcess/enterAmt';
 import {TransferProcess} from '../../components/TransferProcess';
@@ -40,7 +41,7 @@ export const SendMoney = (props: Props) => {
     };
 
     const getTxnType = (txnDetails): TransferTypes => {
-        if (txnDetails.iban) {
+        if ([API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL, API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL].indexOf(txnDetails.type) > -1) {
             return 'toBeneficiary';
         } else {
             return 'toMobile';
@@ -53,14 +54,23 @@ export const SendMoney = (props: Props) => {
      * @returns {string|*|{bankCode: string, iban: string, fullName: string, bankName: string, relationShip: string}}
      */
     const getSendToDetails = (txnDetails: { id: string, mobile: string } | BeneficiaryDetails) => {
-        if (typeof txnDetails.iban !== 'undefined') {
+        if (txnDetails.type === API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL) {
             return ({
+                id: txnDetails.id,
                 iban: txnDetails.iban,
                 bankName: txnDetails.bankName,
                 bankCode: txnDetails.bankCode,
                 fullName: txnDetails.accountHolderName,
                 relationShip: txnDetails.relationship,
+                type: txnDetails.type,
             });
+        } else if (txnDetails.type === API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL) {
+            console.log('III: ', txnDetails);
+            return ({
+                id: txnDetails.id,
+                type: txnDetails.type,
+            });
+
         } else {
             return txnDetails.mobile;
         }

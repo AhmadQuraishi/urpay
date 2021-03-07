@@ -83,7 +83,7 @@ export const SendMoney_Item = (props: ContactItemPropsType) => {
     };
 
     const getActionsList = () => {
-        if (props.type === 'beneficiaries') {
+        if (props.type === 'beneficiaries' || props.type === 'internationalBenef') {
             return ([
                 {label: 'Details', action: showContactDetail},
                 {label: 'Delete', action: deleteBeneficiary},
@@ -138,7 +138,7 @@ export const SendMoney_Item = (props: ContactItemPropsType) => {
                     {
                         props.type === 'internationalBenef' &&
                         <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                            <Icon name={'SarieLogo'} width={25} height={25} fill={AppStyles.primary_color_2}/>
+                            <Icon name={'Moneygram'} width={25} height={25} fill={AppStyles.primary_color_2}/>
                             <Flag size={24} code={props.countryCode} type={'flat'} style={{marginLeft: 5}}/>
                         </View>
                     }

@@ -38,10 +38,14 @@ export type CardDetailsStateType = {
     walletNumber: string,
 }
 
-type TransferProcessSendToType = string |
-    CardDetailsStateType |
+type TransferProcessSendToType =
+    string
+    |
+    CardDetailsStateType
+    |
     //IBAN - Beneficiary
-    { iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string } |
+    { id: string, iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string, type: string }
+    |
     //wallet to wallet, split bill, request money
     { merchantName?: string, txnAmt: { value: number, currency: string }, billRef?: string, note: string, purpose: string, contactsList: { mobile: string, amt: number, currency: string }[] };
 
@@ -148,12 +152,16 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             if (props.transferType === 'toMerchant') {
                 await getMerchantDisplayView();
             } else if (props.transferType === 'toBeneficiary') {
-                setSendToDetails({
-                    value1: props.sendTo.fullName,
-                    value2: 'Bank Account',
-                    value3: props.sendTo.bankName,
-                    value4: props.sendTo.iban,
-                });
+                if (props.sendTo.type === API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL) {
+                    setSendToDetails({
+                        value1: props.sendTo.fullName,
+                        value2: 'Bank Account',
+                        value3: props.sendTo.bankName,
+                        value4: props.sendTo.iban,
+                    });
+                } else {
+                    await getBeneficiaryDetails(props.sendTo.id);
+                }
             } else {
                 await getConsumerDisplayView();
             }
@@ -200,6 +208,25 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             setEnteredAmount(null);
         }
     }, [enteredAmount]);
+
+
+    const getBeneficiaryDetails = async (beneficiaryId:string) => {
+        try {
+            const response = await API.API_Calls.Beneficiaries.getBeneficiaryDetails({beneficiaryId: beneficiaryId});
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                props.close();
+                return;
+            }
+            setSendToDetails({
+                value1: response.body.accountHolderName,
+                // value2: response.body.deliverOption,
+            });
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            props.close();
+        }
+    };
 
     /**
      * Get consumer details (img & name)

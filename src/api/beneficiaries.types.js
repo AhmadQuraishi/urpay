@@ -105,21 +105,38 @@ export type GetBeneficiaryDetailsReqType = {
 }
 
 export type GetBeneficiaryDetailsResType = {
+    fullName: string,//this field added from our side and it contain the showing name
     accountHolderName: string,
     bankCode: string,
     bankName: string,
     branchCode: string,
     branchName: string,
-    countryCode: string,
     iban: string,
     id: string,
     mobile: string,
     nickName: string,
     partyId: string,
-    relationship: string,
     status: string,
     type: string,
-    userId: string
+    userId: string,
+    address: string,
+    citizenship: string,
+    city: string,
+    countryCode: string,
+    countryOfBirth: string,
+    currency: string,
+    dob: string,
+    fatherName: string,
+    firstName: string,
+    grandFatherName: string,
+    idIssuanceCountry: string,
+    idNumber: string,
+    idType: string,
+    lastName: string,
+    occupation: string,
+    otherRelationship: string,
+    purposeOfTransaction: string,
+    dynamicFields: { fieldName: string, fieldValue: string }[]
 }
 
 

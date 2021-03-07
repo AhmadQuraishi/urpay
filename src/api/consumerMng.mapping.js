@@ -44,7 +44,7 @@ class ConsumerMngMapping {
                     jobCategory: body.consumer.jobCategory,
                     kycDate: body.consumer.kycDate,
                     mobile: body.consumer.mobileNumber,
-                    poiNumber: body.consumer.poi.poiNumber,
+                    poiNumber: body.consumer.poiDetails.poi.poiNumber,
                     name: {ar: body.consumer.nameAr, en: body.consumer.nameEn},
                     firstName: {ar: body.consumer.nameAr?.split(' ')[0], en: body.consumer.nameEn?.split(' ')[0]},
                     profilePic: body.consumer.profilePicture,

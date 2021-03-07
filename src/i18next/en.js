@@ -472,6 +472,31 @@ export const en = {
             2: 'The maximum allowed contacts to select are 10',
         },
     },
+    cards: {
+        verificationCode: 'Verification Code',
+        oldPinCode: 'Old PIN code',
+        newPinCode: 'Enter Card Pin',
+        renterNewPincode: 'Re-enter Card Pin',
+        lastTransactions: 'Last transactions',
+        cancelCard: 'Cancel Card',
+        lockCardTitle: 'Lock Card',
+        lockCard: 'Lock',
+        confirm: 'Confirm',
+        availableLimit: 'Available Limit',
+        messages: {
+            1: 'Please enter the code sent to mobile number',
+            2: 'Please set your 4 digit pin code',
+            3: 'Please re-enter your 4 digit pin code',
+            4: 'Customer should not disclose PIN to any-body,including to bank officials. Customers should change the PIN' +
+                ' at regular intervals',
+            5: 'Please enter your old 4 digit pin code',
+            6: 'Your Pin Code has been changed successfully',
+            7: 'Are You Sure?',
+            8: 'Locking your card will block all transactions from being executed. You may unlock the card later',
+            9: 'Cancelling your card is irreversible and will prevent you from preforming\n' +
+                '            any transaction in the future.A new card will need to be issued if required',
+        },
+    },
     errorCodes: {
         'somethingWrong': 'Something Wrong',
         'E999996': 'Technical error while performing the operation, please try again later!',
@@ -556,7 +581,6 @@ export const en = {
         'E430102': 'You exceed number of wrong attempts',
         'E430093': 'you have reached to the maximum allowed number of devices, please delink one of your devices in order to be able to link a new device',
         'E440001': 'The entered nickname already exists, please try to enter a new one.',
-        'E470001': 'Beneficiary IBAN already exists.',
         //==============================
         'E200888': 'Technical error while performing the operation, please try again later!',
         'E200989': 'Technical error while performing the operation, please try again later!',
@@ -615,25 +639,7 @@ export const en = {
         'E700007': 'Technical error while performing the operation, please try again later!',
         'E700008': 'Technical error while performing the operation, please try again later!',
     },
-    cards: {
-        verificationCode: 'Verification Code',
-        oldPinCode: 'Old PIN code',
-        newPinCode: 'Enter Card Pin',
-        renterNewPincode: 'Re-enter Card Pin',
-        lastTransactions: 'Last transactions',
-        cancelCard: 'Cancel Card',
-        messages: {
-            1: 'Please enter the code sent to mobile number',
-            2: 'Please set your 4 digit pin code',
-            3: 'Please re-enter your 4 digit pin code',
-            4: 'Customer should not disclose PIN to any-body,including to bank officials. Customers should change the PIN' +
-                ' at regular intervals',
-            5: 'Please enter your old 4 digit pin code',
-            6: 'Your Pin Code has been changed successfully',
 
-
-        },
-    },
 };
 
 

@@ -211,26 +211,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         BN: "bn",
         TL: "tl",
     };
-    CARDS_STATUS = [
-        { value: "00", label: "NORMAL" },
-        { value: "01", label: "PIN TRIES EXCEEDED" },
-        { value: "02", label: "NOT YET ISSUED" },
-        { value: "03", label: "CARD EXPIRED" },
-        { value: "04", label: "LOST" },
-        { value: "05", label: "STOLEN" },
-        { value: "06", label: "CUSTOMER CLOSE" },
-        { value: "07", label: "BANK CANCELLED" },
-        { value: "08", label: "FRAUD" },
-        { value: "09", label: "DAMAGED" },
-        { value: "20", label: "PENDING_ISSUANCE" },
-        { value: "21", label: "CARD_EXTRACTED" },
-        { value: "22", label: "EXTRACTION_FAILED" },
-        { value: "23", label: "FAILED PRINTING BULK" },
-        { value: "24", label: "FAILED PRINTING INST" },
-        { value: "30", label: "PENDING_ACTIVATION" },
-        { value: "50", label: "Safe Block" },
-        { value: "51", label: "Temporary Block" },
-    ];
+
 
     OTP_GENERATION_PURPOSE = {
         CONSUMER_REGISTRATION: "001",
@@ -288,26 +269,50 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     ];
 
     PRODUCTS = {
-        MULTI_CURRENCY: { label: "Multi_currency", value: "0001" },
+        "0001": "Platinum Multi-currency",
+        "0002": "Prepaid Standard",
     };
 
     CARD_TYPES = {
-        PHYSICAL_CARD: { label: "Physical Card", value: 1 | 2 },
-        DIGITAL_CARD: { label: "Digital Card", value: 4 },
+        "4": "Digital",
+        "1": "Physical",
+        "2": "Physical",
+        // PHYSICAL_CARD: { label: "Physical Card", value: "1" | "2" },
+        // DIGITAL_CARD: { label: "Digital Card", value: "4" },
     };
 
     //________________________________________ Cards ______________________________
-
+    CARDS_STATUS =
+      [
+          { value: "00", label: "NORMAL" },
+          { value: "01", label: "PIN TRIES EXCEEDED" },
+          { value: "02", label: "NOT YET ISSUED" },
+          { value: "03", label: "CARD EXPIRED" },
+          { value: "04", label: "LOST" },
+          { value: "05", label: "STOLEN" },
+          { value: "06", label: "CUSTOMER CLOSE" },
+          { value: "07", label: "BANK CANCELLED" },
+          { value: "08", label: "FRAUD" },
+          { value: "09", label: "DAMAGED" },
+          { value: "20", label: "PENDING_ISSUANCE" },
+          { value: "21", label: "CARD_EXTRACTED" },
+          { value: "22", label: "EXTRACTION_FAILED" },
+          { value: "23", label: "FAILED PRINTING BULK" },
+          { value: "24", label: "FAILED PRINTING INST" },
+          { value: "30", label: "PENDING_ACTIVATION" },
+          { value: "50", label: "Safe Block" },
+          { value: "51", label: "Temporary Block" },
+      ];
 
     CARDS_PRODUCTS_LIST = [
         {
             id: API.CONSTANTS.CARDS_PRODUCTS.VISA_PLATINUM_MULTI_CURRENCY,
-            title: 'Platinum',
-            subTitle: 'Multi Currency Card',
+            title: "Platinum",
+            subTitle: "Multi Currency Card",
             type: this.CREDIT_CARD_TYPES.VISA,
             features: [
                 {
-                    title: 'Yearly Subscription',
+                    title: "Yearly Subscription",
                     subTitle: 'First card annual membership fee - digital Card',
                     valueType: 'currency',
                     value: '200',

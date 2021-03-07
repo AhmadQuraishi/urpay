@@ -34,36 +34,11 @@ export const Card_Cancel = (props: Props) => {
   };
   const callAPI = async () => {
 
+    props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD_PASSCODE, {
+      vPan: props.route.params.vPan,
+      cardDetails: props.route.params.cardDetails,
+    });
 
-    try {
-      console.log({
-
-        UserId: reduxState.UserDetails.consumerId,
-        CustomerId: reduxState.UserDetails.consumerId,
-        VPAN: props.route.params.vPan,
-
-      });
-      const response = API.API_Calls.Cards.cardCancel({
-        UserId: reduxState.UserDetails.consumerId,
-        CustomerId: reduxState.UserDetails.consumerId,
-        VPAN: props.route.params.vPan,
-      });
-
-
-      if (response.withError === true) {
-        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
-
-
-        return;
-      } else {
-        props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
-
-      }
-    } catch (e) {
-      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
-
-      return;
-    }
 
   };
 
@@ -102,12 +77,11 @@ export const Card_Cancel = (props: Props) => {
           <Text size={4} weight={"regular"}
                 style={{
                   textAlign: "center",
-                }}>Are You Sure?</Text>
+                }}>{t("cards.messages.7")}</Text>
           <Text size={4} weight={"regular"}
                 style={{
                   textAlign: "center",
-                }}>Cancelling your card is irreversible and will prevent you from preforming
-            any transaction in the future.A new card will need to be issued if required</Text>
+                }}>{t("cards.messages.9")}</Text>
         </View>
         {/*<View style={{*/}
         {/*  flexDirection: 'row',*/}

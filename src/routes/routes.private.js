@@ -45,6 +45,10 @@ import { Change_PinCode_NEW_Passcode } from "../container/cards.changePin.newpas
 import { Change_PinCode_Passcode_Confirm } from "../container/cards.changePin.passcode.confirmation";
 import { Card_Cancel } from "../container/cards.cancelCard";
 import {Requests_BulkRequest} from '../container/requests.bulkRequest';
+import {Card_PaymentControl} from '../container/cards.paymentControl';
+import {Card_SpendingLimitForm} from '../container/cards.paymentControl/spendingLimit';
+import {Card_WalletToWallet} from '../container/cards.walletToWallet';
+import {Card_RestrictionPeriod} from '../container/cards.paymentControl/restrictionPeriod';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -127,7 +131,11 @@ const CardsListRoutes = () => {
           <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_PASSCODE_CONFIRM}
                                   component={Change_PinCode_Passcode_Confirm} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD} component={Card_Cancel} />
-      </StackNavigation.Navigator>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.PAYMENT_CONTROL} component={Card_PaymentControl} />
+            <StackNavigation.Screen name={PRV_Routes.CARDS.RESTRICTION_PERIOD} component={Card_RestrictionPeriod} />
+            <StackNavigation.Screen name={PRV_Routes.CARDS.SPENDING_LIMIT_FORM} component={Card_SpendingLimitForm} />
+            <StackNavigation.Screen name={PRV_Routes.CARDS.WALLET_TO_WALLET_TRANFER} component={Card_WalletToWallet} />
+        </StackNavigation.Navigator>
     );
 };
 

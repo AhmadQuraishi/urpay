@@ -31,7 +31,8 @@ export const Cards_Details = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
 
     React.useEffect(() => {
-        console.log(cardDetailsContext.cardDetails);
+        console.log('WHATS  IN THIS PROP________----_-');
+        console.log(cardDetailsContext,props.cardDetails.cardDetailsList[0].cardDetails);
     }, []);
 
     const changePin = () => {
@@ -45,6 +46,9 @@ export const Cards_Details = (props: Props) => {
     const lockCard = () => {
         dispatch(SetComingSoon(true));
         return;
+    };
+    const paymentControl = () => {
+        props.navigation.push(PrivateRoutes.CARDS.PAYMENT_CONTROL,{cardDetails:props.cardDetails})
     };
     const cancelCard = () => {
         // props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
@@ -77,7 +81,7 @@ export const Cards_Details = (props: Props) => {
             {
                 title: t('general.paymentControl'),
                 summary: t('general.personalizeLimits'),
-                action: changePin,
+                action: ()=>paymentControl(),
             }],
     }, {
         label: t('general.managment'), elements: [
@@ -143,7 +147,7 @@ export const Cards_Details = (props: Props) => {
                         {
                             elm.elements.map(elements => (
                                 <View style={style.functionsLine}>
-                                    <TouchableOpacity onPress={changePin.action} style={style.cardFunctionList}>
+                                    <TouchableOpacity onPress={elements.action} style={style.cardFunctionList}>
                                         <View>
                                             <Text style={{
                                                 color: AppStyles.base_color_1,

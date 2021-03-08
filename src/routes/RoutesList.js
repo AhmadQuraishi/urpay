@@ -35,7 +35,11 @@ export const PrivateRoutes = {
       CHANGE_PIN_OLD_PASSCODE: "change_pin_old_passcode",
       CHANGE_PIN_PASSCODE_CONFIRM: "Registration_ConfirmPasscode",
       CANCEL_CARD: "cancel_card",
-      LOCK_CARD: "",
+      LOCK_CARD:"",
+      PAYMENT_CONTROL: "payment_control",
+      SPENDING_LIMIT_FORM:'spending_limits',
+      WALLET_TO_WALLET_TRANFER:'walletTowalletTransfer',
+      RESTRICTION_PERIOD:"RestrictionPeriod",
     },
     REQUEST_MONEY: {
         REQUEST: 'requestMoney',

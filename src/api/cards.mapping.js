@@ -15,10 +15,11 @@ import type {
     CardRiskPreferencesInquiryReqType, CardRiskPreferencesInquiryResType,
     CardFailoverManageReqType, CardFailoverManageResType, CardIssuanceResType,
     CardIssuanceReqType, CreditCardTransactionsInquiryReqType,
-    CreditCardTransactionsInquiryResType,
-
+    CreditCardTransactionsInquiryResType, CardRiskPreferencesManageReqType,
+    CardRiskPreferencesManageResType,
 } from './cards.types';
-
+import moment from 'moment';
+let _ = require("lodash");
 
 class CardsMapping {
     validate: (res: APIResponseStructureType)=>*;
@@ -160,7 +161,8 @@ class CardsMapping {
         const body = res.body;
         const header = res.header;
         const httpHeader = res.http_header;
-
+        let curr;
+        let arrayOfAccounts;
         const validate = this.validate(header);
 
         if (validate !== null) {
@@ -180,7 +182,7 @@ class CardsMapping {
                         cardDetails: {
                             responseCardIdentifier: {
                                 pan: x.CardDetails.ResponseCardIdentifier.Pan,
-                                maskedPan: x.CardDetails.ResponseCardIdentifier.MaskedPan.replace('_', '***'),
+                                maskedPan: x.CardDetails.ResponseCardIdentifier.MaskedPan.replace("_", "***"),
                                 vPan: x.CardDetails.ResponseCardIdentifier.VPan,
                                 seqno: x.CardDetails.ResponseCardIdentifier.Seqno,
                             },
@@ -193,7 +195,7 @@ class CardsMapping {
                             title: x.CardDetails.Title,
                             firstName: x.CardDetails.FirstName,
                             lastName: x.CardDetails.LastName,
-                            fullName: x.CardDetails.FirstName + ' ' + x.CardDetails.LastName,
+                            fullName: x.CardDetails.FirstName + " " + x.CardDetails.LastName,
                             additional: x.CardDetails.Additional,
                             batchNumber: x.CardDetails.BatchNumber,
                             serviceCode: x.CardDetails.ServiceCode,
@@ -221,6 +223,54 @@ class CardsMapping {
                             l10NFirstName: x.CardDetails.L10NFirstName,
                             l10NLastName: x.CardDetails.L10NLastName,
                         },
+                        cardProduct: {
+                            productCode: x.CardProduct.ProductCode,
+                        },
+
+                        accountDetailsList: (x.LinkedAccountsList.map((elm) => {
+                                return _.find(body.AccountDetailsList, (acc) => {
+                                    return (acc.AccountDetails.AccountNumber === elm.AccountIdentifier.AccountNumber);
+                                });
+
+                            },
+                        )).map((details) => ({
+                            accountDetails: {
+                                availableBalance: details.AccountDetails.AvailableBalance,
+                                currency: {
+                                    currCode: details.AccountDetails.Currency.CurrCode,
+                                    alphaCode: details.AccountDetails.Currency.AlphaCode,
+                                },
+
+                            },
+                        })),
+                        // .map((details) => (
+                        //   { accountDetails:details.map(elm=>(
+                        //       {
+                        //         availableBalance: elm.AvailableBalance,
+                        //         currency: {
+                        //           currCode: elm.Currency.CurrCode,
+                        //           alphaCode:  elm.Currency.AlphaCode,
+                        //
+                        //         },
+                        //       }
+                        //     )) }
+                        //
+                        // )),
+
+                        // _.find(body.AccountDetailsList,(accNumber)=>{
+                        //  x.LinkedAccountsList.map((linked)=>{
+                        //
+                        //    if(accNumber.AccountDetails.AccountNumber === linked.AccountIdentifier.AccountNumber)
+                        //      arrayOfAccounts.push(accNumber)
+                        //
+                        //  })
+                        //   if(accNumber.AccountDetails.AccountNumber === x.LinkedAccountsList[0].AccountIdentifier.AccountNumber)
+                        //     curr=accNumber.AccountDetails.Currency
+                        //   return accNumber.AccountDetails.AccountNumber === x.LinkedAccountsList[0].AccountIdentifier.AccountNumber
+                        //
+                        // }).AccountDetails.AvailableBalance,
+
+
                     })),
                     accountDetailsList: body.AccountDetailsList.map(x => ({
                         accountDetails: {
@@ -251,6 +301,8 @@ class CardsMapping {
             }
         );
     }
+
+
 
     getCardFeeReq(req: GetCardFeeReqType): any {
         return ({
@@ -854,7 +906,7 @@ class CardsMapping {
 
     cardRiskPreferencesInquiryReq(req: CardRiskPreferencesInquiryReqType): any {
         return ({
-            cardId: req.cardId,
+            cardId:req.cardId,
         });
     }
 
@@ -880,11 +932,8 @@ class CardsMapping {
                 CountryRestrictions: {
                     AllAllowed: element.CountryRestrictions.AllAllowed,
                     NoneAllowed: element.CountryRestrictions.NoneAllowed,
-                    AllowedList: [
-                        element.CountryRestrictions.AllowedList.map(innerElement => (innerElement
+                    AllowedList: element.CountryRestrictions.AllowedList.map(innerElement => (innerElement)),
 
-                        )),
-                    ],
                 },
                 MccRestrictions: {
                     AllAllowed: element.MccRestrictions.AllAllowed,
@@ -898,6 +947,52 @@ class CardsMapping {
                     AllowedList: element.TransactionTypeRestrictions.AllowedList.map(innerElement => (innerElement)),
                 },
             })),
+        });
+    }
+
+    cardRiskPreferencesManageReq(req ) {
+        return ({
+            Vpan:req.Vpan,
+            CustomerCode:req.CustomerCode,
+            RiskPreference: {
+                RestrictionPeriod: {
+                    DateTimeFrom:req.DateTimeFrom,
+                    DateTimeTo:req.DateTimeTo,
+                },
+                CountryRestrictions: {
+                    AllAllowed: req.CountryRestrictions[0] === 'All' ? true : false,
+                    NoneAllowed:req.CountryRestrictions.length === 0 ? true : false,
+                    AllowedList:req.CountryRestrictions[0] === 'All' ?[]:req.CountryRestrictions,
+                },
+                MccRestrictions: {
+                    AllAllowed: true,
+                    NoneAllowed:false,
+                   AllowedList:[],
+                },
+                TransactionTypeRestrictions: {
+                    AllAllowed:req.TransactionTypeRestrictions.length === 4 ? true : false,
+                    NoneAllowed:req.TransactionTypeRestrictions.length === 0 ? true : false,
+                  AllowedList:req.TransactionTypeRestrictions,
+                },
+            },
+            Action:'AU',
+        });
+    }
+
+    cardRiskPreferencesManageRes(res: any): { body: CardRiskPreferencesManageResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            body: {},
         });
     }
 

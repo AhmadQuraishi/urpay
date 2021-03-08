@@ -144,6 +144,7 @@ class SharedProcess {
                     reject(walletDetails);
                     return;
                 } else {
+                    console.log("here is your respnse",consumerDetails.body);
                     userDetails =
                         {
                             consumerName: {en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar},

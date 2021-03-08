@@ -55,21 +55,21 @@ export const Cards = (props: Props) => {
 
     React.useEffect(() => {
         const unsubscribe = props.navigation.addListener('focus', () => {
-            // setCardDetails(null);
-            // setHeightHead(100);
-            // setTop(0);
-            // setvPan(null);
-            // setData(null);
-            // setDisabled(false);
-            // setAnimationListTransform([]);
-            // setAnimationListOpacity([]);
-            // setCardDetailsProp(null);
-            // setLeft(null);
-            // dispatch(SetIsTabsShowing(true));
+            setCardDetails(null);
+            setHeightHead(100);
+            setTop(0);
+            setvPan(null);
+            setData(null);
+            setDisabled(false);
+            setAnimationListTransform([]);
+            setAnimationListOpacity([]);
+            setCardDetailsProp(null);
+            setLeft(null);
+            dispatch(SetIsTabsShowing(true));
         });
 
         callAPI(0);
-        return unsubscribe;
+         return unsubscribe();
     }, []);
 
     const callAPI = async (pageNumber = 0) => {
@@ -193,7 +193,7 @@ export const Cards = (props: Props) => {
 
 
             transformArray.push(Animated.spring(animationListTransform[index], {
-                toValue: {x: 0, y: -(index * 60)},
+                toValue: {x: 0, y: -(index * 80)},
                 // duration: 1500,
                 useNativeDriver: true,
             }));

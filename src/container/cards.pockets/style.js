@@ -9,7 +9,7 @@ const style = StyleSheet.create({
     width: "100%",
     backgroundColor: AppStyles.body_bg_color_4,
     top: 40,
-    position: "absolute",
+    zIndex:10
 
   },
   cardStatus: {

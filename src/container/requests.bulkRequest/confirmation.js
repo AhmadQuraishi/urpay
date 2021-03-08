@@ -19,12 +19,12 @@ export const Requests_BulkRequest_Confirmation = (props: Props) => {
         props.close(withClose);
     };
 
+    //this request is not for a specific transaction
+
     return (
-        <TransferProcess transferType={'splitBill'}
+        <TransferProcess transferType={'bulkRequest'}
                          sendTo={{
-                             billRef: props.billRef,
                              txnAmt: {value: props.totalAmt, currency: Util.Constants.CURRENCY},
-                             merchantName: props.merchantName,
                              note: props.note,
                              purpose: props.purpose,
                              contactsList: props.contacts,

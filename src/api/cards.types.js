@@ -1,5 +1,6 @@
 // @flow
-import type {APIResponseType} from '../util/types';
+import type { APIResponseType } from "../util/types";
+import { object } from "yup";
 
 export interface CardsInterface {
     getCardsDetails(req: GetCardsDetailsReqType): Promise<{ body: GetCardsDetailsResType } & APIResponseType>,
@@ -18,19 +19,21 @@ export interface CardsInterface {
 
     cardFailoverManage(req: CardFailoverManageReqType): Promise<{ body: CardFailoverManageResType } & APIResponseType>,
 
-    cardIssuance(req: CardIssuanceReqType): Promise<{ body: CardIssuanceResType } & APIResponseType>,
+  cardIssuance(req: CardIssuanceReqType): Promise<{ body: CardIssuanceResType } & APIResponseType>,
 
-    cardPendingAuthorizationsInquiry(req: CardPendingAuthorizationsInquiryReqType): Promise<{ body: CardPendingAuthorizationsInquiryResType } & APIResponseType>,
+  cardPendingAuthorizationsInquiry(req: CardPendingAuthorizationsInquiryReqType): Promise<{ body: CardPendingAuthorizationsInquiryResType } & APIResponseType>,
 
-    cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
+  cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
 
-    cardEmbossingInfoInquiry(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
+    getCardsEmbossingInfo(req: GetCardEmbossingInfoReqType): Promise<{ body: GetCardEmbossingInfoResType } & APIResponseType>,
 
     cardRiskPreferencesInquiry(req:CardRiskPreferencesInquiryReqType ): Promise<{ body: CardRiskPreferencesInquiryResType } & APIResponseType>,
 
     cardRiskPreferencesManage(req: CardRiskPreferencesManageReqType): Promise<{ body: CardRiskPreferencesManageReqType } & APIResponseType>,
 
-    creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>
+  creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>,
+
+  creditCardStatusUpdateInquiry(req: CreditCardStatusUpdateInquiryReqType): Promise<{ body: CreditCardStatusUpdateInquiryResType } & APIResponseType>
 }
 
 export type GetCardsDetailsReqType = {
@@ -838,16 +841,16 @@ export type CreditCardTransactionsInquiryResType = {
         CurrentPageNumber: number
     },
     CreditCardTransactionList:
-      {
-          CreditTransactionDetails: {
-              ItemId: number,
-              TlogId: number,
-              AccountNumber: string,
-              ResponseCardIdentifier: {
-                  MaskedPan: string,
-                  VPan: string,
-                  Seqno: number
-              },
+        {
+            CreditTransactionDetails: {
+                ItemId: number,
+                TlogId: number,
+                AccountNumber: string,
+                ResponseCardIdentifier: {
+                    MaskedPan: string,
+                    VPan: string,
+                    Seqno: number
+                },
                 BillingAmount: {
                     Amount: number,
                     Currency: {
@@ -927,15 +930,28 @@ export type CreditCardTransactionsInquiryResType = {
                     },
                     MarkupPercentage: number,
                     MarkupAmount: number,
-                    ConversionRate: number
+                  ConversionRate: number
                 }
-          },
-          AdditionalTransactionDetails: {
-              ApprovalCode: string,
-              CardAcceptorName: string,
-              CardAcceptorCity: string
-          }
-      }[]
+            },
+            AdditionalTransactionDetails: {
+                ApprovalCode: string,
+                CardAcceptorName: string,
+                CardAcceptorCity: string
+            }
+        }[]
 }
-
+export type CreditCardStatusUpdateInquiryReqType = {
+  CardIdentifier: {
+    Vpan: string,
+    SequenceNumber: number,
+    ExpiryDate: string
+  },
+  NewStatus: string,
+  ForceUpdate?: boolean,
+  User?: string,
+  Description?: string,
+  RequestSource?: number,
+  UpdateAllCards?: boolean
+}
+export type CreditCardStatusUpdateInquiryResType = {}
 

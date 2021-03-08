@@ -1,5 +1,5 @@
 import CardsMapping from './cards.mapping';
-import type {APIHeaderType} from '../util/types';
+import type { APIHeaderType } from "../util/types";
 import type {
     GetCardsDetailsReqType, GetCardsListInquiryReqType,
     GetCardFeeReqType, GetCardEmbossingInfoReqType, CardManageReqType,
@@ -7,9 +7,9 @@ import type {
     CardClaimsInquiryReqType, CardPendingAuthorizationsInquiryReqType,
     CardPinManageReqType, CardRiskPreferencesInquiryReqType,
     CardFailoverManageReqType,
-    CreditCardTransactionsInquiryReqType, CardRiskPreferencesManageReqType,
-} from './cards.types';
-import type {APIConstantsInterface} from './_constants.types';
+    CreditCardTransactionsInquiryReqType, CreditCardStatusUpdateInquiryReqType,
+} from "./cards.types";
+import type { APIConstantsInterface } from "./_constants.types";
 import type {MoneyRequestCreateReqType} from './moneyRequest.types';
 import {CardIssuanceReqType} from './cards.types';
 
@@ -271,13 +271,30 @@ class Cards extends CardsMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('get', {
+            const response = await this.CallAPI("get", {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
 
 
             return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async creditCardStatusUpdateInquiry(req: CreditCardStatusUpdateInquiryReqType): any {
+        const FUNCTION_URL = `v1/cards/update-status`;
+
+        const requestData = this.creditCardStatusUpdateInquiryReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI("put", {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.creditCardStatusUpdateInquiryRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

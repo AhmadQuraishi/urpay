@@ -12,30 +12,30 @@ import {useDispatch, useSelector} from 'react-redux';
 
 
 type Props = {
-  cardStatus: string,
-  availableBalance: string,
-  cardType: string,
+    cardStatus: string,
+    availableBalance: string,
+    cardType: string,
 };
 
 export const Cards_Pockets = (props: Props) => {
-  const {t} = useTranslation();
-  const dispatch = useDispatch();
-  // const cardDetailsContext = React.useContext(CardDetailsContext);
-  const [data, setData] = React.useState(null);
-  const reduxState: ReducerTypes = useSelector(state => state);
+    const {t} = useTranslation();
+    const dispatch = useDispatch();
+    // const cardDetailsContext = React.useContext(CardDetailsContext);
+    const [data, setData] = React.useState(null);
+    const reduxState: ReducerTypes = useSelector(state => state);
 
-  // React.useEffect(() => {
-  //
-  //   callAPI(props.cardInfo.cardNumber);
-  // }, []);
+    // React.useEffect(() => {
+    //
+    //   callAPI(props.cardInfo.cardNumber);
+    // }, []);
 
 
-  const callAPI = async (cardId) => {
+    const callAPI = async (cardId) => {
 
-  };
-  const cardStatus = (cardStatusCode) => {
-    let l;
-    if (cardStatusCode === '00' && props.cardInfo.accountDetailsList) {
+    };
+    const cardStatus = (cardStatusCode) => {
+        let l;
+        if (cardStatusCode === '00' && props.cardInfo.accountDetailsList) {
       return (<View>
         <Text
             style={style.textColor}>{props.cardInfo.accountDetailsList[0].accountDetails.currency.alphaCode} {props.cardInfo.accountDetailsList[0].accountDetails.availableBalance}</Text>
@@ -46,14 +46,14 @@ export const Cards_Pockets = (props: Props) => {
     }
     const label = Util.Constants.CARDS_STATUS.forEach((elm) => {
       if (elm.value === cardStatusCode) {
-        l = elm.label;
-      }
+                l = elm.label;
+            }
     });
     return (<View><Text style={style.textColor}>{l}</Text></View>);
   };
   const cardType = (cardTypeCode) => {
 
-    const label = Util.Constants.CARD_TYPES[cardTypeCode];
+        const label = Util.Constants.CARD_TYPES[cardTypeCode];
     return (<View style-={style.textColor}><Text style={style.textColor}>{label}</Text></View>);
   };
   const cardProduct = (cardProductCode) => {
@@ -78,5 +78,5 @@ export const Cards_Pockets = (props: Props) => {
       </View>
 
 
-  );
+    );
 };

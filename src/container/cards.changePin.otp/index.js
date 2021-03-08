@@ -1,3 +1,4 @@
+//@flow
 import * as React from "react";
 import { View } from "react-native";
 import Passcode from "../../components/Passcode";
@@ -12,6 +13,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { PrivateRoutes, PublicRoutes } from "../../routes/RoutesList";
 import OTP from "../../components/OTP";
 import { SetVPanAction } from "../../redux/redux.actions/setCardsFlow";
+import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
 
 
 export const Change_PinCode_OTP = (props: Props) => {
@@ -20,6 +22,13 @@ export const Change_PinCode_OTP = (props: Props) => {
   const dispatch = useDispatch();
   const [submitting, setSubmitting] = React.useState(false);
   const otpRef = React.useRef();
+
+  React.useEffect(() => {
+    dispatch(SetIsTabsShowing(false));
+    return (() => {
+      dispatch(SetIsTabsShowing(true));
+    });
+  }, []);
 
   React.useEffect(() => {
     generateOTP();
@@ -81,7 +90,7 @@ export const Change_PinCode_OTP = (props: Props) => {
 
         dispatch(SetVPanAction(props.route.params.vPan));
         setSubmitting(false);
-        props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_OLD_PASSCODE);
+        props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_NEW_PASSCODE);
       }
     } catch (e) {
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
@@ -119,13 +128,8 @@ export const Change_PinCode_OTP = (props: Props) => {
 
   return (
     <View style={{ flex: 1 }}>
-      {/*<Passcode submitting={false} navigation={props.navigation} close={close}*/}
-      {/*          message={t('authentication.messages.4')} onSubmit={onSubmit}*/}
-      {/*          route={props.route}*/}
-      {/*          forgotPasswordVisable={true}*/}
-      {/*          forgotPasswordAction={onForgotPassword}*/}
-      {/*          title={t('authentication.passcode')} />*/}
-      <OTP close={close} onSubmit={onSubmit} resendAction={resendOTP} submitting={submitting} />
+
+    <OTP close={close} onSubmit={onSubmit} resendAction={resendOTP} submitting={submitting} />
 
       <Loader visible={submitting} />
     </View>

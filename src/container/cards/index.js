@@ -50,9 +50,26 @@ export const Cards = (props: Props) => {
     const modalRef2 = React.useRef();
     const modalRef3 = React.useRef();
     const disableTxnModalSlider = React.useRef(false);
+    const [top, setTop] = React.useState(0);
+    const [left, setLeft] = React.useState(null);
 
     React.useEffect(() => {
+        const unsubscribe = props.navigation.addListener('focus', () => {
+            // setCardDetails(null);
+            // setHeightHead(100);
+            // setTop(0);
+            // setvPan(null);
+            // setData(null);
+            // setDisabled(false);
+            // setAnimationListTransform([]);
+            // setAnimationListOpacity([]);
+            // setCardDetailsProp(null);
+            // setLeft(null);
+            // dispatch(SetIsTabsShowing(true));
+        });
+
         callAPI(0);
+        return unsubscribe;
     }, []);
 
     const callAPI = async (pageNumber = 0) => {
@@ -111,7 +128,7 @@ export const Cards = (props: Props) => {
         const xSize = 0;
         let ySize = 40;
         for (let x = 0; x < lengthOfAnimation; x++) {
-            transformArray.push(new Animated.ValueXY({x: 0, y: 0}));
+            transformArray.push(new Animated.ValueXY({x: 0, y: 40}));
             opacityArray.push(new Animated.Value(0));
         }
         for (let x = 0; x < lengthOfAnimation; x++) {
@@ -128,6 +145,7 @@ export const Cards = (props: Props) => {
                     useNativeDriver: true,
                 }));
             ySize = ySize + 100;
+            setTop(ySize);
         }
         setAnimationListTransform(transformArray);
         setAnimationListOpacity(opacityArray);
@@ -141,7 +159,12 @@ export const Cards = (props: Props) => {
     };
 
     const goBack = () => {
+
         props.navigation.reset({index: 0, routes: [{name: 'Cards'}]});
+    };
+    const benefits = () => {
+        dispatch(SetComingSoon(true));
+        return;
     };
 
     const transferAction = () => {
@@ -154,12 +177,15 @@ export const Cards = (props: Props) => {
             disableTxnModalSlider.current = true;
         }
     };
+
     const moveCard = async (index, vPanCard) => {
 
         // bindActionCreators({ SetIsTabsShowing}, dispatch);
         //dispatch(SetIsTabsShowing(false))
         await getCardDetails(vPanCard);
         setHeightHead(200);
+        setTop(50);
+        setLeft({icon: 'Back', action: navigateToList, label: t('general.urPayCards')});
         //setShowDetails(true);
         const transformArray = [];
         const opacityArray = [];
@@ -168,7 +194,7 @@ export const Cards = (props: Props) => {
 
 
             transformArray.push(Animated.spring(animationListTransform[index], {
-                toValue: {x: 0, y: -(index * 60) - 20},
+                toValue: {x: 0, y: -(index * 60)},
                 // duration: 1500,
                 useNativeDriver: true,
             }));
@@ -191,22 +217,35 @@ export const Cards = (props: Props) => {
 
 
     };
+
     const navigateToDetails = () => {
         setShowCardDetails(true);
-
     };
 
-    return (
-        <>
-            <ScrollView contentContainerStyle={{
-                paddingBottom: 150 + AppStyles.tabs_height,
-                backgroundColor: AppStyles.body_bg_color_4,
 
-            }} showsVerticalScrollIndicator={false}
-                        ref={scrollRef} style={{}}>
-                {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
-                <Card_Header leftIcon={{icon: 'Back', action: goBack, label: t('general.urPayCards')}}
-                             rightIcon={{action: goBack, label: t('general.benefits')}} height={heightHead}>
+    const closeCardDetails = () => {
+        setShowCardDetails(false);
+    };
+
+    const navigateToList = () => {
+        props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
+
+    };
+    const closeInfo = () => {
+        if (showCardDetails)
+            setShowCardDetails(false);
+    };
+    return (
+      <>
+          <ScrollView contentContainerStyle={{
+              paddingBottom: top + AppStyles.tabs_height,
+              backgroundColor: AppStyles.body_bg_color_4,
+
+          }} showsVerticalScrollIndicator={false}
+                      ref={scrollRef} style={{}}>
+              {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
+              <Card_Header leftIcon={left}
+                             rightIcon={{action: benefits, label: t('general.benefits')}} height={heightHead}>
                     {cardDetails ?
                         <Cards_BalanceCards amt={cardDetails.accountDetailsList[0].accountDetails.availableBalance}
                                             label={'Available Limit'} action={transferAction}
@@ -261,34 +300,38 @@ export const Cards = (props: Props) => {
                                 }
                                 {
                                     cardDetails ? null :
-                                        <View style={style.addButton}>
-                                            <AddCardButton title={'Add New Card'} onPress={addNewCard}/>
+                                        <View style={[style.addButton, {top: top, paddingBottom: 20}]}>
+                                            <AddCardButton top={top} title={'Add New Card'} onPress={addNewCard}/>
                                         </View>
                                 }
                                 {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
                                 {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
                             </>
                     }
-                    {cardDetails ?
-                        <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails}/> : null}
+                    {
+                        cardDetails ?
+                            <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails}/> : null
+                    }
                 </CardDetailsContext.Provider>
                 {/*{cardDetails ? <LastTransactionList modalRef={modalRef2}*/}
                 {/*                                    cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} /> :*/}
                 {/*  null}*/}
                 {/*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />*/}
-                {/*{(cardDetails && showCardDetails) ? <Cards_Info cardInfo={{*/}
-                {/*  cardName: cardDetails.cardDetailsList[0].cardDetails.embossingName,*/}
-                {/*  cardNumber: cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,*/}
-                {/*  expirationDate: cardDetails.cardDetailsList[0].cardDetails.expiryDate,*/}
-                {/*  cvv: "string",*/}
-                {/*}} modalRef={modalRef3} /> : null}*/}
+                {
+                    (cardDetails && showCardDetails) ? <Cards_Info close={closeCardDetails} cardInfo={{
+                        cardName: cardDetails.cardDetailsList[0].cardDetails.embossingName,
+                        cardNumber: cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
+                        expirationDate: cardDetails.cardDetailsList[0].cardDetails.expiryDate,
+                        cvv: "string",
+                    }} modalRef={modalRef3} modalRef2={modalRef2} onStateChange={closeInfo} /> : null
+                }
             </ScrollView>
-            {
-                cardDetails ?
-                    <LastTransactionList modalRef={modalRef2}
-                                         cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}/>
-                    : null
-            }
+            {/*{*/}
+            {/*    cardDetails ?*/}
+            {/*        <LastTransactionList modalRef={modalRef2}*/}
+            {/*                             cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}/>*/}
+            {/*        : null*/}
+            {/*}*/}
         </>
 
     );

@@ -44,7 +44,12 @@ import { Change_PinCode_OLD_Passcode } from "../container/cards.changePin.oldpas
 import { Change_PinCode_NEW_Passcode } from "../container/cards.changePin.newpasscode";
 import { Change_PinCode_Passcode_Confirm } from "../container/cards.changePin.passcode.confirmation";
 import { Card_Cancel } from "../container/cards.cancelCard";
-import {Requests_BulkRequest} from '../container/requests.bulkRequest';
+import { Cancel_Card_Passcode } from "../container/cards.cancelCard.pinCode";
+import { Lock_Card } from "../container/cards.lockCard";
+import { Requests_BulkRequest } from "../container/requests.bulkRequest";
+import { Change_PinCode_Passcode_Success } from "../container/cards.changePin.success";
+
+import { Lock_Card_Passcode } from "../container/cards.lockCard.passCode";
 import {Card_PaymentControl} from '../container/cards.paymentControl';
 import {Card_SpendingLimitForm} from '../container/cards.paymentControl/spendingLimit';
 import {Card_WalletToWallet} from '../container/cards.walletToWallet';
@@ -120,18 +125,23 @@ const CardsListRoutes = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
             <StackNavigation.Screen name={PRV_Routes.CARDS.CARDS_LIST} component={Cards}/>
-        <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW} component={Cards_AddNewCard} />
-        <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_SELECT_THEME} component={Cards_Add_SelectTheme} />
-        <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_ADDRESS} component={Addresses_Create} />
-        <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_OTP} component={Change_PinCode_OTP} />
-        <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_OLD_PASSCODE}
-                                component={Change_PinCode_OLD_Passcode} />
-        <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_NEW_PASSCODE}
-                                component={Change_PinCode_NEW_Passcode} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW} component={Cards_AddNewCard} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_SELECT_THEME} component={Cards_Add_SelectTheme} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.ADD_NEW_ADDRESS} component={Addresses_Create} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_OTP} component={Change_PinCode_OTP} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_OLD_PASSCODE}
+                                  component={Change_PinCode_OLD_Passcode} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_NEW_PASSCODE}
+                                  component={Change_PinCode_NEW_Passcode} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_PASSCODE_CONFIRM}
                                   component={Change_PinCode_Passcode_Confirm} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS}
+                                  component={Change_PinCode_Passcode_Success} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD} component={Card_Cancel} />
-            <StackNavigation.Screen name={PRV_Routes.CARDS.PAYMENT_CONTROL} component={Card_PaymentControl} />
+      <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD_PASSCODE} component={Cancel_Card_Passcode} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD_PASSCODE} component={Lock_Card_Passcode} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD} component={Lock_Card} />
+        <StackNavigation.Screen name={PRV_Routes.CARDS.PAYMENT_CONTROL} component={Card_PaymentControl} />
             <StackNavigation.Screen name={PRV_Routes.CARDS.RESTRICTION_PERIOD} component={Card_RestrictionPeriod} />
             <StackNavigation.Screen name={PRV_Routes.CARDS.SPENDING_LIMIT_FORM} component={Card_SpendingLimitForm} />
             <StackNavigation.Screen name={PRV_Routes.CARDS.WALLET_TO_WALLET_TRANFER} component={Card_WalletToWallet} />
@@ -143,7 +153,7 @@ const CardsListRoutes = () => {
 const RequestMoneyRoutes = () => {
     return (
         <StackNavigation.Navigator headerMode={'none'}>
-            <StackNavigation.Screen name={'requestMoney'} component={RequestMoney}/>
+            <StackNavigation.Screen name={'requestMoney'} component={Requests_BulkRequest}/>
             <StackNavigation.Screen name={'bulkRequest'} component={Requests_BulkRequest}/>
         </StackNavigation.Navigator>
     );

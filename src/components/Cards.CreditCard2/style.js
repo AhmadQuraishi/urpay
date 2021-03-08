@@ -9,6 +9,7 @@ const style = StyleSheet.create({
     shadowOffset: { width: 2, height: 2 },
     shadowOpacity: 0.5,
     shadowRadius: 5,
+
     zIndex: 1,
   },
   mainContainer: {

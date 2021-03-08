@@ -32,6 +32,7 @@ export const Cards_Details = (props: Props) => {
 
     React.useEffect(() => {
         console.log(cardDetailsContext.cardDetails);
+
     }, []);
 
     const changePin = () => {
@@ -108,7 +109,7 @@ export const Cards_Details = (props: Props) => {
 
     };
     return (
-        <PageContainer withScroll={false} withPadding={false} style={{top: -40, backgroundColor: 'transparent'}}>
+        <PageContainer withScroll={false} withPadding={false} style={{marginTop:40, backgroundColor: 'transparent'}}>
             {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
             <View style={style.appleButton}>
                 <View style={style.addApple}><Text style={style.appleText}>{'APPLE WALLET'}</Text></View>
@@ -139,7 +140,7 @@ export const Cards_Details = (props: Props) => {
                             style={{
                                 color: AppStyles.base_color_6,
                                 marginTop: 2,
-                                marginHorizontal: 30,
+                                marginHorizontal: 10,
                                 fontSize: 12,
                                 fontWeight: '600',
                             }}>

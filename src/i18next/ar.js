@@ -74,7 +74,7 @@ export const ar = {
             COUT_BANK: 'COUT BANK',
             COUT_SARIE_EXPRESS: 'COUT SARIE EXPRESS',
             CIN_BANK: 'CIN BANK',
-            CIN_SARIE: 'CIN SARIE',
+            CIN_SARIE: 'حوالة من بنك محلي',
             CONSUMER_MONEY_REQUEST: ' طلب مالي من المستهلك',
             MERCHANT_PAYMENT_REQUEST: ' طلب مالي من التاجر',
             SEND_MONEY: ' تحويل مالي',

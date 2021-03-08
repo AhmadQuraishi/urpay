@@ -449,6 +449,7 @@ class TransfersMapping {
                     parentTransactionReferenceNumber: body.parentTransactionReferenceNumber,
                     transactionDateAndTime: moment(body.transactionDateAndTime),
                     transactionReferenceId: body.transactionReferenceId,
+                    externalTransactionId:body.externalTransactionId,
                     transactionRequestType: body.transactionRequestType,
                     transactionType: body.transactionType,
                     vatAmount: {

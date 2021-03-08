@@ -91,13 +91,14 @@ export const en = {
             COUT_BANK: 'COUT BANK',
             COUT_SARIE_EXPRESS: 'COUT SARIE EXPRESS',
             CIN_BANK: 'CIN BANK',
-            CIN_SARIE: 'CIN SARIE',
+            CIN_SARIE: 'Incoming Local Transfer',
             CONSUMER_MONEY_REQUEST: 'CONSUMER MONEY REQUEST',
             MERCHANT_PAYMENT_REQUEST: 'MERCHANT PAYMENT REQUEST',
             SEND_MONEY: 'SEND MONEY',
             COUT_BANK_ACCOUNT: 'COUT BANK ACCOUNT',
             PARTNER: 'PARTNER',
             PAY_MERCHANT_QR: 'Merchant QR Payment',
+
         },
         messages: {
             1: 'This field is required',

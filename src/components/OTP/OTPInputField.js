@@ -5,12 +5,16 @@ import style from './style';
 import Text from '../Text';
 import {AppStyles} from '../../App.style';
 import {OTP_ResendAction} from './resendAction';
+import OTP from "./index";
 
 export type Props = {
     count: number,
     animateOnClear: boolean,
     resendAction?: ()=>void,
-    onSubmit: (value: string)=>Promise<*>
+    onSubmit: (value: string)=>Promise<*>,
+    setForceResend:()=>void,
+    forceResend:boolean
+
 }
 
 type States = {
@@ -174,7 +178,7 @@ export class OTPInputField extends Component<Props, States> {
                 </TouchableWithoutFeedback>
                 {
                     typeof this.props.resendAction === 'function' &&
-                    <OTP_ResendAction action={this.resendAction}/>
+                    <OTP_ResendAction setForceResend={this.props.setForceResend}  forceResend={this.props.forceResend} action={this.resendAction}/>
                 }
             </>
         );

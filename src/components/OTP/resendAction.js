@@ -9,6 +9,9 @@ import Button from '../Button';
 
 type Props = {
     action: ()=>void,
+    setForceResend:()=>void,
+    forceResend:boolean
+
 };
 export const OTP_ResendAction = (props: Props) => {
     const {t} = useTranslation();
@@ -19,7 +22,13 @@ export const OTP_ResendAction = (props: Props) => {
     React.useEffect(() => {
         startCounter();
     }, []);
-
+    React.useEffect(()=>{
+        if(props.forceResend){
+            props.setForceResend(false)
+            clearInterval(intervalVar.current)
+            startCounter();
+        }
+    },[props.forceResend])
     const startCounter = () => {
         const counter = moment().add(1, 'minutes');
         setCounter('00:00');

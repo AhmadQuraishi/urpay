@@ -205,6 +205,7 @@ export type TransactionDetailsResType = {
     parentTransactionReferenceNumber: string,
     transactionDateAndTime: string,
     transactionReferenceId: string,
+    externalTransactionId?:string,
     transactionRequestType: string,
     transactionType: string,
     vatAmount: {

@@ -107,43 +107,41 @@ export type GetMoneyGramLookupResType =
     }
 
 export type  ValidateMoneyGramTransferReqType = {
-    request: {
-        sourceConsumerId?: string,
-        sourceWalletNumber?: string,
-        deliveryOption?: string,
-        sendAmount?: number,
-        sendCurrency?: string,
-        transactionRequestType?: 'PAY_MONEY_GRAM',
-        promoCode?: string,
-        purposeOfTransaction?: string,
-        sourceOfIncome?: string,
-        senderIntendedUseOfMGIServices?: string,
-        destinationState?: string,
-        receiveCountry?: string,
-        receiveCurrency?: string,
-        receiverFirstName: string,
-        receiverMiddleName?: string,
-        receiverLastName?: string,
-        receiverLastName2?: string,
-        receiverAddress?: string,
-        receiverCity?: string,
-        receiverPhoneNumber?: string,
-        receiverDateOfBirth?: string,
-        receiverCountryOfBirth?: string,
-        receivercitizenship?: string,
-        receiverIdNumber?: string,
-        receiverIdType?: string,
-        receiverIdIssuanceCountry?: string,
-        receiverOccupation?: string,
-        receiverRelationship?: string,
-        receiverDynamicFields?: {
-            keyValuePair?:
-                {
-                    fieldName?: string,
-                    fieldValue?: string
-                }[]
+    sourceConsumerId?: string,
+    sourceWalletNumber?: string,
+    deliveryOption?: string,
+    sendAmount?: number,
+    sendCurrency?: string,
+    transactionRequestType?: 'PAY_MONEY_GRAM',
+    promoCode?: string,
+    purposeOfTransaction?: string,
+    sourceOfIncome?: string,
+    senderIntendedUseOfMGIServices?: string,
+    destinationState?: string,
+    receiveCountry?: string,
+    receiveCurrency?: string,
+    receiverFirstName: string,
+    receiverMiddleName?: string,
+    receiverLastName?: string,
+    receiverLastName2?: string,
+    receiverAddress?: string,
+    receiverCity?: string,
+    receiverPhoneNumber?: string,
+    receiverDateOfBirth?: string,
+    receiverCountryOfBirth?: string,
+    receivercitizenship?: string,
+    receiverIdNumber?: string,
+    receiverIdType?: string,
+    receiverIdIssuanceCountry?: string,
+    receiverOccupation?: string,
+    receiverRelationship?: string,
+    receiverDynamicFields?: {
+        keyValuePair?:
+            {
+                fieldName?: string,
+                fieldValue?: string
+            }[]
 
-        }
     }
 }
 

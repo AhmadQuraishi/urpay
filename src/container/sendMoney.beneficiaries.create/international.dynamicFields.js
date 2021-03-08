@@ -121,11 +121,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-            <Field name={`_purposeOfTransfer`} label={'Purpose Of Transfer'}
-                   component={SelectInput} options={Util.Constants.PURPOSE_OF_TRANSFER}
-                   validate={validateStaticFields.bind(this, 'mandatory')}
-                   style={style.fieldStyle}/>
-            <Field name={`_relationship`} label={'Purpose Of Transfer'}
+            <Field name={`_relationship`} label={'Relationship'}
                    component={SelectInput} options={Util.Constants.RELATION_SHIP_LIST}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>

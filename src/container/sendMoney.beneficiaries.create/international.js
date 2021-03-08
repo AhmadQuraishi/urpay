@@ -217,16 +217,16 @@ export const InternationalTransfer = (props: Props): * => {
                                        options={countriesList}/>
                                 <Field name={'_currency'}
                                        label={t('beneficiaries.internationalCreation.currency')}
-                                       placeholder={'Please Select'} type={'searchable'}
+                                       placeholder={'Please Select'} type={'native'}
                                        style={style.fieldStyle} disabled={countryCurrencies === null}
                                        component={SelectInput}
-                                       options={countryCurrencies}/>
+                                       options={countryCurrencies || []}/>
                                 <Field name={'_deliveryOption'}
                                        label={t('beneficiaries.internationalCreation.deliveryOption')}
-                                       placeholder={'Please Select'} type={'searchable'}
+                                       placeholder={'Please Select'}
                                        style={style.fieldStyle} disabled={deliveryOption === null}
                                        component={SelectInput}
-                                       options={deliveryOption}/>
+                                       options={deliveryOption || []}/>
                                 {
                                     values._currency !== '' && values._deliveryOption !== '' &&
                                     <InternationalTransfer_DynamicFields values={values}/>

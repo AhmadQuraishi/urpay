@@ -8,7 +8,7 @@ import {Util} from '../../util';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useSelector} from 'react-redux';
 import {LOGIN_STATUS} from '../../redux/redux.actions/setLoginStatus';
-import type {TransferProcessContextTypes, TransferTypes} from './index';
+import type {TransferProcessContextTypes, TransferProcessType} from './index';
 import {TransferProcessContext} from './index';
 import {useTranslation} from 'react-i18next';
 import type {EnterAmountActionType} from '../Pages.EnterAmount';
@@ -16,7 +16,7 @@ import type {EnterAmountActionType} from '../Pages.EnterAmount';
 
 type Props = {
     close: ()=>void,
-    txnType: TransferTypes,
+    txnType: TransferProcessType,
     onMoneyEntered: EnterAmountActionType,
     showIncludeFeesSwitch: boolean,
     headerTitle: string,
@@ -48,6 +48,8 @@ export const TransferProcess_EnterAmt = (props: Props) => {
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST;
             case 'toBeneficiary':
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.COUT_SARIE;
+            case 'internationalBenef':
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.COUNT_MONEYGRAM;
             default:
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY;
         }
@@ -57,12 +59,14 @@ export const TransferProcess_EnterAmt = (props: Props) => {
     return (
         <SliderModal ref={topUpModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
+
             <Pages_EnterAmt headerTitle={props.headerTitle} txnType={getTxnType()}
                             message={TransferProcess.notURPayCustomer ? t('transfer.messages.2') : null}
-                            showAccountInfo={true}
+                            showAccountInfo={true} amount2Currency={TransferProcess.moneyGramDetails?.currency}
                             action={props.onMoneyEntered} disableButton={TransferProcess.sendToDetails === null}
                             showIncludeFeesToggle={props.showIncludeFeesSwitch}
-                            closeAction={closeTopUpModal}/>
+                            closeAction={closeTopUpModal}
+                            exchangeRate={TransferProcess.moneyGramDetails?._exchangeRate}/>
         </SliderModal>
     );
 };

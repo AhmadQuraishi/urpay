@@ -18,12 +18,14 @@ import {LOGIN_STATUS} from '../../redux/redux.actions/setLoginStatus';
 import {enter} from 'react-native/Libraries/Utilities/ReactNativeTestTools';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import type {EnterAmountExtraFieldsType} from '../Pages.EnterAmount';
+import type {GetBeneficiaryDetailsResType} from '../../api/beneficiaries.types';
 
 export type TransferProcessType =
     'toWallet'
     | 'toMobile'
     | 'toMerchant'
     | 'toBeneficiary'
+    | 'internationalBenef'
     | 'requestMoney'
     | 'splitBill'
     | 'issueNewCard'
@@ -42,6 +44,8 @@ type TransferProcessSendToType =
     string
     |
     CardDetailsStateType
+    |
+    GetBeneficiaryDetailsResType
     |
     //IBAN - Beneficiary
     { id: string, iban: string, fullName: string, relationShip: string, bankCode: string, bankName: string, type: string }
@@ -62,13 +66,14 @@ export type TransferProcessPropsType = {
     qrType: 'dynamic' | 'static',
 };
 
-type TxnDetailsType = { txnAmt: number, vatAmt: number, feeAmt: number, total: number, contactsList?: { mobile: string, amt: number, currency: string }[] }
+type TxnDetailsType = { txnAmt: number, vatAmt: number, feeAmt: number, total: number, foreignCurrency: string, contactsList?: { mobile: string, amt: number, currency: string }[] }
 export type TransferProcessContextTypes = {
     amt: ?number,
     setLoader: (status: boolean)=>void,
     txnDetails: TxnDetailsType,
     sendToDetails: { value1: string, value2: string, value3: string, value4: string },
     notURPayCustomer: boolean,
+    moneyGramDetails: GetBeneficiaryDetailsResType
 }
 
 export const TransferProcessContext = React.createContext(null);
@@ -151,7 +156,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             setShowEnterAmount(true);
             if (props.transferType === 'toMerchant') {
                 await getMerchantDisplayView();
-            } else if (props.transferType === 'toBeneficiary') {
+            } else if (['internationalBenef', 'toBeneficiary'].indexOf(props.transferType) > -1) {
                 if (props.sendTo.type === API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL) {
                     setSendToDetails({
                         value1: props.sendTo.fullName,
@@ -160,7 +165,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         value4: props.sendTo.iban,
                     });
                 } else {
-                    await getBeneficiaryDetails(props.sendTo.id);
+                    setSendToDetails({
+                        value1: props.sendTo.accountHolderName,
+                        value2: 'DELIVERY OPTION',
+                    });
                 }
             } else {
                 await getConsumerDisplayView();
@@ -209,24 +217,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         }
     }, [enteredAmount]);
 
-
-    const getBeneficiaryDetails = async (beneficiaryId:string) => {
-        try {
-            const response = await API.API_Calls.Beneficiaries.getBeneficiaryDetails({beneficiaryId: beneficiaryId});
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                props.close();
-                return;
-            }
-            setSendToDetails({
-                value1: response.body.accountHolderName,
-                // value2: response.body.deliverOption,
-            });
-        } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-            props.close();
-        }
-    };
 
     /**
      * Get consumer details (img & name)
@@ -461,6 +451,22 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 confirmModalRef.current.onClose();
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
+        } else if (props.transferType === 'internationalBenef') {
+            const response = await API.API_Calls.MoneyGram.validateMoneyGramTransfer({
+                sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
+                sendAmount: enteredAmount,
+                receiveCountry: props.sendTo.countryCode,
+                receiverLastName: props.sendTo.lastName,
+                receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
+
+
+            });
+
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                return;
+            }
+
         } else if (props.transferType === 'splitBill') {
             //todo check with BE - do nothing for now
             setTxnDetails({
@@ -708,6 +714,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 txnDetails: txnDetails,
                 sendToDetails: sendToDetails,
                 notURPayCustomer: userNotFound,
+                moneyGramDetails: props.sendTo,
             }}>
             {
                 //in case the user close this modal we are going to call parent close

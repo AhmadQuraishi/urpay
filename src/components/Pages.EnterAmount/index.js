@@ -32,7 +32,7 @@ import {EnterAmount_AmountSection} from './amountSection';
 import {EnterAmount_SplitBillGroup} from './splitBillGroup';
 import {EnterAmount_LimitInfo} from './limitInfo';
 
-export type EnterAmountExtraFieldsType = { includeFees?: boolean, purposeOfTransfer?: string, description?: stting }
+export type EnterAmountExtraFieldsType = { includeFees?: boolean, purposeOfTransfer?: string, note?: string, description?: string, promoCode?: string }
 export type EnterAmountActionType = (enteredAmt: string, formatedAmt: string, extraFields: EnterAmountExtraFieldsType) => void
 export type InfoLimitsType = { groupInMaxLimit: number, groupOutMaxLimit: number, walletInLimit: number, walletOutLimit: number }
 type Props = {
@@ -45,11 +45,15 @@ type Props = {
     closeAction: ()=>void,
     decimalFormatted: boolean,
     showIncludeFeesToggle: boolean,
+    //this is the currency for the second amount
+    amount2Currency: string,
+    //this is the exchange rate in case of some transaction types ex: moneygram
+    exchangeRate: number,
     /*this will be used in case we need to show a message.
     ex:when we try to send a money for non URPay mobile
     * */
     message: string,
-    action: (enteredAmt: string, formatedAmt: string, extraFields: { includeFees?: boolean, purposeOfTransfer?: string, note?: string, description?: stting, }) => void,
+    action: (enteredAmt: string, formatedAmt: string, extraFields: EnterAmountExtraFieldsType) => void,
     disableButton: boolean,
 };
 
@@ -64,6 +68,7 @@ const Pages_EnterAmt = (props: Props) => {
     //this will have the information about the transaction limit, will be used inside info modal
     const infoLimitsDetails = React.useRef<InfoLimitsType>({});
     const amountToSend = React.useRef(0);
+    const amountToSend2 = React.useRef(0);
     const shakeAnimation = React.useRef(new Animated.Value(0)).current;
 
     React.useEffect(() => {
@@ -164,6 +169,9 @@ const Pages_EnterAmt = (props: Props) => {
             <EnterAmount_AmountSection decimalFormatted={false}
                                        showAccountInfo={props.showAccountInfo}
                                        amountToSendRef={amountToSend}
+                                       amountToSend2Ref={amountToSend2}
+                                       amount2Currency={props.amount2Currency || 'USD'}
+                                       exchangeRate={props.exchangeRate}
                                        maxLimit={txnMaxLimit} txnType={props.txnType}
                                        shakeAnimation={shakeAnimation} consumedLimit={consumedLimit}/>
             <Form onSubmit={onSubmit} initialValues={{}}
@@ -183,6 +191,30 @@ const Pages_EnterAmt = (props: Props) => {
                                                 {t('topUp.max')}: {Util.Functions.MoneyFormat(txnMaxLimit)}
                                             </Text>
                                         </View>
+                                        {
+                                            [
+                                                Util.Constants.TRANSACTION_REQUEST_TYPES.COUNT_MONEYGRAM,
+                                            ].indexOf(props.txnType) > -1 &&
+                                            <View style={style.row}>
+                                                <Text size={4} style={{}}>
+                                                    Exchange Rate
+                                                </Text>
+                                                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                                    <Amount
+                                                        amount={Util.Functions.MoneyFormat(parseFloat(1))}
+                                                        amountStyle={{fontSize: Util.Functions.FontSize(4)}}
+                                                        currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
+                                                        currency={Util.Constants.CURRENCIES_LIST.SAR}
+                                                        isNumberBold={false}/>
+                                                    <Text size={5}> = </Text>
+                                                    <Amount
+                                                        amount={Util.Functions.MoneyFormat(parseFloat(props.exchangeRate))}
+                                                        amountStyle={{fontSize: Util.Functions.FontSize(4)}}
+                                                        currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
+                                                        currency={props.amount2Currency} isNumberBold={false}/>
+                                                </View>
+                                            </View>
+                                        }
                                         <View style={style.row}>
 
                                             <Text size={4} style={{}}>
@@ -229,6 +261,7 @@ const Pages_EnterAmt = (props: Props) => {
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
+                                        Util.Constants.TRANSACTION_REQUEST_TYPES.COUNT_MONEYGRAM,
                                     ].indexOf(props.txnType) > -1 &&
                                     <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
                                            component={SelectInput} style={{marginVertical: 10}}

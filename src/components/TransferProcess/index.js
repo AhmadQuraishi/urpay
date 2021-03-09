@@ -457,9 +457,13 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 sourceConsumerId: reduxState.UserDetails.consumerId,
                 deliveryOption: props.sendTo.deliveryOption,
                 sendAmount: enteredAmount,
+                sendCurrency: props.sendTo.currency,
+                promoCode: enterAmtScreenDetails.promoCode,
                 transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
                 receiveCountry: props.sendTo.countryCode,
+                receiverFirstName: props.sendTo.firstName,
                 receiverLastName: props.sendTo.lastName,
+                receiverPhoneCountryCode: props.sendTo.countryCode,
                 receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
             });
 

@@ -96,7 +96,7 @@ class MoneyGramMapping {
         return ({
             withError: false,
             body: {
-                countriesList: body.countriesList.map(element => ({
+                countriesList: body.list?.map(element => ({
                     baseReceiveCurrency: element.baseReceiveCurrency,
                     countryCode: element.countryCode,
                     countryLegacyCode: element.countryLegacyCode,
@@ -108,7 +108,7 @@ class MoneyGramMapping {
                     sendActive: element.sendActive === 'Y',
                 }))
                 ,
-                countryCurrenciesList: body.countryCurrenciesList.map(element => ({
+                countryCurrenciesList: body.list?.map(element => ({
                     agentManaged: element.mgManaged,
                     baseCurrency: element.baseCurrency,
                     checkDigitAlg: element.checkDigitAlg,
@@ -123,28 +123,26 @@ class MoneyGramMapping {
                     validationExprs: element.validationExprs,
                 }))
                 ,
-                statesList: body.statesList.map(element => ({
+                statesList: body.statesList?.map(element => ({
                     countryCode: element.countryCode,
                     stateProvinceCode: element.stateProvinceCode,
                     stateProvinceName: element.stateProvinceName,
                 }))
                 ,
-                currenciesList: body.currenciesList.map(element => ({
+                currenciesList: body.list?.map(element => ({
 
                     currencyCode: element.countryCode,
                     currencyName: element.currencyName,
                     currencyPrecision: element.currencyPrecision,
                 }))
                 ,
-                deliveryOptionsList: body.deliveryOptionsList.map(element => ({
+                deliveryOptionsList: body.list?.map(element => ({
 
                     deliveryOption: element.deliveryOption,
                     deliveryOptionId: element.deliveryOptionId,
                     deliveryOptionName: element.deliveryOptionName,
                     dssOption: element.dssOption,
                 })),
-
-
             },
         });
 

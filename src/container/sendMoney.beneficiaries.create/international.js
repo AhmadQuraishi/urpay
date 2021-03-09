@@ -88,25 +88,33 @@ export const InternationalTransfer = (props: Props): * => {
     const getDataRelatedToCountry = async (countryCode: string) => {
         try {
             // setLoading(true);
-            const response = await API.API_Calls.MoneyGram.getMoneyGramLookup({
-                countryCode: countryCode,
-                returnCountriesList: false,
-                returnCountryCurrenciesList: true,
-                returnDeliveryOptionsList: true,
-            });
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+            const [currenciesResponse, deliveryOptionsResponse] = await Promise.all([
+                API.API_Calls.MoneyGram.getMoneyGramLookup({
+                    countryCode: countryCode,
+                    returnCountriesList: false,
+                    returnCountryCurrenciesList: true,
+                    returnDeliveryOptionsList: false,
+                }),
+                API.API_Calls.MoneyGram.getMoneyGramLookup({
+                    countryCode: countryCode,
+                    returnCountriesList: false,
+                    returnCountryCurrenciesList: false,
+                    returnDeliveryOptionsList: true,
+                }),
+            ]);
+            if (currenciesResponse.withError === true || deliveryOptionsResponse.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(currenciesResponse.errorCode || deliveryOptionsResponse.errorCode), 'danger'));
                 setLoading(false);
                 return;
             }
 
             //setup currencies dropdown options
-            const currenciesList = response.body.countryCurrenciesList.map(currency => ({
+            const currenciesList = currenciesResponse.body.countryCurrenciesList.map(currency => ({
                 label: currency.receiveCurrency.toUpperCase(),
                 value: currency.receiveCurrency,
             }));
             //setup currencies dropdown options
-            const deliveriesList = response.body.deliveryOptionsList.map(delivery => ({
+            const deliveriesList = deliveryOptionsResponse.body.deliveryOptionsList.map(delivery => ({
                 label: delivery.deliveryOptionName,
                 value: delivery.deliveryOptionId,
             }));

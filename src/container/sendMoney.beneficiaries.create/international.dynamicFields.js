@@ -77,6 +77,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         return error;
     };
 
+
     const validateStaticFields = (validationType: 'mandatory' | 'email', value) => {
         let error;
         switch (validationType) {
@@ -98,6 +99,15 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
+            <Field name={`_idType`} component={SelectInput}
+                   label={'ID Type'} placeholder={'dd-mm-yyyy'}
+                   options={Util.Constants.MONEY_GRAM_ID_TYPES_OPTIONS} style={style.fieldStyle}/>
+            <Field name={`_id`} component={InputField}
+                   label={'ID'} placeholder={'Please enter'} style={style.fieldStyle}/>
+            <Field name={`_occupation`} component={SelectInput}
+                   label={'Occupation'} placeholder={'Please select'}
+                   options={Util.Constants.OCCUPATION_OPTIONS} style={style.fieldStyle}/>
+
             <Field name={`_firstName`} label={'First Name'} keyboardType={'default'}
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
@@ -109,6 +119,11 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
+            <Field name={`_mobile`} label={'Last Name'} keyboardType={'default'}
+                   component={InputField} placeholder={'Please enter'}
+                   validate={validateStaticFields.bind(this, 'mandatory')}
+                   style={style.fieldStyle}/>
+
             <Field name={`_address`} label={'Address'} keyboardType={'default'}
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
@@ -161,6 +176,12 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                             return (
                                 <Field name={`${field.name}`} component={DatePicker}
                                        label={field.label} placeholder={'dd-mm-yyyy'} style={style.fieldStyle}/>
+                            );
+                        case API.CONSTANTS.MONEYGRAM_DATA_TYPES.LOV:
+                            return (
+                                <Field name={`${field.name}`} component={SelectInput} label={field.label}
+                                       placholder={'Select'} options={field.enumeratedValues.enumeratedValueInfo}
+                                       style={style.fieldType}/>
                             );
                     }
                 })

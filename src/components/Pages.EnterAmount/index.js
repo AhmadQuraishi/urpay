@@ -279,6 +279,11 @@ const Pages_EnterAmt = (props: Props) => {
                                     <Field name={'description'} label={'Note'} placeholder={'Optional'}
                                            component={InputField}/>
                                 }
+                                {
+                                    props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.COUNT_MONEYGRAM &&
+                                    <Field name={'promoCode'} label={'Promo Code'} placeholder={'Optional'}
+                                           component={InputField}/>
+                                }
                                 <Button style={style.butt} label={t('general.submit')} action={handleSubmit}
                                         disabled={isSubmitting || props.disableButton || loading}/>
                             </View>

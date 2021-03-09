@@ -26,7 +26,7 @@ class Moneygram extends MoneyGramMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+                type: this.CONSTANTS.API_URL_TYPES.WALLET,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.getMoneyGramBeneficiaryDynamicFieldsRes(response));
         } catch (e) {
@@ -41,7 +41,7 @@ class Moneygram extends MoneyGramMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+                type: this.CONSTANTS.API_URL_TYPES.WALLET,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.getMoneyGramLookupRes(response));
         } catch (e) {
@@ -57,15 +57,13 @@ class Moneygram extends MoneyGramMapping {
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+                type: this.CONSTANTS.API_URL_TYPES.WALLET,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.validateMoneyGramTransferRes(response));
         } catch (e) {
             return Promise.reject(e);
         }
     }
-
-
 }
 
 export default Moneygram;

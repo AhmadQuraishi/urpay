@@ -60,3 +60,4 @@ buck-out/
 /ios/Pods/
 /package-lock.json
 /ios/DWP.xcodeproj/xcshareddata/xcschemes/DWP.xcscheme
+/ios/DWP.xcodeproj/project.xcworkspace/contents.xcworkspacedata

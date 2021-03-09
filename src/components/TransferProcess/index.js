@@ -458,8 +458,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 receiveCountry: props.sendTo.countryCode,
                 receiverLastName: props.sendTo.lastName,
                 receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
-
-
             });
 
             if (response.withError === true) {

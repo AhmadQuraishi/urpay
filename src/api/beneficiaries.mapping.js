@@ -97,6 +97,7 @@ class BeneficiariesMapping {
             occupation: req.occupation,
             otherRelationship: req.otherRelationship,
             purposeOfTransaction: req.purposeOfTransaction,
+            deliveryOption: req.deliveryOption,
             dynamicFields: {
                 keyValuePair: req.dynamicFields.keyValuePair,
             },
@@ -245,6 +246,7 @@ class BeneficiariesMapping {
                     occupation: body.occupation,
                     otherRelationship: body.otherRelationship,
                     purposeOfTransaction: body.purposeOfTransaction,
+                    deliveryOption: body.deliveryOption,
                     dynamicFields: body?.dynamicFields?.keyValuePair.map(x => (x)),
                 },
             }

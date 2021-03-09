@@ -90,7 +90,7 @@ export const EnterAmount_AmountSection = (props: Props) => {
                     Util.Functions.ShakeAnimation(props.shakeAnimation);
                 }
 
-                if (props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.COUNT_MONEYGRAM) {
+                if (props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM) {
                     const calculation = value * 2;
                     props.amountToSendRef.current = calculation;
                     setInputFieldVal(calculation);
@@ -108,7 +108,7 @@ export const EnterAmount_AmountSection = (props: Props) => {
         };
 
         const doExchangeRate = (fieldIndex: 1 | 2, value) => {
-            if (props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.COUNT_MONEYGRAM) {
+            if (props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM) {
                 if (fieldIndex === 1) {
                     const calculation = value / props.exchangeRate;
                     props.amountToSend2Ref.current = calculation;
@@ -167,7 +167,7 @@ export const EnterAmount_AmountSection = (props: Props) => {
          * @returns {boolean}
          */
         const isTwoInputsEnabled = (): boolean => {
-            return [Util.Constants.TRANSACTION_REQUEST_TYPES.COUNT_MONEYGRAM].indexOf(props.txnType) > -1;
+            return [Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM].indexOf(props.txnType) > -1;
         };
 
         /**
@@ -176,7 +176,7 @@ export const EnterAmount_AmountSection = (props: Props) => {
          */
         const getInputFieldsLabels = (): { label1: string, label2?: string } => {
             switch (props.txnType) {
-                case Util.Constants.TRANSACTION_REQUEST_TYPES.COUNT_MONEYGRAM:
+                case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
                     return ({label1: 'You Send', label2: 'They Get'});
                 default:
                     return ({label1: t('general.enterAmt')});

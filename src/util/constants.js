@@ -78,7 +78,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         BULK_TRANSFER: 'BULK_TRANSFER',
         PAY_MERCHANT_QR: 'PAY_MERCHANT_QR',
         CIN_SARIE: 'CIN_SARIE',
-        COUNT_MONEYGRAM: 'MONEYGRAM',
+        PAY_MONEY_GRAM: 'PAY_MONEY_GRAM',
     };
 
     TRANSACTION_TYPES = {
@@ -290,7 +290,24 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         {label: 'Tax ID', value: 'TAX'},
     ];
 
-    OCCUPATION_OPTIONS = [
+    MONEY_GRAM_PURPOSE_OF_TRANSFER = [
+        {label: 'BUSINESS_EXPENSE', value: 'BUSINESS_EXPENSE'},
+        {label: 'DONATION', value: 'DONATION'},
+        {label: 'EDUCATION_TRAIN', value: 'EDUCATION_TRAIN'},
+        {label: 'GIFT', value: 'GIFT'},
+        {label: 'INVEST_SAVING', value: 'INVEST_SAVING'},
+        {label: 'LEGAL_OBLIGATION', value: 'LEGAL_OBLIGATION'},
+        {label: 'LOAN', value: 'LOAN'},
+        {label: 'TRAVEL_EXPENSES', value: 'TRAVEL_EXPENSES'},
+        {label: 'BILLS', value: 'BILLS'},
+        {label: 'FOOD', value: 'FOOD'},
+        {label: 'MEDICAL', value: 'MEDICAL'},
+        {label: 'PURCHASE_GOODS', value: 'PURCHASE_GOODS'},
+        {label: 'SALARY', value: 'SALARY'},
+        {label: 'I_DO_NOT_KNOW', value: 'I_DO_NOT_KNOW'},
+    ];
+
+    MONEY_GRAM_OCCUPATION_OPTIONS = [
         {label: 'ADMIN', value: 'ADMIN'},
         {label: 'AGRICULTURE', value: 'AGRICULTURE'},
         {label: 'AUTOMOTIVE_SALES', value: 'AUTOMOTIVE_SALES'},

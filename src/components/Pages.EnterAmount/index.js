@@ -193,7 +193,7 @@ const Pages_EnterAmt = (props: Props) => {
                                         </View>
                                         {
                                             [
-                                                Util.Constants.TRANSACTION_REQUEST_TYPES.COUNT_MONEYGRAM,
+                                                Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
                                             ].indexOf(props.txnType) > -1 &&
                                             <View style={style.row}>
                                                 <Text size={4} style={{}}>
@@ -261,7 +261,7 @@ const Pages_EnterAmt = (props: Props) => {
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.COUNT_MONEYGRAM,
+                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
                                     ].indexOf(props.txnType) > -1 &&
                                     <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
                                            component={SelectInput} style={{marginVertical: 10}}
@@ -280,7 +280,7 @@ const Pages_EnterAmt = (props: Props) => {
                                            component={InputField}/>
                                 }
                                 {
-                                    props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.COUNT_MONEYGRAM &&
+                                    props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM &&
                                     <Field name={'promoCode'} label={'Promo Code'} placeholder={'Optional'}
                                            component={InputField}/>
                                 }

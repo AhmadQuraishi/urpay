@@ -454,7 +454,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         } else if (props.transferType === 'internationalBenef') {
             const response = await API.API_Calls.MoneyGram.validateMoneyGramTransfer({
                 sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
+                sourceConsumerId: reduxState.UserDetails.consumerId,
+                deliveryOption: props.sendTo.deliveryOption,
                 sendAmount: enteredAmount,
+                transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
                 receiveCountry: props.sendTo.countryCode,
                 receiverLastName: props.sendTo.lastName,
                 receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},

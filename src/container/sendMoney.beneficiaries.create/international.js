@@ -32,12 +32,10 @@ export type InternationalStaticFields = {
     _id: string,
     _occupation: string,
     _firstName: string,
-    _middleName: string,
     _lastName: string,
-    _address: string,
-    _citizenship: string,
     _mobile: string,
     _purposeOfTransfer: string,
+    _phoneCountryCode: string,
     _relationship: string,
 }
 
@@ -72,7 +70,6 @@ export const InternationalTransfer = (props: Props): * => {
             }
 
             //setup dropdown options
-            console.log(response.body.countriesList);
             const countriesList = response.body.countriesList.map(country => ({
                 label: country.countryName,
                 value: country.countryCode,
@@ -163,17 +160,17 @@ export const InternationalTransfer = (props: Props): * => {
                         {label: 'Country Code', value: values._countryCode},
                     ],
                     dataToSend: {
-                        address: values._address,
-                        citizenship: values._citizenship,
                         countryCode: values._countryCode,
-                        currency: values._currency,
-                        fatherName: values._middleName,
+                        receiverCurrency: values._currency,
                         firstName: values._firstName,
                         lastName: values._lastName,
                         mobile: values._mobile,
+                        deliveryOption: values._deliveryOption,
                         nickName: values._nickname,
                         purposeOfTransaction: values._purposeOfTransfer,
                         relationship: values._relationship,
+                        occupation: values._occupation,
+                        receiverPhoneCountryCode: values._phoneCountryCode,
                         type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
                         dynamicFields: {
                             keyValuePair: dynamicFields,

@@ -99,45 +99,37 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-            <Field name={`_idType`} component={SelectInput}
+            <Field name={`_idType`} component={SelectInput} validate={validateStaticFields.bind(this, 'mandatory')}
                    label={'ID Type'} placeholder={'dd-mm-yyyy'}
                    options={Util.Constants.MONEY_GRAM_ID_TYPES_OPTIONS} style={style.fieldStyle}/>
-            <Field name={`_id`} component={InputField}
+            <Field name={`_id`} component={InputField} validate={validateStaticFields.bind(this, 'mandatory')}
                    label={'ID'} placeholder={'Please enter'} style={style.fieldStyle}/>
             <Field name={`_occupation`} component={SelectInput}
-                   label={'Occupation'} placeholder={'Please select'}
-                   options={Util.Constants.OCCUPATION_OPTIONS} style={style.fieldStyle}/>
-
+                   label={'Occupation'} validate={validateStaticFields.bind(this, 'mandatory')}
+                   placeholder={'Please select'}
+                   options={Util.Constants.MONEY_GRAM_OCCUPATION_OPTIONS} style={style.fieldStyle}/>
             <Field name={`_firstName`} label={'First Name'} keyboardType={'default'}
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
-                   style={style.fieldStyle}/>
-            <Field name={`_middleName`} label={'Middle Name'} keyboardType={'default'}
-                   component={InputField} placeholder={'optional'}
                    style={style.fieldStyle}/>
             <Field name={`_lastName`} label={'Last Name'} keyboardType={'default'}
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-            <Field name={`_mobile`} label={'Last Name'} keyboardType={'default'}
+            <Field name={`_phoneCountryCode`} label={'Country Code'} keyboardType={'numeric'}
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-
-            <Field name={`_address`} label={'Address'} keyboardType={'default'}
-                   component={InputField} placeholder={'Please enter'}
-                   validate={validateStaticFields.bind(this, 'mandatory')}
-                   style={style.fieldStyle}/>
-            <Field name={`_citizenship`} label={'Citizenship'} keyboardType={'default'}
-                   component={InputField} placeholder={'Please enter'}
-                   validate={validateStaticFields.bind(this, 'mandatory')}
-                   style={style.fieldStyle}/>
-            <Field name={`_mobile`} label={'Mobile'} keyboardType={'default'}
+            <Field name={`_mobile`} label={'Mobile'} keyboardType={'numeric'}
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
             <Field name={`_relationship`} label={'Relationship'}
                    component={SelectInput} options={Util.Constants.RELATION_SHIP_LIST}
+                   validate={validateStaticFields.bind(this, 'mandatory')}
+                   style={style.fieldStyle}/>
+            <Field name={`_purposeOfTransfer`} label={'Purpose of transfer'}
+                   component={SelectInput} options={Util.Constants.MONEY_GRAM_PURPOSE_OF_TRANSFER}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
             {

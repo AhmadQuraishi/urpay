@@ -71,6 +71,7 @@ export type CreateBeneficiaryReqType = {
     mobile: string,
     nickName: string,
     relationship: string,
+    deliveryOption: string,
     type: string
 }
 
@@ -136,6 +137,7 @@ export type GetBeneficiaryDetailsResType = {
     occupation: string,
     otherRelationship: string,
     purposeOfTransaction: string,
+    deliveryOption: string,
     dynamicFields: { fieldName: string, fieldValue: string }[]
 }
 

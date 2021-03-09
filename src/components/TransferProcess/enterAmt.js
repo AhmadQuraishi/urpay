@@ -49,7 +49,7 @@ export const TransferProcess_EnterAmt = (props: Props) => {
             case 'toBeneficiary':
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.COUT_SARIE;
             case 'internationalBenef':
-                return Util.Constants.TRANSACTION_REQUEST_TYPES.COUNT_MONEYGRAM;
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM;
             default:
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY;
         }

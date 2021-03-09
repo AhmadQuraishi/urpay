@@ -146,7 +146,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
              case Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY:
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY
             default:
-                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA
 
         }
 

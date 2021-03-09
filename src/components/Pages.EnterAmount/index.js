@@ -160,7 +160,7 @@ const Pages_EnterAmt = (props: Props) => {
 
   };
   const returnedTopUp = async () => {
-    const topUp = ["5", "6", "7"];
+    const topUp = ["101", "103", "102"];
     try {
       const [visaLimit, masterLimit, madaLimit] = await Promise.all([
 
@@ -290,7 +290,8 @@ const Pages_EnterAmt = (props: Props) => {
               <View style={{ flex: 1 }}>
                 {props.showAccountInfo &&
                   <View>
-                    {(isTopUp(props.txnType)&&cards.length !== 0) ?
+                    {isTopUp(props.txnType) ?
+                   cards.length !== 0 &&
                       <View style={{flex:1}}>
                         {
                       cards.map((element, index) => {

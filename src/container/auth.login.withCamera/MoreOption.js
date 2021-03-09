@@ -56,7 +56,7 @@ export const MoreOptions = (props: Props): any => {
             dispatch(ClearReducer());
             API.clearHeaderData();
             dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
-            dispatch(SetToast("complete wipe", "success"));
+            dispatch(SetToast(t('general.messages.22'), "success"));
             navigation.navigate('Registration');
         }
         catch(e){

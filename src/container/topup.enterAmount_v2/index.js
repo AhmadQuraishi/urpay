@@ -140,8 +140,9 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
         this.props.navigation.goBack();
     };
     transactionTypeDecider =()=>{
-        const topUpOptionId =this.props.route.params
-
+        const { topUpOptionId } =this.props.route.params
+        console.log("here it is ",topUpOptionId);
+        console.log("the ID",Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY);
         switch(topUpOptionId){
              case Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY:
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY

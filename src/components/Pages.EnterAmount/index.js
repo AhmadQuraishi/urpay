@@ -34,6 +34,7 @@ import { EnterAmount_SplitBillGroup } from "./splitBillGroup";
 import { EnterAmount_LimitInfo } from "./limitInfo";
 import Icons from "../Icons";
 import { SetToast } from "../../redux/redux.actions/setToast";
+import { ActivityIndicator } from "../ActivityIndicator";
 
 
 export type EnterAmountExtraFieldsType = { includeFees?: boolean, purposeOfTransfer?: string, description?: stting }
@@ -89,7 +90,7 @@ const Pages_EnterAmt = (props: Props) => {
       setLoader(true);
       const tierLimits = reduxState.UserDetails.tierDetails.allowedTransactionRequestTypes;
       const txnLimitDetails = _.find(tierLimits, { transactionRequestTypeCode: props.txnType });
-      console.log("here are the details",tierLimits);
+      console.log("here are the details",props.txnType);
       if (txnLimitDetails !== undefined) {
         if (isTopUp(props.txnType)) {
 
@@ -291,7 +292,10 @@ const Pages_EnterAmt = (props: Props) => {
                 {props.showAccountInfo &&
                   <View>
                     {isTopUp(props.txnType) ?
-                   cards.length !== 0 &&
+                      loading===true?<View style={{flex:1,justifyContent:"center",alignItems:"center"}}>
+                        <ActivityIndicator size={"large"}/>
+                      </View>:
+                   cards.length === 0 ?null:
                       <View style={{flex:1}}>
                         {
                       cards.map((element, index) => {

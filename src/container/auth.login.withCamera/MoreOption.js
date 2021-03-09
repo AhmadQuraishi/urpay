@@ -37,19 +37,19 @@ export const MoreOptions = (props: Props): any => {
             let poi = await AsyncStorage.getItem("poiNumber")
             console.log("here is you poi",poi);
 
-            //
-            // const response = await API.API_Calls.Authentication.removeDevice({
-            //     poiNumber: poi,
-            //     deviceId: getUniqueId(),
-            //     removalType:"TRUSTED"
-            //
-            // })
-            // if(response.withError===true){
-            //     dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger",true));
-            //     console.log("log error");
-            //     props.close
-            //     return;
-            // }
+
+            const response = await API.API_Calls.Authentication.removeDevice({
+                poiNumber: poi,
+                deviceId: getUniqueId(),
+                removalType:"TRUSTED"
+
+            })
+            if(response.withError===true){
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger",false));
+                console.log("log error");
+                props.close
+                return;
+            }
             await AsyncStorage.clear();
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SHOW_TOUR, 'false');
             await Util.Functions.ResetBio();
@@ -62,7 +62,7 @@ export const MoreOptions = (props: Props): any => {
         catch(e){
             console.log(e);
             props.close
-            dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger",true));
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger",false));
         }
 
     };

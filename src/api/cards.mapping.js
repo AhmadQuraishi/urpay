@@ -83,7 +83,7 @@ class CardsMapping {
             cardDetails: {
               responseCardIdentifier: {
                 pan: elm.CardDetails.ResponseCardIdentifier?.Pan,
-                maskedPan: elm.CardDetails.ResponseCardIdentifier?.MaskedPan,
+                maskedPan: elm.CardDetails.ResponseCardIdentifier?.MaskedPan.replace("_", "***"),
                 vPan: elm.CardDetails.ResponseCardIdentifier?.VPan,
                 seqno: elm.CardDetails.ResponseCardIdentifier?.Seqno,
               },
@@ -983,16 +983,16 @@ class CardsMapping {
 
     cardFailoverManageReq(req: CardFailoverManageReqType): any {
         return ({
-            Vpan: req.Vpan,
-            customerCode: req.customerCode,
-            accountPriorityEntryList: req.accountPriorityEntryList.map(element => (
-                {
-                    accountIdentifier: {
-                        accountNumber: element.accountIdentifier.accountNumber,
-                        institutionCode: element.accountIdentifier.institutionCode,
-                    },
-                    priority: element.priority,
-                })),
+          Vpan: req.Vpan,
+          CustomerCode: req.CustomerCode,
+          AccountPriorityEntryList: req.AccountPriorityEntryList.map(element => (
+            {
+              AccountIdentifier: {
+                AccountNumber: element.AccountIdentifier.AccountNumber,
+                InstitutionCode: element.AccountIdentifier.InstitutionCode,
+              },
+              Priority: element.Priority,
+            })),
 
         });
 

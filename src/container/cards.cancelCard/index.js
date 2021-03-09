@@ -47,7 +47,7 @@ export const Card_Cancel = (props: Props) => {
     props.navigation.goBack();
   };
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, backgroundColor: AppStyles.body_bg_color_4 }}>
       <AppHeader headerText={t("cards.cancelCard")} leftIcon={{ icon: "Back", action: goBack }}
                  style={{ backgroundColor: AppStyles.primary_color_2 }} />
       <View>

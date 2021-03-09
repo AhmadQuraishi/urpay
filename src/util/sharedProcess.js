@@ -144,16 +144,17 @@ class SharedProcess {
                     reject(walletDetails);
                     return;
                 } else {
-                    userDetails =
-                        {
-                            consumerName: {en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar},
-                            consumerFirstName: {
-                                en: consumerDetails.body.firstName.en,
-                                ar: consumerDetails.body.firstName.ar,
-                            },
-                            status: consumerDetails.body.status,
-                            consumerStatus: consumerDetails.body.status,
-                            showingNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.name.en : consumerDetails.body.name.ar,
+                    console.log("here is your respnse", consumerDetails.body);
+                  userDetails =
+                    {
+                      consumerName: { en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar },
+                      consumerFirstName: {
+                        en: consumerDetails.body.firstName.en,
+                        ar: consumerDetails.body.firstName.ar,
+                      },
+                      status: consumerDetails.body.status,
+                      consumerStatus: consumerDetails.body.status,
+                      showingNameBasedOnLang: req.lang === "en" ? consumerDetails.body.name.en : consumerDetails.body.name.ar,
                             showingFirstNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.firstName.en : consumerDetails.body.firstName.ar,
                             showProfilePic: consumerDetails.body.showProfilePic,
                             poiNumber: consumerDetails.body.poiNumber,

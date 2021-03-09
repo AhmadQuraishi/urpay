@@ -71,6 +71,7 @@ export const TransactionsList = (props: Props) => {
                     pageNumber: pageDetails.current.pageNumber + 1,
                     numberOfRecords: response.body.transactionsCount,
                 };
+
                 const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.transactions);
                 setData(newData);
             }

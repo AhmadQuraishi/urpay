@@ -54,21 +54,21 @@ class API extends _APIErrorCodes {
             'X-OTP-Token': data.otpToken || this.headerData.otpToken,
             'X-Principle-Id': data.principleId || this.headerData.principleId,
             'X-Principle-Type': data.principleType || this.headerData.principleType,
-            'X-List-VPAN-Token': data.cardsToken || this.headerData.cardsToken,
-            'X-Encryption-Key': data.cardEncryption || this.headerData.cardEncryption,
+            "X-List-VPAN-Token": data.cardsToken || this.headerData.cardsToken,
+            "X-Encryption-Key": data.cardEncryption || this.headerData.cardEncryption,
         };
         //update previous header if there is any update
-        this.headerData = {...this.headerData, data};
+        this.headerData = { ...this.headerData, data };
         // for (const hed in this.headerData) {
         //     if (this.headerData[hed] === undefined) {
         //         delete this.headerData[hed];
         //     }
         // }
-        // for (const hed in newHeader) {
-        //     if (newHeader[hed] === undefined) {
-        //         delete newHeader[hed];
-        //     }
-        // }
+        for (const hed in newHeader) {
+            if (newHeader[hed] === undefined) {
+                delete newHeader[hed];
+            }
+        }
         return (newHeader);
     };
 

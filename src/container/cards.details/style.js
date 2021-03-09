@@ -66,7 +66,7 @@ const style = StyleSheet.create({
     // paddingBottom: AppStyles.page_padding,
     paddingHorizontal: 0,
     borderRadius: 0,
-    // marginBottom: 10,
+    marginTop: 20,
     //flex:1,
     //top:-200
   },

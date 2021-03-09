@@ -561,16 +561,16 @@ export type CardClaimsInquiryResType = {
 }[]
 
 export type CardFailoverManageReqType = {
-    Vpan: string,
-    customerCode: string,
-    accountPriorityEntryList:
-        {
-            accountIdentifier: {
-                accountNumber: string,
-                institutionCode: string
-            },
-            priority: number
-        }[]
+  Vpan: string,
+  CustomerCode?: string,
+  AccountPriorityEntryList:
+    {
+      AccountIdentifier: {
+        AccountNumber?: string,
+        InstitutionCode: string
+      },
+      Priority: number
+    }[]
 
 }
 export type CardFailoverManageResType = {}

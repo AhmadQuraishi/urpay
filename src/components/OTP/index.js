@@ -12,13 +12,15 @@ import {GradientContainer} from '../GradientContainer';
 
 
 type OTPComponentType = {
-    title: string,
-    message: string,
-    submitting: boolean,
-    onSubmit: (otp: string)=>Promise<{}>,
-    animationStart: 'bottom' | 'right',
-    resendAction: ()=>void,
-    close: ()=>void,
+  title: string,
+  message: string,
+  submitting: boolean,
+  onSubmit: (otp: string)=>Promise<{}>,
+  animationStart: "bottom" | "right",
+  resendAction: ()=>void,
+  close: ()=>void,
+  setForceResend: ()=>void,
+  forceResend: boolean
 }
 type State = {
     showOTPFields: boolean,
@@ -86,8 +88,9 @@ class OTP extends React.Component<OTPComponentType, State> {
                         </Text>
                     </View>
                     {this.state.showOTPFields &&
-                    <OTPInputField onSubmit={this.props.onSubmit} count={4} resendAction={this.props.resendAction}
-                                   ref={this.otpFieldsRef}/>}
+                    <OTPInputField setForceResend={this.props.setForceResend} forceResend={this.props.forceResend}
+                                   onSubmit={this.props.onSubmit} count={4} resendAction={this.props.resendAction}
+                                   ref={this.otpFieldsRef} />}
                 </PageContainer>
                 <Loader visible={this.props.submitting}/>
             </GradientContainer>

@@ -49,15 +49,14 @@ export const Lock_Card = (props: Props) => {
                 UpdateAllCards: true,
 
             });
-            console.log('___________________________ERROR OR SOMETHING');
-            console.log(response);
-            console.log('___________________________ERROR OR SOMETHING');
+
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 console.log('WE REACHED AFTER TH API OF LOCK BUT WITH AN ERROR');
                 return;
             } else {
-                props.navigation.reset({index: 0, routes: [{name: PrivateRoutes.CARDS.CARDS_LIST}]});
+                dispatch(SetToast("your card has been safely locked", "success"));
+                props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
             }
         } catch (e) {
             console.log('first catch');
@@ -78,17 +77,17 @@ export const Lock_Card = (props: Props) => {
         // props.navigation.reset({index: 0, routes: [{name: PrivateRoutes.CARDS.CARDS_LIST}]});
     };
     return (
-        <View style={{flex: 1}}>
-            <AppHeader headerText={t('cards.lockCardTitle')} leftIcon={{icon: 'Back', action: goBack}}
-                       style={{backgroundColor: AppStyles.primary_color_2}}/>
-            <View>
-                <View style={{paddingVertical: 20}}>
-                    <Text size={6} weight={"bold"}
-                          style={{ color: AppStyles.base_color_5, marginLeft: 20, padding: 15 }}>"SELECTED
-                        CARD"</Text>
-                    <View>
-                        <Cards_CreditCard2 type={"VISA"}
-                                           cardNum={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
+      <View style={{ flex: 1, backgroundColor: AppStyles.body_bg_color_4 }}>
+          <AppHeader headerText={t("cards.lockCardTitle")} leftIcon={{ icon: "Back", action: goBack }}
+                     style={{ backgroundColor: AppStyles.primary_color_2 }} />
+          <View>
+              <View style={{ paddingVertical: 20 }}>
+                  <Text size={6} weight={"bold"}
+                        style={{ color: AppStyles.base_color_5, marginLeft: 20, padding: 15 }}>"SELECTED
+                      CARD"</Text>
+                  <View>
+                      <Cards_CreditCard2 type={"VISA"}
+                                         cardNum={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
                                            userName={props.route.params.cardDetails.cardDetailsList[0].cardDetails.fullName}
                                            maskPan={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan}
                                            style={style.cards} key={0}

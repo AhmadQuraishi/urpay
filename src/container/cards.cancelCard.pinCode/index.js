@@ -86,7 +86,6 @@ export const Cancel_Card_Passcode = (props: Props) => {
 
         return;
       } else {
-
         props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
       }
     } catch (e) {

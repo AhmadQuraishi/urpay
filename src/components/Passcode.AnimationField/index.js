@@ -44,11 +44,11 @@ class PasscodeAnimationsFields extends React.Component<Props, State> {
 
         //set animation fields in the state and start mount animation.
         this.setState({
-            animationVariables: animationsList,
+          animationVariables: animationsList,
         }, () => {
-            Animated.timing(this.mountAnimation, {toValue: 1, duration: 500, useNativeDriver: false}).start();
-        })
-
+          Animated.timing(this.mountAnimation, { toValue: 1, duration: 500, useNativeDriver: false }).start();
+        });
+      this.setState({ passcode: "" });
     }
 
 
@@ -95,7 +95,8 @@ class PasscodeAnimationsFields extends React.Component<Props, State> {
             await this.props.onSubmit(data);
         } catch (e) {
             // will reject the promise in case we need to clear the fields.
-            this.clearFields(true);
+          this.clearFields(true);
+          this.inputPressed();
 
         }
     }

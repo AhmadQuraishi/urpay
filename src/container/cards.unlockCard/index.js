@@ -78,7 +78,7 @@ export const Unlock_Card = (props: Props) => {
     // props.navigation.reset({index: 0, routes: [{name: PrivateRoutes.CARDS.CARDS_LIST}]});
   };
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, backgroundColor: AppStyles.body_bg_color_4 }}>
       <AppHeader headerText={t("cards.unlockCardTitle")} leftIcon={{ icon: "Back", action: goBack }}
                  style={{ backgroundColor: AppStyles.primary_color_2 }} />
       <View>

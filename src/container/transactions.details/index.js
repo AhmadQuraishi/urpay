@@ -47,7 +47,8 @@ export const TransactionDetails = (props) => {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
                 const mapping = Util.Functions.GetTransactionDetailsData(response.body);
-                setData(mapping);
+                console.log("here i you maping ", mapping);
+              setData(mapping);
             }
         } catch (e) {
             // setData({});

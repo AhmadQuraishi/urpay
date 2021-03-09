@@ -48,9 +48,11 @@ import { Cancel_Card_Passcode } from "../container/cards.cancelCard.pinCode";
 import { Lock_Card } from "../container/cards.lockCard";
 import { Requests_BulkRequest } from "../container/requests.bulkRequest";
 import { Change_PinCode_Passcode_Success } from "../container/cards.changePin.success";
-Unlock_Card;
+
 import { Lock_Card_Passcode } from "../container/cards.lockCard.passCode";
 import { Unlock_Card } from "../container/cards.unlockCard";
+import { Card_AutoFund } from "../container/cards.autoFund";
+import { Card_Dispute } from "../container/cards.dispute";
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -61,7 +63,7 @@ const DashboardRoutes = () => {
   return (
     <StackNavigation.Navigator headerMode={"none"}>
       <StackNavigation.Screen name={"dashboard"} component={Dashboard} />
-            <StackNavigation.Screen name={'Profile'} component={Profile}/>
+      <StackNavigation.Screen name={"Profile"} component={Profile} />
             <StackNavigation.Screen name={'TopupList'} component={TopupList}/>
             <StackNavigation.Screen name={'TopupEnterAmount'} component={Topup_EnterAmount_V2}/>
             <StackNavigation.Screen name={'TopupCardManage'} component={Topup_CardManagement}/>
@@ -138,7 +140,8 @@ const CardsListRoutes = () => {
 
           <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD_PASSCODE} component={Cancel_Card_Passcode} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD_PASSCODE} component={Lock_Card_Passcode} />
-
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CARD_AUTOFUND} component={Card_AutoFund} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CARD_DISPUTE} component={Card_Dispute} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.UNLOCK_CARD} component={Unlock_Card} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD} component={Lock_Card} />
         </StackNavigation.Navigator>

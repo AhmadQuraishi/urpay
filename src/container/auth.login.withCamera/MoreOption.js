@@ -1,41 +1,69 @@
 // @flow
 import * as React from 'react';
 import {Modal, ScrollView, View} from 'react-native';
-import {useNavigation} from '@react-navigation/core';
-import {useDispatch} from 'react-redux';
-import AsyncStorage from '@react-native-community/async-storage';
+import { useNavigation } from "@react-navigation/core";
+import { useDispatch, useSelector } from "react-redux";
+import AsyncStorage from "@react-native-community/async-storage";
 import API from '../../api';
-import {AppHeader} from '../../components/AppHeader';
-import {Navigation_MoreNav_Item} from '../../components/Navigation.moreNav/navItem';
-import {Util} from '../../util';
-import {ClearReducer} from '../../redux/redux.actions/clearRedcuers';
-import {LOGIN_STATUS, SetLoginStatus} from '../../redux/redux.actions/setLoginStatus';
-import {useTranslation} from 'react-i18next';
-import PageContainer from '../../components/PageContainer';
-import style from '../../components/Navigation.moreNav/_style';
-import Text from '../../components/Text';
-import {AppStyles} from '../../App.style';
-import {getBuildNumber, getVersion} from 'react-native-device-info';
+import { AppHeader } from "../../components/AppHeader";
+import { Navigation_MoreNav_Item } from "../../components/Navigation.moreNav/navItem";
+import { Util } from "../../util";
+import { ClearReducer } from "../../redux/redux.actions/clearRedcuers";
+import { LOGIN_STATUS, SetLoginStatus } from "../../redux/redux.actions/setLoginStatus";
+import { useTranslation } from "react-i18next";
+import PageContainer from "../../components/PageContainer";
+import style from "../../components/Navigation.moreNav/_style";
+import Text from "../../components/Text";
+import { AppStyles } from "../../App.style";
+import { getBuildNumber, getUniqueId, getVersion } from "react-native-device-info";
+import type { ReducerTypes } from "../../redux/redux.reducers";
+import { SetToast } from "../../redux/redux.actions/setToast";
 
 
 type Props = {
-    show: boolean,
-    close: ()=>void,
+  show: boolean,
+  close: ()=>void,
 };
 export const MoreOptions = (props: Props): any => {
-    const {t} = useTranslation();
-    const dispatch = useDispatch();
+  const { t } = useTranslation();
+  const reduxState: ReducerTypes = useSelector(state => state);
+  const dispatch = useDispatch();
     const navigation = useNavigation();
 
 
     const logout = async () => {
+      console.log("we are in log in");
+      try {
+        let poi = await AsyncStorage.getItem("poiNumber");
+        console.log("here is you poi", poi);
+
+
+        const response = await API.API_Calls.Authentication.removeDevice({
+          poiNumber: poi,
+          deviceId: getUniqueId(),
+          removalType: "TRUSTED",
+
+        });
+        if (response.withError === true) {
+          dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger", false));
+          console.log("log error");
+          props.close;
+          return;
+        }
         await AsyncStorage.clear();
-        await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SHOW_TOUR, 'false');
+        await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SHOW_TOUR, "false");
         await Util.Functions.ResetBio();
         dispatch(ClearReducer());
         API.clearHeaderData();
         dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
-        navigation.navigate('Registration');
+        dispatch(SetToast(t("general.messages.22"), "success"));
+        navigation.navigate("Registration");
+      } catch (e) {
+        console.log(e);
+        props.close;
+        dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger", false));
+      }
+
     };
 
     const changeLanguage = async (lang) => {

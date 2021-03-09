@@ -92,20 +92,33 @@ export const Cards_Details = (props: Props) => {
             vPan: props.vPan,
             cardDetails: props.cardDetails,
         });
-        // dispatch(SetComingSoon(true));
-        // return;
-        // console.log('WHATS  IN THIS PROP________----_-');
-        // console.log(props.cardDetails);
     };
-    // const labelLock=(action)=>{
-    //     if(lockUCard==="lockCard"){
-    //         setLabel(t(`general.cards.lockCard`))
-    //
-    //     }else{
-    //         setLabel(t(`general.cards.unLockCard`))
-    //     }
-    //
-    // }
+    const autoFund = () => {
+        console.log(props.cardDetails);
+
+        props.navigation.push(PrivateRoutes.CARDS.CARD_AUTOFUND, {
+            vPan: props.vPan,
+            cardDetails: props.cardDetails,
+        });
+    };
+    const replacementRequest = () => {
+        console.log(props.cardDetails);
+        // console.log('_________________________RUBA IS THE ');
+        // props.navigation.push(PrivateRoutes.CARDS.REPLACEMENT_CARD, {
+        //     vPan: props.vPan,
+        //     cardDetails: props.cardDetails,
+        // });
+    };
+    const dispute = () => {
+        console.log(props.cardDetails);
+        console.log("_________________________RUBA IS THE ");
+        props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE, {
+            vPan: props.vPan,
+            cardDetails: props.cardDetails,
+        });
+    };
+
+
     const actions = [
         label, {
             label: t("general.changePin"),
@@ -128,19 +141,19 @@ export const Cards_Details = (props: Props) => {
     }, {
         label: t('general.managment'), elements: [
             {
-                title: t('Automatic Funding'),
-                summary: t('Auto withdrawel settings for insufficient funds'),
-                action: changePin,
+                title: t("Automatic Funding"),
+                summary: t("Auto withdrawel settings for insufficient funds"),
+                action: autoFund,
             }
             , {
-                title: t('Request a replacment'),
-                summary: t('is your card lost or stolens'),
-                action: changePin,
+                title: t("Request a replacment"),
+                summary: t("is your card lost or stolens"),
+                action: replacementRequest,
             },
             {
-                title: t('Disputes'),
-                summary: t('Manage and track your claims'),
-                action: changePin,
+                title: t("Disputes"),
+                summary: t("Manage and track your claims"),
+                action: dispute,
             }],
     }];
 
@@ -180,9 +193,9 @@ export const Cards_Details = (props: Props) => {
                             style={{
                                 color: AppStyles.base_color_6,
                                 marginTop: 2,
-                                marginHorizontal: 30,
+                                marginHorizontal: 10,
                                 fontSize: 12,
-                                fontWeight: '600',
+                                fontWeight: "600",
                             }}>
                             {elm.label}
                         </Text>
@@ -190,7 +203,7 @@ export const Cards_Details = (props: Props) => {
                             elm.elements.map(elements => (
                               <View style={style.functionsLine}>
                                   <TouchableOpacity disabled={disabled}
-                                                    onPress={changePin.action} style={style.cardFunctionList}>
+                                                    onPress={elements.action} style={style.cardFunctionList}>
                                       <View>
                                           <Text style={{
                                               color: AppStyles.base_color_1,

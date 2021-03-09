@@ -23,7 +23,7 @@ import { useTranslation } from "react-i18next";
 import Switcher from "../inputFields/Switcher";
 import { AppStyles } from "../../App.style";
 import type { ReducerTypes } from "../../redux/redux.reducers";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import InputField from "../inputFields/TextInputField";
 import { Form } from "../Form";
 import FormBody from "../FormBody";
@@ -33,6 +33,8 @@ import { EnterAmount_AmountSection } from "./amountSection";
 import { EnterAmount_SplitBillGroup } from "./splitBillGroup";
 import { EnterAmount_LimitInfo } from "./limitInfo";
 import Icons from "../Icons";
+import { SetToast } from "../../redux/redux.actions/setToast";
+
 
 export type EnterAmountExtraFieldsType = { includeFees?: boolean, purposeOfTransfer?: string, description?: stting }
 export type EnterAmountActionType = (enteredAmt: string, formatedAmt: string, extraFields: EnterAmountExtraFieldsType) => void
@@ -50,7 +52,6 @@ type Props = {
   /*this will be used in case we need to show a message.
   ex:when we try to send a money for non URPay mobile
   * */
-
   message: string,
   action: (enteredAmt: string, formatedAmt: string, extraFields: { includeFees?: boolean, purposeOfTransfer?: string, note?: string, description?: stting, }) => void,
   disableButton: boolean,
@@ -70,6 +71,8 @@ const Pages_EnterAmt = (props: Props) => {
   const infoLimitsDetails = React.useRef<InfoLimitsType>({});
   const amountToSend = React.useRef(0);
   const shakeAnimation = React.useRef(new Animated.Value(0)).current;
+  const dispatch = useDispatch();
+
 
   React.useEffect(() => {
     getConsumedLimit();
@@ -82,24 +85,33 @@ const Pages_EnterAmt = (props: Props) => {
    */
   const getConsumedLimit = async () => {
     try {
+
       setLoader(true);
       const tierLimits = reduxState.UserDetails.tierDetails.allowedTransactionRequestTypes;
       const txnLimitDetails = _.find(tierLimits, { transactionRequestTypeCode: props.txnType });
+      console.log("here are the details",tierLimits);
       if (txnLimitDetails !== undefined) {
+        if (isTopUp(props.txnType)) {
+
+          await returnedTopUp();
+        }
+        else{
+          console.log("here are the details",txnLimitDetails);
+          console.log("34.246.12.93:14301",props.txnType);
         const response = await API.API_Calls.ConsumerMng.getWalletConsumedLimit({
           walletId: reduxState.UserDetails.wallets[0].id,
           transactionId: txnLimitDetails.transactionRequestTypeId,
         });
 
         if (response.withError === false) {
-          const topUp = [Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA, Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA, Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER];
-          if (topUp.includes(props.txnType)) {
-            setConsumedLimit(response.body.length ? response.body[0].incomingMonthlyConsumption : 0);
-          } else {
-            setConsumedLimit(response.body.length ? response.body[0].outgoingMonthlyConsumption : 0);
-          }
+          console.log("here is  props.txnType",props.txnType);
+            setConsumedLimit(response.body.length ?
+              (props.txnType===Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY)?
+                response.body[0].incomingMonthlyConsumption:response.body[0].outgoingMonthlyConsumption
+              : 0);
+
           const groupDetails = _.find(reduxState.UserDetails.tierDetails.allowedTransactionGroups, { transactionGroupId: response.body[0].transactionGroupId });
-          await returnedLimit();
+
 
           if (groupDetails !== undefined) {
             infoLimitsDetails.current = {
@@ -111,16 +123,17 @@ const Pages_EnterAmt = (props: Props) => {
           }
         } else {
           setConsumedLimit(0);
-        }
+        }}
       }
       setLoader(false);
     } catch (e) {
       Util.Functions.Logging(e, "info");
+      dispatch(SetToast("cannot display limits ", "danger"));
       setLoader(false);
     }
   };
 
-  const setLimit = async (tierLimits) => {
+  const setToUpLimit = async (tierLimits) => {
     console.log("here is the array", tierLimits);
     const myArray = [Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA, Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER, Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA];
     let mapped = tierLimits.map(element => {
@@ -146,9 +159,8 @@ const Pages_EnterAmt = (props: Props) => {
     }
 
   };
-  const returnedLimit = async () => {
-    const topUp = ["101", "103", "102"];
-
+  const returnedTopUp = async () => {
+    const topUp = ["5", "6", "7"];
     try {
       const [visaLimit, masterLimit, madaLimit] = await Promise.all([
 
@@ -175,15 +187,13 @@ const Pages_EnterAmt = (props: Props) => {
       let visaResponse = { ...visaLimit.body[0], transactionRequestTypeCode: topUp[0] };
       let masterResponse = { ...masterLimit.body[0], transactionRequestTypeCode: topUp[1] };
       let madaResponse = { ...madaLimit.body[0], transactionRequestTypeCode: topUp[2] };
-      console.log("here is first one ",visaResponse);
-      console.log("here is second one ",masterResponse);
-      const limit = await setLimit([visaResponse, masterResponse, madaResponse]);
-      console.log(limit);
+      console.log("fgfdbfgfxvffbfbdfbf",visaResponse);
+      const limit = await setToUpLimit([visaResponse, masterResponse, madaResponse]);
       setCards(limit);
 
 
     } catch (e) {
-      console.log(e);
+      dispatch(SetToast("cannot display limits ", "danger"));
     }
 
   };
@@ -193,34 +203,44 @@ const Pages_EnterAmt = (props: Props) => {
    * get transaction max limit based on transaction type
    * @returns {number|*|number}
    */
-  const getTxnLimitMax = (array) => {
-    const myArray = [Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA,
-      Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER,
-      Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA];
-    const tierLimits = reduxState.UserDetails.tierDetails.allowedTransactionRequestTypes;
-    //
-    console.log(array);
 
-    let creditLimits = myArray.map(element => {
-      return (_.find(tierLimits, function(o) {
-        return element === o.transactionRequestTypeCode;
-      }));
-    });
-    console.log("here is creditLimits", creditLimits);
-    const txnLimitDetails = _.filter(tierLimits, function(o) {
-      return (myArray.includes(o.transactionRequestTypeCode));
-    });
-    const max = _.maxBy(txnLimitDetails, function(o) {
-      return (o.maxTransactionAmountLimit);
-    });
+  const isTopUp = (type) => {
+    return [Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA,
+      Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER,
+      Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA].includes(type);
+  };
+
+  const getTxnLimitMax = () => {
+    let tierLimits = reduxState.UserDetails.tierDetails.allowedTransactionRequestTypes;
+    console.log("here are the tir Limit");
+    let txnLimitDetails;
+    if (isTopUp(props.txnType)) {
+      let txnLimits = tierLimits.filter(element => isTopUp(element.transactionRequestTypeCode));
+      console.log("here are the tir Limit",txnLimits);
+
+      txnLimitDetails = _.maxBy(txnLimits, function(o) {
+        return (o.maxTransactionAmountLimit);
+      });
+      console.log("here are aother tings",txnLimitDetails);
+      const creditLimits = txnLimits.map(element => element.maxTransactionAmountLimit);
+      console.log("here are the limits",creditLimits);
+      setCreditCardLimits(creditLimits);
+      infoLimitsDetails.current = {
+        groupInMaxLimit: txnLimitDetails.incomingMonthlyLimit,
+        groupOutMaxLimit: txnLimitDetails.outgoingMonthlyLimit,
+        walletInLimit: reduxState.UserDetails.tierDetails.incomingMonthlyLimit,
+        walletOutLimit: reduxState.UserDetails.tierDetails.outgoingMonthlyLimit,
+      };
+
+    } else {
+      txnLimitDetails = _.find(tierLimits, { transactionRequestTypeCode: props.txnType });
+    }
     if (txnLimitDetails === undefined) {
       setTxnMaxLimit(reduxState.UserDetails.availableBalance);
     } else {
-      console.log("here is your max", max);
-      setTxnMaxLimit(max.maxTransactionAmountLimit || 0);
-
+      setTxnMaxLimit(txnLimitDetails.maxTransactionAmountLimit || 0);
     }
-    setCreditCardLimits(creditLimits);
+
   };
 
   /**
@@ -268,35 +288,36 @@ const Pages_EnterAmt = (props: Props) => {
           ({ handleSubmit, isSubmitting }) => (
             <FormBody handleKeyboard={true}>
               <View style={{ flex: 1 }}>
-                {
-                  props.showAccountInfo &&
+                {props.showAccountInfo &&
                   <View>
-                    {/*<View style={style.row}>*/}
-                    {/*    <Text size={4}>*/}
-                    {/*        {t('topUp.remaining')}: {Util.Functions.MoneyFormat(txnMaxLimit - consumedLimit)}*/}
-                    {/*    </Text>*/}
-                    {/*    <Text size={4}>*/}
-                    {/*        {t('topUp.max')}: {Util.Functions.MoneyFormat(txnMaxLimit)}*/}
-                    {/*    </Text>*/}
-                    {/*</View>*/}
-
-                    {cards.length !== 0 ?
+                    {(isTopUp(props.txnType)&&cards.length !== 0) ?
+                      <View style={{flex:1}}>
+                        {
                       cards.map((element, index) => {
                         return (
                           <View style={style.rowWithIcon}>
                             <Icons name={element.icon} height={30} width={30} fill={"#071e74"} />
                             <View style={style.rowNoBorder}>
                               <Text size={4}>
-                                {t("topUp.remaining")}: {Util.Functions.MoneyFormat(creditCardsLimit[index].maxTransactionAmountLimit - element.incomingMonthlyConsumption)}
+                                {t("topUp.remaining")}: {Util.Functions.MoneyFormat(creditCardsLimit[index] - element.incomingMonthlyConsumption)}
                               </Text>
                               <Text size={4}>
-                                {t("topUp.max")}: {Util.Functions.MoneyFormat(creditCardsLimit[index].maxTransactionAmountLimit)}
+                                {t("topUp.max")}: {Util.Functions.MoneyFormat(creditCardsLimit[index])}
                               </Text>
 
                             </View>
                           </View>
                         );
-                      }) : null}
+                      })}</View> :
+                      <View style={style.row}>
+                      <Text size={4}>
+                    {t("topUp.remaining")}: {Util.Functions.MoneyFormat(txnMaxLimit - consumedLimit)}
+                      </Text>
+                      <Text size={4}>
+                    {t("topUp.max")}: {Util.Functions.MoneyFormat(txnMaxLimit)}
+                      </Text>
+                      </View>}
+
                     <View style={style.row}>
 
                       <Text size={4} style={{}}>

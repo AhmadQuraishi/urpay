@@ -15,7 +15,7 @@ import type {
   CardRiskPreferencesInquiryReqType, CardRiskPreferencesInquiryResType,
   CardFailoverManageReqType, CardFailoverManageResType, CardIssuanceResType,
   CardIssuanceReqType, CreditCardTransactionsInquiryReqType,
-  CreditCardTransactionsInquiryResType, CreditCardStatusUpdateInquiryReqType,
+  CreditCardTransactionsInquiryResType, CreditCardStatusUpdateInquiryReqType, CreditCardStatusUpdateInquiryResType,
 
 } from "./cards.types";
 import { object } from "yup";
@@ -1253,11 +1253,12 @@ class CardsMapping {
         });
     }
 
-  //   return ({
-  //     body: body,
-  //   });
-  //
-  // }
+  creditCardStatusUpdateInquiryRes(res: any): { body: CreditCardStatusUpdateInquiryResType } & APIResponseType {
+    return ({
+      body: res,
+    });
+
+  }
 
 
   creditCardStatusUpdateInquiryReq(req: CreditCardStatusUpdateInquiryReqType): any {

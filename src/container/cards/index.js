@@ -55,21 +55,21 @@ export const Cards = (props: Props) => {
 
     React.useEffect(() => {
         const unsubscribe = props.navigation.addListener('focus', () => {
-            // setCardDetails(null);
-            // setHeightHead(100);
-            // setTop(0);
-            // setvPan(null);
-            // setData(null);
-            // setDisabled(false);
-            // setAnimationListTransform([]);
-            // setAnimationListOpacity([]);
-            // setCardDetailsProp(null);
-            // setLeft(null);
-            // dispatch(SetIsTabsShowing(true));
+            setCardDetails(null);
+            setHeightHead(100);
+            setTop(0);
+            setvPan(null);
+            setData(null);
+            setDisabled(false);
+            setAnimationListTransform([]);
+            setAnimationListOpacity([]);
+            setCardDetailsProp(null);
+            setLeft(null);
+            dispatch(SetIsTabsShowing(true));
         });
 
         callAPI(0);
-        return unsubscribe;
+         return unsubscribe();
     }, []);
 
     const callAPI = async (pageNumber = 0) => {
@@ -193,7 +193,7 @@ export const Cards = (props: Props) => {
 
 
             transformArray.push(Animated.spring(animationListTransform[index], {
-                toValue: {x: 0, y: -(index * 60)},
+                toValue: {x: 0, y: -(index * 80)},
                 // duration: 1500,
                 useNativeDriver: true,
             }));
@@ -216,23 +216,34 @@ export const Cards = (props: Props) => {
 
 
     };
+
     const navigateToDetails = () => {
         setShowCardDetails(true);
     };
+
+
+    const closeCardDetails = () => {
+        setShowCardDetails(false);
+    };
+
     const navigateToList = () => {
-        props.navigation.reset({index: 0, routes: [{name: PrivateRoutes.CARDS.CARDS_LIST}]});
+        props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
 
     };
+    const closeInfo = () => {
+        if (showCardDetails)
+            setShowCardDetails(false);
+    };
     return (
-        <>
-            <ScrollView contentContainerStyle={{
-                paddingBottom: top + AppStyles.tabs_height,
-                backgroundColor: AppStyles.body_bg_color_4,
+      <>
+          <ScrollView contentContainerStyle={{
+              paddingBottom: top + AppStyles.tabs_height,
+              backgroundColor: AppStyles.body_bg_color_4,
 
-            }} showsVerticalScrollIndicator={false}
-                        ref={scrollRef} style={{}}>
-                {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
-                <Card_Header leftIcon={left}
+          }} showsVerticalScrollIndicator={false}
+                      ref={scrollRef} style={{}}>
+              {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
+              <Card_Header leftIcon={left}
                              rightIcon={{action: benefits, label: t('general.benefits')}} height={heightHead}>
                     {cardDetails ?
                         <Cards_BalanceCards amt={cardDetails.accountDetailsList[0].accountDetails.availableBalance}
@@ -306,12 +317,12 @@ export const Cards = (props: Props) => {
                 {/*  null}*/}
                 {/*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />*/}
                 {
-                    (cardDetails && showCardDetails) ? <Cards_Info cardInfo={{
+                    (cardDetails && showCardDetails) ? <Cards_Info close={closeCardDetails} cardInfo={{
                         cardName: cardDetails.cardDetailsList[0].cardDetails.embossingName,
                         cardNumber: cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
                         expirationDate: cardDetails.cardDetailsList[0].cardDetails.expiryDate,
-                        cvv: 'string',
-                    }} modalRef={modalRef3}/> : null
+                        cvv: "string",
+                    }} modalRef={modalRef3} modalRef2={modalRef2} onStateChange={closeInfo} /> : null
                 }
             </ScrollView>
             {/*{*/}

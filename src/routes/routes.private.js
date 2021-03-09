@@ -49,6 +49,8 @@ import { Lock_Card } from "../container/cards.lockCard";
 import { Requests_BulkRequest } from "../container/requests.bulkRequest";
 import { Change_PinCode_Passcode_Success } from "../container/cards.changePin.success";
 
+import { Lock_Card_Passcode } from "../container/cards.lockCard.passCode";
+
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
 const Drawer = createDrawerNavigator();
@@ -134,6 +136,7 @@ const CardsListRoutes = () => {
           <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD} component={Card_Cancel} />
 
           <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD_PASSCODE} component={Cancel_Card_Passcode} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD_PASSCODE} component={Lock_Card_Passcode} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD} component={Lock_Card} />
         </StackNavigation.Navigator>
     );

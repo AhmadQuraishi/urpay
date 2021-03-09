@@ -53,9 +53,9 @@ export const MoreOptions = (props: Props): any => {
             await AsyncStorage.clear();
             await AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SHOW_TOUR, 'false');
             await Util.Functions.ResetBio();
-            dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
             dispatch(ClearReducer());
             API.clearHeaderData();
+            dispatch(SetLoginStatus(LOGIN_STATUS.DEVICE_NOT_REGISTERED));
             dispatch(SetToast("complete wipe", "success"));
             navigation.navigate('Registration');
         }

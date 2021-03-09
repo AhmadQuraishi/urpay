@@ -276,7 +276,7 @@ export const Cards = (props: Props) => {
                                                         }} key={index}>
 
 
-                                                            <Cards_CreditCard2 type={'VISA'}
+                                                            <Cards_CreditCard2 type={"VISA"}
                                                                                cardNum={cardInfo.cardDetails.responseCardIdentifier.vPan}
                                                                                userName={cardInfo.cardDetails.embossingName}
                                                                                maskPan={cardInfo.cardDetails.responseCardIdentifier.maskedPan}
@@ -286,7 +286,10 @@ export const Cards = (props: Props) => {
                                                             />
 
                                                             {cardDetails ? null :
-                                                                <Cards_Pockets cardInfo={cardInfo}/>}
+                                                              <Cards_Pockets cardInfo={cardInfo}
+                                                                             cardStatus={cardInfo.cardDetails.cardStatus}
+                                                                             cardProdact={cardInfo.cardProduct.productCode}
+                                                                             accountDetailsList={cardInfo.accountDetailsList} />}
 
                                                         </Animated.View>
                                                         {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
@@ -309,29 +312,37 @@ export const Cards = (props: Props) => {
                     }
                     {
                         cardDetails ?
-                            <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails}/> : null
+                          <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails} /> : null
                     }
                 </CardDetailsContext.Provider>
-                {/*{cardDetails ? <LastTransactionList modalRef={modalRef2}*/}
-                {/*                                    cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} /> :*/}
-                {/*  null}*/}
-                {/*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />*/}
-                {
-                    (cardDetails && showCardDetails) ? <Cards_Info close={closeCardDetails} cardInfo={{
-                        cardName: cardDetails.cardDetailsList[0].cardDetails.embossingName,
-                        cardNumber: cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
-                        expirationDate: cardDetails.cardDetailsList[0].cardDetails.expiryDate,
-                        cvv: "string",
-                    }} modalRef={modalRef3} modalRef2={modalRef2} onStateChange={closeInfo} /> : null
-                }
-            </ScrollView>
-            {/*{*/}
-            {/*    cardDetails ?*/}
-            {/*        <LastTransactionList modalRef={modalRef2}*/}
-            {/*                             cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}/>*/}
-            {/*        : null*/}
-            {/*}*/}
-        </>
+              {/*{cardDetails ? <LastTransactionList modalRef={modalRef2}*/}
+              {/*                                    cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} /> :*/}
+              {/*  null}*/}
+              {/*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />*/}
+              {/*{*/}
+              {/*    (cardDetails && showCardDetails) ? <Cards_Info close={closeCardDetails} cardInfo={{*/}
+              {/*        cardName: cardDetails.cardDetailsList[0].cardDetails.embossingName,*/}
+              {/*        cardNumber: cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,*/}
+              {/*        expirationDate: cardDetails.cardDetailsList[0].cardDetails.expiryDate,*/}
+              {/*        cvv: "string",*/}
+              {/*    }} modalRef={modalRef3} modalRef2={modalRef2} onStateChange={closeInfo} /> : null*/}
+              {/*}*/}
+          </ScrollView>
+          {
+              (cardDetails && showCardDetails) ? <Cards_Info close={closeCardDetails} cardInfo={{
+                  cardName: cardDetails.cardDetailsList[0].cardDetails.embossingName,
+                  cardNumber: cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
+                  expirationDate: cardDetails.cardDetailsList[0].cardDetails.expiryDate,
+                  cvv: "string",
+              }} modalRef={modalRef3} modalRef2={modalRef2} onStateChange={closeInfo} /> : null
+          }
+          {/*{*/}
+          {/*    cardDetails ?*/}
+          {/*        <LastTransactionList modalRef={modalRef2}*/}
+          {/*                             cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}/>*/}
+          {/*        : null*/}
+          {/*}*/}
+      </>
 
     );
 };

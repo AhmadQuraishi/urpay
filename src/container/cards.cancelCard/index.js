@@ -44,7 +44,7 @@ export const Card_Cancel = (props: Props) => {
 
 
   const goBack = () => {
-    props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
+    props.navigation.goBack();
   };
   return (
     <View style={{ flex: 1 }}>
@@ -62,7 +62,11 @@ export const Card_Cancel = (props: Props) => {
                                style={style.cards} key={0}
               // onDetailsPress={callAPI}
             />
-            <Cards_Pockets isAmount={true} cardInfo={props.route.params.cardDetails.cardDetailsList[0]} />
+            <Cards_Pockets cardInfo={props.route.params.cardDetails}
+                           cardStatus={props.route.params.cardDetails.cardDetailsList[0].cardDetails.cardStatus}
+                           cardProdact={props.route.params.cardDetails.cardDetailsList[0].cardProduct.productCode}
+                           cardType={props.route.params.cardDetails.cardDetailsList[0].cardDetails.userData}
+                           accountDetailsList={props.route.params.cardDetails.accountDetailsList} />
           </View>
         </View>
       </View>

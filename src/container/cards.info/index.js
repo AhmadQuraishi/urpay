@@ -9,15 +9,13 @@ import { Util } from "../../util";
 import type { ReducerTypes } from "../../redux/redux.reducers";
 import { useDispatch, useSelector } from "react-redux";
 import { AppStyles } from "../../App.style";
-import { AddCardButton } from "../../components/AddCardButton";
-import Card from "../../components/Card";
 import Icon from "../../components/Icons";
-import { CardDetailsContext } from "../cards";
 import { SliderModal } from "../../components/SliderModal";
 import Passcode from "../../components/Passcode";
-import { PrivateRoutes } from "../../routes/RoutesList";
-import CustomToast from "../../components/customToast";
 import Text from "../../components/Text";
+import { PrivateRoutes } from "../../routes/RoutesList";
+import { SliderModal_Expandable } from "../../components/SliderModal.Expandable";
+import Button from "../../components/Button";
 
 
 type Props = {
@@ -35,6 +33,7 @@ export const Cards_Info = (props: Props) => {
   const [submitting, setSubmitting] = React.useState(false);
   const isPasscodePassed = React.useRef(false);
   const height = Dimensions.get("window").height;
+  const [heighted, setHeighted] = React.useState(height);
   const passcodeRef = React.useRef();
   const detailsRef = React.useRef();
 
@@ -79,32 +78,26 @@ export const Cards_Info = (props: Props) => {
   const onSubmit = React.useCallback(async (passcode) => {
     return new Promise(async (resolve, reject) => {
       setSubmitting(true);
-      console.log("reduxState.UserDetails.consumerId");
-      console.log(reduxState.UserDetails.consumerId);
       try {
-        console.log(reduxState.UserDetails.consumerId);
         let consumerCode = await API.API_Calls.Authentication.consumerPrivilege({
           password: passcode,
           userName: reduxState.UserDetails.poiNumber,
         });
-
         if (consumerCode.withError === true) {
-
           dispatch(SetToast(API.getErrorMessage(consumerCode.errorCode), "danger"));
           reject();
           setSubmitting(false);
-          isPasscodePassed.current = false;
           return;
         } else {
-          isPasscodePassed.current = true;
+          console.log("worked well passcode");
+          // detailsRef.current.close()
+          setHeighted(200);
           setSubmitting(false);
-          otpClose();
+          setPassed(true);
+
         }
       } catch (e) {
-        console.log("Parent catch");
         dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
-        setSubmitting(false);
-        isPasscodePassed.current = false;
         reject();
       }
 
@@ -112,36 +105,27 @@ export const Cards_Info = (props: Props) => {
   }, []);
 
   const close = () => {
-    passcodeRef.current.onClose();
-  };
+    setPassed(null);
 
-  const otpClose = () => {
-    passcodeRef.current.onClose();
-  };
-
-  const onOTPClosed = () => {
-    console.log("---", isPasscodePassed.current);
-    if (isPasscodePassed.current === true) {
-      setTimeout(() => {
-        setPassed(true);
-      }, 1000);
-
-    } else {
-      setPassed(null);
-    }
   };
 
 
-  console.log("PASSED ", passed, data);
-  if (passed === null) {
-    return null;
-  }
-  return (
-    <>
-      <SliderModal closeOnClickOutside={true} showClose={true} ref={detailsRef} heightSizes={[400]} blurBG={0}
-                   bgColor={"#333333"} selectedHeightIndex={1} isModal={true}
-                   closeIconColor={"white"}
-                   bgOpacity={1} onClose={props.onStateChange} animationType={"slide"}>
+  if (passed) {
+    return (
+      <SliderModal_Expandable ref={props.modalRef} showingHeight={160} totalHeight={400} blurBG={10} bgColor={"#333333"}
+                              bgOpacity={1} onStateChange={props.onStateChange}>
+        <View style={{
+          flexDirection: "row",
+          paddingHorizontal: 30,
+          justifyContent: "space-between",
+          alignItems: "center",
+        }}>
+          <Icon name={"Cancel"} width={15} height={15} fill={AppStyles.base_color_4}
+                onPress={props.onStateChange} />
+          <Text size={5}
+                style={{ alignSelf: "center", textAlign: "center", marginTop: -5, color: AppStyles.base_color_6 }}>
+            {t("cards.cardInfo")}
+          </Text><View></View></View>
         {data ? <View style={style.tapAndPay}>
           <View />
           <Text style={style.tapAndPayText}>{t("general.cardHolderName")}</Text>
@@ -163,22 +147,34 @@ export const Cards_Info = (props: Props) => {
             <View><Text style={style.tapAndPayText}>{t("general.cvv")}</Text>
               <Text style={style.apiText}>{data.cvv2}</Text>
             </View>
-            {data ? console.log(data) : null}
           </View>
         </View> : null}
-      </SliderModal>
+        {/*<Button label={"Close Info"} action={props.onStateChange}*/}
+        {/*        style={{marginTop: 20, alignSelf: 'center',backgroundColor:"transparent",*/}
+        {/*          borderRadius: 15,*/}
+        {/*          padding: 10,*/}
+        {/*  borderWidth: 1,*/}
+        {/*  borderColor: AppStyles.base_color_4}}/>*/}
+      </SliderModal_Expandable>);
+  } else {
+    return (
+      <><SliderModal closeOnClickOutside={true} showClose={false} ref={detailsRef} heightSizes={[heighted]} blurBG={0}
+                     bgColor={"#333333"} selectedHeightIndex={1} isModal={true}
+                     closeIconColor={"white"}
+                     bgOpacity={1} onClose={props.onStateChange} animationType={"slide"}>
+        <Passcode submitting={false} navigation={props.navigation} close={close}
+                  message={t("authentication.messages.4")} onSubmit={onSubmit}
+                  route={props.route}
+                  forgotPasswordVisable={false}
+                  forgotPasswordAction={() => {
+                  }}
+                  title={t("authentication.passcode")} /></SliderModal>
+      </>
+    );
 
 
-    </>
-    // title: string,
-    //   message: string,
-    //   submitting: boolean,
-    //   onSubmit: (code: string)=>void,
-    //   close: ()=>void,
-    //   forgotPasswordVisable:boolean,
-    //   forgotPasswordAction:()=>void
-
-  );
+  }
+  ;
 };
 
 

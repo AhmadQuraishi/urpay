@@ -24,14 +24,43 @@ type Props = {
 };
 
 export const Cards_Details = (props: Props) => {
-    const {t} = useTranslation();
+    const { t } = useTranslation();
     const dispatch = useDispatch();
     const cardDetailsContext = React.useContext(CardDetailsContext);
     const [data, setData] = React.useState(null);
     const reduxState: ReducerTypes = useSelector(state => state);
+    const [disabled, setDisabled] = React.useState(false);
+    const [lockUCard, setLockUCard] = React.useState("lockCard");
+    const [label, setLabel] = React.useState({
+        label: t(`cards.lockCard`),
+        icon: "LockCard",
+        action: lockCard,
+    });
+
 
     React.useEffect(() => {
-        console.log(cardDetailsContext.cardDetails);
+        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "50") {
+            setLockUCard("unlockCard");
+            setDisabled(false);
+        } else if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "00") {
+            setDisabled(false);
+        } else
+            setDisabled(true);
+
+        if (lockUCard === "lockCard") {
+            setLabel({
+                label: t(`cards.lockCard`),
+                icon: "LockCard",
+                action: lockCard,
+            });
+
+        } else {
+            setLabel({
+                label: t(`cards.unlockCard`),
+                icon: "LockCard",
+                action: lockCard,
+            });
+        }
     }, []);
 
     const changePin = () => {
@@ -43,15 +72,22 @@ export const Cards_Details = (props: Props) => {
 
     };
     const lockCard = () => {
-      props.navigation.push(PrivateRoutes.CARDS.LOCK_CARD, {
-        vPan: props.vPan,
-        cardDetails: props.cardDetails,
-      });
+        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "50") {
+            props.navigation.push(PrivateRoutes.CARDS.UNLOCK_CARD, {
+                vPan: props.vPan,
+                cardDetails: props.cardDetails,
+            });
+        } else {
+            props.navigation.push(PrivateRoutes.CARDS.LOCK_CARD, {
+                vPan: props.vPan,
+                cardDetails: props.cardDetails,
+            });
+        }
 
     };
     const cancelCard = () => {
         console.log(props.cardDetails);
-        console.log('_________________________RUBA IS THE ');
+        console.log("_________________________RUBA IS THE ");
         props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
             vPan: props.vPan,
             cardDetails: props.cardDetails,
@@ -61,18 +97,23 @@ export const Cards_Details = (props: Props) => {
         // console.log('WHATS  IN THIS PROP________----_-');
         // console.log(props.cardDetails);
     };
+    // const labelLock=(action)=>{
+    //     if(lockUCard==="lockCard"){
+    //         setLabel(t(`general.cards.lockCard`))
+    //
+    //     }else{
+    //         setLabel(t(`general.cards.unLockCard`))
+    //     }
+    //
+    // }
     const actions = [
-        {
-            label: t('general.lockCard'),
-            icon: 'LockCard',
-            action: lockCard,
-        }, {
-            label: t('general.changePin'),
-            icon: 'ChangePin',
+        label, {
+            label: t("general.changePin"),
+            icon: "ChangePin",
             action: changePin,
         }, {
-            label: t('general.cancelCard'),
-            icon: 'CancelCard',
+            label: t("general.cancelCard"),
+            icon: "CancelCard",
             action: cancelCard,
         }];
 
@@ -116,15 +157,15 @@ export const Cards_Details = (props: Props) => {
             <View style={style.actionsContainer}>
                 {
                     actions.map((action, index) => (
-                            <TouchableOpacity key={index} onPress={action.action}
-                                              style={style.actionContainer}>
-                                <Icon name={action.icon} width={20} height={20}
-                                      fill={AppStyles.base_color_2}/>
-                                <Text weight={'regular'} size={5}
-                                      style={{color: AppStyles.base_color_2, marginTop: 2}}>
-                                    {action.label}
-                                </Text>
-                            </TouchableOpacity>
+                      <TouchableOpacity disabled={disabled} key={index} onPress={action.action}
+                                        style={style.actionContainer}>
+                          <Icon name={action.icon} width={20} height={20}
+                                fill={AppStyles.base_color_2} />
+                          <Text weight={"regular"} size={5}
+                                style={{ color: AppStyles.base_color_2, marginTop: 2 }}>
+                              {action.label}
+                          </Text>
+                      </TouchableOpacity>
                         ),
                     )
                 }
@@ -147,18 +188,19 @@ export const Cards_Details = (props: Props) => {
                         </Text>
                         {
                             elm.elements.map(elements => (
-                                <View style={style.functionsLine}>
-                                    <TouchableOpacity onPress={changePin.action} style={style.cardFunctionList}>
-                                        <View>
-                                            <Text style={{
-                                                color: AppStyles.base_color_1,
-                                                marginTop: 2,
-                                                fontSize: 12,
-                                                fontWeight: '700',
-                                            }}>{elements.title}
-                                            </Text>
-                                            <Text weight={'900'} size={1}
-                                                  style={{
+                              <View style={style.functionsLine}>
+                                  <TouchableOpacity disabled={disabled}
+                                                    onPress={changePin.action} style={style.cardFunctionList}>
+                                      <View>
+                                          <Text style={{
+                                              color: AppStyles.base_color_1,
+                                              marginTop: 2,
+                                              fontSize: 12,
+                                              fontWeight: "700",
+                                          }}>{elements.title}
+                                          </Text>
+                                          <Text weight={"900"} size={1}
+                                                style={{
                                                       color: AppStyles.base_color_1,
                                                       marginTop: 4,
                                                       fontSize: 12,

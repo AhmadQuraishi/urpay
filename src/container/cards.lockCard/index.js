@@ -26,7 +26,7 @@ export const Lock_Card = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const {t} = useTranslation();
     const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
-    const [statusCode, setStatusCode] = React.useState(Util.Constants.CARDS_STATUS.find(o => o.label === 'Temporary Block'));
+    const [statusCode, setStatusCode] = React.useState(Util.Constants.CARDS_STATUS.find(o => o.label === "Safe Block"));
     const dispatch = useDispatch();
 
 
@@ -83,17 +83,25 @@ export const Lock_Card = (props: Props) => {
                        style={{backgroundColor: AppStyles.primary_color_2}}/>
             <View>
                 <View style={{paddingVertical: 20}}>
-                    <Text size={6} weight={'bold'} style={{color: AppStyles.base_color_5, marginLeft: 20, padding: 15}}>"SELECTED
+                    <Text size={6} weight={"bold"}
+                          style={{ color: AppStyles.base_color_5, marginLeft: 20, padding: 15 }}>"SELECTED
                         CARD"</Text>
                     <View>
-                        <Cards_CreditCard2 type={'VISA'}
+                        <Cards_CreditCard2 type={"VISA"}
                                            cardNum={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
                                            userName={props.route.params.cardDetails.cardDetailsList[0].cardDetails.fullName}
                                            maskPan={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan}
                                            style={style.cards} key={0}
-                            // onDetailsPress={callAPI}
+                          // onDetailsPress={callAPI}
                         />
-                        <Cards_Pockets isAmount={true} cardInfo={props.route.params.cardDetails.cardDetailsList[0]}/>
+                        {console.log("Heres whats in the cardsdetails")}
+                        {console.log(props.route.params.cardDetails.cardDetailsList[0].cardProduct)}
+                        <Cards_Pockets cardInfo={props.route.params.cardDetails}
+                                       cardStatus={props.route.params.cardDetails.cardDetailsList[0].cardDetails.cardStatus}
+                                       cardProdact={props.route.params.cardDetails.cardDetailsList[0].cardProduct.productCode}
+                                       cardType={props.route.params.cardDetails.cardDetailsList[0].cardDetails.userData}
+                                       accountDetailsList={props.route.params.cardDetails.accountDetailsList} />
+
                     </View>
                 </View>
             </View>

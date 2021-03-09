@@ -13,8 +13,10 @@ import {useDispatch, useSelector} from 'react-redux';
 
 type Props = {
     cardStatus: string,
-    availableBalance: string,
+    accountDetailsList: [],
     cardType: string,
+    cardProdact: string,
+
 };
 
 export const Cards_Pockets = (props: Props) => {
@@ -35,14 +37,12 @@ export const Cards_Pockets = (props: Props) => {
     };
     const cardStatus = (cardStatusCode) => {
         let l;
-        if (cardStatusCode === '00' && props.cardInfo.accountDetailsList) {
+        if (cardStatusCode === "00") {
             return (<View>
                 <Text
-                    style={style.textColor}>{props.cardInfo.accountDetailsList[0].accountDetails.currency.alphaCode} {props.cardInfo.accountDetailsList[0].accountDetails.availableBalance}</Text>
-                <Text style={style.textColor2}>{t('cards.availableLimit')}</Text>
+                  style={style.textColor}>{props.accountDetailsList[0].accountDetails.currency.alphaCode} {props.accountDetailsList[0].accountDetails.availableBalance}</Text>
+                <Text style={style.textColor2}>{t("cards.availableLimit")}</Text>
             </View>);
-        } else if (cardStatusCode === '00' && props.cardInfo.accountDetailsList) {
-            console.log(Util.Constants.CARDS_STATUS);
         }
         const label = Util.Constants.CARDS_STATUS.forEach((elm) => {
             if (elm.value === cardStatusCode) {
@@ -67,12 +67,12 @@ export const Cards_Pockets = (props: Props) => {
             <View style={style.cardStatus}>
                 <View>
                     {/*{props.cardInfo.accountDetailsList[0].availableBalance?<View><Text style={style.textColor}>{props.cardInfo.accountDetailsList[0].availableBalance}</Text></View>:null}*/}
-                    {cardStatus(props.cardInfo.cardDetails.cardStatus)}
+                    {cardStatus(props.cardStatus)}
                     {/*{cardStatus === "pending"?<Text>{"Pending Activation"}</Text>:<Text>{props.availableBalance}</Text>}*/}
                 </View>
                 <View style={style.cardProduct}>
-                    <View>{cardProduct(props.cardInfo.cardProduct.productCode)}</View>
-                    <View>{cardType(props.cardInfo.cardDetails.userData)}</View>
+                    <View>{cardProduct(props.cardProdact)}</View>
+                    <View>{cardType(props.cardType)}</View>
                 </View>
             </View>
         </View>

@@ -269,8 +269,8 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     ];
 
     PRODUCTS = {
-        "0001": "Platinum Multi-currency",
-        "0002": "Prepaid Standard",
+        "0001": "Platinum",
+        "0002": "Classic",
     };
 
     CARD_TYPES = {

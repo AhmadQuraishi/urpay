@@ -92,8 +92,9 @@ export const InternationalTransfer = (props: Props): * => {
                 API.API_Calls.MoneyGram.getMoneyGramLookup({
                     countryCode: countryCode,
                     returnCountriesList: false,
-                    returnCountryCurrenciesList: true,
+                    returnCountryCurrenciesList: false,
                     returnDeliveryOptionsList: false,
+                    returnCurrenciesList: true,
                 }),
                 API.API_Calls.MoneyGram.getMoneyGramLookup({
                     countryCode: countryCode,
@@ -109,21 +110,22 @@ export const InternationalTransfer = (props: Props): * => {
             }
 
             //setup currencies dropdown options
-            const currenciesList = currenciesResponse.body.countryCurrenciesList.map(currency => ({
-                label: currency.receiveCurrency.toUpperCase(),
-                value: currency.receiveCurrency,
+            console.log('----->', currenciesResponse.body.currenciesList);
+            const currenciesList = currenciesResponse.body.currenciesList.map(currency => ({
+                label: currency.currencyName.toUpperCase(),
+                value: currency.currencyCode,
             }));
             //setup currencies dropdown options
             const deliveriesList = deliveryOptionsResponse.body.deliveryOptionsList.map(delivery => ({
                 label: delivery.deliveryOptionName,
-                value: delivery.deliveryOptionId,
+                value: delivery.deliveryOption,
             }));
             setCountryCurrencies(currenciesList);
             setDeliveryOptions(deliveriesList);
             setLoading(false);
         } catch (e) {
             setLoading(false);
-            dispatch(SetToast(API.getErrorMessage(response.errorCode, e), 'danger'));
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
         }
     };
 
@@ -179,6 +181,8 @@ export const InternationalTransfer = (props: Props): * => {
                         relationship: values._relationship,
                         occupation: values._occupation,
                         receiverPhoneCountryCode: values._phoneCountryCode,
+                        idType: values._idType,
+                        idNumber: values._id,
                         type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
                         dynamicFields: {
                             keyValuePair: dynamicFields,
@@ -215,6 +219,7 @@ export const InternationalTransfer = (props: Props): * => {
                             setFieldValue('_deliveryOption', '');
                         }
 
+                        console.log('----VALUES: ', values);
                         return (
                             <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
                                 <Field name={'_countryCode'} validate={validateFields}
@@ -225,7 +230,7 @@ export const InternationalTransfer = (props: Props): * => {
                                        options={countriesList}/>
                                 <Field name={'_currency'}
                                        label={t('beneficiaries.internationalCreation.currency')}
-                                       placeholder={'Please Select'} type={'native'}
+                                       placeholder={'Please Select'} type={'searchable'}
                                        style={style.fieldStyle} disabled={countryCurrencies === null}
                                        component={SelectInput}
                                        options={countryCurrencies || []}/>

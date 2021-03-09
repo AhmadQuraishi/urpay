@@ -18,7 +18,7 @@ class MoneyGramMapping {
 
     getMoneyGramBeneficiaryDynamicFieldsReq(req: GetMoneyGramBeneficiaryDynamicFieldsReqType): any {
         return ({
-            receiveCountry: req.receiveCurrency,
+            receiveCountry: req.receiveCountry,
             deliveryOption: req.deliveryOption,
             receiveCurrency: req.receiveCurrency,
         });
@@ -96,7 +96,7 @@ class MoneyGramMapping {
         return ({
             withError: false,
             body: {
-                countriesList: body.list?.map(element => ({
+                countriesList: body.countriesList?.map(element => ({
                     baseReceiveCurrency: element.baseReceiveCurrency,
                     countryCode: element.countryCode,
                     countryLegacyCode: element.countryLegacyCode,
@@ -108,7 +108,7 @@ class MoneyGramMapping {
                     sendActive: element.sendActive === 'Y',
                 }))
                 ,
-                countryCurrenciesList: body.list?.map(element => ({
+                countryCurrenciesList: body.countryCurrenciesList?.map(element => ({
                     agentManaged: element.mgManaged,
                     baseCurrency: element.baseCurrency,
                     checkDigitAlg: element.checkDigitAlg,
@@ -129,15 +129,13 @@ class MoneyGramMapping {
                     stateProvinceName: element.stateProvinceName,
                 }))
                 ,
-                currenciesList: body.list?.map(element => ({
-
-                    currencyCode: element.countryCode,
+                currenciesList: body.currenciesList?.map(element => ({
+                    currencyCode: element.currencyCode,
                     currencyName: element.currencyName,
                     currencyPrecision: element.currencyPrecision,
                 }))
                 ,
-                deliveryOptionsList: body.list?.map(element => ({
-
+                deliveryOptionsList: body.deliveryOptionsList?.map(element => ({
                     deliveryOption: element.deliveryOption,
                     deliveryOptionId: element.deliveryOptionId,
                     deliveryOptionName: element.deliveryOptionName,

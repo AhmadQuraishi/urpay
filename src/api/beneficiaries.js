@@ -46,7 +46,7 @@ class Beneficiaries extends BeneficiariesMapping {
     }
 
     async createBeneficiary(req: CreateBeneficiaryReqType): any {
-        const FUNCTION_URL = `v1/beneficiaries`;
+        const FUNCTION_URL = `v1/beneficiaries/create`;
 
         const requestData = this.createBeneficiaryReq(req);
         const msgRqHdr: APIHeaderType = {};

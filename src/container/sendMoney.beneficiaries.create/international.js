@@ -234,7 +234,7 @@ export const InternationalTransfer = (props: Props): * => {
                                        options={countriesList}/>
                                 <Field name={'_currency'}
                                        label={t('beneficiaries.internationalCreation.currency')}
-                                       placeholder={'Please Select'} type={'searchable'}
+                                       placeholder={'Please Select'} type={'native'}
                                        style={style.fieldStyle} disabled={countryCurrencies === null}
                                        component={SelectInput}
                                        options={countryCurrencies || []}/>

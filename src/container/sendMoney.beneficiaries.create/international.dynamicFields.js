@@ -61,6 +61,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
             setDynamicFields(listToSet);
         } catch (e) {
             console.log(e);
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
         }
     };
 
@@ -100,7 +101,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
             <Field name={`_idType`} component={SelectInput} validate={validateStaticFields.bind(this, 'mandatory')}
-                   label={'ID Type'} placeholder={'dd-mm-yyyy'}
+                   label={'ID Type'} placeholder={'Please select'}
                    options={Util.Constants.MONEY_GRAM_ID_TYPES_OPTIONS} style={style.fieldStyle}/>
             <Field name={`_id`} component={InputField} validate={validateStaticFields.bind(this, 'mandatory')}
                    label={'ID'} placeholder={'Please enter'} style={style.fieldStyle}/>

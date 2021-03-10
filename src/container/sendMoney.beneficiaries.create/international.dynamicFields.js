@@ -116,7 +116,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-            <Field name={`_phoneCountryCode`} label={'Country Code'} keyboardType={'numeric'}
+            <Field name={`_phoneCountryCode`} label={'Phone Country Code'} keyboardType={'numeric'}
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>

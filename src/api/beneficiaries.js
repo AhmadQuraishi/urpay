@@ -29,7 +29,7 @@ class Beneficiaries extends BeneficiariesMapping {
     }
 
     async getBeneficiaries(req: GetBeneficiariesReqType): any {
-        const FUNCTION_URL = `v1/beneficiaries`;
+        const FUNCTION_URL = `v1/beneficiaries/list`;
 
         const requestData = this.getBeneficiariesReq(req);
         const msgRqHdr: APIHeaderType = {};

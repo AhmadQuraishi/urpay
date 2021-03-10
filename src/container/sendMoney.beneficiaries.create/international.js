@@ -171,7 +171,7 @@ export const InternationalTransfer = (props: Props): * => {
                     ],
                     dataToSend: {
                         countryCode: values._countryCode,
-                        receiverCurrency: values._currency,
+                        currency: values._currency,
                         firstName: values._firstName,
                         lastName: values._lastName,
                         mobile: values._mobile,

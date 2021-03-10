@@ -117,6 +117,7 @@ export const CreateBeneficiary_OTP = (props: Props): * => {
                 data: props.route.params.data,
             });
         } catch (e) {
+            setSubmitting(false);
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
         }
     };

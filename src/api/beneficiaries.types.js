@@ -64,6 +64,7 @@ export type CreateBeneficiaryReqType = {
     occupation: string,
     otherRelationship: string,
     purposeOfTransaction: string,
+    receiverPhoneCountryCode: string,
     dynamicFields: {
         keyValuePair: { fieldName: string, fieldValue: string }[]
     },

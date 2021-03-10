@@ -221,10 +221,10 @@ class MoneyGramMapping {
                         totalAmountToCollect: body.feeInfo?.sendAmounts?.totalAmountToCollect,
                     },
                     receiveAmounts: {
-                        payoutCurrency: body?.receiveAmounts?.payoutCurrency,
-                        totalReceiveFees: body?.receiveAmounts?.totalReceiveFees,
-                        totalReceiveTaxes: body?.receiveAmounts?.totalReceiveTaxes,
-                        totalReceiveAmount: body?.receiveAmounts?.totalReceiveAmount,
+                        payoutCurrency: body.feeInfo?.receiveAmounts?.payoutCurrency,
+                        totalReceiveFees: body.feeInfo?.receiveAmounts?.totalReceiveFees,
+                        totalReceiveTaxes: body.feeInfo?.receiveAmounts?.totalReceiveTaxes,
+                        totalReceiveAmount: body.feeInfo?.receiveAmounts?.totalReceiveAmount,
                     },
                 },
             }

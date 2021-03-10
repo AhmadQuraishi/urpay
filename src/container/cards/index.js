@@ -52,6 +52,7 @@ export const Cards = (props: Props) => {
     const disableTxnModalSlider = React.useRef(false);
     const [top, setTop] = React.useState(0);
     const [left, setLeft] = React.useState(null);
+    const [topCards, setTopCards] = React.useState(0);
 
     React.useEffect(() => {
         const unsubscribe = props.navigation.addListener('focus', () => {
@@ -183,6 +184,7 @@ export const Cards = (props: Props) => {
         //dispatch(SetIsTabsShowing(false))
         await getCardDetails(vPanCard);
         setHeightHead(200);
+        setTopCards(-60);
         setTop(50);
         setLeft({icon: 'Back', action: navigateToList, label: t('general.urPayCards')});
         //setShowDetails(true);
@@ -193,7 +195,7 @@ export const Cards = (props: Props) => {
 
 
             transformArray.push(Animated.spring(animationListTransform[index], {
-                toValue: { x: 0, y: -(index * 80) },
+                toValue: { x: 0, y: 40 - (48 * index) },
                 // duration: 1500,
                 useNativeDriver: true,
             }));
@@ -272,18 +274,20 @@ export const Cards = (props: Props) => {
                                                   <Animated.View style={{
                                                       opacity: animationListOpacity[index],
                                                       transform: card.getTranslateTransform(),
+                                                      top: topCards,
                                                       zIndex: 1,
-                                                  }} key={index}><TouchableOpacity
-                                                    onPress={() => moveCard(index, vPanCard)}
-                                                    disabled={disabled}>
+                                                  }} key={index}>
+                                                      <TouchableOpacity
+                                                        onPress={() => moveCard(index, vPanCard)}
+                                                        disabled={disabled}>
 
 
-                                                      <Cards_CreditCard2 type={"VISA"}
-                                                                         cardNum={cardInfo.cardDetails.responseCardIdentifier.vPan}
-                                                                         userName={cardInfo.cardDetails.embossingName}
-                                                                         maskPan={cardInfo.cardDetails.responseCardIdentifier.maskedPan}
-                                                                         style={style.cards} key={index}
-                                                                         cardDetails={cardDetailsProp}
+                                                          <Cards_CreditCard2 type={"VISA"}
+                                                                             cardNum={cardInfo.cardDetails.responseCardIdentifier.vPan}
+                                                                             userName={cardInfo.cardDetails.embossingName}
+                                                                             maskPan={cardInfo.cardDetails.responseCardIdentifier.maskedPan}
+                                                                             style={style.cards} key={index}
+                                                                             cardDetails={cardDetailsProp}
                                                                          onDetailsPress={navigateToDetails}
                                                       />
 

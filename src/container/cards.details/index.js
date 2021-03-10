@@ -163,15 +163,16 @@ export const Cards_Details = (props: Props) => {
 
     };
     return (
-        <PageContainer withScroll={false} withPadding={false} style={{top: -40, backgroundColor: 'transparent'}}>
+        <PageContainer withScroll={false} withPadding={false}
+                       style={{ top: -40, backgroundColor: "transparent", zIndex: 135 }}>
             {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
             <View style={style.appleButton}>
-                <View style={style.addApple}><Text style={style.appleText}>{'APPLE WALLET'}</Text></View>
+                <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
             </View>
             <View style={style.actionsContainer}>
                 {
                     actions.map((action, index) => (
-                      <TouchableOpacity disabled={disabled} key={index} onPress={action.action}
+                      <TouchableOpacity disabled={false} key={index} onPress={action.action}
                                         style={style.actionContainer}>
                           <Icon name={action.icon} width={20} height={20}
                                 fill={AppStyles.base_color_2} />
@@ -203,7 +204,7 @@ export const Cards_Details = (props: Props) => {
                         {
                             elm.elements.map(elements => (
                               <View style={style.functionsLine}>
-                                  <TouchableOpacity disabled={disabled}
+                                  <TouchableOpacity disabled={false}
                                                     onPress={elements.action} style={style.cardFunctionList}>
                                       <View>
                                           <Text style={{

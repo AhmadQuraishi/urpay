@@ -42,7 +42,7 @@ const style = StyleSheet.create({
     height: 60,
     backgroundColor: AppStyles.base_color_10,
     transform: [{ translateY: -30 }],
-    zIndex: 1,
+    zIndex: 130,
 
   },
   actionContainer: {
@@ -70,6 +70,7 @@ const style = StyleSheet.create({
     borderRadius: 0,
     //marginTop: 20,
     //flex:1,
+    zIndex: 12,
     top: -50,
 
   },

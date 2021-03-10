@@ -490,6 +490,7 @@ export const en = {
         disputeReason: "Dispute Reason",
         disputedDescription: "Disputed Description",
         enablingAutoFunding: "Enabling Auto Funding",
+        disputeList: "Dispute List",
         lock: "Lock",
         unlock: "UnLock",
         messages: {

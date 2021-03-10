@@ -134,7 +134,7 @@ export const Change_PinCode_OTP = (props: Props) => {
   };
   const close = () => {
     //if the user clicks on back we will redirect to Cards page
-    props.navigation.push("Cards", {});
+    props.navigation.goBack();
   };
 
 

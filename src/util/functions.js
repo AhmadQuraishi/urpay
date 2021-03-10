@@ -1344,7 +1344,7 @@ class Functions {
                         },
                     ],
                     actionsList: [Constants.ACTIONS_LIST.SHARE],
-                };
+                }
                 break;
             default:
                 ;

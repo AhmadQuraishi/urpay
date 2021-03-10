@@ -61,9 +61,9 @@ export const ar = {
         urPayCards: 'URPay Cards',
         benefits: 'Benefits',
         transactionRequestType: {
-            PAY: ' مدفوعات المحفظة',
-            PAY_WALLET: ' مدفوعات المحفظة',
-            PAY_STATIC_QR: 'PAY STATIC_QR',
+          PAY: " مدفوعات المحفظة",
+          PAY_WALLET: " مدفوعات المحفظة",
+          PAY_STATIC_QR: "PAY STATIC_QR",
           PAY_DYNAMIC_QR: "PAY DYNAMIC_QR",
           PAY_MOBILE: " مدفوعات الجوال",
           CIN_CARD_VISA: "CIN CARD_VISA",

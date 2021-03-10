@@ -5,25 +5,26 @@ import {
     ActionSheetIOS,
     Animated,
     Platform,
-    TouchableOpacity,
-    Modal,
-    UIManager,
-    findNodeHandle,
-    TouchableHighlight,
-} from 'react-native';
-import {useTranslation} from 'react-i18next';
-import style from './style';
-import Icon from '../Icons';
-import {AppStyles} from '../../App.style';
+  TouchableOpacity,
+  Modal,
+  UIManager,
+  findNodeHandle,
+  TouchableHighlight,
+} from "react-native";
+import { useTranslation } from "react-i18next";
+import style from "./style";
+import Icon from "../Icons";
+import { AppStyles } from "../../App.style";
 import Text from "../Text";
 import { Util } from "../../util";
+
 type Props = {
-    id?: number,
-    icon: string,
-    iconColor?: string,
-    iconWidth?: number,
-    type: 'native' | 'android',
-    actions: Array<{ label: string | (id: number)=>React.Node, action: ()=>void }>,
+  id?: number,
+  icon: string,
+  iconColor?: string,
+  iconWidth?: number,
+  type: "native" | "android",
+  actions: Array<{ label: string | (id: number)=>React.Node, action: ()=>void }>,
 
 };
 export const ActionSheet = (props: Props) => {
@@ -92,10 +93,10 @@ export const ActionSheet = (props: Props) => {
 
 
         Animated.spring(androidAnimationRef, {
-                toValue: 1,
-                useNativeDriver: true,
-            }).start();
-        });
+          toValue: 1,
+          useNativeDriver: true,
+        }).start();
+      });
     }, [menuPosition]);
 
     return (
@@ -110,16 +111,16 @@ export const ActionSheet = (props: Props) => {
             style.menuContainer,
             {
               padding: containerPadding,
-                        top: menuPosition.top,
-                        left: menuPosition.left,
-                    },
-                    {
-                        opacity: androidAnimationRef,
-                        transform: [{
-                            scale: androidAnimationRef.interpolate({
-                                inputRange: [0, 1],
-                                outputRange: [0.5, 1],
-                            }),
+              top: menuPosition.top,
+              left: menuPosition.left,
+            },
+            {
+              opacity: androidAnimationRef,
+              transform: [{
+                scale: androidAnimationRef.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [0.5, 1],
+                }),
                         }],
                     },
                 ]}>

@@ -37,7 +37,7 @@ export const CardDetails = (props) => {
       {/*<View style={style.columnLine}></View>*/}
       <View style={style.columnTwo}>
         <Text style={style.title}>{t("general.renewsOn")}</Text>
-        {console.log("________________JJJJJ______")}
+
         <Text style={style.title2}>{new Date(props.cardDetails.renewedOn).toString().slice(4, 16)}</Text>
       </View>
     </View>

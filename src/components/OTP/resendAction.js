@@ -40,15 +40,15 @@ export const OTP_ResendAction = (props: Props) => {
       const minutes = result.minutes();
       setCounter(`${minutes}:${seconds}`);
 
-            if (seconds < 0) {
-                clearInterval(intervalVar.current);
-                setCounter('00:00');
-                setIsEnabled(true);
-            }
-        }, 1000);
-    };
+      if (seconds < 0) {
+        clearInterval(intervalVar.current);
+        setCounter("00:00");
+        setIsEnabled(true);
+      }
+    }, 1000);
+  };
 
-    const resetCounter = () => {
+  const resetCounter = () => {
         setIsEnabled(false);
         startCounter();
         props.action();

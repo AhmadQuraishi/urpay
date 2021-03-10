@@ -83,8 +83,8 @@ export const Unlock_Card = (props: Props) => {
                  style={{ backgroundColor: AppStyles.primary_color_2 }} />
       <View>
         <View style={{ paddingVertical: 20 }}>
-          <Text size={6} weight={"bold"} style={{ color: AppStyles.base_color_5, marginLeft: 20, padding: 15 }}>"SELECTED
-            CARD"</Text>
+          <Text size={6} weight={"bold"}
+                style={{ color: AppStyles.base_color_5, marginLeft: 20, padding: 15 }}>{t("cards.selectedCard")}</Text>
           <View>
             <Cards_CreditCard2 type={"VISA"}
                                cardNum={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
@@ -130,7 +130,7 @@ export const Unlock_Card = (props: Props) => {
         <Button label={i18n.t("cards.confirm")} action={cancel}
                 shape={"round"}
                 type={"primary"}
-                style={{ marginTop: 20, alignSelf: "center" }}
+                style={{ marginTop: 20, alignSelf: "center", width: "100%" }}
         />
       </View>
     </View>

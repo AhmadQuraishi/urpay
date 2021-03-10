@@ -190,11 +190,11 @@ export type TransactionDetailsReqType = {
 }
 
 export type TransactionDetailsResType = {
-    amount: { value: number, currency: string },
-    billNumber: string,
-    billerId: string,
-    cardSuffix: string,
-    counterpartIBAN: string,
+  amount: { value: number, currency: string },
+  billNumber: string,
+  billerId: string,
+  cardSuffix: string,
+  counterpartIBAN: string,
   counterpartMobileNumber: string,
   counterpartPartyNameAr: string,
   counterpartPartyNameEn: string,

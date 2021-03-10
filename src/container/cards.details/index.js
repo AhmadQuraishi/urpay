@@ -87,7 +87,7 @@ export const Cards_Details = (props: Props) => {
     };
     const cancelCard = () => {
         console.log(props.cardDetails);
-        console.log("_________________________RUBA IS THE ");
+
         props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
             vPan: props.vPan,
             cardDetails: props.cardDetails,
@@ -111,7 +111,7 @@ export const Cards_Details = (props: Props) => {
     };
     const dispute = () => {
         console.log(props.cardDetails);
-        console.log("_________________________RUBA IS THE ");
+
         props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE, {
             vPan: props.vPan,
             cardDetails: props.cardDetails,
@@ -119,7 +119,7 @@ export const Cards_Details = (props: Props) => {
     };
 
 
-    const actions = [
+  const actions = [
         label, {
             label: t("general.changePin"),
             icon: "ChangePin",
@@ -140,21 +140,21 @@ export const Cards_Details = (props: Props) => {
             }],
     }, {
         label: t('general.managment'), elements: [
-            {
-                title: t("Automatic Funding"),
-                summary: t("Auto withdrawel settings for insufficient funds"),
-                action: autoFund,
-            }
+        {
+          title: t("Automatic Funding"),
+          summary: t("Auto withdrawel settings for insufficient funds"),
+          action: autoFund,
+        }
             , {
-                title: t("Request a replacment"),
-                summary: t("is your card lost or stolens"),
-                action: replacementRequest,
-            },
-            {
-                title: t("Disputes"),
-                summary: t("Manage and track your claims"),
-                action: dispute,
-            }],
+          title: t("Request a replacment"),
+          summary: t("is your card lost or stolens"),
+          action: replacementRequest,
+        },
+        {
+          title: t("Disputes"),
+          summary: t("Manage and track your claims"),
+          action: dispute,
+        }],
     }];
 
 
@@ -191,11 +191,11 @@ export const Cards_Details = (props: Props) => {
                     <View style={style.functionListContainer}>
                         <Text
                             style={{
-                                color: AppStyles.base_color_6,
-                                marginTop: 2,
-                                marginHorizontal: 10,
-                                fontSize: 12,
-                                fontWeight: "600",
+                              color: AppStyles.base_color_6,
+                              marginTop: 2,
+                              marginHorizontal: 10,
+                              fontSize: 12,
+                              fontWeight: "600",
                             }}>
                             {elm.label}
                         </Text>

@@ -845,20 +845,19 @@ export type CreditCardTransactionsInquiryResType = {
                 CardAcceptorId: string,
                 AcquirerId: string,
                 AcquirerCountry: string,
-                AcquirerCountryDetails: {
-                    IsoCode: string,
-                    Alpha3: string,
-                    Alpha2: string,
-                    DefaultCurrency: {
-                        CurrCode: string,
-                        AlphaCode: string
-                    },
-                    Description: [
-                        {
-                            Language: string,
-                            Description: string
-                        }
-                    ]
+              AcquirerCountryDetails?: {
+                IsoCode: string,
+                Alpha3: string,
+                Alpha2: string,
+                DefaultCurrency: {
+                  CurrCode: string,
+                  AlphaCode: string
+                },
+                Description:
+                  {
+                    Language: string,
+                    Description: string
+                  }[]
                 },
                 Posted: boolean,
                 Stan: number,
@@ -868,29 +867,28 @@ export type CreditCardTransactionsInquiryResType = {
                 TerminalCode: string,
                 ApplicationRule: number,
                 UserData: string,
-                AuthorizationAccountNumber: string,
-                Description2: string,
-                Description3: string,
-                ItemCategory: {
-                    CategoryCode: string,
-                    LocaleDescriptionsList: [
-                        {
-                            Locale: string,
-                            ShortDescription: string,
-                            Description: string
-                        }
-                    ]
-                },
-                ItemSrouce: string,
-                ReferenceCode: string,
-                ReferenceType: number,
-                CreditDebit: string,
-                CreditTransactionMarkup: {
-                    MinimumMarkupAmount: {
-                        Amount: number,
-                        Currency: {
-                            CurrCode: string,
-                            AlphaCode: string
+              AuthorizationAccountNumber: string,
+              Description2: string,
+              Description3: string,
+              ItemCategory: {
+                CategoryCode: string,
+                LocaleDescriptionsList:
+                  {
+                    Locale: string,
+                    ShortDescription: string,
+                    Description: string
+                  }[]
+              },
+              ItemSrouce: string,
+              ReferenceCode: string,
+              ReferenceType: number,
+              CreditDebit: string,
+              CreditTransactionMarkup: {
+                MinimumMarkupAmount: {
+                  Amount: number,
+                  Currency: {
+                    CurrCode: string,
+                    AlphaCode: string
                         }
                     },
                     MarkupPercentage: number,
@@ -898,11 +896,11 @@ export type CreditCardTransactionsInquiryResType = {
                   ConversionRate: number
                 }
             },
-            AdditionalTransactionDetails: {
-                ApprovalCode: string,
-                CardAcceptorName: string,
-                CardAcceptorCity: string
-            }
+          AdditionalTransactionDetails?: {
+            ApprovalCode: string,
+            CardAcceptorName: string,
+            CardAcceptorCity: string
+          }
         }[]
 }
 export type CreditCardStatusUpdateInquiryReqType = {

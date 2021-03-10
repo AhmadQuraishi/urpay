@@ -81,8 +81,8 @@ export const Card_AutoFund = (props: Props) => {
                  style={{ backgroundColor: AppStyles.primary_color_2 }} />
       <View>
         <View style={{ paddingVertical: 20 }}>
-          <Text size={6} weight={"bold"} style={{ color: AppStyles.base_color_5, marginLeft: 20, padding: 15 }}>"SELECTED
-            CARD"</Text>
+          <Text size={6} weight={"bold"}
+                style={{ color: AppStyles.base_color_5, marginLeft: 20, padding: 15 }}>{t("cards.selectedCard")}</Text>
           <View>
             <Cards_CreditCard2 type={"VISA"}
                                cardNum={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
@@ -108,7 +108,7 @@ export const Card_AutoFund = (props: Props) => {
           marginBottom: 10,
           padding: 10,
         }}>
-          <Text size={6} type={"label"}>Enable spending limit</Text>
+          <Text size={6} type={"label"}>{t("cards.enablingAutoFunding")}</Text>
           <Switcher value={switchList}
                     upperFunction={changeAuto} />
         </View>

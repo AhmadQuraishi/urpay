@@ -56,7 +56,7 @@ export const Lock_Card = (props: Props) => {
                 return;
             } else {
                 dispatch(SetToast("your card has been safely locked", "success"));
-                props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
+              props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
             }
         } catch (e) {
             console.log('first catch');
@@ -78,26 +78,29 @@ export const Lock_Card = (props: Props) => {
     };
     return (
       <View style={{ flex: 1, backgroundColor: AppStyles.body_bg_color_4 }}>
-          <AppHeader headerText={t("cards.lockCardTitle")} leftIcon={{ icon: "Back", action: goBack }}
-                     style={{ backgroundColor: AppStyles.primary_color_2 }} />
-          <View>
-              <View style={{ paddingVertical: 20 }}>
-                  <Text size={6} weight={"bold"}
-                        style={{ color: AppStyles.base_color_5, marginLeft: 20, padding: 15 }}>"SELECTED
-                      CARD"</Text>
-                  <View>
-                      <Cards_CreditCard2 type={"VISA"}
-                                         cardNum={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
-                                           userName={props.route.params.cardDetails.cardDetailsList[0].cardDetails.fullName}
-                                           maskPan={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan}
-                                           style={style.cards} key={0}
-                          // onDetailsPress={callAPI}
-                        />
-                        {console.log("Heres whats in the cardsdetails")}
-                        {console.log(props.route.params.cardDetails.cardDetailsList[0].cardProduct)}
-                        <Cards_Pockets cardInfo={props.route.params.cardDetails}
-                                       cardStatus={props.route.params.cardDetails.cardDetailsList[0].cardDetails.cardStatus}
-                                       cardProdact={props.route.params.cardDetails.cardDetailsList[0].cardProduct.productCode}
+        <AppHeader headerText={t("cards.lockCardTitle")} leftIcon={{ icon: "Back", action: goBack }}
+                   style={{ backgroundColor: AppStyles.primary_color_2 }} />
+        <View>
+          <View style={{ paddingVertical: 20 }}>
+            <Text size={6} weight={"bold"}
+                  style={{
+                    color: AppStyles.base_color_5,
+                    marginLeft: 20,
+                    padding: 15,
+                  }}>{t("cards.selectedCard")}</Text>
+            <View>
+              <Cards_CreditCard2 type={"VISA"}
+                                 cardNum={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
+                                 userName={props.route.params.cardDetails.cardDetailsList[0].cardDetails.fullName}
+                                 maskPan={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan}
+                                 style={style.cards} key={0}
+                // onDetailsPress={callAPI}
+              />
+              {console.log("Heres whats in the cardsdetails")}
+              {console.log(props.route.params.cardDetails.cardDetailsList[0].cardProduct)}
+              <Cards_Pockets cardInfo={props.route.params.cardDetails}
+                             cardStatus={props.route.params.cardDetails.cardDetailsList[0].cardDetails.cardStatus}
+                             cardProdact={props.route.params.cardDetails.cardDetailsList[0].cardProduct.productCode}
                                        cardType={props.route.params.cardDetails.cardDetailsList[0].cardDetails.userData}
                                        accountDetailsList={props.route.params.cardDetails.accountDetailsList} />
 
@@ -147,8 +150,8 @@ export const Lock_Card = (props: Props) => {
                 {console.log(props.route.params.cardDetails)}
                 <Button label={i18n.t('cards.confirm')} action={cancel}
                         shape={'round'}
-                        type={'primary'}
-                        style={{marginTop: 20, alignSelf: 'center'}}
+                        type={"primary"}
+                        style={{ marginTop: 20, alignSelf: "center", width: "100%" }}
                 />
             </View>
         </View>

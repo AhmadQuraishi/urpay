@@ -434,11 +434,11 @@ class TransfersMapping {
             {
                 withError: false,
                 body: {
-                    amount: {value: body.amount.value, currency: body.amount.currency},
-                    billNumber: body.billNumber,
-                    billerId: body.billerId,
-                    cardSuffix: body.cardSuffix,
-                    counterpartIBAN: body.counterpartIBAN,
+                  amount: { value: body.amount.value, currency: body.amount.currency },
+                  billNumber: body.billNumber,
+                  billerId: body.billerId,
+                  cardSuffix: body.cardSuffix,
+                  counterpartIBAN: body.counterpartIBAN,
                   counterpartMobileNumber: body.counterpartMobileNumber,
                   counterpartPartyNameAr: body.counterpartPartyNameAr,
                   counterpartPartyNameEn: body.counterpartPartyNameEn,

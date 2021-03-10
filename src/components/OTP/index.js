@@ -87,10 +87,10 @@ class OTP extends React.Component<OTPComponentType, State> {
                             }
                         </Text>
                     </View>
-                    {this.state.showOTPFields &&
-                    <OTPInputField setForceResend={this.props.setForceResend} forceResend={this.props.forceResend}
-                                   onSubmit={this.props.onSubmit} count={4} resendAction={this.props.resendAction}
-                                   ref={this.otpFieldsRef} />}
+                  {this.state.showOTPFields &&
+                  <OTPInputField setForceResend={this.props.setForceResend} forceResend={this.props.forceResend}
+                                 onSubmit={this.props.onSubmit} count={4} resendAction={this.props.resendAction}
+                                 ref={this.otpFieldsRef} />}
                 </PageContainer>
                 <Loader visible={this.props.submitting}/>
             </GradientContainer>

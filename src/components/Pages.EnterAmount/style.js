@@ -89,12 +89,12 @@ export const style = StyleSheet.create({
     paddingBottom: 5,
     borderBottomColor: AppStyles.base_color_8,
   },
-  rowNoBorder: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
-    marginBottom: 10,
+rowNoBorder: {
+  flexDirection: "row",
+  justifyContent: "space-between",
+  alignItems: "center",
+  marginBottom: 10,
 
 
-  },
+},
 });

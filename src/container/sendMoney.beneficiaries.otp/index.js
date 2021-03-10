@@ -19,19 +19,19 @@ type Props = {
     }
 };
 export const CreateBeneficiary_OTP = (props: Props): * => {
-    const [submitting, setSubmitting] = React.useState(false);
+  const [submitting, setSubmitting] = React.useState(false);
   const [forceResend, setForceResend] = React.useState(false);
   const reduxState: ReducerTypes = useSelector(state => state);
-    const dispatch = useDispatch();
-    const otpRef = React.useRef();
+  const dispatch = useDispatch();
+  const otpRef = React.useRef();
 
-    React.useEffect(() => {
-        generateOTP();
-    }, []);
+  React.useEffect(() => {
+    generateOTP();
+  }, []);
 
-    const goBack = () => {
-        props.navigation.goBack();
-    };
+  const goBack = () => {
+    props.navigation.goBack();
+  };
 
 
     const generateOTP = async () => {

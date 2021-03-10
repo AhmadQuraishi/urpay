@@ -144,7 +144,7 @@ class SharedProcess {
                     reject(walletDetails);
                     return;
                 } else {
-                    console.log("here is your respnse", consumerDetails.body);
+                  console.log("here is your respnse", consumerDetails.body);
                   userDetails =
                     {
                       consumerName: { en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar },
@@ -155,16 +155,16 @@ class SharedProcess {
                       status: consumerDetails.body.status,
                       consumerStatus: consumerDetails.body.status,
                       showingNameBasedOnLang: req.lang === "en" ? consumerDetails.body.name.en : consumerDetails.body.name.ar,
-                            showingFirstNameBasedOnLang: req.lang === 'en' ? consumerDetails.body.firstName.en : consumerDetails.body.firstName.ar,
-                            showProfilePic: consumerDetails.body.showProfilePic,
-                            poiNumber: consumerDetails.body.poiNumber,
-                            allowPromotions: consumerDetails.body.allowPromotions,
-                            allowQRCodePaymentBeforeLogin: consumerDetails.body.allowQRCodePaymentBeforeLogin,
-                            incomeRange: consumerDetails.body.incomeRange,
-                            email: consumerDetails.body.email,
-                            isIdExpired: consumerDetails.body.isIdExpired,
-                            jobCategory: consumerDetails.body.jobCategory,
-                            profilePic: consumerDetails.body.profilePic,
+                      showingFirstNameBasedOnLang: req.lang === "en" ? consumerDetails.body.firstName.en : consumerDetails.body.firstName.ar,
+                      showProfilePic: consumerDetails.body.showProfilePic,
+                      poiNumber: consumerDetails.body.poiNumber,
+                      allowPromotions: consumerDetails.body.allowPromotions,
+                      allowQRCodePaymentBeforeLogin: consumerDetails.body.allowQRCodePaymentBeforeLogin,
+                      incomeRange: consumerDetails.body.incomeRange,
+                      email: consumerDetails.body.email,
+                      isIdExpired: consumerDetails.body.isIdExpired,
+                      jobCategory: consumerDetails.body.jobCategory,
+                      profilePic: consumerDetails.body.profilePic,
                             showName: consumerDetails.body.showName,
                             availableBalance: walletDetails.body.availableBalance,
                             virtualIBAN: walletDetails.body.virtualIBAN,

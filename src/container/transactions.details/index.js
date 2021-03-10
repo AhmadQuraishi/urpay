@@ -48,7 +48,7 @@ export const TransactionDetails = (props) => {
             } else {
                 const mapping = Util.Functions.GetTransactionDetailsData(response.body);
                 console.log("here i you maping ", mapping);
-              setData(mapping);
+                setData(mapping);
             }
         } catch (e) {
             // setData({});

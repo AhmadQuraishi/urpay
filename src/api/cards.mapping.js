@@ -1130,9 +1130,7 @@ class CardsMapping {
     creditCardTransactionsInquiryRes(res: any): { body: CreditCardTransactionsInquiryResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
-        console.log('______________in the mapping________________');
         const validate = this.validate(header);
-
         if (validate !== null) {
             return ({
                 withError: true,
@@ -1179,75 +1177,78 @@ class CardsMapping {
                             TransmissionTime: element.CreditTransactionDetails.TransmissionTime,
                             SystemDate: element.CreditTransactionDetails.SystemDate,
                             StatementDate: element.CreditTransactionDetails.StatementDate,
-                            TransactionDate: element.CreditTransactionDetails.TransactionDate,
-                            Description: element.CreditTransactionDetails.Description,
-                            TransctionCode: element.CreditTransactionDetails.TransctionCode,
-                            TransactionStatus: element.CreditTransactionDetails.TransactionStatus,
-                            MessageClass: element.CreditTransactionDetails.MessageClass,
-                            FunctionCode: element.CreditTransactionDetails.FunctionCode,
-                            Mcc: element.CreditTransactionDetails.Mcc,
-                            CardAcceptorId: element.CreditTransactionDetails.CardAcceptorId,
-                            AcquirerId: element.CreditTransactionDetails.AcquirerId,
-                            AcquirerCountry: element.CreditTransactionDetails.AcquirerCountry,
-                            AcquirerCountryDetails: {
-                                IsoCode: element.CreditTransactionDetails.AcquirerCountryDetails.IsoCode,
-                                Alpha3: element.CreditTransactionDetails.AcquirerCountryDetails.Alpha3,
-                                Alpha2: element.CreditTransactionDetails.AcquirerCountryDetails.Alpha2,
-                                DefaultCurrency: {
-                                    CurrCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.CurrCode,
-                                    AlphaCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
-                                },
-                                Description: element.CreditTransactionDetails.AcquirerCountryDetails.Description.map(innerElement => (
-                                    {
-                                        Language: innerElement.Language,
-                                        Description: innerElement.Description,
-                                    }
-                                )),
-                            },
-                            Posted: element.CreditTransactionDetails.Posted,
-                            Stan: element.CreditTransactionDetails.Stan,
-                            RetreivalReferenceNumber: element.CreditTransactionDetails.RetreivalReferenceNumber,
-                            CardAcceptorLocation: element.CreditTransactionDetails.CardAcceptorLocation,
-                            ItemType: element.CreditTransactionDetails.ItemType,
-                            TerminalCode: element.CreditTransactionDetails.TerminalCode,
-                            ApplicationRule: element.CreditTransactionDetails.ApplicationRule,
-                            UserData: element.CreditTransactionDetails.UserData,
-                            AuthorizationAccountNumber: element.CreditTransactionDetails.AuthorizationAccountNumber,
-                            Description2: element.CreditTransactionDetails.Description2,
-                            Description3: element.CreditTransactionDetails.Description3,
-                            ItemCategory: {
-                                CategoryCode: element.CreditTransactionDetails.ItemCategory.CategoryCode,
-                                LocaleDescriptionsList: element.CreditTransactionDetails.ItemCategory.LocaleDescriptionsList.map(innerElement => (
-                                    {
-                                        Locale: innerElement.Locale,
-                                        ShortDescription: innerElement.ShortDescription,
-                                        Description: innerElement.Description,
-                                    }
-                                )),
-                            },
-                            ItemSrouce: element.CreditTransactionDetails.ItemSrouce,
-                            ReferenceCode: element.CreditTransactionDetails.ReferenceCode,
-                            ReferenceType: element.CreditTransactionDetails.ReferenceType,
-                            CreditDebit: element.CreditTransactionDetails.CreditDebit,
-                            CreditTransactionMarkup: {
-                                MinimumMarkupAmount: {
-                                    Amount: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Amount,
-                                    Currency: {
-                                        CurrCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.CurrCode,
-                                        AlphaCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.AlphaCode,
-                                    },
-                                },
-                                MarkupPercentage: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupPercentage,
-                                MarkupAmount: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupAmount,
-                                ConversionRate: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.ConversionRate,
-                            },
+                          TransactionDate: element.CreditTransactionDetails.TransactionDate,
+                          Description: element.CreditTransactionDetails.Description,
+                          TransctionCode: element.CreditTransactionDetails.TransctionCode,
+                          TransactionStatus: element.CreditTransactionDetails.TransactionStatus,
+                          MessageClass: element.CreditTransactionDetails.MessageClass,
+                          FunctionCode: element.CreditTransactionDetails.FunctionCode,
+                          Mcc: element.CreditTransactionDetails.Mcc,
+                          CardAcceptorId: element.CreditTransactionDetails.CardAcceptorId,
+                          AcquirerId: element.CreditTransactionDetails.AcquirerId,
+                          AcquirerCountry: element.CreditTransactionDetails.AcquirerCountry,
+
+                          // AcquirerCountryDetails: {
+                          //     IsoCode: element.CreditTransactionDetails.AcquirerCountryDetails.IsoCode,
+                          //     Alpha3: element.CreditTransactionDetails.AcquirerCountryDetails.Alpha3,
+                          //     Alpha2: element.CreditTransactionDetails.AcquirerCountryDetails.Alpha2,
+                          //     DefaultCurrency: {
+                          //         CurrCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.CurrCode,
+                          //         AlphaCode: element.CreditTransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
+                          //     },
+                          //     Description: element.CreditTransactionDetails.AcquirerCountryDetails.Description.map(innerElement => (
+                          //         {
+                          //             Language: innerElement.Language,
+                          //             Description: innerElement.Description,
+                          //         }
+                          //     )),
+                          // },
+                          Posted: element.CreditTransactionDetails.Posted,
+                          Stan: element.CreditTransactionDetails.Stan,
+                          RetreivalReferenceNumber: element.CreditTransactionDetails.RetreivalReferenceNumber,
+                          CardAcceptorLocation: element.CreditTransactionDetails.CardAcceptorLocation,
+                          ItemType: element.CreditTransactionDetails.ItemType,
+                          TerminalCode: element.CreditTransactionDetails.TerminalCode,
+                          ApplicationRule: element.CreditTransactionDetails.ApplicationRule,
+                          UserData: element.CreditTransactionDetails.UserData,
+                          AuthorizationAccountNumber: element.CreditTransactionDetails.AuthorizationAccountNumber,
+                          Description2: element.CreditTransactionDetails.Description2,
+                          Description3: element.CreditTransactionDetails.Description3,
+                          // ItemCategory: {
+                          //     CategoryCode: element.CreditTransactionDetails.ItemCategory.CategoryCode,
+                          //     LocaleDescriptionsList: element.CreditTransactionDetails.ItemCategory.LocaleDescriptionsList.map(innerElement => (
+                          //         {
+                          //             Locale: innerElement.Locale,
+                          //             ShortDescription: innerElement.ShortDescription,
+                          //             Description: innerElement.Description,
+                          //         }
+                          //     )),
+                          // },
+                          ItemSrouce: element.CreditTransactionDetails.ItemSrouce,
+                          ReferenceCode: element.CreditTransactionDetails.ReferenceCode,
+                          ReferenceType: element.CreditTransactionDetails.ReferenceType,
+                          CreditDebit: element.CreditTransactionDetails.CreditDebit,
+                          // CreditTransactionMarkup: {
+                          //     MinimumMarkupAmount: {
+                          //         Amount: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Amount,
+                          //         Currency: {
+                          //             CurrCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.CurrCode,
+                          //             AlphaCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.AlphaCode,
+                          //         },
+                          //     },
+                          //     MarkupPercentage: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupPercentage,
+                          //     MarkupAmount: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupAmount,
+                          //     ConversionRate: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.ConversionRate,
+                          // },
                         },
                       AdditionalTransactionDetails: {
-                        ApprovalCode: element.AdditionalTransactionDetails.ApprovalCode,
-                        CardAcceptorName: element.AdditionalTransactionDetails.CardAcceptorName,
-                        CardAcceptorCity: element.AdditionalTransactionDetails.CardAcceptorCity,
+                        ApprovalCode: element.AdditionalTransactionDetails ? element.AdditionalTransactionDetails.ApprovalCode : null,
+                        CardAcceptorName: element.AdditionalTransactionDetails ? element.AdditionalTransactionDetails.CardAcceptorName : null,
+                        CardAcceptorCity: element.AdditionalTransactionDetails ? element.AdditionalTransactionDetails.CardAcceptorCity : null,
                       },
+
                     }
+
                 )),
             },
         });

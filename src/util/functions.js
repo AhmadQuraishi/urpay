@@ -1104,6 +1104,12 @@ class Functions {
                     dateTime: txnData.timeFormat,
                 };
                 break;
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
+                //avatal money gram icon
+                //first name last name -- tile
+                // sub title - delivery method.
+                //amount - send currency
+
             default:
 
                 title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
@@ -1335,7 +1341,7 @@ class Functions {
                         },
                     ],
                     bottomContainer: [
-                       
+
                         {
                             key1: `Fees in ${txnData.feeAmount.currency}`,
                             value1: this.MoneyFormat(txnData.feeAmount.value),

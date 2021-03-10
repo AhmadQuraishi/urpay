@@ -26,7 +26,7 @@ type Props = {
 
 //export const TapAndPay = React.createContext(null);
 export const LastTransactionList = (props) => {
-  //const [data, setData] = React.useState(null);
+ //const [data, setData] = React.useState(null);
   const dispatch = useDispatch();
   const { t, i18n } = useTranslation();
   const [txnList, setTxnList] = React.useState(null);

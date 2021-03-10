@@ -66,16 +66,16 @@ const DashboardRoutes = () => {
       <StackNavigation.Screen name={"dashboard"} component={Dashboard} />
       <StackNavigation.Screen name={"Profile"} component={Profile} />
       <StackNavigation.Screen name={"TopupList"} component={TopupList} />
-            <StackNavigation.Screen name={'TopupEnterAmount'} component={Topup_EnterAmount_V2}/>
-            <StackNavigation.Screen name={'TopupCardManage'} component={Topup_CardManagement}/>
-            <StackNavigation.Screen name={'TopupSuccess'} component={Topup_Success}/>
-            <StackNavigation.Screen name={'ProfileKYC'} component={Profile_KYC}/>
-            <StackNavigation.Screen name={'Notification'} component={Notifications}/>
-            <StackNavigation.Screen name={'SendMoney'} component={SendMoneyRoutes}/>
-            <StackNavigation.Screen name={'SendMoney_AddBeneficiary'} component={Beneficiaries_SendMoney}/>
-            <StackNavigation.Screen name={'addBeneficiary_confirm'} component={Beneficiaries_SendMoney_Confirm}/>
-            <StackNavigation.Screen name={'addBeneficiary_confirm_otp'} component={CreateBeneficiary_OTP}/>
-            <StackNavigation.Screen name={'addBeneficiary_confirm_success'} component={CreateBeneficiary_Success}/>
+      <StackNavigation.Screen name={"TopupEnterAmount"} component={Topup_EnterAmount_V2} />
+      <StackNavigation.Screen name={"TopupCardManage"} component={Topup_CardManagement} />
+      <StackNavigation.Screen name={"TopupSuccess"} component={Topup_Success} />
+      <StackNavigation.Screen name={"ProfileKYC"} component={Profile_KYC} />
+      <StackNavigation.Screen name={"Notification"} component={Notifications} />
+      <StackNavigation.Screen name={"SendMoney"} component={SendMoneyRoutes} />
+      <StackNavigation.Screen name={"SendMoney_AddBeneficiary"} component={Beneficiaries_SendMoney} />
+      <StackNavigation.Screen name={"addBeneficiary_confirm"} component={Beneficiaries_SendMoney_Confirm} />
+      <StackNavigation.Screen name={"addBeneficiary_confirm_otp"} component={CreateBeneficiary_OTP} />
+      <StackNavigation.Screen name={"addBeneficiary_confirm_success"} component={CreateBeneficiary_Success} />
             <StackNavigation.Screen name={'VerificationsList'} component={Registration_IDVerification}/>
             <StackNavigation.Screen name={'TransactionsList'} component={TransactionsListRoutes}/>
             <StackNavigation.Screen name={'TransactionsDetails'} component={TransactionDetails}/>

@@ -469,9 +469,9 @@ export const en = {
         },
     },
     cards: {
-        verificationCode: "Verification Code",
-        oldPinCode: "Old PIN code",
-        newPinCode: "Enter Card Pin",
+      verificationCode: "Verification Code",
+      oldPinCode: "Old PIN code",
+      newPinCode: "Enter Card Pin",
       renterNewPincode: "Re-enter Card Pin",
       lastTransactions: "Last transactions",
       cancelCard: "Cancel Card",

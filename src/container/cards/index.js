@@ -11,29 +11,29 @@ import style from './style';
 import API from '../../api';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {Util} from '../../util';
-import type {ReducerTypes} from '../../redux/redux.reducers';
-import {useDispatch, useSelector} from 'react-redux';
-import PageContainer from '../../components/PageContainer';
-import {ActivityIndicator} from '../../components/ActivityIndicator';
-import {AppStyles} from '../../App.style';
-import {Cards_BalanceCards} from '../../components/Cards.BalanceCards';
-import {SliderModal_Expandable} from '../../components/SliderModal.Expandable';
-import {bindActionCreators} from 'redux';
-import {SetLoginStatus} from '../../redux/redux.actions/setLoginStatus';
-import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
+import type { ReducerTypes } from "../../redux/redux.reducers";
+import { useDispatch, useSelector } from "react-redux";
+import PageContainer from "../../components/PageContainer";
+import { ActivityIndicator } from "../../components/ActivityIndicator";
+import { AppStyles } from "../../App.style";
+import { Cards_BalanceCards } from "../../components/Cards.BalanceCards";
+import { SliderModal_Expandable } from "../../components/SliderModal.Expandable";
+import { bindActionCreators } from "redux";
+import { SetLoginStatus } from "../../redux/redux.actions/setLoginStatus";
+import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
 import { TapAndPay } from "./tapAndPay";
 import { LastTransactionList } from "../cards.transactionList";
 import { Cards_Info } from "../cards.info";
-import {Cards_Pockets} from '../cards.pockets';
-import {PrivateRoutes} from '../../routes/RoutesList';
-import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
+import { Cards_Pockets } from "../cards.pockets";
+import { PrivateRoutes } from "../../routes/RoutesList";
+import SetComingSoon from "../../redux/redux.actions/setShowComingSoon";
 
 type Props = {};
 
 export const CardDetailsContext = React.createContext(null);
 export const Cards = (props: Props) => {
-    const {t} = useTranslation();
-    const {height, width} = Dimensions.get('window');
+    const { t } = useTranslation();
+    const { height, width } = Dimensions.get("window");
     const [disabled, setDisabled] = React.useState(false);
     const [animationListTransform, setAnimationListTransform] = React.useState([]);
     const [animationListOpacity, setAnimationListOpacity] = React.useState([]);
@@ -244,21 +244,21 @@ export const Cards = (props: Props) => {
                       ref={scrollRef} style={{}}>
               {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
               <Card_Header leftIcon={left}
-                             rightIcon={{action: benefits, label: t('general.benefits')}} height={heightHead}>
+                           rightIcon={{ action: benefits, label: t("general.benefits") }} height={heightHead}>
                   {cardDetails ?
                     <Cards_BalanceCards amt={cardDetails.accountDetailsList[0].accountDetails.availableBalance}
                                         label={"Available Limit"} action={transferAction}
                                         actionText={"Transfer"} /> : null}
-                </Card_Header>
-                <CardDetailsContext.Provider value={{cardDetails: cardDetails}}>
-                    {
-                        data === null ?
-                            <ActivityIndicator/>
-                            :
-                            <>
-                                {/*//  contentContainerStyle={{ height: 200 * data.length}}
+              </Card_Header>
+              <CardDetailsContext.Provider value={{ cardDetails: cardDetails }}>
+                  {
+                      data === null ?
+                        <ActivityIndicator />
+                        :
+                        <>
+                            {/*//  contentContainerStyle={{ height: 200 * data.length}}
                                    */}
-                                {/*  <ScrollView  showsVerticalScrollIndicator={false}*/}
+                            {/*  <ScrollView  showsVerticalScrollIndicator={false}*/}
                                 {/*              ref={scrollRef}>*/}
                                 {/*<View style={style.cardContainer}>*/}
                                 {
@@ -268,7 +268,7 @@ export const Cards = (props: Props) => {
                                             return (
                                               <>
                                                   {/*<TouchableOpacity onPress={() => moveCard(index, vPanCard)}*/}
-                                                    {/*                  disabled={disabled}>*/}
+                                                  {/*                  disabled={disabled}>*/}
                                                   <Animated.View style={{
                                                       opacity: animationListOpacity[index],
                                                       transform: card.getTranslateTransform(),
@@ -294,11 +294,11 @@ export const Cards = (props: Props) => {
                                                                        cardProdact={cardInfo.cardProduct.productCode}
                                                                        accountDetailsList={cardInfo.accountDetailsList} />}
                                                   </TouchableOpacity>
-                                                        </Animated.View>
-                                                    {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
+                                                  </Animated.View>
+                                                  {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
                                                   {/*</TouchableOpacity>*/}
                                                   {/*{cardDetails ? null : <Cards_Pockets availableBalance={cardInfo.cardDetails} />}*/}
-                                                </>
+                                              </>
                                             );
                                         },
                                     )

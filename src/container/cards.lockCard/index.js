@@ -101,16 +101,16 @@ export const Lock_Card = (props: Props) => {
               <Cards_Pockets cardInfo={props.route.params.cardDetails}
                              cardStatus={props.route.params.cardDetails.cardDetailsList[0].cardDetails.cardStatus}
                              cardProdact={props.route.params.cardDetails.cardDetailsList[0].cardProduct.productCode}
-                                       cardType={props.route.params.cardDetails.cardDetailsList[0].cardDetails.userData}
-                                       accountDetailsList={props.route.params.cardDetails.accountDetailsList} />
+                             cardType={props.route.params.cardDetails.cardDetailsList[0].cardDetails.userData}
+                             accountDetailsList={props.route.params.cardDetails.accountDetailsList} />
 
-                    </View>
-                </View>
             </View>
-            <View style={{borderTopWidth: 1, marginTop: 100, borderTopColor: AppStyles.base_color_7, padding: 15}}>
-                <View style={{
-                    borderRadius: 5,
-                    backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
+          </View>
+        </View>
+        <View style={{ borderTopWidth: 1, marginTop: 100, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
+          <View style={{
+            borderRadius: 5,
+            backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
                     paddingVertical: 10,
                     paddingHorizontal: 5,
                     marginBottom: 20,
@@ -148,11 +148,11 @@ export const Lock_Card = (props: Props) => {
                 {/*  </Form>*/}
                 {/*}*/}
                 {console.log(props.route.params.cardDetails)}
-                <Button label={i18n.t('cards.confirm')} action={cancel}
-                        shape={'round'}
-                        type={"primary"}
-                        style={{ marginTop: 20, alignSelf: "center", width: "100%" }}
-                />
+          <Button label={i18n.t("cards.confirm")} action={cancel}
+                  shape={"round"}
+                  type={"primary"}
+                  style={{ marginTop: 20, alignSelf: "center", width: "100%" }}
+          />
             </View>
         </View>
     );

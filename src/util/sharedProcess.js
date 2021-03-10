@@ -165,16 +165,16 @@ class SharedProcess {
                       isIdExpired: consumerDetails.body.isIdExpired,
                       jobCategory: consumerDetails.body.jobCategory,
                       profilePic: consumerDetails.body.profilePic,
-                            showName: consumerDetails.body.showName,
-                            availableBalance: walletDetails.body.availableBalance,
-                            virtualIBAN: walletDetails.body.virtualIBAN,
-                            tierDetails: tierDetails.body,
-                        };
-                    RootReducer.dispatch(SetUserDetails(userDetails));
+                      showName: consumerDetails.body.showName,
+                      availableBalance: walletDetails.body.availableBalance,
+                      virtualIBAN: walletDetails.body.virtualIBAN,
+                      tierDetails: tierDetails.body,
+                    };
+                  RootReducer.dispatch(SetUserDetails(userDetails));
 
-                    //store security key , device token & set IsDeviceLoggedIn as true in async storage
-                    RootReducer.dispatch(SetLoginProcessDataAction({
-                        securityToken: response.body.securityToken,
+                  //store security key , device token & set IsDeviceLoggedIn as true in async storage
+                  RootReducer.dispatch(SetLoginProcessDataAction({
+                    securityToken: response.body.securityToken,
                         refreshSecurityToken: response.body.refreshSecurityToken,
                     }));
                     await this.SaveLoggedInUserInLocalStorage({

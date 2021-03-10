@@ -835,16 +835,16 @@ export type CreditCardTransactionsInquiryResType = {
                 TransmissionTime: string,
                 SystemDate: string,
                 StatementDate: string,
-                TransactionDate: string,
-                Description: string,
-                TransctionCode: number,
-                TransactionStatus: number,
-                MessageClass: string,
-                FunctionCode: string,
-                Mcc: number,
-                CardAcceptorId: string,
-                AcquirerId: string,
-                AcquirerCountry: string,
+              TransactionDate: string,
+              Description: string,
+              TransctionCode: number,
+              TransactionStatus: number,
+              MessageClass: string,
+              FunctionCode: string,
+              Mcc: number,
+              CardAcceptorId: string,
+              AcquirerId: string,
+              AcquirerCountry: string,
               AcquirerCountryDetails?: {
                 IsoCode: string,
                 Alpha3: string,
@@ -858,15 +858,15 @@ export type CreditCardTransactionsInquiryResType = {
                     Language: string,
                     Description: string
                   }[]
-                },
-                Posted: boolean,
-                Stan: number,
-                RetreivalReferenceNumber: string,
-                CardAcceptorLocation: string,
-                ItemType: number,
-                TerminalCode: string,
-                ApplicationRule: number,
-                UserData: string,
+              },
+              Posted: boolean,
+              Stan: number,
+              RetreivalReferenceNumber: string,
+              CardAcceptorLocation: string,
+              ItemType: number,
+              TerminalCode: string,
+              ApplicationRule: number,
+              UserData: string,
               AuthorizationAccountNumber: string,
               Description2: string,
               Description3: string,
@@ -889,12 +889,12 @@ export type CreditCardTransactionsInquiryResType = {
                   Currency: {
                     CurrCode: string,
                     AlphaCode: string
-                        }
-                    },
-                    MarkupPercentage: number,
-                    MarkupAmount: number,
-                  ConversionRate: number
-                }
+                  }
+                },
+                MarkupPercentage: number,
+                MarkupAmount: number,
+                ConversionRate: number
+              }
             },
           AdditionalTransactionDetails?: {
             ApprovalCode: string,

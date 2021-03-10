@@ -121,14 +121,14 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
             }
         } catch (e) {
             console.log(e);
-            this.props.SetToast(API.getErrorMessage(e.errorCode), 'danger');
-            return Promise.reject(e);
+          this.props.SetToast(API.getErrorMessage(e.errorCode), "danger");
+          return Promise.reject(e);
         }
     };
 
-    closePaymentProcess = () => {
-        this.setState({showPaymentProcess: false});
-    };
+  closePaymentProcess = () => {
+    this.setState({ showPaymentProcess: false });
+  };
 
 
   onSuccess = (amount: string) => {
@@ -170,7 +170,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
         </View>
       </>
     );
-    }
+  }
 }
 
 

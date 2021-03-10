@@ -34,14 +34,14 @@ export const CreateBeneficiary_OTP = (props: Props): * => {
   };
 
 
-    const generateOTP = async () => {
-        try {
-            const response = await API.API_Calls.Authentication.generateOTP({
-                mobileNumber: reduxState.UserDetails.mobile,
-                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CREATE_BENEFICIARY,
-            });
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+  const generateOTP = async () => {
+    try {
+      const response = await API.API_Calls.Authentication.generateOTP({
+        mobileNumber: reduxState.UserDetails.mobile,
+        purpose: Util.Constants.OTP_GENERATION_PURPOSE.CREATE_BENEFICIARY,
+      });
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
             }
             otpRef.current = response.body.OTPReference;
             API.setHeaderData({otpToken: response.body.OTPToken});

@@ -359,8 +359,8 @@ class Authentication extends AuthenticationMapping {
         const msgRqHdr: APIHeaderType = {};
       try {
         const response = await this.CallAPI("delete", {
-          url: FUNCTION_URL,
-          type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            url: FUNCTION_URL,
+            type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
         }, requestData, msgRqHdr);
         return Promise.resolve(this.removeDeviceRes(response));
       } catch (e) {

@@ -1,8 +1,8 @@
 // @flow
-import React, {Component, useState, useEffect, useRef, useImperativeHandle} from 'react';
-import {View, TextInput, Animated, TouchableWithoutFeedback, TouchableOpacity, Platform} from 'react-native';
-import style from './style';
-import Text from '../Text';
+import React, { Component, useState, useEffect, useRef, useImperativeHandle } from "react";
+import { View, TextInput, Animated, TouchableWithoutFeedback, TouchableOpacity, Platform } from "react-native";
+import style from "./style";
+import Text from "../Text";
 import { AppStyles } from "../../App.style";
 import { OTP_ResendAction } from "./resendAction";
 import OTP from "./index";

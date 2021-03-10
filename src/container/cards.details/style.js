@@ -27,20 +27,21 @@ const style = StyleSheet.create({
   },
   actionsContainer: {
     flexDirection: "row",
-    justifyContent: "space-between",
+    justifyContent: "center",
     paddingHorizontal: 15,
+    alignItems: "center",
+    alignSelf: "center",
     shadowOffset: { width: 0, height: 0 },
-    minWidth: 200,
+    minWidth: 100,
     shadowRadius: 5,
-    shadowOpacity: 5,
-    shadowColor: `rgba(0, 0, 0, 0.05)`,
+    shadowOpacity: 1,
+    shadowColor: `rgba(0, 0, 0, 0.3)`,
     elevation: 5,
     marginHorizontal: AppStyles.page_padding,
     borderRadius: 60 / 2,
     height: 60,
     backgroundColor: AppStyles.base_color_10,
     transform: [{ translateY: -30 }],
-    top: 40,
     zIndex: 1,
 
   },
@@ -61,14 +62,16 @@ const style = StyleSheet.create({
 
 
   functionPlaceContainer: {
+
     backgroundColor: AppStyles.base_color_10,
-    //paddingTop: AppStyles.page_padding + 10,
+    paddingTop: 50,
     // paddingBottom: AppStyles.page_padding,
-    paddingHorizontal: 0,
+    paddingHorizontal: 20,
     borderRadius: 0,
-    marginTop: 20,
+    //marginTop: 20,
     //flex:1,
-    //top:-200
+    top: -50,
+
   },
 
 

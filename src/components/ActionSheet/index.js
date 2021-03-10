@@ -1,10 +1,10 @@
 // @flow
-import * as React from 'react';
+import * as React from "react";
 import {
-    View,
-    ActionSheetIOS,
-    Animated,
-    Platform,
+  View,
+  ActionSheetIOS,
+  Animated,
+  Platform,
   TouchableOpacity,
   Modal,
   UIManager,
@@ -121,16 +121,16 @@ export const ActionSheet = (props: Props) => {
                   inputRange: [0, 1],
                   outputRange: [0.5, 1],
                 }),
-                        }],
-                    },
-                ]}>
-                    <View onLayout={onLayoutReady}>
-                        {
-                            props.actions.map((action, index) => {
-                                return (
-                                    <TouchableHighlight key={index} activeOpacity={1}
-                                                        underlayColor="#DDDDDD"
-                                                        style={{
+              }],
+            },
+          ]}>
+            <View onLayout={onLayoutReady}>
+              {
+                props.actions.map((action, index) => {
+                  return (
+                    <TouchableHighlight key={index} activeOpacity={1}
+                                        underlayColor="#DDDDDD"
+                                        style={{
                                                             paddingVertical: 5,
                                                             backgroundColor: '#fff',
                                                         }}

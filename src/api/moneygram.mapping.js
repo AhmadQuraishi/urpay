@@ -149,43 +149,42 @@ class MoneyGramMapping {
 
     validateMoneyGramTransferReq(req: ValidateMoneyGramTransferReqType): any {
         return ({
-            request: {
-                sourceConsumerId: req.sourceConsumerId,
-                sourceWalletNumber: req.sourceWalletNumber,
-                deliveryOption: req.deliveryOption,
-                sendAmount: req.sendAmount,
-                sendCurrency: req.sendCurrency,
-                transactionRequestType: req.transactionRequestType,
-                promoCode: req.promoCode,
-                purposeOfTransaction: req.purposeOfTransaction,
-                sourceOfIncome: req.sourceOfIncome,
-                senderIntendedUseOfMGIServices: req.senderIntendedUseOfMGIServices,
-                destinationState: req.destinationState,
-                receiveCountry: req.receiveCountry,
-                receiveCurrency: req.receiveCurrency,
-                receiverFirstName: req.receiverFirstName,
-                receiverMiddleName: req.receiverMiddleName,
-                receiverLastName: req.receiverLastName,
-                receiverLastName2: req.receiverLastName2,
-                receiverAddress: req.receiverAddress,
-                receiverCity: req.receiverCity,
-                receiverPhoneNumber: req.receiverPhoneNumber,
-                receiverDateOfBirth: req.receiverDateOfBirth,
-                receiverCountryOfBirth: req.receiverCountryOfBirth,
-                receivercitizenship: req.receivercitizenship,
-                receiverIdNumber: req.receiverIdNumber,
-                receiverIdType: req.receiverIdType,
-                receiverIdIssuanceCountry: req.receiverIdIssuanceCountry,
-                receiverOccupation: req.receiverOccupation,
-                receiverRelationship: req.receiverRelationship,
-                receiverDynamicFields: {
-                    keyValuePair: req.receiverDynamicFields.keyValuePair.map(element => ({
+            sourceConsumerId: req.sourceConsumerId,
+            sourceWalletNumber: req.sourceWalletNumber,
+            deliveryOption: req.deliveryOption,
+            sendAmount: req.sendAmount,
+            sendCurrency: req.sendCurrency,
+            transactionRequestType: req.transactionRequestType,
+            promoCode: req.promoCode,
+            purposeOfTransaction: req.purposeOfTransaction,
+            sourceOfIncome: req.sourceOfIncome,
+            senderIntendedUseOfMGIServices: req.senderIntendedUseOfMGIServices,
+            destinationState: req.destinationState,
+            receiveCountry: req.receiveCountry,
+            receiveCurrency: req.receiveCurrency,
+            receiverFirstName: req.receiverFirstName,
+            receiverMiddleName: req.receiverMiddleName,
+            receiverLastName: req.receiverLastName,
+            receiverLastName2: req.receiverLastName2,
+            receiverAddress: req.receiverAddress,
+            receiverCity: req.receiverCity,
+            receiverPhoneNumber: req.receiverPhoneNumber,
+            receiverDateOfBirth: req.receiverDateOfBirth,
+            receiverCountryOfBirth: req.receiverCountryOfBirth,
+            receivercitizenship: req.receivercitizenship,
+            receiverIdNumber: req.receiverIdNumber,
+            receiverIdType: req.receiverIdType,
+            receiverIdIssuanceCountry: req.receiverIdIssuanceCountry,
+            receiverOccupation: req.receiverOccupation,
+            receiverRelationship: req.receiverRelationship,
+            receiverPhoneCountryCode: req.receiverPhoneCountryCode,
+            receiverDynamicFields: {
+                keyValuePair: req.receiverDynamicFields.keyValuePair.map(element => ({
 
-                        fieldName: element.fieldName,
-                        fieldValue: element.fieldValue,
-                    })),
+                    fieldName: element.fieldName,
+                    fieldValue: element.fieldValue,
+                })),
 
-                },
             },
 
         });
@@ -205,59 +204,9 @@ class MoneyGramMapping {
         }
 
         return ({
+            withError: false,
             body: {
-                sourceWalletNumber: body.sourceWalletNumber,
-                transactionRequestType: body.transactionRequestType,
-                promoCode: body.promoCode,
-                deliveryOption: body.deliveryOption,
-                receiveCountry: body.receiveCountry,
-                receiveCurrency: body.receiveCurrency,
-                destinationState: body.destinationState,
-                mgiTransactionSessionID: body.mgiTransactionSessionID,
-                purposeOfTransaction: body.purposeOfTransaction,
-                senderIntendedUseOfMGIServices: body.senderIntendedUseOfMGIServices,
-                receiverInfo: {
-                    firstName: body.receiverInfo.firstName,
-                    middleName: body.receiverInfo.middleName,
-                    lastName: body.receiverInfo.lastName,
-                    lastName2: body.receiverInfo.lastName2,
-                    address: body.receiverInfo.address,
-                    city: body.receiverInfo.city,
-                    phoneNumber: body.receiverInfo.phoneNumber,
-                    dob: body.receiverInfo.dob,
-                    countryOfBirth: body.receiverInfo.countryOfBirth,
-                    citizenship: body.receiverInfo.citizenship,
-                    idNumber: body.receiverInfo.idNumber,
-                    idType: body.receiverInfo.idType,
-                    idIssuanceCountry: body,
-                    occupation: body.receiverInfo.occupation,
-                    relationship: body.receiverInfo.relationship,
-                    dynamicFields: {
-                        keyValuePair: body.receiverInfo.dynamicFields.keyValuePair.map(element => ({
-
-                            fieldName: element.fieldName,
-                            fieldValue: element.fieldValue,
-
-                        })),
-                    },
-                },
-                senderInfo: {
-                    firstName: body.senderInfo.firstName,
-                    lastName: body.senderInfo.lastName,
-                    address: body.senderInfo.address,
-                    city: body.senderInfo.city,
-                    phoneNumber: body.senderInfo.phoneNumber,
-                    country: body.senderInfo.country,
-                    occupation: body.senderInfo.occupation,
-                    idNumber: body.senderInfo.idNumber,
-                    idType: body.senderInfo.idType,
-                    idIssuanceCountry: body.senderInfo.idIssuanceCountry,
-                    dob: body.senderInfo.dob,
-                    countryOfBirth: body.senderInfo.countryOfBirth,
-                    nationality: body.senderInfo.nationality,
-                    gender: body.senderInfo.gender,
-                    sourceOfIncome: body.senderInfo.sourceOfIncome,
-                },
+                executeBody: body,
                 feeInfo: {
                     exchangeRateApplied: body.feeInfo.exchangeRateApplied,
                     sendAmounts: {
@@ -277,6 +226,35 @@ class MoneyGramMapping {
                 },
             }
             ,
+        });
+    }
+
+    executeMoneyGramReq(req) {
+        return (req);
+    }
+
+    executeMoneyGramRes(res) {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: {
+                transactionReferenceId: body.transactionReferenceId,
+                referenceNumber: body.referenceNumber,
+                partnerConfirmationNumber: body.partnerConfirmationNumber,
+                partnerName: body.partnerName,
+                expectedDateOfDelivery: body.expectedDateOfDelivery,
+                transactionDateTime: body.transactionDateTime,
+            },
+
         });
     }
 

@@ -55,10 +55,10 @@ class Moneygram extends MoneyGramMapping {
         const requestData = this.validateMoneyGramTransferReq(req);
         const msgRqHdr: APIHeaderType = {};
         try {
-            const response = await this.CallAPI('get', {
+            const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.WALLET,
-            }, {}, msgRqHdr, requestData);
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.validateMoneyGramTransferRes(response));
         } catch (e) {
             return Promise.reject(e);

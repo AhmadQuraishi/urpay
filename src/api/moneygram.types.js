@@ -135,6 +135,7 @@ export type  ValidateMoneyGramTransferReqType = {
     receiverIdIssuanceCountry?: string,
     receiverOccupation?: string,
     receiverRelationship?: string,
+    receiverPhoneCountryCode:string,
     receiverDynamicFields?: {
         keyValuePair?:
             {
@@ -146,58 +147,7 @@ export type  ValidateMoneyGramTransferReqType = {
 }
 
 export type ValidateMoneyGramTransferResType = {
-    sourceWalletNumber?: string,
-    transactionRequestType?: string,
-    promoCode?: string,
-    deliveryOption?: string,
-    receiveCountry?: string,
-    receiveCurrency?: string,
-    destinationState?: string,
-    mgiTransactionSessionID?: string,
-    purposeOfTransaction?: string,
-    senderIntendedUseOfMGIServices?: string,
-    receiverInfo?: {
-        firstName?: string,
-        middleName?: string,
-        lastName?: string,
-        lastName2?: string,
-        address?: string,
-        city?: string,
-        phoneNumber?: string,
-        dob?: string,
-        countryOfBirth?: string,
-        citizenship?: string,
-        idNumber?: string,
-        idType?: string,
-        idIssuanceCountry?: string,
-        occupation?: string,
-        relationship?: string,
-        dynamicFields?: {
-            keyValuePair?: [
-                {
-                    fieldName?: string,
-                    fieldValue?: string
-                }
-            ]
-        }
-    },
-    senderInfo: {
-        firstName: string,
-        lastName: string,
-        address: string,
-        city: string,
-        phoneNumber: string,
-        country: string,
-        occupation: string,
-        idNumber: string,
-        idType: string,
-        idIssuanceCountry: string,
-        dob: string,
-        countryOfBirth: string,
-        nationality: string,
-        gender: string,
-        sourceOfIncome: string
-    },
+    executeBody: any,
     feeInfo: {
         exchangeRateApplied: number,
         sendAmounts: {
@@ -215,6 +165,16 @@ export type ValidateMoneyGramTransferResType = {
             totalReceiveAmount: number
         }
     }
+}
+
+export type ExecuteMoneygramReqType = any;
+export type ExecuteMoneygramRestype = {
+    transactionReferenceId: string,
+    referenceNumber: string,
+    partnerConfirmationNumber: string,
+    partnerName: string,
+    expectedDateOfDelivery: string,
+    transactionDateTime: string,
 }
 
 

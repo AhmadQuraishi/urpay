@@ -152,6 +152,7 @@ const Pages_EnterAmt = (props: Props) => {
             return Promise.resolve();
         }
         Keyboard.dismiss();
+        console.log('AMOUNT: ', amountToSend);
         const formattedAmt = Util.Functions.MoneyFormat(amountToSend.current);
         props.action(amountToSend.current, formattedAmt, {
             note: values.note,

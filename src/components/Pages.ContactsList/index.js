@@ -126,8 +126,8 @@ class Pages_ContactsList extends React.Component<Props, State> {
         if (prevState.contacts_beneficiaries_list?.length !== this.state.contacts_beneficiaries_list?.length) {
             //remove duplicate records
             let finalList = _.uniqBy(this.state.contacts_beneficiaries_list, (x) => {
-                if (x.iban) {
-                    return x.iban;
+                if ([API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL, API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL].indexOf(x.type) > -1) {
+                    return x.id;
                 } else {
                     return x.mobile;
                 }
@@ -273,7 +273,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
      * @param item
      */
     onContactClick = (item) => {
-        if (item.iban) {
+        if ([API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL, API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL].indexOf(item.type) > -1) {
             this.props.onContactSelect(item);
         } else {
             if (!item) {

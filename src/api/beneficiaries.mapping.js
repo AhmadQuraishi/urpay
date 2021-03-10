@@ -235,7 +235,7 @@ class BeneficiariesMapping {
                     city: body.city,
                     countryCode: body.countryCode,
                     countryOfBirth: body.countryOfBirth,
-                    currency: body.currency,
+                    currency: body.receiverCurrency,
                     dob: body.do,
                     fatherName: body.fatherName,
                     firstName: body.firstName,

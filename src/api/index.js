@@ -57,6 +57,7 @@ class API extends _APIErrorCodes {
             'X-Principle-Type': data.principleType || this.headerData.principleType,
             'X-List-VPAN-Token': data.cardsToken || this.headerData.cardsToken,
             'X-Encryption-Key': data.cardEncryption || this.headerData.cardEncryption,
+            'X-Payload-Signature': this.headerData.moneygramSignature,
         };
         //update previous header if there is any update
         this.headerData = {...this.headerData, data};
@@ -103,6 +104,7 @@ class API extends _APIErrorCodes {
                 principleType: header['X-Principle-Type'.toLowerCase()],
                 cardsToken: header['x-list-vpan-token'.toLowerCase()],
                 cardEncryption: header['X-Encryption-Key'.toLowerCase()],
+                moneygramSignature: header['X-Payload-Signature'.toLowerCase()],
             });
         } else {
             return ({});

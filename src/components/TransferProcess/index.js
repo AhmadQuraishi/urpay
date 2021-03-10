@@ -456,14 +456,15 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
                 sourceConsumerId: reduxState.UserDetails.consumerId,
                 deliveryOption: props.sendTo.deliveryOption,
-                sendAmount: enteredAmount,
-                sendCurrency: props.sendTo.currency,
+                sendAmount: parseFloat(amount),
+                sendCurrency: 'SAR',
                 promoCode: enterAmtScreenDetails.promoCode,
                 transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
                 receiveCountry: props.sendTo.countryCode,
                 receiverFirstName: props.sendTo.firstName,
                 receiverLastName: props.sendTo.lastName,
-                receiverPhoneCountryCode: props.sendTo.countryCode,
+                receiverPhoneCountryCode: "966",
+                purposeOfTransaction: props.sendTo.purposeOfTransaction,
                 receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
             });
 

@@ -69,7 +69,7 @@ export const SendMoney_Item = (props: ContactItemPropsType) => {
     };
 
     const closeModal = () => {
-        contactModalRef.current.onClose();
+        contactModalRef.current?.onClose();
     };
 
     const closeContacts = () => {

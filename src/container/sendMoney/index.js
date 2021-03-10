@@ -33,6 +33,7 @@ export const SendMoney = (props: Props) => {
     const onContactSelected = React.useCallback((contactDetails) => {
         selectedContactDetails.current = contactDetails;
 
+        console.log('CONTACT: ', contactDetails);
         if (contactDetails.type === API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL) {
             //get benef. details
             getBeneficiaryDetails(contactDetails.id);

@@ -30,12 +30,8 @@ export const Cards_Details = (props: Props) => {
     const [data, setData] = React.useState(null);
     const reduxState: ReducerTypes = useSelector(state => state);
     const [disabled, setDisabled] = React.useState(false);
-    const [lockUCard, setLockUCard] = React.useState("lockCard");
-    const [label, setLabel] = React.useState({
-        label: t(`cards.lockCard`),
-        icon: "LockCard",
-        action: lockCard,
-    });
+    const [lockUCard, setLockUCard] = React.useState("");
+    //const [label, setLabel] = React.useState();
 
 
     React.useEffect(() => {
@@ -43,24 +39,25 @@ export const Cards_Details = (props: Props) => {
             setLockUCard("unlockCard");
             setDisabled(false);
         } else if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "00") {
+            setLockUCard("lockCard");
             setDisabled(false);
         } else
             setDisabled(true);
 
-        if (lockUCard === "lockCard") {
-            setLabel({
-                label: t(`cards.lockCard`),
-                icon: "LockCard",
-                action: lockCard,
-            });
-
-        } else {
-            setLabel({
-                label: t(`cards.unlockCard`),
-                icon: "LockCard",
-                action: lockCard,
-            });
-        }
+        // if (lockUCard === "lockCard") {
+        //     setLabel({
+        //         label: t(`cards.lockCard`),
+        //         icon: "LockCard",
+        //         action: lockCard,
+        //     });
+        //
+        // } else {
+        //     setLabel({
+        //         label: t(`cards.unlockCard`),
+        //         icon: "LockCard",
+        //         action: lockCard,
+        //     });
+        // }
     }, []);
 
     const changePin = () => {
@@ -120,7 +117,11 @@ export const Cards_Details = (props: Props) => {
 
 
     const actions = [
-        label, {
+        {
+            label: t(`cards.${lockUCard}`),
+            icon: "LockCard",
+            action: lockCard,
+        }, {
             label: t("general.changePin"),
             icon: "ChangePin",
             action: changePin,

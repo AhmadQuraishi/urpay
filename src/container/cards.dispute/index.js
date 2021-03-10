@@ -94,7 +94,7 @@ export const Card_Dispute = (props: Props) => {
                            cardType={props.route.params.cardDetails.cardDetailsList[0].cardDetails.userData}
                            accountDetailsList={props.route.params.cardDetails.accountDetailsList} />
           </View>
-          <View style={{ borderTopWidth: 1, marginTop: 100, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
+          <View style={{ borderTopWidth: 1, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
             <View style={{
               borderRadius: 5,
               backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
@@ -111,16 +111,16 @@ export const Card_Dispute = (props: Props) => {
                       textAlign: "center",
                     }}>{t("cards.messages.9")}</Text>
             </View>
-            {/*<View style={{*/}
-            {/*  flexDirection: 'row',*/}
-            {/*  justifyContent: 'space-between',*/}
-            {/*  alignItems: 'center',*/}
-            {/*  marginBottom: 10,*/}
-            {/*  padding: 10*/}
-            {/*}}>*/}
-            {/*  <Text size={6} type={'label'}>Reason for cancellation</Text>*/}
+            <View style={{
+              flexDirection: "row",
+              justifyContent: "space-between",
+              alignItems: "center",
+              marginBottom: 10,
+              padding: 10,
+            }}>
+              {/*  <Text size={6} type={'label'}>Reason for cancellation</Text>*/}
 
-            {/*</View>*/}
+            </View>
             {/*{*/}
             {/*  switchList.limit &&*/}
             {/*  <Form initialValues={{}} onSubmit={()=>consloe.log('')}>*/}
@@ -147,7 +147,7 @@ export const Card_Dispute = (props: Props) => {
             color: AppStyles.base_color_5,
             marginLeft: 20,
             padding: 15,
-          }}>{t("cards.disputedTransaction")}</Text>
+          }}>{t("cards.disputeTransaction")}</Text>
           <Form initialValues={{ reasonForDispute: "", disputeDescription: "" }} onSubmit={onSubmit}>
             {({ handleSubmit, isSubmitting }) => (
               <FormBody handleKeyboard={false} backgroundColor={"transparent"}>

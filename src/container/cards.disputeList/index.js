@@ -88,11 +88,12 @@ export const Card_Dispute_List = (props: Props) => {
                            cardType={props.route.params.cardDetails.cardDetailsList[0].cardDetails.userData}
                            accountDetailsList={props.route.params.cardDetails.accountDetailsList} />
           </View>
-          <Text size={6} weight={"bold"} style={{
-            color: AppStyles.base_color_5,
-            marginLeft: 20,
-            padding: 15,
-          }}>{t("cards.disputedTransaction")}</Text>
+          <View style={{ borderTopWidth: 1, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
+            <Text size={6} weight={"bold"} style={{
+              color: AppStyles.base_color_5,
+              marginLeft: 20,
+              padding: 15,
+            }}>{t("cards.disputeTransaction")}</Text></View>
           <Form initialValues={{ reasonForDispute: "", disputeDescription: "" }} onSubmit={onSubmit}>
             {({ handleSubmit, isSubmitting }) => (
               <FormBody handleKeyboard={false} backgroundColor={"transparent"}>
@@ -126,16 +127,15 @@ export const Card_Dispute_List = (props: Props) => {
                   textAlign: "center",
                 }}>{t("cards.messages.9")}</Text>
         </View>
-        {/*<View style={{*/}
-        {/*  flexDirection: 'row',*/}
-        {/*  justifyContent: 'space-between',*/}
-        {/*  alignItems: 'center',*/}
-        {/*  marginBottom: 10,*/}
-        {/*  padding: 10*/}
-        {/*}}>*/}
-        {/*  <Text size={6} type={'label'}>Reason for cancellation</Text>*/}
+        <View style={{
+          flexDirection: "row",
+          justifyContent: "space-between",
+          alignItems: "center",
+          marginBottom: 10,
+          padding: 10,
+        }}>
 
-        {/*</View>*/}
+        </View>
         {/*{*/}
         {/*  switchList.limit &&*/}
         {/*  <Form initialValues={{}} onSubmit={()=>consloe.log('')}>*/}

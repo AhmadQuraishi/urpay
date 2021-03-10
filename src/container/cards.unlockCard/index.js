@@ -101,7 +101,7 @@ export const Unlock_Card = (props: Props) => {
           </View>
         </View>
       </View>
-      <View style={{ borderTopWidth: 1, marginTop: 100, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
+      <View style={{ borderTopWidth: 1, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
 
         {/*<View style={{*/}
         {/*  flexDirection: 'row',*/}
@@ -127,7 +127,7 @@ export const Unlock_Card = (props: Props) => {
         {/*  </Form>*/}
         {/*}*/}
         {console.log(props.route.params.cardDetails)}
-        <Button label={i18n.t("cards.confirm")} action={cancel}
+        <Button label={i18n.t("cards.unlock")} action={cancel}
                 shape={"round"}
                 type={"primary"}
                 style={{ marginTop: 20, alignSelf: "center", width: "100%" }}

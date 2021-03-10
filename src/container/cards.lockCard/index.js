@@ -107,17 +107,17 @@ export const Lock_Card = (props: Props) => {
             </View>
           </View>
         </View>
-        <View style={{ borderTopWidth: 1, marginTop: 100, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
+        <View style={{ borderTopWidth: 1, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
           <View style={{
             borderRadius: 5,
             backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
-                    paddingVertical: 10,
-                    paddingHorizontal: 5,
-                    marginBottom: 20,
-                }}>
-                    <Text size={4} weight={'regular'}
-                          style={{
-                              textAlign: 'center',
+            paddingVertical: 10,
+            paddingHorizontal: 5,
+            marginBottom: 20,
+          }}>
+            <Text size={4} weight={"regular"}
+                  style={{
+                    textAlign: "center",
                           }}>{t('cards.messages.7')}</Text>
                     <Text size={4} weight={'regular'}
                           style={{
@@ -148,7 +148,7 @@ export const Lock_Card = (props: Props) => {
                 {/*  </Form>*/}
                 {/*}*/}
                 {console.log(props.route.params.cardDetails)}
-          <Button label={i18n.t("cards.confirm")} action={cancel}
+          <Button label={i18n.t("cards.lock")} action={cancel}
                   shape={"round"}
                   type={"primary"}
                   style={{ marginTop: 20, alignSelf: "center", width: "100%" }}

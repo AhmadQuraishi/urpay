@@ -70,7 +70,7 @@ export const Card_Cancel = (props: Props) => {
           </View>
         </View>
       </View>
-      <View style={{ borderTopWidth: 1, marginTop: 100, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
+      <View style={{ borderTopWidth: 1, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
         <View style={{
           borderRadius: 5,
           backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,

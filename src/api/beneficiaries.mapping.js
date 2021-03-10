@@ -100,7 +100,7 @@ class BeneficiariesMapping {
             purposeOfTransaction: req.purposeOfTransaction,
             deliveryOption: req.deliveryOption,
             dynamicFields: {
-                keyValuePair: req.dynamicFields.keyValuePair,
+                keyValuePair: req?.dynamicFields?.keyValuePair,
             },
         };
     }

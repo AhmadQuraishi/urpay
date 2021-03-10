@@ -194,6 +194,7 @@ class MoneyGramMapping {
     validateMoneyGramTransferRes(res: any): { body: ValidateMoneyGramTransferResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
+        const httpHeader = res.http_header;
         const validate = this.validate(header);
         if (validate !== null) {
             return ({
@@ -203,25 +204,27 @@ class MoneyGramMapping {
             });
         }
 
+        console.log('----XXX', body.feeInfo);
         return ({
             withError: false,
             body: {
                 executeBody: body,
+                token: httpHeader.moneygramSignature,
                 feeInfo: {
                     exchangeRateApplied: body.feeInfo.exchangeRateApplied,
                     sendAmounts: {
-                        sendAmount: body.feeInfo.sendAmounts.sendAmount,
-                        sendCurrency: body.feeInfo.sendAmounts.sendCurrency,
-                        totalSendFees: body.feeInfo.sendAmounts.totalSendFees,
-                        totalDiscountAmount: body.feeInfo.sendAmounts.totalDiscountAmount,
-                        totalSendTaxes: body.feeInfo.sendAmounts.totalSendFees,
-                        totalAmountToCollect: body.feeInfo.sendAmounts.totalAmountToCollect,
+                        sendAmount: body.feeInfo?.sendAmounts?.sendAmount,
+                        sendCurrency: body.feeInfo?.sendAmounts?.sendCurrency,
+                        totalSendFees: body.feeInfo?.sendAmounts?.totalSendFees,
+                        totalDiscountAmount: body.feeInfo?.sendAmounts?.totalDiscountAmount,
+                        totalSendTaxes: body.feeInfo?.sendAmounts?.totalSendFees,
+                        totalAmountToCollect: body.feeInfo?.sendAmounts?.totalAmountToCollect,
                     },
                     receiveAmounts: {
-                        payoutCurrency: body.feeInfo.receiveAmounts.payoutCurrency,
-                        totalReceiveFees: body.feeInfo.receiveAmounts.totalReceiveFees,
-                        totalReceiveTaxes: body.feeInfo.receiveAmounts.totalReceiveTaxes,
-                        totalReceiveAmount: body.feeInfo.receiveAmounts.totalReceiveAmount,
+                        payoutCurrency: body?.receiveAmounts?.payoutCurrency,
+                        totalReceiveFees: body?.receiveAmounts?.totalReceiveFees,
+                        totalReceiveTaxes: body?.receiveAmounts?.totalReceiveTaxes,
+                        totalReceiveAmount: body?.receiveAmounts?.totalReceiveAmount,
                     },
                 },
             }

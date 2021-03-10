@@ -9,6 +9,8 @@ export interface MoneyGramsInterface {
     getMoneyGramLookup(req: GetMoneyGramLookupReqType): Promise<{ body: GetMoneyGramLookupResType } & APIResponseType>,
 
     validateMoneyGramTransfer(req: ValidateMoneyGramTransferReqType): Promise<{ body: ValidateMoneyGramTransferResType } & APIResponseType>
+
+    executeMoneyGramTransfer(req: ExecuteMoneygramReqType): Promise<{ body: ExecuteMoneygramRestype } & APIResponseType>
 }
 
 
@@ -135,7 +137,7 @@ export type  ValidateMoneyGramTransferReqType = {
     receiverIdIssuanceCountry?: string,
     receiverOccupation?: string,
     receiverRelationship?: string,
-    receiverPhoneCountryCode:string,
+    receiverPhoneCountryCode: string,
     receiverDynamicFields?: {
         keyValuePair?:
             {
@@ -148,6 +150,7 @@ export type  ValidateMoneyGramTransferReqType = {
 
 export type ValidateMoneyGramTransferResType = {
     executeBody: any,
+    token: string,
     feeInfo: {
         exchangeRateApplied: number,
         sendAmounts: {

@@ -19,6 +19,7 @@ import {enter} from 'react-native/Libraries/Utilities/ReactNativeTestTools';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import type {EnterAmountExtraFieldsType} from '../Pages.EnterAmount';
 import type {GetBeneficiaryDetailsResType} from '../../api/beneficiaries.types';
+import type {ExecuteMoneygramReqType} from '../../api/moneygram.types';
 
 export type TransferProcessType =
     'toWallet'
@@ -66,7 +67,7 @@ export type TransferProcessPropsType = {
     qrType: 'dynamic' | 'static',
 };
 
-type TxnDetailsType = { txnAmt: number, vatAmt: number, feeAmt: number, total: number, foreignCurrency: string, contactsList?: { mobile: string, amt: number, currency: string }[] }
+type TxnDetailsType = { txnAmt: number, txnCurrency?: string, discount?: string, sendAmt?: string, vatAmt: number, feeAmt: number, total: number, foreignCurrency: string, moneyGramBodyDetails: ExecuteMoneygramReqType, contactsList?: { mobile: string, amt: number, currency: string }[] }
 export type TransferProcessContextTypes = {
     amt: ?number,
     setLoader: (status: boolean)=>void,
@@ -165,6 +166,9 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         value4: props.sendTo.iban,
                     });
                 } else {
+                    //full name (first + last)
+                    //delivery method.
+                    //to be shown
                     setSendToDetails({
                         value1: props.sendTo.accountHolderName,
                         value2: 'DELIVERY OPTION',
@@ -463,7 +467,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 receiveCountry: props.sendTo.countryCode,
                 receiverFirstName: props.sendTo.firstName,
                 receiverLastName: props.sendTo.lastName,
-                receiverPhoneCountryCode: "966",
+                receiverPhoneCountryCode: '966',
                 purposeOfTransaction: props.sendTo.purposeOfTransaction,
                 receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
             });
@@ -472,6 +476,17 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 return;
             }
+            API.setHeaderData({moneygramSignature: response.body.token});
+            setTxnDetails({
+                txnAmt: response.body.feeInfo.receiveAmounts.totalReceiveAmount,
+                txnCurrency: response.body.feeInfo.receiveAmounts.payoutCurrency,
+                vatAmt: response.body.feeInfo.sendAmounts.totalSendTaxes,
+                feeAmt: response.body.feeInfo.sendAmounts.totalSendFees,
+                total: response.body.feeInfo.sendAmounts.totalAmountToCollect,
+                discount: response.body.feeInfo.sendAmounts.totalDiscountAmount,
+                sendAmt: response.body.feeInfo.sendAmounts.sendAmount,
+                moneyGramBodyDetails: response.body.executeBody,
+            });
 
         } else if (props.transferType === 'splitBill') {
             //todo check with BE - do nothing for now
@@ -625,6 +640,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         transactionPurpose: '001',
                         transactionDescription: '',
                     });
+                } else if (props.transferType === 'internationalBenef') {
+                    //request money from mobile number
+                    response = await API.API_Calls.MoneyGram.executeMoneyGramTransfer(txnDetails.moneyGramBodyDetails);
+
                 } else if (props.transferType === 'splitBill') {
                     //request money from mobile number
                     response = await API.API_Calls.MoneyRequest.moneyRequestBulkCreate({

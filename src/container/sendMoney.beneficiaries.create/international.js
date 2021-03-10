@@ -87,14 +87,14 @@ export const InternationalTransfer = (props: Props): * => {
 
     const getDataRelatedToCountry = async (countryCode: string) => {
         try {
-            // setLoading(true);
+            setLoading(true);
             const [currenciesResponse, deliveryOptionsResponse] = await Promise.all([
                 API.API_Calls.MoneyGram.getMoneyGramLookup({
                     countryCode: countryCode,
                     returnCountriesList: false,
-                    returnCountryCurrenciesList: false,
+                    returnCountryCurrenciesList: true,
                     returnDeliveryOptionsList: false,
-                    returnCurrenciesList: true,
+                    returnCurrenciesList: false,
                 }),
                 API.API_Calls.MoneyGram.getMoneyGramLookup({
                     countryCode: countryCode,
@@ -110,10 +110,9 @@ export const InternationalTransfer = (props: Props): * => {
             }
 
             //setup currencies dropdown options
-            console.log('----->', currenciesResponse.body.currenciesList);
-            const currenciesList = currenciesResponse.body.currenciesList.map(currency => ({
-                label: currency.currencyName.toUpperCase(),
-                value: currency.currencyCode,
+            const currenciesList = currenciesResponse.body.countryCurrenciesList.map(currency => ({
+                label: currency.receiveCurrency.toUpperCase(),
+                value: currency.receiveCurrency,
             }));
             //setup currencies dropdown options
             const deliveriesList = deliveryOptionsResponse.body.deliveryOptionsList.map(delivery => ({
@@ -122,7 +121,10 @@ export const InternationalTransfer = (props: Props): * => {
             }));
             setCountryCurrencies(currenciesList);
             setDeliveryOptions(deliveriesList);
-            setLoading(false);
+            setTimeout(() => {
+                console.log('EXEC');
+                setLoading(false);
+            }, 3000);
         } catch (e) {
             setLoading(false);
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -159,6 +161,7 @@ export const InternationalTransfer = (props: Props): * => {
             //extract dynamic fields from values
             const dynamicFields = getDynamicFields(values);
             try {
+                resolve();
                 navigation.push(PrivateRoutes.DASHBOARD.SEND_MONEY_ADD_BENEFICIARY_CONFIRM, {
                     type: 'moneygram',
                     pageTitle: 'Confirm',
@@ -166,8 +169,11 @@ export const InternationalTransfer = (props: Props): * => {
                     profileShowingLetters: `${values._firstName} ${values._lastName}`,
                     details: [
                         {label: 'Nickname', value: values._nickname},
-                        {label: 'Citizenship', value: values._citizenship},
                         {label: 'Country Code', value: values._countryCode},
+                        {label: 'Full Name', value: `${values._firstName} ${values._lastName}`},
+                        {label: 'mobile', value: values._mobile},
+                        {label: 'Delivery Option', value: values._deliveryOption},
+                        {label: 'Nickname', value: values._deliveryOption},
                     ],
                     dataToSend: {
                         countryCode: values._countryCode,
@@ -218,8 +224,6 @@ export const InternationalTransfer = (props: Props): * => {
                             setFieldValue('_currency', '');
                             setFieldValue('_deliveryOption', '');
                         }
-
-                        console.log('----VALUES: ', values);
                         return (
                             <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
                                 <Field name={'_countryCode'} validate={validateFields}

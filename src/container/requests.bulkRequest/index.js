@@ -54,6 +54,10 @@ export const Requests_BulkRequest = (props: Props) => {
     React.useEffect(() => {
         const unmountOnFocus = props.navigation.addListener('focus', () => {
             dispatch(SetIsTabsShowing(false));
+
+            setTimeout(()=>{
+                setIsContactsOpen(true);
+            },1000)
         });
         const unmountOnBlur = props.navigation.addListener('blur', () => {
             setSelectedContacts([]);
@@ -65,6 +69,7 @@ export const Requests_BulkRequest = (props: Props) => {
             unmountOnFocus();
         });
     }, []);
+
 
 
     const addNewContactToggle = () => {

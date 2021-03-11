@@ -88,7 +88,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                 props.transferType === 'internationalBenef' ?
                                     <View style={{flexDirection: 'row', alignItems: 'center'}}>
                                         {
-                                            transferProcessContext.txnDetails.estimatedAmount === true &&
+                                            transferProcessContext.txnDetails?.estimatedAmount === true &&
                                             <Text size={5} weight={'bold'}
                                                   style={{color: AppStyles.primary_color_2}}>≈</Text>
                                         }

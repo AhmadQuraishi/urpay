@@ -27,6 +27,12 @@ export const SelectInput_Searchable = (props: Props) => {
     const [filteredList, setFilteredList] = React.useState(props.list);
 
     React.useEffect(() => {
+        return (() => {
+            setFilteredList(props.list);
+        });
+    }, []);
+
+    React.useEffect(() => {
         setFilteredList(props.list);
     }, [props.list]);
 

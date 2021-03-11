@@ -9,6 +9,7 @@ import {Util} from '../../util';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import type {BeneficiaryDataTobeSharedType} from '../sendMoney.beneficiaries.create/local.otherBanks';
+import {Loader} from '../../components/Loader';
 
 type Props = {
     route: {
@@ -20,6 +21,7 @@ type Props = {
 };
 export const CreateBeneficiary_OTP = (props: Props): * => {
     const [submitting, setSubmitting] = React.useState(false);
+    const [loading, setLoader] = React.useState(true);
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
     const otpRef = React.useRef();
@@ -44,7 +46,9 @@ export const CreateBeneficiary_OTP = (props: Props): * => {
             }
             otpRef.current = response.body.OTPReference;
             API.setHeaderData({otpToken: response.body.OTPToken});
+            setLoader(false);
         } catch (e) {
+            setLoader(false);
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
         }
     };
@@ -124,6 +128,9 @@ export const CreateBeneficiary_OTP = (props: Props): * => {
 
 
     return (
-        <OTP close={goBack} onSubmit={onSubmit} resendAction={resendOTP} submitting={submitting}/>
+        <>
+            <OTP close={goBack} onSubmit={onSubmit} resendAction={resendOTP} submitting={submitting}/>
+            <Loader visible={loading}/>
+        </>
     );
 };

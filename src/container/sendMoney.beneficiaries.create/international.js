@@ -122,11 +122,12 @@ export const InternationalTransfer = (props: Props): * => {
             setCountryCurrencies(currenciesList);
             setDeliveryOptions(deliveriesList);
             setTimeout(() => {
-                console.log('EXEC');
                 setLoading(false);
             }, 3000);
         } catch (e) {
-            setLoading(false);
+            setTimeout(() => {
+                setLoading(false);
+            }, 1000);
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
         }
     };

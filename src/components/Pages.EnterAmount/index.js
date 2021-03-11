@@ -142,7 +142,7 @@ const Pages_EnterAmt = (props: Props) => {
     creditLimits = _.maxBy(creditLimits, function(o) {
       return o.maxTransactionAmountLimit;
     });
-    console.log("almostDone",creditLimits);
+
     setTxnMaxLimit(creditLimits.maxTransactionAmountLimit);
   };
 
@@ -180,7 +180,6 @@ const Pages_EnterAmt = (props: Props) => {
   };
 
   const TopUpConsumedSetter = (paymentObject) => {
-    console.log("here it the objected you wanted", paymentObject);
     setConsumedLimit(paymentObject.limits.incomingMonthlyConsumption);
 
   };
@@ -210,7 +209,6 @@ const Pages_EnterAmt = (props: Props) => {
     }
     Keyboard.dismiss();
     const formattedAmt = Util.Functions.MoneyFormat(amountToSend.current);
-    console.log("the amount",formattedAmt);
     props.action(amountToSend.current, formattedAmt, {
       note: values.note,
       description: values.description,

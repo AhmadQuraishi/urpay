@@ -44,8 +44,7 @@ export const TopupProcess = (props: Props) => {
 
     const validateTxn = async (cardType: CreditCardDetailsType) => {
         try {
-            console.log("here is the atm value",props.amt);
-            console.log("here is the other value",parseFloat(props.amt.replace(/,/g, '')))
+
             const amount =  parseFloat(props.amt.replace(/,/g, ''))
             const response = await API.API_Calls.Payments.validateCardTopUp({
                 amt: amount,

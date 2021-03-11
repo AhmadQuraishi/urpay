@@ -1,3 +1,4 @@
+import _ from 'lodash';
 import type {APIResponseStructureType, APIResponseType} from '../util/types';
 import type {
     GetMoneyGramBeneficiaryDynamicFieldsReqType,
@@ -96,7 +97,7 @@ class MoneyGramMapping {
         return ({
             withError: false,
             body: {
-                countriesList: body.countriesList?.map(element => ({
+                countriesList: _.sortBy(body.countriesList, x => (x.countryName))?.map(element => ({
                     baseReceiveCurrency: element.baseReceiveCurrency,
                     countryCode: element.countryCode,
                     countryLegacyCode: element.countryLegacyCode,
@@ -212,9 +213,9 @@ class MoneyGramMapping {
                 token: httpHeader.moneygramSignature,
                 feeInfo: {
                     exchangeRateApplied: body.feeInfo?.exchangeRateApplied,
-                    estimatedReceiveAmount:body.feeInfo?.estimatedReceiveAmount,
+                    estimatedReceiveAmount: body.feeInfo?.estimatedReceiveAmount,
                     estimatedReceiveCurrency: body.feeInfo?.estimatedReceiveCurrency,
-                    estimatedExchangeRate:body.feeInfo?.estimatedExchangeRate,
+                    estimatedExchangeRate: body.feeInfo?.estimatedExchangeRate,
                     sendAmounts: {
                         sendAmount: body.feeInfo?.sendAmounts?.sendAmount,
                         sendCurrency: body.feeInfo?.sendAmounts?.sendCurrency,

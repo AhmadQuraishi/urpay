@@ -51,7 +51,9 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
     setAmountAction = async (value, formattedAmt) => {
         //get topUpOptionId from the params
         const {topUpOptionId} = this.props.route.params;
-
+        console.log("this is the formated data",formattedAmt);
+        console.log("this is the value",value)
+        console.log("and here topUpOptionId ",topUpOptionId)
         if (parseFloat(value) > 0) {
             switch (topUpOptionId) {
                 case Util.Constants.TOP_UP_OPTION_IDS.DEBIT_CREDIT_CARD:

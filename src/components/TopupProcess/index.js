@@ -44,8 +44,11 @@ export const TopupProcess = (props: Props) => {
 
     const validateTxn = async (cardType: CreditCardDetailsType) => {
         try {
+            console.log("here is the atm value",props.amt);
+            console.log("here is the other value",parseFloat(props.amt.replace(/,/g, '')))
+            const amount =  parseFloat(props.amt.replace(/,/g, ''))
             const response = await API.API_Calls.Payments.validateCardTopUp({
-                amt: parseFloat(props.amt),
+                amt: amount,
                 cardNetwork: cardType,
                 currency: Util.Constants.CURRENCY,
                 walletNum: reduxState.UserDetails.wallets[0].id,
@@ -55,7 +58,7 @@ export const TopupProcess = (props: Props) => {
             } else {
                 const fees = parseFloat(response.body[0].feeAmt.value);
                 const vat = parseFloat(response.body[0].vatAmt.value);
-                const total = parseFloat(props.amt) + fees + vat;
+                const total = amount + fees + vat;
                 Util.Functions.LayoutAnimation('easeInEaseOut');
                 setValidateData({fee: fees, vat: vat, total: total});
             }
@@ -126,6 +129,7 @@ export const TopupProcess = (props: Props) => {
      */
     const submitPayment = async (cardDetails: CreditCardDetailsType) => {
         const walletNumber = reduxState.UserDetails.wallets[0].id;
+        const amount =  parseFloat(props.amt.replace(/,/g, ''))
         setSubmitting(true);
         try {
             const [cardNum, name, cvv] = await Promise.all([
@@ -139,7 +143,7 @@ export const TopupProcess = (props: Props) => {
 
             var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
                 txnRequestType: requestType,
-                amt: parseFloat(props.amt),
+                amt: amount,
                 cardHolderName: name,
                 cardNum: cardNum,
                 currency: Util.Constants.CURRENCIES_LIST.SAR,
@@ -186,6 +190,7 @@ export const TopupProcess = (props: Props) => {
      * @returns {Promise<void>}
      */
     const confirmPayment = async () => {
+        const amount =  parseFloat(props.amt.replace(/,/g, ''))
         const walletNumber = reduxState.UserDetails.wallets[0].id;
         setSubmitting(true);
         //todo we have to check with BE what other statuses we have to handle and what related messages
@@ -193,7 +198,7 @@ export const TopupProcess = (props: Props) => {
             const confirmResponse = await API.API_Calls.Payments.confirmCardTopUp({
                 txnRefNum: initiateResponseRef.current.body.txnRefNum,
                 paymentRefNum: initiateResponseRef.current.body.paymentRefNum,
-                amt: parseFloat(props.amt),
+                amt: amount,
                 currency: 'SAR',
                 walletNum: walletNumber,
             });

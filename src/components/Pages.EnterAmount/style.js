@@ -84,8 +84,8 @@ export const style = StyleSheet.create({
   },
   rowWithIcon: {
     justifyContent: "space-between",
-    marginBottom: 10,
-    borderBottomWidth: 1,
+
+
     paddingBottom: 5,
     borderBottomColor: AppStyles.base_color_8,
   },

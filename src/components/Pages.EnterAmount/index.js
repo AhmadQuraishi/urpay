@@ -60,8 +60,8 @@ type Props = {
 
 const Pages_EnterAmt = (props: Props) => {
   const { t } = useTranslation();
-  const [creditCardsLimit, setCreditCardLimits] = React.useState([]);
-  const [cards, setCards] = React.useState([]);
+  const [monthlyLimit, setMonthlyLimit] = React.useState(0);
+  const [cards, setCards] = React.useState(null);
   const reduxState: ReducerTypes = useSelector(state => state);
   const [includeFeesFlag, setIncludeFeesFlag] = React.useState(null);
   const [loading, setLoader] = React.useState(false);
@@ -86,45 +86,32 @@ const Pages_EnterAmt = (props: Props) => {
    */
   const getConsumedLimit = async () => {
     try {
-
+      let unitedInfo = {};
       setLoader(true);
       const tierLimits = reduxState.UserDetails.tierDetails.allowedTransactionRequestTypes;
       const txnLimitDetails = _.find(tierLimits, { transactionRequestTypeCode: props.txnType });
-      console.log("here are the details",props.txnType);
       if (txnLimitDetails !== undefined) {
-        if (isTopUp(props.txnType)) {
-
-          await returnedTopUp();
-        }
-        else{
-          console.log("here are the details",txnLimitDetails);
-          console.log("34.246.12.93:14301",props.txnType);
         const response = await API.API_Calls.ConsumerMng.getWalletConsumedLimit({
           walletId: reduxState.UserDetails.wallets[0].id,
           transactionId: txnLimitDetails.transactionRequestTypeId,
         });
 
         if (response.withError === false) {
-          console.log("here is  props.txnType",props.txnType);
-            setConsumedLimit(response.body.length ?
-              (props.txnType===Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY)?
-                response.body[0].incomingMonthlyConsumption:response.body[0].outgoingMonthlyConsumption
-              : 0);
-
           const groupDetails = _.find(reduxState.UserDetails.tierDetails.allowedTransactionGroups, { transactionGroupId: response.body[0].transactionGroupId });
-
-
-          if (groupDetails !== undefined) {
-            infoLimitsDetails.current = {
-              groupInMaxLimit: groupDetails.incomingMonthlyLimit,
-              groupOutMaxLimit: groupDetails.outgoingMonthlyLimit,
-              walletInLimit: reduxState.UserDetails.tierDetails.incomingMonthlyLimit,
-              walletOutLimit: reduxState.UserDetails.tierDetails.outgoingMonthlyLimit,
-            };
-          }
-        } else {
-          setConsumedLimit(0);
-        }}
+          unitedInfo.groupDetails = groupDetails || {};
+          unitedInfo.txnLimitDetails = txnLimitDetails || {};
+          unitedInfo.limits = response.body[0] || 0;
+          confSetter(unitedInfo);
+          infoLimitsDetails.current = {
+            groupInMaxLimit: groupDetails.incomingMonthlyLimit,
+            groupOutMaxLimit: groupDetails.outgoingMonthlyLimit,
+            walletInLimit: reduxState.UserDetails.tierDetails.incomingMonthlyLimit,
+            walletOutLimit: reduxState.UserDetails.tierDetails.outgoingMonthlyLimit,
+          };
+        }
+      } else {
+        setTxnMaxLimit(reduxState.UserDetails.availableBalance);
+        setConsumedLimit(0);
       }
       setLoader(false);
     } catch (e) {
@@ -134,76 +121,14 @@ const Pages_EnterAmt = (props: Props) => {
     }
   };
 
-  const setToUpLimit = async (tierLimits) => {
-    console.log("here is the array", tierLimits);
-    const myArray = [Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA, Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER, Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA];
-    let mapped = tierLimits.map(element => {
-      return ({ ...element, icon: mappingIconToTransactionRequest(element.transactionRequestTypeCode) });
-    });
-    mapped = _.sortBy(mapped, [function(o) {
-      return myArray.indexOf(o.transactionRequestTypeCode);
-    }]);
-    console.log(mapped);
-    return mapped;
-  };
-  const mappingIconToTransactionRequest = (transactionType) => {
-    switch (transactionType) {
-      case"102":
-        return "MADA";
-      case "103":
-        return "Mastercard";
-      case "101":
-        return "Visa";
-      default:
-        return "Visa";
-
-    }
-
-  };
-  const returnedTopUp = async () => {
-    const topUp = ["101", "103", "102"];
-    try {
-      const [visaLimit, masterLimit, madaLimit] = await Promise.all([
-
-        API.API_Calls.ConsumerMng.getWalletConsumedLimit({
-          walletId: reduxState.UserDetails.wallets[0].id,
-          transactionId: topUp[0],
-        }),
-        API.API_Calls.ConsumerMng.getWalletConsumedLimit({
-          walletId: reduxState.UserDetails.wallets[0].id,
-          transactionId: topUp[1],
-        }),
-        API.API_Calls.ConsumerMng.getWalletConsumedLimit({
-          walletId: reduxState.UserDetails.wallets[0].id,
-          transactionId: topUp[2],
-        }),
-
-      ]);
-      if (visaLimit.withError === true ||
-        masterLimit.withError === true ||
-        madaLimit.withError === true) {
-        close();
-        return;
-      }
-      let visaResponse = { ...visaLimit.body[0], transactionRequestTypeCode: topUp[0] };
-      let masterResponse = { ...masterLimit.body[0], transactionRequestTypeCode: topUp[1] };
-      let madaResponse = { ...madaLimit.body[0], transactionRequestTypeCode: topUp[2] };
-      console.log("fgfdbfgfxvffbfbdfbf",visaResponse);
-      const limit = await setToUpLimit([visaResponse, masterResponse, madaResponse]);
-      setCards(limit);
-
-
-    } catch (e) {
-      dispatch(SetToast("cannot display limits ", "danger"));
-    }
-
-  };
-
-
   /**
    * get transaction max limit based on transaction type
    * @returns {number|*|number}
    */
+
+  const isApplePay = (type) => {
+    return (type === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY);
+  };
 
   const isTopUp = (type) => {
     return [Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA,
@@ -211,37 +136,57 @@ const Pages_EnterAmt = (props: Props) => {
       Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA].includes(type);
   };
 
-  const getTxnLimitMax = () => {
-    let tierLimits = reduxState.UserDetails.tierDetails.allowedTransactionRequestTypes;
-    console.log("here are the tir Limit");
-    let txnLimitDetails;
-    if (isTopUp(props.txnType)) {
-      let txnLimits = tierLimits.filter(element => isTopUp(element.transactionRequestTypeCode));
-      console.log("here are the tir Limit",txnLimits);
+  const getTxnLimitMax = (response) => {
+    let creditLimits = reduxState.UserDetails.tierDetails.allowedTransactionRequestTypes;
+    creditLimits = _.filter(creditLimits, { transactionRequestTypeCode: props.txnType });
+    creditLimits = _.maxBy(creditLimits, function(o) {
+      return o.maxTransactionAmountLimit;
+    });
+    console.log("almostDone",creditLimits);
+    setTxnMaxLimit(creditLimits.maxTransactionAmountLimit);
+  };
 
-      txnLimitDetails = _.maxBy(txnLimits, function(o) {
-        return (o.maxTransactionAmountLimit);
-      });
-      console.log("here are aother tings",txnLimitDetails);
-      const creditLimits = txnLimits.map(element => element.maxTransactionAmountLimit);
-      console.log("here are the limits",creditLimits);
-      setCreditCardLimits(creditLimits);
-      infoLimitsDetails.current = {
-        groupInMaxLimit: txnLimitDetails.incomingMonthlyLimit,
-        groupOutMaxLimit: txnLimitDetails.outgoingMonthlyLimit,
-        walletInLimit: reduxState.UserDetails.tierDetails.incomingMonthlyLimit,
-        walletOutLimit: reduxState.UserDetails.tierDetails.outgoingMonthlyLimit,
-      };
+
+  const confSetter = (response) => {
+    if (isApplePay(props.txnType) || isTopUp(props.txnType)) {
+      TopUpLimitSetter(response);
+      TopUpConsumedSetter(response);
+      TopUpMonthlyLimit(response);
 
     } else {
-      txnLimitDetails = _.find(tierLimits, { transactionRequestTypeCode: props.txnType });
-    }
-    if (txnLimitDetails === undefined) {
-      setTxnMaxLimit(reduxState.UserDetails.availableBalance);
-    } else {
-      setTxnMaxLimit(txnLimitDetails.maxTransactionAmountLimit || 0);
-    }
+      PaymentLimitSetter(response);
+      PaymentConsumedSetter(response);
+      PaymentMonthlyLimit(response);
 
+    }
+  };
+
+
+  const PaymentMonthlyLimit = (paymentObject) => {
+    setMonthlyLimit(paymentObject.groupDetails.outgoingMonthlyLimit);
+  };
+  const TopUpMonthlyLimit = (paymentObject) => {
+    setMonthlyLimit(paymentObject.groupDetails.incomingMonthlyLimit);
+  };
+
+  const TopUpLimitSetter = (paymentObject) => {
+    getTxnLimitMax();
+
+  };
+
+  const PaymentLimitSetter = (paymentObject) => {
+    getTxnLimitMax();
+
+  };
+
+  const TopUpConsumedSetter = (paymentObject) => {
+    console.log("here it the objected you wanted", paymentObject);
+    setConsumedLimit(paymentObject.limits.incomingMonthlyConsumption);
+
+  };
+
+  const PaymentConsumedSetter = (paymentObject) => {
+    setConsumedLimit(paymentObject.limits.outgoingMonthlyConsumption);
   };
 
   /**
@@ -265,6 +210,7 @@ const Pages_EnterAmt = (props: Props) => {
     }
     Keyboard.dismiss();
     const formattedAmt = Util.Functions.MoneyFormat(amountToSend.current);
+    console.log("the amount",formattedAmt);
     props.action(amountToSend.current, formattedAmt, {
       note: values.note,
       description: values.description,
@@ -282,7 +228,7 @@ const Pages_EnterAmt = (props: Props) => {
                                  showAccountInfo={props.showAccountInfo}
                                  amountToSendRef={amountToSend}
                                  maxLimit={txnMaxLimit} txnType={props.txnType}
-                                 shakeAnimation={shakeAnimation} consumedLimit={consumedLimit} />
+                                 shakeAnimation={shakeAnimation} consumedLimit={0} />
       <Form onSubmit={onSubmit} initialValues={{}}
             validateSchema={Util.FormValidations.enterAmount(props.txnType)}>
         {
@@ -290,62 +236,57 @@ const Pages_EnterAmt = (props: Props) => {
             <FormBody handleKeyboard={true}>
               <View style={{ flex: 1 }}>
                 {props.showAccountInfo &&
-                  <View>
-                    {isTopUp(props.txnType) ?
-                      loading===true?<View style={{flex:1,justifyContent:"center",alignItems:"center"}}>
-                        <ActivityIndicator size={"large"}/>
-                      </View>:
-                   cards.length === 0 ?null:
-                      <View style={{flex:1}}>
-                        {
-                      cards.map((element, index) => {
-                        return (
-                          <View style={style.rowWithIcon}>
-                            <Icons name={element.icon} height={30} width={30} fill={"#071e74"} />
-                            <View style={style.rowNoBorder}>
-                              <Text size={4}>
-                                {t("topUp.remaining")}: {Util.Functions.MoneyFormat(creditCardsLimit[index] - element.incomingMonthlyConsumption)}
-                              </Text>
-                              <Text size={4}>
-                                {t("topUp.max")}: {Util.Functions.MoneyFormat(creditCardsLimit[index])}
-                              </Text>
-
-                            </View>
-                          </View>
-                        );
-                      })}</View> :
+                <View>
+                  {loading === true ?
+                    <View style={{ flex: 1, justifyContent: "center", alignItems: "center" }}>
+                      <ActivityIndicator size={"large"} />
+                    </View> :
+                    <View style={{ flex: 1 }}>
                       <View style={style.row}>
-                      <Text size={4}>
-                    {t("topUp.remaining")}: {Util.Functions.MoneyFormat(txnMaxLimit - consumedLimit)}
-                      </Text>
-                      <Text size={4}>
-                    {t("topUp.max")}: {Util.Functions.MoneyFormat(txnMaxLimit)}
-                      </Text>
-                      </View>}
+                        <View style={style.rowWithIcon}>
+                          <Text style={{ textAlign: "left" }} size={4}>
+                            {t("topUp.transactionLimit")}
+                          </Text>
+                          <Text size={4} style={{ textAlign: "left" }}>
+                            {Util.Functions.MoneyFormat(txnMaxLimit)}
+                          </Text>
+                        </View>
+                        <View style={style.rowWithIcon}>
 
-                    <View style={style.row}>
+                          <Text style={{ textAlign: "right" }} size={4}>
+                            {t("topUp.remainingThisMonth")}
+                          </Text>
+                          <Text style={{ textAlign: "right" }} size={4}>
+                            {Util.Functions.MoneyFormat(monthlyLimit - consumedLimit)}
+                          </Text>
+                        </View>
+                      </View>
 
-                      <Text size={4} style={{}}>
-                        {t("topUp.currentBalance")}
-                      </Text>
 
-                      <Amount
-                        amount={Util.Functions.MoneyFormat(parseFloat(reduxState.UserDetails.availableBalance))}
-                        amountStyle={{ fontSize: Util.Functions.FontSize(4) }}
-                        currencyStyle={{ fontSize: Util.Functions.FontSize(0) }}
-                        currency={"SAR"} />
-                    </View>
-                    {
-                      props.showIncludeFeesToggle === true &&
                       <View style={style.row}>
 
                         <Text size={4} style={{}}>
-                          {t("topUp.includeFees")}
+                          {t("topUp.currentBalance")}
                         </Text>
-                        <Switcher value={includeFeesFlag} upperFunction={onFeesChange} />
+
+                        <Amount
+                          amount={Util.Functions.MoneyFormat(parseFloat(reduxState.UserDetails.availableBalance))}
+                          amountStyle={{ fontSize: Util.Functions.FontSize(4) }}
+                          currencyStyle={{ fontSize: Util.Functions.FontSize(0) }}
+                          currency={"SAR"} />
                       </View>
-                    }
-                  </View>
+                    </View>}
+                  {
+                    props.showIncludeFeesToggle === true &&
+                    <View style={style.row}>
+
+                      <Text size={4} style={{}}>
+                        {t("topUp.includeFees")}
+                      </Text>
+                      <Switcher value={includeFeesFlag} upperFunction={onFeesChange} />
+                    </View>
+                  }
+                </View>
                 }
                 {
                   props.message ?

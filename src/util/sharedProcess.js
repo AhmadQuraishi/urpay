@@ -207,43 +207,56 @@ class SharedProcess {
         });
     }
 
-    async GetConsumerDetails(consumerId: string) {
+    async GetConsumerDetails(consumerId: string,withTier:boolean=false) {
+        let consumerDetails
+        return new Promise(async(resolve,reject)=>{
         try {
-            const consumerDetails = await API.API_Calls.ConsumerMng.getConsumerDetails({consumerId: consumerId});
+             consumerDetails = await API.API_Calls.ConsumerMng.getConsumerDetails({consumerId: consumerId});
             if (consumerDetails.withError === true) {
                 RootReducer.dispatch(SetToast(API.getErrorMessage(consumerDetails.errorCode), 'danger'));
-                return Promise.reject();
-            } else {
-                RootReducer.dispatch(SetUserDetails({
-                    consumerName: {en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar},
-                    consumerFirstName: {
-                        en: consumerDetails.body.firstName.en,
-                        ar: consumerDetails.body.firstName.ar,
-                    },
-                    consumerStatus: consumerDetails.body.status,
-                    status: consumerDetails.body.status,
-                    showProfilePic: consumerDetails.body.showProfilePic,
-                    allowPromotions: consumerDetails.body.allowPromotions,
-                    allowQRCodePaymentBeforeLogin: consumerDetails.body.allowQRCodePaymentBeforeLogin,
-                    incomeRange: consumerDetails.body.incomeRange,
-                    email: consumerDetails.body.email,
-                    isIdExpired: consumerDetails.body.isIdExpired,
-                    jobCategory: consumerDetails.body.jobCategory,
-                    profilePic: consumerDetails.body.profilePic,
-                    showName: consumerDetails.body.showName,
-                    wallets: consumerDetails.body.wallets.map(wallet => ({
-                        type: wallet.type,
-                        id: wallet.walletNum,
-                        tier: wallet.tierId,
-                        walletNum: wallet.walletNum,
-                    })),
-                }));
-                return Promise.resolve();
+                return reject();
             }
         } catch (e) {
-            return Promise.reject(e);
+            return reject(e);
         }
-    }
+        try{
+            if(withTier){
+                   await this.GetTierDetails(consumerDetails.body.wallets[0].tier)
+            }
+        }
+        catch(e){
+            return reject(e);
+
+        }
+
+
+            RootReducer.dispatch(SetUserDetails({
+                consumerName: {en: consumerDetails.body.name.en, ar: consumerDetails.body.name.ar},
+                consumerFirstName: {
+                    en: consumerDetails.body.firstName.en,
+                    ar: consumerDetails.body.firstName.ar,
+                },
+                consumerStatus: consumerDetails.body.status,
+                status: consumerDetails.body.status,
+                showProfilePic: consumerDetails.body.showProfilePic,
+                allowPromotions: consumerDetails.body.allowPromotions,
+                allowQRCodePaymentBeforeLogin: consumerDetails.body.allowQRCodePaymentBeforeLogin,
+                incomeRange: consumerDetails.body.incomeRange,
+                email: consumerDetails.body.email,
+                isIdExpired: consumerDetails.body.isIdExpired,
+                jobCategory: consumerDetails.body.jobCategory,
+                profilePic: consumerDetails.body.profilePic,
+                showName: consumerDetails.body.showName,
+                wallets: consumerDetails.body.wallets.map(wallet => ({
+                    type: wallet.type,
+                    id: wallet.walletNum,
+                    tier: wallet.tierId,
+                    walletNum: wallet.walletNum,
+                })),
+            }));
+
+            return resolve()
+        }) }
 
     async GetWalletDetails(walletID: string) {
         return new Promise(async (resolve, reject) => {

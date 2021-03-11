@@ -9,6 +9,8 @@ import {useDispatch, useSelector} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {SliderModal} from '../../components/SliderModal';
 import {Util} from '../../util';
+import i18n from "../../i18next/i18n";
+import AsyncStorage from "@react-native-community/async-storage";
 
 
 type Props = {
@@ -19,7 +21,7 @@ export const Registration_AbsherVerification_OTP = (props: Props) => {
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
     const [submitting, setSubmitting] = React.useState(false);
-
+    const otpCounter =React.useRef(0)
     const close = React.useCallback(() => {
         props.navigation.goBack();
     }, []);
@@ -36,6 +38,12 @@ export const Registration_AbsherVerification_OTP = (props: Props) => {
             if (response.withError === true) {
                 setSubmitting(false);
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                if(otpCounter<3){
+                    otpCounter.current=otpCounter.current+1
+                }
+                else{
+                    onValidationField()
+                }
                 return;
             } else {
                 setSubmitting(false);
@@ -46,6 +54,15 @@ export const Registration_AbsherVerification_OTP = (props: Props) => {
             dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'), e);
         }
     }, []);
+
+    const onValidationField=()=>{
+        Util.Functions.Alert("Exceeded The limit", "you have exceeded the OTP Limit but do not worry you will be moved to yqeen", '33', "ok" ,false,async (id, isSuccess) => {
+            if (isSuccess) {
+                props.route.params.onClose(false,true);
+            }
+        });
+
+    }
     return (
         <SliderModal heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}
                      visible={true} animationType={'slide'} isModal={false}>

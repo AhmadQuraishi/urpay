@@ -196,6 +196,8 @@ export const en = {
         addNewCard: 'Add New Card',
         remaining: 'Remaining',
         max: 'Max',
+        transactionLimit:"Transaction Limit",
+        remainingThisMonth:"Remaining This Month",
         currentBalance: 'Current Balance',
         includeFees: 'Include transfer fees',
         topupPayment: 'Top up payment',

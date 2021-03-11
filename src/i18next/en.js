@@ -92,6 +92,7 @@ export const en = {
             COUT_SARIE_EXPRESS: 'COUT SARIE EXPRESS',
             CIN_BANK: 'CIN BANK',
             CIN_SARIE: 'Incoming Local Transfer',
+            PAY_MONEY_GRAM: 'Money Gram',
             CONSUMER_MONEY_REQUEST: 'CONSUMER MONEY REQUEST',
             MERCHANT_PAYMENT_REQUEST: 'MERCHANT PAYMENT REQUEST',
             SEND_MONEY: 'SEND MONEY',

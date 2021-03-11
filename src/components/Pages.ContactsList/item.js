@@ -1,6 +1,7 @@
 // @flow
 import * as React from 'react';
 import {View, Image} from 'react-native';
+import CountriesISO from 'country-iso-3-to-2';
 import API from '../../api';
 import style from './style';
 import Text from '../Text';
@@ -139,7 +140,8 @@ export const SendMoney_Item = (props: ContactItemPropsType) => {
                         props.type === 'internationalBenef' &&
                         <View style={{flexDirection: 'row', alignItems: 'center'}}>
                             <Icon name={'Moneygram'} width={25} height={25} fill={AppStyles.primary_color_2}/>
-                            <Flag size={24} code={props.countryCode} type={'flat'} style={{marginLeft: 5}}/>
+                            <Flag size={24} code={CountriesISO(props.countryCode)} type={'flat'}
+                                  style={{marginLeft: 5}}/>
                         </View>
                     }
                 </View>

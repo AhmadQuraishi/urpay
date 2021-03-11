@@ -247,7 +247,6 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                 props.transferType === 'internationalBenef' ?
                                                     <Amount currencyStyle={style.rowSubHeaderColor}
                                                             amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.sendAmt)}
-                                                            currency={transferProcessContext.txnDetails.txnCurrency || Util.Constants.CURRENCIES_LIST.SAR}
                                                             amountStyle={style.rowHeaderColor}
                                                             amountSize={4} currencySize={1}/>
                                                     :

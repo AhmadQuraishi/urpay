@@ -18,6 +18,7 @@ import {useTranslation} from 'react-i18next';
 import {AppStyles} from '../../../App.style';
 import Icon from '../../Icons';
 import {SelectInput_Searchable} from './searchableList';
+import {Util} from '../../../util';
 
 
 type Props = {
@@ -41,12 +42,23 @@ type Props = {
 
 export const SelectInput = (props: Props) => {
     const [showPicker, setShowPicker] = React.useState(false);
+    const [iosValue, setIOSValue] = React.useState(props.form?.values[props.field.name]);
     const {t} = useTranslation();
+
+
+    React.useEffect(() => {
+        if (props.form?.values && props.field?.name) {
+            setIOSValue(props.form?.values[props.field.name]);
+        }
+    }, [props.form?.values]);
 
     const close = () => {
         setShowPicker(false);
         if (props.onCancel) {
             props.onCancel();
+        }
+        if (Util.Functions.IsIOS()) {
+            onSelect(iosValue);
         }
     };
 
@@ -75,6 +87,10 @@ export const SelectInput = (props: Props) => {
         if (Platform.OS !== 'ios' || props.type === 'searchable') {
             setShowPicker(false);
         }
+    };
+
+    const onIOSValueSelect = (value) => {
+        setIOSValue(value);
     };
 
     /**
@@ -228,8 +244,8 @@ export const SelectInput = (props: Props) => {
                         <TouchableOpacity onPress={close} style={style.cancelContainer}>
                             <Text size={5} style={style.cancelLabel}>{t('general.done')}</Text>
                         </TouchableOpacity>
-                        <Picker selectedValue={props.form ? props.form.values[props.field.name] : props.selectedValue}
-                                onValueChange={onSelect}>
+                        <Picker selectedValue={iosValue}
+                                onValueChange={onIOSValueSelect}>
                             {
                                 props.options.map((option, index) => {
                                     return (

@@ -16,6 +16,7 @@ import { EmptyView } from "../../components/ListView/emptyView";
 import { PrivateRoutes } from "../../routes/RoutesList";
 import i18n from "../../i18next/i18n";
 import { useNavigation } from "@react-navigation/core";
+import SetComingSoon from "../../redux/redux.actions/setShowComingSoon";
 
 type Props = {
   cardDetails?: string,
@@ -84,12 +85,16 @@ export const LastTransactionList = (props) => {
   };
 
   const seeAllAction = React.useCallback(() => {
-    navigation.push(PrivateRoutes.CARDS.TRANSACTIONS);
+    dispatch(SetComingSoon(true));
+    return;
+    // navigation.push(PrivateRoutes.CARDS.TRANSACTIONS);
   }, []);
   const onTxnPressed = React.useCallback((id, data) => {
-    props.modalRef.current.returnToInitial();
-    console.log(data);
-    navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS, { txnId: id, txnData: data });
+    dispatch(SetComingSoon(true));
+    return;
+    // props.modalRef.current.returnToInitial();
+    // console.log(data);
+    // navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS, { txnId: id, txnData: data });
   }, []);
   return (
     <SliderModal_Expandable ref={props.modalRef} showingHeight={160} totalHeight={400} blurBG={10} bgColor={"#fff"}

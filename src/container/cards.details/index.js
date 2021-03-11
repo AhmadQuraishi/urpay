@@ -83,7 +83,7 @@ export const Cards_Details = (props: Props) => {
 
     };
     const cancelCard = () => {
-        console.log(props.cardDetails);
+
 
         props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
             vPan: props.vPan,
@@ -91,15 +91,18 @@ export const Cards_Details = (props: Props) => {
         });
     };
     const autoFund = () => {
-        console.log(props.cardDetails);
-
+        // dispatch(SetComingSoon(true));
+        // return;
+        // console.log(props.cardDetails);
+        //
         props.navigation.push(PrivateRoutes.CARDS.CARD_AUTOFUND, {
             vPan: props.vPan,
             cardDetails: props.cardDetails,
         });
     };
     const replacementRequest = () => {
-        console.log(props.cardDetails);
+        dispatch(SetComingSoon(true));
+        return;
         // console.log('_________________________RUBA IS THE ');
         // props.navigation.push(PrivateRoutes.CARDS.REPLACEMENT_CARD, {
         //     vPan: props.vPan,
@@ -107,12 +110,24 @@ export const Cards_Details = (props: Props) => {
         // });
     };
     const dispute = () => {
-        console.log(props.cardDetails);
-
-        props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE, {
-            vPan: props.vPan,
-            cardDetails: props.cardDetails,
-        });
+        dispatch(SetComingSoon(true));
+        return;
+        // console.log(props.cardDetails);
+        //
+        // props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE, {
+        //     vPan: props.vPan,
+        //     cardDetails: props.cardDetails,
+        // });
+    };
+    const paymentControl = () => {
+        dispatch(SetComingSoon(true));
+        return;
+        // console.log(props.cardDetails);
+        //
+        // props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE, {
+        //     vPan: props.vPan,
+        //     cardDetails: props.cardDetails,
+        // });
     };
 
 
@@ -135,9 +150,9 @@ export const Cards_Details = (props: Props) => {
         label: t('general.security'),
         elements: [
             {
-                title: t('general.paymentControl'),
-                summary: t('general.personalizeLimits'),
-                action: changePin,
+                title: t("general.paymentControl"),
+                summary: t("general.personalizeLimits"),
+                action: paymentControl,
             }],
     }, {
         label: t("general.managment"), elements: [
@@ -172,7 +187,7 @@ export const Cards_Details = (props: Props) => {
             <View style={style.actionsContainer}>
                 {
                     actions.map((action, index) => (
-                      <TouchableOpacity disabled={false} key={index} onPress={action.action}
+                      <TouchableOpacity disabled={disabled} key={index} onPress={action.action}
                                         style={style.actionContainer}>
                           <Icon name={action.icon} width={20} height={20}
                                 fill={AppStyles.base_color_2} />
@@ -204,7 +219,7 @@ export const Cards_Details = (props: Props) => {
                         {
                             elm.elements.map(elements => (
                               <View style={style.functionsLine}>
-                                  <TouchableOpacity disabled={false}
+                                  <TouchableOpacity disabled={disabled}
                                                     onPress={elements.action} style={style.cardFunctionList}>
                                       <View>
                                           <Text style={{

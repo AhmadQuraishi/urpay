@@ -153,6 +153,9 @@ export type ValidateMoneyGramTransferResType = {
     token: string,
     feeInfo: {
         exchangeRateApplied: number,
+        estimatedReceiveAmount?:number,
+        estimatedReceiveCurrency?: string,
+        estimatedExchangeRate?:number,
         sendAmounts: {
             sendAmount: number,
             sendCurrency: string,

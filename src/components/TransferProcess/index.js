@@ -67,7 +67,7 @@ export type TransferProcessPropsType = {
     qrType: 'dynamic' | 'static',
 };
 
-type TxnDetailsType = { txnAmt: number, txnCurrency?: string, discount?: string, sendAmt?: string, vatAmt: number, feeAmt: number, total: number, foreignCurrency: string, moneyGramBodyDetails: ExecuteMoneygramReqType, contactsList?: { mobile: string, amt: number, currency: string }[] }
+type TxnDetailsType = { txnAmt: number, txnCurrency?: string, discount?: string, sendAmt?: string, vatAmt: number, feeAmt: number, total: number, foreignCurrency: string, estimatedAmount?: boolean, moneyGramBodyDetails: ExecuteMoneygramReqType, contactsList?: { mobile: string, amt: number, currency: string }[] }
 export type TransferProcessContextTypes = {
     amt: ?number,
     setLoader: (status: boolean)=>void,
@@ -478,14 +478,15 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
             API.setHeaderData({moneygramSignature: response.body.token});
             setTxnDetails({
-                txnAmt: response.body.feeInfo.receiveAmounts.totalReceiveAmount,
-                txnCurrency: response.body.feeInfo.receiveAmounts.payoutCurrency,
+                txnAmt: response.body.feeInfo.estimatedReceiveAmount ? response.body.feeInfo.estimatedReceiveAmount : response.body.feeInfo.receiveAmounts.totalReceiveAmount,
+                txnCurrency: response.body.feeInfo.estimatedReceiveCurrency ? response.body.feeInfo.estimatedReceiveCurrency : response.body.feeInfo.receiveAmounts.payoutCurrency,
                 vatAmt: response.body.feeInfo.sendAmounts.totalSendTaxes,
                 feeAmt: response.body.feeInfo.sendAmounts.totalSendFees,
                 total: response.body.feeInfo.sendAmounts.totalAmountToCollect,
                 discount: response.body.feeInfo.sendAmounts.totalDiscountAmount,
                 sendAmt: response.body.feeInfo.sendAmounts.sendAmount,
                 moneyGramBodyDetails: response.body.executeBody,
+                estimatedAmount: response.body.feeInfo.estimatedReceiveAmount !== undefined,
             });
 
         } else if (props.transferType === 'splitBill') {

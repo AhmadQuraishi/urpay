@@ -86,11 +86,18 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                         <View style={{marginHorizontal: 10}}>
                             {
                                 props.transferType === 'internationalBenef' ?
-                                    <Amount
-                                        amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.txnAmt)}
-                                        currency={transferProcessContext.txnDetails?.txnCurrency}
-                                        amountStyle={[style.headerColor, style.headerAmtStyle]}
-                                        currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
+                                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        {
+                                            transferProcessContext.txnDetails.estimatedAmount === true &&
+                                            <Text size={5} weight={'bold'}
+                                                  style={{color: AppStyles.primary_color_2}}>≈</Text>
+                                        }
+                                        <Amount
+                                            amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.txnAmt)}
+                                            currency={transferProcessContext.txnDetails?.txnCurrency}
+                                            amountStyle={[style.headerColor, style.headerAmtStyle]}
+                                            currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
+                                    </View>
                                     :
                                     <Amount
                                         amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.total)}

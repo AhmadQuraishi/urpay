@@ -24,14 +24,23 @@ import FormBody from "../../components/FormBody";
 import { Form } from "../../components/Form";
 import InputField from "../../components/inputFields/TextInputField";
 
+type Props = {
+  ItemId: string,
+
+};
 
 export const Card_Dispute = (props: Props) => {
   const reduxState: ReducerTypes = useSelector(state => state);
   const { t } = useTranslation();
-  const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
+  //const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
   const dispatch = useDispatch();
 
 
+  React.useEffect(() => {
+    console.log("_____________props.route.params.cardDetails_____________");
+    console.log(props.route.params.cardDetails);
+    console.log("_____________props.route.params.cardDetails_____________");
+  }, []);
   const cancel = () => {
 
   };
@@ -41,7 +50,7 @@ export const Card_Dispute = (props: Props) => {
 
     try {
       const response = await API.API_Calls.Cards.cardClaimManage({
-
+          TlogId: props.route.params.ItemId,
           OperationMode: "create",
           ClaimReason: values.reasonForDispute,
           AccountIdentifier:
@@ -81,6 +90,9 @@ export const Card_Dispute = (props: Props) => {
           <Text size={6} weight={"bold"}
                 style={{ color: AppStyles.base_color_5, marginLeft: 20, padding: 15 }}>{t("cards.selectedCard")}</Text>
           <View>
+            {console.log("_____________props.route.params.cardDetails_____________")}
+            {console.log(props.route.params.cardDetails)}
+            {console.log("_____________props.route.params.cardDetails_____________")}
             <Cards_CreditCard2 type={"VISA"}
                                cardNum={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
                                userName={props.route.params.cardDetails.cardDetailsList[0].cardDetails.fullName}

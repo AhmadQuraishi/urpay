@@ -262,11 +262,9 @@ class Cards extends CardsMapping {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
-            {
-                console.log("requestData.body.CreditCardTransactionList[0]");
-            }
 
-            return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
+
+          return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

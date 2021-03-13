@@ -49,14 +49,15 @@ export const Unlock_Card = (props: Props) => {
         UpdateAllCards: true,
 
       });
-      console.log("___________________________ERROR OR SOMETHING");
-      console.log(response);
-      console.log("___________________________ERROR OR SOMETHING");
+      // console.log("___________________________ERROR OR SOMETHING");
+      // console.log(response);
+      // console.log("___________________________ERROR OR SOMETHING");
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
         console.log("WE REACHED AFTER TH API OF LOCK BUT WITH AN ERROR");
         return;
       } else {
+        dispatch(SetToast("Your card has been unlocked successfully", "success"));
         props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
       }
     } catch (e) {

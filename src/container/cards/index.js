@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions} from 'react-native';
+import {Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions ,Platform} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {AppHeader} from '../../components/AppHeader';
 import {Cards_CreditCard2} from '../../components/Cards.CreditCard2';
@@ -195,7 +195,7 @@ export const Cards = (props: Props) => {
 
 
             transformArray.push(Animated.spring(animationListTransform[index], {
-                toValue: { x: 0, y: 40 - (48 * index) },
+                toValue: { x: 0, y: 0  },
                 // duration: 1500,
                 useNativeDriver: true,
             }));
@@ -210,10 +210,7 @@ export const Cards = (props: Props) => {
             Animated.parallel(opacityArray).start();
 
         }
-        scrollRef.current?.scrollTo({
-            y: 0,
-            animated: true,
-        });
+        scrollRef.current?.snapToStart();
         setDisabled(true);
 
 
@@ -221,6 +218,7 @@ export const Cards = (props: Props) => {
 
     const navigateToDetails = () => {
         setShowCardDetails(true);
+
     };
 
 
@@ -257,17 +255,12 @@ export const Cards = (props: Props) => {
                       data === null ?
                         <ActivityIndicator />
                         :
-                        <>
-                            {/*//  contentContainerStyle={{ height: 200 * data.length}}
+<AnimatedCards cardsData={data}>                            {/*//  contentContainerStyle={{ height: 200 * data.length}}
                                    */}
                             {/*  <ScrollView  showsVerticalScrollIndicator={false}*/}
                                 {/*              ref={scrollRef}>*/}
                                 {/*<View style={style.cardContainer}>*/}
-                                {
-                                    animationListTransform.map((card, index) => {
-                                            const cardInfo = data[index];
-                                            const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
-                                            return (
+
                                               <>
                                                   {/*<TouchableOpacity onPress={() => moveCard(index, vPanCard)}*/}
                                                   {/*                  disabled={disabled}>*/}
@@ -277,11 +270,16 @@ export const Cards = (props: Props) => {
                                                       top: topCards,
                                                       zIndex: 1,
                                                   }} key={index}>
+                                                      <View onLayout={}>
                                                       <TouchableOpacity
                                                         onPress={() => moveCard(index, vPanCard)}
                                                         disabled={disabled}>
 
-
+                                                          {
+                                                              animationListTransform.map((card, index) => {
+                                                                  const cardInfo = data[index];
+                                                                  const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
+                                                                  return (
                                                           <Cards_CreditCard2 type={"VISA"}
                                                                              cardNum={cardInfo.cardDetails.responseCardIdentifier.vPan}
                                                                              userName={cardInfo.cardDetails.embossingName}
@@ -289,15 +287,23 @@ export const Cards = (props: Props) => {
                                                                              style={style.cards} key={index}
                                                                              cardDetails={cardDetailsProp}
                                                                          onDetailsPress={navigateToDetails}
-                                                      />
+                                                      />)})}
 
                                                       {cardDetails ? null :
+
+                                                            animationListTransform.map((card, index) => {
+                                                                const cardInfo = data[index];
+                                                                const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
+                                                                return (
                                                         <Cards_Pockets cardInfo={cardInfo}
                                                                        cardStatus={cardInfo.cardDetails.cardStatus}
                                                                        cardType={cardInfo.cardDetails.userData}
                                                                        cardProdact={cardInfo.cardProduct.productCode}
-                                                                       accountDetailsList={cardInfo.accountDetailsList} />}
+                                                                       accountDetailsList={cardInfo.accountDetailsList} />)})}
+</View>
+
                                                   </TouchableOpacity>
+                                                      </View>
                                                   </Animated.View>
                                                   {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
                                                   {/*</TouchableOpacity>*/}

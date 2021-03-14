@@ -232,6 +232,7 @@ export const InternationalTransfer = (props: Props): * => {
                         idType: values._idType,
                         idNumber: values._id,
                         type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
+                        agentId: agentId !== false ? agentId : undefined,
                         dynamicFields: {
                             keyValuePair: dynamicFields,
                         },

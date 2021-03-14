@@ -28,6 +28,7 @@ export type InternationalStaticFields = {
     _countryCode: string,
     _currency: string,
     _deliveryOption: string,
+    _iban?: string, //this is in case of bank deposit
     _nickname: string,
     _idType: string,
     _id: string,
@@ -233,6 +234,7 @@ export const InternationalTransfer = (props: Props): * => {
                         idNumber: values._id,
                         type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
                         agentId: agentId !== false ? agentId : undefined,
+                        iban: values._iban ? values._iban : undefined,
                         dynamicFields: {
                             keyValuePair: dynamicFields,
                         },

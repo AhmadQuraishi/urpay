@@ -28,6 +28,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         getDynamicFields();
     }, []);
 
+    console.log('VALUES: ', props.values);
     const getDynamicFields = async () => {
         try {
             const response = await API.API_Calls.MoneyGram.getMoneyGramBeneficiaryDynamicFields({
@@ -134,6 +135,16 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    component={SelectInput} options={Util.Constants.MONEY_GRAM_PURPOSE_OF_TRANSFER}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
+
+            {
+                props.values._deliveryOption === 'BANK_DEPOSIT' &&
+                <Field name={`_iban`} label={'Account Number'} keyboardType={'numeric'}
+                       component={InputField} placeholder={'Please enter'}
+                       validate={validateStaticFields.bind(this, 'mandatory')}
+                       style={style.fieldStyle}/>
+
+            }
+
             {
                 dynamicFields.map((field, index) => {
                     switch (field.fieldType) {

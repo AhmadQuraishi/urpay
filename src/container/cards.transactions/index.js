@@ -28,7 +28,7 @@ export const Cards_Transactions = (props: Props) => {
   // const {t, i18n} = useTranslation();
   // const [data, setData] = React.useState(null);
   // const [selectedTabIndex, setSelectedTabIndex] = React.useState(0);
-  // const [showFilter, setShowFilter] = React.useState(false);
+     const [showFilter, setShowFilter] = React.useState(false);
   // const dispatch = useDispatch();
   // //used to show the loader over the page(on clear all for example)
   // const [isLoaderShowing, setIsLoaderShowing] = React.useState(false);
@@ -48,45 +48,41 @@ export const Cards_Transactions = (props: Props) => {
     props.navigation.reset({ index: 0, routes: [{ name: "Cards" }] });
   }, []);
   //
-  // const callAPI = async (pageNumber = 0) => {
-  //   try {
-  //     if (pageNumber === 0) {
-  //       setData(null);
-  //     }
-  //
-  //
-  //     const response = await API.API_Calls.Transfers.transactionHistory({
-  //       walletNum: reduxState.UserDetails.wallets[0].id,
-  //       offset: pageNumber * pageDetails.current.recordPerPage,
-  //       limit: pageDetails.current.recordPerPage,
-  //       sign: searchValues.current.sign,
-  //       type: searchValues.current.txnType,
-  //       dateFrom: searchValues.current.dateFrom?.format('DD/MM/YYYY'),
-  //       dateTo: searchValues.current.dateTo?.format('DD/MM/YYYY'),
-  //     });
-  //     if (response.withError === true) {
-  //       dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-  //     } else {
-  //       //update number of records
-  //       pageDetails.current = {
-  //         ...pageDetails.current,
-  //         pageNumber: pageDetails.current.pageNumber + 1,
-  //         numberOfRecords: response.body.transactionsCount,
-  //       };
-  //
-  //       const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.transactions);
-  //       setData(newData);
-  //     }
-  //   } catch (e) {
-  //     if (e?.errorCode === 'E430063') {
-  //       if (data === null) {
-  //         setData([]);
-  //       }
-  //     } else {
-  //       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-  //     }
-  //   }
-  // };
+  const callAPI = async (pageNumber = 0, pageSize = 0) => {
+    try {
+      if (pageNumber === 0) {
+        setData(null);
+      }
+
+
+      const response = await API.API_Calls.Cards.creditCardTransactionsInquiry({
+        cardId: props.cardId,
+        pageSize: pageSize,
+        pageNumber: pageNumber,
+      });
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+      } else {
+        //update number of records
+        pageDetails.current = {
+          ...pageDetails.current,
+          pageNumber: pageDetails.current.pageNumber + 1,
+          numberOfRecords: response.body.transactionsCount,
+        };
+
+        const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.transactions);
+        setData(newData);
+      }
+    } catch (e) {
+      if (e?.errorCode === "E430063") {
+        if (data === null) {
+          setData([]);
+        }
+      } else {
+        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+      }
+    }
+  };
   //
   //
   // const onLoadMore = async () => {
@@ -173,60 +169,84 @@ export const Cards_Transactions = (props: Props) => {
   //   await callAPI(0);
   // }, [searchValues.current]);
   //
-  // const navigateToDetails = React.useCallback((id) => {
-  //   props.navigation.push('transactionDetails', {txnId: id});
-  // }, []);
+  const navigateToDetails = React.useCallback((id, data) => {
+    props.navigation.push("transactionDetails", { txnId: id, txnData: data });
+  }, []);
   //
-  // const itemRender = React.useCallback(({item}) => {
-  //   const showData = Util.Functions.GetTransactionListData(item);
-  //   return (
-  //     <ListView_FlatListItemTransactional id={showData.id}
-  //                                         iconType={showData.logoType}
-  //                                         onPress={navigateToDetails}
-  //                                         leftIcon={showData.icon?.icon}
-  //                                         iconSettings={{
-  //                                           bg: showData.icon?.bg,
-  //                                           iconColor: showData.icon?.color,
-  //                                         }}
-  //                                         firstRow={{
-  //                                           leftValue: showData.title,
-  //                                           rightValue: {
-  //                                             val: showData.amount,
-  //                                             currency: showData.currency,
-  //                                           },
-  //                                         }}
-  //                                         secRow={{
-  //                                           leftValue: showData.subTitle,
-  //                                           rightValue: showData.dateTime,
-  //                                         }}
-  //                                         transactionType={showData.type}
-  //
-  //     />
-  //   );
-  // }, []);
+  const itemRender = React.useCallback(({ x }) => {
+    //const showData = Util.Functions.GetTransactionListData(item);
+    const title = i18n.language === "en" ? x.CreditTransactionDetails.CardAcceptorName : x.CreditTransactionDetails.CardAcceptorName;
+
+    const showData = {
+      ItemId: x.CreditTransactionDetails.ItemId,
+      logoType: "text",
+      icon: {
+        icon: "null",
+        bg: x.CreditTransactionDetails.CardAcceptorName ? Util.Functions.GetNameBgColor(title) : "-",
+        color: AppStyles.base_color_10,
+      },
+      type: x.CreditTransactionDetails.ItemType,
+      subTitle: x.CreditTransactionDetails.Description,
+      dateTime: Util.Functions.FormatDateRelativeToToday(x.CreditTransactionDetails.TransactionDate),
+      title: x.AdditionalTransactionDetails.CardAcceptorName,
+      amount: Util.Functions.MoneyFormat(x.CreditTransactionDetails.TransactionAmount.Amount),
+      currency: x.CreditTransactionDetails.TransactionAmount.Currency.AlphaCode,
+      refCode: x.CreditTransactionDetails.ReferenceCode,
+      cardNum: x.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
+      cardDetails: props.cardDetails,
+
+    };
+
+    return (
+      <ListView_FlatListItemTransactional id={showData.id}
+                                          iconType={showData.logoType}
+                                          onPress={navigateToDetails}
+                                          leftIcon={showData.icon?.icon}
+                                          iconSettings={{
+                                            bg: showData.icon?.bg,
+                                            iconColor: showData.icon?.color,
+                                          }}
+                                          firstRow={{
+                                            leftValue: showData.title,
+                                            rightValue: {
+                                              val: showData.amount,
+                                              currency: showData.currency,
+                                            },
+                                          }}
+                                          secRow={{
+                                            leftValue: showData.subTitle,
+                                            rightValue: showData.dateTime,
+                                          }}
+                                          transactionType={showData.type}
+
+      />
+    );
+  }, []);
+
   return (
     <View style={{ backgroundColor: AppStyles.body_bg_color_5, flex: 1 }}>
       <AppHeader headerText={t("transactions.transactions")} leftIcon={{ icon: "Back", action: goBack }}
                  style={{ backgroundColor: AppStyles.primary_color_2 }}
-                 rightIcon={[{
-                   icon: "Filter",
-                   fill: AppStyles.base_color_10,
-                   action: () => (setShowFilter(true)),
-                 }]}>
+        // rightIcon={[{
+        //   icon: "Filter",
+        //   fill: AppStyles.base_color_10,
+        //   action: () => (setShowFilter(true)),
+        // }]}
+      >
         <View style={{ flex: 1, justifyContent: "flex-end" }}>
-          <Tabs type={1} items={[t("transactions.all"), t("transactions.income"), t("transactions.expense")]}
-                onPress={onTabChanged}
-                activeTab={selectedTabIndex}
-                color={AppStyles.base_color_10} />
+          {/*<Tabs type={1} items={[t("transactions.all"), t("transactions.income"), t("transactions.expense")]}*/}
+          {/*      onPress={onTabChanged}*/}
+          {/*      activeTab={selectedTabIndex}*/}
+          {/*      color={AppStyles.base_color_10} />*/}
         </View>
       </AppHeader>
       {/*<View style={{padding: AppStyles.page_padding}}>*/}
       {/*  {*/}
       {/*    /*show the list*/}
       {/*    props.data === null ? <ActivityIndicator/> :*/}
-      {/*      <ListView data={data} isSectionList={true} onLoadMore={onLoadMore}*/}
-      {/*                renderComponent={itemRender}*/}
-      {/*                onRefresh={onRefresh}/>*/}
+      <ListView data={data} isSectionList={true} onLoadMore={onLoadMore}
+                renderComponent={itemRender}
+                onRefresh={onRefresh} />
       {/*  }*/}
       {/*</View>*/}
       {/*{*/}

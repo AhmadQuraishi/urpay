@@ -86,6 +86,7 @@ export const Cancel_Card_Passcode = (props: Props) => {
 
         return;
       } else {
+        dispatch(SetToast("Your card has been canceled successfully", "success"));
         props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
       }
     } catch (e) {

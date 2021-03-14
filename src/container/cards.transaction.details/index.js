@@ -17,10 +17,7 @@ import { PrivateRoutes } from "../../routes/RoutesList";
 import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
 
 type Props = null | {
-  id: string,
-  topContainer: { key1: string, value1: string, key2: string, value2: string }[],
-  bottomContainer: { key1: string, value1: string, key2: string, value2: string }[],
-  actionsList: string[],
+  txnData: [{}]
 };
 export const Cards_Transaction_Details = (props) => {
   const reduxState: ReducerTypes = useSelector(state => state);
@@ -28,17 +25,36 @@ export const Cards_Transaction_Details = (props) => {
   const dispatch = useDispatch();
   const [data, setData] = React.useState<Props>(null);
 
+
   React.useEffect(() => {
     dispatch(SetIsTabsShowing(false));
-    const params = props.route.params;
-    getTxnDetails(params.txnId);
+    getTxnDetails();
     return (() => {
       dispatch(SetIsTabsShowing(true));
     });
   }, []);
 
-  const getTxnDetails = async (id: string) => {
-    //  setData(props.route.params.data)
+  const getTxnDetails = async () => {
+    //setData(props.route.params.data)
+    {
+      console.log("_________props.route.params.txnData_________");
+    }
+    {
+      console.log(props.route.params.txnData);
+    }
+    {
+      console.log("_________props.route.params.txnData_________");
+    }
+    let dat = props.route.params.txnData;
+    let finalData = {
+      id: dat.itemId,
+      topContainer: [{ key1: "Merchant", value1: dat.title, key2: "Type", value2: dat.type },
+        { key1: "Reference", value1: dat.refCode, key2: "Date", value2: dat.date },
+        { key1: "Amount", value1: dat.amount, key2: "Card number", value2: dat.cardNum }],
+      bottomContainer: [{}],
+      actionsList: ["SHARE", "DISPUTE"],
+    };
+    setData(finalData);
     // try {
     //   const response = await API.API_Calls.Transfers.transactionDetails({
     //     trxRefNum: id,
@@ -66,11 +82,15 @@ export const Cards_Transaction_Details = (props) => {
     Util.Functions.Share("TXN Details");
   };
 
-  const split = () => {
-    // props.navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {id: data.id});
+
+  const dispute = () => {
+    props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE,
+      { ItemId: props.route.params.txnData.id, cardDetails: props.route.params.cardDetails });
   };
 
   const actionsList = () => {
+
+
     if (data === null) {
       return [];
     }
@@ -82,11 +102,11 @@ export const Cards_Transaction_Details = (props) => {
             icon: "Share",
             action: share,
           });
-        case Util.Constants.ACTIONS_LIST.SPLIT:
+        case Util.Constants.ACTIONS_LIST.DISPUTE:
           return ({
-            label: t("general.split"),
+            label: t("cards.dispute"),
             icon: "SplitBill",
-            action: split,
+            action: dispute,
           });
         default:
           return ({

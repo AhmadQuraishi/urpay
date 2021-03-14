@@ -20,7 +20,8 @@ import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 
 type Props = {
     vPan: string,
-    cardDetails: {}
+    cardDetails: {},
+    top: string
 };
 
 export const Cards_Details = (props: Props) => {
@@ -41,8 +42,10 @@ export const Cards_Details = (props: Props) => {
         } else if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "00") {
             setLockUCard("lockCard");
             setDisabled(false);
-        } else
+        } else {
+            setLockUCard("lockCard");
             setDisabled(true);
+        }
 
         // if (lockUCard === "lockCard") {
         //     setLabel({
@@ -178,15 +181,15 @@ export const Cards_Details = (props: Props) => {
 
     };
     return (
-        <PageContainer withScroll={false} withPadding={false}
-                       style={{ top: -40, backgroundColor: "transparent", zIndex: 135 }}>
-            {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
-            <View style={style.appleButton}>
-                <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
-            </View>
-            <View style={style.actionsContainer}>
-                {
-                    actions.map((action, index) => (
+      <PageContainer withScroll={false} withPadding={false}
+                     style={{ top: props.top, backgroundColor: "transparent", zIndex: 135 }}>
+          {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
+          <View style={style.appleButton}>
+              <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
+          </View>
+          <View style={style.actionsContainer}>
+              {
+                  actions.map((action, index) => (
                       <TouchableOpacity disabled={disabled} key={index} onPress={action.action}
                                         style={style.actionContainer}>
                           <Icon name={action.icon} width={20} height={20}

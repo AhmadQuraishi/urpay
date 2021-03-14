@@ -53,12 +53,16 @@ export const Cards = (props: Props) => {
     const [top, setTop] = React.useState(0);
     const [left, setLeft] = React.useState(null);
     const [topCards, setTopCards] = React.useState(0);
+    const [topDetails, setTopDetails] = React.useState(-40);
+    const [length, setLength] = React.useState(0);
+
 
     React.useEffect(() => {
-        const unsubscribe = props.navigation.addListener('focus', () => {
+        const unsubscribe = props.navigation.addListener("focus", () => {
             setCardDetails(null);
             setHeightHead(100);
             setTop(0);
+            setTopDetails(-40);
             setvPan(null);
             setData(null);
             setDisabled(false);
@@ -78,14 +82,18 @@ export const Cards = (props: Props) => {
             const response = await API.API_Calls.Cards.getCardsListInquiry(
                 {consumerId: reduxState.UserDetails.consumerId},
             );
-            console.log('HERE IS THE API___', response);
+            console.log("HERE IS THE API___", response);
             if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
             } else {
-                API.setHeaderData({cardsToken: response.body.cardsListToken});
+                API.setHeaderData({ cardsToken: response.body.cardsListToken });
                 const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
                 setData(newData);
                 startAnimation(newData.length);
+            }
+            if (response.body.cardDetailsList.length === 1) {
+                setTopDetails(160);
+                setLength(80);
             }
         } catch (e) {
             if (e?.errorCode === 'E430063') {
@@ -160,7 +168,6 @@ export const Cards = (props: Props) => {
     };
 
     const goBack = () => {
-
         props.navigation.reset({index: 0, routes: [{name: 'Cards'}]});
     };
     const benefits = () => {
@@ -186,13 +193,18 @@ export const Cards = (props: Props) => {
         setHeightHead(200);
         setTopCards(-60);
         setTop(50);
-        setLeft({icon: 'Back', action: navigateToList, label: t('general.urPayCards')});
+
+        if (length === 1) {
+            setTop(120);
+        }
+        setLeft({ icon: "Back", action: navigateToList, label: t("general.urPayCards") });
         //setShowDetails(true);
         const transformArray = [];
         const opacityArray = [];
         console.log(index);
-        for (let x = 0; x < data.length; x++) {
 
+
+        for (let x = 0; x < data.length; x++) {
 
             transformArray.push(Animated.spring(animationListTransform[index], {
                 toValue: { x: 0, y: 40 - (48 * index) },
@@ -210,6 +222,7 @@ export const Cards = (props: Props) => {
             Animated.parallel(opacityArray).start();
 
         }
+
         scrollRef.current?.scrollTo({
             y: 0,
             animated: true,
@@ -319,7 +332,8 @@ export const Cards = (props: Props) => {
                     }
                     {
                         cardDetails ?
-                          <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails} /> : null
+                          <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails}
+                                         top={topDetails} /> : null
                     }
                 </CardDetailsContext.Provider>
               {/*{cardDetails ? <Index modalRef={modalRef2}*/}
@@ -344,9 +358,10 @@ export const Cards = (props: Props) => {
               }} modalRef={modalRef3} modalRef2={modalRef2} onStateChange={closeInfo} /> : null}
 
           {
-              cardDetails && !(showCardDetails) ?
+              cardDetails && !(showCardDetails) && (cardDetails.cardDetailsList[0].cardProduct.productCode !== "0002") ?
                 <LastTransactionList modalRef={modalRef2}
-                                     cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} />
+                                     cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
+                                     cardDetails={cardDetails} />
                 : null
           }
       </>

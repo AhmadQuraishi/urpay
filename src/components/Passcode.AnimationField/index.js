@@ -36,19 +36,19 @@ class PasscodeAnimationsFields extends React.Component<Props, State> {
     }
 
     componentDidMount(): * {
-        //create animations fields variables
-        const animationsList = [];
-        for (let x = 0; x < this.props.count; x++) {
-            animationsList[x] = new Animated.Value(x === 0 ? 1 : 0);
-        }
+      //create animations fields variables
+      const animationsList = [];
+      for (let x = 0; x < this.props.count; x++) {
+        animationsList[x] = new Animated.Value(x === 0 ? 1 : 0);
+      }
 
-        //set animation fields in the state and start mount animation.
-        this.setState({
-            animationVariables: animationsList,
-        }, () => {
-            Animated.timing(this.mountAnimation, {toValue: 1, duration: 500, useNativeDriver: false}).start();
-        })
-
+      //set animation fields in the state and start mount animation.
+      this.setState({
+        animationVariables: animationsList,
+      }, () => {
+        Animated.timing(this.mountAnimation, { toValue: 1, duration: 500, useNativeDriver: false }).start();
+      });
+      this.setState({ passcode: "" });
     }
 
 
@@ -94,8 +94,9 @@ class PasscodeAnimationsFields extends React.Component<Props, State> {
         try {
             await this.props.onSubmit(data);
         } catch (e) {
-            // will reject the promise in case we need to clear the fields.
-            this.clearFields(true);
+          // will reject the promise in case we need to clear the fields.
+          this.clearFields(true);
+          this.inputPressed();
 
         }
     }

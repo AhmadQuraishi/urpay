@@ -36,39 +36,39 @@ class API extends _APIErrorCodes {
      */
     generateAPIHeader(data: APIHeaderType) {
         const newHeader = {
-            'X-Content-Type': 'application/json;charset=UTF-8',
-            'X-Request-Id': uuid.v1(),
-            'X-Session-Id': this.headerData.sessionId,
-            'X-Device-Token': data.deviceToken || this.headerData.deviceToken,
-            'X-Device-Id': getUniqueId(),
-            'X-Device-Name': deviceName.replace(/[^a-zA-Z ]/g, ''),//take it from global. set in App.js
-            'X-Session-Language': data.lang || this.headerData.lang || 'EN',
-            'X-Device-Platform': Platform.OS === 'ios' ? 'IOS' : 'Android',
-            'X-App-Version': getVersion(),
-            'X-Latitude': data.lat || this.headerData.lat || '45',
-            'X-Longitude': data.long || this.headerData.long || '456',
-            'X-Client-Id': '1278490422',
-            'X-Client-Secret': '64',
-            'X-Security-Token': data.securityToken || this.headerData.securityToken || undefined,
-            'X-Refresh-Security-Token': data.refreshSecurityToken || this.headerData.refreshSecurityToken,
-            'X-OTP-Token': data.otpToken || this.headerData.otpToken,
-            'X-Principle-Id': data.principleId || this.headerData.principleId,
-            'X-Principle-Type': data.principleType || this.headerData.principleType,
-            'X-List-VPAN-Token': data.cardsToken || this.headerData.cardsToken,
-            'X-Encryption-Key': data.cardEncryption || this.headerData.cardEncryption,
+          "X-Content-Type": "application/json;charset=UTF-8",
+          "X-Request-Id": uuid.v1(),
+          "X-Session-Id": this.headerData.sessionId,
+          "X-Device-Token": data.deviceToken || this.headerData.deviceToken,
+          "X-Device-Id": getUniqueId(),
+          "X-Device-Name": deviceName.replace(/[^a-zA-Z ]/g, ""),//take it from global. set in App.js
+          "X-Session-Language": data.lang || this.headerData.lang || "EN",
+          "X-Device-Platform": Platform.OS === "ios" ? "IOS" : "Android",
+          "X-App-Version": getVersion(),
+          "X-Latitude": data.lat || this.headerData.lat || "45",
+          "X-Longitude": data.long || this.headerData.long || "456",
+          "X-Client-Id": "1278490422",
+          "X-Client-Secret": "64",
+          "X-Security-Token": data.securityToken || this.headerData.securityToken || undefined,
+          "X-Refresh-Security-Token": data.refreshSecurityToken || this.headerData.refreshSecurityToken,
+          "X-OTP-Token": data.otpToken || this.headerData.otpToken,
+          "X-Principle-Id": data.principleId || this.headerData.principleId,
+          "X-Principle-Type": data.principleType || this.headerData.principleType,
+          "X-List-VPAN-Token": data.cardsToken || this.headerData.cardsToken,
+          "X-Encryption-Key": data.cardEncryption || this.headerData.cardEncryption,
         };
         //update previous header if there is any update
-        this.headerData = {...this.headerData, data};
+      this.headerData = { ...this.headerData, data };
         // for (const hed in this.headerData) {
         //     if (this.headerData[hed] === undefined) {
         //         delete this.headerData[hed];
         //     }
         // }
-        // for (const hed in newHeader) {
-        //     if (newHeader[hed] === undefined) {
-        //         delete newHeader[hed];
-        //     }
-        // }
+        for (const hed in newHeader) {
+            if (newHeader[hed] === undefined) {
+                delete newHeader[hed];
+            }
+        }
         return (newHeader);
     };
 

@@ -20,6 +20,8 @@ export const Change_PinCode_OTP = (props: Props) => {
   const { t, i18n } = useTranslation();
   const reduxState: ReducerTypes = useSelector(state => state);
   const dispatch = useDispatch();
+  const [forceResend, setForceResend] = React.useState(false);
+
   const [submitting, setSubmitting] = React.useState(false);
   const otpRef = React.useRef();
 
@@ -81,7 +83,12 @@ export const Change_PinCode_OTP = (props: Props) => {
         purpose: Util.Constants.OTP_GENERATION_PURPOSE.CARD_CHANGE_PIN,
       });
       if (response.withError === true) {
-        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+        if (response.errorCode === "E430057") {
+          setForceResend(true);
+          dispatch(SetToast(t("authentication.messages.16"), "success"));
+        } else {
+          dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+        }
         setSubmitting(false);
         return;
       } else {
@@ -93,7 +100,12 @@ export const Change_PinCode_OTP = (props: Props) => {
         props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_NEW_PASSCODE);
       }
     } catch (e) {
-      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+      if (e.errorCode === "E430057") {
+        setForceResend(true);
+        dispatch(SetToast(t("authentication.messages.16"), "success"));
+      } else {
+        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+      }
       setSubmitting(false);
       return;
     }
@@ -122,14 +134,15 @@ export const Change_PinCode_OTP = (props: Props) => {
   };
   const close = () => {
     //if the user clicks on back we will redirect to Cards page
-    props.navigation.push("Cards", {});
+    props.navigation.goBack();
   };
 
 
   return (
     <View style={{ flex: 1 }}>
 
-    <OTP close={close} onSubmit={onSubmit} resendAction={resendOTP} submitting={submitting} />
+      <OTP setForceResend={setForceResend} forceResend={forceResend}
+           close={close} onSubmit={onSubmit} resendAction={resendOTP} submitting={submitting} />
 
       <Loader visible={submitting} />
     </View>

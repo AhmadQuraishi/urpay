@@ -16,7 +16,7 @@ header:{
   paddingRight: AppStyles.page_padding,
   paddingTop: AppStyles.header_height / 1.5,
   // height: AppStyles.header_height,
-  zIndex: -1,
+
 },
   // topContainer: {
   //   flexDirection: 'row',

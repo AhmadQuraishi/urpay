@@ -937,17 +937,19 @@ class Functions {
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
                 return i18n.t('general.transactionRequestType.PAY_DYNAMIC_QR');
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
-                return i18n.t('general.transactionRequestType.PAY_STATIC_QR');
+                return i18n.t("general.transactionRequestType.PAY_STATIC_QR");
             case Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
-                return i18n.t('general.transactionRequestType.SEND_MONEY');
+                return i18n.t("general.transactionRequestType.SEND_MONEY");
             case Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
-                return i18n.t('general.transactionRequestType.CONSUMER_MONEY_REQUEST');
+                return i18n.t("general.transactionRequestType.CONSUMER_MONEY_REQUEST");
             case Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
-                return i18n.t('general.transactionRequestType.MERCHANT_PAYMENT_REQUEST');
+                return i18n.t("general.transactionRequestType.MERCHANT_PAYMENT_REQUEST");
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR:
-                return i18n.t('general.transactionRequestType.PAY_MERCHANT_QR');
+                return i18n.t("general.transactionRequestType.PAY_MERCHANT_QR");
+            case Constants.TRANSACTION_REQUEST_TYPES.CIN_SARIE:
+                return i18n.t("general.transactionRequestType.CIN_SARIE");
             default:
-                return '---';
+                return "---";
         }
     }
 
@@ -1103,6 +1105,7 @@ class Functions {
                 };
                 break;
             default:
+
                 title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 showData = {
                     id: txnData.transactionReferenceId,
@@ -1306,8 +1309,45 @@ class Functions {
                     actionsList: [Constants.ACTIONS_LIST.SHARE],
                 };
                 break;
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_SARIE:
+                dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
+                txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
+                txnType = i18n.t(`transactions.${txnData.transactionType}`);
+                receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t("transactions.sender") : i18n.t("transactions.receiver");
+                receiverSenderValue = i18n.language === "en" ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
+                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t("transactions.sender") : i18n.t("transactions.receiver");
+                isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
+                finalData = {
+                    id: txnData.externalTransactionId,
+                    topContainer: [
+                        { key1: "Type", value1: txnReqType, key2: "Category", value2: txnType },
+                        {
+                            key1: "Reference Number",
+                            value1: txnData.transactionReferenceId,
+                            key2: "Date",
+                            value2: dateTimeFormat,
+                        },
+                        {
+                            key1: receiverSenderLabel,
+                            value1: receiverSenderValue,
+                            key2: `Amount in ${txnData.amount.currency}`,
+                            value2: `${isExpense ? "-" : ""}${this.MoneyFormat(txnData.amount.value)}`,
+                        },
+                    ],
+                    bottomContainer: [
+
+                        {
+                            key1: `Fees in ${txnData.feeAmount.currency}`,
+                            value1: this.MoneyFormat(txnData.feeAmount.value),
+                            key2: `Vat in ${txnData.feeAmount.currency}`,
+                            value2: this.MoneyFormat(txnData.vatAmount.value),
+                        },
+                    ],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE],
+                }
+                break;
             default:
-                finalData = {};
+                ;
 
         }
         return finalData;

@@ -132,16 +132,16 @@ class Cards extends CardsMapping {
     }
 
     async cardClaimManage(req: CardClaimManageReqType): any {
-        const FUNCTION_URL = `v1/cards/embossing-information`;
+        const FUNCTION_URL = `v1/cards/claims/manage`;
 
         const requestData = this.cardClaimManageReq(req);
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('get', {
+            const response = await this.CallAPI("post", {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
-            }, {}, msgRqHdr, requestData);
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.cardClaimManageRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -149,7 +149,7 @@ class Cards extends CardsMapping {
     }
 
     async cardClaimsInquiry(req: CardClaimsInquiryReqType): any {
-        const FUNCTION_URL = `v1/cards/embossing-information`;
+        const FUNCTION_URL = `v1/cards/${req.cardId}/claims`;
 
         const requestData = this.cardClaimsInquiryReq(req);
         const msgRqHdr: APIHeaderType = {};
@@ -231,17 +231,17 @@ class Cards extends CardsMapping {
     }
 
     async cardFailoverManage(req: CardFailoverManageReqType): any {
-        const FUNCTION_URL = `v1/cards/embossing-information`;
+        const FUNCTION_URL = `v1/cards/failover/manage`;
 
-        const requestData = this.cardRiskPreferencesInquiryReq(req);
+        const requestData = this.cardFailoverManageReq(req);
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('get', {
+            const response = await this.CallAPI("post", {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
-            }, {}, msgRqHdr, requestData);
-            return Promise.resolve(this.cardRiskPreferencesInquiryRes(response));
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.cardFailoverManageRes(response));
         } catch (e) {
             return Promise.reject(e);
         }
@@ -277,7 +277,7 @@ class Cards extends CardsMapping {
             }, {}, msgRqHdr, requestData);
 
 
-            return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
+          return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

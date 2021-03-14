@@ -44,16 +44,16 @@ export const Card_Cancel = (props: Props) => {
 
 
   const goBack = () => {
-    props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
+    props.navigation.goBack();
   };
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{ flex: 1, backgroundColor: AppStyles.body_bg_color_4 }}>
       <AppHeader headerText={t("cards.cancelCard")} leftIcon={{ icon: "Back", action: goBack }}
                  style={{ backgroundColor: AppStyles.primary_color_2 }} />
       <View>
         <View style={{ paddingVertical: 20 }}>
-          <Text size={6} weight={"bold"} style={{ color: AppStyles.base_color_5, marginLeft: 20, padding: 15 }}>"SELECTED
-            CARD"</Text>
+          <Text size={6} weight={"bold"}
+                style={{ color: AppStyles.base_color_5, marginLeft: 20, padding: 15 }}>{t("cards.selectedCard")}</Text>
           <View>
             <Cards_CreditCard2 type={"VISA"}
                                cardNum={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
@@ -62,11 +62,15 @@ export const Card_Cancel = (props: Props) => {
                                style={style.cards} key={0}
               // onDetailsPress={callAPI}
             />
-            <Cards_Pockets isAmount={true} cardInfo={props.route.params.cardDetails.cardDetailsList[0]} />
+            <Cards_Pockets cardInfo={props.route.params.cardDetails}
+                           cardStatus={props.route.params.cardDetails.cardDetailsList[0].cardDetails.cardStatus}
+                           cardProdact={props.route.params.cardDetails.cardDetailsList[0].cardProduct.productCode}
+                           cardType={props.route.params.cardDetails.cardDetailsList[0].cardDetails.userData}
+                           accountDetailsList={props.route.params.cardDetails.accountDetailsList} />
           </View>
         </View>
       </View>
-      <View style={{ borderTopWidth: 1, marginTop: 100, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
+      <View style={{ borderTopWidth: 1, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
         <View style={{
           borderRadius: 5,
           backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
@@ -110,7 +114,7 @@ export const Card_Cancel = (props: Props) => {
         <Button label={i18n.t("cards.cancelCard")} action={cancel}
                 shape={"round"}
                 type={"primary"}
-                style={{ width: "50%", marginTop: 20, alignSelf: "center" }}
+                style={{ marginTop: 20, alignSelf: "center", width: "100%" }}
         />
       </View>
     </View>

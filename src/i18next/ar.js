@@ -60,6 +60,7 @@ export const ar = {
         confirm: 'Confirm',
         urPayCards: 'URPay Cards',
         benefits: 'Benefits',
+        cashWithdrawal: 'السحب النقدي',
         transactionRequestType: {
           PAY: " مدفوعات المحفظة",
           PAY_WALLET: " مدفوعات المحفظة",

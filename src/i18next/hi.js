@@ -57,6 +57,7 @@ export const hi = {
         perMonth: 'Month',
         split: 'Split',
         skip: 'Skip',
+        cashWithdrawal: 'Cash Withdrawal',
         transactionRequestType: {
             PAY: 'भुगतान वॉलेट ',
             PAY_WALLET: 'भुगतान वॉलेट ',

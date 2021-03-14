@@ -233,7 +233,7 @@ const PrivateRoutes = () => ([
     },
     {
         iconName: 'CardsWithdraw',
-        label: i18n.t('general.cashWithdraw'),
+        label: i18n.t('general.cashWithdrawal'),
         component: DashboardRoutes,
         name: 'CardsWithdraw',
 

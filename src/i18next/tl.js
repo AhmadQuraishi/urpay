@@ -57,6 +57,7 @@ export const tl = {
         perMonth: 'Month',
         split: 'Split',
         skip: 'Skip',
+        cashWithdrawal: 'Cash Withdrawal',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',

@@ -77,6 +77,7 @@ export const en = {
         urPayCards: 'URPay Cards',
         benefits: 'Benefits',
         confirm: 'Confirm',
+        cashWithdrawal: 'Cash Withdrawal',
         transactionRequestType: {
           PAY: "PAY WALLET",
           PAY_WALLET: "PAY WALLET",

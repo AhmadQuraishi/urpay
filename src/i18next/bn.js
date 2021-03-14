@@ -57,6 +57,7 @@ export const bn = {
         perMonth: 'মাস',
         split: 'বিভক্ত',
         skip: 'এড়িয়ে যান',
+        cashWithdrawal: 'Cash Withdrawal',
         transactionRequestType: {
             PAY: 'পে ওয়াললেট',
             PAY_WALLET: 'পে ওয়াললেট',

@@ -34,6 +34,8 @@ export type InitiateCardTopUpResType = {
     require3DSecurity: boolean,
     callBack3DSecurityURL?: string,
     status?: string,
+    amt:number,
+    currency:string
 }
 
 

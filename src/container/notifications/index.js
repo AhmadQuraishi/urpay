@@ -170,7 +170,6 @@ export const Notifications = (props: Props) => {
                                                subTitle={item.messageBody} id={item.messageId}
                                                title={item.messageHeader} sideText={item.timeFormat}/>);
     }, []);
-
     return (
         <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
             <AppHeader headerText={t('notifications.notifications')} leftIcon={{icon: 'Back', action: goBack}}/>
@@ -178,7 +177,7 @@ export const Notifications = (props: Props) => {
                 {
                     props.data === null ? <ActivityIndicator/> :
                         <>
-                            <View style={style.row}>
+                            {pageDetails.current.numberOfRecords === null? <></>:<View style={style.row}>
                                 {/*show number of notification and clear all action*/}
                                 <Text size={5} style={{color: AppStyles.base_color_3}}>
                                     {
@@ -194,7 +193,7 @@ export const Notifications = (props: Props) => {
                                         {t('notifications.clearAll')}
                                     </Text>
                                 </TouchableOpacity>
-                            </View>
+                            </View>}
                             {/*show the list*/}
                             <ListView data={data} isSectionList={true} onLoadMore={onLoadMore}
                                       renderComponent={itemRender}

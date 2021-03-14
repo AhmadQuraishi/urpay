@@ -41,6 +41,7 @@ export const PrivateRoutes = {
       UNLOCK_CARD: "unlock_card",
       LOCK_CARD_PASSCODE: "lock_card_passcode",
       CARD_DISPUTE: "card_dispute",
+      CARD_DISPUTE_LIST: "card_dispute_list",
       CARD_AUTOFUND: "card_auto_fund",
       TRANSACTIONS: "transaction_cards",
       TRANSACTION_DETAILS: "transaction_Details",

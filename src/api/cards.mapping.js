@@ -83,7 +83,7 @@ class CardsMapping {
             cardDetails: {
               responseCardIdentifier: {
                 pan: elm.CardDetails.ResponseCardIdentifier?.Pan,
-                maskedPan: elm.CardDetails.ResponseCardIdentifier?.MaskedPan.replace("_", "***"),
+                maskedPan: elm.CardDetails.ResponseCardIdentifier?.MaskedPan.replace("_", "***").substring(6),
                 vPan: elm.CardDetails.ResponseCardIdentifier?.VPan,
                 seqno: elm.CardDetails.ResponseCardIdentifier?.Seqno,
               },
@@ -183,7 +183,7 @@ class CardsMapping {
             cardDetails: {
               responseCardIdentifier: {
                 pan: x.CardDetails.ResponseCardIdentifier.Pan,
-                maskedPan: x.CardDetails.ResponseCardIdentifier.MaskedPan.replace("_", "***"),
+                maskedPan: x.CardDetails.ResponseCardIdentifier.MaskedPan.replace("_", "***").substring(6),
                 vPan: x.CardDetails.ResponseCardIdentifier.VPan,
                 seqno: x.CardDetails.ResponseCardIdentifier.Seqno,
               },
@@ -241,9 +241,11 @@ class CardsMapping {
                   currCode: details.AccountDetails.Currency.CurrCode,
                   alphaCode: details.AccountDetails.Currency.AlphaCode,
                 },
+                priority: x.LinkedAccountsList[0].Priority,
 
               },
             })),
+
             // .map((details) => (
             //   { accountDetails:details.map(elm=>(
             //       {
@@ -277,6 +279,7 @@ class CardsMapping {
             accountDetails: {
               institutionCode: x.AccountDetails.InstitutionCode,
               accountNumber: x.AccountDetails.AccountNumber,
+
               currency: {
                 currCode: x.AccountDetails.Currency.CurrCode,
                 alphaCode: x.AccountDetails.Currency.AlphaCode,
@@ -606,37 +609,37 @@ class CardsMapping {
 
   cardClaimManageReq(req: CardClaimManageReqType): any {
     return ({
-      operationMode: req.operationMode,
-      cardIdentifier: {
-        pan: req.cardIdentifier.pan,
-        Vpan: req.cardIdentifier.Vpan,
-        sequenceNumber: req.cardIdentifier.sequenceNumber,
-        expiryDate: req.cardIdentifier.expiryDate,
+      OperationMode: req.OperationMode,
+      // CardIdentifier: {
+      //   Pan: req.CardIdentifier.Pan,
+      //   Vpan: req.CardIdentifier.Vpan,
+      //   SequenceNumber: req.CardIdentifier.SequenceNumber || undefined,
+      //   ExpiryDate: req.CardIdentifier.ExpiryDate || undefined,
+      // },
+      AccountIdentifier: {
+        //AccountNumber: req.AccountIdentifier.AccountNumber || undefined,
+        InstitutionCode: req.AccountIdentifier.InstitutionCode || undefined,
+        // Currency: {
+        //   CurrCode: req.AccountIdentifier.Currency.CurrCode || undefined,
+        //   AlphaCode: req.AccountIdentifier.Currency.AlphaCode || undefined,
+        // },
+        // UniqueId: req.AccountIdentifier.UniqueId || undefined,
       },
-      accountIdentifier: {
-        accountNumber: req.accountIdentifier.accountNumber,
-        institutionCode: req.accountIdentifier.institutionCode,
-        currency: {
-          currCode: req.accountIdentifier.currency.currCode,
-          alphaCode: req.accountIdentifier.currency.alphaCode,
-        },
-        uniqueId: req.accountIdentifier.uniqueId,
-      },
-      TlogId: req.TlogId,
-      claimId: req.claimId,
-      newClaimStatus: req.newClaimStatus,
-      claimAmount: {
-        amount: req.claimAmount.amount,
-        currency: {
-          currCode: req.claimAmount.currency.currCode,
-          alphaCode: req.claimAmount.currency.alphaCode,
-        },
-      },
-      claimReason: req.claimReason,
-      userMemo: {
-        userName: req.userMemo.userName,
-        memo: req.userMemo.memo,
-        externalReference: req.userMemo.externalReference,
+      TlogId: req.TlogId || undefined,
+      // ClaimId: req.ClaimId || undefined,
+      // NewClaimStatus: req.NewClaimStatus || undefined,
+      // ClaimAmount: {
+      //   Amount: req.ClaimAmount.Amount || undefined,
+      //   Currency: {
+      //     currCode: req.ClaimAmount.Currency.CurrCode || undefined,
+      //     alphaCode: req.ClaimAmount.Currency.AlphaCode || undefined,
+      //   },
+      // },
+      ClaimReason: req.ClaimReason || undefined,
+      UserMemo: {
+        //UserName: req.UserMemo.UserName || undefined,
+        Memo: req.UserMemo.Memo || undefined,
+        //ExternalReference: req.UserMemo.ExternalReference || undefined,
       },
     });
 
@@ -661,7 +664,7 @@ class CardsMapping {
       {
         withError: false,
         body: {
-          claimId: body.claimId,
+          ClaimId: body.ClaimId,
         },
       }
     );

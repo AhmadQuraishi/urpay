@@ -21,7 +21,9 @@ import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 type Props = {
     vPan: string,
     cardDetails: {},
-    top: string
+    top: string,
+    priority: string,
+    setPriority: ()=>void
 };
 
 export const Cards_Details = (props: Props) => {
@@ -94,13 +96,18 @@ export const Cards_Details = (props: Props) => {
         });
     };
     const autoFund = () => {
-        // dispatch(SetComingSoon(true));
-        // return;
-        // console.log(props.cardDetails);
-        //
+        let priorityVal;
+        console.log("props.priority");
+        console.log(props.priority);
+
+        priorityVal = props.priority > 0;
+
+
         props.navigation.push(PrivateRoutes.CARDS.CARD_AUTOFUND, {
             vPan: props.vPan,
             cardDetails: props.cardDetails,
+            priority: priorityVal,
+            setPriority: props.setPriority,
         });
     };
     const replacementRequest = () => {
@@ -117,7 +124,7 @@ export const Cards_Details = (props: Props) => {
         return;
         // console.log(props.cardDetails);
         //
-        // props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE, {
+        // props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE_LIST, {
         //     vPan: props.vPan,
         //     cardDetails: props.cardDetails,
         // });
@@ -187,6 +194,8 @@ export const Cards_Details = (props: Props) => {
           <View style={style.appleButton}>
               <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
           </View>
+          {/*{console.log("props.cardsList______________")}*/}
+          {/*{console.log(props.cardDetails.accountDetailsList[0])}*/}
           <View style={style.actionsContainer}>
               {
                   actions.map((action, index) => (

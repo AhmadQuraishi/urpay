@@ -55,6 +55,7 @@ export const Cards = (props: Props) => {
     const [topCards, setTopCards] = React.useState(0);
     const [topDetails, setTopDetails] = React.useState(-40);
     const [length, setLength] = React.useState(0);
+    const [priority, setPriority] = React.useState();
 
 
     React.useEffect(() => {
@@ -70,6 +71,7 @@ export const Cards = (props: Props) => {
             setAnimationListOpacity([]);
             setCardDetailsProp(null);
             setLeft(null);
+            setPriority(null);
             dispatch(SetIsTabsShowing(true));
         });
 
@@ -89,6 +91,9 @@ export const Cards = (props: Props) => {
                 API.setHeaderData({ cardsToken: response.body.cardsListToken });
                 const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
                 setData(newData);
+                console.log("response.body.cardDetailsList[0]_______________________");
+                console.log(response.body.cardDetailsList[0]);
+                console.log("response.body.cardDetailsList[0]_______________________");
                 startAnimation(newData.length);
             }
             if (response.body.cardDetailsList.length === 1) {
@@ -108,6 +113,7 @@ export const Cards = (props: Props) => {
 
     const getCardDetails = async (cardVpan) => {
         setvPan(cardVpan);
+
         try {
             const response = await API.API_Calls.Cards.getCardsDetails({
                 cardId: cardVpan,
@@ -117,7 +123,7 @@ export const Cards = (props: Props) => {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
                 setCardDetails(response.body);
-                console.log(response.body);
+                console.log("JSON: ", JSON.stringify(response.body));
                 console.log(response.body.accountDetailsList[0].accountDetails);
                 setCardDetailsProp({
                     earned: response.body.accountDetailsList[0].accountDetails.availableBalance,
@@ -185,7 +191,7 @@ export const Cards = (props: Props) => {
         }
     };
 
-    const moveCard = async (index, vPanCard) => {
+    const moveCard = async (index, vPanCard, priority) => {
 
         // bindActionCreators({ SetIsTabsShowing}, dispatch);
         //dispatch(SetIsTabsShowing(false))
@@ -193,9 +199,13 @@ export const Cards = (props: Props) => {
         setHeightHead(200);
         setTopCards(-60);
         setTop(50);
+        console.log("__________________PRIORITY PLEASE WORK__________________");
+        console.log(priority);
+        setPriority(priority);
 
         if (length === 1) {
             setTop(120);
+
         }
         setLeft({ icon: "Back", action: navigateToList, label: t("general.urPayCards") });
         //setShowDetails(true);
@@ -278,20 +288,28 @@ export const Cards = (props: Props) => {
                                 {/*<View style={style.cardContainer}>*/}
                                 {
                                     animationListTransform.map((card, index) => {
-                                            const cardInfo = data[index];
-                                            const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
-                                            return (
-                                              <>
-                                                  {/*<TouchableOpacity onPress={() => moveCard(index, vPanCard)}*/}
-                                                  {/*                  disabled={disabled}>*/}
-                                                  <Animated.View style={{
-                                                      opacity: animationListOpacity[index],
-                                                      transform: card.getTranslateTransform(),
-                                                      top: topCards,
-                                                      zIndex: 1,
-                                                  }} key={index}>
+                                        const cardInfo = data[index];
+                                        const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
+                                        const priority = cardInfo.accountDetailsList[0].accountDetails.priority;
+
+                                        {
+                                            console.log(cardInfo.accountDetailsList[0]);
+                                        }
+                                        {
+                                            console.log("_____________________________________");
+                                        }
+                                        return (
+                                          <>
+                                              {/*<TouchableOpacity onPress={() => moveCard(index, vPanCard)}*/}
+                                              {/*                  disabled={disabled}>*/}
+                                              <Animated.View style={{
+                                                  opacity: animationListOpacity[index],
+                                                  transform: card.getTranslateTransform(),
+                                                  top: topCards,
+                                                  zIndex: 1,
+                                              }} key={index}>
                                                       <TouchableOpacity
-                                                        onPress={() => moveCard(index, vPanCard)}
+                                                        onPress={() => moveCard(index, vPanCard, priority)}
                                                         disabled={disabled}>
 
 
@@ -301,7 +319,7 @@ export const Cards = (props: Props) => {
                                                                              maskPan={cardInfo.cardDetails.responseCardIdentifier.maskedPan}
                                                                              style={style.cards} key={index}
                                                                              cardDetails={cardDetailsProp}
-                                                                         onDetailsPress={navigateToDetails}
+                                                                             onDetailsPress={() => navigateToDetails()}
                                                       />
 
                                                       {cardDetails ? null :
@@ -333,7 +351,7 @@ export const Cards = (props: Props) => {
                     {
                         cardDetails ?
                           <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails}
-                                         top={topDetails} /> : null
+                                         top={topDetails} priority={priority} setPriority={setPriority} /> : null
                     }
                 </CardDetailsContext.Provider>
               {/*{cardDetails ? <Index modalRef={modalRef2}*/}

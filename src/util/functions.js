@@ -1566,13 +1566,69 @@ class Functions {
         }
     }
 
-    LayoutAnimation(animationType: 'easeInEaseOut' | 'spring') {
+    LayoutAnimation(animationType: "easeInEaseOut" | "spring") {
         switch (animationType) {
-            case 'easeInEaseOut':
+            case "easeInEaseOut":
                 LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
                 break;
-            case 'spring':
+            case "spring":
                 LayoutAnimation.configureNext(LayoutAnimation.Presets.spring);
+                break;
+        }
+    }
+
+    CreditCardTransactionType(type) {
+        switch (type) {
+            case 1:
+                return "Transaction";
+                break;
+            case 2:
+                return "Card-related fee ";
+                break;
+            case 3:
+                return "Card-related fee ";
+                break;
+            case 4:
+                return "Interest";
+                break;
+            case 5:
+                return "Payment";
+                break;
+            case 6:
+                return "Late payment penalty";
+                break;
+            case 7:
+                return "Over limit penalty";
+                break;
+            case 8:
+                return "Credit adjustment";
+                break;
+            case 9:
+                return "Debit adjustment";
+                break;
+            case 10:
+                return "Account-related fee";
+                break;
+            case 11:
+                return "Payment plan credit adjustment";
+                break;
+            case 12:
+                return "Payment plan debit adjustment";
+                break;
+            case 13:
+                return "Due installment (Interest)";
+                break;
+            case 14:
+                return "Due installment (principle)";
+                break;
+            case 15:
+                return "Due installment credit adjustment";
+                break;
+            case 16:
+                return "Transaction";
+                break;
+            case 17:
+                return "Debit for a cancelled payment plan";
                 break;
         }
     }

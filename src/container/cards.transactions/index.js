@@ -26,29 +26,29 @@ export const Cards_Transactions = (props: Props) => {
 
   // const reduxState: ReducerTypes = useSelector(state => state);
   // const {t, i18n} = useTranslation();
-  // const [data, setData] = React.useState(null);
+  const [data, setData] = React.useState(null);
   // const [selectedTabIndex, setSelectedTabIndex] = React.useState(0);
-     const [showFilter, setShowFilter] = React.useState(false);
+  const [showFilter, setShowFilter] = React.useState(false);
   // const dispatch = useDispatch();
   // //used to show the loader over the page(on clear all for example)
   // const [isLoaderShowing, setIsLoaderShowing] = React.useState(false);
   // const searchValues = React.useRef<SearchValuesType>({});
-  // const pageDetails = React.useRef<{ pageNumber: number, recordPerPage: number, numberOfRecords: null | number }>({
-  //   pageNumber: 0,
-  //   recordPerPage: 20,
-  //   numberOfRecords: null,
-  // });
+  const pageDetails = React.useRef<{ pageNumber: number, recordPerPage: number, numberOfRecords: null | number }>({
+    pageNumber: 1,
+    recordPerPage: 20,
+    numberOfRecords: null,
+  });
   //
-  // React.useEffect(() => {
-  //   const {pageNumber} = pageDetails.current;
-  //   callAPI(pageNumber);
-  // }, []);
+  React.useEffect(() => {
+    const { pageNumber } = pageDetails.current;
+    callAPI(pageNumber);
+  }, []);
   //
   const goBack = React.useCallback(() => {
     props.navigation.reset({ index: 0, routes: [{ name: "Cards" }] });
   }, []);
   //
-  const callAPI = async (pageNumber = 0, pageSize = 0) => {
+  const callAPI = async (pageNumber = 0, pageSize = 1) => {
     try {
       if (pageNumber === 0) {
         setData(null);
@@ -56,7 +56,7 @@ export const Cards_Transactions = (props: Props) => {
 
 
       const response = await API.API_Calls.Cards.creditCardTransactionsInquiry({
-        cardId: props.cardId,
+        cardId: props.route.params.cardId,
         pageSize: pageSize,
         pageNumber: pageNumber,
       });
@@ -67,11 +67,10 @@ export const Cards_Transactions = (props: Props) => {
         pageDetails.current = {
           ...pageDetails.current,
           pageNumber: pageDetails.current.pageNumber + 1,
-          numberOfRecords: response.body.transactionsCount,
+          numberOfRecords: response.body.PageDetails.TotalNumberOfResults,
         };
-
-        const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.transactions);
-        setData(newData);
+        // const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.CreditCardTransactionList);
+        setData(response.body.CreditCardTransactionList);
       }
     } catch (e) {
       if (e?.errorCode === "E430063") {
@@ -85,29 +84,29 @@ export const Cards_Transactions = (props: Props) => {
   };
   //
   //
-  // const onLoadMore = async () => {
-  //   return new Promise(async (resolve) => {
-  //     const {numberOfRecords, pageNumber, recordPerPage} = pageDetails.current;
-  //     if ((pageNumber * recordPerPage) >= numberOfRecords) {
-  //       resolve();
-  //     } else {
-  //       const newPageNumber = pageNumber + 1;
-  //       await callAPI(newPageNumber);
-  //       pageDetails.current = {...pageDetails.current, pageNumber: newPageNumber};
-  //       resolve();
-  //     }
-  //   });
+  const onLoadMore = async () => {
+    return new Promise(async (resolve) => {
+      const { numberOfRecords, pageNumber, recordPerPage } = pageDetails.current;
+      if ((pageNumber * recordPerPage) >= numberOfRecords) {
+        resolve();
+      } else {
+        const newPageNumber = pageNumber + 1;
+        await callAPI(newPageNumber);
+        pageDetails.current = { ...pageDetails.current, pageNumber: newPageNumber };
+        resolve();
+      }
+    });
+
+  };
   //
-  // };
-  //
-  // const onRefresh = async () => {
-  //   return new Promise(async (resolve) => {
-  //     //get list and start from page 0
-  //     await callAPI(0);
-  //     pageDetails.current = {...pageDetails.current, pageNumber: 0};
-  //     resolve();
-  //   });
-  // };
+  const onRefresh = async () => {
+    return new Promise(async (resolve) => {
+      //get list and start from page 0
+      await callAPI(0);
+      pageDetails.current = { ...pageDetails.current, pageNumber: 0 };
+      resolve();
+    });
+  };
   //
   //
   // /**
@@ -175,8 +174,7 @@ export const Cards_Transactions = (props: Props) => {
   //
   const itemRender = React.useCallback(({ x }) => {
     //const showData = Util.Functions.GetTransactionListData(item);
-    const title = i18n.language === "en" ? x.CreditTransactionDetails.CardAcceptorName : x.CreditTransactionDetails.CardAcceptorName;
-
+    // const title = i18n.language === "en" ? x.CreditTransactionDetails.CardAcceptorName : x.CreditTransactionDetails.CardAcceptorName;
     const showData = {
       ItemId: x.CreditTransactionDetails.ItemId,
       logoType: "text",
@@ -218,7 +216,6 @@ export const Cards_Transactions = (props: Props) => {
                                             rightValue: showData.dateTime,
                                           }}
                                           transactionType={showData.type}
-
       />
     );
   }, []);
@@ -243,10 +240,10 @@ export const Cards_Transactions = (props: Props) => {
       {/*<View style={{padding: AppStyles.page_padding}}>*/}
       {/*  {*/}
       {/*    /*show the list*/}
-      {/*    props.data === null ? <ActivityIndicator/> :*/}
-      <ListView data={data} isSectionList={true} onLoadMore={onLoadMore}
-                renderComponent={itemRender}
-                onRefresh={onRefresh} />
+      {props.data === null ? <ActivityIndicator /> :
+        <ListView data={data} isSectionList={false} onLoadMore={onLoadMore}
+                  renderComponent={itemRender}
+                  onRefresh={onRefresh} />}
       {/*  }*/}
       {/*</View>*/}
       {/*{*/}

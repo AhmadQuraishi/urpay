@@ -304,7 +304,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
             return (
                 <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
                     <SendMoney_Item id={item.id} name={item.fullName} countryCode={item.countryCode}
-                                    secondRow={item.bankName} type={'internationalBenef'}
+                                    secondRow={item.iban} type={'internationalBenef'}
                                     isUrPay={false} refreshBeneficiaries={this.getBeneficiariesList}/>
                 </TouchableOpacity>
             );

@@ -117,7 +117,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                         <View style={[style.row, {marginBottom: 30}]}>
                             <View>
                                 <Text size={2} weight={'light'}
-                                      style={[style.rowSubHeaderColor, {marginBottom: 10}]}>
+                                      style={[style.rowSubHeaderColor]}>
                                     {firstPart()}
                                 </Text>
                                 {
@@ -131,7 +131,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                 }
                                 {
                                     transferProcessContext.sendToDetails?.value2 !== undefined &&
-                                    <Text size={2} weight={'regular'} style={[style.rowSubHeaderColor]}>
+                                    <Text size={2} weight={'regular'} style={[style.rowSubHeaderColor,]}>
                                         {transferProcessContext.sendToDetails?.value2}
                                     </Text>
                                 }

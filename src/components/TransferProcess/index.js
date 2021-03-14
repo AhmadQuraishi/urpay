@@ -170,8 +170,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     //delivery method.
                     //to be shown
                     setSendToDetails({
-                        value1: props.sendTo.accountHolderName,
-                        value2: 'DELIVERY OPTION',
+                        value1: `${props.sendTo.firstName} ${props.sendTo.lastName}`,
+                        value2: props.sendTo.deliveryOption,
+                        value3: 'Account Number',
+                        value4: props.sendTo.iban,
                     });
                 }
             } else {
@@ -470,6 +472,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 receiverLastName: props.sendTo.lastName,
                 receiverPhoneCountryCode: '966',
                 purposeOfTransaction: props.sendTo.purposeOfTransaction,
+                accountNumber: props.sendTo.iban,
                 receiveAgentID: props.sendTo.agentId,
                 receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
             });
@@ -714,7 +717,11 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     return;
                 } else {
                     //store transaction id before set success to true
-                    resultTxnId.current = response.body.transactionId;
+                    if (props.transferType === 'internationalBenef') {
+                        resultTxnId.current = response.body.referenceNumber;
+                    } else {
+                        resultTxnId.current = response.body.transactionId;
+                    }
                     setSubmitting(false);
                     setShowSuccess(true);
                 }

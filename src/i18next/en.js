@@ -282,6 +282,7 @@ export const en = {
             3: `The number entered doesn't belong to URPay customer. Would you like to proceed by sending a request`,
             4: 'Your money request in the amount',
             5: 'Your card request has been submitted successfully. You are on your way to richer banking experience.',
+            6: 'Your transfer with ID',
         },
     },
     successPage: {

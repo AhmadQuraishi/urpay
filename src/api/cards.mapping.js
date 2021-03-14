@@ -1214,32 +1214,32 @@ class CardsMapping {
                           AuthorizationAccountNumber: element.CreditTransactionDetails.AuthorizationAccountNumber,
                           Description2: element.CreditTransactionDetails.Description2,
                           Description3: element.CreditTransactionDetails.Description3,
-                          // ItemCategory: {
-                          //     CategoryCode: element.CreditTransactionDetails.ItemCategory.CategoryCode,
-                          //     LocaleDescriptionsList: element.CreditTransactionDetails.ItemCategory.LocaleDescriptionsList.map(innerElement => (
-                          //         {
-                          //             Locale: innerElement.Locale,
-                          //             ShortDescription: innerElement.ShortDescription,
-                          //             Description: innerElement.Description,
-                          //         }
-                          //     )),
-                          // },
+                          ItemCategory: {
+                            CategoryCode: element.CreditTransactionDetails.ItemCategory ? (element.CreditTransactionDetails.ItemCategory.CategoryCode ? element.CreditTransactionDetails.ItemCategory.CategoryCode : null) : null,
+                            LocaleDescriptionsList: element.CreditTransactionDetails.ItemCategory ? (element.CreditTransactionDetails.ItemCategory.LocaleDescriptionsList ? element.CreditTransactionDetails.ItemCategory.LocaleDescriptionsList.map(innerElement => (
+                              {
+                                Locale: innerElement.Locale,
+                                ShortDescription: innerElement.ShortDescription,
+                                Description: innerElement.Description,
+                              }
+                            )) : null) : null,
+                          },
                           ItemSrouce: element.CreditTransactionDetails.ItemSrouce,
                           ReferenceCode: element.CreditTransactionDetails.ReferenceCode,
                           ReferenceType: element.CreditTransactionDetails.ReferenceType,
                           CreditDebit: element.CreditTransactionDetails.CreditDebit,
-                          // CreditTransactionMarkup: {
-                          //     MinimumMarkupAmount: {
-                          //         Amount: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Amount,
-                          //         Currency: {
-                          //             CurrCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.CurrCode,
-                          //             AlphaCode: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.AlphaCode,
-                          //         },
-                          //     },
-                          //     MarkupPercentage: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupPercentage,
-                          //     MarkupAmount: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupAmount,
-                          //     ConversionRate: element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.ConversionRate,
-                          // },
+                          CreditTransactionMarkup: {
+                            MinimumMarkupAmount: {
+                              Amount: element.CreditTransactionDetails.CreditTransactionMarkup ? element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Amount : null,
+                              Currency: {
+                                CurrCode: element.CreditTransactionDetails.CreditTransactionMarkup ? element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.CurrCode : null,
+                                AlphaCode: element.CreditTransactionDetails.CreditTransactionMarkup ? element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.Currency.AlphaCode : null,
+                              },
+                            },
+                            MarkupPercentage: element.CreditTransactionDetails.CreditTransactionMarkup ? element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupPercentage : null,
+                            MarkupAmount: element.CreditTransactionDetails.CreditTransactionMarkup ? element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.MarkupAmount : null,
+                            ConversionRate: element.CreditTransactionDetails.CreditTransactionMarkup ? element.CreditTransactionDetails.CreditTransactionMarkup.MinimumMarkupAmount.ConversionRate : null,
+                          },
                         },
                       AdditionalTransactionDetails: {
                         ApprovalCode: element.AdditionalTransactionDetails ? element.AdditionalTransactionDetails.ApprovalCode : null,

@@ -48,7 +48,9 @@ export const LastTransactionList = (props) => {
           pageNumber: pageNumber,
         },
       );
-      console.log(response.body.CreditCardTransactionList);
+      console.log("_______________nse");
+      console.log(response);
+      console.log("_______________nse");
       // if (response.withError !== true) {
       //   setData(response)
       // for (let x = 0; x < response.body.CreditCardTransactionList.length; x++) {
@@ -93,8 +95,12 @@ export const LastTransactionList = (props) => {
     dispatch(SetComingSoon(true));
     return;
     // props.modalRef.current.returnToInitial();
-    // console.log(data);
-    // navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS, { txnId: id, txnData: data });
+    // // console.log(data);
+    //
+    // console.log("________________________________________");
+    // console.log(props.cardDetails);
+    // console.log("_______________________________________");
+    // navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS,{ txnId: id, txnData:data,cardDetails:props.cardDetails });
   }, []);
   return (
     <SliderModal_Expandable ref={props.modalRef} showingHeight={160} totalHeight={400} blurBG={10} bgColor={"#fff"}
@@ -119,20 +125,27 @@ export const LastTransactionList = (props) => {
                   {
 
                     txnList.CreditCardTransactionList.map((x, index) => {
-                      {
-                        console.log(x.CreditTransactionDetails.Description);
-                      }
+                      // {
+                      //   console.log(x.CreditTransactionDetails.Description);
+                      // }
                       const title = i18n.language === "en" ? x.CreditTransactionDetails.CardAcceptorName : x.CreditTransactionDetails.CardAcceptorName;
                       const data = {
                         ItemId: x.CreditTransactionDetails.ItemId,
                         logoType: "text",
-                        icon: "",
+                        icon: {
+                          icon: "null",
+                          bg: x.CreditTransactionDetails.CardAcceptorName ? Util.Functions.GetNameBgColor(title) : "-",
+                          color: AppStyles.base_color_10,
+                        },
                         type: x.CreditTransactionDetails.ItemType,
                         subTitle: x.CreditTransactionDetails.Description,
                         dateTime: Util.Functions.FormatDateRelativeToToday(x.CreditTransactionDetails.TransactionDate),
                         title: x.AdditionalTransactionDetails.CardAcceptorName,
                         amount: Util.Functions.MoneyFormat(x.CreditTransactionDetails.TransactionAmount.Amount),
                         currency: x.CreditTransactionDetails.TransactionAmount.Currency.AlphaCode,
+                        refCode: x.CreditTransactionDetails.ReferenceCode,
+                        cardNum: x.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
+                        cardDetails: props.cardDetails,
 
                       };
                       return (

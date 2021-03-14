@@ -26,7 +26,7 @@ MIGeMA0GCSqGSIb3DQEBAQUAA4GMADCBiAKBgG7cnPB7V2vykv09azXKR9G+rjFT
 svKC1pLAYna4diKM9VB4mga2TLY3bBmvBMqcSOkeG1G8OAWe0tHkhsZtISSmJSg1
 B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
 9/5KVnH4YBPs7xTNAgMBAAE=
------END PUBLIC KEY-----`
+-----END PUBLIC KEY-----`;
 
     PAYMENT_GW_PASS = 'I1cA#N89Y!cc#8q';
     PAYMENT_GW_KEY = '02736708588002736708588002736708';
@@ -77,7 +77,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         PARTNER: 'PARTNER',
         BULK_TRANSFER: 'BULK_TRANSFER',
         PAY_MERCHANT_QR: 'PAY_MERCHANT_QR',
-        CIN_SARIE: "CIN_SARIE",
+        CIN_SARIE: 'CIN_SARIE',
     };
 
     TRANSACTION_TYPES = {
@@ -205,23 +205,23 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     };
 
     LANGUAGES = {
-        EN: "en",
-        AR: "ar",
-        UR: "ur",
-        HI: "hi",
-        BN: "bn",
-        TL: "tl",
+        EN: 'en',
+        AR: 'ar',
+        UR: 'ur',
+        HI: 'hi',
+        BN: 'bn',
+        TL: 'tl',
     };
 
 
     OTP_GENERATION_PURPOSE = {
-        CONSUMER_REGISTRATION: "001",
-        CONSUMER_LOGIN: "002",
-        CONSUMER_LOGIN_NEW_MOBILE: "003",
-        CONSUMER_RESET_PASSWORD: "005",
-        MERCHANT_ADMIN_LOGIN: "004",
-        CREATE_BENEFICIARY: "006",
-        CARD_CHANGE_PIN: "008",
+        CONSUMER_REGISTRATION: '001',
+        CONSUMER_LOGIN: '002',
+        CONSUMER_LOGIN_NEW_MOBILE: '003',
+        CONSUMER_RESET_PASSWORD: '005',
+        MERCHANT_ADMIN_LOGIN: '004',
+        CREATE_BENEFICIARY: '006',
+        CARD_CHANGE_PIN: '008',
 
     };
 
@@ -248,6 +248,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     ACTIONS_LIST = {
         SHARE: 'SHARE',
         SPLIT: 'SPLIT',
+        DISPUTE: 'DISPUTE',
     };
     FORGET_PASSWORD_FIELDS = {
         ID_FIELDS: ['ID_EXPIRY_DATE', 'ID_EXPIRY_DATE_HIJRI'],
@@ -262,74 +263,80 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     ];
 
     RELATION_SHIP_LIST = [
-        { label: "My Own", value: "001" },
-        { label: "My family", value: "002" },
-        { label: "My friend", value: "003" },
-        { label: "Service provider", value: "004" },
-        { label: "Other", value: "005" },
+        {label: 'My Own', value: '001'},
+        {label: 'My family', value: '002'},
+        {label: 'My friend', value: '003'},
+        {label: 'Service provider', value: '004'},
+        {label: 'Other', value: '005'},
     ];
 
     PRODUCTS = {
-        "0001": "Platinum",
-        "0002": "Classic",
+        '0001': 'Platinum',
+        '0002': 'Classic',
     };
 
     CARD_TYPES = {
-        "4": "Digital",
-        "1": "Physical",
-        "2": "Physical",
+        '4': 'Digital',
+        '1': 'Physical',
+        '2': 'Physical',
         // PHYSICAL_CARD: { label: "Physical Card", value: "1" | "2" },
         // DIGITAL_CARD: { label: "Digital Card", value: "4" },
     };
 
     //________________________________________ Cards ______________________________
     CARDS_STATUS =
-      [
-          { value: "00", label: "NORMAL" },
-          { value: "01", label: "PIN TRIES EXCEEDED" },
-          { value: "02", label: "NOT YET ISSUED" },
-          { value: "03", label: "CARD EXPIRED" },
-          { value: "04", label: "LOST" },
-          { value: "05", label: "STOLEN" },
-          { value: "06", label: "CUSTOMER CLOSE" },
-          { value: "07", label: "BANK CANCELLED" },
-          { value: "08", label: "FRAUD" },
-          { value: "09", label: "DAMAGED" },
-          { value: "20", label: "PENDING_ISSUANCE" },
-          { value: "21", label: "CARD_EXTRACTED" },
-          { value: "22", label: "EXTRACTION_FAILED" },
-          { value: "23", label: "FAILED PRINTING BULK" },
-          { value: "24", label: "FAILED PRINTING INST" },
-          { value: "30", label: "PENDING_ACTIVATION" },
-          { value: "50", label: "Safe Block" },
-          { value: "51", label: "Temporary Block" },
-      ];
+        [
+            {value: '00', label: 'NORMAL'},
+            {value: '01', label: 'PIN TRIES EXCEEDED'},
+            {value: '02', label: 'NOT YET ISSUED'},
+            {value: '03', label: 'CARD EXPIRED'},
+            {value: '04', label: 'LOST'},
+            {value: '05', label: 'STOLEN'},
+            {value: '06', label: 'CUSTOMER CLOSE'},
+            {value: '07', label: 'BANK CANCELLED'},
+            {value: '08', label: 'FRAUD'},
+            {value: '09', label: 'DAMAGED'},
+            {value: '20', label: 'PENDING_ISSUANCE'},
+            {value: '21', label: 'CARD_EXTRACTED'},
+            {value: '22', label: 'EXTRACTION_FAILED'},
+            {value: '23', label: 'FAILED PRINTING BULK'},
+            {value: '24', label: 'FAILED PRINTING INST'},
+            {value: '30', label: 'PENDING_ACTIVATION'},
+            {value: '50', label: 'Safe Block'},
+            {value: '51', label: 'Temporary Block'},
+        ];
 
     CARDS_PRODUCTS_LIST = [
         {
             id: API.CONSTANTS.CARDS_PRODUCTS.VISA_PLATINUM_MULTI_CURRENCY,
-            title: "Platinum",
-            subTitle: "Multi Currency Card",
+            title: 'Platinum',
+            subTitle: 'Multi Currency Card',
             type: this.CREDIT_CARD_TYPES.VISA,
             features: [
                 {
-                    title: "Yearly Subscription",
-                    subTitle: 'First card annual membership fee - digital Card',
+                    title: 'Cashback',
+                    subTitle: 'Earn 0.2% cash back for card purchases',
                     valueType: 'currency',
-                    value: '200',
-                    currency: 'SAR',
+                    value: null,
+                    currency: '',
                 },
                 {
-                    title: 'Yearly Subscription',
-                    subTitle: 'First card annual membership fee - digital Card',
-                    valueType: 'percentage',
-                    value: '0.5',
+                    title: 'Payment Control & Spending limits',
+                    subTitle: 'Manage and Control your expenses easily',
+                    valueType: null,
+                    value: '',
                 },
                 {
-                    title: 'Yearly Subscription',
-                    subTitle: 'First card annual membership fee - digital Card',
-                    valueType: 'percentage',
-                    value: '0.2',
+                    title: 'Apple Payments',
+                    subTitle: 'Enjoy using your card with Apple Pay on your iPhone, Apple Watch, iPad',
+                    valueType: null,
+                    value: '',
+                },
+                {
+                    title: 'Tap to Pay',
+                    subTitle: 'One-step easy and simple way to pay',
+                    valueType: null,
+                    value: '',
                 },
             ],
             themes: [
@@ -351,28 +358,34 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         },
         {
             id: API.CONSTANTS.CARDS_PRODUCTS.VISA_PREPAID_STANDARD,
-            title: 'Royal',
-            subTitle: 'Multi Currency Card',
-            type: this.CREDIT_CARD_TYPES.MASTER,
+            title: 'Classic',
+            subTitle: 'SAR currency card',
+            type: this.CREDIT_CARD_TYPES.VISA,
             features: [
                 {
-                    title: 'Yearly Subscription',
-                    subTitle: 'First card annual membership fee - digital Card',
+                    title: 'Cashback',
+                    subTitle: 'Earn 0.2% cash back for card purchases',
                     valueType: 'currency',
-                    value: '200',
-                    currency: 'SAR',
+                    value: null,
+                    currency: '',
                 },
                 {
-                    title: 'Yearly Subscription',
-                    subTitle: 'First card annual membership fee - digital Card',
-                    valueType: 'percentage',
-                    value: '10',
+                    title: 'Payment Control & Spending limits',
+                    subTitle: 'Manage and Control your expenses easily',
+                    valueType: null,
+                    value: '',
                 },
                 {
-                    title: 'Yearly Subscription',
-                    subTitle: 'First card annual membership fee - digital Card',
-                    valueType: 'percentage',
-                    value: '15.2',
+                    title: 'Apple Payments',
+                    subTitle: 'Enjoy using your card with Apple Pay on your iPhone, Apple Watch, iPad',
+                    valueType: null,
+                    value: '',
+                },
+                {
+                    title: 'Tap to Pay',
+                    subTitle: 'One-step easy and simple way to pay',
+                    valueType: null,
+                    value: '',
                 },
             ],
             themes: [

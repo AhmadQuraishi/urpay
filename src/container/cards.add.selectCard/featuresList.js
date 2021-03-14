@@ -20,10 +20,12 @@ export const Cards_SelectCard_Features = (props: Props) => {
                     <Text size={3} weight={'regular'} style={{color: AppStyles.base_color_4}}>{title}</Text>
                 </View>
                 {
-                    sideValue.type === 'currency' ?
-                        <Amount amountSize={5} currencySize={2} amount={sideValue.value} currency={sideValue.currency}/>
-                        :
-                        <Text size={5} weight={'regular'}>{sideValue.value}%</Text>
+                    sideValue.type === null ? null :
+                        sideValue.type === 'currency' ?
+                            <Amount amountSize={5} currencySize={2} amount={sideValue.value}
+                                    currency={sideValue.currency}/>
+                            :
+                            <Text size={5} weight={'regular'}>{sideValue.value}%</Text>
                 }
             </View>
         );
@@ -34,8 +36,10 @@ export const Cards_SelectCard_Features = (props: Props) => {
                 Util.Constants.CARDS_PRODUCTS_LIST[props.selectedCardIndex].features.map((feature, index) => {
 
                         return (
-                            renderFeature(feature.title, feature.subTitle, {value: feature.value, currency: feature.currency,
-                                type: feature.valueType})
+                            renderFeature(feature.title, feature.subTitle, {
+                                value: feature.value, currency: feature.currency,
+                                type: feature.valueType,
+                            })
                         );
                     },
                 )

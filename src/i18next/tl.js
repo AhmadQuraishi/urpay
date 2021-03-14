@@ -306,7 +306,7 @@ export const tl = {
         resend: 'Resend',
         enableBio: 'Enable Biometric', lightBenefit:"Light Benefit",
         fullBenefit: "Full Benefit",
-
+        forgotPassword:'Did you forget your password?',
         messages: {
             1: 'You don\'t have an account?',
             2: 'User is not registered',

@@ -49,10 +49,6 @@ import { Lock_Card } from "../container/cards.lockCard";
 import { Requests_BulkRequest } from "../container/requests.bulkRequest";
 import { Change_PinCode_Passcode_Success } from "../container/cards.changePin.success";
 import { Lock_Card_Passcode } from "../container/cards.lockCard.passCode";
-import {Card_PaymentControl} from '../container/cards.paymentControl';
-import {Card_SpendingLimitForm} from '../container/cards.paymentControl/spendingLimit';
-import {Card_WalletToWallet} from '../container/cards.walletToWallet';
-import {Card_RestrictionPeriod} from '../container/cards.paymentControl/restrictionPeriod';
 import { Unlock_Card } from "../container/cards.unlockCard";
 import { Card_AutoFund } from "../container/cards.autoFund";
 import { Card_Dispute_List } from "../container/cards.disputeList";
@@ -150,10 +146,6 @@ const CardsListRoutes = () => {
           <StackNavigation.Screen name={PRV_Routes.CARDS.CARD_DISPUTE} component={Card_Dispute_List} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.UNLOCK_CARD} component={Unlock_Card} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD} component={Lock_Card} />
-        <StackNavigation.Screen name={PRV_Routes.CARDS.PAYMENT_CONTROL} component={Card_PaymentControl} />
-            <StackNavigation.Screen name={PRV_Routes.CARDS.RESTRICTION_PERIOD} component={Card_RestrictionPeriod} />
-            <StackNavigation.Screen name={PRV_Routes.CARDS.SPENDING_LIMIT_FORM} component={Card_SpendingLimitForm} />
-            <StackNavigation.Screen name={PRV_Routes.CARDS.WALLET_TO_WALLET_TRANFER} component={Card_WalletToWallet} />
         </StackNavigation.Navigator>
     );
 };

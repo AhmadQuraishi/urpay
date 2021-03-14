@@ -306,6 +306,7 @@ export const ur = {
         enableBio: 'Enable Biometric',
         lightBenefit:"Light Benefit",
         fullBenefit: "Full Benefit",
+        forgotPassword:'Did you forget your password?',
         messages: {
             1: 'آپ کا اکاؤنٹ نہیں ہے؟',
             2: 'صارف رجسٹرڈ نہیں ہے',

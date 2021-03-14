@@ -314,6 +314,7 @@ export const ar = {
         enableBio: 'Enable Biometric',
         lightBenefit:"Light Benefit",
         fullBenefit: "Full Benefit",
+        forgotPassword:'هل نسيت كلمة المرور؟',
         messages: {
             1: 'ليس لديك حساب ؟',
             2: 'المستخدم غير مسجل',

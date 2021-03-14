@@ -14,6 +14,7 @@ import {GradientContainer} from '../GradientContainer';
 export type Props = {
     title: string,
     message: string,
+    forgotPasswordLabel: string,
     submitting: boolean,
     onSubmit: (code: string)=>void,
     close: ()=>void,
@@ -86,7 +87,7 @@ class Passcode extends React.Component<Props, State> {
                     {this.props.forgotPasswordVisable&&
                     <TouchableOpacity style={{marginTop:200}} onPress={this.props.forgotPasswordAction}>
                         <Text weight={"bold"} size={5} style={style.forgot}>
-                            Did you forget Your password?
+                            {this.props.forgotPasswordLabel}
                         </Text></TouchableOpacity>}
                 </PageContainer>
                 <Loader visible={this.props.submitting}/>

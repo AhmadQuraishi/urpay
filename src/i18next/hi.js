@@ -306,6 +306,7 @@ export const hi = {
         enableBio: 'Enable Biometric',
         lightBenefit:"Light Benefit",
         fullBenefit: "Full Benefit",
+        forgotPassword:'Did you forget your password?',
         messages: {
             1: 'आपका कोई खाता नहीं है?',
             2: 'उपयोगकर्ता पंजीकृत नहीं है',

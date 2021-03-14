@@ -470,6 +470,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 receiverLastName: props.sendTo.lastName,
                 receiverPhoneCountryCode: '966',
                 purposeOfTransaction: props.sendTo.purposeOfTransaction,
+                receiveAgentID: props.sendTo.agentId,
                 receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
             });
 

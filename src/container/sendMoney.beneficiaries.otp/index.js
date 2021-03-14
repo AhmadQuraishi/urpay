@@ -15,43 +15,24 @@ type Props = {
     route: {
         params: {
             id: string,
+            otpRef: string,
             data: BeneficiaryDataTobeSharedType
         }
     }
 };
 export const CreateBeneficiary_OTP = (props: Props): * => {
     const [submitting, setSubmitting] = React.useState(false);
-    const [loading, setLoader] = React.useState(true);
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
-    const otpRef = React.useRef();
+    const otpRef = React.useRef(props.route.params.otpRef);
 
     React.useEffect(() => {
-        generateOTP();
     }, []);
 
     const goBack = () => {
         props.navigation.goBack();
     };
 
-
-    const generateOTP = async () => {
-        try {
-            const response = await API.API_Calls.Authentication.generateOTP({
-                mobileNumber: reduxState.UserDetails.mobile,
-                purpose: Util.Constants.OTP_GENERATION_PURPOSE.CREATE_BENEFICIARY,
-            });
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-            }
-            otpRef.current = response.body.OTPReference;
-            API.setHeaderData({otpToken: response.body.OTPToken});
-            setLoader(false);
-        } catch (e) {
-            setLoader(false);
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-        }
-    };
 
     const resendOTP = async () => {
         try {
@@ -130,7 +111,6 @@ export const CreateBeneficiary_OTP = (props: Props): * => {
     return (
         <>
             <OTP close={goBack} onSubmit={onSubmit} resendAction={resendOTP} submitting={submitting}/>
-            <Loader visible={loading}/>
         </>
     );
 };

@@ -180,9 +180,10 @@ class MoneyGramMapping {
             receiverOccupation: req.receiverOccupation,
             receiverRelationship: req.receiverRelationship,
             receiverPhoneCountryCode: req.receiverPhoneCountryCode,
+            receiveAgentID: req.receiveAgentID,
             receiverDynamicFields: {
                 keyValuePair: req.receiverDynamicFields?.keyValuePair?.map(element => ({
-                    fieldName: Object.keys(element)[0] ,
+                    fieldName: Object.keys(element)[0],
                     fieldValue: element[Object.keys(element)[0]],
                 })),
 
@@ -205,7 +206,6 @@ class MoneyGramMapping {
             });
         }
 
-        console.log('----XXX', body.feeInfo);
         return ({
             withError: false,
             body: {

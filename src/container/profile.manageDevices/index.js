@@ -64,7 +64,9 @@ export const Profile_ManageDevices = (props: Props) => {
             setLoading(true);
             const response = await API.API_Calls.Authentication.removeDevice({
                 poiNumber: reduxState.UserDetails.poiNumber,
+                removalType:"LOGGED",
                 deviceId: deviceId,
+
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));

@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions} from 'react-native';
+import {Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions ,Platform} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {AppHeader} from '../../components/AppHeader';
 import {Cards_CreditCard2} from '../../components/Cards.CreditCard2';

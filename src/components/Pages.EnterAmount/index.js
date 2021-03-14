@@ -136,7 +136,7 @@ const Pages_EnterAmt = (props: Props) => {
       Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA].includes(type);
   };
 
-  const getTxnLimitMax = (response) => {
+const getTxnLimitMax=()=>{
     let creditLimits = reduxState.UserDetails.tierDetails.allowedTransactionRequestTypes;
     creditLimits = _.filter(creditLimits, { transactionRequestTypeCode: props.txnType });
     creditLimits = _.maxBy(creditLimits, function(o) {
@@ -149,12 +149,11 @@ const Pages_EnterAmt = (props: Props) => {
 
   const confSetter = (response) => {
     if (isApplePay(props.txnType) || isTopUp(props.txnType)) {
-      TopUpLimitSetter(response);
       TopUpConsumedSetter(response);
       TopUpMonthlyLimit(response);
 
     } else {
-      PaymentLimitSetter(response);
+
       PaymentConsumedSetter(response);
       PaymentMonthlyLimit(response);
 
@@ -169,15 +168,8 @@ const Pages_EnterAmt = (props: Props) => {
     setMonthlyLimit(paymentObject.groupDetails.incomingMonthlyLimit);
   };
 
-  const TopUpLimitSetter = (paymentObject) => {
-    getTxnLimitMax();
 
-  };
 
-  const PaymentLimitSetter = (paymentObject) => {
-    getTxnLimitMax();
-
-  };
 
   const TopUpConsumedSetter = (paymentObject) => {
     setConsumedLimit(paymentObject.limits.incomingMonthlyConsumption);

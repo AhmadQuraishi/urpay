@@ -914,9 +914,7 @@ class CardsMapping {
     cardRiskPreferencesInquiryRes(res: any): { body: CardRiskPreferencesInquiryResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
-
         const validate = this.validate(header);
-
         if (validate !== null) {
             return ({
                 withError: true,
@@ -924,34 +922,58 @@ class CardsMapping {
                 body: null,
             });
         }
-        return ({
-            RiskPreferences: body.RiskPreferences.map(element => ({
+        let formData
+        if (body.RiskPreferences===undefined){
+            formData = [
+                {
+                    RestrictionPeriod: {
+                        DateTimeFrom: moment(),
+                        DateTimeTo: moment().add(1, 'year'),
+                    },
+                    CountryRestrictions:{AllAllowed:true},
+                    TransactionTypeRestrictions:{
+                        AllowedList:['1','3'],
+                    }
+                }
+            ]
+        }
+        else {
+            formData = body.RiskPreferences.map(element => ({
                 RestrictionPeriod: {
-                    DateTimeFrom: element.RestrictionPeriod.DateTimeFrom,
-                    DateTimeTo: element.RestrictionPeriod.DateTimeTo,
+                    DateTimeFrom: element.RestrictionPeriod?.DateTimeFrom,
+                    DateTimeTo: element.RestrictionPeriod?.DateTimeTo,
                 },
                 CountryRestrictions: {
-                    AllAllowed: element.CountryRestrictions.AllAllowed,
-                    NoneAllowed: element.CountryRestrictions.NoneAllowed,
-                    AllowedList: element.CountryRestrictions.AllowedList.map(innerElement => (innerElement)),
-
+                    AllAllowed: element.CountryRestrictions?.AllAllowed,
+                    NoneAllowed: element.CountryRestrictions?.NoneAllowed,
+                    AllowedList: element.CountryRestrictions?.AllowedList,
                 },
                 MccRestrictions: {
-                    AllAllowed: element.MccRestrictions.AllAllowed,
-                    NoneAllowed: element.MccRestrictions.AllAllowed,
-                    AllowedList: element.MccRestrictions.AllowedList.map(innerElement => (innerElement)),
-
+                    AllAllowed: element.MccRestrictions?.AllAllowed,
+                    NoneAllowed: element.MccRestrictions?.AllAllowed,
+                    AllowedList: element.MccRestrictions?.AllowedList,
                 },
                 TransactionTypeRestrictions: {
-                    AllAllowed: element.TransactionTypeRestrictions.AllAllowed,
-                    NoneAllowed: element.TransactionTypeRestrictions.NoneAllowed,
-                    AllowedList: element.TransactionTypeRestrictions.AllowedList.map(innerElement => (innerElement)),
+                    AllAllowed: element.TransactionTypeRestrictions?.AllAllowed,
+                    NoneAllowed: element.TransactionTypeRestrictions?.NoneAllowed,
+                    AllowedList: element.TransactionTypeRestrictions?.AllowedList,
                 },
-            })),
-        });
+            }))
+        }
+ return ({
+              body:{
+                  DateTimeFrom:formData[formData.length - 1].RestrictionPeriod.DateTimeFrom,
+                  DateTimeTo: formData[formData.length - 1].RestrictionPeriod.DateTimeTo,
+                  allowedCountries:formData[formData.length - 1].CountryRestrictions.AllAllowed===true?['All']:formData[formData.length - 1].CountryRestrictions?.NoneAllowed===true?[]:formData[formData.length - 1].CountryRestrictions.AllowedList,
+                  transactions:{
+                      atm:formData[formData.length - 1].TransactionTypeRestrictions.NoneAllowed===false?formData[formData.length - 1].TransactionTypeRestrictions.AllowedList.indexOf('1')>-1:false,
+                      eComm:formData[formData.length - 1].TransactionTypeRestrictions.NoneAllowed===false?formData[formData.length - 1].TransactionTypeRestrictions.AllowedList.indexOf('3')>-1:false,
+                  }
+              }
+            });
     }
 
-    cardRiskPreferencesManageReq(req ) {
+    cardRiskPreferencesManageReq(req) {
         return ({
             Vpan:req.Vpan,
             CustomerCode:req.CustomerCode,

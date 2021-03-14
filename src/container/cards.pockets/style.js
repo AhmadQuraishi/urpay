@@ -3,8 +3,6 @@ import { AppStyles } from "../../App.style";
 
 const style = StyleSheet.create({
   pocketContainer: {
-
-    // marginHorizontal:"12.5%",
     height: 150,
     width: "100%",
     backgroundColor: AppStyles.body_bg_color_4,

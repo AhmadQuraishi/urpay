@@ -31,7 +31,6 @@ import Icon from '../../components/Icons';
 export const Card_SpendingLimitForm = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const { t } = useTranslation();
-    //const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
     const dispatch = useDispatch();
     const [switchList,setSwitch] = React.useState(false);
 

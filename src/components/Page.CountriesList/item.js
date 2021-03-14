@@ -51,7 +51,7 @@ export const Countries_Item = (props: Props) => {
         }
     };
     return (
-        <TouchableOpacity onPress={props.onClick.bind(this, props.code)}
+        <TouchableOpacity onPress={props.onClick.bind(this,props.code)}
                           style={{
                               flexDirection: 'row',
                               alignItems: 'center',

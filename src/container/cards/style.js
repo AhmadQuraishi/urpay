@@ -57,7 +57,7 @@ const style = StyleSheet.create({
     height: 120,
     width: "75%",
     alignSelf: "center",
-    zIndex: 3,
+    zIndex: 1,
 
     //zIndex:2,
   },

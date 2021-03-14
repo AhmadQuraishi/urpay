@@ -21,17 +21,18 @@ type Props = {
     }
 };
 export const CreateBeneficiary_OTP = (props: Props): * => {
-    const [submitting, setSubmitting] = React.useState(false);
-    const reduxState: ReducerTypes = useSelector(state => state);
-    const dispatch = useDispatch();
+  const [submitting, setSubmitting] = React.useState(false);
+  const [forceResend, setForceResend] = React.useState(false);
+  const reduxState: ReducerTypes = useSelector(state => state);
+  const dispatch = useDispatch();
     const otpRef = React.useRef(props.route.params.otpRef);
 
-    React.useEffect(() => {
-    }, []);
+  React.useEffect(() => {
+  }, []);
 
-    const goBack = () => {
-        props.navigation.goBack();
-    };
+  const goBack = () => {
+    props.navigation.goBack();
+  };
 
 
     const resendOTP = async () => {
@@ -64,14 +65,25 @@ export const CreateBeneficiary_OTP = (props: Props): * => {
                 purpose: Util.Constants.OTP_GENERATION_PURPOSE.CREATE_BENEFICIARY,
             });
             if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                setSubmitting(false);
-                return;
+              if (response.errorCode === "E430057") {
+                setForceResend(true);
+                dispatch(SetToast(t("authentication.messages.16"), "success"));
+              } else {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+              }
+              setSubmitting(false);
+              return;
             }
         } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-            setSubmitting(false);
-            return;
+          console.log(e);
+          if (e.errorCode === "E430057") {
+            setForceResend(true);
+            dispatch(SetToast(t("authentication.messages.16"), "success"));
+          } else {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+          }
+          setSubmitting(false);
+          return;
         }
 
         try {
@@ -109,8 +121,9 @@ export const CreateBeneficiary_OTP = (props: Props): * => {
 
 
     return (
-        <>
-            <OTP close={goBack} onSubmit={onSubmit} resendAction={resendOTP} submitting={submitting}/>
+      <>
+            <OTP setForceResend={setForceResend} forceResend={forceResend}
+           close={goBack} onSubmit={onSubmit} resendAction={resendOTP} submitting={submitting} />
         </>
     );
 };

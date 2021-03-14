@@ -688,13 +688,13 @@ class AuthenticationMapping {
 
   removeDeviceReq(req: RemoveDeviceReqType) {
     return ({
-      input: {
-        removalType:req.removalType,
-        poi: {
-          poiNumber: req.poiNumber,
-          poiType: Util.Functions.GetIDType(req.poiNumber),
-        },
+
+      removalType: req.removalType,
+      poi: {
+        poiNumber: req.poiNumber,
+        poiType: Util.Functions.GetIDType(req.poiNumber),
       },
+
     });
   }
 

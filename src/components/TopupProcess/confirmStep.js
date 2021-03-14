@@ -125,7 +125,7 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                                             {t('transfer.transferAmt')}
                                         </Text>
                                         <Amount currencyStyle={style.rowSubHeaderColor}
-                                                amount={Util.Functions.MoneyFormat(props.amt)}
+                                                amount={Util.Functions.MoneyFormat(parseFloat(props.amt.replace(/,/g, '')))}
                                                 amountStyle={style.rowHeaderColor}
                                                 amountSize={4} currencySize={1}/>
                                     </View>
@@ -157,7 +157,7 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                         <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_5, marginBottom: 5}}>
                             {t('topUp.amount')}
                         </Text>
-                        <Amount amount={props.fees?.total ? props.fees.total : props.amt} currency={t('general.sar')}
+                        <Amount amount={props.fees?.total ? props.fees.total :parseFloat(props.amt.replace(/,/g, ''))} currency={t('general.sar')}
                                 amountStyle={style.amount}
                                 currencyStyle={style.currency}/>
                     </View>

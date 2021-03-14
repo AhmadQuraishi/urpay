@@ -190,28 +190,28 @@ export type TransactionDetailsReqType = {
 }
 
 export type TransactionDetailsResType = {
-    amount: { value: number, currency: string },
-    billNumber: string,
-    billerId: string,
-    cardSuffix: string,
-    counterpartIBAN: string,
-    counterpartMobileNumber: string,
-    counterpartPartyNameAr: string,
-    counterpartPartyNameEn: string,
-    feeAmount: {
-        value: number,
-        currency: string,
-    },
-    parentTransactionReferenceNumber: string,
-    transactionDateAndTime: string,
-    transactionReferenceId: string,
-    externalTransactionId?:string,
-    transactionRequestType: string,
-    transactionType: string,
-    vatAmount: {
-        value: number,
-        currency: string,
-    },
+  amount: { value: number, currency: string },
+  billNumber: string,
+  billerId: string,
+  cardSuffix: string,
+  counterpartIBAN: string,
+  counterpartMobileNumber: string,
+  counterpartPartyNameAr: string,
+  counterpartPartyNameEn: string,
+  feeAmount: {
+    value: number,
+    currency: string,
+  },
+  parentTransactionReferenceNumber: string,
+  transactionDateAndTime: string,
+  transactionReferenceId: string,
+  externalTransactionId?: string,
+  transactionRequestType: string,
+  transactionType: string,
+  vatAmount: {
+    value: number,
+    currency: string,
+  },
 }
 
 export type WalletToBankValidateReqType = {

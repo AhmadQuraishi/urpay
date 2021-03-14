@@ -55,6 +55,7 @@ export const Lock_Card_Passcode = (props: Props) => {
           return;
         } else {
           setSubmitting(false);
+          //props.passed(true)
           callCancel();
 
 
@@ -79,7 +80,7 @@ export const Lock_Card_Passcode = (props: Props) => {
   };
   const close = () => {
     //if the user clicks on back we will redirect to login page
-    props.navigation.navigate(PrivateRoutes.CARDS.CARDS_LIST);
+    props.navigation.goBack();
   };
 
   return (

@@ -61,11 +61,11 @@ class API extends _APIErrorCodes {
         };
         //update previous header if there is any update
         this.headerData = {...this.headerData, data};
-        for (const hed in this.headerData) {
-            if (this.headerData[hed] === undefined) {
-                delete this.headerData[hed];
-            }
-        }
+        // for (const hed in this.headerData) {
+        //     if (this.headerData[hed] === undefined) {
+        //         delete this.headerData[hed];
+        //     }
+        // }
         for (const hed in newHeader) {
             if (newHeader[hed] === undefined) {
                 delete newHeader[hed];

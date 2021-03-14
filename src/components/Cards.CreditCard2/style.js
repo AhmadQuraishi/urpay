@@ -98,7 +98,7 @@ const style = StyleSheet.create({
   },
   icon: {
     top: 6,
-    right:5,
+    right: 5,
 
   },
   maskPan: {

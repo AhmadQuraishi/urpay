@@ -249,6 +249,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     ACTIONS_LIST = {
         SHARE: 'SHARE',
         SPLIT: 'SPLIT',
+        DISPUTE: 'DISPUTE',
     };
     FORGET_PASSWORD_FIELDS = {
         ID_FIELDS: ['ID_EXPIRY_DATE', 'ID_EXPIRY_DATE_HIJRI'],
@@ -271,8 +272,8 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     ];
 
     PRODUCTS = {
-        '0001': 'Platinum Multi-currency',
-        '0002': 'Prepaid Standard',
+        '0001': 'Platinum',
+        '0002': 'Classic',
     };
 
     CARD_TYPES = {
@@ -366,23 +367,29 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
             type: this.CREDIT_CARD_TYPES.VISA,
             features: [
                 {
-                    title: 'Yearly Subscription',
-                    subTitle: 'First card annual membership fee - digital Card',
+                    title: 'Cashback',
+                    subTitle: 'Earn 0.2% cash back for card purchases',
                     valueType: 'currency',
-                    value: '200',
-                    currency: 'SAR',
+                    value: null,
+                    currency: '',
                 },
                 {
-                    title: 'Yearly Subscription',
-                    subTitle: 'First card annual membership fee - digital Card',
-                    valueType: 'percentage',
-                    value: '0.5',
+                    title: 'Payment Control & Spending limits',
+                    subTitle: 'Manage and Control your expenses easily',
+                    valueType: null,
+                    value: '',
                 },
                 {
-                    title: 'Yearly Subscription',
-                    subTitle: 'First card annual membership fee - digital Card',
-                    valueType: 'percentage',
-                    value: '0.2',
+                    title: 'Apple Payments',
+                    subTitle: 'Enjoy using your card with Apple Pay on your iPhone, Apple Watch, iPad',
+                    valueType: null,
+                    value: '',
+                },
+                {
+                    title: 'Tap to Pay',
+                    subTitle: 'One-step easy and simple way to pay',
+                    valueType: null,
+                    value: '',
                 },
             ],
             themes: [
@@ -404,28 +411,34 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         },
         {
             id: API.CONSTANTS.CARDS_PRODUCTS.VISA_PREPAID_STANDARD,
-            title: 'Royal',
-            subTitle: 'Multi Currency Card',
-            type: this.CREDIT_CARD_TYPES.MASTER,
+            title: 'Classic',
+            subTitle: 'SAR currency card',
+            type: this.CREDIT_CARD_TYPES.VISA,
             features: [
                 {
-                    title: 'Yearly Subscription',
-                    subTitle: 'First card annual membership fee - digital Card',
+                    title: 'Cashback',
+                    subTitle: 'Earn 0.2% cash back for card purchases',
                     valueType: 'currency',
-                    value: '200',
-                    currency: 'SAR',
+                    value: null,
+                    currency: '',
                 },
                 {
-                    title: 'Yearly Subscription',
-                    subTitle: 'First card annual membership fee - digital Card',
-                    valueType: 'percentage',
-                    value: '10',
+                    title: 'Payment Control & Spending limits',
+                    subTitle: 'Manage and Control your expenses easily',
+                    valueType: null,
+                    value: '',
                 },
                 {
-                    title: 'Yearly Subscription',
-                    subTitle: 'First card annual membership fee - digital Card',
-                    valueType: 'percentage',
-                    value: '15.2',
+                    title: 'Apple Payments',
+                    subTitle: 'Enjoy using your card with Apple Pay on your iPhone, Apple Watch, iPad',
+                    valueType: null,
+                    value: '',
+                },
+                {
+                    title: 'Tap to Pay',
+                    subTitle: 'One-step easy and simple way to pay',
+                    valueType: null,
+                    value: '',
                 },
             ],
             themes: [

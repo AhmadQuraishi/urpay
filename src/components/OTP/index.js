@@ -12,15 +12,15 @@ import {GradientContainer} from '../GradientContainer';
 
 
 type OTPComponentType = {
-    title: string,
-    message: string,
-    submitting: boolean,
-    onSubmit: (otp: string)=>Promise<{}>,
-    animationStart: 'bottom' | 'right',
-    resendAction: ()=>void,
-    close: ()=>void,
-    setForceResend:()=>void,
-    forceResend:boolean
+  title: string,
+  message: string,
+  submitting: boolean,
+  onSubmit: (otp: string)=>Promise<{}>,
+  animationStart: "bottom" | "right",
+  resendAction: ()=>void,
+  close: ()=>void,
+  setForceResend: ()=>void,
+  forceResend: boolean
 }
 type State = {
     showOTPFields: boolean,
@@ -77,21 +77,22 @@ class OTP extends React.Component<OTPComponentType, State> {
             <GradientContainer colors={AppStyles.gradiant_color_1} style={{flex: 1}}>
                 <AppHeader headerText={''} leftIcon={{icon: 'Back', action: this.close}}
                            style={{backgroundColor: 'transparent'}}/>
-                <PageContainer bgColor={'transparent'}>
-                    <View style={style.textContainer}>
-                        <Text size={12} weight={'regular'} style={style.header}>{this.props.title}</Text>
-                        <Text size={5} weight={'regular'}
-                              style={[style.message]}>
-                            {
-                                this.props.message
-                            }
-                        </Text>
-                    </View>
-                    {this.state.showOTPFields &&
-                    <OTPInputField  setForceResend={this.props.setForceResend}  forceResend={this.props.forceResend} onSubmit={this.props.onSubmit} count={4} resendAction={this.props.resendAction}
-                                   ref={this.otpFieldsRef}/>}
-                </PageContainer>
-                <Loader visible={this.props.submitting}/>
+              <PageContainer bgColor={"transparent"}>
+                <View style={style.textContainer}>
+                  <Text size={12} weight={"regular"} style={style.header}>{this.props.title}</Text>
+                  <Text size={5} weight={"regular"}
+                        style={[style.message]}>
+                    {
+                      this.props.message
+                    }
+                  </Text>
+                </View>
+                {this.state.showOTPFields &&
+                <OTPInputField setForceResend={this.props.setForceResend} forceResend={this.props.forceResend}
+                               onSubmit={this.props.onSubmit} count={4} resendAction={this.props.resendAction}
+                               ref={this.otpFieldsRef} />}
+              </PageContainer>
+              <Loader visible={this.props.submitting} />
             </GradientContainer>
         );
     };

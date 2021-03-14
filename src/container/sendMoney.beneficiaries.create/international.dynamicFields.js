@@ -18,7 +18,7 @@ import {Util} from '../../util';
 
 type Props = {
     values: Object,
-
+    agentId?: string,
 };
 export const InternationalTransfer_DynamicFields = (props: Props) => {
 
@@ -34,6 +34,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                 deliveryOption: props.values._deliveryOption,
                 receiveCountry: props.values._countryCode,
                 receiveCurrency: props.values._currency,
+                receiveAgentID: props.agentId === false ? undefined : props.agentId,
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));

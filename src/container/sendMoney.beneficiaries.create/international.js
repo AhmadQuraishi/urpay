@@ -1,6 +1,7 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
+import _ from 'lodash';
 import API from '../../api';
 import PageContainer from '../../components/PageContainer';
 import type {Beneficiaries_SendMoney_Context_Type} from './index';
@@ -45,12 +46,16 @@ export const InternationalTransfer = (props: Props): * => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const navigation = useNavigation();
     const {t} = useTranslation();
+    const deliveriesList = React.useRef([]);
     const Beneficiaries_SendMoney_States: Beneficiaries_SendMoney_Context_Type = React.useContext(Beneficiaries_SendMoney_Context);
     const [loading, setLoading] = React.useState(false);
     const [countriesList, setCountriesList] = React.useState(null);
     const [deliveryOption, setDeliveryOptions] = React.useState(null);
     const [countryCurrencies, setCountryCurrencies] = React.useState(null);
+    const [agentId, setAgentId] = React.useState(null);
     const currentSelectedCountry = React.useRef(null);
+    const currentSelectedDelivery = React.useRef(null);
+    const currentSelectedId = React.useRef(null);
     const [formInitialState, setFormInitialState] = React.useState({});
 
 
@@ -85,7 +90,7 @@ export const InternationalTransfer = (props: Props): * => {
         }
     };
 
-    const getDataRelatedToCountry = async (countryCode: string) => {
+    const getDataRelatedToCountry = async (countryCode: string, deliveryID: string, currency: string) => {
         try {
             setLoading(true);
             const [currenciesResponse, deliveryOptionsResponse] = await Promise.all([
@@ -109,21 +114,56 @@ export const InternationalTransfer = (props: Props): * => {
                 return;
             }
 
-            //setup currencies dropdown options
-            const currenciesList = currenciesResponse.body.countryCurrenciesList.map(currency => ({
-                label: currency.receiveCurrency.toUpperCase(),
-                value: currency.receiveCurrency,
-            }));
-            //setup currencies dropdown options
-            const deliveriesList = deliveryOptionsResponse.body.deliveryOptionsList.map(delivery => ({
-                label: delivery.deliveryOptionName,
-                value: delivery.deliveryOption,
-            }));
-            setCountryCurrencies(currenciesList);
-            setDeliveryOptions(deliveriesList);
+            const deliveriesGroup = _.groupBy(currenciesResponse.body.countryCurrenciesList, x => (x.deliveryOption));
+            const deliveriesList = [];
+            for (const deliveryKey in deliveriesGroup) {
+                const found = _.find(deliveryOptionsResponse.body.deliveryOptionsList, {deliveryOption: deliveryKey});
+                if (found) {
+                    deliveriesList.push({label: found.deliveryOptionName, value: found.deliveryOption});
+                }
+            }
+            if (deliveryID === undefined) {
+                setDeliveryOptions(deliveriesList);
+                setCountryCurrencies(null);
+            } else if (currency === undefined) {
+                const selectedDelivery = deliveriesGroup[deliveryID];
+                const currenciesList = selectedDelivery.map(x => ({
+                    label: x.receiveCurrency.toUpperCase(),
+                    value: x.receiveCurrency,
+                }));
+
+                setCountryCurrencies(currenciesList);
+            } else {
+                const selectedDelivery = deliveriesGroup[deliveryID];
+                const selectedCurrency = _.find(selectedDelivery, {receiveCurrency: currency});
+                if (selectedCurrency.receiveAgentId) {
+                    setAgentId(selectedCurrency.receiveAgentId);
+                } else {
+                    setAgentId(false);
+                }
+            }
+            console.log('DELIV: ', deliveriesList);
+            // const deliveriesList = deliveryOptionsResponse.body.deliveryOptionsList.map(delivery => ({
+            //     label: delivery.deliveryOptionName,
+            //     value: delivery.deliveryOption,
+            // }));
+            //
+            // //setup currencies dropdown options
+            // const currenciesList = currenciesResponse.body.countryCurrenciesList.map(currency => ({
+            //     label: currency.receiveCurrency.toUpperCase(),
+            //     value: currency.receiveCurrency,
+            // }));
+            // //setup currencies dropdown options
+            // console.log('DELIV: ', deliveryOptionsResponse.body, '\n', currenciesResponse.body.countryCurrenciesList);
+            // const deliveriesList = deliveryOptionsResponse.body.deliveryOptionsList.map(delivery => ({
+            //     label: delivery.deliveryOptionName,
+            //     value: delivery.deliveryOption,
+            // }));
+            // setCountryCurrencies(currenciesList);
+            // setDeliveryOptions(deliveriesList);
             setTimeout(() => {
                 setLoading(false);
-            }, 3000);
+            }, 500);
         } catch (e) {
             setTimeout(() => {
                 setLoading(false);
@@ -174,7 +214,8 @@ export const InternationalTransfer = (props: Props): * => {
                         {label: 'Full Name', value: `${values._firstName} ${values._lastName}`},
                         {label: 'mobile', value: values._mobile},
                         {label: 'Delivery Option', value: values._deliveryOption},
-                        {label: 'Nickname', value: values._deliveryOption},
+                        {label: 'Currency', value: values._currency},
+                        {label: 'ID Number', value: values._id},
                     ],
                     dataToSend: {
                         countryCode: values._countryCode,
@@ -225,6 +266,15 @@ export const InternationalTransfer = (props: Props): * => {
                             setFieldValue('_currency', '');
                             setFieldValue('_deliveryOption', '');
                         }
+                        if (values._deliveryOption && (values._deliveryOption !== currentSelectedDelivery.current)) {
+                            currentSelectedDelivery.current = values._deliveryOption;
+                            setFieldValue('_currency', '');
+                            getDataRelatedToCountry(values._countryCode, values._deliveryOption);
+                        }
+                        if (values._currency && (values._currency !== currentSelectedId.current)) {
+                            currentSelectedId.current = values._currency;
+                            getDataRelatedToCountry(values._countryCode, values._deliveryOption, values._currency);
+                        }
                         return (
                             <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
                                 <Field name={'_countryCode'} validate={validateFields}
@@ -233,21 +283,21 @@ export const InternationalTransfer = (props: Props): * => {
                                        style={style.fieldStyle} disabled={countriesList === null}
                                        component={SelectInput}
                                        options={countriesList}/>
-                                <Field name={'_currency'}
-                                       label={t('beneficiaries.internationalCreation.currency')}
-                                       placeholder={'Please Select'} type={'native'}
-                                       style={style.fieldStyle} disabled={countryCurrencies === null}
-                                       component={SelectInput}
-                                       options={countryCurrencies || []}/>
                                 <Field name={'_deliveryOption'}
                                        label={t('beneficiaries.internationalCreation.deliveryOption')}
                                        placeholder={'Please Select'}
                                        style={style.fieldStyle} disabled={deliveryOption === null}
                                        component={SelectInput}
                                        options={deliveryOption || []}/>
+                                <Field name={'_currency'}
+                                       label={t('beneficiaries.internationalCreation.currency')}
+                                       placeholder={'Please Select'} type={'native'}
+                                       style={style.fieldStyle} disabled={countryCurrencies === null}
+                                       component={SelectInput}
+                                       options={countryCurrencies || []}/>
                                 {
-                                    values._currency !== '' && values._deliveryOption !== '' &&
-                                    <InternationalTransfer_DynamicFields values={values}/>
+                                    agentId !== null &&
+                                    <InternationalTransfer_DynamicFields values={values} agentId={agentId}/>
                                 }
                                 <Button label={'Next'} action={handleSubmit} style={{marginTop: 50}}/>
                             </FormBody>

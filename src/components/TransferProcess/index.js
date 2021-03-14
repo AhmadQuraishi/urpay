@@ -465,6 +465,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 promoCode: enterAmtScreenDetails.promoCode,
                 transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
                 receiveCountry: props.sendTo.countryCode,
+                receiveCurrency: props.sendTo.currency,
                 receiverFirstName: props.sendTo.firstName,
                 receiverLastName: props.sendTo.lastName,
                 receiverPhoneCountryCode: '966',

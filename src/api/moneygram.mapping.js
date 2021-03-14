@@ -22,6 +22,7 @@ class MoneyGramMapping {
             receiveCountry: req.receiveCountry,
             deliveryOption: req.deliveryOption,
             receiveCurrency: req.receiveCurrency,
+            receiveAgentID: req.receiveAgentID,
         });
     }
 
@@ -58,8 +59,7 @@ class MoneyGramMapping {
                     arrayLength: element.arrayLength,
                     exampleFormat: element.exampleFormat,
                     enumeratedValues: {
-                        enumeratedValueInfo: element.enumeratedValues.enumeratedValueInfo.map(innerElement => ({
-
+                        enumeratedValueInfo: element?.enumeratedValues?.enumeratedValueInfo?.map(innerElement => ({
                             value: innerElement.value,
                             label: innerElement.label,
                         })),
@@ -94,6 +94,7 @@ class MoneyGramMapping {
             });
         }
 
+        console.log('---->', body.deliveryOptionsList);
         return ({
             withError: false,
             body: {
@@ -180,10 +181,9 @@ class MoneyGramMapping {
             receiverRelationship: req.receiverRelationship,
             receiverPhoneCountryCode: req.receiverPhoneCountryCode,
             receiverDynamicFields: {
-                keyValuePair: req.receiverDynamicFields.keyValuePair.map(element => ({
-
-                    fieldName: element.fieldName,
-                    fieldValue: element.fieldValue,
+                keyValuePair: req.receiverDynamicFields?.keyValuePair?.map(element => ({
+                    fieldName: Object.keys(element)[0] ,
+                    fieldValue: element[Object.keys(element)[0]],
                 })),
 
             },

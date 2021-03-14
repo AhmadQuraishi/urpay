@@ -18,6 +18,7 @@ export type  GetMoneyGramBeneficiaryDynamicFieldsReqType = {
     receiveCountry: string,
     deliveryOption: string,
     receiveCurrency: string,
+    receiveAgentID?: string,
 
 }
 export type GetMoneyGramBeneficiaryDynamicFieldsResType = {
@@ -153,9 +154,9 @@ export type ValidateMoneyGramTransferResType = {
     token: string,
     feeInfo: {
         exchangeRateApplied: number,
-        estimatedReceiveAmount?:number,
+        estimatedReceiveAmount?: number,
         estimatedReceiveCurrency?: string,
-        estimatedExchangeRate?:number,
+        estimatedExchangeRate?: number,
         sendAmounts: {
             sendAmount: number,
             sendCurrency: string,

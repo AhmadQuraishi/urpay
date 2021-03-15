@@ -234,11 +234,11 @@ class Functions {
     };
 
     DecryptCardInformation(encryptedInfo: string, key: string): string {
-        const utf8Key = CryptoJS.enc.Utf8.parse(key)
+        const utf8Key = CryptoJS.enc.Utf8.parse(key);
         var decrypt = CryptoJS.AES.decrypt(encryptedInfo, utf8Key, {
             iv: CryptoJS.enc.Hex.parse('0000000000000000'),
             mode: CryptoJS.mode.CBC,
-            padding: CryptoJS.pad.Pkcs7
+            padding: CryptoJS.pad.Pkcs7,
         });
         return decrypt.toString(CryptoJS.enc.Utf8);
     }
@@ -415,8 +415,10 @@ class Functions {
 
     NumToHex(n) {
         let hex = (1 * n).toString(16).toUpperCase();
-        if (hex.length % 2 == 0) return hex;
-        return "0" + hex;
+        if (hex.length % 2 == 0) {
+            return hex;
+        }
+        return '0' + hex;
     }
 
     CalculateCRC(hexstring, invert) {
@@ -947,7 +949,9 @@ class Functions {
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR:
                 return i18n.t("general.transactionRequestType.PAY_MERCHANT_QR");
             case Constants.TRANSACTION_REQUEST_TYPES.CIN_SARIE:
-                return i18n.t("general.transactionRequestType.CIN_SARIE");
+                return i18n.t('general.transactionRequestType.CIN_SARIE');
+            case Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
+                return i18n.t('general.transactionRequestType.PAY_MONEY_GRAM');
             default:
                 return "---";
         }
@@ -1104,6 +1108,28 @@ class Functions {
                     dateTime: txnData.timeFormat,
                 };
                 break;
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
+                //avatal money gram icon
+                //first name last name -- tile
+                // sub title - delivery method.
+                //amount - send currency
+                title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
+                showData = {
+                    id: txnData.transactionReferenceId,
+                    title: title,
+                    subTitle: this.GetTxnType(txnData.transactionRequestType),
+                    amount: this.MoneyFormat(txnData.amount.value),
+                    currency: txnData.amount.currency,
+                    icon: {
+                        bg: this.GetNameBgColor(title),
+                        color: AppStyles.base_color_10,
+                    },
+                    logoType: 'text',
+                    type: txnData.transactionType,
+                    dateTime: txnData.timeFormat,
+                };
+                break;
+
             default:
 
                 title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
@@ -1270,6 +1296,7 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
@@ -1344,7 +1371,7 @@ class Functions {
                         },
                     ],
                     actionsList: [Constants.ACTIONS_LIST.SHARE],
-                }
+                };
                 break;
             default:
                 ;
@@ -1639,8 +1666,8 @@ class Functions {
 
     PasscodeValidation(passcode: string): boolean {
         //check same number
-        const sequenceCheck = "0123456789012345789";
-        const sameNumRegExp = new RegExp("^([0-9])\\1*$");
+        const sequenceCheck = '0123456789012345789';
+        const sameNumRegExp = new RegExp('^([0-9])\\1*$');
         return (sameNumRegExp.test(passcode) === false && sequenceCheck.indexOf(passcode) === -1);
     }
 
@@ -1654,7 +1681,7 @@ class Functions {
                     return (x.AccountDetails.AccountNumber === account.AccountIdentifier.AccountNumber);
                 });
                 // account.cardDetails = cardAccountDetails;
-                cardsListLinked.push({ singleCard, cardAccountDetails });
+                cardsListLinked.push({singleCard, cardAccountDetails});
                 return account;
             });
             singleCard.accounts = linkedAccountsList;

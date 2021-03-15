@@ -26,6 +26,16 @@ export const SelectInput_Searchable = (props: Props) => {
     const {t} = useTranslation();
     const [filteredList, setFilteredList] = React.useState(props.list);
 
+    React.useEffect(() => {
+        return (() => {
+            setFilteredList(props.list);
+        });
+    }, []);
+
+    React.useEffect(() => {
+        setFilteredList(props.list);
+    }, [props.list]);
+
     const onSearch = (value) => {
         if (!value) {
             setFilteredList(props.list);

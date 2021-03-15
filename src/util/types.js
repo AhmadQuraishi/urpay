@@ -146,6 +146,7 @@ export type APIHeaderType = {
     principleType?: string,
     cardsToken?: string,
     cardEncryption?: string,
+    moneygramSignature?: string,
 }
 
 export type IDTypeTyps = string;
@@ -162,6 +163,7 @@ export type APIResponseHeaderType = {
     principleType?: string,
     cardsToken?: string,
     cardEncryption?: string,
+    moneygramSignature?:string,
 }
 
 export type APIResponseType = {

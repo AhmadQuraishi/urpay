@@ -132,8 +132,6 @@ export const TransactionSearch = (props: Props) => {
                                            placeholder={t('transactions.select')}
                                            options={getTransactionsListTypes()}
                                            style={{marginBottom: 20}}/>
-
-
                                     <View style={{paddingLeft: 2}}>
                                         <Text size={2} style={{color: AppStyles.base_color_5, marginBottom: 10}}>
                                             {t('transactions.dateRange')}

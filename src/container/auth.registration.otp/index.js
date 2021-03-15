@@ -87,7 +87,7 @@ export const Registration_OTP = (props: Props) => {
   const goBack = React.useCallback(() => {
     props.navigation.goBack();
   }, []);
-
+  
   return (
     <View style={{ flex: 1 }}>
       <OTP setForceResend={setForceResend} forceResend={forceResend} navigation={props.navigation}

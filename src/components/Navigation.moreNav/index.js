@@ -34,9 +34,7 @@ export const Navigation_MoreNav = (props: Props): any => {
             type: 'tabPress',
             target: route.key,
         });
-        if (!isFocused && !event.defaultPrevented) {
             props.navigation.navigate(route.name);
-        }
         //close modal
         props.close();
 

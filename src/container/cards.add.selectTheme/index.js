@@ -63,7 +63,7 @@ export const Cards_Add_SelectTheme = (props: Props) => {
             try {
                 let addressRole;
                 const cardType = address.type === 'plastic' ? API.CONSTANTS.CARDS_TYPE.PLASTIC : API.CONSTANTS.CARDS_TYPE.DIGITAL;
-                const cardProduct = Util.Constants.CARDS_PRODUCTS_LIST[selectedCardIndex].id;
+                const cardProduct = Util.Constants.CARDS_PRODUCTS_LIST[props.route.params.cardIndex].id;
                 if (address.type === 'plastic') {
                     addressRole = address.address.isDefault === true ? API.CONSTANTS.CARDS_ADDRESS_ROLE.DEFAULT : API.CONSTANTS.CARDS_ADDRESS_ROLE.OTHER;
                 }

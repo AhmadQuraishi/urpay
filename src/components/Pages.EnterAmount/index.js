@@ -232,82 +232,83 @@ const Pages_EnterAmt = (props: Props) => {
                     ({handleSubmit, isSubmitting}) => (
                         <FormBody handleKeyboard={true}>
                             <View style={{flex: 1}}>
-                                {props.showAccountInfo &&
-                                <View>
-                                    {loading === true ?
-                                        <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-                                            <ActivityIndicator size={'large'}/>
-                                        </View> :
-                                        <View style={{flex: 1}}>
-                                            <View style={style.row}>
-                                                <View style={style.rowWithIcon}>
-                                                    <Text style={{textAlign: 'left'}} size={4}>
-                                                        {t('topUp.transactionLimit')}
-                                                    </Text>
-                                                    <Text size={4} style={{textAlign: 'left'}}>
-                                                        {Util.Functions.MoneyFormat(txnMaxLimit)}
-                                                    </Text>
-                                                </View>
-                                                <View style={style.rowWithIcon}>
-
-                                                    <Text style={{textAlign: 'right'}} size={4}>
-                                                        {t('topUp.remainingThisMonth')}
-                                                    </Text>
-                                                    <Text style={{textAlign: 'right'}} size={4}>
-                                                        {Util.Functions.MoneyFormat(monthlyLimit - consumedLimit)}
-                                                    </Text>
-                                                </View>
-                                            </View>
-
-
-                                            {
-                                                [
-                                                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
-                                                ].indexOf(props.txnType) > -1 &&
+                                {
+                                    props.showAccountInfo &&
+                                    <View>
+                                        {loading === true ?
+                                            <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+                                                <ActivityIndicator size={'large'}/>
+                                            </View> :
+                                            <View style={{flex: 1}}>
                                                 <View style={style.row}>
-                                                    <Text size={4} style={{}}>
-                                                        Exchange Rate
-                                                    </Text>
-                                                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                                        <Amount
-                                                            amount={Util.Functions.MoneyFormat(parseFloat(1))}
-                                                            amountStyle={{fontSize: Util.Functions.FontSize(4)}}
-                                                            currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
-                                                            currency={Util.Constants.CURRENCIES_LIST.SAR}
-                                                            isNumberBold={false}/>
-                                                        <Text size={5}> = </Text>
-                                                        <Amount
-                                                            amount={Util.Functions.MoneyFormat(parseFloat(props.exchangeRate))}
-                                                            amountStyle={{fontSize: Util.Functions.FontSize(4)}}
-                                                            currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
-                                                            currency={props.amount2Currency} isNumberBold={false}/>
+                                                    <View style={style.rowWithIcon}>
+                                                        <Text style={{textAlign: 'left'}} size={4}>
+                                                            {t('topUp.transactionLimit')}
+                                                        </Text>
+                                                        <Text size={4} style={{textAlign: 'left'}}>
+                                                            {Util.Functions.MoneyFormat(txnMaxLimit)}
+                                                        </Text>
+                                                    </View>
+                                                    <View style={style.rowWithIcon}>
+
+                                                        <Text style={{textAlign: 'right'}} size={4}>
+                                                            {t('topUp.remainingThisMonth')}
+                                                        </Text>
+                                                        <Text style={{textAlign: 'right'}} size={4}>
+                                                            {Util.Functions.MoneyFormat(monthlyLimit - consumedLimit)}
+                                                        </Text>
                                                     </View>
                                                 </View>
-                                            }
+
+
+                                                {
+                                                    [
+                                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
+                                                    ].indexOf(props.txnType) > -1 &&
+                                                    <View style={style.row}>
+                                                        <Text size={4} style={{}}>
+                                                            Exchange Rate
+                                                        </Text>
+                                                        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                                            <Amount
+                                                                amount={Util.Functions.MoneyFormat(parseFloat(1))}
+                                                                amountStyle={{fontSize: Util.Functions.FontSize(4)}}
+                                                                currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
+                                                                currency={Util.Constants.CURRENCIES_LIST.SAR}
+                                                                isNumberBold={false}/>
+                                                            <Text size={5}> = </Text>
+                                                            <Amount
+                                                                amount={Util.Functions.MoneyFormat(parseFloat(props.exchangeRate))}
+                                                                amountStyle={{fontSize: Util.Functions.FontSize(4)}}
+                                                                currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
+                                                                currency={props.amount2Currency} isNumberBold={false}/>
+                                                        </View>
+                                                    </View>
+                                                }
+                                                <View style={style.row}>
+
+                                                    <Text size={4} style={{}}>
+                                                        {t('topUp.currentBalance')}
+                                                    </Text>
+
+                                                    <Amount
+                                                        amount={Util.Functions.MoneyFormat(parseFloat(reduxState.UserDetails.availableBalance))}
+                                                        amountStyle={{fontSize: Util.Functions.FontSize(4)}}
+                                                        currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
+                                                        currency={'SAR'}/>
+                                                </View>
+                                            </View>}
+                                        {
+                                            props.showIncludeFeesToggle === true &&
                                             <View style={style.row}>
 
                                                 <Text size={4} style={{}}>
-                                                    {t('topUp.currentBalance')}
+                                                    {t('topUp.includeFees')}
                                                 </Text>
-
-                                                <Amount
-                                                    amount={Util.Functions.MoneyFormat(parseFloat(reduxState.UserDetails.availableBalance))}
-                                                    amountStyle={{fontSize: Util.Functions.FontSize(4)}}
-                                                    currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
-                                                    currency={'SAR'}/>
+                                                <Switcher value={includeFeesFlag} upperFunction={onFeesChange}/>
                                             </View>
-                                        </View>}
-                                    {
-                                        props.showIncludeFeesToggle === true &&
-                                        <View style={style.row}>
-
-                                            <Text size={4} style={{}}>
-                                                {t('topUp.includeFees')}
-                                            </Text>
-                                            <Switcher value={includeFeesFlag} upperFunction={onFeesChange}/>
-                                        </View>
-                                    }
-                                </View>
+                                        }
+                                    </View>
                                 }
                                 {
                                     props.message ?
@@ -331,11 +332,16 @@ const Pages_EnterAmt = (props: Props) => {
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
                                         Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
                                     ].indexOf(props.txnType) > -1 &&
                                     <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
                                            component={SelectInput} style={{marginVertical: 10}}
                                            options={Util.Constants.PURPOSE_OF_TRANSFER}/>
+                                }
+                                {
+                                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM === props.txnType &&
+                                    <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
+                                           component={SelectInput} style={{marginVertical: 10}}
+                                           options={Util.Constants.MONEY_GRAM_PURPOSE_OF_TRANSFER}/>
                                 }
                                 {
                                     [

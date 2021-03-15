@@ -2,9 +2,9 @@
 import * as React from 'react';
 import {View, StyleSheet} from 'react-native';
 import style from './style';
-import Text from "../Text";
-import {AppStyles} from "../../App.style";
-import {Util} from "../../util";
+import Text from '../Text';
+import {AppStyles} from '../../App.style';
+import {Util} from '../../util';
 
 type Props = {
     amount: number,
@@ -12,13 +12,16 @@ type Props = {
     amountSize: number,
     currencySize: number,
     amountStyle: Object,
-    currencyStyle: Object
+    currencyStyle: Object,
+    isNumberBold: boolean
 };
 export const Amount = (props: Props) => {
     return (
         <View style={style.mainContainer}>
-            <Text weight={'bold'} size={props.amountSize} style={[style.amount, props.amountStyle]}>{props.amount}</Text>
-            <Text weight={'light'} size={props.currencySize} style={[style.currency, props.currencyStyle]}>{props.currency}</Text>
+            <Text weight={props.isNumberBold === true ? 'bold' : 'regular'} size={props.amountSize}
+                  style={[style.amount, props.amountStyle]}>{props.amount}</Text>
+            <Text weight={'light'} size={props.currencySize}
+                  style={[style.currency, props.currencyStyle]}>{props.currency}</Text>
         </View>
     );
 };
@@ -26,5 +29,6 @@ export const Amount = (props: Props) => {
 Amount.defaultProps = {
     currency: 'SAR',
     amountSize: 16,
-    currencySize: 4
-}
+    currencySize: 4,
+    isNumberBold: true,
+};

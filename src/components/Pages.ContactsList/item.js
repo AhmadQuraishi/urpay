@@ -1,6 +1,7 @@
 // @flow
 import * as React from 'react';
 import {View, Image} from 'react-native';
+import CountriesISO from 'country-iso-3-to-2';
 import API from '../../api';
 import style from './style';
 import Text from '../Text';
@@ -21,7 +22,8 @@ import {ContactDetails} from './contactDetails';
 export type ContactItemPropsType = {
     id: string,
     name: string,
-    type: 'mobile' | 'beneficiaries',
+    type: 'mobile' | 'beneficiaries' | 'internationalBenef',
+    countryCode?: string,
     secondRow: string,
     img?: string,
     isUrPay: boolean,
@@ -68,7 +70,7 @@ export const SendMoney_Item = (props: ContactItemPropsType) => {
     };
 
     const closeModal = () => {
-        contactModalRef.current.onClose();
+        contactModalRef.current?.onClose();
     };
 
     const closeContacts = () => {
@@ -82,7 +84,7 @@ export const SendMoney_Item = (props: ContactItemPropsType) => {
     };
 
     const getActionsList = () => {
-        if (props.type === 'beneficiaries') {
+        if (props.type === 'beneficiaries' || props.type === 'internationalBenef') {
             return ([
                 {label: 'Details', action: showContactDetail},
                 {label: 'Delete', action: deleteBeneficiary},
@@ -132,6 +134,14 @@ export const SendMoney_Item = (props: ContactItemPropsType) => {
                         <View style={{flexDirection: 'row', alignItems: 'center'}}>
                             <Icon name={'SarieLogo'} width={25} height={25} fill={AppStyles.primary_color_2}/>
                             <Flag size={24} code={'SA'} type={'flat'} style={{marginLeft: 5}}/>
+                        </View>
+                    }
+                    {
+                        props.type === 'internationalBenef' &&
+                        <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                            <Icon name={'Moneygram'} width={25} height={25} fill={AppStyles.primary_color_2}/>
+                            <Flag size={24} code={CountriesISO(props.countryCode)} type={'flat'}
+                                  style={{marginLeft: 5}}/>
                         </View>
                     }
                 </View>

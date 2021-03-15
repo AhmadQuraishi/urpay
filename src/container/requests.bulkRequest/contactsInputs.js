@@ -32,7 +32,7 @@ export const Requests_BulkRequest_ContactsInput = (props: Props) => {
     const profileImgType = props.img ? 'img' : 'text';
 
     if (props.selectedTab === 0) {
-        let evenSplitAmt = parseFloat(props.txnAmt) / (props.selectedContacts.length + (props.includeMe === true ? 1 : 0));
+        let evenSplitAmt = parseFloat(props.txnAmt) / (props.selectedContacts.length + ((props.includeMe === true && props.selectedContacts.length > 1) ? 1 : 0));
         if (isNaN(evenSplitAmt)) {
             evenSplitAmt = 0;
         }

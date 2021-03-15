@@ -176,9 +176,10 @@ export const Cards = (props: Props) => {
     };
 
     const transferAction = () => {
-        dispatch(SetComingSoon(true));
-        return;
+       // dispatch(SetComingSoon(true));
+        props.navigation.push(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER,{cardDetails:cardDetails});
     };
+
     const transactionsListStatus = (isEmpty: booelan) => {
         if (isEmpty === false) {
             disableTxnModalSlider.current = true;

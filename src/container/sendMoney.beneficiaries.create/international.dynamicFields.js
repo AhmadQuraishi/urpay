@@ -102,15 +102,6 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-            <Field name={`_idType`} component={SelectInput} validate={validateStaticFields.bind(this, 'mandatory')}
-                   label={'ID Type'} placeholder={'Please select'}
-                   options={Util.Constants.MONEY_GRAM_ID_TYPES_OPTIONS} style={style.fieldStyle}/>
-            <Field name={`_id`} component={InputField} validate={validateStaticFields.bind(this, 'mandatory')}
-                   label={'ID'} placeholder={'Please enter'} style={style.fieldStyle}/>
-            <Field name={`_occupation`} component={SelectInput}
-                   label={'Occupation'} validate={validateStaticFields.bind(this, 'mandatory')}
-                   placeholder={'Please select'}
-                   options={Util.Constants.MONEY_GRAM_OCCUPATION_OPTIONS} style={style.fieldStyle}/>
             <Field name={`_firstName`} label={'First Name'} keyboardType={'default'}
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
@@ -131,11 +122,6 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    component={SelectInput} options={Util.Constants.RELATION_SHIP_LIST}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-            <Field name={`_purposeOfTransfer`} label={'Purpose of transfer'}
-                   component={SelectInput} options={Util.Constants.MONEY_GRAM_PURPOSE_OF_TRANSFER}
-                   validate={validateStaticFields.bind(this, 'mandatory')}
-                   style={style.fieldStyle}/>
-
             {
                 props.values._deliveryOption === 'BANK_DEPOSIT' &&
                 <Field name={`_iban`} label={'Account Number'} keyboardType={'numeric'}

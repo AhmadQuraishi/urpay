@@ -29,6 +29,7 @@ export type BeneficiaryDataTobeSharedType = {
     iban: string,
     fullName: string,
     relationship: string,
+    otherRelationship:string,
     bankCode: string,
     bankName: string,
     type: string,
@@ -126,6 +127,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                             iban: values.iban,
                             fullName: values.fullName,
                             relationship: values.relationship,
+                            otherRelationship: values.other,
                             bankCode: values.bankCode,
                         };
                         setShowEnterAmt(true);
@@ -148,6 +150,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                                 iban: values.iban,
                                 fullName: values.fullName,
                                 relationship: values.relationship,
+                                otherRelationship: values.other,
                                 bankName: bankDetails?.label,
                                 bankCode: values.bankCode,
                                 type: API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL,
@@ -160,6 +163,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                         iban: values.iban,
                         fullName: values.fullName,
                         relationship: values.relationship,
+                        otherRelationship: values.other,
                         bankCode: values.bankCode,
                     };
                     setShowEnterAmt(true);

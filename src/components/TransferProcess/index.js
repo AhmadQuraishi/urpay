@@ -471,7 +471,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 receiverFirstName: props.sendTo.firstName,
                 receiverLastName: props.sendTo.lastName,
                 receiverPhoneCountryCode: '966',
-                purposeOfTransaction: props.sendTo.purposeOfTransaction,
+                purposeOfTransaction: enterAmtScreenDetails.purposeOfTransfer,
                 accountNumber: props.sendTo.iban,
                 receiveAgentID: props.sendTo.agentId,
                 receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},

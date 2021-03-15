@@ -63,7 +63,7 @@ class Beneficiaries extends BeneficiariesMapping {
     }
 
     async deleteBeneficiary(req: DeleteBeneficiaryReqType): any {
-        const FUNCTION_URL = `v1/beneficiaries`;
+        const FUNCTION_URL = `v1/beneficiaries/delete`;
 
         const requestData = this.deleteBeneficiaryReq(req);
         const msgRqHdr: APIHeaderType = {};

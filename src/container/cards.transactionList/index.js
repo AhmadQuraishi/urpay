@@ -107,19 +107,21 @@ export const LastTransactionList = (props) => {
                   {
 
                     txnList.CreditCardTransactionList.map((x, index) => {
-                      // {
-                      //   console.log(x.CreditTransactionDetails.Description);
-                      // }
+                      {
+                        console.log(x.CreditTransactionDetails);
+                        console.log("x.CreditTransactionDetails.ItemCategory.CategoryCode");
+                        console.log(x.CreditTransactionDetails);
+                      }
                       const title = i18n.language === "en" ? x.CreditTransactionDetails.CardAcceptorName : x.CreditTransactionDetails.CardAcceptorName;
                       const data = {
                         ItemId: x.CreditTransactionDetails.ItemId,
                         logoType: "text",
                         icon: {
                           icon: "null",
-                          bg: Util.Functions.GetNameBgColor(x.CreditTransactionDetails.CardAcceptorName + " "),
+                          bg: Util.Functions.GetNameBgColor(x.CreditTransactionDetails.CardAcceptorLocation + " "),
                           color: AppStyles.base_color_10,
                         },
-                        type: Util.Functions.CreditCardTransactionType(x.CreditTransactionDetails.ItemType),
+                        type: Util.Functions.CreditCardTransactionType(x.CreditTransactionDetails.ItemCategory.CategoryCode),
                         subTitle: x.CreditTransactionDetails.Description,
                         dateTime: new Date(x.CreditTransactionDetails.TransactionDate).toDateString(),
                         title: x.AdditionalTransactionDetails.CardAcceptorName,
@@ -128,6 +130,8 @@ export const LastTransactionList = (props) => {
                         refCode: x.CreditTransactionDetails.ReferenceCode,
                         cardNum: x.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
                         cardDetails: props.cardDetails,
+                        accountNumber: x.CreditTransactionDetails.AccountNumber,
+                        vPan: x.CreditTransactionDetails.ResponseCardIdentifier.VPan,
 
                       };
                       return (

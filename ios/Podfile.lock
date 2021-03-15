@@ -431,8 +431,8 @@ PODS:
     - Firebase/Messaging (~> 7.0.0)
     - React-Core
     - RNFBApp
-  - RNGestureHandler (1.8.0):
-    - React
+  - RNGestureHandler (1.10.3):
+    - React-Core
   - RNKeychain (6.2.0):
     - React
   - RNPermissions (2.2.2):
@@ -739,7 +739,7 @@ SPEC CHECKSUMS:
   RNDeviceInfo: 80905692dd27fbee9034d7895c92bda29e5a3fc4
   RNFBApp: 2810471bdc092151f20f16a9f8915b1ad70325b2
   RNFBMessaging: 37ea050803005191f1c42ff02234353225429c07
-  RNGestureHandler: 7a5833d0f788dbd107fbb913e09aa0c1ff333c39
+  RNGestureHandler: a479ebd5ed4221a810967000735517df0d2db211
   RNKeychain: b8e0711b959a19c5b057d1e970d3c83d159b6da5
   RNPermissions: 067727df624665d4a6c8e2cffcc172ba608b96ed
   RNReanimated: dd8c286ab5dd4ba36d3a7fef8bff7e08711b5476
@@ -752,4 +752,4 @@ SPEC CHECKSUMS:
 
 PODFILE CHECKSUM: 14fc713a1d2b5aa39cfe3a9105fa1f18d863c019
 
-COCOAPODS: 1.10.0
+COCOAPODS: 1.10.1

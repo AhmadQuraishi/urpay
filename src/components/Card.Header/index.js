@@ -28,6 +28,7 @@ const [left,setLeft]=React.useState(null)
                         style={{
                           height: props.height, backgroundColor: "transparent", alignItems: "flex-start",
                           justifyContent: "flex-start",
+
                         }}>
        <View style={style.header}>
 

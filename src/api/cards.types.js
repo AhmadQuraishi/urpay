@@ -462,7 +462,11 @@ export type CardClaimManageReqType = {
     UserName: string,
     Memo: string,
     ExternalReference: string
-  }
+  },
+  Channel: string,
+  AmountFlag: string,
+  ClaimType: string,
+  CreditCustomer: boolean
 
 }
 export type CardClaimManageResType = {

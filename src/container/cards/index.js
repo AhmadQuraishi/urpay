@@ -1,7 +1,17 @@
 // @flow
-import * as React from 'react';
-import {Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions ,Platform} from 'react-native';
-import {useTranslation} from 'react-i18next';
+import * as React from "react";
+import {
+    Text,
+    RefreshControl,
+    StyleSheet,
+    View,
+    ScrollView,
+    Animated,
+    TouchableOpacity,
+    Dimensions,
+    Platform,
+} from "react-native";
+import { useTranslation } from "react-i18next";
 import {AppHeader} from '../../components/AppHeader';
 import {Cards_CreditCard2} from '../../components/Cards.CreditCard2';
 import {Card_Header} from '../../components/Card.Header';
@@ -41,7 +51,7 @@ export const Cards = (props: Props) => {
     const [data, setData] = React.useState(null);
     const reduxState: ReducerTypes = useSelector(state => state);
     const scrollRef = React.useRef();
-    const [heightHead, setHeightHead] = React.useState(100);
+    const [heightHead, setHeightHead] = React.useState(80);
     const [showCardDetails, setShowCardDetails] = React.useState(false);
     const [vPan, setvPan] = React.useState(null);
     const [cardDetails, setCardDetails] = React.useState(null);
@@ -56,12 +66,14 @@ export const Cards = (props: Props) => {
     const [topDetails, setTopDetails] = React.useState(-40);
     const [length, setLength] = React.useState(0);
     const [priority, setPriority] = React.useState();
+    const [refreshing, setRefreshing] = React.useState(false);
 
 
     React.useEffect(() => {
         const unsubscribe = props.navigation.addListener("focus", () => {
+
             setCardDetails(null);
-            setHeightHead(100);
+            setHeightHead(80);
             setTop(0);
             setTopDetails(-40);
             setvPan(null);
@@ -128,6 +140,7 @@ export const Cards = (props: Props) => {
                 setCardDetailsProp({
                     earned: response.body.accountDetailsList[0].accountDetails.availableBalance,
                     renewedOn: response.body.cardDetailsList[0].cardDetails.expiryDate,
+                    cardStatus: response.body.cardDetailsList[0].cardDetails.cardStatus,
                 });
             }
         } catch (e) {
@@ -182,8 +195,8 @@ export const Cards = (props: Props) => {
     };
 
     const transferAction = () => {
-       // dispatch(SetComingSoon(true));
-        props.navigation.push(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER,{cardDetails:cardDetails});
+        // dispatch(SetComingSoon(true));
+        props.navigation.push(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, { cardDetails: cardDetails });
     };
 
     const transactionsListStatus = (isEmpty: booelan) => {
@@ -191,17 +204,21 @@ export const Cards = (props: Props) => {
             disableTxnModalSlider.current = true;
         }
     };
-
+    const onRefresh = React.useCallback(() => {
+        callAPI(0);
+    }, []);
     const moveCard = async (index, vPanCard, priority) => {
 
         // bindActionCreators({ SetIsTabsShowing}, dispatch);
         //dispatch(SetIsTabsShowing(false))
         await getCardDetails(vPanCard);
-        setHeightHead(200);
-        setTopCards(-60);
+        setRefreshing(false);
+        setHeightHead(300);
+        setTopCards(-100);
         setTop(50);
-        console.log("__________________PRIORITY PLEASE WORK__________________");
-        console.log(priority);
+
+        // console.log("__________________PRIORITY PLEASE WORK__________________");
+        // console.log(priority);
         setPriority(priority);
 
         if (length === 1) {
@@ -260,6 +277,14 @@ export const Cards = (props: Props) => {
         if (showCardDetails)
             setShowCardDetails(false);
     };
+    const cardProduct = (cardProductCode) => {
+
+        const label = Util.Constants.PRODUCTS[cardProductCode];
+        return (<View><Text style={{
+            fontSize: 18,
+            fontWeight: "600", color: "white", alignSelf: "center", marginBottom: 20,
+        }}>{label}</Text></View>);
+    };
     return (
       <>
           <ScrollView contentContainerStyle={{
@@ -267,31 +292,34 @@ export const Cards = (props: Props) => {
               backgroundColor: AppStyles.body_bg_color_4,
 
           }} showsVerticalScrollIndicator={false}
-                      ref={scrollRef} style={{}}>
+                      ref={scrollRef}
+          >
               {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
               <Card_Header leftIcon={left}
                            rightIcon={{ action: benefits, label: t("general.benefits") }} height={heightHead}>
-                  {cardDetails ?
-                    <Cards_BalanceCards amt={cardDetails.accountDetailsList[0].accountDetails.availableBalance}
-                                        label={"Available Limit"} action={transferAction}
-                                        actionText={"Transfer"} /> : null}
+                  {cardDetails ? <>
+                      <View
+                        style={{ zIndex: 3 }}>{cardProduct(cardDetails.cardDetailsList[0].cardProduct.productCode)}</View>
+                      <Cards_BalanceCards amt={cardDetails.accountDetailsList[0].accountDetails.availableBalance}
+                                          label={"Available Limit"} action={transferAction}
+                                          actionText={"Transfer"} /></> : null}
               </Card_Header>
               <CardDetailsContext.Provider value={{ cardDetails: cardDetails }}>
                   {
                       data === null ?
                         <ActivityIndicator />
                         :
-                        <>
+                        (data.length ? <>
                             {/*//  contentContainerStyle={{ height: 200 * data.length}}
                                    */}
                             {/*  <ScrollView  showsVerticalScrollIndicator={false}*/}
-                                {/*              ref={scrollRef}>*/}
-                                {/*<View style={style.cardContainer}>*/}
-                                {
-                                    animationListTransform.map((card, index) => {
-                                        const cardInfo = data[index];
-                                        const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
-                                        const priority = cardInfo.accountDetailsList[0].accountDetails.priority;
+                            {/*              ref={scrollRef}>*/}
+                            {/*<View style={style.cardContainer}>*/}
+                            {
+                                animationListTransform.map((card, index) => {
+                                    const cardInfo = data[index];
+                                    const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
+                                    const priority = cardInfo.accountDetailsList[0].accountDetails.priority;
 
                                         {
                                             console.log(cardInfo.accountDetailsList[0]);
@@ -320,7 +348,7 @@ export const Cards = (props: Props) => {
                                                                              maskPan={cardInfo.cardDetails.responseCardIdentifier.maskedPan}
                                                                              style={style.cards} key={index}
                                                                              cardDetails={cardDetailsProp}
-                                                                             onDetailsPress={() => navigateToDetails()}
+                                                                             onDetailsPress={navigateToDetails}
                                                       />
 
                                                       {cardDetails ? null :
@@ -337,17 +365,17 @@ export const Cards = (props: Props) => {
                                               </>
                                             );
                                         },
-                                    )
-                                }
-                                {
-                                    cardDetails ? null :
-                                        <View style={[style.addButton, {top: top, paddingBottom: 20}]}>
-                                            <AddCardButton top={top} title={'Add New Card'} onPress={addNewCard}/>
-                                        </View>
-                                }
-                                {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
-                                {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
-                            </>
+                                )
+                            }
+                            {
+                                cardDetails ? null :
+                                  <View style={[style.addButton, { top: top, paddingBottom: 20 }]}>
+                                      <AddCardButton top={top} title={"Add New Card"} onPress={addNewCard} />
+                                  </View>
+                            }
+                            {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
+                            {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
+                        </> : <></>)
                     }
                     {
                         cardDetails ?

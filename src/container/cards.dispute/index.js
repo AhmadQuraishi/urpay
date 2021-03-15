@@ -49,15 +49,38 @@ export const Card_Dispute = (props: Props) => {
   const onSubmit = async (values: { reasonForDispute: string, disputeDescription: string }) => {
 
     try {
+      console.log("props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan");
+      console.log(props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
       const response = await API.API_Calls.Cards.cardClaimManage({
-          TlogId: 571,
+          TlogId: 570,
           OperationMode: "create",
-          ClaimReason: values.reasonForDispute,
+          CardIdentifier: {
+            Vpan: "0001000000000068",
+          },
+          NewClaimStatus: 0,
+          ClaimAmount: {
+            Amount: 100,
+            Currency: {
+              AlphaCode: "SAR",
+              CurrCode: "682",
+            },
+          },
+          ClaimReason: "30",
           AccountIdentifier:
-            { InstitutionCode: "0001" },
+            {
+              AccountNumber: "4068200010000296",
+              InstitutionCode: "0001",
+            },
           UserMemo: {
             Memo: values.disputeDescription,
+            ExternalReference: "string",
+            UserName: "username"
+            ,
           },
+          Channel: "CTX",
+          AmountFlag: "F",
+          ClaimType: "15",
+          CreditCustomer: "false",
         },
       );
 

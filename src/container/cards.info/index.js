@@ -106,6 +106,8 @@ export const Cards_Info = (props: Props) => {
 
   const close = () => {
     setPassed(null);
+    props.close();
+
 
   };
 

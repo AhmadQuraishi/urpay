@@ -34,6 +34,7 @@ export const Cards_Details = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const [disabled, setDisabled] = React.useState(false);
     const [lockUCard, setLockUCard] = React.useState("");
+    const [action, setAction] = React.useState("");
     //const [label, setLabel] = React.useState();
 
 
@@ -120,14 +121,14 @@ export const Cards_Details = (props: Props) => {
         // });
     };
     const dispute = () => {
-        dispatch(SetComingSoon(true));
-        return;
+        // dispatch(SetComingSoon(true));
+        // return;
         // console.log(props.cardDetails);
         //
-        // props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE_LIST, {
-        //     vPan: props.vPan,
-        //     cardDetails: props.cardDetails,
-        // });
+        props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE, {
+            vPan: props.vPan,
+            cardDetails: props.cardDetails,
+        });
     };
     const paymentControl = () => {
         dispatch(SetComingSoon(true));
@@ -201,10 +202,10 @@ export const Cards_Details = (props: Props) => {
                   actions.map((action, index) => (
                       <TouchableOpacity disabled={disabled} key={index} onPress={action.action}
                                         style={style.actionContainer}>
-                          <Icon name={action.icon} width={20} height={20}
+                          <Icon name={action.icon} width={18} height={18}
                                 fill={AppStyles.base_color_2} />
-                          <Text weight={"regular"} size={5}
-                                style={{ color: AppStyles.base_color_2, marginTop: 2 }}>
+                          <Text
+                            style={{ color: AppStyles.base_color_2, marginTop: 2, fontSize: 12 }}>
                               {action.label}
                           </Text>
                       </TouchableOpacity>
@@ -237,16 +238,16 @@ export const Cards_Details = (props: Props) => {
                                           <Text style={{
                                               color: AppStyles.base_color_1,
                                               marginTop: 2,
-                                              fontSize: 12,
+                                              fontSize: 15,
                                               fontWeight: "700",
                                           }}>{elements.title}
                                           </Text>
                                           <Text weight={"900"} size={1}
                                                 style={{
-                                                      color: AppStyles.base_color_1,
-                                                      marginTop: 4,
-                                                      fontSize: 12,
-                                                  }}>
+                                                    color: AppStyles.base_color_1,
+                                                    marginTop: 4,
+                                                    fontSize: 13,
+                                                }}>
                                                 {elements.summary}
                                             </Text>
                                         </View>

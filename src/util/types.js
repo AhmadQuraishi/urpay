@@ -102,9 +102,11 @@ export interface FunctionsInterface {
 
     ShakeAnimation(animationVar: any): void,
 
-    GetProfileImageURI(imgName: string, size: 'small' | 'medium'): string
+    GetProfileImageURI(imgName: string, size: "small" | "medium"): string
 
     GetNameBgColor(name: string): string,
+
+    ColorCode(cardStatus: string): string,
 
     /**
      * second aprameter will tell if first time or not

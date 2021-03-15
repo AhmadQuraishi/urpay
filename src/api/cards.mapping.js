@@ -612,14 +612,14 @@ class CardsMapping {
   cardClaimManageReq(req: CardClaimManageReqType): any {
     return ({
       OperationMode: req.OperationMode,
-      // CardIdentifier: {
-      //   Pan: req.CardIdentifier.Pan,
-      //   Vpan: req.CardIdentifier.Vpan,
-      //   SequenceNumber: req.CardIdentifier.SequenceNumber || undefined,
-      //   ExpiryDate: req.CardIdentifier.ExpiryDate || undefined,
-      // },
+      CardIdentifier: {
+        // Pan: req.CardIdentifier.Pan,
+        Vpan: req.CardIdentifier.Vpan,
+        // SequenceNumber: req.CardIdentifier.SequenceNumber || undefined,
+        // ExpiryDate: req.CardIdentifier.ExpiryDate || undefined,
+      },
       AccountIdentifier: {
-        //AccountNumber: req.AccountIdentifier.AccountNumber || undefined,
+        AccountNumber: req.AccountIdentifier.AccountNumber || undefined,
         InstitutionCode: req.AccountIdentifier.InstitutionCode || undefined,
         // Currency: {
         //   CurrCode: req.AccountIdentifier.Currency.CurrCode || undefined,
@@ -627,22 +627,27 @@ class CardsMapping {
         // },
         // UniqueId: req.AccountIdentifier.UniqueId || undefined,
       },
-      TlogId: req.TlogId || undefined,
+      TlogId: req.TlogId,
       // ClaimId: req.ClaimId || undefined,
-      // NewClaimStatus: req.NewClaimStatus || undefined,
-      // ClaimAmount: {
-      //   Amount: req.ClaimAmount.Amount || undefined,
-      //   Currency: {
-      //     currCode: req.ClaimAmount.Currency.CurrCode || undefined,
-      //     alphaCode: req.ClaimAmount.Currency.AlphaCode || undefined,
-      //   },
-      // },
-      ClaimReason: req.ClaimReason || undefined,
-      UserMemo: {
-        //UserName: req.UserMemo.UserName || undefined,
-        Memo: req.UserMemo.Memo || undefined,
-        //ExternalReference: req.UserMemo.ExternalReference || undefined,
+      NewClaimStatus: req.NewClaimStatus,
+      ClaimAmount: {
+        Amount: req.ClaimAmount.Amount,
+        Currency: {
+          CurrCode: req.ClaimAmount.Currency.CurrCode,
+          AlphaCode: req.ClaimAmount.Currency.AlphaCode,
+        },
       },
+      ClaimReason: req.ClaimReason,
+      UserMemo: {
+        UserName: req.UserMemo.UserName,
+        Memo: req.UserMemo.Memo,
+        ExternalReference: req.UserMemo.ExternalReference,
+      },
+      Channel: req.Channel,
+      AmountFlag: req.AmountFlag,
+      ClaimType: req.ClaimType,
+
+      CreditCustomer: req.CreditCustomer,
     });
 
   }

@@ -130,7 +130,7 @@ class Cards extends CardsMapping {
     }
 
     async cardClaimManage(req: CardClaimManageReqType): any {
-        const FUNCTION_URL = `v1/cards/claims/manage`;
+        const FUNCTION_URL = `v1/cards/claim/manage`;
 
         const requestData = this.cardClaimManageReq(req);
         const msgRqHdr: APIHeaderType = {};

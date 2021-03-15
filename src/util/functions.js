@@ -1605,58 +1605,36 @@ class Functions {
     }
 
     CreditCardTransactionType(type) {
+
+
+        // item category
+        // Purchase Code : 0001, 0002, 0003, 0004, 0007, 0008, 0071, 0072, 0073, 0074, 0075, 0076, 0077, 0078, 0079, 0080, 0081, 0082
+        // ECOMM Code: 0083, 0084, 0085, 0086, 0087, 0088, 0089, 0090, 0091, 0092
+        // ATM: 0023, 0024, 0025, 0026, 0029, 0030
+
+
         switch (type) {
-            case 1:
-                return "Transaction";
+            case "0001" || "0002" || "0003" || "0004" || "0007" || "0008" || "0071" || "0072" || "0073" || "0074" || "0075" || "0076" || "0077" || "0078" || "0079" || "0080" || "0081" || "0082":
+                return "Purchase Code";
                 break;
-            case 2:
-                return "Card-related fee ";
+            case "0083" || "0084" || "0085" || "0086" || "0087" || "0088" || "0089" || "0090" || "0091" || "0092":
+                return "ECOMM Code ";
                 break;
-            case 3:
-                return "Card-related fee ";
+            case "0023" || "0024" || "0025" || "0026" || "0029" || "0030":
+                return "ATM";
                 break;
-            case 4:
-                return "Interest";
-                break;
-            case 5:
-                return "Payment";
-                break;
-            case 6:
-                return "Late payment penalty";
-                break;
-            case 7:
-                return "Over limit penalty";
-                break;
-            case 8:
-                return "Credit adjustment";
-                break;
-            case 9:
-                return "Debit adjustment";
-                break;
-            case 10:
-                return "Account-related fee";
-                break;
-            case 11:
-                return "Payment plan credit adjustment";
-                break;
-            case 12:
-                return "Payment plan debit adjustment";
-                break;
-            case 13:
-                return "Due installment (Interest)";
-                break;
-            case 14:
-                return "Due installment (principle)";
-                break;
-            case 15:
-                return "Due installment credit adjustment";
-                break;
-            case 16:
-                return "Transaction";
-                break;
-            case 17:
-                return "Debit for a cancelled payment plan";
-                break;
+
+        }
+    }
+
+
+    ColorCode(cardStatus: string): string {
+
+        switch (cardStatus) {
+            case ("03" || "04" || "05" || "07" || "08" || "23" || "24" || "30" || "06"):
+                return "red";
+            default:
+                return "black";
         }
     }
 
@@ -1666,8 +1644,8 @@ class Functions {
 
     PasscodeValidation(passcode: string): boolean {
         //check same number
-        const sequenceCheck = '0123456789012345789';
-        const sameNumRegExp = new RegExp('^([0-9])\\1*$');
+        const sequenceCheck = "0123456789012345789";
+        const sameNumRegExp = new RegExp("^([0-9])\\1*$");
         return (sameNumRegExp.test(passcode) === false && sequenceCheck.indexOf(passcode) === -1);
     }
 

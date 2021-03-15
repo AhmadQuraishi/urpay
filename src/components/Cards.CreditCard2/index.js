@@ -21,7 +21,6 @@ type Props = {
     cardNum: string,
     userName: string,
     style?: any,
-
 };
 export const Cards_CreditCard2 = (props: Props) => {
     const {t} = useTranslation();
@@ -64,15 +63,16 @@ export const Cards_CreditCard2 = (props: Props) => {
                     <View style={style.textContainer}>
                         <View style={style.dateContainer}>
                             <View>
-                                <Text size={0.1} weight={'bold'} style={style.cardNumber}>
-                                    {'Expires'}
+                                <Text size={0.1} weight={"bold"} style={style.cardNumber}>
+                                    {"EXPIRES"}
                                 </Text>
-                                <Text size={0.1} weight={'bold'} style={style.cardNumber}>
-                                    {'on'}
+                                <Text size={0.1} weight={"bold"} style={style.cardNumber}>
+                                    {"END OF"}
                                 </Text
                                 ></View>
-                            <Text size={0.1} weight={'bold'} style={style.cardNumber}>
-                                {props.cardDetails ? (<>{(new Date(props.cardDetails.renewedOn).toString().slice(4, 7)) + '/'}
+                            <View></View>
+                            <Text size={0.1} weight={"bold"} style={style.cardNumber}>
+                                {props.cardDetails ? (<>{(new Date(props.cardDetails.renewedOn).toString().slice(4, 7)) + "/"}
                                     {new Date(props.cardDetails.renewedOn).toString().slice(13, 16)}</>) : null}
                             </Text>
                         </View>
@@ -85,16 +85,16 @@ export const Cards_CreditCard2 = (props: Props) => {
             {
                 props.cardDetails ? (
                     <View>
-                        <TouchableOpacity onPress={props.onDetailsPress}>
+                        <TouchableOpacity onPress={props.onDetailsPress} style={{ top: 170 }}>
                             <View style={style.centerTab}>
                                 <Card style={style.cardTab}>
-                                    <Text style={style.tabText}>{t('general.cardInformation')}</Text>
-                                    <Icon name={'RightArrow'} width={10} height={10}
-                                          fill={AppStyles.base_color_2} style={style.icon}/>
+                                    <Text style={style.tabText}>{t("general.cardInformation")}</Text>
+                                    <Icon name={"RightArrow"} width={10} height={10}
+                                          fill={AppStyles.base_color_2} style={style.icon} />
                                 </Card>
                             </View>
                         </TouchableOpacity>
-                        <CardDetails cardDetails={props.cardDetails}/>
+                        <CardDetails cardDetails={props.cardDetails} />
                     </View>
                 ) : null
             }

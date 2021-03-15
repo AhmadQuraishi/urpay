@@ -10,7 +10,7 @@ type Props = {
 export const Cards_WalletToWallet_Select = (props: Props) => {
     return (
         <PageContainer withPadding={false} withScroll={false}>
-            <AppHeader leftIcon={'Cancel'} headerText={'Select from account'}/>
+            <AppHeader leftIcon={{icon: 'Cancel', action: props.close}} headerText={'Select from account'}/>
         </PageContainer>
     );
 };

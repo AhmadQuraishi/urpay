@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
+import {View, TouchableOpacity} from 'react-native';
 import style from './style';
 import {AppStyles} from '../../App.style';
 import Text from '../../components/Text';
@@ -14,7 +14,7 @@ type Props = {
 };
 export const Cards_WalletToWallet_SelectionField = (props: Props) => {
     return (
-        <View style={{flexDirection: 'column'}}>
+        <TouchableOpacity onPress={props.onClick} style={{flexDirection: 'column'}}>
             <Text size={5} weight={'regular'} style={[style.label]}>
                 {props.label}
             </Text>
@@ -24,6 +24,6 @@ export const Cards_WalletToWallet_SelectionField = (props: Props) => {
                     {props.currency}
                 </Text>
             </View>
-        </View>
+        </TouchableOpacity>
     );
 };

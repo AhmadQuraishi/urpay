@@ -36,7 +36,7 @@ export const Card_WalletToWallet = (props: Props) => {
             }
         };
 
-        const selectedField = (type: 'from' | 'to') => {
+        const selectedFieldAction = (type: 'from' | 'to') => {
             setSelectedField(type);
         };
 
@@ -51,15 +51,15 @@ export const Card_WalletToWallet = (props: Props) => {
                     <AppHeader headerText={t('cards.walletToWallet')} leftIcon={{icon: 'Back', action: goBack}}
                                style={{backgroundColor: AppStyles.primary_color_2}}/>
                     <PageContainer withScroll={true} withPadding={true} style={{paddingTop: 20}}>
-                        <Cards_WalletToWallet_SelectionField onClick={selectedField.bind(this, 'from')} label={'From'}
+                        <Cards_WalletToWallet_SelectionField onClick={selectedFieldAction.bind(this, 'from')} label={'From'}
                                                              currency={'USD'} countryCode={'US'}/>
-                        <Cards_WalletToWallet_SelectionField onClick={selectedField.bind(this, 'to')} label={'To'}
+                        <Cards_WalletToWallet_SelectionField onClick={selectedFieldAction.bind(this, 'to')} label={'To'}
                                                              currency={'SAR'} countryCode={'SA'}/>
                     </PageContainer>
                 </PageContainer>
                 {
                     selectedField !== null &&
-                    <SliderModal ref={modalRef} onClose={closeWalletSelection} isModal={false}
+                    <SliderModal ref={modalRef} onClose={closeWalletSelection.bind(this, true)} isModal={false}
                                  heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>
                         <Cards_WalletToWallet_Select close={closeWalletSelection}/>
                     </SliderModal>

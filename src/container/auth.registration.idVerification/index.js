@@ -117,7 +117,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
                 break;
             case 'absher':
                 if(ExtraValidation){
-                    this.setState({verificationType:"yakeen" });
+                    this.setState({verificationType:"yakeen", });
                 }
                 else{
                 this.setState({verificationType: null});

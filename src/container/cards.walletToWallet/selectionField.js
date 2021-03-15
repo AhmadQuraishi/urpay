@@ -10,6 +10,7 @@ type Props = {
     label: string,
     countryCode: string,
     currency: string,
+    onClick: ()=>void,
 };
 export const Cards_WalletToWallet_SelectionField = (props: Props) => {
     return (
@@ -18,7 +19,7 @@ export const Cards_WalletToWallet_SelectionField = (props: Props) => {
                 {props.label}
             </Text>
             <View style={style.field}>
-                <Flag size={24} code={props.countryCode} type={'flat'} style={{marginRight:10}}/>
+                <Flag size={24} code={props.countryCode} type={'flat'} style={{marginRight: 10}}/>
                 <Text weight={'bold'} size={5} style={AppStyles.base_color_1}>
                     {props.currency}
                 </Text>

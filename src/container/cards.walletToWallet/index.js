@@ -20,7 +20,7 @@ import {Cards_WalletToWallet_SelectionField} from './selectionField';
 
 export const Card_WalletToWallet = (props: Props) => {
         const reduxState: ReducerTypes = useSelector(state => state);
-        const [showWallet, setShowWallet] = React.useState(false);
+        const [selectedField, setSelectedField] = React.useState(null);
         const modalRef = React.useRef();
         const {t} = useTranslation();
 
@@ -30,10 +30,14 @@ export const Card_WalletToWallet = (props: Props) => {
 
         const closeWalletSelection = (isModal: boolean) => {
             if (isModal === true) {
-                setShowWallet(false);
+                setSelectedField(null);
             } else {
                 modalRef.current.onClose();
             }
+        };
+
+        const selectedField = (type: 'from' | 'to') => {
+            setSelectedField(type);
         };
 
 
@@ -47,12 +51,14 @@ export const Card_WalletToWallet = (props: Props) => {
                     <AppHeader headerText={t('cards.walletToWallet')} leftIcon={{icon: 'Back', action: goBack}}
                                style={{backgroundColor: AppStyles.primary_color_2}}/>
                     <PageContainer withScroll={true} withPadding={true} style={{paddingTop: 20}}>
-                        <Cards_WalletToWallet_SelectionField label={'From'} currency={'USD'} countryCode={'US'}/>
-                        <Cards_WalletToWallet_SelectionField label={'To'} currency={'SAR'} countryCode={'SA'}/>
+                        <Cards_WalletToWallet_SelectionField onClick={selectedField.bind(this, 'from')} label={'From'}
+                                                             currency={'USD'} countryCode={'US'}/>
+                        <Cards_WalletToWallet_SelectionField onClick={selectedField.bind(this, 'to')} label={'To'}
+                                                             currency={'SAR'} countryCode={'SA'}/>
                     </PageContainer>
                 </PageContainer>
                 {
-                    showWallet &&
+                    selectedField !== null &&
                     <SliderModal ref={modalRef} onClose={closeWalletSelection} isModal={false}
                                  heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>
                         <Cards_WalletToWallet_Select close={closeWalletSelection}/>

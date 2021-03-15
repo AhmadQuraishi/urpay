@@ -42,7 +42,7 @@ const Profile_KYC = (props) => {
                 return;
             }
             try {
-                await Util.SharedProcess.GetConsumerDetails(reduxState.UserDetails.consumerId);
+                await Util.SharedProcess.GetConsumerDetails(reduxState.UserDetails.consumerId,true);
                 resolve();
                 onCancel();
             } catch (e) {

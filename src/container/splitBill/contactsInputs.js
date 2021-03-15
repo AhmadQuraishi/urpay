@@ -18,6 +18,7 @@ type Props = {
     setSelectedContacts: any,
     txnDetails: any,
     values: Object,
+    includeMe: boolean,
     isMyContribution?: boolean,
     totalAmt?: number,
     setFieldValue: (fieldName: string, value: string)=>void,
@@ -27,7 +28,7 @@ type Props = {
 }
 export const SplitBill_ContactsInput = (props: Props) => {
     const profileImgType = props.img ? 'img' : 'text';
-    const evenSplitAmt = parseFloat(props.txnAmt) / (props.selectedContacts.length + 1);
+    const evenSplitAmt = parseFloat(props.txnAmt) / (props.selectedContacts.length + (props.includeMe === true ? 1 : 0));
     const fieldValue = props.values.amt ? parseFloat(props.values.amt[props.mobile]) : 0;
 
     if (props.selectedTab === 0 && props.isMyContribution !== true && fieldValue.toFixed(2) !== evenSplitAmt.toFixed(2)) {

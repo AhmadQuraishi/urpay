@@ -12,7 +12,8 @@ import type {MoneyRequestInterface} from './moneyRequest.types';
 import type {GeneralInterface} from './general.types';
 import type {BeneficiariesInterface} from './beneficiaries.types';
 import type {HelpCenterInterface} from './helpCenter.types';
-import type { CardsInterface } from "./cards.types";
+import type {CardsInterface} from './cards.types';
+import type {MoneyGramsInterface} from './moneygram.types';
 
 export interface IndexInterface {
     getErrorMessage(error?: string, e?: any): string,
@@ -35,7 +36,8 @@ export interface IndexInterface {
         MoneyRequest: MoneyRequestInterface,
         HelpCenter: HelpCenterInterface,
         General: GeneralInterface,
-        Cards:CardsInterface,
+        Cards: CardsInterface,
         Beneficiaries: BeneficiariesInterface,
+        MoneyGram: MoneyGramsInterface
     }
 }

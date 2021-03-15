@@ -55,11 +55,15 @@ export const Cards_Add_SelectTheme = (props: Props) => {
             }
         };
 
+        const setSelectedTheme = (index: number) => {
+
+        };
+
         const submit = async () => {
             try {
                 let addressRole;
                 const cardType = address.type === 'plastic' ? API.CONSTANTS.CARDS_TYPE.PLASTIC : API.CONSTANTS.CARDS_TYPE.DIGITAL;
-                const cardProduct = Util.Constants.CARDS_PRODUCTS_LIST[selectedCardIndex].id;
+                const cardProduct = Util.Constants.CARDS_PRODUCTS_LIST[props.route.params.cardIndex].id;
                 if (address.type === 'plastic') {
                     addressRole = address.address.isDefault === true ? API.CONSTANTS.CARDS_ADDRESS_ROLE.DEFAULT : API.CONSTANTS.CARDS_ADDRESS_ROLE.OTHER;
                 }
@@ -102,13 +106,13 @@ export const Cards_Add_SelectTheme = (props: Props) => {
                                    style={{paddingTop: 20, paddingBottom: 20, flex: 1}}>
                         <View style={{flex: 1}}>
                             <Title title={'SELECT THEME'}/>
-                            <Cards_SelectCard_CardsList setSelectedCardIndex={setSelectedCard}
+                            <Cards_SelectCard_CardsList setSelectedCardIndex={setSelectedTheme}
                                                         selectedCardIndex={props.route.params.cardIndex}/>
                             <CardsList_CardsType setAddress={setAddress}/>
                             {/*<Cards_SelectCard_Features selectedCardIndex={selectedCardIndex}/>*/}
                         </View>
-                    <Button label={"Select"} action={submit}
-                            disabled={address.type === "plastic" && address.address === null} type={"primary"}
+                        <Button label={'Select'} action={submit}
+                                disabled={address.type === 'plastic' && address.address === null} type={'primary'}
                                 style={{marginTop: 20}}/>
                     </PageContainer>
                 </PageContainer>

@@ -1,0 +1,189 @@
+// @flow
+import type {APIResponseType, WalletTypes} from '../util/types';
+import {GetBeneficiariesReqType, GetBeneficiariesResType} from './beneficiaries.types';
+
+
+export interface MoneyGramsInterface {
+    getMoneyGramBeneficiaryDynamicFields(req: GetMoneyGramBeneficiaryDynamicFieldsReqType): Promise<{ body: GetMoneyGramBeneficiaryDynamicFieldsResType } & APIResponseType>,
+
+    getMoneyGramLookup(req: GetMoneyGramLookupReqType): Promise<{ body: GetMoneyGramLookupResType } & APIResponseType>,
+
+    validateMoneyGramTransfer(req: ValidateMoneyGramTransferReqType): Promise<{ body: ValidateMoneyGramTransferResType } & APIResponseType>
+
+    executeMoneyGramTransfer(req: ExecuteMoneygramReqType): Promise<{ body: ExecuteMoneygramRestype } & APIResponseType>
+}
+
+
+export type  GetMoneyGramBeneficiaryDynamicFieldsReqType = {
+    receiveCountry: string,
+    deliveryOption: string,
+    receiveCurrency: string,
+    receiveAgentID?: string,
+
+}
+export type GetMoneyGramBeneficiaryDynamicFieldsResType = {
+    xmlTag: string,
+    visibility: string,
+    fieldLabel: string,
+    displayOrder: number,
+    fieldCategory: string,
+    fieldCategoryLabel: string,
+    dynamic: boolean,
+    fieldMax: number,
+    fieldMin: number,
+    dataType: string,
+    enumerated: boolean,
+    defaultValue: string,
+    validationRegEx: string,
+    arrayName: string,
+    arrayLength: number,
+    exampleFormat: string,
+    enumeratedValues: {
+        enumeratedValueInfo:
+            {
+                value: string,
+                label: string
+            }[]
+
+    }
+
+}[]
+
+export type GetMoneyGramLookupReqType = {
+    countryCode?: string,
+    returnCountriesList?: boolean,
+    returnCountryCurrenciesList?: boolean,
+    returnStatesList?: boolean,
+    returnCurrenciesList?: boolean,
+    returnDeliveryOptionsList?: boolean
+}
+
+export type GetMoneyGramLookupResType =
+    {
+        countriesList: {
+            baseReceiveCurrency?: string,
+            countryCode: string,
+            countryLegacyCode?: string,
+            countryName?: string,
+            directedSendCountry?: boolean,
+            isZipCodeRequired?: boolean,
+            mgDirectedSendCountry?: boolean,
+            receiveActive?: boolean,
+            sendActive?: boolean
+        }[],
+        countryCurrenciesList:
+            {
+                agentManaged?: string,
+                baseCurrency: string,
+                checkDigitAlg?: string,
+                countryCode: string,
+                deliveryOption?: string,
+                indicativeRateAvailable?: boolean,
+                localCurrency: string,
+                mgManaged?: string,
+                receiveAgentAbbreviation?: string,
+                receiveAgentId?: string,
+                receiveCurrency: string,
+                validationExprs?: string
+            }[],
+        statesList:
+            {
+                countryCode: string,
+                stateProvinceCode: string,
+                stateProvinceName?: string
+            }[],
+        currenciesList?:
+            {
+                currencyCode: string,
+                currencyName?: string,
+                currencyPrecision?: number
+            }[],
+        deliveryOptionsList?:
+            {
+                deliveryOption?: string,
+                deliveryOptionId: number,
+                deliveryOptionName?: string,
+                dssOption?: string
+            }[]
+
+
+    }
+
+export type  ValidateMoneyGramTransferReqType = {
+    sourceConsumerId?: string,
+    sourceWalletNumber?: string,
+    deliveryOption?: string,
+    sendAmount?: number,
+    sendCurrency?: string,
+    transactionRequestType?: 'PAY_MONEY_GRAM',
+    promoCode?: string,
+    purposeOfTransaction?: string,
+    sourceOfIncome?: string,
+    senderIntendedUseOfMGIServices?: string,
+    destinationState?: string,
+    receiveCountry?: string,
+    receiveCurrency?: string,
+    receiverFirstName: string,
+    receiverMiddleName?: string,
+    receiverLastName?: string,
+    receiverLastName2?: string,
+    receiverAddress?: string,
+    receiverCity?: string,
+    receiverPhoneNumber?: string,
+    receiverDateOfBirth?: string,
+    receiverCountryOfBirth?: string,
+    receivercitizenship?: string,
+    receiverIdNumber?: string,
+    receiverIdType?: string,
+    receiverIdIssuanceCountry?: string,
+    receiverOccupation?: string,
+    receiverRelationship?: string,
+    receiverPhoneCountryCode: string,
+    accountNumber: string,
+    receiveAgentID?: string,
+    receiverDynamicFields?: {
+        keyValuePair?:
+            {
+                fieldName?: string,
+                fieldValue?: string
+            }[]
+
+    }
+}
+
+export type ValidateMoneyGramTransferResType = {
+    executeBody: any,
+    token: string,
+    feeInfo: {
+        exchangeRateApplied: number,
+        estimatedReceiveAmount?: number,
+        estimatedReceiveCurrency?: string,
+        estimatedExchangeRate?: number,
+        sendAmounts: {
+            sendAmount: number,
+            sendCurrency: string,
+            totalSendFees: number,
+            totalDiscountAmount: number,
+            totalSendTaxes: number,
+            totalAmountToCollect: number
+        },
+        receiveAmounts: {
+            payoutCurrency: string,
+            totalReceiveFees: number,
+            totalReceiveTaxes: number,
+            totalReceiveAmount: number
+        }
+    }
+}
+
+export type ExecuteMoneygramReqType = any;
+export type ExecuteMoneygramRestype = {
+    transactionReferenceId: string,
+    referenceNumber: string,
+    partnerConfirmationNumber: string,
+    partnerName: string,
+    expectedDateOfDelivery: string,
+    transactionDateTime: string,
+}
+
+

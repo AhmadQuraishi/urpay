@@ -93,7 +93,8 @@ export const en = {
           COUT_SARIE_EXPRESS: "COUT SARIE EXPRESS",
           CIN_BANK: "CIN BANK",
           CIN_SARIE: "Incoming Local Transfer",
-          CONSUMER_MONEY_REQUEST: "CONSUMER MONEY REQUEST",
+          PAY_MONEY_GRAM: 'Money Gram',
+            CONSUMER_MONEY_REQUEST: "CONSUMER MONEY REQUEST",
           MERCHANT_PAYMENT_REQUEST: "MERCHANT PAYMENT REQUEST",
           SEND_MONEY: "SEND MONEY",
           COUT_BANK_ACCOUNT: "COUT BANK ACCOUNT",
@@ -284,6 +285,7 @@ export const en = {
             3: `The number entered doesn't belong to URPay customer. Would you like to proceed by sending a request`,
             4: 'Your money request in the amount',
             5: 'Your card request has been submitted successfully. You are on your way to richer banking experience.',
+            6: 'Your transfer with ID',
         },
     },
     successPage: {
@@ -381,6 +383,11 @@ export const en = {
         save: 'Save',
         relationship: 'Relationship',
         other: 'Other',
+        internationalCreation: {
+            country: 'Country',
+            currency: 'Currency',
+            deliveryOption: 'Delivery Option',
+        },
         messages: {
             1: 'Enter full name',
             2: 'Enter the relationship',

@@ -29,7 +29,7 @@ class Beneficiaries extends BeneficiariesMapping {
     }
 
     async getBeneficiaries(req: GetBeneficiariesReqType): any {
-        const FUNCTION_URL = `v1/beneficiaries`;
+        const FUNCTION_URL = `v1/beneficiaries/list`;
 
         const requestData = this.getBeneficiariesReq(req);
         const msgRqHdr: APIHeaderType = {};
@@ -46,7 +46,7 @@ class Beneficiaries extends BeneficiariesMapping {
     }
 
     async createBeneficiary(req: CreateBeneficiaryReqType): any {
-        const FUNCTION_URL = `v1/beneficiaries`;
+        const FUNCTION_URL = `v1/beneficiaries/create`;
 
         const requestData = this.createBeneficiaryReq(req);
         const msgRqHdr: APIHeaderType = {};
@@ -63,7 +63,7 @@ class Beneficiaries extends BeneficiariesMapping {
     }
 
     async deleteBeneficiary(req: DeleteBeneficiaryReqType): any {
-        const FUNCTION_URL = `v1/beneficiaries`;
+        const FUNCTION_URL = `v1/beneficiaries/delete`;
 
         const requestData = this.deleteBeneficiaryReq(req);
         const msgRqHdr: APIHeaderType = {};

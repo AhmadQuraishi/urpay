@@ -55,9 +55,9 @@ export const Requests_BulkRequest = (props: Props) => {
         const unmountOnFocus = props.navigation.addListener('focus', () => {
             dispatch(SetIsTabsShowing(false));
 
-            setTimeout(()=>{
+            setTimeout(() => {
                 setIsContactsOpen(true);
-            },1000)
+            }, 1000);
         });
         const unmountOnBlur = props.navigation.addListener('blur', () => {
             setSelectedContacts([]);
@@ -69,7 +69,6 @@ export const Requests_BulkRequest = (props: Props) => {
             unmountOnFocus();
         });
     }, []);
-
 
 
     const addNewContactToggle = () => {
@@ -216,7 +215,7 @@ export const Requests_BulkRequest = (props: Props) => {
                                             </View>
 
                                             {
-                                                ((includeMe === true && selectedContacts.length > 0) || (selectedContacts.length > 1)) &&
+                                                (selectedContacts.length > 1) &&
                                                 <>
                                                     <Title title={'Split Between'}
                                                            style={{marginBottom: 20}}/>
@@ -228,7 +227,7 @@ export const Requests_BulkRequest = (props: Props) => {
                                             }
 
                                             {
-                                                includeMe === true &&
+                                                includeMe === true && selectedContacts.length > 1 &&
                                                 <Requests_BulkRequest_ContactsInput
                                                     shakeRef={shakeRef}
                                                     selectedTab={selectedTab}
@@ -265,18 +264,21 @@ export const Requests_BulkRequest = (props: Props) => {
                                                         img={getContactImgAndName(mobile).img}/>
                                                 ))
                                             }
-                                            <View style={{
-                                                flexDirection: 'row',
-                                                justifyContent: 'space-between',
-                                                alignItems: 'center',
-                                                marginTop: 10,
-                                            }}>
-                                                <Text size={5}>Include Me</Text>
-                                                <Switcher
-                                                    value={includeMe}
-                                                    upperFunction={changeIncludeMeFlag}
-                                                />
-                                            </View>
+                                            {
+                                                selectedContacts.length > 1 &&
+                                                <View style={{
+                                                    flexDirection: 'row',
+                                                    justifyContent: 'space-between',
+                                                    alignItems: 'center',
+                                                    marginTop: 10,
+                                                }}>
+                                                    <Text size={5}>Include Me</Text>
+                                                    <Switcher
+                                                        value={includeMe}
+                                                        upperFunction={changeIncludeMeFlag}
+                                                    />
+                                                </View>
+                                            }
                                             <TouchableOpacity onPress={addNewContactToggle}
                                                               hitSlop={{top: 10, bottom: 10, left: 5, right: 5}}
                                                               style={style.addIconContainer}>

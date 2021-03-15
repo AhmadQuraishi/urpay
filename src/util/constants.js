@@ -78,6 +78,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         BULK_TRANSFER: 'BULK_TRANSFER',
         PAY_MERCHANT_QR: 'PAY_MERCHANT_QR',
         CIN_SARIE: 'CIN_SARIE',
+        PAY_MONEY_GRAM: 'PAY_MONEY_GRAM',
     };
 
     TRANSACTION_TYPES = {
@@ -282,6 +283,58 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         // PHYSICAL_CARD: { label: "Physical Card", value: "1" | "2" },
         // DIGITAL_CARD: { label: "Digital Card", value: "4" },
     };
+
+    MONEY_GRAM_ID_TYPES_OPTIONS = [
+        {label: 'Alien ID', value: 'ALN'},
+        {label: 'International ID', value: 'INT'},
+        {label: 'Social Security', value: 'SSN'},
+        {label: 'Tax ID', value: 'TAX'},
+    ];
+
+    MONEY_GRAM_PURPOSE_OF_TRANSFER = [
+        {label: 'BUSINESS_EXPENSE', value: 'BUSINESS_EXPENSE'},
+        {label: 'DONATION', value: 'DONATION'},
+        {label: 'EDUCATION_TRAIN', value: 'EDUCATION_TRAIN'},
+        {label: 'GIFT', value: 'GIFT'},
+        {label: 'INVEST_SAVING', value: 'INVEST_SAVING'},
+        {label: 'LEGAL_OBLIGATION', value: 'LEGAL_OBLIGATION'},
+        {label: 'LOAN', value: 'LOAN'},
+        {label: 'TRAVEL_EXPENSES', value: 'TRAVEL_EXPENSES'},
+        {label: 'BILLS', value: 'BILLS'},
+        {label: 'FOOD', value: 'FOOD'},
+        {label: 'MEDICAL', value: 'MEDICAL'},
+        {label: 'PURCHASE_GOODS', value: 'PURCHASE_GOODS'},
+        {label: 'SALARY', value: 'SALARY'},
+        {label: 'I_DO_NOT_KNOW', value: 'I_DO_NOT_KNOW'},
+    ];
+
+    MONEY_GRAM_OCCUPATION_OPTIONS = [
+        {label: 'ADMIN', value: 'ADMIN'},
+        {label: 'AGRICULTURE', value: 'AGRICULTURE'},
+        {label: 'AUTOMOTIVE_SALES', value: 'AUTOMOTIVE_SALES'},
+        {label: 'BANKING', value: 'BANKING'},
+        {label: 'CLERGY', value: 'CLERGY'},
+        {label: 'COMPUTER', value: 'COMPUTER'},
+        {label: 'CUSTOMER_CARE', value: 'CUSTOMER_CARE'},
+        {label: 'EDUCATION', value: 'EDUCATION'},
+        {label: 'ENGINEER', value: 'ENGINEER'},
+        {label: 'FACTORY', value: 'FACTORY'},
+        {label: 'HEALTH_SERVICES', value: 'HEALTH_SERVICES'},
+        {label: 'PUBLIC_OFFICIAL', value: 'PUBLIC_OFFICIAL'},
+        {label: 'RESTAURANT', value: 'RESTAURANT'},
+        {label: 'RETIRED', value: 'RETIRED'},
+        {label: 'STUDENT', value: 'STUDENT'},
+        {label: 'UNEMPLOYED', value: 'UNEMPLOYED'},
+        {label: 'CONSULTING', value: 'CONSULTING'},
+        {label: 'ENTERTAINMENT', value: 'ENTERTAINMENT'},
+        {label: 'EXECUTIVE', value: 'EXECUTIVE'},
+        {label: 'EXPLICIT_SERVICES', value: 'EXPLICIT_SERVICES'},
+        {label: 'HUMAN_RESOURCES', value: 'HUMAN_RESOURCES'},
+        {label: 'LEGAL', value: 'LEGAL'},
+        {label: 'PERSONAL_SERVICES', value: 'PERSONAL_SERVICES'},
+        {label: 'SPORT', value: 'SPORT'},
+        {label: 'ENTREPRENEUR', value: 'ENTREPRENEUR'},
+    ];
 
     //________________________________________ Cards ______________________________
     CARDS_STATUS =

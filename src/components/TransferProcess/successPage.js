@@ -79,6 +79,8 @@ export const TransferProcess_SuccessPage = (props: Props) => {
                 return 'transfer.messages.4';
             case 'issueNewCard':
                 return 'transfer.messages.5';
+            case 'internationalBenef':
+                return 'transfer.messages.6';
             default:
                 return 'transfer.messages.1';
         }
@@ -88,6 +90,8 @@ export const TransferProcess_SuccessPage = (props: Props) => {
         switch (props.transferType) {
             case 'issueNewCard':
                 return 'issueNewCard';
+            case 'internationalBenef':
+                return props.transferType;
             default:
                 return 'transfer';
         }
@@ -96,7 +100,7 @@ export const TransferProcess_SuccessPage = (props: Props) => {
     return (
         <SliderModal ref={passCodeModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
-            <Pages_SuccessPage amt={Util.Functions.MoneyFormat(TransferProcess.txnDetails.total)}
+            <Pages_SuccessPage amt={Util.Functions.MoneyFormat(TransferProcess.txnDetails.total)} id={props.txnId}
                                closeAction={props.close} type={getTxnType()} tabsActions={actionsList()}
                                actionButton={[
                                    {

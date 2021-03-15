@@ -29,7 +29,7 @@ export type BeneficiaryDataTobeSharedType = {
     iban: string,
     fullName: string,
     relationship: string,
-    otherRelationship:string,
+    otherRelationship: string,
     bankCode: string,
     bankName: string,
     type: string,
@@ -47,6 +47,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
         nickname: '',
         relationship: '',
         isSaved: 'false',
+        other: '',
     });
     const [banksList, setBanksList] = React.useState(null);
     const beneficiaryDetails = React.useRef<{ iban: string, fullName: string }>(null);
@@ -99,6 +100,12 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
             navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
         }
     }, []);
+
+    const validateOther = (value) => {
+        if (!value) {
+            return (t('general.messages.1'));
+        }
+    };
 
     const onSubmit = (values: { iban: string, fullName: string, relationship: string, bankCode: string, bankName?: string, nickname: string, isSaved: 'true' | 'false', withSend: 'true' | 'false' }) => {
         return new Promise(async (resolve, reject) => {
@@ -178,6 +185,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
         });
     };
 
+
     if (Beneficiaries_SendMoney_States.selectedTransferType !== 0 || Beneficiaries_SendMoney_States.selectedLocalTransferType !== 1) {
         return null;
     }
@@ -219,6 +227,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                                     values.relationship === '005' &&
                                     <Field name={'other'} placeholder={t('beneficiaries.messages.5')} type={'text'}
                                            keyboardType={'default'}
+                                           validate={validateOther}
                                            label={t('beneficiaries.other')} style={style.fieldStyle}
                                            component={InputField}/>
                                 }

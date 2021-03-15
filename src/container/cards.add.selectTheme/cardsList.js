@@ -41,7 +41,7 @@ export const Cards_SelectCard_CardsList = (props: Props) => {
         <View>
             <Animated.View
                 style={{flexDirection: 'column', alignItems: 'center', justifyContent: 'center', marginTop: 30}}>
-                <Text size={6} weight={'bold'}>{Util.Constants.CARDS_PRODUCTS_LIST[props.selectedCardIndex].themes[selectedIndex].title}</Text>
+                {/*<Text size={6} weight={'bold'}>{Util.Constants.CARDS_PRODUCTS_LIST[props.selectedCardIndex].themes[selectedIndex].title}</Text>*/}
             </Animated.View>
             <Cards_MultipleCreditCardsSelection setSelectedCardId={getSelectedCardIndex}
                                                 style={{marginVertical: 10}}

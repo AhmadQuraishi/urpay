@@ -120,6 +120,7 @@ export const InternationalTransfer = (props: Props): * => {
                 }
             }
             if (deliveryID === undefined) {
+                setAgentId(null);
                 setDeliveryOptions(deliveriesList);
                 setCountryCurrencies(null);
             } else if (currency === undefined) {
@@ -222,7 +223,7 @@ export const InternationalTransfer = (props: Props): * => {
                         deliveryOption: values._deliveryOption,
                         nickName: values._nickname,
                         relationship: values._relationship,
-                        receiverPhoneCountryCode: values._phoneCountryCode,
+                        receiverPhoneCountryCode: values._phoneCountryCode ? values._phoneCountryCode.split('-')[0] : undefined,
                         type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
                         agentId: agentId !== false ? agentId : undefined,
                         iban: values._iban ? values._iban : undefined,

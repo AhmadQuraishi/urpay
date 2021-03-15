@@ -114,6 +114,24 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                 </View>
                 <ScrollView showsVerticalScrollIndicator={false}>
                     <View style={style.padding}>
+                        {
+                            props.transferType === 'internationalBenef' && transferProcessContext.txnDetails?.estimatedAmount === true ?
+                                <View style={{
+                                    borderRadius: 5,
+                                    backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
+                                    paddingVertical: 10,
+                                    paddingHorizontal: 5,
+                                }}>
+                                    <Text size={4} weight={'regular'}
+                                          style={{textAlign: 'center'}}>
+                                        Please take note that due to regulations the recipient will receive
+                                        approximately
+                                        ≈ {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveAmount} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveCurrency}
+                                        {'\n'} 1SAR = {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedExchangeRate} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveCurrency}
+                                    </Text>
+                                </View>
+                                : null
+                        }
                         <View style={[style.row, {marginBottom: 30}]}>
                             <View>
                                 <Text size={2} weight={'light'}
@@ -131,7 +149,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                 }
                                 {
                                     transferProcessContext.sendToDetails?.value2 !== undefined &&
-                                    <Text size={2} weight={'regular'} style={[style.rowSubHeaderColor,]}>
+                                    <Text size={2} weight={'regular'} style={[style.rowSubHeaderColor]}>
                                         {transferProcessContext.sendToDetails?.value2}
                                     </Text>
                                 }

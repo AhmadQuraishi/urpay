@@ -17,7 +17,7 @@ export const Cards_SelectCard_Features = (props: Props) => {
             <View style={style.features_item_container}>
                 <View style={{paddingRight: 10}}>
                     <Text size={5} weight={'regular'} style={{marginBottom: 5}}>{title}</Text>
-                    <Text size={3} weight={'regular'} style={{color: AppStyles.base_color_4}}>{title}</Text>
+                    <Text size={3} weight={'regular'} style={{color: AppStyles.base_color_4}}>{subTitle}</Text>
                 </View>
                 {
                     sideValue.type === null ? null :

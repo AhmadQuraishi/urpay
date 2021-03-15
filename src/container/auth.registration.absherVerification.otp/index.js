@@ -19,11 +19,14 @@ type Props = {
 export const Registration_AbsherVerification_OTP = (props: Props) => {
     const {t} = useTranslation();
     const dispatch = useDispatch();
+    const [showModel,setShowModel]=React.useState(true)
     const reduxState: ReducerTypes = useSelector(state => state);
     const [submitting, setSubmitting] = React.useState(false);
     const otpCounter =React.useRef(0)
     const close = React.useCallback(() => {
-        props.navigation.goBack();
+
+            props.navigation.goBack();
+
     }, []);
 
     const onSubmit = React.useCallback(async (otp: string) => {
@@ -37,8 +40,10 @@ export const Registration_AbsherVerification_OTP = (props: Props) => {
             });
             if (response.withError === true) {
                 setSubmitting(false);
+                console.log("here it is in ",otpCounter.current);
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                if(otpCounter<3){
+                if(otpCounter.current<2){
+                    console.log("here it is");
                     otpCounter.current=otpCounter.current+1
                 }
                 else{
@@ -47,17 +52,26 @@ export const Registration_AbsherVerification_OTP = (props: Props) => {
                 return;
             } else {
                 setSubmitting(false);
+                setShowModel(false)
                 props.route.params.onClose(true);
             }
-        } catch (e) {
-            setSubmitting(false);
-            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'), e);
         }
-    }, []);
+        catch (e) {
+            setSubmitting(false);
+            if(otpCounter.current<2){
+                dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'), e);
+                otpCounter.current=otpCounter.current+1
+            }
+            else{
+                onValidationField()
+
+        }
+    }}, []);
 
     const onValidationField=()=>{
         Util.Functions.Alert("Exceeded The limit", "you have exceeded the OTP Limit but do not worry you will be moved to yqeen", '33', "ok" ,false,async (id, isSuccess) => {
             if (isSuccess) {
+                close()
                 props.route.params.onClose(false,true);
             }
         });
@@ -65,7 +79,7 @@ export const Registration_AbsherVerification_OTP = (props: Props) => {
     }
     return (
         <SliderModal heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}
-                     visible={true} animationType={'slide'} isModal={false}>
+                     visible={showModel} animationType={'slide'} isModal={false}>
             <View style={{flex: 1}}>
                 <OTP close={close} onSubmit={onSubmit} title={t('authentication.absherVerification')}
                      message={t('authentication.messages.3')} submitting={submitting}/>

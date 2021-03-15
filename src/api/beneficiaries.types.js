@@ -44,13 +44,36 @@ export type GetBeneficiariesResType = {
 
 export type CreateBeneficiaryReqType = {
     accountHolderName: string,
+    address: string,
     bankId: string,
     branchCode: string,
     branchName: string,
+    citizenship: string,
+    city: string,
+    countryCode: string,
+    countryOfBirth: string,
+    currency: string,
+    dob: string,
+    fatherName: string,
+    firstName: string,
+    grandFatherName: string,
+    idIssuanceCountry: string,
+    idNumber: string,
+    idType: string,
+    lastName: string,
+    occupation: string,
+    otherRelationship: string,
+    purposeOfTransaction: string,
+    receiverPhoneCountryCode: string,
+    agentId?: string,
+    dynamicFields: {
+        keyValuePair: { fieldName: string, fieldValue: string }[]
+    },
     iban: string,
     mobile: string,
     nickName: string,
     relationship: string,
+    deliveryOption: string,
     type: string
 }
 
@@ -85,6 +108,7 @@ export type GetBeneficiaryDetailsReqType = {
 }
 
 export type GetBeneficiaryDetailsResType = {
+    fullName: string,//this field added from our side and it contain the showing name
     accountHolderName: string,
     bankCode: string,
     bankName: string,
@@ -95,10 +119,29 @@ export type GetBeneficiaryDetailsResType = {
     mobile: string,
     nickName: string,
     partyId: string,
-    relationship: string,
     status: string,
     type: string,
-    userId: string
+    userId: string,
+    address: string,
+    citizenship: string,
+    city: string,
+    countryCode: string,
+    countryOfBirth: string,
+    currency: string,
+    dob: string,
+    fatherName: string,
+    firstName: string,
+    grandFatherName: string,
+    idIssuanceCountry: string,
+    idNumber: string,
+    idType: string,
+    lastName: string,
+    occupation: string,
+    otherRelationship: string,
+    purposeOfTransaction: string,
+    deliveryOption: string,
+    agentId?: string,
+    dynamicFields: { fieldName: string, fieldValue: string }[]
 }
 
 

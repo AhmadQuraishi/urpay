@@ -201,17 +201,30 @@ class Cards extends CardsMapping {
     }
 
     async cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): any {
-        const FUNCTION_URL = `v1/cards/embossing-information`;
-
+        const FUNCTION_URL = `v1/cards/${req.cardId}/risk-preferences`;
         const requestData = this.cardRiskPreferencesInquiryReq(req);
         const msgRqHdr: APIHeaderType = {};
-
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
-            }, {}, msgRqHdr, requestData);
+            }, {}, msgRqHdr);
             return Promise.resolve(this.cardRiskPreferencesInquiryRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async cardRiskPreferencesManage(req: CardRiskPreferencesManageReqType): any {
+        const FUNCTION_URL = `v1/cards/risk-preferences/manage`;
+        const requestData = this.cardRiskPreferencesManageReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.cardRiskPreferencesManageRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

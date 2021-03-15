@@ -1,25 +1,25 @@
 // @flow
 import type { APIResponseStructureType, APIResponseType, WalletTypes } from "../util/types";
 import type {
-  GetCardsDetailsResType, GetCardsDetailsReqType,
-  GetCardsListInquiryReqType, GetCardsListInquiryResType,
-  GetCardFeeResType, GetCardFeeReqType,
-  GetCardEmbossingInfoResType, GetCardEmbossingInfoReqType,
-  CardManageResType, CardManageReqType,
-  CardCancelReqType, CardCancelResType,
-  CardClaimManageReqType, CardClaimManageResType,
-  CardClaimsInquiryResType, CardClaimsInquiryReqType,
-  CardPendingAuthorizationsInquiryReqType,
-  CardPendingAuthorizationsInquiryResType,
-  CardPinManageReqType, CardPinManageResType,
-  CardRiskPreferencesInquiryReqType, CardRiskPreferencesInquiryResType,
-  CardFailoverManageReqType, CardFailoverManageResType, CardIssuanceResType,
-  CardIssuanceReqType, CreditCardTransactionsInquiryReqType,
-  CreditCardTransactionsInquiryResType, CreditCardStatusUpdateInquiryReqType, CreditCardStatusUpdateInquiryResType,
-
-} from "./cards.types";
+    GetCardsDetailsResType, GetCardsDetailsReqType,
+    GetCardsListInquiryReqType, GetCardsListInquiryResType,
+    GetCardFeeResType, GetCardFeeReqType,
+    GetCardEmbossingInfoResType, GetCardEmbossingInfoReqType,
+    CardManageResType, CardManageReqType,
+    CardCancelReqType, CardCancelResType,
+    CardClaimManageReqType, CardClaimManageResType,
+    CardClaimsInquiryResType, CardClaimsInquiryReqType,
+    CardPendingAuthorizationsInquiryReqType,
+    CardPendingAuthorizationsInquiryResType,
+    CardPinManageReqType, CardPinManageResType,
+    CardRiskPreferencesInquiryReqType, CardRiskPreferencesInquiryResType,
+    CardFailoverManageReqType, CardFailoverManageResType, CardIssuanceResType,
+    CardIssuanceReqType, CreditCardTransactionsInquiryReqType,
+    CreditCardTransactionsInquiryResType, CardRiskPreferencesManageReqType,
+    CardRiskPreferencesManageResType,
+} from './cards.types';
+import moment from 'moment';
 import { object } from "yup";
-
 let _ = require("lodash");
 
 class CardsMapping {
@@ -158,12 +158,12 @@ class CardsMapping {
     });
   }
 
-  getCardsListInquiryRes(res: any): { body: GetCardsListInquiryResType } & APIResponseType {
-    const body = res.body;
-    const header = res.header;
-    const httpHeader = res.http_header;
-    let curr;
-    let arrayOfAccounts;
+    getCardsListInquiryRes(res: any): { body: GetCardsListInquiryResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+        let curr;
+        let arrayOfAccounts;
     const validate = this.validate(header);
 
     if (validate !== null) {
@@ -197,119 +197,121 @@ class CardsMapping {
               firstName: x.CardDetails.FirstName,
               lastName: x.CardDetails.LastName,
               fullName: x.CardDetails.FirstName + " " + x.CardDetails.LastName,
-              additional: x.CardDetails.Additional,
-              batchNumber: x.CardDetails.BatchNumber,
-              serviceCode: x.CardDetails.ServiceCode,
-              kinship: x.CardDetails.Kinship,
-              dateOfBirth: x.CardDetails.DateOfBirth,
-              lastActivity: x.CardDetails.LastActivity,
-              lastStatusChangeDate: x.CardDetails.LastStatusChangeDate,
-              activationDate: x.CardDetails.ActivationDate,
-              dateLastIssued: x.CardDetails.DateLastIssued,
-              PVV: x.CardDetails.PVV,
-              userData: x.CardDetails.UserData,
-              userData1: x.CardDetails.UserData1,
-              userData2: x.CardDetails.UserData2,
-              userData3: x.CardDetails.UserData3,
-              userData4: x.CardDetails.UserData4,
-              userData5: x.CardDetails.UserData5,
-              memo: x.CardDetails.Memo,
-              cardAuthorizationParameters: x.CardDetails.CardAuthorizationParameters?.map(elm => (
-                {
-                  position: elm.Position,
-                  value: elm.Value,
-                }))
-              ,
-              l10NTitle: x.CardDetails.L10NTitle,
-              l10NFirstName: x.CardDetails.L10NFirstName,
-              l10NLastName: x.CardDetails.L10NLastName,
-            },
-            cardProduct: {
-              productCode: x.CardProduct.ProductCode,
-            },
+                            additional: x.CardDetails.Additional,
+                            batchNumber: x.CardDetails.BatchNumber,
+                            serviceCode: x.CardDetails.ServiceCode,
+                            kinship: x.CardDetails.Kinship,
+                            dateOfBirth: x.CardDetails.DateOfBirth,
+                            lastActivity: x.CardDetails.LastActivity,
+                            lastStatusChangeDate: x.CardDetails.LastStatusChangeDate,
+                            activationDate: x.CardDetails.ActivationDate,
+                            dateLastIssued: x.CardDetails.DateLastIssued,
+                            PVV: x.CardDetails.PVV,
+                            userData: x.CardDetails.UserData,
+                            userData1: x.CardDetails.UserData1,
+                            userData2: x.CardDetails.UserData2,
+                            userData3: x.CardDetails.UserData3,
+                            userData4: x.CardDetails.UserData4,
+                            userData5: x.CardDetails.UserData5,
+                            memo: x.CardDetails.Memo,
+                            cardAuthorizationParameters: x.CardDetails.CardAuthorizationParameters?.map(elm => (
+                                {
+                                    position: elm.Position,
+                                    value: elm.Value,
+                                }))
+                            ,
+                            l10NTitle: x.CardDetails.L10NTitle,
+                            l10NFirstName: x.CardDetails.L10NFirstName,
+                            l10NLastName: x.CardDetails.L10NLastName,
+                        },
+                        cardProduct: {
+                            productCode: x.CardProduct.ProductCode,
+                        },
 
-            accountDetailsList: (x.LinkedAccountsList.map((elm) => {
-                return _.find(body.AccountDetailsList, (acc) => {
-                  return (acc.AccountDetails.AccountNumber === elm.AccountIdentifier.AccountNumber);
-                });
+                        accountDetailsList: (x.LinkedAccountsList.map((elm) => {
+                                return _.find(body.AccountDetailsList, (acc) => {
+                                    return (acc.AccountDetails.AccountNumber === elm.AccountIdentifier.AccountNumber);
+                                });
 
-              },
-            )).map((details) => ({
-              accountDetails: {
-                availableBalance: details.AccountDetails.AvailableBalance,
-                currency: {
-                  currCode: details.AccountDetails.Currency.CurrCode,
-                  alphaCode: details.AccountDetails.Currency.AlphaCode,
+                            },
+                        )).map((details) => ({
+                            accountDetails: {
+                                availableBalance: details.AccountDetails.AvailableBalance,
+                                currency: {
+                                    currCode: details.AccountDetails.Currency.CurrCode,
+                                    alphaCode: details.AccountDetails.Currency.AlphaCode,
+                                },
+
+                            },
+                        })),
+                        // .map((details) => (
+                        //   { accountDetails:details.map(elm=>(
+                        //       {
+                        //         availableBalance: elm.AvailableBalance,
+                        //         currency: {
+                        //           currCode: elm.Currency.CurrCode,
+                        //           alphaCode:  elm.Currency.AlphaCode,
+                        //
+                        //         },
+                        //       }
+                        //     )) }
+                        //
+                        // )),
+
+                        // _.find(body.AccountDetailsList,(accNumber)=>{
+                        //  x.LinkedAccountsList.map((linked)=>{
+                        //
+                        //    if(accNumber.AccountDetails.AccountNumber === linked.AccountIdentifier.AccountNumber)
+                        //      arrayOfAccounts.push(accNumber)
+                        //
+                        //  })
+                        //   if(accNumber.AccountDetails.AccountNumber === x.LinkedAccountsList[0].AccountIdentifier.AccountNumber)
+                        //     curr=accNumber.AccountDetails.Currency
+                        //   return accNumber.AccountDetails.AccountNumber === x.LinkedAccountsList[0].AccountIdentifier.AccountNumber
+                        //
+                        // }).AccountDetails.AvailableBalance,
+
+
+                    })),
+                    accountDetailsList: body.AccountDetailsList.map(x => ({
+                        accountDetails: {
+                            institutionCode: x.AccountDetails.InstitutionCode,
+                            accountNumber: x.AccountDetails.AccountNumber,
+                            currency: {
+                                currCode: x.AccountDetails.Currency.CurrCode,
+                                alphaCode: x.AccountDetails.Currency.AlphaCode,
+                            },
+                            accountTypeCode: x.AccountDetails.AccountTypeCode,
+                            classId: x.AccountDetails.ClassId,
+                            accountStatus: x.AccountDetails.AccountStatus,
+                            vipFlag: x.AccountDetails.VipFlag,
+                            blockedAmount: x.AccountDetails.BlockedAmount,
+                            unclearCredit: x.AccountDetails.UnclearCredit,
+                            availableBalance: x.AccountDetails.AvailableBalance,
+                            availableBalanceToSpend: x.AccountDetails.AvailableBalanceToSpend,
+                            creditLimit: x.AccountDetails.CreditLimit,
+                            remainingCashLimit: x.AccountDetails.RemainingCashLimit,
+                            userData1: x.AccountDetails.UserData1,
+                            userData2: x.AccountDetails.UserData2,
+                            userData3: x.AccountDetails.UserData3,
+                            userData4: x.AccountDetails.UserData4,
+                            userData5: x.AccountDetails.UserData5,
+                        },
+                    })),
                 },
-
-              },
-            })),
-            // .map((details) => (
-            //   { accountDetails:details.map(elm=>(
-            //       {
-            //         availableBalance: elm.AvailableBalance,
-            //         currency: {
-            //           currCode: elm.Currency.CurrCode,
-            //           alphaCode:  elm.Currency.AlphaCode,
-            //
-            //         },
-            //       }
-            //     )) }
-            //
-            // )),
-
-            // _.find(body.AccountDetailsList,(accNumber)=>{
-            //  x.LinkedAccountsList.map((linked)=>{
-            //
-            //    if(accNumber.AccountDetails.AccountNumber === linked.AccountIdentifier.AccountNumber)
-            //      arrayOfAccounts.push(accNumber)
-            //
-            //  })
-            //   if(accNumber.AccountDetails.AccountNumber === x.LinkedAccountsList[0].AccountIdentifier.AccountNumber)
-            //     curr=accNumber.AccountDetails.Currency
-            //   return accNumber.AccountDetails.AccountNumber === x.LinkedAccountsList[0].AccountIdentifier.AccountNumber
-            //
-            // }).AccountDetails.AvailableBalance,
+            }
+        );
+    }
 
 
-          })),
-          accountDetailsList: body.AccountDetailsList.map(x => ({
-            accountDetails: {
-              institutionCode: x.AccountDetails.InstitutionCode,
-              accountNumber: x.AccountDetails.AccountNumber,
-              currency: {
-                currCode: x.AccountDetails.Currency.CurrCode,
-                alphaCode: x.AccountDetails.Currency.AlphaCode,
-              },
-              accountTypeCode: x.AccountDetails.AccountTypeCode,
-              classId: x.AccountDetails.ClassId,
-              accountStatus: x.AccountDetails.AccountStatus,
-              vipFlag: x.AccountDetails.VipFlag,
-              blockedAmount: x.AccountDetails.BlockedAmount,
-              unclearCredit: x.AccountDetails.UnclearCredit,
-              availableBalance: x.AccountDetails.AvailableBalance,
-              availableBalanceToSpend: x.AccountDetails.AvailableBalanceToSpend,
-              creditLimit: x.AccountDetails.CreditLimit,
-              remainingCashLimit: x.AccountDetails.RemainingCashLimit,
-              userData1: x.AccountDetails.UserData1,
-              userData2: x.AccountDetails.UserData2,
-              userData3: x.AccountDetails.UserData3,
-              userData4: x.AccountDetails.UserData4,
-              userData5: x.AccountDetails.UserData5,
-            },
-          })),
-        },
-      }
-    );
-  }
 
-  getCardFeeReq(req: GetCardFeeReqType): any {
-    return ({
-      CardProductCode: req.cardProductCode,
-      FeeCode: req.feeCode,
-      Vpan: req.vpan,
-    });
-  }
+    getCardFeeReq(req: GetCardFeeReqType): any {
+        return ({
+            CardProductCode: req.cardProductCode,
+            FeeCode: req.feeCode,
+            Vpan: req.vpan,
+        });
+    }
 
 
   getCardFeeRes(res: any): { body: GetCardFeeResType } & APIResponseType {
@@ -905,14 +907,104 @@ class CardsMapping {
 
     cardRiskPreferencesInquiryReq(req: CardRiskPreferencesInquiryReqType): any {
         return ({
-            cardId: req.cardId,
+            cardId:req.cardId,
         });
     }
 
     cardRiskPreferencesInquiryRes(res: any): { body: CardRiskPreferencesInquiryResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        let formData
+        if (body.RiskPreferences===undefined){
+            formData = [
+                {
+                    RestrictionPeriod: {
+                        DateTimeFrom: moment(),
+                        DateTimeTo: moment().add(1, 'year'),
+                    },
+                    CountryRestrictions:{AllAllowed:true},
+                    TransactionTypeRestrictions:{
+                        AllowedList:['1','3'],
+                    }
+                }
+            ]
+        }
+        else {
+            formData = body.RiskPreferences.map(element => ({
+                RestrictionPeriod: {
+                    DateTimeFrom: element.RestrictionPeriod?.DateTimeFrom,
+                    DateTimeTo: element.RestrictionPeriod?.DateTimeTo,
+                },
+                CountryRestrictions: {
+                    AllAllowed: element.CountryRestrictions?.AllAllowed,
+                    NoneAllowed: element.CountryRestrictions?.NoneAllowed,
+                    AllowedList: element.CountryRestrictions?.AllowedList,
+                },
+                MccRestrictions: {
+                    AllAllowed: element.MccRestrictions?.AllAllowed,
+                    NoneAllowed: element.MccRestrictions?.AllAllowed,
+                    AllowedList: element.MccRestrictions?.AllowedList,
+                },
+                TransactionTypeRestrictions: {
+                    AllAllowed: element.TransactionTypeRestrictions?.AllAllowed,
+                    NoneAllowed: element.TransactionTypeRestrictions?.NoneAllowed,
+                    AllowedList: element.TransactionTypeRestrictions?.AllowedList,
+                },
+            }))
+        }
+ return ({
+              body:{
+                  DateTimeFrom:formData[formData.length - 1].RestrictionPeriod.DateTimeFrom,
+                  DateTimeTo: formData[formData.length - 1].RestrictionPeriod.DateTimeTo,
+                  allowedCountries:formData[formData.length - 1].CountryRestrictions.AllAllowed===true?['All']:formData[formData.length - 1].CountryRestrictions?.NoneAllowed===true?[]:formData[formData.length - 1].CountryRestrictions.AllowedList,
+                  transactions:{
+                      atm:formData[formData.length - 1].TransactionTypeRestrictions.NoneAllowed===false?formData[formData.length - 1].TransactionTypeRestrictions.AllowedList.indexOf('1')>-1:false,
+                      eComm:formData[formData.length - 1].TransactionTypeRestrictions.NoneAllowed===false?formData[formData.length - 1].TransactionTypeRestrictions.AllowedList.indexOf('3')>-1:false,
+                  }
+              }
+            });
+    }
 
+    cardRiskPreferencesManageReq(req) {
+        return ({
+            Vpan:req.Vpan,
+            CustomerCode:req.CustomerCode,
+            RiskPreference: {
+                RestrictionPeriod: {
+                    DateTimeFrom:req.DateTimeFrom,
+                    DateTimeTo:req.DateTimeTo,
+                },
+                CountryRestrictions: {
+                    AllAllowed: req.CountryRestrictions[0] === 'All' ? true : false,
+                    NoneAllowed:req.CountryRestrictions.length === 0 ? true : false,
+                    AllowedList:req.CountryRestrictions[0] === 'All' ?[]:req.CountryRestrictions,
+                },
+                MccRestrictions: {
+                    AllAllowed: true,
+                    NoneAllowed:false,
+                   AllowedList:[],
+                },
+                TransactionTypeRestrictions: {
+                    AllAllowed:req.TransactionTypeRestrictions.length === 4 ? true : false,
+                    NoneAllowed:req.TransactionTypeRestrictions.length === 0 ? true : false,
+                  AllowedList:req.TransactionTypeRestrictions,
+                },
+            },
+            Action:'AU',
+        });
+    }
+
+    cardRiskPreferencesManageRes(res: any): { body: CardRiskPreferencesManageResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
         const validate = this.validate(header);
 
         if (validate !== null) {
@@ -923,32 +1015,7 @@ class CardsMapping {
             });
         }
         return ({
-            RiskPreferences: body.RiskPreferences.map(element => ({
-                RestrictionPeriod: {
-                    DateTimeFrom: element.RestrictionPeriod.DateTimeFrom,
-                    DateTimeTo: element.RestrictionPeriod.DateTimeTo,
-                },
-                CountryRestrictions: {
-                    AllAllowed: element.CountryRestrictions.AllAllowed,
-                    NoneAllowed: element.CountryRestrictions.NoneAllowed,
-                    AllowedList: [
-                        element.CountryRestrictions.AllowedList.map(innerElement => (innerElement
-
-                        )),
-                    ],
-                },
-                MccRestrictions: {
-                    AllAllowed: element.MccRestrictions.AllAllowed,
-                    NoneAllowed: element.MccRestrictions.AllAllowed,
-                    AllowedList: element.MccRestrictions.AllowedList.map(innerElement => (innerElement)),
-
-                },
-                TransactionTypeRestrictions: {
-                    AllAllowed: element.TransactionTypeRestrictions.AllAllowed,
-                    NoneAllowed: element.TransactionTypeRestrictions.NoneAllowed,
-                    AllowedList: element.TransactionTypeRestrictions.AllowedList.map(innerElement => (innerElement)),
-                },
-            })),
+            body: {},
         });
     }
 

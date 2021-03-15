@@ -18,14 +18,15 @@ type Props = {
 };
 
 export const Card_Header = (props: Props) => {
-
+console.log("here is your left Icon",props.leftIcon)
+const [left,setLeft]=React.useState(null)
 
 
   return (
-   <>
+   <View >
      <GradientContainer colors={AppStyles.gradiant_color_6}
                         style={{
-                          height: props.height, backgroundColor: "transparant", alignItems: "flex-start",
+                          height: props.height, backgroundColor: "transparent", alignItems: "flex-start",
                           justifyContent: "flex-start",
                         }}>
        <View style={style.header}>
@@ -47,7 +48,7 @@ export const Card_Header = (props: Props) => {
        </View>
 
      </GradientContainer>
-  </>
+  </View>
   );
 };
 

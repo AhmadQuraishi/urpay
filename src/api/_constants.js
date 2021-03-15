@@ -62,6 +62,7 @@ class Constants {
 
     BENEFICIARIES_TYPE = {
         LOCAL: 'LocalBeneficiary',
+        INTERNATIONAL: 'MoneyGram',
     };
 
     BENEFICIARIES_STATUS = {
@@ -107,6 +108,42 @@ class Constants {
     CREDIT_CARD_TYPES = {
         Multicurrency_Card: '0001',
         Classic_Prepaid: '0002',
+    };
+
+    MONEYGRAM_DELIVERY_OPTIONS = {
+        WILL_CALL: 'WILL_CALL',
+        HDS_USD: 'HDS_USD',
+        HDS_LOCAL: 'HDS_LOCAL',
+        HOME_DELIVERY: 'HOME_DELIVERY',
+        CARD_DEPOSIT: 'CARD_DEPOSIT',
+        BANK_DEPOSIT: 'BANK_DEPOSIT',
+        OTHER: 'OTHER',
+
+    };
+    MONEYGRAM_FIELDS_VISIBILITY = {
+        REQUIRED: 'REQ',
+        OPTIONAL: 'OPT',
+    };
+
+    MONEYGRAM_SENDER_USAGE = {
+        BUSINESS_RELATED: 'BUSINESS_RELATED',
+        CHARITY_SUPPORT: 'CHARITY_SUPPORT',
+        FAMILY_FRIENDS_SUPPORT: 'FAMILY_FRIENDS_SUPPORT',
+        THIRD_PARTY: 'THIRD_PARTY',
+    };
+
+    MONEYGRAM_DATA_TYPES = {
+        BOOLEAN: 'boolean',
+        STRING: 'string',
+        INT: 'int',
+        DEC: 'decimal',
+        DATE: 'date',
+        DATE_TIME: 'datetime',
+        TIME: 'time',
+        TEXT: 'text',
+        COUNTRY_CODE: 'cntrycode',
+        LOV: 'enum',
+        BOOLEAN_STRING: 'stringbool',
     };
 }
 

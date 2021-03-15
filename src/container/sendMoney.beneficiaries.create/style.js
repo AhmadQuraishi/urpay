@@ -1,9 +1,9 @@
 import {StyleSheet} from 'react-native';
 
 const style = StyleSheet.create({
-    fieldStyle:{
-        marginBottom:20
-    }
+    fieldStyle: {
+        marginBottom: 20,
+    },
 });
 
-export default style
+export default style;

@@ -26,7 +26,7 @@ export const ContactDetails = (props: Props) => {
     const dispatch = useDispatch();
 
     React.useEffect(() => {
-        if (props.type === 'beneficiaries') {
+        if (props.type === 'beneficiaries' || props.type === 'internationalBenef') {
             getBenDetails();
         }
     }, []);
@@ -39,16 +39,29 @@ export const ContactDetails = (props: Props) => {
                 props.close();
                 return;
             }
-            setDetails({
-                nickName: response.body.nickName,
-                fullName: response.body.accountHolderName,
-                iban: response.body.iban,
-                bankName: response.body.bankName,
-                status: response.body.status,
-                bankCode: response.body.bankCode,
-                type: response.body.type,
-                relationship: response.body.relationShip,
-            });
+            if (props.type === 'beneficiaries') {
+                setDetails({
+                    nickName: response.body.nickName,
+                    fullName: response.body.accountHolderName,
+                    iban: response.body.iban,
+                    bankName: response.body.bankName,
+                    status: response.body.status,
+                    bankCode: response.body.bankCode,
+                    type: response.body.type,
+                    relationship: response.body.relationShip,
+                });
+            } else {
+                setDetails({
+                    nickName: response.body.nickName,
+                    fullName: `${response.body.firstName} ${response.body.lastName}`,
+                    iban: response.body.iban,
+                    bankName: response.body.bankName,
+                    status: response.body.status,
+                    bankCode: '',
+                    type: response.body.type,
+                    relationship: response.body.relationShip,
+                });
+            }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             props.close();

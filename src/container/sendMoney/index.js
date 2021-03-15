@@ -1,16 +1,20 @@
 // @flow
 import * as React from 'react';
 import {View, Keyboard, Modal} from 'react-native';
+import API from '../../api';
 import Pages_ContactsList from '../../components/Pages.ContactsList';
 import {TransferProcess_EnterAmt} from '../../components/TransferProcess/enterAmt';
 import {TransferProcess} from '../../components/TransferProcess';
 import type {TransferTypes} from '../../components/TransferProcess';
-import type {BeneficiaryDetails} from '../../api/beneficiaries.types';
+import type {BeneficiaryDetails, GetBeneficiaryDetailsResType} from '../../api/beneficiaries.types';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {Loader} from '../../components/Loader';
 
 type Props = {};
 export const SendMoney = (props: Props) => {
     const [showEnterAmount, setShowEnterAmount] = React.useState(false);
-    const selectedContactDetails = React.useRef<{ id: string, mobile: string } | BeneficiaryDetails>({
+    const [loading, setLoader] = React.useState(false);
+    const selectedContactDetails = React.useRef<{ id: string, mobile: string } | GetBeneficiaryDetailsResType>({
         id: null,
         mobile: null,
     });
@@ -28,7 +32,14 @@ export const SendMoney = (props: Props) => {
 
     const onContactSelected = React.useCallback((contactDetails) => {
         selectedContactDetails.current = contactDetails;
-        setShowEnterAmount(true);
+
+        console.log('CONTACT: ', contactDetails);
+        if (contactDetails.type === API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL) {
+            //get benef. details
+            getBeneficiaryDetails(contactDetails.id);
+        } else {
+            setShowEnterAmount(true);
+        }
     }, []);
 
 
@@ -40,10 +51,36 @@ export const SendMoney = (props: Props) => {
     };
 
     const getTxnType = (txnDetails): TransferTypes => {
-        if (txnDetails.iban) {
+        if (API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL === txnDetails.type) {
             return 'toBeneficiary';
+        } else if (API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL === txnDetails.type) {
+            return 'internationalBenef';
         } else {
             return 'toMobile';
+        }
+    };
+
+
+    /**
+     * Get beneficiary details incase of international
+     * @param beneficiaryId
+     * @returns {Promise<void>}
+     */
+    const getBeneficiaryDetails = async (beneficiaryId: string) => {
+        try {
+            setLoader(true);
+            const response = await API.API_Calls.Beneficiaries.getBeneficiaryDetails({beneficiaryId: beneficiaryId});
+            setLoader(false);
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                return;
+            }
+            selectedContactDetails.current = {...response.body, _exchangeRate: 5};
+            setShowEnterAmount(true);
+        } catch (e) {
+            setLoader(false);
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            props.close();
         }
     };
 
@@ -52,15 +89,19 @@ export const SendMoney = (props: Props) => {
      * @param txnDetails
      * @returns {string|*|{bankCode: string, iban: string, fullName: string, bankName: string, relationShip: string}}
      */
-    const getSendToDetails = (txnDetails: { id: string, mobile: string } | BeneficiaryDetails) => {
-        if (typeof txnDetails.iban !== 'undefined') {
+    const getSendToDetails = (txnDetails: { id: string, mobile: string } | GetBeneficiaryDetailsResType) => {
+        if (txnDetails.type === API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL) {
             return ({
+                id: txnDetails.id,
                 iban: txnDetails.iban,
                 bankName: txnDetails.bankName,
                 bankCode: txnDetails.bankCode,
                 fullName: txnDetails.accountHolderName,
                 relationShip: txnDetails.relationship,
+                type: txnDetails.type,
             });
+        } else if (txnDetails.type === API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL) {
+            return (txnDetails);
         } else {
             return txnDetails.mobile;
         }
@@ -77,6 +118,7 @@ export const SendMoney = (props: Props) => {
                                  sendTo={getSendToDetails(selectedContactDetails.current)}
                                  close={closeTransferProcess}/>
             }
+            <Loader visible={loading}/>
         </>
     );
 };

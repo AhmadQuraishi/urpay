@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions} from 'react-native';
+import {Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions ,Platform} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import {AppHeader} from '../../components/AppHeader';
 import {Cards_CreditCard2} from '../../components/Cards.CreditCard2';
@@ -176,9 +176,10 @@ export const Cards = (props: Props) => {
     };
 
     const transferAction = () => {
-        dispatch(SetComingSoon(true));
-        return;
+       // dispatch(SetComingSoon(true));
+        props.navigation.push(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER,{cardDetails:cardDetails});
     };
+
     const transactionsListStatus = (isEmpty: booelan) => {
         if (isEmpty === false) {
             disableTxnModalSlider.current = true;

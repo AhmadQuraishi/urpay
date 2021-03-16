@@ -21,8 +21,15 @@ const style = StyleSheet.create({
     alignItems: "flex-end",
   },
   textColor: {
-    color: AppStyles.base_color_3,
+    //color: AppStyles.base_color_3,
+    fontSize: 16,
+    fontWeight: "600",
+
+  },
+  textColor3: {
+    //color: AppStyles.base_color_3,
     fontSize: 12,
+
   },
   textColor2: {
     color: AppStyles.base_color_5,

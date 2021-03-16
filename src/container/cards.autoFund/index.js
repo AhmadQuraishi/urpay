@@ -28,14 +28,19 @@ export const Card_AutoFund = (props: Props) => {
   const { t } = useTranslation();
   const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
   const dispatch = useDispatch();
-  const [switchList, setSwitch] = React.useState(false);
-
+  const [switchList, setSwitch] = React.useState();
+  React.useEffect(() => {
+    console.log("props.priority");
+    console.log(props.route.params.priority);
+    setSwitch(props.route.params.priority);
+  }, []);
 
   const changeAuto = async () => {
     let l;
-    if (switchList) {
+    if (!switchList) {
       l = 1;
     } else l = -1;
+    setSwitch(!switchList);
     try {
 
       const response = await API.API_Calls.Cards.cardFailoverManage({
@@ -53,9 +58,12 @@ export const Card_AutoFund = (props: Props) => {
       });
       if (response.withError === true) {
         console.log("API FAIL OVER DIDNT WORK");
+        setSwitch(!switchList);
+        props.route.params.setPriority(l);
         dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
       } else {
-        setSwitch(!switchList);
+        dispatch(SetToast("Auto funding has been changed successfully", "success"));
+        props.route.params.setPriority(l);
         console.log("API FAIL OVER WORKED");
       }
     } catch (e) {

@@ -1593,14 +1593,48 @@ class Functions {
         }
     }
 
-    LayoutAnimation(animationType: 'easeInEaseOut' | 'spring') {
+    LayoutAnimation(animationType: "easeInEaseOut" | "spring") {
         switch (animationType) {
-            case 'easeInEaseOut':
+            case "easeInEaseOut":
                 LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
                 break;
-            case 'spring':
+            case "spring":
                 LayoutAnimation.configureNext(LayoutAnimation.Presets.spring);
                 break;
+        }
+    }
+
+    CreditCardTransactionType(type) {
+
+
+        // item category
+        // Purchase Code : 0001, 0002, 0003, 0004, 0007, 0008, 0071, 0072, 0073, 0074, 0075, 0076, 0077, 0078, 0079, 0080, 0081, 0082
+        // ECOMM Code: 0083, 0084, 0085, 0086, 0087, 0088, 0089, 0090, 0091, 0092
+        // ATM: 0023, 0024, 0025, 0026, 0029, 0030
+
+
+        switch (type) {
+            case "0001" || "0002" || "0003" || "0004" || "0007" || "0008" || "0071" || "0072" || "0073" || "0074" || "0075" || "0076" || "0077" || "0078" || "0079" || "0080" || "0081" || "0082":
+                return "Purchase Code";
+                break;
+            case "0083" || "0084" || "0085" || "0086" || "0087" || "0088" || "0089" || "0090" || "0091" || "0092":
+                return "ECOMM Code ";
+                break;
+            case "0023" || "0024" || "0025" || "0026" || "0029" || "0030":
+                return "ATM";
+                break;
+
+        }
+    }
+
+
+    ColorCode(cardStatus: string): string {
+
+        switch (cardStatus) {
+            case ("03" || "04" || "05" || "07" || "08" || "23" || "24" || "30" || "06"):
+                return "red";
+            default:
+                return "black";
         }
     }
 
@@ -1610,8 +1644,8 @@ class Functions {
 
     PasscodeValidation(passcode: string): boolean {
         //check same number
-        const sequenceCheck = '0123456789012345789';
-        const sameNumRegExp = new RegExp('^([0-9])\\1*$');
+        const sequenceCheck = "0123456789012345789";
+        const sameNumRegExp = new RegExp("^([0-9])\\1*$");
         return (sameNumRegExp.test(passcode) === false && sequenceCheck.indexOf(passcode) === -1);
     }
 

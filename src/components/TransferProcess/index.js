@@ -67,7 +67,7 @@ export type TransferProcessPropsType = {
     qrType: 'dynamic' | 'static',
 };
 
-type TxnDetailsType = { txnAmt: number, txnCurrency?: string, discount?: string, sendAmt?: string, vatAmt: number, feeAmt: number, total: number, foreignCurrency: string, estimatedAmount?: boolean, moneyGramBodyDetails: ExecuteMoneygramReqType, contactsList?: { mobile: string, amt: number, currency: string }[] }
+type TxnDetailsType = { txnAmt: number, txnCurrency?: string, discount?: string, sendAmt?: string, vatAmt: number, feeAmt: number, total: number, foreignCurrency: string, estimatedAmount?: boolean, moneyGramBodyDetails: ValidateMoneyGramTransferResType, contactsList?: { mobile: string, amt: number, currency: string }[] }
 export type TransferProcessContextTypes = {
     amt: ?number,
     setLoader: (status: boolean)=>void,
@@ -172,7 +172,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     setSendToDetails({
                         value1: `${props.sendTo.firstName} ${props.sendTo.lastName}`,
                         value2: props.sendTo.deliveryOption,
-                        value3: 'Account Number',
+                        value3: props.sendTo.deliveryOption === 'BANK_DEPOSIT' ? 'Account Number' : undefined,
                         value4: props.sendTo.iban,
                     });
                 }
@@ -477,14 +477,15 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
             });
 
+
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 return;
             }
             API.setHeaderData({moneygramSignature: response.body.token});
             setTxnDetails({
-                txnAmt: response.body.feeInfo.estimatedReceiveAmount ? response.body.feeInfo.estimatedReceiveAmount : response.body.feeInfo.receiveAmounts.totalReceiveAmount,
-                txnCurrency: response.body.feeInfo.estimatedReceiveCurrency ? response.body.feeInfo.estimatedReceiveCurrency : response.body.feeInfo.receiveAmounts.payoutCurrency,
+                txnAmt: response.body.feeInfo.estimatedReceiveAmount ? response.body.feeInfo.receiveAmounts.totalReceiveAmount : response.body.feeInfo.receiveAmounts.totalReceiveAmount,
+                txnCurrency: response.body.feeInfo.estimatedReceiveCurrency ? response.body.feeInfo.receiveAmounts.payoutCurrency : response.body.feeInfo.receiveAmounts.payoutCurrency,
                 vatAmt: response.body.feeInfo.sendAmounts.totalSendTaxes,
                 feeAmt: response.body.feeInfo.sendAmounts.totalSendFees,
                 total: response.body.feeInfo.sendAmounts.totalAmountToCollect,

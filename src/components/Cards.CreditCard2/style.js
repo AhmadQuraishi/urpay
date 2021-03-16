@@ -34,6 +34,7 @@ const style = StyleSheet.create({
     color: AppStyles.base_color_10,
     letterSpacing: 1,
     marginBottom: 2,
+
   },
   name: {
     color: AppStyles.base_color_10,
@@ -54,11 +55,12 @@ const style = StyleSheet.create({
   title: {
     color: AppStyles.base_color_5,
     fontSize: 12,
-    fontWeight: "bold",
+
 
   },
   rowContainer: {
-    padding: 10,
+    padding: 20,
+    paddingHorizontal: 40,
     flexDirection: "row",
     justifyContent: "space-evenly",
     top: 199,
@@ -79,15 +81,16 @@ const style = StyleSheet.create({
     borderBottomRightRadius: 10,
     height: 60,
     width: 250,
-    top: 140,
+    // top: 140,
   },
   tabText: {
     //top: -20,
     justifyContent: "center",
     alignContent: "center",
     color: AppStyles.primary_color_2,
+    fontSize: 14,
     fontWeight: "bold",
-    paddingHorizontal: 60,
+    paddingHorizontal: 40,
     paddingVertical: 20,
   },
   centerTab: {
@@ -95,6 +98,7 @@ const style = StyleSheet.create({
     alignItems: "center",
     alignContent: "center",
     justifyContent: "center",
+
   },
   icon: {
     top: 6,
@@ -104,7 +108,7 @@ const style = StyleSheet.create({
   maskPan: {
     color: AppStyles.body_bg_color_5,
     fontWeight: "bold",
-    fontSize: 12,
+    fontSize: 14,
   },
   dateContainer: {
     flexDirection: "row",

@@ -193,7 +193,8 @@ export type GetCardsListInquiryResType = {
                         currCode: string,
                         alphaCode: string,
 
-                    }
+                    },
+              priority: string,
 
                 },
             },
@@ -430,42 +431,46 @@ export type CardCancelReqType = {
 export type CardCancelResType = {}
 
 export type CardClaimManageReqType = {
-    operationMode: string,
-    cardIdentifier?: {
-        pan: string,
-        Vpan: string,
-        sequenceNumber: number,
-        expiryDate: string
+  OperationMode: string,
+  CardIdentifier?: {
+    Pan?: string,
+    Vpan?: string,
+    SequenceNumber?: number,
+    ExpiryDate?: string
+  },
+  AccountIdentifier?: {
+    AccountNumber?: string,
+    InstitutionCode: string,
+    Currency?: {
+      CurrCode?: string,
+      AlphaCode?: string
     },
-    accountIdentifier?: {
-        accountNumber: string,
-        institutionCode: string,
-        currency: {
-            currCode: string,
-            alphaCode: string
-        },
-        uniqueId: string
-    },
-    TlogId?: number,
-    claimId?: number,
-    newClaimStatus?: number,
-    claimAmount?: {
-        amount: number,
-        currency: {
-            currCode: string,
-            alphaCode: string
-        }
-    },
-    claimReason?: string,
-    userMemo?: {
-        userName: string,
-        memo: string,
-        externalReference: string
+    UniqueId?: string
+  },
+  TlogId?: number,
+  ClaimId?: number,
+  NewClaimStatus?: number,
+  ClaimAmount?: {
+    Amount: number,
+    Currency: {
+      CurrCode: string,
+      AlphaCode: string
     }
+  },
+  ClaimReason?: string,
+  UserMemo?: {
+    UserName: string,
+    Memo: string,
+    ExternalReference: string
+  },
+  Channel: string,
+  AmountFlag: string,
+  ClaimType: string,
+  CreditCustomer: boolean
 
 }
 export type CardClaimManageResType = {
-    claimId: string
+  ClaimId: string
 }
 
 export type CardClaimsInquiryReqType = {

@@ -30,19 +30,21 @@ export const Card_Dispute_List = (props: Props) => {
   const { t } = useTranslation();
   const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
   const dispatch = useDispatch();
-
+  React.useEffect(() => {
+    callAPI();
+  }, []);
 
   const cancel = () => {
 
   };
 
 
-  const onSubmit = async (values: { reasonForDispute: string, disputeDescription: string }) => {
-
+  const callAPI = async (val) => {
+    console.log(props.route.params.vPan);
     try {
       const response = await API.API_Calls.Cards.cardClaimsInquiry({
-
-          cardId: props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
+          customerCode: reduxState.UserDetails.consumerId,
+          cardId: props.route.params.vPan,
         },
       );
 
@@ -51,7 +53,9 @@ export const Card_Dispute_List = (props: Props) => {
         console.log("WE REACHED AFTER TH API OF LOCK BUT WITH AN ERROR");
         return;
       } else {
-        dispatch(SetToast("your card has been safely locked", "success"));
+        dispatch(SetToast("list is displaying", "success"));
+        console.log("called successfully");
+        console.log(response);
 
       }
     } catch (e) {
@@ -80,7 +84,6 @@ export const Card_Dispute_List = (props: Props) => {
                                userName={props.route.params.cardDetails.cardDetailsList[0].cardDetails.fullName}
                                maskPan={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan}
                                style={style.cards} key={0}
-              // onDetailsPress={callAPI}
             />
             <Cards_Pockets cardInfo={props.route.params.cardDetails}
                            cardStatus={props.route.params.cardDetails.cardDetailsList[0].cardDetails.cardStatus}
@@ -94,70 +97,10 @@ export const Card_Dispute_List = (props: Props) => {
               marginLeft: 20,
               padding: 15,
             }}>{t("cards.disputeTransaction")}</Text></View>
-          <Form initialValues={{ reasonForDispute: "", disputeDescription: "" }} onSubmit={onSubmit}>
-            {({ handleSubmit, isSubmitting }) => (
-              <FormBody handleKeyboard={false} backgroundColor={"transparent"}>
-                <Field name={"reasonForDispute"} component={InputField} label={t("cards.disputeReason")}
-                       placeholder={t("cards.messages.11")} style={{ marginBottom: 10, flex: 1 }} />
-                <Field name={"disputeDescription"} component={InputField} label={t("cards.disputedDescription")}
-                       multiline={true}
-                       numberOfLines={6} maxLength={512} placeholder={t("cards.messages.11")}
-                       style={{ marginBottom: 10, flex: 1 }} />
-                <Button label={"Confirm"} action={handleSubmit} style={"primary"} />
-              </FormBody>
-            )
-            }
-          </Form>
-        </View>
-      </View>
-      <View style={{ borderTopWidth: 1, marginTop: 100, borderTopColor: AppStyles.base_color_7, padding: 15 }}>
-        <View style={{
-          borderRadius: 5,
-          backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
-          paddingVertical: 10,
-          paddingHorizontal: 5,
-          marginBottom: 20,
-        }}>
-          <Text size={4} weight={"regular"}
-                style={{
-                  textAlign: "center",
-                }}>{t("cards.messages.7")}</Text>
-          <Text size={4} weight={"regular"}
-                style={{
-                  textAlign: "center",
-                }}>{t("cards.messages.9")}</Text>
-        </View>
-        <View style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 10,
-          padding: 10,
-        }}>
 
         </View>
-        {/*{*/}
-        {/*  switchList.limit &&*/}
-        {/*  <Form initialValues={{}} onSubmit={()=>consloe.log('')}>*/}
-        {/*    {({handleSubmit, isSubmitting}) => (*/}
-        {/*      <FormBody handleKeyboard={false} backgroundColor={'transparent'}>*/}
-        {/*        <Field name={'spendingLimit'} component={InputField} label={'Monthly spending limit'}*/}
-        {/*               placeholder={'Please enter amount'} style={{marginBottom: 10, flex: 1}}/>*/}
-        {/*        <Field name={'spendingLimit'} component={InputField} label={'Monthly spending limit'}*/}
-        {/*               placeholder={'Please enter amount'} style={{marginBottom: 10, flex: 1}}/>*/}
-        {/*        <Button label={'Confirm'} action={handleSubmit} style={'primary'}/>*/}
-        {/*      </FormBody>*/}
-        {/*    )*/}
-        {/*    }*/}
-        {/*  </Form>*/}
-        {/*}*/}
-
-        {/*<Button label={i18n.t("cards.cancelCard")} action={cancel}*/}
-        {/*        shape={"round"}*/}
-        {/*        type={"primary"}*/}
-        {/*        style={{marginTop: 20, alignSelf: 'center',width: '100%',}}*/}
-        {/*/>*/}
       </View>
+
     </View>
   );
 };

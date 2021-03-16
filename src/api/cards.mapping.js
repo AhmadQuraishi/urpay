@@ -83,7 +83,7 @@ class CardsMapping {
             cardDetails: {
               responseCardIdentifier: {
                 pan: elm.CardDetails.ResponseCardIdentifier?.Pan,
-                maskedPan: elm.CardDetails.ResponseCardIdentifier?.MaskedPan.replace("_", "***"),
+                maskedPan: elm.CardDetails.ResponseCardIdentifier?.MaskedPan.replace("_", "***").substring(6),
                 vPan: elm.CardDetails.ResponseCardIdentifier?.VPan,
                 seqno: elm.CardDetails.ResponseCardIdentifier?.Seqno,
               },
@@ -183,7 +183,7 @@ class CardsMapping {
             cardDetails: {
               responseCardIdentifier: {
                 pan: x.CardDetails.ResponseCardIdentifier.Pan,
-                maskedPan: x.CardDetails.ResponseCardIdentifier.MaskedPan.replace("_", "***"),
+                maskedPan: x.CardDetails.ResponseCardIdentifier.MaskedPan.replace("_", "***").substring(6),
                 vPan: x.CardDetails.ResponseCardIdentifier.VPan,
                 seqno: x.CardDetails.ResponseCardIdentifier.Seqno,
               },
@@ -241,9 +241,11 @@ class CardsMapping {
                                     currCode: details.AccountDetails.Currency.CurrCode,
                                     alphaCode: details.AccountDetails.Currency.AlphaCode,
                                 },
+                priority: x.LinkedAccountsList[0].Priority,
 
-                            },
-                        })),
+              },
+            })),
+
                         // .map((details) => (
                         //   { accountDetails:details.map(elm=>(
                         //       {
@@ -272,36 +274,37 @@ class CardsMapping {
                         // }).AccountDetails.AvailableBalance,
 
 
-                    })),
-                    accountDetailsList: body.AccountDetailsList.map(x => ({
-                        accountDetails: {
-                            institutionCode: x.AccountDetails.InstitutionCode,
-                            accountNumber: x.AccountDetails.AccountNumber,
-                            currency: {
-                                currCode: x.AccountDetails.Currency.CurrCode,
-                                alphaCode: x.AccountDetails.Currency.AlphaCode,
-                            },
-                            accountTypeCode: x.AccountDetails.AccountTypeCode,
-                            classId: x.AccountDetails.ClassId,
-                            accountStatus: x.AccountDetails.AccountStatus,
-                            vipFlag: x.AccountDetails.VipFlag,
-                            blockedAmount: x.AccountDetails.BlockedAmount,
-                            unclearCredit: x.AccountDetails.UnclearCredit,
-                            availableBalance: x.AccountDetails.AvailableBalance,
-                            availableBalanceToSpend: x.AccountDetails.AvailableBalanceToSpend,
-                            creditLimit: x.AccountDetails.CreditLimit,
-                            remainingCashLimit: x.AccountDetails.RemainingCashLimit,
-                            userData1: x.AccountDetails.UserData1,
-                            userData2: x.AccountDetails.UserData2,
-                            userData3: x.AccountDetails.UserData3,
-                            userData4: x.AccountDetails.UserData4,
-                            userData5: x.AccountDetails.UserData5,
-                        },
-                    })),
-                },
-            }
-        );
-    }
+          })),
+          accountDetailsList: body.AccountDetailsList.map(x => ({
+            accountDetails: {
+              institutionCode: x.AccountDetails.InstitutionCode,
+              accountNumber: x.AccountDetails.AccountNumber,
+
+              currency: {
+                currCode: x.AccountDetails.Currency.CurrCode,
+                alphaCode: x.AccountDetails.Currency.AlphaCode,
+              },
+              accountTypeCode: x.AccountDetails.AccountTypeCode,
+              classId: x.AccountDetails.ClassId,
+              accountStatus: x.AccountDetails.AccountStatus,
+              vipFlag: x.AccountDetails.VipFlag,
+              blockedAmount: x.AccountDetails.BlockedAmount,
+              unclearCredit: x.AccountDetails.UnclearCredit,
+              availableBalance: x.AccountDetails.AvailableBalance,
+              availableBalanceToSpend: x.AccountDetails.AvailableBalanceToSpend,
+              creditLimit: x.AccountDetails.CreditLimit,
+              remainingCashLimit: x.AccountDetails.RemainingCashLimit,
+              userData1: x.AccountDetails.UserData1,
+              userData2: x.AccountDetails.UserData2,
+              userData3: x.AccountDetails.UserData3,
+              userData4: x.AccountDetails.UserData4,
+              userData5: x.AccountDetails.UserData5,
+            },
+          })),
+        },
+      }
+    );
+  }
 
 
 
@@ -608,38 +611,43 @@ class CardsMapping {
 
   cardClaimManageReq(req: CardClaimManageReqType): any {
     return ({
-      operationMode: req.operationMode,
-      cardIdentifier: {
-        pan: req.cardIdentifier.pan,
-        Vpan: req.cardIdentifier.Vpan,
-        sequenceNumber: req.cardIdentifier.sequenceNumber,
-        expiryDate: req.cardIdentifier.expiryDate,
+      OperationMode: req.OperationMode,
+      CardIdentifier: {
+        // Pan: req.CardIdentifier.Pan,
+        Vpan: req.CardIdentifier.Vpan,
+        // SequenceNumber: req.CardIdentifier.SequenceNumber || undefined,
+        // ExpiryDate: req.CardIdentifier.ExpiryDate || undefined,
       },
-      accountIdentifier: {
-        accountNumber: req.accountIdentifier.accountNumber,
-        institutionCode: req.accountIdentifier.institutionCode,
-        currency: {
-          currCode: req.accountIdentifier.currency.currCode,
-          alphaCode: req.accountIdentifier.currency.alphaCode,
-        },
-        uniqueId: req.accountIdentifier.uniqueId,
+      AccountIdentifier: {
+        AccountNumber: req.AccountIdentifier.AccountNumber || undefined,
+        InstitutionCode: req.AccountIdentifier.InstitutionCode || undefined,
+        // Currency: {
+        //   CurrCode: req.AccountIdentifier.Currency.CurrCode || undefined,
+        //   AlphaCode: req.AccountIdentifier.Currency.AlphaCode || undefined,
+        // },
+        // UniqueId: req.AccountIdentifier.UniqueId || undefined,
       },
       TlogId: req.TlogId,
-      claimId: req.claimId,
-      newClaimStatus: req.newClaimStatus,
-      claimAmount: {
-        amount: req.claimAmount.amount,
-        currency: {
-          currCode: req.claimAmount.currency.currCode,
-          alphaCode: req.claimAmount.currency.alphaCode,
+      // ClaimId: req.ClaimId || undefined,
+      NewClaimStatus: req.NewClaimStatus,
+      ClaimAmount: {
+        Amount: req.ClaimAmount.Amount,
+        Currency: {
+          CurrCode: req.ClaimAmount.Currency.CurrCode,
+          AlphaCode: req.ClaimAmount.Currency.AlphaCode,
         },
       },
-      claimReason: req.claimReason,
-      userMemo: {
-        userName: req.userMemo.userName,
-        memo: req.userMemo.memo,
-        externalReference: req.userMemo.externalReference,
+      ClaimReason: req.ClaimReason,
+      UserMemo: {
+        UserName: req.UserMemo.UserName,
+        Memo: req.UserMemo.Memo,
+        ExternalReference: req.UserMemo.ExternalReference,
       },
+      Channel: req.Channel,
+      AmountFlag: req.AmountFlag,
+      ClaimType: req.ClaimType,
+
+      CreditCustomer: req.CreditCustomer,
     });
 
   }
@@ -663,7 +671,7 @@ class CardsMapping {
       {
         withError: false,
         body: {
-          claimId: body.claimId,
+          ClaimId: body.ClaimId,
         },
       }
     );

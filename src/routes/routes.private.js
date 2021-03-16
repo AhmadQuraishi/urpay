@@ -58,6 +58,9 @@ import { Card_AutoFund } from "../container/cards.autoFund";
 import { Card_Dispute_List } from "../container/cards.disputeList";
 import { Cards_Transactions } from "../container/cards.transactions";
 import { Cards_Transaction_Details } from "../container/cards.transaction.details";
+//Card_Dispute
+import { Card_Dispute } from "../container/cards.dispute";
+
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -147,7 +150,8 @@ const CardsListRoutes = () => {
           <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD_PASSCODE} component={Cancel_Card_Passcode} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD_PASSCODE} component={Lock_Card_Passcode} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.CARD_AUTOFUND} component={Card_AutoFund} />
-          <StackNavigation.Screen name={PRV_Routes.CARDS.CARD_DISPUTE} component={Card_Dispute_List} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CARD_DISPUTE} component={Card_Dispute} />
+          <StackNavigation.Screen name={PRV_Routes.CARDS.CARD_DISPUTE_LIST} component={Card_Dispute_List} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.UNLOCK_CARD} component={Unlock_Card} />
           <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD} component={Lock_Card} />
         <StackNavigation.Screen name={PRV_Routes.CARDS.PAYMENT_CONTROL} component={Card_PaymentControl} />

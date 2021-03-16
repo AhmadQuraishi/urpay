@@ -477,9 +477,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
             });
 
-            console.log('RESSSSSs: ', response);
+
             if (response.withError === true) {
-                confirmModalRef.current.onClose();
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 return;
             }

@@ -72,7 +72,7 @@ class _APIErrorCodes {
             console.log('======== Error Response =======\n', e.response.data, '\n');
             return ({
                 withError: true,
-                errorCode: e.response.data.header.status.code,
+                errorCode: e.response.data?.header?.status?.code,
             });
         } else {
             return e;

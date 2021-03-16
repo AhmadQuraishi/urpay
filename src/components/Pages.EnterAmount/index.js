@@ -213,8 +213,7 @@ const Pages_EnterAmt = (props: Props) => {
         console.log('AMOUNT: ', amountToSend);
         const formattedAmt = Util.Functions.MoneyFormat(amountToSend.current);
         props.action(amountToSend.current, formattedAmt, {
-            note: values.note,
-            description: values.description,
+            ...values,
             purposeOfTransfer: values.purposeOfTransfer || '001',
         });
         return Promise.resolve();

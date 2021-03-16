@@ -458,7 +458,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
         } else if (props.transferType === 'internationalBenef') {
-            console.log('EEND: ', enterAmtScreenDetails);
             const response = await API.API_Calls.MoneyGram.validateMoneyGramTransfer({
                 sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
                 sourceConsumerId: reduxState.UserDetails.consumerId,
@@ -478,7 +477,9 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
             });
 
+            console.log('RESSSSSs: ', response);
             if (response.withError === true) {
+                confirmModalRef.current.onClose();
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 return;
             }

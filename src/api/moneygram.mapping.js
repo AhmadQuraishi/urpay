@@ -195,10 +195,12 @@ class MoneyGramMapping {
     }
 
     validateMoneyGramTransferRes(res: any): { body: ValidateMoneyGramTransferResType } & APIResponseType {
+        console.log('RESSSSSS: ', res);
         const body = res.body;
         const header = res.header;
         const httpHeader = res.http_header;
         const validate = this.validate(header);
+        console.log('VALIDATE FINISHED: ', validate);
         if (validate !== null) {
             return ({
                 withError: true,

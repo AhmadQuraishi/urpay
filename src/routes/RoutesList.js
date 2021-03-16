@@ -45,6 +45,7 @@ export const PrivateRoutes = {
       WALLET_TO_WALLET_TRANFER:'walletTowalletTransfer',
       RESTRICTION_PERIOD:"RestrictionPeriod",
       CARD_DISPUTE: "card_dispute",
+      CARD_DISPUTE_LIST: "card_dispute_list",
       CARD_AUTOFUND: "card_auto_fund",
       TRANSACTIONS: "transaction_cards",
       TRANSACTION_DETAILS: "transaction_Details",

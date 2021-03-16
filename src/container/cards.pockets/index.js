@@ -49,17 +49,17 @@ export const Cards_Pockets = (props: Props) => {
                 l = elm.label;
             }
         });
-        return (<View><Text style={style.textColor}>{l}</Text></View>);
+        return (<View><Text style={{ color: Util.Functions.ColorCode(cardStatusCode) }}>{l}</Text></View>);
     };
     const cardType = (cardTypeCode) => {
 
         const label = Util.Constants.CARD_TYPES[cardTypeCode];
-        return (<View style-={style.textColor}><Text style={style.textColor}>{label}</Text></View>);
+        return (<View style-={style.textColor3}><Text style={style.textColor3}>{label}</Text></View>);
     };
     const cardProduct = (cardProductCode) => {
 
         const label = Util.Constants.PRODUCTS[cardProductCode];
-        return (<View><Text style={style.textColor}>{label}</Text></View>);
+        return (<View><Text style={style.textColor3}>{label}</Text></View>);
     };
 
     return (

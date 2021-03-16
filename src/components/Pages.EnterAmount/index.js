@@ -210,7 +210,7 @@ const Pages_EnterAmt = (props: Props) => {
             return Promise.resolve();
         }
         Keyboard.dismiss();
-        console.log('AMOUNT: ', amountToSend);
+        console.log('AMOUNT: ', amountToSend.current);
         const formattedAmt = Util.Functions.MoneyFormat(amountToSend.current);
         props.action(amountToSend.current, formattedAmt, {
             note: values.note,
@@ -253,7 +253,7 @@ const Pages_EnterAmt = (props: Props) => {
                                                             <Text style={{textAlign: 'left'}} size={4}>
                                                                 {t('topUp.transactionLimit')}
                                                             </Text>
-                                                            <Text size={4} style={{textAlign: 'left'}}>
+                                                            <Text size={4} weight={"bold"} style={{textAlign: 'left'}}>
                                                                 {Util.Functions.MoneyFormat(txnMaxLimit)}
                                                             </Text>
                                                         </View>
@@ -262,7 +262,7 @@ const Pages_EnterAmt = (props: Props) => {
                                                             <Text style={{textAlign: 'right'}} size={4}>
                                                                 {t('topUp.remainingThisMonth')}
                                                             </Text>
-                                                            <Text style={{textAlign: 'right'}} size={4}>
+                                                            <Text weight={"bold"} style={{textAlign: 'right'}} size={4}>
                                                                 {Util.Functions.MoneyFormat(monthlyLimit - consumedLimit)}
                                                             </Text>
                                                         </View>

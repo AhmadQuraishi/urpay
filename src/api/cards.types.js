@@ -1,6 +1,6 @@
 // @flow
-import type { APIResponseType } from "../util/types";
-import { object } from "yup";
+import type {APIResponseType} from '../util/types';
+import {object} from 'yup';
 
 export interface CardsInterface {
     getCardsDetails(req: GetCardsDetailsReqType): Promise<{ body: GetCardsDetailsResType } & APIResponseType>,
@@ -19,21 +19,21 @@ export interface CardsInterface {
 
     cardFailoverManage(req: CardFailoverManageReqType): Promise<{ body: CardFailoverManageResType } & APIResponseType>,
 
-  cardIssuance(req: CardIssuanceReqType): Promise<{ body: CardIssuanceResType } & APIResponseType>,
+    cardIssuance(req: CardIssuanceReqType): Promise<{ body: CardIssuanceResType } & APIResponseType>,
 
-  cardPendingAuthorizationsInquiry(req: CardPendingAuthorizationsInquiryReqType): Promise<{ body: CardPendingAuthorizationsInquiryResType } & APIResponseType>,
+    cardPendingAuthorizationsInquiry(req: CardPendingAuthorizationsInquiryReqType): Promise<{ body: CardPendingAuthorizationsInquiryResType } & APIResponseType>,
 
-  cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
+    cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
 
     getCardsEmbossingInfo(req: GetCardEmbossingInfoReqType): Promise<{ body: GetCardEmbossingInfoResType } & APIResponseType>,
 
-    cardRiskPreferencesInquiry(req:CardRiskPreferencesInquiryReqType ): Promise<{ body: CardRiskPreferencesInquiryResType } & APIResponseType>,
+    cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): Promise<{ body: CardRiskPreferencesInquiryResType } & APIResponseType>,
 
     cardRiskPreferencesManage(req: CardRiskPreferencesManageReqType): Promise<{ body: CardRiskPreferencesManageReqType } & APIResponseType>,
 
-  creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>,
+    creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>,
 
-  creditCardStatusUpdateInquiry(req: CreditCardStatusUpdateInquiryReqType): Promise<{ body: CreditCardStatusUpdateInquiryResType } & APIResponseType>
+    creditCardStatusUpdateInquiry(req: CreditCardStatusUpdateInquiryReqType): Promise<{ body: CreditCardStatusUpdateInquiryResType } & APIResponseType>
 }
 
 export type GetCardsDetailsReqType = {
@@ -69,24 +69,24 @@ export type GetCardsDetailsResType = {
     cardDetailsList:
         {
             cardDetails: {
-              responseCardIdentifier: {
-                pan: string,
-                maskedPan: string,
-                vPan: string,
-                seqno: number
-              },
-              expiryDate: string,
-              renewsOn: string,
-              effectiveDate: string,
-              cardStatus: string,
-              oldPlasticExpiryDate: string,
-              oldPlasticCardStatus: string,
-              embossingName: string,
-              title: string,
-              firstName: string,
-              lastName: string,
-              fullName: string,
-              additional: boolean,
+                responseCardIdentifier: {
+                    pan: string,
+                    maskedPan: string,
+                    vPan: string,
+                    seqno: number
+                },
+                expiryDate: string,
+                renewsOn: string,
+                effectiveDate: string,
+                cardStatus: string,
+                oldPlasticExpiryDate: string,
+                oldPlasticCardStatus: string,
+                embossingName: string,
+                title: string,
+                firstName: string,
+                lastName: string,
+                fullName: string,
+                additional: boolean,
                 batchNumber: number,
                 serviceCode: string,
                 kinship: string,
@@ -560,16 +560,16 @@ export type CardClaimsInquiryResType = {
 }[]
 
 export type CardFailoverManageReqType = {
-  Vpan: string,
-  CustomerCode?: string,
-  AccountPriorityEntryList:
-    {
-      AccountIdentifier: {
-        AccountNumber?: string,
-        InstitutionCode: string
-      },
-      Priority: number
-    }[]
+    Vpan: string,
+    CustomerCode?: string,
+    AccountPriorityEntryList:
+        {
+            AccountIdentifier: {
+                AccountNumber?: string,
+                InstitutionCode: string
+            },
+            Priority: number
+        }[]
 
 }
 export type CardFailoverManageResType = {}
@@ -781,8 +781,8 @@ export type  CardRiskPreferencesInquiryResType = {
 }
 
 export type  CardRiskPreferencesManageReqType = {
-    Vpan:string,
-    CustomerCode?:string,
+    Vpan: string,
+    CustomerCode?: string,
     RiskPreferences: {
         RestrictionPeriod?: {
             DateTimeFrom: string,
@@ -810,7 +810,7 @@ export type  CardRiskPreferencesManageReqType = {
             ]
         }
     },
-    Action:'AU'|'D',
+    Action: 'AU' | 'D',
 }
 
 export type CardRiskPreferencesManageResType = {}
@@ -870,86 +870,86 @@ export type CreditCardTransactionsInquiryResType = {
                 TransmissionTime: string,
                 SystemDate: string,
                 StatementDate: string,
-              TransactionDate: string,
-              Description: string,
-              TransctionCode: number,
-              TransactionStatus: number,
-              MessageClass: string,
-              FunctionCode: string,
-              Mcc: number,
-              CardAcceptorId: string,
-              AcquirerId: string,
-              AcquirerCountry: string,
-              AcquirerCountryDetails?: {
-                IsoCode: string,
-                Alpha3: string,
-                Alpha2: string,
-                DefaultCurrency: {
-                  CurrCode: string,
-                  AlphaCode: string
+                TransactionDate: string,
+                Description: string,
+                TransctionCode: number,
+                TransactionStatus: number,
+                MessageClass: string,
+                FunctionCode: string,
+                Mcc: number,
+                CardAcceptorId: string,
+                AcquirerId: string,
+                AcquirerCountry: string,
+                AcquirerCountryDetails?: {
+                    IsoCode: string,
+                    Alpha3: string,
+                    Alpha2: string,
+                    DefaultCurrency: {
+                        CurrCode: string,
+                        AlphaCode: string
+                    },
+                    Description:
+                        {
+                            Language: string,
+                            Description: string
+                        }[]
                 },
-                Description:
-                  {
-                    Language: string,
-                    Description: string
-                  }[]
-              },
-              Posted: boolean,
-              Stan: number,
-              RetreivalReferenceNumber: string,
-              CardAcceptorLocation: string,
-              ItemType: number,
-              TerminalCode: string,
-              ApplicationRule: number,
-              UserData: string,
-              AuthorizationAccountNumber: string,
-              Description2: string,
-              Description3: string,
-              ItemCategory: {
-                CategoryCode: string,
-                LocaleDescriptionsList:
-                  {
-                    Locale: string,
-                    ShortDescription: string,
-                    Description: string
-                  }[]
-              },
-              ItemSrouce: string,
-              ReferenceCode: string,
-              ReferenceType: number,
-              CreditDebit: string,
-              CreditTransactionMarkup: {
-                MinimumMarkupAmount: {
-                  Amount: number,
-                  Currency: {
-                    CurrCode: string,
-                    AlphaCode: string
-                  }
+                Posted: boolean,
+                Stan: number,
+                RetreivalReferenceNumber: string,
+                CardAcceptorLocation: string,
+                ItemType: number,
+                TerminalCode: string,
+                ApplicationRule: number,
+                UserData: string,
+                AuthorizationAccountNumber: string,
+                Description2: string,
+                Description3: string,
+                ItemCategory: {
+                    CategoryCode: string,
+                    LocaleDescriptionsList:
+                        {
+                            Locale: string,
+                            ShortDescription: string,
+                            Description: string
+                        }[]
                 },
-                MarkupPercentage: number,
-                MarkupAmount: number,
-                ConversionRate: number
-              }
+                ItemSrouce: string,
+                ReferenceCode: string,
+                ReferenceType: number,
+                CreditDebit: string,
+                CreditTransactionMarkup: {
+                    MinimumMarkupAmount: {
+                        Amount: number,
+                        Currency: {
+                            CurrCode: string,
+                            AlphaCode: string
+                        }
+                    },
+                    MarkupPercentage: number,
+                    MarkupAmount: number,
+                    ConversionRate: number
+                }
             },
-          AdditionalTransactionDetails?: {
-            ApprovalCode: string,
-            CardAcceptorName: string,
-            CardAcceptorCity: string
-          }
+            AdditionalTransactionDetails?: {
+                ApprovalCode: string,
+                CardAcceptorName: string,
+                CardAcceptorCity: string
+            }
         }[]
 }
 export type CreditCardStatusUpdateInquiryReqType = {
-  CardIdentifier: {
-    Vpan: string,
-    SequenceNumber: number,
-    ExpiryDate: string
-  },
-  NewStatus: string,
-  ForceUpdate?: boolean,
-  User?: string,
-  Description?: string,
-  RequestSource?: number,
-  UpdateAllCards?: boolean
+    CardIdentifier: {
+        Vpan: string,
+        SequenceNumber: number,
+        ExpiryDate: string
+    },
+    NewStatus: string,
+    ForceUpdate?: boolean,
+    User?: string,
+    Description?: string,
+    RequestSource?: number,
+    UpdateAllCards?: boolean
 }
 export type CreditCardStatusUpdateInquiryResType = {}
 

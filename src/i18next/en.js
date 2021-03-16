@@ -512,7 +512,7 @@ export const en = {
         TransferFrom:'Transfer From',
         TransferIn:'Transfer In',
         TransferOut:'Transfer Out',
-        walletToWallet:'Wallet to wallet Transfer',
+        walletToWallet:'Wallet to Wallet Transfer',
         selectCardWallet:'Select card wallet',
         countries:'Countries',
         paymentControl:'Payment Control',

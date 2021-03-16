@@ -83,7 +83,8 @@ export const Cards = (props: Props) => {
             const response = await API.API_Calls.Cards.getCardsListInquiry(
                 {consumerId: reduxState.UserDetails.consumerId},
             );
-            console.log('HERE IS THE API___', response);
+
+
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
@@ -252,6 +253,7 @@ export const Cards = (props: Props) => {
             setShowCardDetails(false);
         }
     };
+    console.log('CARD DETAILS: ', cardDetails.accountDetailsList);
     return (
         <>
             <ScrollView contentContainerStyle={{
@@ -271,7 +273,7 @@ export const Cards = (props: Props) => {
                                         currency: card.accountDetails.currency.alphaCode,
                                         actionText: 'Transfer',
                                         label: 'Available Limit',
-                                        action: transferAction,
+                                        action: transferAction.bind(this,card.vpan),
                                     }),
                                 )}/> : null
                     }

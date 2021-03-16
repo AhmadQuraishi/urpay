@@ -71,7 +71,7 @@ export const Cards = (props: Props) => {
 
     React.useEffect(() => {
         const unsubscribe = props.navigation.addListener("focus", () => {
-
+            // dispatch(SetIsTabsShowing(true))
             setCardDetails(null);
             setHeightHead(80);
             setTop(0);
@@ -210,11 +210,11 @@ export const Cards = (props: Props) => {
     const moveCard = async (index, vPanCard, priority) => {
 
         // bindActionCreators({ SetIsTabsShowing}, dispatch);
-        //dispatch(SetIsTabsShowing(false))
+        // dispatch(SetIsTabsShowing(false))
         await getCardDetails(vPanCard);
         setRefreshing(false);
-        setHeightHead(300);
-        setTopCards(-100);
+        setHeightHead(200);
+        setTopCards(-60);
         setTop(50);
 
         // console.log("__________________PRIORITY PLEASE WORK__________________");
@@ -235,7 +235,7 @@ export const Cards = (props: Props) => {
         for (let x = 0; x < data.length; x++) {
 
             transformArray.push(Animated.spring(animationListTransform[index], {
-                toValue: { x: 0, y: 40 - (48 * index) },
+                toValue: { x: 0, y: 40 - (68 * index) },
                 // duration: 1500,
                 useNativeDriver: true,
             }));
@@ -298,8 +298,8 @@ export const Cards = (props: Props) => {
               <Card_Header leftIcon={left}
                            rightIcon={{ action: benefits, label: t("general.benefits") }} height={heightHead}>
                   {cardDetails ? <>
-                      <View
-                        style={{ zIndex: 3 }}>{cardProduct(cardDetails.cardDetailsList[0].cardProduct.productCode)}</View>
+                      {/*<View*/}
+                      {/*  style={{ zIndex: 3 }}>{cardProduct(cardDetails.cardDetailsList[0].cardProduct.productCode)}</View>*/}
                       <Cards_BalanceCards amt={cardDetails.accountDetailsList[0].accountDetails.availableBalance}
                                           label={"Available Limit"} action={transferAction}
                                           actionText={"Transfer"} /></> : null}

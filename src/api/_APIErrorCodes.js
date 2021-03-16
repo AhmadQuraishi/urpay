@@ -48,6 +48,7 @@ class _APIErrorCodes {
      * @returns {null|*}
      */
     validateResponse(response) {
+        console.log('RESP: ', response);
         if (!response) {
             return '00';
         }

@@ -142,6 +142,14 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
 
             {
                 dynamicFields.map((field, index) => {
+                    console.log('FFI: ', field);
+                    if(field.isLov){
+                        return(
+                            <Field name={`${field.name}`} component={SelectInput} type={'searchable'} label={field.label}
+                                   placholder={'Select'} options={field.lov}
+                                   style={style.fieldType}/>
+                        )
+                    }
                     switch (field.fieldType) {
                         case API.CONSTANTS.MONEYGRAM_DATA_TYPES.STRING:
                         case API.CONSTANTS.MONEYGRAM_DATA_TYPES.TEXT:

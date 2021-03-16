@@ -286,11 +286,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                     </View>
                                     <View style={style.row}>
                                         <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
-                                            {
-                                                props.transferType === 'internationalBenef' ?
-                                                    'TAX' :
-                                                    t('transfer.vat')
-                                            }
+                                            {t('transfer.vat')}
                                         </Text>
                                         <Amount currencyStyle={style.rowSubHeaderColor}
                                                 amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.vatAmt)}

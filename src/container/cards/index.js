@@ -208,9 +208,13 @@ export const Cards = (props: Props) => {
     const onRefresh = async () => {
         console.log(cardDetails);
         if (cardDetails === false) {
-            callAPI(0);
+            setRefreshing(true);
+            await callAPI(0);
+            setRefreshing(false);
+
         }
     };
+
     const moveCard = async (index, vPanCard, priority) => {
 
         // bindActionCreators({ SetIsTabsShowing}, dispatch);

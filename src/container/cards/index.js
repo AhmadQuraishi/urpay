@@ -137,13 +137,12 @@ export const Cards = (props: Props) => {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
                 setCardDetails(response.body);
-                console.log('JSON: ', JSON.stringify(response.body));
-                console.log(response.body.accountDetailsList[0].accountDetails);
                 setCardDetailsProp({
                     earned: response.body.accountDetailsList[0].accountDetails.availableBalance,
                     renewedOn: response.body.cardDetailsList[0].cardDetails.expiryDate,
                     cardStatus: response.body.cardDetailsList[0].cardDetails.cardStatus,
                 });
+                dispatch(SetIsTabsShowing(false));
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -280,6 +279,7 @@ export const Cards = (props: Props) => {
     };
 
     const navigateToList = () => {
+        dispatch(SetIsTabsShowing(true));
         props.navigation.reset({index: 0, routes: [{name: PrivateRoutes.CARDS.CARDS_LIST}]});
 
     };

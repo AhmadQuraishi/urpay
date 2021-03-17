@@ -137,8 +137,9 @@ export const Cards_Info = (props: Props) => {
               <Text style={style.tapAndPayText}>{t("general.cardNumber")}</Text>
               <Text style={style.apiNumber}>{data.clearPan}</Text>
             </View>
-            <Icon name={"Copy"} width={20} height={20} fill={AppStyles.base_color_10}
-                  onPress={() => Clipboard.setString(data.clearPan)} />
+            <TouchableOpacity onPress={() => Clipboard.setString(data.clearPan)}>
+              <Icon name={"Copy"} width={20} height={20} fill={AppStyles.base_color_10}
+                    onPress={() => Clipboard.setString(data.clearPan)} /></TouchableOpacity>
           </View>
           <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
             <View><Text style={style.tapAndPayText}>{t("general.expirationDate")}</Text>

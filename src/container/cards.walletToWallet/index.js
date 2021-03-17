@@ -1,144 +1,266 @@
 // @flow
-import * as React from "react";
-import { Animated, View ,TouchableOpacity } from "react-native";
-import Passcode from "../../components/Passcode";
-import { Loader } from "../../components/Loader";
-import API from "../../api";
-import { SetToast } from "../../redux/redux.actions/setToast";
-import { SetLoginProcessDataAction } from "../../redux/redux.actions/loginProcessActions";
-import { Util } from "../../util";
-import { useTranslation } from "react-i18next";
-import type { ReducerTypes } from "../../redux/redux.reducers";
-import { useDispatch, useSelector } from "react-redux";
-import { PrivateRoutes, PublicRoutes } from "../../routes/RoutesList";
-import { AppStyles } from "../../App.style";
-import { AppHeader } from "../../components/AppHeader";
-import { Tabs } from "../../components/Tabs";
-import { Cards_CreditCard2 } from "../../components/Cards.CreditCard2";
-import style from "../cards/style";
-import {Cards_Pockets} from '../cards.pockets';
-import Text from '../../components/Text'
-import Switcher from '../../components/inputFields/Switcher';
-import {Form} from '../../components/Form';
-import FormBody from '../../components/FormBody';
-import {Cards_CreditCard} from '../../components/Cards.CreditCard';
-import {Field} from 'formik';
+import * as React from 'react';
+import {TouchableOpacity, View} from 'react-native';
+import {useTranslation} from 'react-i18next';
+import {useSelector} from 'react-redux';
+import _ from 'lodash';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import API from '../../api';
+import {AppStyles} from '../../App.style';
+import {AppHeader} from '../../components/AppHeader';
+import PageContainer from '../../components/PageContainer';
+import {Cards_WalletToWallet_Select} from './selectWallet';
+import {SliderModal} from '../../components/SliderModal';
+import {Util} from '../../util';
+import {Cards_WalletToWallet_SelectionField} from './selectionField';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {ActivityIndicator} from '../../components/ActivityIndicator';
 import InputField from '../../components/inputFields/TextInputField';
+import Text from '../../components/Text';
+import style from './style';
 import Button from '../../components/Button';
-import Icon from '../../components/Icons';
-import {SelectInput} from '../../components/inputFields/SelectInput';
-import {useRef} from "react";
-import {Amount} from '../../components/Amount';
+import {TransferProcess} from '../../components/TransferProcess';
 
-
+export type OnCardSelectType = { isMainWallet: boolean, account: string, type: 'from' | 'to' }
+export type BalancesType = { id: string, currency: string, balance: string, maskedVpan: string }
+export type SelectedAccountType = { from: { isWallet: boolean, account: string }, to: { isWallet: boolean, account: string } };
+export type CardTransferSubmittedValue = {
+    type: 'load' | 'unload' | 'exchange',
+    amt: string,
+    exchangeAmount: string,
+    exchangeRate: string,
+    vpan: string,
+    maskedVpan: string,
+    from: { currency: string, currencyCode: string, balance: string, isWallet: boolean },
+    to: { currency: string, currencyCode: string, balance: string, isWallet: boolean },
+}
+type Props = {
+    route: {
+        params: {
+            vpan: string,
+        }
+    }
+}
 export const Card_WalletToWallet = (props: Props) => {
-    const reduxState: ReducerTypes = useSelector(state => state);
-    const { t } = useTranslation();
-    const dispatch = useDispatch();
-    const [selectedTabIndex, setSelectedTabIndex] = React.useState(0);
-    const [walletTab, setWalletTab] = React.useState(0);
-    const textRef = useRef(t('cards.TransferFrom'))
+        const reduxState: ReducerTypes = useSelector(state => state);
+        const [selectedField, setSelectedField] = React.useState(null);
+        const [balances, setBalances] = React.useState<BalancesType[]>(null);
+        const [selectedAccounts, setSelectedAccounts] = React.useState<SelectedAccountType>(null);
+        const [exchangeRate, setExchangeRate] = React.useState<{ isLoading: boolean, rate: number }>({
+            isLoading: false,
+            rate: 0,
+        });
+        const [submittedValue, setSubmittedValue] = React.useState<CardTransferSubmittedValue>(null);
+        const [amount, setAmount] = React.useState(0);
+        const modalRef = React.useRef();
+        const {t} = useTranslation();
 
 
-    const onTabChanged = React.useCallback(async (selectedIndex) => {
-        if (selectedIndex !== selectedTabIndex) {
-            setSelectedTabIndex(selectedIndex);
-            switch (selectedIndex) {
-                case 0:
-                    textRef.current = t('cards.TransferFrom')
-                    break;
-                case 1:
-                    textRef.current = t('cards.TransferTo')
-                    break;
+        React.useEffect(() => {
+            getCardDetails();
+        }, []);
+
+        const getCardDetails = async () => {
+            try {
+                const response = await API.API_Calls.Cards.getCardsDetails({
+                    cardId: props.route.params.vpan,
+                    customerCode: reduxState.UserDetails.consumerId,
+                });
+                setBalances();
+                if (response.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                    return;
+                }
+                response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan;
+                const details = response.body.accountDetailsList.map(card => {
+                    console.log('DETAIL: ', card.accountDetails);
+                    return ({
+                        id: card.accountDetails.accountNumber,
+                        currency: card.accountDetails.currency.alphaCode,
+                        currencyCode: card.accountDetails.currency.currCode,
+                        balance: card.accountDetails.availableBalance,
+                        maskedVpan: response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan,
+                    });
+                });
+                setBalances(details);
+                setSelectedAccounts({from: {isWallet: true}, to: {isWallet: null}});
+            } catch (e) {
+
             }
-        }
-    }, [selectedTabIndex]);
 
-    const onWalletTabChange = React.useCallback(async (selectedIndex) => {
-        if (selectedIndex !== walletTab) {
-            setWalletTab(selectedIndex);
-        }
-    }, [walletTab]);
+        };
 
+        const goBack = () => {
+            props.navigation.goBack();
+        };
 
-    const goBack = () => {
-        props.navigation.goBack();
-    };
+        const onCardSelected = (x: OnCardSelectType) => {
+            //close modal
+            modalRef.current.onClose();
+            let result;
+            if (x.type === 'from') {
+                result = {
+                    to: {isWallet: null},
+                    from: {isWallet: x.isMainWallet, account: x.account},
+                };
+            } else {
+                result = {
+                    ...selectedAccounts,
+                    to: {isWallet: x.isMainWallet, account: x.account},
+                };
+            }
+            setSelectedAccounts(result);
+            const from = getAccountDetails(result.from.account, result.from.isWallet);
+            const to = getAccountDetails(result.to.account, result.to.isWallet);
+            getForexRage(from.currency, to.currency);
+        };
 
-    return (
-        <View style={{flex:1}}>
-            <AppHeader headerText={t("cards.walletToWallet")} leftIcon={{ icon: "Back", action: goBack }}
-                       style={{ backgroundColor: AppStyles.primary_color_2 }}>
-                <View style={{flex: 1, justifyContent: 'flex-end'}}>
-                    <Tabs type={1} items={[t('cards.TransferIn'), t('cards.TransferOut')]}
-                          onPress={onTabChanged}
-                          activeTab={selectedTabIndex}
-                          color={AppStyles.base_color_10}/>
-                </View>
-            </AppHeader>
-            <View style={{paddingVertical:20}}>
-                <Text size={6} weight={'bold'} style={{color:AppStyles.base_color_5,marginLeft:20,padding:15}}>SELECTED CARD</Text>
-                <View>
-                    <Cards_CreditCard2 type={"VISA"}
-                                       cardNum={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
-                                       userName={props.route.params.cardDetails.cardDetailsList[0].cardDetails.embossingName}
-                                       maskPan={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan}
-                                       style={style.cards} key={0}
-                    />
-                    <Cards_Pockets isAmount={true} backgroundcolor={AppStyles.body_bg_color_5} cardInfo={props.route.params.cardDetails.cardDetailsList[0]} />
-                </View>
-            </View>
-            <View style={{borderTopWidth:1,marginTop:100,borderTopColor:AppStyles.base_color_7,padding:15}}>
-                <Text size={6} weight={'bold'} style={{color:AppStyles.base_color_4,padding:15}}>{textRef.current}</Text>
-                <Tabs type={0} items={[t('cards.myWallet'), t('cards.cardWallet')]}
-                      onPress={onWalletTabChange}
-                      activeTab={walletTab}
-                      color={AppStyles.base_color_10}/>
+        const getForexRage = async (sourceCurrency: string, destinationCurrency: string) => {
+            try {
+                setExchangeRate({isLoading: true});
+                const response = await API.API_Calls.Cards.forexRate({
+                    sourceAmount: 1,
+                    sourceCurrency: sourceCurrency,
+                    destinationCurrency: destinationCurrency,
+                });
+                if (response.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                    return;
+                }
+                setExchangeRate({isLoading: false, rate: response.body.destinationAmount});
+            } catch (e) {
+                setExchangeRate({isLoading: false});
+                dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+                console.log(e);
+            }
+        };
+
+        const closeWalletSelection = (isModal: boolean) => {
+            if (isModal === true) {
+                setSelectedField(null);
+            } else {
+                modalRef.current.onClose();
+            }
+        };
+
+        const selectedFieldAction = (type: 'from' | 'to') => {
+            setSelectedField(type);
+        };
+
+        const getAccountDetails = (account: string, isWallet: boolean): { currency: string, currencyCode: string, flag: string, balance: string } => {
+            if (!balances) {
+                return ({});
+            }
+            if (isWallet === true) {
+                return ({currency: 'SAR', flag: 'SA', balance: reduxState.UserDetails.availableBalance});
+            } else if (account && isWallet === false) {
+                const accountDetails = _.find(balances, {id: account});
+                return ({
+                    currency: accountDetails.currency,
+                    currencyCode: accountDetails.currencyCode,
+                    flag: Util.Functions.GetCurrencyFlag(accountDetails.currency),
+                    balance: accountDetails.balance,
+                });
+            } else {
+                return ({});
+            }
+        };
+
+        const onInputChange = (value) => {
+            setAmount(value);
+        };
+
+        const closeConfirm = () => {
+            setSubmittedValue(null);
+        };
+
+        const onSubmit = () => {
+            setSubmittedValue({
+                type: 'load',
+                amt: amount,
+                exchangeAmount: amount * exchangeRate.rate,
+                exchangeRate: exchangeRate.rate,
+                vpan: props.route.params.vpan,
+                maskedVpan: balances[0].maskedVpan,
+                from: {
+                    currency: getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency,
+                    currencyCode: getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currencyCode,
+                    balance: getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance,
+                    isWallet: selectedAccounts.from.isWallet,
+                },
+                to: {
+                    currency: getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency,
+                    currencyCode: getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currencyCode,
+                    balance: getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).balance,
+                    isWallet: selectedAccounts.to.isWallet,
+                },
+            });
+        };
+
+        return (
+            <>
+                <PageContainer withPadding={false} withScroll={false}>
+                    <AppHeader headerText={t('cards.walletToWallet')} leftIcon={{icon: 'Back', action: goBack}}
+                               style={{backgroundColor: AppStyles.primary_color_2}}/>
+                    {
+                        selectedAccounts === null ? <ActivityIndicator size={'small'}/>
+                            :
+                            <PageContainer withScroll={true} withPadding={true} style={{paddingTop: 20}}>
+                                <Cards_WalletToWallet_SelectionField onClick={selectedFieldAction.bind(this, 'from')}
+                                                                     label={'From'}
+                                                                     maskedVpan={balances ? balances[0].maskedVpan : ''}
+                                                                     isWallet={selectedAccounts.from.isWallet}
+                                                                     balance={getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance}
+                                                                     currency={getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency}
+                                                                     countryCode={getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).flag}/>
+                                <Cards_WalletToWallet_SelectionField onClick={selectedFieldAction.bind(this, 'to')}
+                                                                     label={'To'}
+                                                                     maskedVpan={balances ? balances[0].maskedVpan : ''}
+                                                                     isWallet={selectedAccounts.to?.isWallet}
+                                                                     balance={getAccountDetails(selectedAccounts.to?.account, selectedAccounts.to?.isWallet).balance}
+                                                                     currency={getAccountDetails(selectedAccounts.to?.account, selectedAccounts.to?.isWallet).currency}
+                                                                     countryCode={getAccountDetails(selectedAccounts.to?.account, selectedAccounts.to?.isWallet).flag}/>
+
+                                <View style={{marginTop: 10}}>
+                                    <View style={{
+                                        flexDirection: 'row',
+                                        justifyContent: 'space-between',
+                                        alignItems: 'center',
+                                    }}>
+                                        <Text size={5} weight={'regular'} style={[style.label]}>Amount</Text>
+                                        {
+                                            exchangeRate.rate ?
+                                                <Text size={3}>
+                                                    1 {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency} = {exchangeRate.rate} {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}
+                                                </Text>
+                                                : null
+                                        }
+                                    </View>
+                                    <InputField validationMessage={!amount ? 'Please enter' : null} keyboardType={'numeric'}
+                                                placeholder={'0.00'}
+                                                onChange={onInputChange}/>
+                                </View>
+                                <Button label={'Transfer'} action={onSubmit} style={{marginTop: 30}}/>
+                            </PageContainer>
+                    }
+                </PageContainer>
                 {
-                    walletTab === 0 &&
-                        <>
-                    <View style={{flexDirection: 'row',
-                        justifyContent: 'space-between',
-                        alignItems: 'center',
-                        marginVertical: 10,
-                        padding: 10,borderBottomWidth:1,borderBottomColor:AppStyles.base_color_8}}>
-                        <Text size={6} >Main Wallet</Text>
-                        <Amount amount={Util.Functions.MoneyFormat(20000)} currency={'SAR'}
-                                amountStyle={{fontSize: Util.Functions.FontSize(6)}}/>
-
-                    </View>
-                    <Button
-                    label={t('authentication.next')}
-                    type={'primary'}
-                    action={()=>console.log('1')}
-                    style={{width: '100%', marginTop: 30}}
-                    />
-</>
+                    selectedField !== null &&
+                    <SliderModal ref={modalRef} onClose={closeWalletSelection.bind(this, true)} isModal={false}
+                                 heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>
+                        <Cards_WalletToWallet_Select close={closeWalletSelection.bind(this, false)}
+                                                     selectedAccounts={selectedAccounts}
+                                                     onSelect={onCardSelected}
+                                                     cardsList={balances}
+                                                     type={selectedField}/>
+                    </SliderModal>
                 }
                 {
-                    walletTab === 1 &&
-                        <Form initialValues={{}}  onSubmit={()=>console.log('')}>
-                            {
-                                ({handleSubmit, isSubmitting}) => (
-                                    <FormBody backgroundColor={'transparent'} handleKeyboard={false}>
-                                        <Field name={'selectWallet'}
-                                               placeholder={t('cards.selectCardWallet')}
-                                               component={SelectInput} style={{marginVertical: 10}}
-                                               options={[{label:'1',value:'1'},{ label: '2', value:'2' },{ label: '3', value:'3' }]}/>
-                                        <Button
-                                            label={t('authentication.next')}
-                                            type={'primary'}
-                                            action={handleSubmit}
-                                            loading={isSubmitting}
-                                            style={{width: '100%', marginTop: 30}}
-                                            disabled={isSubmitting}
-                                        />
-                                    </FormBody>
-                                )
-                            }
-                        </Form>
+                    submittedValue !== null &&
+                    <TransferProcess transferType={'betweenCards'} sendTo={submittedValue} amount={submittedValue.amt}
+                                     close={closeConfirm}/>
                 }
-            </View>
-        </View>
-    );
-};
+            </>
+        );
+    }
+;

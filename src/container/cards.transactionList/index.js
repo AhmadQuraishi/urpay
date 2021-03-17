@@ -69,9 +69,9 @@ export const LastTransactionList = (props) => {
   };
 
   const seeAllAction = React.useCallback(() => {
-    dispatch(SetComingSoon(true));
-    return;
-    // navigation.push(PrivateRoutes.CARDS.TRANSACTIONS,{cardDetails:props.cardDetails,cardId:props.cardId });
+    // dispatch(SetComingSoon(true));
+    // return;
+    navigation.push(PrivateRoutes.CARDS.TRANSACTIONS, { cardDetails: props.cardDetails, cardId: props.cardId });
   }, []);
   const onTxnPressed = (data) => {
     // dispatch(SetComingSoon(true));

@@ -127,7 +127,8 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                         Please take note that due to regulations the recipient will receive
                                         approximately
                                         ≈ {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveAmount} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveCurrency}
-                                        {'\n'} 1SAR = {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedExchangeRate} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveCurrency}
+                                        {'\n'} 1SAR
+                                        = {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedExchangeRate} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveCurrency}
                                     </Text>
                                 </View>
                                 : null
@@ -220,18 +221,28 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                             <View>
                                                 <Text size={5} weight={'regular'}
                                                       style={[style.rowHeaderColor, {marginVertical: 5}]}>
-                                                    {t('transfer.account')}
+                                                    {
+                                                        transferProcessContext.sendFromDetails?.value1 ?
+                                                            transferProcessContext.sendFromDetails.value1
+                                                            : t('transfer.account')
+                                                    }
                                                 </Text>
-                                                {
-                                                    reduxState.UserDetails.availableBalance >= 0 ?
-                                                        <Amount
-                                                            amount={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
-                                                            amountSize={4}
-                                                            currencySize={0}
-                                                            amountStyle={[style.rowHeaderColor]}
-                                                            currencyStyle={[style.rowHeaderColor]}/>
-                                                        : <Text size={5} weight={'regular'}>*****</Text>
-                                                }
+                                                <Text size={4} weight={'regular'}
+                                                      style={[style.rowHeaderColor, {marginVertical: 5}]}>
+                                                    {
+                                                        transferProcessContext.sendFromDetails?.value2 ?
+                                                            transferProcessContext.sendFromDetails.value2
+                                                            :
+                                                            reduxState.UserDetails.availableBalance >= 0 ?
+                                                                <Amount
+                                                                    amount={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
+                                                                    amountSize={4}
+                                                                    currencySize={0}
+                                                                    amountStyle={[style.rowHeaderColor]}
+                                                                    currencyStyle={[style.rowHeaderColor]}/>
+                                                                : <Text size={5} weight={'regular'}>*****</Text>
+                                                    }
+                                                </Text>
                                             </View>
                                             {
                                                 <Icon name={'URPay'} width={35} height={35}

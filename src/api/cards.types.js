@@ -33,7 +33,11 @@ export interface CardsInterface {
 
     creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>,
 
-    creditCardStatusUpdateInquiry(req: CreditCardStatusUpdateInquiryReqType): Promise<{ body: CreditCardStatusUpdateInquiryResType } & APIResponseType>
+    creditCardStatusUpdateInquiry(req: CreditCardStatusUpdateInquiryReqType): Promise<{ body: CreditCardStatusUpdateInquiryResType } & APIResponseType>,
+
+    forexRate(req: ForexRateReqType): Promise<{ body: ForexRateResType } & APIResponseType>,
+
+    validateCardLoad(req: ValidateCardLoadReqType): Promise<{ body: ValidateCardLoadResType } & APIResponseType>,
 }
 
 export type GetCardsDetailsReqType = {
@@ -194,7 +198,7 @@ export type GetCardsListInquiryResType = {
                         alphaCode: string,
 
                     },
-              priority: string,
+                    priority: string,
 
                 },
             },
@@ -431,46 +435,46 @@ export type CardCancelReqType = {
 export type CardCancelResType = {}
 
 export type CardClaimManageReqType = {
-  OperationMode: string,
-  CardIdentifier?: {
-    Pan?: string,
-    Vpan?: string,
-    SequenceNumber?: number,
-    ExpiryDate?: string
-  },
-  AccountIdentifier?: {
-    AccountNumber?: string,
-    InstitutionCode: string,
-    Currency?: {
-      CurrCode?: string,
-      AlphaCode?: string
+    OperationMode: string,
+    CardIdentifier?: {
+        Pan?: string,
+        Vpan?: string,
+        SequenceNumber?: number,
+        ExpiryDate?: string
     },
-    UniqueId?: string
-  },
-  TlogId?: number,
-  ClaimId?: number,
-  NewClaimStatus?: number,
-  ClaimAmount?: {
-    Amount: number,
-    Currency: {
-      CurrCode: string,
-      AlphaCode: string
-    }
-  },
-  ClaimReason?: string,
-  UserMemo?: {
-    UserName: string,
-    Memo: string,
-    ExternalReference: string
-  },
-  Channel: string,
-  AmountFlag: string,
-  ClaimType: string,
-  CreditCustomer: boolean
+    AccountIdentifier?: {
+        AccountNumber?: string,
+        InstitutionCode: string,
+        Currency?: {
+            CurrCode?: string,
+            AlphaCode?: string
+        },
+        UniqueId?: string
+    },
+    TlogId?: number,
+    ClaimId?: number,
+    NewClaimStatus?: number,
+    ClaimAmount?: {
+        Amount: number,
+        Currency: {
+            CurrCode: string,
+            AlphaCode: string
+        }
+    },
+    ClaimReason?: string,
+    UserMemo?: {
+        UserName: string,
+        Memo: string,
+        ExternalReference: string
+    },
+    Channel: string,
+    AmountFlag: string,
+    ClaimType: string,
+    CreditCustomer: boolean
 
 }
 export type CardClaimManageResType = {
-  ClaimId: string
+    ClaimId: string
 }
 
 export type CardClaimsInquiryReqType = {
@@ -957,4 +961,32 @@ export type CreditCardStatusUpdateInquiryReqType = {
     UpdateAllCards?: boolean
 }
 export type CreditCardStatusUpdateInquiryResType = {}
+
+
+export type ForexRateReqType = {
+    code: string,
+    sourceAmount: string,
+    sourceCurrency: string,
+    destinationCurrency: string,
+}
+
+export type ForexRateResType = {
+    sourceAmount: string,
+    sourceCurrency: string,
+    destinationAmount: string,
+    destinationCurrency: string,
+}
+
+export type ValidateCardLoadReqType = {
+    userId: string,
+    targetVpan: string,
+    sourceWalletNum: string,
+    targetAmt: string,
+    targetCurrencyCode: string,
+    targetCurrencyAlpha: string,
+}
+export type ValidateCardLoadResType = {}
+
+export type ExecuteCardLoadReqType = {}
+export type ExecuteCardLoadResType = {}
 

@@ -11,12 +11,13 @@ import Card from '../../components/Card';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useSelector} from 'react-redux';
 import {Util} from '../../util';
-import type {BalancesType, OnCardSelectType} from './index';
+import type {BalancesType, OnCardSelectType, SelectedAccountType} from './index';
 
 type Props = {
     cardsList: BalancesType[],
     type: 'from' | 'to',
     onSelect(OnCardSelectType): void,
+    selectedAccounts: SelectedAccountType,
     close(): void,
 };
 export const Cards_WalletToWallet_Select = (props: Props) => {

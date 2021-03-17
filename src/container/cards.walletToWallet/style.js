@@ -29,6 +29,7 @@ const style = StyleSheet.create({
         textAlign: 'left',
         marginBottom: 8,
         marginLeft: 2,
+        color: AppStyles.base_color_3,
     },
 
 });

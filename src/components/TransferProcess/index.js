@@ -20,6 +20,7 @@ import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import type {EnterAmountExtraFieldsType} from '../Pages.EnterAmount';
 import type {GetBeneficiaryDetailsResType} from '../../api/beneficiaries.types';
 import type {ExecuteMoneygramReqType} from '../../api/moneygram.types';
+import type {CardTransferSubmittedValue} from '../../container/cards.walletToWallet';
 
 export type TransferProcessType =
     'toWallet'
@@ -30,7 +31,8 @@ export type TransferProcessType =
     | 'requestMoney'
     | 'splitBill'
     | 'issueNewCard'
-    | 'bulkRequest';
+    | 'bulkRequest'
+    | 'betweenCards'
 
 export type CardDetailsStateType = {
     cardProduct: string,
@@ -41,8 +43,11 @@ export type CardDetailsStateType = {
     walletNumber: string,
 }
 
+
 type TransferProcessSendToType =
     string
+    |
+    CardTransferSubmittedValue
     |
     CardDetailsStateType
     |
@@ -140,6 +145,11 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 setSendToDetails({
                     value1: 'This request is not for a specific transaction',
                     value2: ``,
+                });
+            } else if (props.transferType === 'betweenCards') {
+                setSendToDetails({
+                    value1: 'Send To',
+                    value2: props.sendTo.to.currency,
                 });
             } else if (props.transferType === 'issueNewCard') {
                 //do nothing
@@ -533,6 +543,15 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             } catch (e) {
                 confirmModalRef.current.onClose();
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            }
+
+        }else if(props.transferType === 'betweenCards'){
+            const response = await API.API_Calls.Cards.validateCardLoad({
+
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                return;
             }
 
         } else {

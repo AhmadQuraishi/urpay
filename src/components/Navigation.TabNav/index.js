@@ -59,6 +59,19 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
             return;
         }
 
+        if (index === 1 && reduxState.UserDetails.wallets[0].tier === Util.Constants.TIERS_LIST.A) {
+            navigation.navigate(PrivateRoutes.DASHBOARD.VERIFICATIONS_LIST);
+            return;
+        }
+        if (index === 1 && reduxState.UserDetails.wallets[0].tier === Util.Constants.TIERS_LIST.B) {
+            Util.Functions.Alert('Upgrade', 'You have to upgrade your account to be able to access this feature', '32', 'Upgrade', 'Cancel', (id, isSuccess) => {
+                if (isSuccess) {
+                    navigation.navigate(PrivateRoutes.DASHBOARD.VERIFICATIONS_LIST);
+                }
+            });
+            return;
+        }
+
 
         if (route.name === 'MoreNav') {
             setShowMoreMenu(true);

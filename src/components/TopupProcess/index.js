@@ -60,11 +60,11 @@ export const TopupProcess = (props: Props) => {
 
                 const vat = parseFloat(response.body[0].vatAmt.value);
 
-                const total = parseFloat(props.amt) + fees + vat;
-
                 Util.Functions.LayoutAnimation('easeInEaseOut');
 
-                setValidateData({fee: fees, vat: vat, total: total});
+                const total = fees+vat +amount
+                console.log("here is the total",total);
+                setValidateData(prev=>({fee: fees, vat: vat,total:total}));
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
@@ -177,6 +177,8 @@ export const TopupProcess = (props: Props) => {
                     setMicroSiteURL(microSiteURL);
                     //set the response in ref to be able to access it in confirm payment
                     initiateResponseRef.current = initiateResponse;
+                    console.log("initiateResponseRef.current.body.amt ",initiateResponseRef.current.body.amt );
+                    setValidateData({ total:initiateResponseRef.current.body.amt  })
                     return Promise.reject();
                 }
             }

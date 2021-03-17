@@ -22,6 +22,7 @@ const style = StyleSheet.create({
         backgroundColor: '#fff',
         textAlign: I18nManager.isRTL ? 'right' : 'left',
         alignItems: 'center',
+        justifyContent: 'space-between',
         flexDirection: 'row',
     },
     label: {

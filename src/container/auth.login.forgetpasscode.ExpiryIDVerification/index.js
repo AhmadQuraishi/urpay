@@ -49,13 +49,13 @@ const  ForgetPassword=( props: Props)=>{
     const mapFieldsToSubmit  =React.useCallback((values)=>{
        let returnedValues = {}
         if(!dateInHijri){
-            returnedValues.ID_EXPIRY_DATE=values.expiryDate
+            returnedValues["ID_EXPIRY_DATE"]=values.expiryDate
         }
         else{
             returnedValues.ID_EXPIRY_DATE_HIJRI=values.expiryDate
 
         }
-        returnedValues.DATE_OF_BIRTH = values.dateOfBirth
+        returnedValues["DATE_OF_BIRTH"] = values.dateOfBirth
         console.log("here is the values",returnedValues);
         return returnedValues
 

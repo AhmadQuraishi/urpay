@@ -2,7 +2,7 @@
 import * as React from 'react';
 import {TouchableOpacity, View} from 'react-native';
 import {useTranslation} from 'react-i18next';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import _ from 'lodash';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import API from '../../api';
@@ -20,6 +20,7 @@ import Text from '../../components/Text';
 import style from './style';
 import Button from '../../components/Button';
 import {TransferProcess} from '../../components/TransferProcess';
+import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 
 export type OnCardSelectType = { isMainWallet: boolean, account: string, type: 'from' | 'to' }
 export type BalancesType = { id: string, currency: string, balance: string, maskedVpan: string }
@@ -43,6 +44,7 @@ type Props = {
 }
 export const Card_WalletToWallet = (props: Props) => {
         const reduxState: ReducerTypes = useSelector(state => state);
+        const dispatch = useDispatch();
         const [selectedField, setSelectedField] = React.useState(null);
         const [balances, setBalances] = React.useState<BalancesType[]>(null);
         const [selectedAccounts, setSelectedAccounts] = React.useState<SelectedAccountType>(null);
@@ -110,6 +112,9 @@ export const Card_WalletToWallet = (props: Props) => {
                 };
             }
             setSelectedAccounts(result);
+            if (x.type === 'from') {
+                return;
+            }
             const from = getAccountDetails(result.from.account, result.from.isWallet);
             const to = getAccountDetails(result.to.account, result.to.isWallet);
             getForexRage(from.currency, to.currency);
@@ -175,6 +180,14 @@ export const Card_WalletToWallet = (props: Props) => {
         };
 
         const onSubmit = () => {
+
+            const fromCurrency = getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency;
+            const toCurrency = getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency;
+            if (fromCurrency !== 'SAR' || toCurrency !== 'SAR') {
+                dispatch(SetComingSoon(true));
+                return;
+            }
+
             setSubmittedValue({
                 type: 'load',
                 amt: amount,

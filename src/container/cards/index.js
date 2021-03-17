@@ -335,6 +335,7 @@ export const Cards = (props: Props) => {
                                                   opacity: animationListOpacity[index],
                                                   transform: card.getTranslateTransform(),
                                                   top: topCards,
+                                                marginTop:index===0||cardDetails?0:-150,
                                                   zIndex: 1,
                                               }} key={index}>
                                                       <TouchableOpacity

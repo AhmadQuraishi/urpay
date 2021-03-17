@@ -45,6 +45,7 @@ const style = StyleSheet.create({
     backgroundColor: AppStyles.base_color_10,
     transform: [{ translateY: -30 }],
     zIndex: 130,
+    elevation: 2
 
 
   },

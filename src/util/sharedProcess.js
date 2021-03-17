@@ -221,7 +221,7 @@ class SharedProcess {
         }
         try{
             if(withTier){
-                   await this.GetTierDetails(consumerDetails.body.wallets[0].tier)
+                   await this.GetTierDetails(consumerDetails.body.wallets[0].tierId)
             }
         }
         catch(e){

@@ -182,8 +182,8 @@ const ForgetPassword = (props: Props) => {
                      fieldFormatter={expiryDateFormatter} type={"number"}
                      style={{ marginBottom: 10 }} />
 
-              <View style={{ marginBottom: 5, flexDirection: "row" }}>
-                <Text size={4} weight={"light"} style={{ color: AppStyles.base_color_3 }}>Enter this Date in Hijri</Text>
+              <View style={{ marginBottom: 5, flexDirection: "row",alignItems:"center" }}>
+                <Text size={4} weight={"light"} style={{ color: AppStyles.base_color_3,marginRight:5 }}>This is Hijri Format</Text>
                 <Switcher
                   value={dateInHijri}
                   upperFunction={setDateInHijri}

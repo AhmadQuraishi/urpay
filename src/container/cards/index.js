@@ -1,5 +1,5 @@
 // @flow
-import * as React from 'react';
+import * as React from "react";
 import {
     Text,
     RefreshControl,
@@ -10,8 +10,8 @@ import {
     TouchableOpacity,
     Dimensions,
     Platform,
-} from 'react-native';
-import {useTranslation} from 'react-i18next';
+} from "react-native";
+import { useTranslation } from "react-i18next";
 import {AppHeader} from '../../components/AppHeader';
 import {Cards_CreditCard2} from '../../components/Cards.CreditCard2';
 import {Card_Header} from '../../components/Card.Header';
@@ -359,6 +359,7 @@ export const Cards = (props: Props) => {
                                                         opacity: animationListOpacity[index],
                                                         transform: card.getTranslateTransform(),
                                                         top: topCards,
+                                                marginTop:index===0||cardDetails?0:-150,
                                                         zIndex: 1,
                                                     }} key={index}>
                                                         <TouchableOpacity

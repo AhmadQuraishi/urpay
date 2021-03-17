@@ -55,7 +55,7 @@ export const Cards = (props: Props) => {
     const [heightHead, setHeightHead] = React.useState(80);
     const [showCardDetails, setShowCardDetails] = React.useState(false);
     const [vPan, setvPan] = React.useState(null);
-    const [cardDetails, setCardDetails] = React.useState(null);
+    const [cardDetails, setCardDetails] = React.useState(false);
     const [cardDetailsProp, setCardDetailsProp] = React.useState(null);
     const modalRef = React.useRef();
     const modalRef2 = React.useRef();
@@ -73,7 +73,7 @@ export const Cards = (props: Props) => {
     React.useEffect(() => {
         const unsubscribe = props.navigation.addListener('focus', () => {
             // dispatch(SetIsTabsShowing(true))
-            setCardDetails(null);
+            setCardDetails(false);
             setHeightHead(80);
             setTop(0);
             setTopDetails(-40);
@@ -206,9 +206,17 @@ export const Cards = (props: Props) => {
             disableTxnModalSlider.current = true;
         }
     };
-    const onRefresh = React.useCallback(() => {
-        callAPI(0);
-    }, []);
+
+    const onRefresh = async () => {
+        console.log(cardDetails);
+        if (cardDetails === false) {
+            setRefreshing(true);
+            await callAPI(0);
+            setRefreshing(false);
+
+        }
+    };
+
     const moveCard = async (index, vPanCard, priority) => {
 
         // bindActionCreators({ SetIsTabsShowing}, dispatch);
@@ -293,9 +301,13 @@ export const Cards = (props: Props) => {
             <ScrollView contentContainerStyle={{
                 paddingBottom: top + AppStyles.tabs_height,
                 backgroundColor: AppStyles.body_bg_color_4,
-
             }} showsVerticalScrollIndicator={false}
                         ref={scrollRef}
+                      refreshControl={<RefreshControl style={{ backgroundColor: AppStyles.body_bg_color_1 }}
+                                                      tintColor={Util.Functions.IsIOS() ? "#fff" : AppStyles.primary_color_2}
+                                                      colors={[Util.Functions.IsIOS() ? "#fff" : AppStyles.primary_color_2]}
+                                                      refreshing={refreshing}
+                                                      onRefresh={onRefresh} />}
             >
                 {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
                 <Card_Header leftIcon={left}

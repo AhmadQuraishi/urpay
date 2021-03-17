@@ -987,12 +987,12 @@ class CardsMapping {
         }
         return ({
             body: {
-                DateTimeFrom: formData[formData.length - 1].RestrictionPeriod.DateTimeFrom,
-                DateTimeTo: formData[formData.length - 1].RestrictionPeriod.DateTimeTo,
-                allowedCountries: formData[formData.length - 1].CountryRestrictions.AllAllowed === true ? ['All'] : formData[formData.length - 1].CountryRestrictions?.NoneAllowed === true ? [] : formData[formData.length - 1].CountryRestrictions.AllowedList,
+                DateTimeFrom: formData[0].RestrictionPeriod.DateTimeFrom,
+                DateTimeTo: formData[0].RestrictionPeriod.DateTimeTo,
+                allowedCountries: formData[0].CountryRestrictions.AllAllowed === true ? ["All"] : formData[0].CountryRestrictions?.NoneAllowed === true ? [] : formData[formData.length - 1].CountryRestrictions.AllowedList,
                 transactions: {
-                    atm: formData[formData.length - 1].TransactionTypeRestrictions.NoneAllowed === false ? formData[formData.length - 1].TransactionTypeRestrictions.AllowedList.indexOf('1') > -1 : false,
-                    eComm: formData[formData.length - 1].TransactionTypeRestrictions.NoneAllowed === false ? formData[formData.length - 1].TransactionTypeRestrictions.AllowedList.indexOf('3') > -1 : false,
+                    atm: formData[0].TransactionTypeRestrictions.NoneAllowed === false ? formData[0].TransactionTypeRestrictions.AllowedList.indexOf("1") > -1 : false,
+                    eComm: formData[0].TransactionTypeRestrictions.NoneAllowed === false ? formData[0].TransactionTypeRestrictions.AllowedList.indexOf("3") > -1 : false,
                 },
             },
         });

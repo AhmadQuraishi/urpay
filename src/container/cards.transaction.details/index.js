@@ -70,7 +70,7 @@ export const Cards_Transaction_Details = (props) => {
 
 
     // dispatch(SetIsTabsShowing(false));
-    getTxnDetails();
+     getTxnDetails();
     // return (() => {
     dispatch(SetIsTabsShowing(true));
     // });

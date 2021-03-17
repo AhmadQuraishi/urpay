@@ -78,6 +78,7 @@ export type TransferProcessContextTypes = {
     setLoader: (status: boolean)=>void,
     txnDetails: TxnDetailsType,
     sendToDetails: { value1: string, value2: string, value3: string, value4: string },
+    sendFromDetails: { value1: string, value2: string },
     notURPayCustomer: boolean,
     moneyGramDetails: GetBeneficiaryDetailsResType
 }
@@ -113,6 +114,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     //This will be used in case of scanning consumer QR
     const [sendToDetails, setSendToDetails] = React.useState<{ value1: string, value2: string, value3?: string, value4?: string }>(null);
 
+    const [sendFromDetails, setSendFromDetails] = React.useState<{ value1: string, value2: string }>(null);
+
     //this will have all extra fields in enter amount page. ex: purpose of transfer
     const [enterAmtScreenDetails, setEnterAmtScreenDetails] = React.useState<EnterAmountExtraFieldsType>({});
 
@@ -147,9 +150,14 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     value2: ``,
                 });
             } else if (props.transferType === 'betweenCards') {
+                console.log('---->', props.sendTo);
                 setSendToDetails({
-                    value1: 'Send To',
-                    value2: props.sendTo.to.currency,
+                    value1: `Card ${props.sendTo.maskedVpan}`,
+                    value2: `${Util.Functions.MoneyFormat(props.sendTo.to.balance)} ${props.sendTo.to.currency}`,
+                });
+                setSendFromDetails({
+                    value1: `Card ${props.sendTo.maskedVpan}`,
+                    value2: `${Util.Functions.MoneyFormat(props.sendTo.from.balance)} ${props.sendTo.from.currency}`,
                 });
             } else if (props.transferType === 'issueNewCard') {
                 //do nothing
@@ -159,6 +167,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     value3: props.sendTo.embossingName,
                     value4: props.sendTo.applicationAddress.city || '---',
                 });
+                setSendToDetails;
             } else {
                 await getConsumerDisplayView();
             }
@@ -545,14 +554,40 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
 
-        }else if(props.transferType === 'betweenCards'){
-            const response = await API.API_Calls.Cards.validateCardLoad({
-
-            });
+        } else if (props.transferType === 'betweenCards') {
+            let response;
+            if (props.sendTo.from.isWallet === true) {
+                response = await API.API_Calls.Cards.validateCardLoad({
+                    targetCurrencyAlpha: props.sendTo.to.currency,
+                    targetCurrencyCode: props.sendTo.to.currencyCode,
+                    targetAmt: parseFloat(props.sendTo.amt),
+                    sourceWalletNum: reduxState.UserDetails.wallets[0].id,
+                    targetVpan: props.sendTo.vpan,
+                    userId: reduxState.UserDetails.consumerId,
+                });
+            } else {
+                response = await API.API_Calls.Cards.validateCardUnLoad({
+                    walletNum: reduxState.UserDetails.wallets[0].id,
+                    refCode: Util.Functions.GenerateRandomKey(12).key,
+                    transactionCurrency: props.sendTo.to.currency,
+                    transactionAmount: props.sendTo.amt,
+                    vpan: props.sendTo.vpan,
+                    customerCode: reduxState.UserDetails.consumerId,
+                });
+            }
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 return;
             }
+
+            setTxnDetails({
+                txnAmt: props.sendTo.amt,
+                txnCurrency: 'EEE',
+                vatAmt: 0,
+                feeAmt: 0,
+                total: props.sendTo.amt,
+                sendAmt: '343',
+            });
 
         } else {
             try {
@@ -708,6 +743,31 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         walletNumber: props.sendTo.walletNumber,
                     });
 
+                } else if (props.transferType === 'betweenCards') {
+                    if (props.sendTo.from.isWallet === true) {
+                        response = await API.API_Calls.Cards.executeCardLoad({
+                            walletNum: reduxState.UserDetails.wallets[0].id,
+                            transactionCurrency: props.sendTo.to.currency,
+                            transactionAmount: parseFloat(props.sendTo.amt),
+                            customerCode: reduxState.UserDetails.consumerId,
+                            vpan: props.sendTo.vpan,
+                            description: 'testing',
+                            refCode: Util.Functions.GenerateRandomKey(12).key,
+                        });
+                    } else {
+                        response = await API.API_Calls.Cards.executeCardUnLoad({
+                            txnRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.CARD_UNLOAD,
+                            targetCurrency: props.sendTo.to.currency,
+                            targetCurrencyCode: props.sendTo.to.currencyCode,
+                            targetAmount: parseFloat(props.sendTo.amt),
+                            sourceCurrency: props.sendTo.from.currency,
+                            sourceCurrencyCode: props.sendTo.from.currencyCode,
+                            sourceAmt: parseFloat(props.sendTo.amt),
+                            targetWallet: reduxState.UserDetails.wallets[0].id,
+                            sourceVpan: props.sendTo.vpan,
+                            userId: reduxState.UserDetails.consumerId,
+                        });
+                    }
                 } else {
                     //to mobile
                     if (userNotFound === true) {
@@ -768,6 +828,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 setLoader: setLoaderStatus,
                 txnDetails: txnDetails,
                 sendToDetails: sendToDetails,
+                sendFromDetails: sendFromDetails,
                 notURPayCustomer: userNotFound,
                 moneyGramDetails: props.sendTo,
             }}>

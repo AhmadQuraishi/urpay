@@ -1,22 +1,40 @@
 // @flow
 import type {APIResponseStructureType, APIResponseType, WalletTypes} from '../util/types';
 import type {
-    GetCardsDetailsResType, GetCardsDetailsReqType,
-    GetCardsListInquiryReqType, GetCardsListInquiryResType,
-    GetCardFeeResType, GetCardFeeReqType,
-    GetCardEmbossingInfoResType, GetCardEmbossingInfoReqType,
-    CardManageResType, CardManageReqType,
-    CardCancelReqType, CardCancelResType,
-    CardClaimManageReqType, CardClaimManageResType,
-    CardClaimsInquiryResType, CardClaimsInquiryReqType,
+    GetCardsDetailsResType,
+    GetCardsDetailsReqType,
+    GetCardsListInquiryReqType,
+    GetCardsListInquiryResType,
+    GetCardFeeResType,
+    GetCardFeeReqType,
+    GetCardEmbossingInfoResType,
+    GetCardEmbossingInfoReqType,
+    CardManageResType,
+    CardManageReqType,
+    CardCancelReqType,
+    CardCancelResType,
+    CardClaimManageReqType,
+    CardClaimManageResType,
+    CardClaimsInquiryResType,
+    CardClaimsInquiryReqType,
     CardPendingAuthorizationsInquiryReqType,
     CardPendingAuthorizationsInquiryResType,
-    CardPinManageReqType, CardPinManageResType,
-    CardRiskPreferencesInquiryReqType, CardRiskPreferencesInquiryResType,
-    CardFailoverManageReqType, CardFailoverManageResType, CardIssuanceResType,
-    CardIssuanceReqType, CreditCardTransactionsInquiryReqType,
-    CreditCardTransactionsInquiryResType, CardRiskPreferencesManageReqType,
-    CardRiskPreferencesManageResType, ForexRateReqType, ValidateCardLoadReqType,
+    CardPinManageReqType,
+    CardPinManageResType,
+    CardRiskPreferencesInquiryReqType,
+    CardRiskPreferencesInquiryResType,
+    CardFailoverManageReqType,
+    CardFailoverManageResType,
+    CardIssuanceResType,
+    CardIssuanceReqType,
+    CreditCardTransactionsInquiryReqType,
+    CreditCardTransactionsInquiryResType,
+    CardRiskPreferencesManageReqType,
+    CardRiskPreferencesManageResType,
+    ForexRateReqType,
+    ValidateCardLoadReqType,
+    ExecuteCardLoadReqType,
+    ValidateCardUnLoadReqType, ExecuteCardUnLoadReqType,
 } from './cards.types';
 import moment from 'moment';
 import {object} from 'yup';
@@ -1373,13 +1391,16 @@ class CardsMapping {
                 body: null,
             });
         }
+        console.log('---->', body);
         return ({
             withError: false,
             body: {
                 sourceAmount: body.SourceAmount.Amount,
                 sourceCurrency: body.SourceAmount.Currency.AlphaCode,
+                sourceCurrencyCode: body.SourceAmount.Currency.CurrCode,
                 destinationAmount: body.DestinationAmount.Amount,
                 destinationCurrency: body.DestinationAmount.Currency.AlphaCode,
+                destinationCurrencyCode: body.DestinationAmount.Currency.CurrCode,
             },
         });
     }
@@ -1398,6 +1419,125 @@ class CardsMapping {
     }
 
     validateCardLoadRes(res) {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: {},
+        });
+    }
+
+    executeCardLoadReq(req: ExecuteCardLoadReqType) {
+        return ({
+            Vpan: req.vpan,
+            CustomerCode: req.customerCode,
+            TransactionAmount: {
+                Amount: req.transactionAmount,
+                Currency: {
+                    AlphaCode: req.transactionCurrency,
+                },
+            },
+            ItemReferenceCode: req.refCode,
+            Description: 'string',
+            TransactionDetails: {
+                TransactionDate: '2021-02-09',
+                TerminalCode: 'ONLINE',
+            },
+            ExternalAccountDetails: {
+                Action: 'U',
+                AccountNumber: req.walletNum,
+                AccountCurrency: {
+                    AlphaCode: 'SAR',
+                },
+            },
+        });
+    }
+
+    executeCardUnLoadRes(res) {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: {},
+        });
+    }
+
+
+    validateCardUnLoadReq(req: ValidateCardUnLoadReqType) {
+        return ({
+            Vpan: req.vpan,
+            CustomerCode: req.customerCode,
+            TransactionAmount: {
+                Amount: req.transactionAmount,
+                Currency: {
+                    AlphaCode: req.transactionCurrency,
+                },
+            },
+            ItemReferenceCode: req.refCode,
+            Description: req.description,
+            ExternalAccountDetails: {
+                Action: 'U',
+                AccountNumber: req.walletNum,
+                AccountCurrency: {
+                    AlphaCode: 'SAR',
+                },
+            },
+        });
+    }
+
+    validateCardUnLoadRes(res) {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: {},
+        });
+    }
+
+    executeCardUnLoadReq(req: ExecuteCardUnLoadReqType) {
+        return ({
+            UserId: req.userId,
+            SourceCardVPAN: req.sourceVpan,
+            TargetWalletNumber: req.targetWallet,
+            SourceAmount: req.sourceAmt,
+            SourceCurrency: {
+                CurrCode: req.sourceCurrencyCode,
+                AlphaCode: req.sourceCurrency,
+            },
+            TargetAmount: req.targetAmount,
+            TargetCurrency: {
+                CurrCode: req.targetCurrencyCode,
+                AlphaCode: req.targetCurrency,
+            },
+            TransactionRequestType: req.txnRequestType,
+        });
+    }
+
+    executeCardUnLoadRes(res) {
         const body = res.body;
         const header = res.header;
         const validate = this.validate(header);

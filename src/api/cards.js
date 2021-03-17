@@ -16,7 +16,7 @@ import type {
     CreditCardTransactionsInquiryReqType,
     CreditCardStatusUpdateInquiryReqType,
     ForexRateReqType,
-    ValidateCardLoadReqType,
+    ValidateCardLoadReqType, ValidateCardUnLoadReqType, ExecuteCardUnLoadReqType,
 } from './cards.types';
 import type {APIConstantsInterface} from './_constants.types';
 import type {MoneyRequestCreateReqType} from './moneyRequest.types';
@@ -336,6 +336,57 @@ class Cards extends CardsMapping {
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.validateCardLoadRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async executeCardLoad(req: ValidateCardLoadReqType): any {
+        const FUNCTION_URL = `v1/cards/load/execute`;
+
+        const requestData = this.executeCardLoadReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.executeCardLoadRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async validateCardUnLoad(req: ValidateCardUnLoadReqType): any {
+        const FUNCTION_URL = `v1/cards/unload/validate`;
+
+        const requestData = this.validateCardUnLoadReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.validateCardUnLoadRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async executeCardUnLoad(req: ExecuteCardUnLoadReqType): any {
+        const FUNCTION_URL = `v1/cards/execute-card-unload`;
+
+        const requestData = this.executeCardUnLoadReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.executeCardUnLoadRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

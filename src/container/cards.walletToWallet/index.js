@@ -25,10 +25,14 @@ export type OnCardSelectType = { isMainWallet: boolean, account: string, type: '
 export type BalancesType = { id: string, currency: string, balance: string, maskedVpan: string }
 export type SelectedAccountType = { from: { isWallet: boolean, account: string }, to: { isWallet: boolean, account: string } };
 export type CardTransferSubmittedValue = {
+    type: 'load' | 'unload' | 'exchange',
     amt: string,
+    exchangeAmount: string,
+    exchangeRate: string,
     vpan: string,
-    from: { currency: string, amount: string, isWallet: boolean },
-    to: { currency: string, amount: string, isWallet: boolean },
+    maskedVpan: string,
+    from: { currency: string, currencyCode: string, balance: string, isWallet: boolean },
+    to: { currency: string, currencyCode: string, balance: string, isWallet: boolean },
 }
 type Props = {
     route: {
@@ -42,11 +46,12 @@ export const Card_WalletToWallet = (props: Props) => {
         const [selectedField, setSelectedField] = React.useState(null);
         const [balances, setBalances] = React.useState<BalancesType[]>(null);
         const [selectedAccounts, setSelectedAccounts] = React.useState<SelectedAccountType>(null);
-        const [exchangeRage, setExchangeRage] = React.useState<{ isLoading: boolean, rate: number }>({
+        const [exchangeRate, setExchangeRate] = React.useState<{ isLoading: boolean, rate: number }>({
             isLoading: false,
             rate: 0,
         });
         const [submittedValue, setSubmittedValue] = React.useState<CardTransferSubmittedValue>(null);
+        const [amount, setAmount] = React.useState(0);
         const modalRef = React.useRef();
         const {t} = useTranslation();
 
@@ -71,6 +76,7 @@ export const Card_WalletToWallet = (props: Props) => {
                     return ({
                         id: card.accountDetails.accountNumber,
                         currency: card.accountDetails.currency.alphaCode,
+                        currencyCode: card.accountDetails.currency.currCode,
                         balance: card.accountDetails.availableBalance,
                         maskedVpan: response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan,
                     });
@@ -110,7 +116,7 @@ export const Card_WalletToWallet = (props: Props) => {
 
         const getForexRage = async (sourceCurrency: string, destinationCurrency: string) => {
             try {
-                setExchangeRage({isLoading: true});
+                setExchangeRate({isLoading: true});
                 const response = await API.API_Calls.Cards.forexRate({
                     sourceAmount: 1,
                     sourceCurrency: sourceCurrency,
@@ -120,9 +126,9 @@ export const Card_WalletToWallet = (props: Props) => {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     return;
                 }
-                setExchangeRage({isLoading: false, rate: response.body.destinationAmount});
+                setExchangeRate({isLoading: false, rate: response.body.destinationAmount});
             } catch (e) {
-                setExchangeRage({isLoading: false});
+                setExchangeRate({isLoading: false});
                 dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
                 console.log(e);
             }
@@ -140,7 +146,7 @@ export const Card_WalletToWallet = (props: Props) => {
             setSelectedField(type);
         };
 
-        const getAccountDetails = (account: string, isWallet: boolean): { currency: string, flag: string, balance: string } => {
+        const getAccountDetails = (account: string, isWallet: boolean): { currency: string, currencyCode: string, flag: string, balance: string } => {
             if (!balances) {
                 return ({});
             }
@@ -150,6 +156,7 @@ export const Card_WalletToWallet = (props: Props) => {
                 const accountDetails = _.find(balances, {id: account});
                 return ({
                     currency: accountDetails.currency,
+                    currencyCode: accountDetails.currencyCode,
                     flag: Util.Functions.GetCurrencyFlag(accountDetails.currency),
                     balance: accountDetails.balance,
                 });
@@ -159,20 +166,33 @@ export const Card_WalletToWallet = (props: Props) => {
         };
 
         const onInputChange = (value) => {
-            console.log('---', value);
+            setAmount(value);
         };
 
         const closeConfirm = () => {
             setSubmittedValue(null);
         };
 
-        const onSubmit = (values: any) => {
-            console.log(values);
+        const onSubmit = () => {
             setSubmittedValue({
-                amt: '1000',
-                vpan: '*2324',
-                from: {currency: 'SAR', balance: '4000', isWallet: true},
-                to: {currency: 'USD', balance: '50', isWallet: false},
+                type: 'load',
+                amt: amount,
+                exchangeAmount: amount * exchangeRate.rate,
+                exchangeRate: exchangeRate.rate,
+                vpan: props.route.params.vpan,
+                maskedVpan: balances[0].maskedVpan,
+                from: {
+                    currency: getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency,
+                    currencyCode: getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currencyCode,
+                    balance: getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance,
+                    isWallet: selectedAccounts.from.isWallet,
+                },
+                to: {
+                    currency: getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency,
+                    currencyCode: getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currencyCode,
+                    balance: getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).balance,
+                    isWallet: selectedAccounts.to.isWallet,
+                },
             });
         };
 
@@ -208,14 +228,14 @@ export const Card_WalletToWallet = (props: Props) => {
                                     }}>
                                         <Text size={5} weight={'regular'} style={[style.label]}>Amount</Text>
                                         {
-                                            exchangeRage.rate ?
+                                            exchangeRate.rate ?
                                                 <Text size={3}>
-                                                    1 {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency} = {exchangeRage.rate} {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}
+                                                    1 {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency} = {exchangeRate.rate} {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}
                                                 </Text>
                                                 : null
                                         }
                                     </View>
-                                    <InputField validationMessage={'Please enter'} keyboardType={'numeric'}
+                                    <InputField validationMessage={!amount ? 'Please enter' : null} keyboardType={'numeric'}
                                                 placeholder={'0.00'}
                                                 onChange={onInputChange}/>
                                 </View>

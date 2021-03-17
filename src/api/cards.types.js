@@ -38,6 +38,12 @@ export interface CardsInterface {
     forexRate(req: ForexRateReqType): Promise<{ body: ForexRateResType } & APIResponseType>,
 
     validateCardLoad(req: ValidateCardLoadReqType): Promise<{ body: ValidateCardLoadResType } & APIResponseType>,
+
+    executeCardLoad(req: ExecuteCardLoadReqType): Promise<{ body: ExecuteCardLoadResType } & APIResponseType>,
+
+    validateCardUnLoad(req: ValidateCardUnLoadReqType): Promise<{ body: ValidateCardUnLoadResType } & APIResponseType>,
+
+    executeCardUnLoad(req: ExecuteCardUnLoadReqType): Promise<{ body: ExecuteCardUnLoadResType } & APIResponseType>,
 }
 
 export type GetCardsDetailsReqType = {
@@ -973,8 +979,10 @@ export type ForexRateReqType = {
 export type ForexRateResType = {
     sourceAmount: string,
     sourceCurrency: string,
+    sourceCurrencyCode: string,
     destinationAmount: string,
     destinationCurrency: string,
+    destinationCurrencyCode: string,
 }
 
 export type ValidateCardLoadReqType = {
@@ -987,6 +995,42 @@ export type ValidateCardLoadReqType = {
 }
 export type ValidateCardLoadResType = {}
 
-export type ExecuteCardLoadReqType = {}
+export type ExecuteCardLoadReqType = {
+    vpan: string,
+    customerCode: string,
+    transactionAmount: number,
+    transactionCurrency: string,
+    refCode: string,
+    description: string,
+    txnDate: string,
+    walletNum: string,
+}
 export type ExecuteCardLoadResType = {}
+
+
+export type ValidateCardUnLoadReqType = {
+    vpan: string,
+    customerCode: string,
+    transactionAmount: number,
+    transactionCurrency: string,
+    refCode: string,
+    description: string,
+    txnDate: string,
+    walletNum: string,
+}
+export type ValidateCardUnLoadResType = {}
+
+export type ExecuteCardUnLoadReqType = {
+    userId: string,
+    sourceVpan: string,
+    targetWallet: string,
+    sourceAmt: number,
+    sourceCurrency: string,
+    sourceCurrencyCode: string,
+    targetAmount: number,
+    targetCurrency: string,
+    targetCurrencyCode: string,
+    txnRequestType: string,
+}
+export type ExecuteCardUnLoadResType = {}
 

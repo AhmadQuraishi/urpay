@@ -619,6 +619,7 @@ export const en = {
         'E430102': 'You exceed number of wrong attempts',
         'E430093': 'you have reached to the maximum allowed number of devices, please delink one of your devices in order to be able to link a new device',
         'E440001': 'The entered nickname already exists, please try to enter a new one.',
+        'E430096':'The entered date does not match, please enter a valid date',
         //==============================
         'E200888': 'Technical error while performing the operation, please try again later!',
         'E200989': 'Technical error while performing the operation, please try again later!',

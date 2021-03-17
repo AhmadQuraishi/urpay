@@ -530,6 +530,7 @@ export const ar = {
         'E430102': 'You exceed number of wrong attempts',
         'E430093': 'you have reached to the maximum allowed number of devices, please delink one of your devices in order to be able to link a new device',
         'E440001': 'الاسم المستعار الذي تم إدخاله موجود بالفعل ، يرجى محاولة إدخال اسم مستعار جديد',
+        'E430096':'التاريخ الذي تم إدخاله غير متطابق، يرجى ادخال تاريخ صحيح',
         //==============================
         'E200888': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',
         'E200989': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',

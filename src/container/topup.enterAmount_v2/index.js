@@ -50,6 +50,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
 
     setAmountAction = async (value, formattedAmt) => {
         //get topUpOptionId from the params
+        console.log("here it is ",formattedAmt);
         const {topUpOptionId} = this.props.route.params;
 
         if (parseFloat(value) > 0) {

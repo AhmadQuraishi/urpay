@@ -1,7 +1,7 @@
 // @flow
 import React from "react"
 import {View} from "react-native"
-
+import Tabs from "../../components/Tabs"
 import  TextInputField from "../../components/inputFields/TextInputField"
 import {AppHeader} from "../../components/AppHeader"
 import FormBody from "../../components/FormBody"
@@ -19,7 +19,8 @@ import type {ReducerTypes} from "../../redux/redux.reducers";
 import {Field} from 'formik';
 import InputField from "../../components/inputFields/TextInputField";
 import { LOGIN_STATUS } from "../../redux/redux.actions/setLoginStatus";
-
+import Switcher from "../../components/inputFields/Switcher";
+import { AppStyles } from "../../App.style";
 type Props = {
     navigation: any,
     route: any,
@@ -29,43 +30,36 @@ const  ForgetPassword=( props: Props)=>{
     const {t}  =useTranslation()
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
+    const [dateInHijri,setDateInHijri]=React.useState(false)
+    const mapDateOfBirthLabel=React.useCallback(()=>{
+        console.log("here is your date", dateInHijri);
+        return "Date Of Birth"
 
-    const mapDateOfBirthLabel=React.useCallback((date)=>{
-        if(reduxState.LoginProcessStatues.requiredFields.includes("DATE_OF_BIRTH")){
-            return "Date Of Birth"
-        }
-        if(reduxState.LoginProcessStatues.requiredFields.includes("DATE_OF_BIRTH_HIJRI")){
-            return "Id Expiry Date In Hijri"}
-        return "Date Of Birth In Hijri"
-
-    },[])
+    },[dateInHijri])
     const mapExpiryDateLabel =React.useCallback(()=>{
-        if(reduxState.LoginProcessStatues.requiredFields.includes("ID_EXPIRY_DATE")){
-            return "ID Expiry Date"
+        if(!dateInHijri){
+            return "ID Expiry Date in Gregorian"
         }
-        if(reduxState.LoginProcessStatues.requiredFields.includes("ID_EXPIRY_DATE_HIJRI")){
-            return "Id Expiry Date In Hijri"}
-        return "Id Expiry Date"
+        if(dateInHijri){
+            return "ID Expiry Date In Hijri"}
+        return "ID Expiry Date"
 
-    },[])
+    },[dateInHijri])
 
     const mapFieldsToSubmit  =React.useCallback((values)=>{
        let returnedValues = {}
+        if(!dateInHijri){
+            returnedValues.ID_EXPIRY_DATE=values.expiryDate
+        }
+        else{
+            returnedValues.ID_EXPIRY_DATE_HIJRI=values.expiryDate
 
-        reduxState.LoginProcessStatues.requiredFields.forEach(element=>{
-            if(Util.Constants.FORGET_PASSWORD_FIELDS.BIRTHDAY_FIELDS.includes(element)){
-                returnedValues[element]=DateFormatting(values.dateOfBirth)
-            }
-        })
-
-        reduxState.LoginProcessStatues.requiredFields.forEach(element=>{
-            if(Util.Constants.FORGET_PASSWORD_FIELDS.ID_FIELDS.includes(element)){
-                returnedValues[element]=DateFormatting(values.expiryDate)
-            }
-        })
+        }
+        returnedValues.DATE_OF_BIRTH = values.dateOfBirth
+        console.log("here is the values",returnedValues);
         return returnedValues
 
-    },[])
+    },[dateInHijri])
 
 
     const DateFormatting =React.useCallback((value)=>{
@@ -170,19 +164,30 @@ const  ForgetPassword=( props: Props)=>{
     return(  <View style={{flex: 1}}>
             <AppHeader headerText={"Reset Passcode"} bgColor={'color_1'}
                        leftIcon={{icon: 'Back', action: close}}/>
-            <Form initialValues={{expiryDate: '', dateOfBirth:""}} onSubmit={onSubmit}
+
+          <Form initialValues={{expiryDate: '', dateOfBirth:""}} onSubmit={onSubmit}
                   validateSchema={Util.FormValidations.expiryDateForgotPasscode}>
                 {
                     ({handleSubmit, isSubmitting}) => (
                         <FormBody>
+                            <Text size={7} weight={'bold'} style={{color: AppStyles.base_color_5,marginBottom:20,marginTop:10}}>Please answer Security Questions</Text>
+
                             <Field
                               component={InputField} name={'expiryDate'}  keyboardType={"numeric"}
                               fieldFormatter={expiryDateFormatter} type={'number'} maxLength={10}
-                                   label={mapExpiryDateLabel()} placeholder={'DD/MM/YYYY'} style={{marginBottom: 20}}/>
+                                   label={mapExpiryDateLabel()} placeholder={'DD/MM/YYYY'} style={{marginBottom: 10}}/>
                             <Field component={InputField} name={'dateOfBirth'}  keyboardType={"numeric"}
+                                   styleType={2}
                                    label={mapDateOfBirthLabel()} placeholder={'DD/MM/YYYY'} maxLength={10}
                                    fieldFormatter={expiryDateFormatter} type={'number'}
-                                   style={{marginBottom: 20}}/>
+                                   style={{marginBottom: 30}}/>
+                                   <View style={{marginBottom:20,flexDirection:"row",}}>
+                            <Text size={4} weight={'light'} style={{color: AppStyles.base_color_3}}>Enter the Date in Hijri</Text>
+                            <Switcher
+                              value={dateInHijri}
+                              upperFunction={setDateInHijri}
+                            />
+                                   </View>
                             <StandardButton label={'Next'} action={handleSubmit} loading={isSubmitting}
                                             shape={'round'}
                                             type={'primary'}

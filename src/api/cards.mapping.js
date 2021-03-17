@@ -1461,7 +1461,7 @@ class CardsMapping {
         });
     }
 
-    executeCardUnLoadRes(res) {
+    executeCardLoadRes(res) {
         const body = res.body;
         const header = res.header;
         const validate = this.validate(header);

@@ -73,6 +73,7 @@ export const Card_WalletToWallet = (props: Props) => {
                 }
                 response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan;
                 const details = response.body.accountDetailsList.map(card => {
+                    console.log('DETAIL: ', card.accountDetails);
                     return ({
                         id: card.accountDetails.accountNumber,
                         currency: card.accountDetails.currency.alphaCode,

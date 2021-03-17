@@ -103,7 +103,7 @@ export const Cards_WalletToWallet_Select = (props: Props) => {
                                 }}>
                                 <Text size={5}>
                                     <Text weight={'bold'} size={5}>{account.currency} </Text>
-                                    {Util.Functions.MoneyFormat(account.balacne)}
+                                    {Util.Functions.MoneyFormat(account.balance)}
                                 </Text>
                                 <Flag size={32} code={Util.Functions.GetCurrencyFlag(account.currency)} type={'flat'}
                                       style={{marginLeft: 5}}/>

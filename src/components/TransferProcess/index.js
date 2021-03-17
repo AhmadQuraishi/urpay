@@ -117,7 +117,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     const [sendFromDetails, setSendFromDetails] = React.useState<{ value1: string, value2: string }>(null);
 
     //this will have all extra fields in enter amount page. ex: purpose of transfer
-    const [enterAmtScreenDetails, setEnterAmtScreenDetails] = React.useState<EnterAmountExtraFieldsType>({});
+    const enterAmtScreenDetails = React.useRef<EnterAmountExtraFieldsType>(null);
 
     //this ref is passed to confirmation modal so we can close modal from here
     const confirmModalRef = React.useRef();
@@ -150,15 +150,23 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     value2: ``,
                 });
             } else if (props.transferType === 'betweenCards') {
-                console.log('---->', props.sendTo);
-                setSendToDetails({
-                    value1: `Card ${props.sendTo.maskedVpan}`,
-                    value2: `${Util.Functions.MoneyFormat(props.sendTo.to.balance)} ${props.sendTo.to.currency}`,
-                });
-                setSendFromDetails({
-                    value1: `Card ${props.sendTo.maskedVpan}`,
-                    value2: `${Util.Functions.MoneyFormat(props.sendTo.from.balance)} ${props.sendTo.from.currency}`,
-                });
+                if (props.sendTo.to.isWallet) {
+                    setSendToDetails({
+                        value1: `Account`,
+                        value2: `${Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)} SAR`,
+                    });
+                } else {
+                    setSendToDetails({
+                        value1: `Card ${props.sendTo.maskedVpan}`,
+                        value2: `${Util.Functions.MoneyFormat(props.sendTo.to.balance)} ${props.sendTo.to.currency}`,
+                    });
+                }
+                if (props.sendTo.from.isWallet === false) {
+                    setSendFromDetails({
+                        value1: `Card ${props.sendTo.maskedVpan}`,
+                        value2: `${Util.Functions.MoneyFormat(props.sendTo.from.balance)} ${props.sendTo.from.currency}`,
+                    });
+                }
             } else if (props.transferType === 'issueNewCard') {
                 //do nothing
                 setSendToDetails({
@@ -214,9 +222,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     }, []);
 
     const onMoneyEntered = (enteredValue, formattedAmt, extraDetails) => {
+        console.log('RESULLLL: ', extraDetails);
         return new Promise((resolve) => {
             resolve();
-            setEnterAmtScreenDetails(extraDetails);
+            enterAmtScreenDetails.current = extraDetails;
             const amount = Util.Functions.MoneyFormatRemove(formattedAmt);
             setEnteredAmount(amount);
             validateTxn(amount);
@@ -483,14 +492,14 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 deliveryOption: props.sendTo.deliveryOption,
                 sendAmount: parseFloat(amount),
                 sendCurrency: 'SAR',
-                promoCode: enterAmtScreenDetails.promoCode,
+                promoCode: enterAmtScreenDetails.current.promoCode,
                 transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
                 receiveCountry: props.sendTo.countryCode,
                 receiveCurrency: props.sendTo.currency,
                 receiverFirstName: props.sendTo.firstName,
                 receiverLastName: props.sendTo.lastName,
                 receiverPhoneCountryCode: '966',
-                purposeOfTransaction: enterAmtScreenDetails.purposeOfTransfer,
+                purposeOfTransaction: enterAmtScreenDetails.current.purposeOfTransfer,
                 accountNumber: props.sendTo.iban,
                 receiveAgentID: props.sendTo.agentId,
                 receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
@@ -660,7 +669,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         amt: parseFloat(enteredAmount),
                         currency: Util.Constants.CURRENCY,
                         paymentDescription: 'Testing',
-                        paymentPurposeCode: enterAmtScreenDetails.purposeOfTransfer || '001',
+                        paymentPurposeCode: enterAmtScreenDetails.current.purposeOfTransfer || '001',
                         paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                         targetTerminalId: props.sendTo,
@@ -670,7 +679,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         amt: parseFloat(enteredAmount),
                         currency: Util.Constants.CURRENCY,
                         paymentDescription: 'sss',
-                        paymentPurposeCode: enterAmtScreenDetails.purposeOfTransfer,
+                        paymentPurposeCode: enterAmtScreenDetails.current.purposeOfTransfer,
                         paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY,
                         sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                         targetWalletNum: props.sendTo,
@@ -685,7 +694,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         requesterWalletNumber: reduxState.UserDetails.wallets[0].id,
                         transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST,
                         transactionPurpose: '001',
-                        transactionDescription: enterAmtScreenDetails.description,
+                        transactionDescription: enterAmtScreenDetails.current.description,
 
                     });
                 } else if (props.transferType === 'toBeneficiary') {
@@ -783,7 +792,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                             amt: parseFloat(enteredAmount),
                             currency: Util.Constants.CURRENCY,
                             paymentDescription: '',
-                            paymentPurposeCode: enterAmtScreenDetails.purposeOfTransfer,
+                            paymentPurposeCode: enterAmtScreenDetails.current.purposeOfTransfer,
                             paymentType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
                             sourceWalletNum: reduxState.UserDetails.wallets[0].id,
                             targetMobileNum: props.sendTo,

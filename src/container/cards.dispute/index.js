@@ -78,7 +78,7 @@ export const Card_Dispute = (props: Props) => {
             UserName: "username"
             ,
           },
-          Channel: "CTX",
+          Channel: "Wallet",
           AmountFlag: "F",
           ClaimType: "15",
           CreditCustomer: "false",

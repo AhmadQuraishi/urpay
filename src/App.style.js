@@ -67,9 +67,10 @@ class AppStyles {
 
     disabled_opacity: number = 0.5;
     header_height = hasNotch() ? 90 : 60;
+    inputHeight = 50;
     page_padding = 15;
     card_border_radius = 10;
-    tabs_height = hasNotch() ? 90 + platformTabHandel() : 70 + platformTabHandel()
+    tabs_height = hasNotch() ? 90 + platformTabHandel() : 70 + platformTabHandel();
 
     constructor(colors: Object) {
 

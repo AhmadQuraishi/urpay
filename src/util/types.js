@@ -129,6 +129,8 @@ export interface FunctionsInterface {
     SendWhatsappMessage(phone: string, message: string): void
 
     PasscodeValidation(passcode: string): boolean
+
+    GetCurrencyFlag(currency:string):string
 }
 
 export type WalletTypes = 'C' | 'M';

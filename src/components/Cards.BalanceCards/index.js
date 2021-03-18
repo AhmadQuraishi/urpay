@@ -10,13 +10,14 @@ import {AppStyles} from '../../App.style';
 import Button from '../Button';
 import {useTranslation} from 'react-i18next';
 
-type Props = {
+export type BalanceCardType = {
     amt: number,
+    currency?: string,
     label: string,
     action: ()=>void,
     actionText: string,
 };
-export const Cards_BalanceCards = (props: Props) => {
+export const Cards_BalanceCards = (props: BalanceCardType) => {
     const {t} = useTranslation();
     const contentColor = AppStyles.base_color_10;
     const formatAmt = (): [number, number] => {
@@ -25,11 +26,14 @@ export const Cards_BalanceCards = (props: Props) => {
     };
     return (
         <View style={style.mainContainer}>
-            <BlurContainer blurAmount={2} style={style.innerContainer}/>
+            <BlurContainer blurAmount={5} style={style.innerContainer}/>
             <View style={style.column}>
                 <View style={style.amountContainer}>
                     <Text size={8} weight={'bold'}
-                          style={{color: contentColor, marginRight: 8}}>{t('general.sar')}</Text>
+                          style={{
+                              color: contentColor,
+                              marginRight: 8,
+                          }}>{props.currency ? props.currency : t('general.sar')}</Text>
                     <Amount amount={`${formatAmt()[0]}.`} amountStyle={{color: contentColor}}
                             currencyStyle={{color: contentColor, marginLeft: -5}} currencySize={4}
                             amountSize={12}

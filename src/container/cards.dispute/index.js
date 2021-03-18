@@ -33,13 +33,13 @@ type Props = {
 export const Card_Dispute = (props: Props) => {
   const reduxState: ReducerTypes = useSelector(state => state);
   const { t } = useTranslation();
-  //const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
+  const [submitting, setSubmitting] = React.useState(false);
   const dispatch = useDispatch();
 
 
   React.useEffect(() => {
     console.log("_____________props.route.params.cardDetails_____________");
-    console.log(props.route.params.cardDetails);
+    console.log(props.route.params.data);
     console.log("_____________props.route.params.cardDetails_____________");
   }, []);
   const cancel = () => {
@@ -48,7 +48,7 @@ export const Card_Dispute = (props: Props) => {
 
 
   const onSubmit = async (values: { reasonForDispute: string, disputeDescription: string }) => {
-
+    setSubmitting(true);
     try {
       console.log("props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan");
       console.log(props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
@@ -66,17 +66,17 @@ export const Card_Dispute = (props: Props) => {
             CurrCode: props.route.params.data.currencyCode,
           },
         },
-          ClaimReason: "30",
-          AccountIdentifier:
-            {
-              AccountNumber: props.route.params.data.accountNumber,
-              InstitutionCode: "0001",
-            },
-          UserMemo: {
-            Memo: values.disputeDescription,
-            ExternalReference: "string",
-            UserName: "username"
-            ,
+        ClaimReason: values.reasonForDispute,
+        AccountIdentifier:
+          {
+            AccountNumber: props.route.params.data.accountNumber,
+            InstitutionCode: "0001",
+          },
+        UserMemo: {
+          Memo: values.disputeDescription,
+          ExternalReference: "string",
+          UserName: "username"
+          ,
           },
           Channel: "Wallet",
           AmountFlag: "F",
@@ -86,16 +86,23 @@ export const Card_Dispute = (props: Props) => {
       );
 
       if (response.withError === true) {
-        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
-        console.log("WE REACHED AFTER TH API OF LOCK BUT WITH AN ERROR");
+        if (response.errorCode === "E200905") {
+          dispatch(SetToast("Claim has already been raised", "danger"));
+        } else {
+          dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+          console.log("WE REACHED AFTER TH API OF LOCK BUT WITH AN ERROR");
+        }
+        setSubmitting(false);
         return;
       } else {
         dispatch(SetToast("your claim has been successfully raised", "success"));
+        setSubmitting(false);
         props.navigation.goBack();
 
       }
     } catch (e) {
       console.log("first catch");
+      setSubmitting(false);
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
       return;
     }
@@ -186,16 +193,16 @@ export const Card_Dispute = (props: Props) => {
             padding: 15,
           }}>{t("cards.disputeTransaction")}</Text>
           <Form initialValues={{ reasonForDispute: "", disputeDescription: "" }} onSubmit={onSubmit}>
-            {({ handleSubmit, isSubmitting }) => (
+            {({ handleSubmit, submitting }) => (
               <FormBody handleKeyboard={false} backgroundColor={"transparent"}>
-                <Field name={"reasonForDispute"} component={SelectInput} options={[{ label: "", value: "" }]}
+                <Field name={"reasonForDispute"} component={SelectInput} options={Util.Constants.CLAIM_REASON}
                        label={t("cards.disputeReason")}
                        placeholder={t("cards.messages.11")} style={{ marginBottom: 10, flex: 1 }} />
                 <Field name={"disputeDescription"} component={InputField} label={t("cards.disputedDescription")}
                        multiline={true}
                        numberOfLines={6} maxLength={512} placeholder={t("cards.messages.11")}
                        style={{ marginBottom: 10, flex: 1 }} />
-                <Button label={"Confirm"} action={handleSubmit} style={"primary"} />
+                <Button label={"Confirm"} action={handleSubmit} disabled={submitting} style={"primary"} />
               </FormBody>
             )
             }

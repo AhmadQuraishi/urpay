@@ -203,12 +203,14 @@ export const Cards_Transactions = (props: Props) => {
       dateTime: new Date(x.item.CreditTransactionDetails.TransactionDate).toDateString(),
       title: x.item.AdditionalTransactionDetails.CardAcceptorName,
       amount: Util.Functions.MoneyFormat(x.item.CreditTransactionDetails.TransactionAmount.Amount),
+      amountNotEdited: x.item.CreditTransactionDetails.TransactionAmount.Amount,
       currency: x.item.CreditTransactionDetails.TransactionAmount.Currency.AlphaCode,
       refCode: x.item.CreditTransactionDetails.ReferenceCode,
       cardNum: x.item.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
       cardDetails: props.cardDetails,
       accountNumber: x.item.CreditTransactionDetails.AccountNumber,
       vPan: x.item.CreditTransactionDetails.ResponseCardIdentifier.VPan,
+      tLogID: x.item.CreditTransactionDetails.TlogId,
     };
 
     return (

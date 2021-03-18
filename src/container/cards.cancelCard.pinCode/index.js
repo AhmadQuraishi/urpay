@@ -68,13 +68,19 @@ export const Cancel_Card_Passcode = (props: Props) => {
     });
   }, []);
 
-  const callCancel = () => {
+  const callCancel = async () => {
+    let cardType;
+    if (props.route.params.cardDetails.cardDetailsList[0].cardProduct.productCode === "0002") {
+      cardType = "PREPAID";
+    } else {
+      cardType = "MULTICURR";
+    }
 
     try {
-      const response = API.API_Calls.Cards.cardCancel({
+      const response = await API.API_Calls.Cards.cardCancel({
         UserId: reduxState.UserDetails.consumerId,
         CustomerId: reduxState.UserDetails.consumerId,
-        CardType: props.route.params.cardDetails.cardDetailsList[0].cardProduct.productCode,
+        CardType: cardType,
         VPAN: props.route.params.vPan,
       });
 

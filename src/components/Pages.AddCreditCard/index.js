@@ -34,11 +34,18 @@ export const Pages_AddCreditCard = (props: Props) => {
   const refsList = { cardName: React.useRef(), expiry: React.useRef(), cvv: React.useRef() };
   const [isCameraOpen, setIsCameraOpen] = React.useState(false);
   const [cardDetails, setCardDetails] = React.useState({ num: "", name: "" });
-  const [scannedInfo, setScannedInfo] = React.useState(null);
+  const [previousCardInfo, setPreviousCardInfo] = React.useState(null);
 
-  const onCardNumberRead= (setValue,cardNumber)=>{
+  const onCardNumberRead= (setFieldValue,cardNumber)=>{
     console.log("this is add card page",cardNumber)
-    setValue('cardNumber', cardNumber);
+    console.log("this is a previous Number")
+    setPreviousCardInfo(cardNumber)
+
+    if(previousCardInfo === cardNumber) {
+      console.log("inside in")
+      setFieldValue('cardNumber', cardNumber);
+      setIsCameraOpen(!isCameraOpen);
+    }
   }
   /**
    * format expiry date
@@ -89,7 +96,8 @@ export const Pages_AddCreditCard = (props: Props) => {
           cvv: "",
         }} onSubmit={onSubmit} validateSchema={Util.FormValidations.addCard}>
           {
-            ({ handleSubmit, isSubmitting, values, setValue }) => {
+            ({ handleSubmit, isSubmitting, values, setFieldValue }) => {
+              // setFieldValue('cardHolderName','Ahmed Ahmed')
               return (
                 <FormBody handleKeyboard={true}>
                   <Cards_CreditCard cardNum={values.cardNumber || "XXXXXXXXXXXXXXXX"}
@@ -139,15 +147,12 @@ export const Pages_AddCreditCard = (props: Props) => {
                              placeholder={"XXX"}
                              style={{ marginBottom: 10, flex: 1 }} />
                     </View>
-                    {/*<TouchableOpacity style={style.closeIconContainer} onPress={onClose}>*/}
-                    {/*    <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>*/}
-                    {/*</TouchableOpacity>*/}
                     <Button label={"Submit"} action={handleSubmit} type={"primary"}
                             style={{ marginTop: 30, marginBottom: 30 }} />
                     <View style={{ flex: 1 }} />
                   </View>
                   <Modal visible={isCameraOpen}>
-                    <Pages_ScanQR showQRCode={false} scanningType={"card"} scannedCardInfo={onCardNumberRead.bind(this,setValue)} >
+                    <Pages_ScanQR showQRCode={false} scanningType={"card"} scannedCardInfo={onCardNumberRead.bind(this,setFieldValue)} >
                       <AppHeader leftIcon={{ icon: "Cancel", action: cameraToggle }}
                                  style={{ position: "absolute", top: 0, backgroundColor: "transparent" }} />
                     </Pages_ScanQR>

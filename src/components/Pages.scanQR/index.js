@@ -52,24 +52,18 @@ export const Pages_ScanQR = (props: Props) => {
     const regex = /^[0-9\s]*$/;
     if (d.textBlocks.length > 0) {
       for (let i = 0; i < d.textBlocks.length; i++) {
-        if (d.textBlocks[i].value.length > 15 && regex.test(d.textBlocks[i].value)) {
-          console.log("this is card number", d.textBlocks[i].value);
-          props.scannedCardInfo(d.textBlocks[i].value)
-          // props.scannedQRCode(data);
-          // console.log('onTextRecognized',d.textBlocks[i].value);
-
+      console.log(d.textBlocks[i].value.length)
+          if(d.textBlocks[i].value.includes("/")){
+            console.log("expire date",d.textBlocks[i].value)
+          }
+        if (d.textBlocks[i].value.length > 18 && regex.test(d.textBlocks[i].value)) {
+          const element = d.textBlocks[i].value
+          const cardNumberWithoutSpaces = element.replace(/\s+/g,'').trim()
+          console.log("without white space"+ cardNumberWithoutSpaces)
+          props.scannedCardInfo(cardNumberWithoutSpaces)
         }
       }
     }
-    // if (!timeout) {
-    //   timeout = setTimeout(() => {
-    //
-    //   }, 200);
-    // } else {
-    //   clearTimeout(timeout);
-    // }
-    // console.log('out If',d.textBlocks.length);
-
   };
 
   const onScan = React.useCallback(({ data }) => {
@@ -89,15 +83,7 @@ export const Pages_ScanQR = (props: Props) => {
                 style={{ width: "100%", height: "100%" }}
                 onTextRecognized={props.scanningType === "card" ? onTextRead : undefined}
                 onBarCodeRead={props.scanningType === "qrCode" ? onScan : undefined} />
-      {/*<RNCamera*/}
-      {/*  style={{ flex: 1 }}*/}
-      {/*  captureAudio={false}*/}
-      {/*  barCodeTypes={[RNCamera.Constants.BarCodeType.qr]}*/}
-      {/*  style={{width: '100%', height: '100%'}}*/}
-      {/*  onTextRecognized={onTextRead}>*/}
-
-      {/*</RNCamera>*/}
-
+      { props.scanningType === "qrCode"?<View>
       <View style={style.overlay} />
       <Icon name={"Scanning"} width={300} height={300} fill={"rgba(255,255,255,0.5)"}
             style={{ position: "absolute" }} />
@@ -131,6 +117,8 @@ export const Pages_ScanQR = (props: Props) => {
       {
         props.children
       }
+</View>:<></>}
+
     </View>
   );
 };

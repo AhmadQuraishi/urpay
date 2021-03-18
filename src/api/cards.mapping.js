@@ -580,6 +580,7 @@ class CardsMapping {
     return ({
       UserId: req.UserId,
       CustomerId: req.CustomerId,
+      CardType: req.CardType,
       VPAN: req.VPAN,
     });
 
@@ -725,8 +726,8 @@ class CardsMapping {
             retreivalReferenceNumber: outerElement.TransactionDetails.RetreivalReferenceNumber,
             responseCardIdentifier: {
               MaskedPan: outerElement.TransactionDetails,
-              VPan: outerElement.TransactionDetails.responseCardIdentifier.VPan,
-              seqno: outerElement.TransactionDetails.responseCardIdentifier.seqno,
+              VPan: outerElement.TransactionDetails.ResponseCardIdentifier.VPan,
+              seqno: outerElement.TransactionDetails.ResponseCardIdentifier.Seqno,
             },
             cardAcceptorLocation: outerElement.TransactionDetails.CardAcceptorLocation,
             mcc: outerElement.TransactionDetails.Mcc,
@@ -739,7 +740,7 @@ class CardsMapping {
                 currCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.CurrCode,
                 alphaCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
               },
-              description: outerElement.TransactionDetails.AcquirerCountryDetails.Description.map(element => ({
+              description: outerElement.TransactionDetails.AcquirerCountryDetails.Description?.map(element => ({
 
                 language: element.Language,
                 description: element.Description,

@@ -125,7 +125,7 @@ export const Cards_Details = (props: Props) => {
         // return;
         // console.log(props.cardDetails);
         //
-        props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE, {
+        props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE_LIST, {
             vPan: props.vPan,
             cardDetails: props.cardDetails,
         });

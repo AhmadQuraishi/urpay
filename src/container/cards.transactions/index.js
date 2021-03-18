@@ -179,8 +179,8 @@ export const Cards_Transactions = (props: Props) => {
       //  props.modalRef.current.returnToInitial();
       navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS, {
         txnId: showData.itemId,
-        cardDetails: props.cardDetails,
-        cardId: props.cardId,
+        cardDetails: props.route.params.cardDetails,
+        cardId: props.route.params.cardId,
         data: showData,
       });
     };
@@ -188,6 +188,7 @@ export const Cards_Transactions = (props: Props) => {
   const itemRender = React.useCallback((x) => {
     console.log("XXXXXXXXXXXXXXXXXXX");
     console.log(x);
+    console.log(x.item.CreditTransactionDetails.BillingAmount);
     console.log("XXXXXXXXXXXXXXXXXXX");
     const showData = {
       ItemId: x.item.CreditTransactionDetails.ItemId,

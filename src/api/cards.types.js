@@ -423,9 +423,10 @@ export type CardManageResType = {
 
 export type CardCancelReqType = {
 
-    UserId: string,
-    CustomerId: string,
-    VPAN: string
+  UserId: string,
+  CustomerId: string,
+  CardType: string,
+  VPAN: string
 
 }
 export type CardCancelResType = {}

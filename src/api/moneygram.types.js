@@ -140,6 +140,7 @@ export type  ValidateMoneyGramTransferReqType = {
     receiverRelationship?: string,
     receiverPhoneCountryCode: string,
     accountNumber: string,
+    bankIdentifier:string,
     receiveAgentID?: string,
     receiverDynamicFields?: {
         keyValuePair?:

@@ -1035,3 +1035,6 @@ export type ExecuteCardUnLoadReqType = {
 }
 export type ExecuteCardUnLoadResType = {}
 
+export type CardExchangeCurrencyReqType = {
+}
+

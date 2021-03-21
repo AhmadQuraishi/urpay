@@ -54,6 +54,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                     fieldType: field.dataType,
                     isLov: field.enumerated === true,
                     validation: field.validationRegEx,
+                    placeholder: field.exampleFormat,
                     lov: field.enumerated === true ? field.enumeratedValues.enumeratedValueInfo.map(val => ({
                         label: val.label,
                         value: val.value,
@@ -83,7 +84,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
 
     const getPhoneCountryCode = () => {
         const countries = _.sortBy(allCountries, x => (x.name));
-        return countries.map((v,index) => ({
+        return countries.map((v, index) => ({
             label: `+${v.dialCode} - ${v.name}`,
             value: `${v.dialCode}-${index}`,
         }));
@@ -131,24 +132,16 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    component={SelectInput} options={Util.Constants.RELATION_SHIP_LIST}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-            {
-                props.values._deliveryOption === 'BANK_DEPOSIT' &&
-                <Field name={`_iban`} label={'Account Number'} keyboardType={'numeric'}
-                       component={InputField} placeholder={'Please enter'}
-                       validate={validateStaticFields.bind(this, 'mandatory')}
-                       style={style.fieldStyle}/>
-
-            }
 
             {
                 dynamicFields.map((field, index) => {
-                    console.log('FFI: ', field);
-                    if(field.isLov){
-                        return(
-                            <Field name={`${field.name}`} component={SelectInput} type={'searchable'} label={field.label}
+                    if (field.isLov) {
+                        return (
+                            <Field name={`${field.name}`} component={SelectInput} type={'searchable'}
+                                   label={field.label}
                                    placholder={'Select'} options={field.lov}
-                                   style={style.fieldType}/>
-                        )
+                                   inputFieldStyle={{marginBottom: 20}}/>
+                        );
                     }
                     switch (field.fieldType) {
                         case API.CONSTANTS.MONEYGRAM_DATA_TYPES.STRING:
@@ -163,7 +156,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                             }
                             return (
                                 <Field name={`${field.name}`} label={field.label} keyboardType={keyboardType}
-                                       component={InputField}
+                                       component={InputField} placeholder={field.placeholder}
                                        validate={validateDynamicField.bind(this, field)}
                                        style={style.fieldStyle}/>
                             );

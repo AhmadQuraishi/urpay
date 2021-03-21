@@ -175,19 +175,17 @@ export const Card_WalletToWallet = (props: Props) => {
             setAmount(value);
         };
 
-        const closeConfirm = () => {
+        const closeConfirm = (isSuccess: boolean) => {
+            if (isSuccess) {
+                setSubmittedValue(null);
+                props.navigation.goBack();
+                return;
+            }
             setSubmittedValue(null);
+
         };
 
         const onSubmit = () => {
-
-            const fromCurrency = getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency;
-            const toCurrency = getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency;
-            if (fromCurrency !== 'SAR' || toCurrency !== 'SAR') {
-                dispatch(SetComingSoon(true));
-                return;
-            }
-
             setSubmittedValue({
                 type: 'load',
                 amt: amount,

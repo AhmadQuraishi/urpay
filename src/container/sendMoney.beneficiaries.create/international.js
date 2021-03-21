@@ -226,7 +226,8 @@ export const InternationalTransfer = (props: Props): * => {
                         receiverPhoneCountryCode: values._phoneCountryCode ? values._phoneCountryCode.split('-')[0] : undefined,
                         type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
                         agentId: agentId !== false ? agentId : undefined,
-                        iban: values._iban ? values._iban : undefined,
+                        iban: values.accountNumber ? values.accountNumber : undefined,
+                        bankIdentifier: values.BANKNAME ? values.BANKNAME : undefined,
                         dynamicFields: {
                             keyValuePair: dynamicFields,
                         },

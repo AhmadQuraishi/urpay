@@ -126,12 +126,16 @@ export const LastTransactionList = (props) => {
                         dateTime: new Date(x.CreditTransactionDetails.TransactionDate).toDateString(),
                         title: x.AdditionalTransactionDetails.CardAcceptorName,
                         amount: Util.Functions.MoneyFormat(x.CreditTransactionDetails.TransactionAmount.Amount),
+                        amountNotEdited: x.CreditTransactionDetails.TransactionAmount.Amount,
                         currency: x.CreditTransactionDetails.TransactionAmount.Currency.AlphaCode,
+                        currencyCode: x.CreditTransactionDetails.TransactionAmount.Currency.CurrCode,
                         refCode: x.CreditTransactionDetails.ReferenceCode,
                         cardNum: x.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
                         cardDetails: props.cardDetails,
                         accountNumber: x.CreditTransactionDetails.AccountNumber,
                         vPan: x.CreditTransactionDetails.ResponseCardIdentifier.VPan,
+                        tLogID: x.CreditTransactionDetails.TlogId,
+
 
                       };
                       return (

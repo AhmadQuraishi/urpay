@@ -23,6 +23,7 @@ import Button from "../../components/Button";
 import FormBody from "../../components/FormBody";
 import { Form } from "../../components/Form";
 import InputField from "../../components/inputFields/TextInputField";
+import { ListView_FlatListItemTransactional } from "../../components/listView.FlatListItemTransactional";
 
 
 export const Card_Dispute_List = (props: Props) => {
@@ -42,6 +43,7 @@ export const Card_Dispute_List = (props: Props) => {
   const callAPI = async (val) => {
     console.log(props.route.params.vPan);
     try {
+      console.log("HOPEFULL__________________________________000");
       const response = await API.API_Calls.Cards.cardClaimsInquiry({
           customerCode: reduxState.UserDetails.consumerId,
           cardId: props.route.params.vPan,
@@ -49,13 +51,15 @@ export const Card_Dispute_List = (props: Props) => {
       );
 
       if (response.withError === true) {
+        console.log("HOPEFULL__________________________________111");
         dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
         console.log("WE REACHED AFTER TH API OF LOCK BUT WITH AN ERROR");
         return;
       } else {
+        console.log("HOPEFULL__________________________________22");
         dispatch(SetToast("list is displaying", "success"));
         console.log("called successfully");
-        console.log(response);
+        console.log(response.body[0]);
 
       }
     } catch (e) {
@@ -70,6 +74,34 @@ export const Card_Dispute_List = (props: Props) => {
   const goBack = () => {
     props.navigation.goBack();
   };
+  const itemRender = React.useCallback((x) => {
+
+    const showData = x;
+
+    return (
+      <ListView_FlatListItemTransactional key={`${showData.ClaimId}_${x.index}`}
+                                          id={showData.ClaimId}
+        // iconType={showData.logoType}
+        // leftIcon={showData.icon?.icon}
+        // iconSettings={{
+        //   bg: showData.icon?.bg,
+        //   iconColor: showData.icon?.color,
+        // }}
+                                          onPress={() => navigateToDetails(showData)}
+                                          transactionType={showData.type}
+                                          secRow={{
+                                            leftValue: showData.subTitle,
+                                            rightValue: showData.dateTime,
+                                          }}
+                                          firstRow={{
+                                            leftValue: showData.title,
+                                            rightValue: {
+                                              val: showData.amount,
+                                              currency: showData.currency,
+                                            },
+                                          }} />
+    );
+  }, []);
   return (
     <View style={{ flex: 1, backgroundColor: AppStyles.body_bg_color_4 }}>
       <AppHeader headerText={t("cards.disputeList")} leftIcon={{ icon: "Back", action: goBack }}

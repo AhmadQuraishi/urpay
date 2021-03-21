@@ -594,12 +594,13 @@ class CardsMapping {
 
     }
 
-    cardCancelReq(req: CardCancelReqType): any {
-        return ({
-            UserId: req.UserId,
-            CustomerId: req.CustomerId,
-            VPAN: req.VPAN,
-        });
+  cardCancelReq(req: CardCancelReqType): any {
+    return ({
+      UserId: req.UserId,
+      CustomerId: req.CustomerId,
+      CardType: req.CardType,
+      VPAN: req.VPAN,
+    });
 
     }
 
@@ -729,38 +730,38 @@ class CardsMapping {
                 withError: false,
                 body: body.map(outerElement => ({
 
-                    claimId: outerElement.ClaimId,
-                    TlogId: outerElement.TlogId,
-                    ClaimStatus: outerElement.ClaimStatus,
-                    ResponseCardIdentifier: {
-                        MaskedPan: outerElement.ResponseCardIdentifier.MaskedPan,
-                        VPan: outerElement.ResponseCardIdentifier.VPan,
-                        Seqno: outerElement.ResponseCardIdentifier.Seqno,
-                    },
-                    TransactionDetails: {
-                        TlogId: outerElement.TransactionDetails.TlogId,
-                        stan: outerElement.TransactionDetails.Stan,
-                        retreivalReferenceNumber: outerElement.TransactionDetails.RetreivalReferenceNumber,
-                        responseCardIdentifier: {
-                            MaskedPan: outerElement.TransactionDetails,
-                            VPan: outerElement.TransactionDetails.responseCardIdentifier.VPan,
-                            seqno: outerElement.TransactionDetails.responseCardIdentifier.seqno,
-                        },
-                        cardAcceptorLocation: outerElement.TransactionDetails.CardAcceptorLocation,
-                        mcc: outerElement.TransactionDetails.Mcc,
-                        acquirerCountry: outerElement.TransactionDetails.AcquirerCountry,
-                        acquirerCountryDetails: {
-                            isoCode: outerElement.TransactionDetails.AcquirerCountryDetails.IsoCode,
-                            alpha3: outerElement.TransactionDetails.AcquirerCountryDetails.Alpha3,
-                            alpha2: outerElement.TransactionDetails.AcquirerCountryDetails.Alpha2,
-                            defaultCurrency: {
-                                currCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.CurrCode,
-                                alphaCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
-                            },
-                            description: outerElement.TransactionDetails.AcquirerCountryDetails.Description.map(element => ({
+          claimId: outerElement.ClaimId,
+          TlogId: outerElement.TlogId,
+          ClaimStatus: outerElement.ClaimStatus,
+          ResponseCardIdentifier: {
+            MaskedPan: outerElement.ResponseCardIdentifier.MaskedPan,
+            VPan: outerElement.ResponseCardIdentifier.VPan,
+            Seqno: outerElement.ResponseCardIdentifier.Seqno,
+          },
+          TransactionDetails: {
+            TlogId: outerElement.TransactionDetails.TlogId,
+            stan: outerElement.TransactionDetails.Stan,
+            retreivalReferenceNumber: outerElement.TransactionDetails.RetreivalReferenceNumber,
+            responseCardIdentifier: {
+              MaskedPan: outerElement.TransactionDetails,
+              VPan: outerElement.TransactionDetails.ResponseCardIdentifier.VPan,
+              seqno: outerElement.TransactionDetails.ResponseCardIdentifier.Seqno,
+            },
+            cardAcceptorLocation: outerElement.TransactionDetails.CardAcceptorLocation,
+            mcc: outerElement.TransactionDetails.Mcc,
+            acquirerCountry: outerElement.TransactionDetails.AcquirerCountry,
+            acquirerCountryDetails: {
+              isoCode: outerElement.TransactionDetails.AcquirerCountryDetails.IsoCode,
+              alpha3: outerElement.TransactionDetails.AcquirerCountryDetails.Alpha3,
+              alpha2: outerElement.TransactionDetails.AcquirerCountryDetails.Alpha2,
+              defaultCurrency: {
+                currCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.CurrCode,
+                alphaCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
+              },
+              description: outerElement.TransactionDetails.AcquirerCountryDetails.Description?.map(element => ({
 
-                                language: element.Language,
-                                description: element.Description,
+                language: element.Language,
+                description: element.Description,
 
 
                             })),

@@ -1247,7 +1247,7 @@ class CardsMapping {
                             TlogId: element.CreditTransactionDetails.TlogId,
                             AccountNumber: element.CreditTransactionDetails.AccountNumber,
                             ResponseCardIdentifier: {
-                                MaskedPan: element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
+                                MaskedPan: element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan ? element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan : "",
                                 VPan: element.CreditTransactionDetails.ResponseCardIdentifier.VPan,
                                 Seqno: element.CreditTransactionDetails.ResponseCardIdentifier.Seqno,
                             },

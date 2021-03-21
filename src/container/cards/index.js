@@ -1,5 +1,5 @@
 // @flow
-import * as React from "react";
+import * as React from 'react';
 import {
     Text,
     RefreshControl,
@@ -10,8 +10,8 @@ import {
     TouchableOpacity,
     Dimensions,
     Platform,
-} from "react-native";
-import { useTranslation } from "react-i18next";
+} from 'react-native';
+import {useTranslation} from 'react-i18next';
 import {AppHeader} from '../../components/AppHeader';
 import {Cards_CreditCard2} from '../../components/Cards.CreditCard2';
 import {Card_Header} from '../../components/Card.Header';
@@ -303,17 +303,17 @@ export const Cards = (props: Props) => {
                 backgroundColor: AppStyles.body_bg_color_4,
             }} showsVerticalScrollIndicator={false}
                         ref={scrollRef}
-                      refreshControl={<RefreshControl style={{ backgroundColor: AppStyles.body_bg_color_1 }}
-                                                      tintColor={Util.Functions.IsIOS() ? "#fff" : AppStyles.primary_color_2}
-                                                      colors={[Util.Functions.IsIOS() ? "#fff" : AppStyles.primary_color_2]}
-                                                      refreshing={refreshing}
-                                                      onRefresh={onRefresh} />}
+                        refreshControl={<RefreshControl style={{backgroundColor: AppStyles.body_bg_color_1}}
+                                                        tintColor={Util.Functions.IsIOS() ? '#fff' : AppStyles.primary_color_2}
+                                                        colors={[Util.Functions.IsIOS() ? '#fff' : AppStyles.primary_color_2]}
+                                                        refreshing={refreshing}
+                                                        onRefresh={onRefresh}/>}
             >
                 {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
                 <Card_Header leftIcon={left}
                              rightIcon={{action: benefits, label: t('general.benefits')}} height={heightHead}>
                     {
-                        cardDetails ? <>
+                        cardDetails && cardDetails.accountDetailsList.length > 1 ? <>
                             {/*<View*/}
                             {/*  style={{ zIndex: 3 }}>{cardProduct(cardDetails.cardDetailsList[0].cardProduct.productCode)}</View>*/}
                             <Cards_BalanceCardsSelection
@@ -325,6 +325,13 @@ export const Cards = (props: Props) => {
                                         action: transferAction.bind(this, vPan),
                                     }),
                                 )}/></> : null
+                    }
+                    {
+                        cardDetails?.accountDetailsList?.length === 1 &&
+                        <Cards_BalanceCards amt={cardDetails.accountDetailsList[0].accountDetails.availableBalance}
+                                            label={'Available Limit'}
+                                            action={transferAction.bind(this, vPan)}
+                                            actionText={'Transfer'}/>
                     }
                 </Card_Header>
                 <CardDetailsContext.Provider value={{cardDetails: cardDetails}}>
@@ -343,7 +350,7 @@ export const Cards = (props: Props) => {
                                             const cardInfo = data[index];
                                             const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
                                             const priority = cardInfo.accountDetailsList[0].accountDetails.priority;
-                                            const maskedPan = cardInfo.cardDetails.responseCardIdentifier.maskedPan
+                                            const maskedPan = cardInfo.cardDetails.responseCardIdentifier.maskedPan;
 
                                             {
                                                 console.log(cardInfo.accountDetailsList[0]);
@@ -359,7 +366,7 @@ export const Cards = (props: Props) => {
                                                         opacity: animationListOpacity[index],
                                                         transform: card.getTranslateTransform(),
                                                         top: topCards,
-                                                marginTop:index===0||cardDetails?0:-150,
+                                                        marginTop: index === 0 || cardDetails ? 0 : -150,
                                                         zIndex: 1,
                                                     }} key={index}>
                                                         <TouchableOpacity

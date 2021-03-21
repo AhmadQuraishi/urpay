@@ -49,16 +49,23 @@ export const Card_Dispute = (props: Props) => {
 
   const onSubmit = async (values: { reasonForDispute: string, disputeDescription: string }) => {
     setSubmitting(true);
+    let claimType;
+    if (values.reasonForDispute === "28" || "29" || "30" || "32" || "33" || "34") {
+      claimType = "15";
+
+    } else {
+      claimType = "14";
+    }
     try {
       console.log("props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan");
       console.log(props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
       const response = await API.API_Calls.Cards.cardClaimManage({
-        TlogId: props.route.params.data.tLogID,
-        OperationMode: "create",
-        CardIdentifier: {
-          Vpan: props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
-        },
-        NewClaimStatus: 0,
+          TlogId: props.route.params.data.tLogID,
+          OperationMode: "create",
+          CardIdentifier: {
+            Vpan: props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
+          },
+          NewClaimStatus: 0,
         ClaimAmount: {
           Amount: props.route.params.data.amountNotEdited,
           Currency: {
@@ -72,15 +79,15 @@ export const Card_Dispute = (props: Props) => {
             AccountNumber: props.route.params.data.accountNumber,
             InstitutionCode: "0001",
           },
-        UserMemo: {
-          Memo: values.disputeDescription,
-          ExternalReference: "string",
-          UserName: "username"
-          ,
+          UserMemo: {
+            Memo: values.disputeDescription,
+            ExternalReference: "string",
+            UserName: "username"
+            ,
           },
           Channel: "Wallet",
           AmountFlag: "F",
-          ClaimType: "15",
+          ClaimType: claimType,
           CreditCustomer: "false",
         },
       );
@@ -155,16 +162,16 @@ export const Card_Dispute = (props: Props) => {
                       textAlign: "center",
                     }}>{t("cards.messages.9")}</Text>
             </View>
-            <View style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: 10,
-              padding: 10,
-            }}>
-              {/*  <Text size={6} type={'label'}>Reason for cancellation</Text>*/}
+            {/*<View style={{*/}
+            {/*  flexDirection: "row",*/}
+            {/*  justifyContent: "space-between",*/}
+            {/*  alignItems: "center",*/}
+            {/*  marginBottom: 10,*/}
+            {/* paddingHorizontal: 10,*/}
+            {/*}}>*/}
+            {/*  /!*  <Text size={6} type={'label'}>Reason for cancellation</Text>*!/*/}
 
-            </View>
+            {/*</View>*/}
             {/*{*/}
             {/*  switchList.limit &&*/}
             {/*  <Form initialValues={{}} onSubmit={()=>consloe.log('')}>*/}
@@ -190,7 +197,7 @@ export const Card_Dispute = (props: Props) => {
           <Text size={6} weight={"bold"} style={{
             color: AppStyles.base_color_5,
             marginLeft: 20,
-            padding: 15,
+            paddingHorizontal: 15,
           }}>{t("cards.disputeTransaction")}</Text>
           <Form initialValues={{ reasonForDispute: "", disputeDescription: "" }} onSubmit={onSubmit}>
             {({ handleSubmit, submitting }) => (

@@ -24,7 +24,7 @@ type Props = {
 };
 export const Cards_CreditCard2 = (props: Props) => {
     const { t } = useTranslation();
-    const [expireyDate, setExpireyDate] = React.useState("");
+    const [expireyDate, setExpireyDate] = React.useState();
 
 
     React.useEffect(() => {

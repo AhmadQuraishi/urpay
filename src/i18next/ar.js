@@ -588,5 +588,6 @@ export const ar = {
         'E700006': 'Technical error while performing the operation, please try again later!',
         'E700007': 'Technical error while performing the operation, please try again later!',
         'E700008': 'Technical error while performing the operation, please try again later!',
+        'E800019': 'Account has a balance or blocked amount',
     },
 };

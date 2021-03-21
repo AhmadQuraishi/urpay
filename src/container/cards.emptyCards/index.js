@@ -1,6 +1,6 @@
 // @flow
 import * as React from "react";
-import { View } from "react-native";
+import { View, Image } from "react-native";
 import Text from "../Text";
 import { useTranslation } from "react-i18next";
 import Icon from "../Icons";

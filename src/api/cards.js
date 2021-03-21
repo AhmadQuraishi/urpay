@@ -278,11 +278,13 @@ class Cards extends CardsMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('get', {
+            const response = await this.CallAPI("get", {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
-
+            console.log("____________");
+            console.log(JSON.stringify(response));
+            console.log("____________");
 
             return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
         } catch (e) {

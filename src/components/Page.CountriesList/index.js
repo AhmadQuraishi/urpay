@@ -202,25 +202,17 @@ let Countries = [
             setSelectedCountries([code]);
         }
         else {
-            setSelectedCountries([...selectedCountries, code]);
+            if (copiedList.indexOf('All') > -1) {
+                copiedList.splice(copiedList.indexOf('All'), 1);
+            }
+            setSelectedCountries([...copiedList, code]);
         }
-
     };
 
 
     const renderItem = ({item}) => {
-        let isSelected;
-        if (item.code !== 'All') {
-            isSelected = item.code === 'All'? false : selectedCountries.indexOf(item.code) > -1;
-        }
-        if ( selectedCountries.indexOf('All') > -1) {
-            isSelected =  true
-        }
-       //  if (selectedCountries.indexOf('All') > -1){
-       //      isSelected = item.code === 'All'?  true : false
-       //  }
-       // else isSelected = selectedCountries.indexOf(item.code) > -1;
-        return (
+        let isSelected = selectedCountries.indexOf(item.code) > -1;
+      return (
             <Countries_Item onClick={onSelect} name={item.name} code={item.code} isSelected={isSelected} />
         );
     };

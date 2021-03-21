@@ -23,17 +23,34 @@ type Props = {
     style?: any,
 };
 export const Cards_CreditCard2 = (props: Props) => {
-    const {t} = useTranslation();
+    const { t } = useTranslation();
+    const [expireyDate, setExpireyDate] = React.useState("");
+
+
+    React.useEffect(() => {
+        if (props.cardDetails) {
+            let date = new Date(props.cardDetails.renewedOn);
+            let mm = date.getMonth() + 1;
+            let yyyy = date.getFullYear().toString().substr(-2);
+
+            if (mm < 10) {
+                mm = "0" + mm;
+            }
+
+            setExpireyDate(mm + "/" + yyyy);
+        }
+
+    }, []);
     const renderCardType = () => {
-        const {cardNum} = props;
+        const { cardNum } = props;
         const icon = Util.Functions.RenderCardTypeIcon(cardNum);
         if (icon) {
             return (
-                <View style={{position: 'absolute', top: 0, left: 10}}>
-                    {
-                        icon
-                    }
-                </View>
+              <View style={{ position: "absolute", top: 0, left: 10 }}>
+                  {
+                      icon
+                  }
+              </View>
             );
         } else {
             return null;
@@ -72,8 +89,7 @@ export const Cards_CreditCard2 = (props: Props) => {
                                 ></View>
                             <View></View>
                             <Text size={0.1} weight={"bold"} style={style.cardNumber}>
-                                {props.cardDetails ? (<>{(new Date(props.cardDetails.renewedOn).toString().slice(4, 7)) + "/"}
-                                    {new Date(props.cardDetails.renewedOn).toString().slice(13, 16)}</>) : null}
+                                {props.cardDetails ? <>{expireyDate}</> : null}
                             </Text>
                         </View>
                         <Text size={3} style={style.name}>

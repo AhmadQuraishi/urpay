@@ -121,23 +121,23 @@ export const Cards_Details = (props: Props) => {
         // });
     };
     const dispute = () => {
-        // dispatch(SetComingSoon(true));
-        // return;
-        // console.log(props.cardDetails);
-
-        props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE_LIST, {
-            vPan: props.vPan,
-            cardDetails: props.cardDetails,
-        });
-    };
-    const paymentControl = () => {
         dispatch(SetComingSoon(true));
         return;
         // console.log(props.cardDetails);
-        // props.navigation.push(PrivateRoutes.CARDS.PAYMENT_CONTROL, {
+
+        // props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE_LIST, {
         //     vPan: props.vPan,
         //     cardDetails: props.cardDetails,
         // });
+    };
+    const paymentControl = () => {
+        // dispatch(SetComingSoon(true));
+        // return;
+        console.log(props.cardDetails);
+        props.navigation.push(PrivateRoutes.CARDS.PAYMENT_CONTROL, {
+            vPan: props.vPan,
+            cardDetails: props.cardDetails,
+        });
     };
 
 

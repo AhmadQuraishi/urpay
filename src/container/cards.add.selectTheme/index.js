@@ -49,7 +49,7 @@ export const Cards_Add_SelectTheme = (props: Props) => {
 
         const closeTxn = (isSuccess: boolean) => {
             if (isSuccess === true) {
-                navigation.navigate(PrivateRoutes.CARDS.CARDS_LIST);
+              props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
             } else {
                 setTxnDetails(null);
             }

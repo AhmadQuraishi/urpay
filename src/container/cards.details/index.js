@@ -121,14 +121,14 @@ export const Cards_Details = (props: Props) => {
         // });
     };
     const dispute = () => {
-        dispatch(SetComingSoon(true));
-        return;
+        // dispatch(SetComingSoon(true));
+        // return;
         // console.log(props.cardDetails);
 
-        // props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE_LIST, {
-        //     vPan: props.vPan,
-        //     cardDetails: props.cardDetails,
-        // });
+        props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE_LIST, {
+            vPan: props.vPan,
+            cardDetails: props.cardDetails,
+        });
     };
     const paymentControl = () => {
         // dispatch(SetComingSoon(true));

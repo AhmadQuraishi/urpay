@@ -119,7 +119,7 @@ export const Card_WalletToWallet = (props: Props) => {
           if (x.type === "from") {
             return;
           } else if (x.type === "to" && (result.from.account === result.to.account || result.from.isWallet === result.to.isWallet)) {
-            dispatch(SetToast("Please select a destination  wallet different from the source wallet.", "danger"));
+            dispatch(SetToast(t("cards.messages.14"), "danger"));
             setTransferAbility(true);
             return;
           }
@@ -184,7 +184,7 @@ export const Card_WalletToWallet = (props: Props) => {
 
 
           if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
-            dispatch(SetToast("Balance is less then the amount"), "danger");
+            dispatch(SetToast(t("cards.messages.15")), "danger");
             return;
           }
           setTransferAbility(false);

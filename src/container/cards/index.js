@@ -338,7 +338,7 @@ export const Cards = (props: Props) => {
                                     label: "Available Limit",
                                     action: transferAction.bind(this, vPan),
                                 }),
-                              )} /></> : <Cards_Empty />
+                              )} /></> : null
                     }
                     {
                         cardDetails?.accountDetailsList?.length === 1 &&
@@ -398,17 +398,17 @@ export const Cards = (props: Props) => {
 
                                                 </>
                                             );
-                                        },
+                                      },
                                     )
                                 }
                                 {
                                     cardDetails ? null :
-                                        <View style={[style.addButton, {top: top, paddingBottom: 20}]}>
-                                            <AddCardButton top={top} title={'Add New Card'} onPress={addNewCard}/>
-                                        </View>
+                                      <View style={[style.addButton, { top: top, paddingBottom: 20 }]}>
+                                          <AddCardButton top={top} title={"Add New Card"} onPress={addNewCard} />
+                                      </View>
                                 }
 
-                            </> : <></>)
+                            </> : <><Cards_Empty /></>)
                     }
                     {
                         cardDetails ?

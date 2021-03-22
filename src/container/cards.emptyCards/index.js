@@ -1,9 +1,9 @@
 // @flow
 import * as React from "react";
-import { View, Image } from "react-native";
-import Text from "../Text";
+import { View, Image, Text } from "react-native";
+// import Text from "../Text";
 import { useTranslation } from "react-i18next";
-import Icon from "../Icons";
+//import Icon from "../../components/Icons";
 import { Util } from "../../util";
 
 type Props = {};

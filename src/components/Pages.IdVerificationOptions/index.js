@@ -98,8 +98,8 @@ export class Pages_IDVerification extends React.Component<Props, State> {
                     action: this.props.close
                 } : undefined}/>
                 <View style={style.subHeaderContainer}>
-                    <Text size={5} style={style.subHeaderText} numberOfLines={1}
-                          adjustsFontSizeToFit={true}>{this.props.pageHeaderText}</Text>
+                    <Text size={5} style={style.subHeaderText} numberOfLines={2}
+                          adjustsFontSizeToFit={false}>{this.props.pageHeaderText}</Text>
                 </View>
                 <PageContainer withScroll={true}>
                     {

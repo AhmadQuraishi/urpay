@@ -1,32 +1,35 @@
 // @flow
 import AuthenticationMapping from './authentication.mapping';
 import type {
-  ConfirmAbsherConsumerVerificationReqType,
-  ConfirmARBConsumerVerificationReqType,
-  ConsumerOnBoardingReqType,
-  ConsumerPreLoginReqType,
-  ConsumerPreLoginResType,
-  ConsumerRegisterDeviceReqType,
-  ExecuteYakeenConsumerVerificationReqType,
-  GenerateOTPReqType,
-  InitiateAbsherConsumerVerificationReqType,
-  InitiateARBConsumerVerificationReqType,
-  LoginReqType,
-  LoginResType,
-  ResendOTPReqType,
-  UpdateKYCReqType,
-  ValidateOTPReqType,
-  PasswordResetAuthorizationResType,
-  PasswordResetAuthorizationReqType,
-  PasswordResetRulesInquiryReqType,
-  PasswordResetRulesInquiryResType,
-  ChangeConsumerPasscodeResType,
-  ChangeConsumerPasscodeReqType,
-  GetDevicesListReqType,
-  RemoveDeviceReqType,
-  ConsumerPrivilegeReqType,
-} from "./authentication.types";
-import type { APIHeaderType } from "../util/types";
+    ConfirmAbsherConsumerVerificationReqType,
+    ConfirmARBConsumerVerificationReqType,
+    ConsumerOnBoardingReqType,
+    ConsumerPreLoginReqType,
+    ConsumerPreLoginResType,
+    ConsumerRegisterDeviceReqType,
+    ExecuteYakeenConsumerVerificationReqType,
+    GenerateOTPReqType,
+    InitiateAbsherConsumerVerificationReqType,
+    InitiateARBConsumerVerificationReqType,
+    LoginReqType,
+    LoginResType,
+    ResendOTPReqType,
+    UpdateKYCReqType,
+    ValidateOTPReqType,
+    PasswordResetAuthorizationResType,
+    PasswordResetAuthorizationReqType,
+    PasswordResetRulesInquiryReqType,
+    PasswordResetRulesInquiryResType,
+    ChangeConsumerPasscodeResType,
+    ChangeConsumerPasscodeReqType,
+    GetDevicesListReqType,
+    RemoveDeviceReqType,
+    ConsumerPrivilegeReqType,
+    InitiateAbsherChangeMobileVerificationReqType,
+    ConfirmAbsherChangeMobileVerificationReqType,
+    ExecuteARBChangeMobileVerificationReqType, ValidateMobileChangeReqType, ChangeMobileNumberReqType,
+} from './authentication.types';
+import type {APIHeaderType} from '../util/types';
 import type {APIConstantsInterface} from './_constants.types';
 
 
@@ -286,14 +289,15 @@ class Authentication extends AuthenticationMapping {
             return Promise.reject(e);
         }
     }
-    async passwordResetAuthorization(req:PasswordResetAuthorizationReqType):any{
+
+    async passwordResetAuthorization(req: PasswordResetAuthorizationReqType): any {
 
         const FUNCTION_URL = `v1/consumers/password/reset/authorization`;
         let requestData = this.passwordResetAuthorizationReq(req);
         const msgRqHdr: APIHeaderType = {};
         try {
-            requestData={...requestData,action: "reset"}
-            console.log("here is requestData",requestData);
+            requestData = {...requestData, action: 'reset'};
+            console.log('here is requestData', requestData);
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
@@ -321,13 +325,13 @@ class Authentication extends AuthenticationMapping {
     }
 
 
-    async changeConsumerPasscode(req: ChangeConsumerPasscodeReqType):any{
+    async changeConsumerPasscode(req: ChangeConsumerPasscodeReqType): any {
         const FUNCTION_URL = `v1/authentication/consumers/passcode`;
         let requestData = this.changeConsumerPasscodeReq(req);
-        requestData={...requestData}
+        requestData = {...requestData};
         const msgRqHdr: APIHeaderType = {};
         try {
-            console.log("almost there ",requestData);
+            console.log('almost there ', requestData);
             const response = await this.CallAPI('put', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
@@ -357,36 +361,112 @@ class Authentication extends AuthenticationMapping {
         const FUNCTION_URL = `v1/devices/${req.deviceId}/remove`;
         let requestData = this.removeDeviceReq(req);
         const msgRqHdr: APIHeaderType = {};
-      try {
-        const response = await this.CallAPI("delete", {
-            url: FUNCTION_URL,
-            type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-        }, requestData, msgRqHdr);
-        return Promise.resolve(this.removeDeviceRes(response));
-      } catch (e) {
-        return Promise.reject(e);
-      }
+        try {
+            const response = await this.CallAPI('delete', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.removeDeviceRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
 
-  async consumerPrivilege(req: ConsumerPrivilegeReqType): any {
-    console.log("Inside the mapping");
-    const FUNCTION_URL = `v1/consumers/privilage-request`;
-    let requestData = this.consumerPrivilegeReq(req);
-    const msgRqHdr: APIHeaderType = {};
-    try {
-      console.log("Inside the mapping _________22_________");
+    async consumerPrivilege(req: ConsumerPrivilegeReqType): any {
+        console.log('Inside the mapping');
+        const FUNCTION_URL = `v1/consumers/privilage-request`;
+        let requestData = this.consumerPrivilegeReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            console.log('Inside the mapping _________22_________');
 
-      const response = await this.CallAPI("post", {
-        url: FUNCTION_URL,
-        type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
-      }, requestData, msgRqHdr);
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
 
-      return Promise.resolve(this.consumerPrivilegeRes(response));
+            return Promise.resolve(this.consumerPrivilegeRes(response));
 
-    } catch (e) {
-      return Promise.reject(e);
+        } catch (e) {
+            return Promise.reject(e);
+        }
     }
-  }
+
+    async initiateAbsherChangeMobile(req: InitiateAbsherChangeMobileVerificationReqType): any {
+        const FUNCTION_URL = `v1/consumers/mobile-change-verification/absher/initiate`;
+        let requestData = this.initiateAbsherChangeMobileVerificationReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.initiateAbsherChangeMobileVerificationRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async confirmAbsherChangeMobile(req: ConfirmAbsherChangeMobileVerificationReqType): any {
+        const FUNCTION_URL = `v1/consumers/mobile-change-verification/absher/confirm`;
+        let requestData = this.confirmAbsherChangeMobileVerificationReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.confirmAbsherChangeMobileVerificationRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async executeARBChangeMobile(req: ExecuteARBChangeMobileVerificationReqType): any {
+        const FUNCTION_URL = `v1/consumers/mobile-verification/arb`;
+        let requestData = this.executeARBChangeMobileVerificationReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.executeARBChangeMobileVerificationRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async validateMobileChange(req: ValidateMobileChangeReqType): any {
+        const FUNCTION_URL = `v1/consumers/mobile/change-validate`;
+        let requestData = this.validateMobileChangeReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.validateMobileChangeRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async changeMobile(req: ChangeMobileNumberReqType): any {
+        const FUNCTION_URL = `v1/consumers/mobile`;
+        let requestData = this.changeMobileReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('put', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.changeMobileRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
 
 }
 

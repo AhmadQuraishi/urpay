@@ -533,7 +533,7 @@ export const en = {
             12: "Please enter the dispute description",
             13: "Make your purchases in stores and in apps without swiping your card and shipping details. Add a new card and enjoy a better experience!",
             14: "Please select a destination  wallet different from the source wallet.",
-            15: "Amount entered is more than the balance available",
+            15: "Amount entered is more than the available balance",
 
         },
     },

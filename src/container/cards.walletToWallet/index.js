@@ -44,26 +44,28 @@ type Props = {
 }
 export const Card_WalletToWallet = (props: Props) => {
         const reduxState: ReducerTypes = useSelector(state => state);
-        const dispatch = useDispatch();
-        const [selectedField, setSelectedField] = React.useState(null);
-        const [balances, setBalances] = React.useState<BalancesType[]>(null);
-        const [selectedAccounts, setSelectedAccounts] = React.useState<SelectedAccountType>(null);
-        const [exchangeRate, setExchangeRate] = React.useState<{ isLoading: boolean, rate: number }>({
-            isLoading: false,
-            rate: 0,
-        });
-        const [submittedValue, setSubmittedValue] = React.useState<CardTransferSubmittedValue>(null);
-        const [amount, setAmount] = React.useState(0);
-        const modalRef = React.useRef();
-        const {t} = useTranslation();
+  const dispatch = useDispatch();
+  const [selectedField, setSelectedField] = React.useState(null);
+  const [balances, setBalances] = React.useState<BalancesType[]>(null);
+  const [selectedAccounts, setSelectedAccounts] = React.useState<SelectedAccountType>(null);
+  const [exchangeRate, setExchangeRate] = React.useState<{ isLoading: boolean, rate: number }>({
+    isLoading: false,
+    rate: 0,
+  });
+  const [submittedValue, setSubmittedValue] = React.useState<CardTransferSubmittedValue>(null);
+  const [amount, setAmount] = React.useState(0);
+
+  const [transferAbility, setTransferAbility] = React.useState(true);
+  const modalRef = React.useRef();
+  const { t } = useTranslation();
 
 
-        React.useEffect(() => {
-            getCardDetails();
-        }, []);
+  React.useEffect(() => {
+    getCardDetails();
+  }, []);
 
-        const getCardDetails = async () => {
-            try {
+  const getCardDetails = async () => {
+    try {
                 const response = await API.API_Calls.Cards.getCardsDetails({
                     cardId: props.route.params.vpan,
                     customerCode: reduxState.UserDetails.consumerId,
@@ -99,24 +101,31 @@ export const Card_WalletToWallet = (props: Props) => {
         const onCardSelected = (x: OnCardSelectType) => {
             //close modal
             modalRef.current.onClose();
-            let result;
-            if (x.type === 'from') {
-                result = {
-                    to: {isWallet: null},
-                    from: {isWallet: x.isMainWallet, account: x.account},
-                };
-            } else {
-                result = {
-                    ...selectedAccounts,
-                    to: {isWallet: x.isMainWallet, account: x.account},
-                };
-            }
+          let result;
+          if (x.type === "from") {
+            result = {
+              to: { isWallet: null },
+              from: { isWallet: x.isMainWallet, account: x.account },
+            };
+            setTransferAbility(true);
+          } else {
+            result = {
+              ...selectedAccounts,
+              to: { isWallet: x.isMainWallet, account: x.account },
+            };
+            setTransferAbility(true);
+          }
             setSelectedAccounts(result);
-            if (x.type === 'from') {
-                return;
-            }
+          if (x.type === "from") {
+            return;
+          } else if (x.type === "to" && (result.from.account === result.to.account || result.from.isWallet === result.to.isWallet)) {
+            dispatch(SetToast("Please select a destination  wallet different from the source wallet.", "danger"));
+            setTransferAbility(true);
+            return;
+          }
             const from = getAccountDetails(result.from.account, result.from.isWallet);
             const to = getAccountDetails(result.to.account, result.to.isWallet);
+
             getForexRage(from.currency, to.currency);
         };
 
@@ -172,7 +181,14 @@ export const Card_WalletToWallet = (props: Props) => {
         };
 
         const onInputChange = (value) => {
-            setAmount(value);
+
+
+          if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
+            dispatch(SetToast("Balance is less then the amount"), "danger");
+            return;
+          }
+          setTransferAbility(false);
+          setAmount(value);
         };
 
         const closeConfirm = (isSuccess: boolean) => {
@@ -241,17 +257,19 @@ export const Card_WalletToWallet = (props: Props) => {
                                         <Text size={5} weight={'regular'} style={[style.label]}>Amount</Text>
                                         {
                                             exchangeRate.rate ?
-                                                <Text size={3}>
-                                                    1 {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency} = {exchangeRate.rate} {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}
-                                                </Text>
-                                                : null
+                                              <Text size={3}>
+                                                1 {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency} = {exchangeRate.rate} {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}
+                                              </Text>
+                                              : null
                                         }
                                     </View>
-                                    <InputField validationMessage={!amount ? 'Please enter' : null} keyboardType={'numeric'}
-                                                placeholder={'0.00'}
-                                                onChange={onInputChange}/>
+                                  <InputField validationMessage={!amount ? "Please enter" : null}
+                                              keyboardType={"numeric"}
+                                              placeholder={"0.00"}
+                                              onChange={onInputChange} />
                                 </View>
-                                <Button label={'Transfer'} action={onSubmit} style={{marginTop: 30}}/>
+                              <Button label={"Transfer"} disabled={transferAbility} action={onSubmit}
+                                      style={{ marginTop: 30 }} />
                             </PageContainer>
                     }
                 </PageContainer>

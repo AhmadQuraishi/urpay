@@ -64,7 +64,10 @@ export const Cards = (props: Props) => {
     const modalRef3 = React.useRef();
     const disableTxnModalSlider = React.useRef(false);
     const [top, setTop] = React.useState(0);
-    const [left, setLeft] = React.useState(null);
+    const [left, setLeft] = React.useState({
+        icon: "", action: () => {
+        }, label: t("general.urPayCards"),
+    });
     const [topCards, setTopCards] = React.useState(0);
     const [topDetails, setTopDetails] = React.useState(-40);
     const [length, setLength] = React.useState(0);
@@ -114,7 +117,6 @@ export const Cards = (props: Props) => {
             const response = await API.API_Calls.Cards.getCardsListInquiry(
               { consumerId: reduxState.UserDetails.consumerId },
             );
-
 
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));

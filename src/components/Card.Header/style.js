@@ -16,7 +16,7 @@ header:{
   paddingRight: AppStyles.page_padding,
   paddingTop: AppStyles.header_height / 1.5,
   // height: AppStyles.header_height,
-
+  marginTop: -10,
 },
   // topContainer: {
   //   flexDirection: 'row',
@@ -31,7 +31,9 @@ header:{
     fontSize: 15,
     color: AppStyles.base_color_10,
     fontWeight: "bold",
-    justifyContent: "flex-end",
+    justifyContent: "flex-start",
+
+    // marginTop:-10
 
   },
   textRight: {
@@ -39,7 +41,8 @@ header:{
     fontSize: 15,
     color: AppStyles.base_color_10,
     fontWeight: "bold",
-    top: -10,
+
+    // marginTop:-10
   },
 
   // floatView: {

@@ -77,6 +77,28 @@ export const Card_Dispute_List = (props: Props) => {
   const goBack = () => {
     props.navigation.goBack();
   };
+  const onRefresh = async () => {
+    // return new Promise(async (resolve) => {
+    //   //get list and start from page 0
+    //   await callAPI(1);
+    //   pageDetails.current = { ...pageDetails.current, pageNumber: 1 };
+    //   resolve();
+    // });
+  };
+  const onLoadMore = async () => {
+    // return new Promise(async (resolve) => {
+    //   const { numberOfRecords, pageNumber, recordPerPage } = pageDetails.current;
+    //   if ((pageNumber * recordPerPage) >= numberOfRecords) {
+    //     resolve();
+    //   } else {
+    //     const newPageNumber = pageNumber + 1;
+    //     await callAPI(newPageNumber);
+    //     pageDetails.current = { ...pageDetails.current, pageNumber: newPageNumber };
+    //     resolve();
+    //   }
+    // });
+
+  };
   const itemRender = React.useCallback((x) => {
 
     const showData = x;
@@ -90,7 +112,8 @@ export const Card_Dispute_List = (props: Props) => {
         //   bg: showData.icon?.bg,
         //   iconColor: showData.icon?.color,
         // }}
-                                          onPress={() => navigateToDetails(showData)}
+                                          onPress={() => {
+                                          }}
                                           transactionType={showData.type}
                                           secRow={{
                                             leftValue: showData.subTitle,

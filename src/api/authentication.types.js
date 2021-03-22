@@ -55,6 +55,9 @@ export interface AuthenticationInterface {
 
     changeMobile(req: ChangeMobileNumberReqType): Promise<{ body: ChangeMobileNumberResType } & APIResponseType>,
 
+    consumerPrivilege(req: ConsumerPrivilegeReqType): Promise<{ body: ConsumerPrivilegeResType } & APIResponseType>,
+
+
 };
 
 
@@ -117,7 +120,7 @@ export type ValidateOTPReqType = {
 }
 
 export type ValidateOTPResType = {
-    otpToken: string,
+    otpToken?: string,
 }
 
 export type ConsumerPreLoginReqType = {
@@ -166,7 +169,7 @@ export type ConfirmAbsherConsumerVerificationReqType = {
 }
 //todo check the expected status with BE
 export type ConfirmAbsherConsumerVerificationResType = {
-    status: string
+    status?: string
 }
 
 export type InitiateARBConsumerVerificationReqType = {
@@ -277,10 +280,28 @@ export type GetDevicesListResType = {
 
 export type RemoveDeviceReqType = {
     deviceId: string,
+    removalType: 'TRUSTED' | 'LOGGED' | 'REGISTER',
     poiNumber: string,
 }
 export type RemoveDeviceResType = {
     isSuccess: boolean
+}
+
+export type ConsumerPrivilegeReqType = {
+
+    userName: string,
+    password: string,
+
+}
+export type ConsumerPrivilegeResType = {
+
+    userId: string,
+    phoneNumber: string,
+    firstName: string,
+    familyName: string,
+    email: string,
+    partyId: string
+
 }
 
 export type InitiateAbsherChangeMobileVerificationReqType = {

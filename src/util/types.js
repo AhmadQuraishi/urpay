@@ -30,11 +30,17 @@ export interface FunctionsInterface {
 
     ResetBio(): Promise<any>;
 
+    GenerateRandomKey(length: number): { key: string, base64Key: string };
+
+    Base64Converter(value: string): string;
+
     Logging(text: string, type: 'log' | 'info' | 'error'): void;
 
     HashPassword(password: string): Promise<string>;
 
-    RSAEncryption(text: string): Promise<string>;
+    DecryptCardInformation(encryptedInfo: string, key: string): string;
+
+    RSAEncryption(text: string, action: 'cardsEncryption'): Promise<string>;
 
     GetHijriYearFromGregorian(gregorianDate: number | string): number;
 
@@ -64,7 +70,7 @@ export interface FunctionsInterface {
 
     MoneyFormatRemove(amount: string): string;
 
-    GetLanguageDirection(lang: string): 'rtl' | 'ltr';
+    GetLanguageDirection(lang: string): "rtl" | "ltr";
 
     ChangeLanguage(lang: string): void;
 
@@ -74,9 +80,11 @@ export interface FunctionsInterface {
 
     GetTxnType(type: string): string;
 
+    CreditCardTransactionType(type: number): string;
+
     GetCharsFromString(string: string): string;
 
-    GetTransactionListData(txnData: any): { id: string, title: string, subTitle: string, logoType: 'text' | 'icon' | 'img', icon: { icon: string, bg: string, color: string }, amount: string, currency: string, type: string, dateTime: string };
+    GetTransactionListData(txnData: any): { id: string, title: string, subTitle: string, logoType: "text" | "icon" | "img", icon: { icon: string, bg: string, color: string }, amount: string, currency: string, type: string, dateTime: string };
 
     GetTransactionDetailsData(txnData: any): {
         topContainer: { key1: string, value1: string, key2: string, value2: string }[],
@@ -94,9 +102,11 @@ export interface FunctionsInterface {
 
     ShakeAnimation(animationVar: any): void,
 
-    GetProfileImageURI(imgName: string, size: 'small' | 'medium'): string
+    GetProfileImageURI(imgName: string, size: "small" | "medium"): string
 
     GetNameBgColor(name: string): string,
+
+    ColorCode(cardStatus: string): string,
 
     /**
      * second aprameter will tell if first time or not
@@ -119,6 +129,8 @@ export interface FunctionsInterface {
     SendWhatsappMessage(phone: string, message: string): void
 
     PasscodeValidation(passcode: string): boolean
+
+    GetCurrencyFlag(currency:string):string
 }
 
 export type WalletTypes = 'C' | 'M';
@@ -136,7 +148,9 @@ export type APIHeaderType = {
     otpToken?: string,
     principleId?: string,
     principleType?: string,
-    cardsToken?:string,
+    cardsToken?: string,
+    cardEncryption?: string,
+    moneygramSignature?: string,
 }
 
 export type IDTypeTyps = string;
@@ -151,7 +165,9 @@ export type APIResponseHeaderType = {
     otpToken?: string,
     principleId?: string,
     principleType?: string,
-    cardsToken?:string,
+    cardsToken?: string,
+    cardEncryption?: string,
+    moneygramSignature?:string,
 }
 
 export type APIResponseType = {

@@ -105,7 +105,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
         }
     }
 
-    async closeVerification(type: 'arb' | 'absher' | 'yakeen', navigate: boolean) {
+    async closeVerification(type: 'arb' | 'absher' | 'yakeen', navigate: boolean,ExtraValidation:boolean =false) {
         const {t} = this.props;
         let isVerified = false;
         switch (type) {
@@ -116,10 +116,14 @@ class Registration_IDVerification extends React.Component<Props, State> {
                 }
                 break;
             case 'absher':
+                if(ExtraValidation){
+                    this.setState({verificationType:"yakeen", });
+                }
+                else{
                 this.setState({verificationType: null});
                 if (navigate === true) {
                     isVerified = true;
-                }
+                }}
                 break;
             case 'yakeen':
                 this.setState({verificationType: null});
@@ -131,7 +135,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
 
         if (isVerified === true) {
             try {
-                await Util.SharedProcess.GetConsumerDetails(this.props.UserDetails.consumerId);
+                await Util.SharedProcess.GetConsumerDetails(this.props.UserDetails.consumerId,true);
             } catch (e) {
                 this.props.SetToast(t('authentication.messages.17'), 'warning');
             }

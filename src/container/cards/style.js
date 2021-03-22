@@ -55,9 +55,9 @@ const style = StyleSheet.create({
   cards: {
     position: "absolute",
     height: 120,
-    width: "75%",
+    width: "85%",
     alignSelf: "center",
-    zIndex: 3,
+    zIndex: 1,
 
     //zIndex:2,
   },

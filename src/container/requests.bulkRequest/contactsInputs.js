@@ -17,6 +17,8 @@ type Props = {
     selectedTab: number,
     selectedContacts: any,
     setSelectedContacts: any,
+    changeIncludeMe: ()=>void,
+    txnAmt: string,
     txnDetails: any,
     values: Object,
     isMyContribution?: boolean,
@@ -28,18 +30,36 @@ type Props = {
 }
 export const Requests_BulkRequest_ContactsInput = (props: Props) => {
     const profileImgType = props.img ? 'img' : 'text';
-    let evenSplitAmt = parseFloat(props.txnAmt) / (props.selectedContacts.length + (props.includeMe === true ? 1 : 0));
-    // if (isNaN(evenSplitAmt)) {
-    //     evenSplitAmt = 0;
-    // }
-    const fieldValue = props.values.amt ? parseFloat(props.values.amt[props.mobile]) : 0;
 
-    if (props.selectedTab === 0 && props.isMyContribution !== true && fieldValue.toFixed(2) !== evenSplitAmt.toFixed(2)) {
-        props.setFieldValue(`amt.${props.mobile}`, evenSplitAmt.toFixed(2));
+    if (props.selectedTab === 0) {
+        let evenSplitAmt = parseFloat(props.txnAmt) / (props.selectedContacts.length + ((props.includeMe === true && props.selectedContacts.length > 1) ? 1 : 0));
+        if (isNaN(evenSplitAmt)) {
+            evenSplitAmt = 0;
+        }
+
+        let fieldValue;
+        if (props.isMyContribution === true) {
+            fieldValue = props.values.amt ? parseFloat(props.values.amt.myContribution) : 0;
+            if (props.isMyContribution === true && fieldValue.toFixed(2) !== evenSplitAmt.toFixed(2)) {
+                props.setFieldValue(`amt.myContribution`, evenSplitAmt.toFixed(2));
+            }
+        } else {
+            fieldValue = props.values.amt ? parseFloat(props.values.amt[props.mobile]) : 0;
+            if (props.isMyContribution !== true && fieldValue.toFixed(2) !== evenSplitAmt.toFixed(2)) {
+                props.setFieldValue(`amt.${props.mobile}`, evenSplitAmt.toFixed(2));
+            }
+        }
+
+
     }
+
 
     //remove item from selected contacts and after re-render removeFields function will remove it from the form
     const removeItem = (mobile: string) => {
+        if (props.isMyContribution === true) {
+            props.changeIncludeMe();
+            return;
+        }
         const selectedIndex = props.selectedContacts.indexOf(mobile);
         let copyItem = [...props.selectedContacts];
         copyItem.splice(selectedIndex, 1);
@@ -62,20 +82,15 @@ export const Requests_BulkRequest_ContactsInput = (props: Props) => {
                 <View style={{minWidth: 90, alignItems: 'flex-end'}}>
                     {
                         props.isMyContribution === true ?
-                            <Animated.View style={{
-                                transform: [{
-                                    translateX: props.shakeRef.interpolate({
-                                        inputRange: [0, 0.25, 0.5, 1],
-                                        outputRange: [0, -20, 20, 0],
-                                    }),
-                                }],
-                            }}>
-                                <Amount amountSize={10} currencySize={3}
-                                        amountStyle={{color: props.totalAmt > props.txnAmt ? AppStyles.secondary_color_3 : AppStyles.base_color_1}}
-                                        currencyStyle={{color: props.totalAmt > props.txnAmt ? AppStyles.secondary_color_3 : AppStyles.base_color_1}}
-                                        amount={Util.Functions.MoneyFormat(props.txnAmt - (props.totalAmt || 0))}
-                                        currency={'sar'}/>
-                            </Animated.View>
+                            <>
+                                <Text style={style.splitBillItemCurrency}>
+                                    {Util.Constants.CURRENCY}
+                                </Text>
+                                <Field name={`amt.myContribution`} disabled={props.selectedTab === 0}
+                                       inputFieldStyle={{height: 40, minWidth: 90}}
+                                       component={InputField} keyboardType={'numeric'}
+                                       placeholder={'0.00'}/>
+                            </>
                             :
                             <>
                                 <Text style={style.splitBillItemCurrency}>
@@ -88,12 +103,11 @@ export const Requests_BulkRequest_ContactsInput = (props: Props) => {
                             </>
                     }
                 </View>
-                {
-                    props.isMyContribution === true ? null :
-                        <Button_Icon icon={'Delete'} color={AppStyles.secondary_color_3} size={15}
-                                     onPress={removeItem.bind(this, props.mobile)}
-                                     style={{marginLeft: 10}}/>
-                }
+
+                <Button_Icon icon={'Delete'} color={AppStyles.secondary_color_3} size={15}
+                             onPress={removeItem.bind(this, props.mobile)}
+                             style={{marginLeft: 10}}/>
+
             </View>
         </View>
     );

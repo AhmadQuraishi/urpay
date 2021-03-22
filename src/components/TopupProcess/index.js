@@ -44,8 +44,10 @@ export const TopupProcess = (props: Props) => {
 
     const validateTxn = async (cardType: CreditCardDetailsType) => {
         try {
+
+            const amount = parseFloat(props.amt.replace(/,/g, ''));
             const response = await API.API_Calls.Payments.validateCardTopUp({
-                amt: parseFloat(props.amt),
+                amt: amount,
                 cardNetwork: cardType,
                 currency: Util.Constants.CURRENCY,
                 walletNum: reduxState.UserDetails.wallets[0].id,
@@ -53,11 +55,16 @@ export const TopupProcess = (props: Props) => {
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
             } else {
+
                 const fees = parseFloat(response.body[0].feeAmt.value);
+
                 const vat = parseFloat(response.body[0].vatAmt.value);
-                const total = parseFloat(props.amt) + fees + vat;
+
                 Util.Functions.LayoutAnimation('easeInEaseOut');
-                setValidateData({fee: fees, vat: vat, total: total});
+
+                const total = fees+vat +amount
+                console.log("here is the total",total);
+                setValidateData(prev=>({fee: fees, vat: vat,total:total}));
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
@@ -126,6 +133,7 @@ export const TopupProcess = (props: Props) => {
      */
     const submitPayment = async (cardDetails: CreditCardDetailsType) => {
         const walletNumber = reduxState.UserDetails.wallets[0].id;
+        const amount = parseFloat(props.amt.replace(/,/g, ''));
         setSubmitting(true);
         try {
             const [cardNum, name, cvv] = await Promise.all([
@@ -136,10 +144,9 @@ export const TopupProcess = (props: Props) => {
             const txnRequestType = Util.Functions.GetCreditCardType(cardDetails.cardNumber);
 
             let requestType = getTxnType(cardDetails.cardNumber);
-
             var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
                 txnRequestType: requestType,
-                amt: parseFloat(props.amt),
+                amt: amount,
                 cardHolderName: name,
                 cardNum: cardNum,
                 currency: Util.Constants.CURRENCIES_LIST.SAR,
@@ -170,6 +177,7 @@ export const TopupProcess = (props: Props) => {
                     setMicroSiteURL(microSiteURL);
                     //set the response in ref to be able to access it in confirm payment
                     initiateResponseRef.current = initiateResponse;
+                    console.log("initiateResponseRef.current.body.amt ",initiateResponseRef.current.body.amt );
                     return Promise.reject();
                 }
             }
@@ -186,6 +194,7 @@ export const TopupProcess = (props: Props) => {
      * @returns {Promise<void>}
      */
     const confirmPayment = async () => {
+        const amount = parseFloat(props.amt.replace(/,/g, ''));
         const walletNumber = reduxState.UserDetails.wallets[0].id;
         setSubmitting(true);
         //todo we have to check with BE what other statuses we have to handle and what related messages
@@ -193,7 +202,7 @@ export const TopupProcess = (props: Props) => {
             const confirmResponse = await API.API_Calls.Payments.confirmCardTopUp({
                 txnRefNum: initiateResponseRef.current.body.txnRefNum,
                 paymentRefNum: initiateResponseRef.current.body.paymentRefNum,
-                amt: parseFloat(props.amt),
+                amt: initiateResponseRef.current.body.amt,
                 currency: 'SAR',
                 walletNum: walletNumber,
             });
@@ -204,7 +213,8 @@ export const TopupProcess = (props: Props) => {
             } else {
                 //redirect to the success page
                 stopLoader();
-                props.onSuccess(validateData.total);
+
+                props.onSuccess(amount);
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));

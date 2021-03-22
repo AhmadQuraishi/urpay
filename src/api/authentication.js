@@ -24,6 +24,7 @@ import type {
     ChangeConsumerPasscodeReqType,
     GetDevicesListReqType,
     RemoveDeviceReqType,
+    ConsumerPrivilegeReqType,
     InitiateAbsherChangeMobileVerificationReqType,
     ConfirmAbsherChangeMobileVerificationReqType,
     ExecuteARBChangeMobileVerificationReqType, ValidateMobileChangeReqType, ChangeMobileNumberReqType,
@@ -288,14 +289,15 @@ class Authentication extends AuthenticationMapping {
             return Promise.reject(e);
         }
     }
-    async passwordResetAuthorization(req:PasswordResetAuthorizationReqType):any{
+
+    async passwordResetAuthorization(req: PasswordResetAuthorizationReqType): any {
 
         const FUNCTION_URL = `v1/consumers/password/reset/authorization`;
         let requestData = this.passwordResetAuthorizationReq(req);
         const msgRqHdr: APIHeaderType = {};
         try {
-            requestData={...requestData,action: "reset"}
-            console.log("here is requestData",requestData);
+            requestData = {...requestData, action: 'reset'};
+            console.log('here is requestData', requestData);
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
@@ -323,13 +325,13 @@ class Authentication extends AuthenticationMapping {
     }
 
 
-    async changeConsumerPasscode(req: ChangeConsumerPasscodeReqType):any{
+    async changeConsumerPasscode(req: ChangeConsumerPasscodeReqType): any {
         const FUNCTION_URL = `v1/authentication/consumers/passcode`;
         let requestData = this.changeConsumerPasscodeReq(req);
-        requestData={...requestData}
+        requestData = {...requestData};
         const msgRqHdr: APIHeaderType = {};
         try {
-            console.log("almost there ",requestData);
+            console.log('almost there ', requestData);
             const response = await this.CallAPI('put', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
@@ -365,6 +367,26 @@ class Authentication extends AuthenticationMapping {
                 type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.removeDeviceRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async consumerPrivilege(req: ConsumerPrivilegeReqType): any {
+        console.log('Inside the mapping');
+        const FUNCTION_URL = `v1/consumers/privilage-request`;
+        let requestData = this.consumerPrivilegeReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            console.log('Inside the mapping _________22_________');
+
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.CONSUMER,
+            }, requestData, msgRqHdr);
+
+            return Promise.resolve(this.consumerPrivilegeRes(response));
+
         } catch (e) {
             return Promise.reject(e);
         }

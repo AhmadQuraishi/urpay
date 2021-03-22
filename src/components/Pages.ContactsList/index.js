@@ -126,8 +126,8 @@ class Pages_ContactsList extends React.Component<Props, State> {
         if (prevState.contacts_beneficiaries_list?.length !== this.state.contacts_beneficiaries_list?.length) {
             //remove duplicate records
             let finalList = _.uniqBy(this.state.contacts_beneficiaries_list, (x) => {
-                if (x.iban) {
-                    return x.iban;
+                if ([API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL, API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL].indexOf(x.type) > -1) {
+                    return x.id;
                 } else {
                     return x.mobile;
                 }
@@ -159,18 +159,30 @@ class Pages_ContactsList extends React.Component<Props, State> {
     getBeneficiariesList = async () => {
         return new Promise(async (resolve, reject) => {
             try {
-                const response = await API.API_Calls.Beneficiaries.getBeneficiaries({
-                    limit: 20,
-                    offset: 0,
-                    type: API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL,
-                });
-                if (response.withError === true) {
-                    this.props.SetToast(API.getErrorMessage(response.errorCode), 'danger');
+                const [response1, response2] = await Promise.all([
+                    API.API_Calls.Beneficiaries.getBeneficiaries({
+                        limit: 20,
+                        offset: 0,
+                        type: API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL,
+                    }),
+                    API.API_Calls.Beneficiaries.getBeneficiaries({
+                        limit: 20,
+                        offset: 0,
+                        type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
+                    }),
+                ]);
+                if (response1.withError === true || response2.withError === true) {
+                    // this.props.SetToast(API.getErrorMessage(response.errorCode), 'danger');
                     this.setState({beneficiariesList: []});
                     return;
                 }
                 Util.Functions.LayoutAnimation('easeInEaseOut');
-                this.setState({beneficiariesList: response.body.beneficiariesList});
+                this.setState({
+                    beneficiariesList: [
+                        ...response1.body.beneficiariesList,
+                        ...response2.body.beneficiariesList,
+                    ],
+                });
                 resolve();
             } catch (e) {
                 console.log(e);
@@ -261,7 +273,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
      * @param item
      */
     onContactClick = (item) => {
-        if (item.iban) {
+        if ([API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL, API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL].indexOf(item.type) > -1) {
             this.props.onContactSelect(item);
         } else {
             if (!item) {
@@ -280,10 +292,19 @@ class Pages_ContactsList extends React.Component<Props, State> {
     };
 
     renderItem = ({item}) => {
-        if (item.iban) {
+        if (item.type === API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL) {
             return (
                 <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                    <SendMoney_Item id={item.id} name={item.fullName} secondRow={item.bankName} type={'beneficiaries'}
+                    <SendMoney_Item id={item.id} name={item.fullName} countryCode={item.countryCode}
+                                    secondRow={item.bankName} type={'beneficiaries'}
+                                    isUrPay={false} refreshBeneficiaries={this.getBeneficiariesList}/>
+                </TouchableOpacity>
+            );
+        } else if (item.type === API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL) {
+            return (
+                <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
+                    <SendMoney_Item id={item.id} name={item.fullName} countryCode={item.countryCode}
+                                    secondRow={item.iban} type={'internationalBenef'}
                                     isUrPay={false} refreshBeneficiaries={this.getBeneficiariesList}/>
                 </TouchableOpacity>
             );

@@ -134,3 +134,7 @@ PKPaymentMethodTypeCredit   = 2,
 PKPaymentMethodTypePrepaid  = 3,
 PKPaymentMethodTypeStore    = 4
 ```
+
+# SPEED UP XCODE Build:
+- build settings
+- Build Options -> Enable Bitcode -> No

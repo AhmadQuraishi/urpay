@@ -50,6 +50,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
 
     setAmountAction = async (value, formattedAmt) => {
         //get topUpOptionId from the params
+        console.log("here it is ",formattedAmt);
         const {topUpOptionId} = this.props.route.params;
 
         if (parseFloat(value) > 0) {
@@ -75,7 +76,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                         const {transactionIdentifier, paymentData, paymentMethod} = paymentProcess.details;
                         const response = await API.API_Calls.Payments.executeApplePay({
                             walletNum: this.props.UserDetails.wallets[0].id,
-                            amt: value,
+                            amt: validateResponse.total,
                             currency: 'SAR',
                             applePayToken: transactionIdentifier,
                             paymentData: JSON.stringify(paymentData),
@@ -132,12 +133,24 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
 
 
     onSuccess = (amount: string) => {
+        console.log("here is the amount ",amount);
         this.setState({showPaymentProcess: false});
         this.props.navigation.navigate('TopupSuccess', {amt: Util.Functions.MoneyFormat(amount)});
     };
 
     onClose = () => {
         this.props.navigation.goBack();
+    };
+    transactionTypeDecider = () => {
+        const {topUpOptionId} = this.props.route.params;
+        switch (topUpOptionId) {
+            case Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY:
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY;
+            default:
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
+
+        }
+
     };
 
     render() {
@@ -147,7 +160,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                 <View style={{flex: 1}}>
                     <Pages_EnterAmt balance={this.props.UserDetails.availableBalance}
                                     headerTitle={t('topUp.topupPayment')}
-                                    txnType={Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA}
+                                    txnType={this.transactionTypeDecider()}
                                     action={this.setAmountAction} closeAction={this.onClose}/>
                     {
                         this.state.showPaymentProcess === true &&

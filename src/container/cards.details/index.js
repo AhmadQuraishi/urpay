@@ -20,54 +20,140 @@ import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 
 type Props = {
     vPan: string,
-    cardDetails: {}
+    cardDetails: {},
+    top: string,
+    priority: string,
+    setPriority: ()=>void
 };
 
 export const Cards_Details = (props: Props) => {
-    const {t} = useTranslation();
+    const { t } = useTranslation();
     const dispatch = useDispatch();
     const cardDetailsContext = React.useContext(CardDetailsContext);
     const [data, setData] = React.useState(null);
     const reduxState: ReducerTypes = useSelector(state => state);
+    const [disabled, setDisabled] = React.useState(false);
+    const [lockUCard, setLockUCard] = React.useState("");
+    const [action, setAction] = React.useState("");
+    //const [label, setLabel] = React.useState();
+
 
     React.useEffect(() => {
-        console.log(cardDetailsContext.cardDetails);
+        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "50") {
+            setLockUCard("unlockCard");
+            setDisabled(false);
+        } else if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "00") {
+            setLockUCard("lockCard");
+            setDisabled(false);
+        } else {
+            setLockUCard("lockCard");
+            setDisabled(true);
+        }
+
+        // if (lockUCard === "lockCard") {
+        //     setLabel({
+        //         label: t(`cards.lockCard`),
+        //         icon: "LockCard",
+        //         action: lockCard,
+        //     });
+        //
+        // } else {
+        //     setLabel({
+        //         label: t(`cards.unlockCard`),
+        //         icon: "LockCard",
+        //         action: lockCard,
+        //     });
+        // }
     }, []);
 
     const changePin = () => {
-        dispatch(SetComingSoon(true));
-        return;
+        //dispatch(SetComingSoon(true));
+        //return;
         props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN_OTP, {
             vPan: props.vPan,
         });
 
     };
     const lockCard = () => {
-        dispatch(SetComingSoon(true));
-        return;
+        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "50") {
+            props.navigation.push(PrivateRoutes.CARDS.UNLOCK_CARD, {
+                vPan: props.vPan,
+                cardDetails: props.cardDetails,
+            });
+        } else {
+            props.navigation.push(PrivateRoutes.CARDS.LOCK_CARD, {
+                vPan: props.vPan,
+                cardDetails: props.cardDetails,
+            });
+        }
+
     };
     const cancelCard = () => {
-        // props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
-        //   vPan: props.vPan,
-        //   cardDetails: props.cardDetails,
-        // });
+
+
+        props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
+            vPan: props.vPan,
+            cardDetails: props.cardDetails,
+        });
+    };
+    const autoFund = () => {
+        let priorityVal;
+        console.log("props.priority");
+        console.log(props.priority);
+
+        priorityVal = props.priority > 0;
+
+
+        props.navigation.push(PrivateRoutes.CARDS.CARD_AUTOFUND, {
+            vPan: props.vPan,
+            cardDetails: props.cardDetails,
+            priority: priorityVal,
+            setPriority: props.setPriority,
+        });
+    };
+    const replacementRequest = () => {
         dispatch(SetComingSoon(true));
         return;
-        console.log('WHATS  IN THIS PROP________----_-');
-        console.log(props.cardDetails);
+        // console.log('_________________________RUBA IS THE ');
+        // props.navigation.push(PrivateRoutes.CARDS.REPLACEMENT_CARD, {
+        //     vPan: props.vPan,
+        //     cardDetails: props.cardDetails,
+        // });
     };
+    const dispute = () => {
+        dispatch(SetComingSoon(true));
+        return;
+        // console.log(props.cardDetails);
+
+        // props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE_LIST, {
+        //     vPan: props.vPan,
+        //     cardDetails: props.cardDetails,
+        // });
+    };
+    const paymentControl = () => {
+        // dispatch(SetComingSoon(true));
+        // return;
+        // // console.log(props.cardDetails);
+
+        props.navigation.push(PrivateRoutes.CARDS.PAYMENT_CONTROL, {
+            vPan: props.vPan,
+            cardDetails: props.cardDetails,
+        });
+    };
+
+
     const actions = [
         {
-            label: t('general.lockCard'),
-            icon: 'LockCard',
+            label: t(`cards.${lockUCard}`),
+            icon: "LockCard",
             action: lockCard,
         }, {
-            label: t('general.changePin'),
-            icon: 'ChangePin',
+            label: t("general.changePin"),
+            icon: "ChangePin",
             action: changePin,
         }, {
-            label: t('general.cancelCard'),
-            icon: 'CancelCard',
+            label: t("general.cancelCard"),
+            icon: "CancelCard",
             action: cancelCard,
         }];
 
@@ -75,26 +161,26 @@ export const Cards_Details = (props: Props) => {
         label: t('general.security'),
         elements: [
             {
-                title: t('general.paymentControl'),
-                summary: t('general.personalizeLimits'),
-                action: changePin,
+                title: t("general.paymentControl"),
+                summary: t("general.personalizeLimits"),
+                action: paymentControl,
             }],
     }, {
-        label: t('general.managment'), elements: [
+        label: t("general.managment"), elements: [
             {
-                title: t('Automatic Funding'),
-                summary: t('Auto withdrawel settings for insufficient funds'),
-                action: changePin,
+                title: t("Automatic Funding"),
+                summary: t("Auto withdrawel settings for insufficient funds"),
+                action: autoFund,
             }
             , {
-                title: t('Request a replacment'),
-                summary: t('is your card lost or stolens'),
-                action: changePin,
+                title: t("Request a replacment"),
+                summary: t("is your card lost or stolens"),
+                action: replacementRequest,
             },
             {
-                title: t('Disputes'),
-                summary: t('Manage and track your claims'),
-                action: changePin,
+                title: t("Disputes"),
+                summary: t("Manage and track your claims"),
+                action: dispute,
             }],
     }];
 
@@ -103,23 +189,26 @@ export const Cards_Details = (props: Props) => {
 
     };
     return (
-        <PageContainer withScroll={false} withPadding={false} style={{top: 60, backgroundColor: 'transparent'}}>
-            {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
-            <View style={style.appleButton}>
-                <View style={style.addApple}><Text style={style.appleText}>{'APPLE WALLET'}</Text></View>
-            </View>
-            <View style={style.actionsContainer}>
-                {
-                    actions.map((action, index) => (
-                            <TouchableOpacity key={index} onPress={action.action}
-                                              style={style.actionContainer}>
-                                <Icon name={action.icon} width={20} height={20}
-                                      fill={AppStyles.base_color_2}/>
-                                <Text weight={'regular'} size={5}
-                                      style={{color: AppStyles.base_color_2, marginTop: 2}}>
-                                    {action.label}
-                                </Text>
-                            </TouchableOpacity>
+      <PageContainer withScroll={false} withPadding={false}
+                     style={{ top: props.top, backgroundColor: "transparent", zIndex: 135 }}>
+          {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
+          <View style={style.appleButton}>
+              <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
+          </View>
+          {/*{console.log("props.cardsList______________")}*/}
+          {/*{console.log(props.cardDetails.accountDetailsList[0])}*/}
+          <View style={style.actionsContainer}>
+              {
+                  actions.map((action, index) => (
+                      <TouchableOpacity disabled={disabled} key={index} onPress={action.action}
+                                        style={style.actionContainer}>
+                          <Icon name={action.icon} width={18} height={18}
+                                fill={AppStyles.base_color_2} />
+                          <Text
+                            style={{ color: AppStyles.base_color_2, marginTop: 2, fontSize: 12 }}>
+                              {action.label}
+                          </Text>
+                      </TouchableOpacity>
                         ),
                     )
                 }
@@ -134,30 +223,31 @@ export const Cards_Details = (props: Props) => {
                             style={{
                                 color: AppStyles.base_color_6,
                                 marginTop: 2,
-                                marginHorizontal: 30,
+                                marginHorizontal: 10,
                                 fontSize: 12,
-                                fontWeight: '600',
+                                fontWeight: "600",
                             }}>
                             {elm.label}
                         </Text>
                         {
                             elm.elements.map(elements => (
-                                <View style={style.functionsLine}>
-                                    <TouchableOpacity onPress={changePin.action} style={style.cardFunctionList}>
-                                        <View>
-                                            <Text style={{
-                                                color: AppStyles.base_color_1,
-                                                marginTop: 2,
-                                                fontSize: 12,
-                                                fontWeight: '700',
-                                            }}>{elements.title}
-                                            </Text>
-                                            <Text weight={'900'} size={1}
-                                                  style={{
-                                                      color: AppStyles.base_color_1,
-                                                      marginTop: 4,
-                                                      fontSize: 12,
-                                                  }}>
+                              <View style={style.functionsLine}>
+                                  <TouchableOpacity disabled={disabled}
+                                                    onPress={elements.action} style={style.cardFunctionList}>
+                                      <View>
+                                          <Text style={{
+                                              color: AppStyles.base_color_1,
+                                              marginTop: 2,
+                                              fontSize: 15,
+                                              fontWeight: "700",
+                                          }}>{elements.title}
+                                          </Text>
+                                          <Text weight={"900"} size={1}
+                                                style={{
+                                                    color: AppStyles.base_color_1,
+                                                    marginTop: 4,
+                                                    fontSize: 13,
+                                                }}>
                                                 {elements.summary}
                                             </Text>
                                         </View>

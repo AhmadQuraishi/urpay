@@ -27,41 +27,35 @@ export const Change_PinCode_Passcode_Confirm = (props: Props) => {
 
   const onSubmit = React.useCallback(async (passcode) => {
 
-
     return new Promise(async (resolve, reject) => {
 
 
-      console.log("NEW BIN: ", reduxState.CardsFlow.newPinCode.newPinCode);
-      console.log("NEW BIN: ", passcode);
+
       if (passcode !== reduxState.CardsFlow.newPinCode) {
         reject();
         dispatch(SetToast(t("authentication.messages.22"), "warning"));
-        setSubmitting(false);
+        // setSubmitting(false);
         return;
       }
 
       try {
-        console.log({
-          vPan: reduxState.CardsFlow.vPan,
-          oldPin: reduxState.CardsFlow.oldPinCode,
-          newPin: reduxState.CardsFlow.newPinCode,
-          customerCode: reduxState.UserDetails.consumerId,
-        });
+
+
         const response = await API.API_Calls.Cards.cardPinManage({
           vPan: reduxState.CardsFlow.vPan,
           oldPin: reduxState.CardsFlow.oldPinCode,
           newPin: reduxState.CardsFlow.newPinCode,
           customerCode: reduxState.UserDetails.consumerId,
         });
-
         if (response.withError === true) {
+          console.log("_____________________________");
+          console.log("ERROR IN THE API CALL");
+          console.log("_____________________________");
+          console.log(response);
+          // props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
           dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
-          setSubmitting(false);
-          reject();
-          return;
         } else {
-          setSubmitting(true);
-
+          props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
         }
       } catch (e) {
         dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
@@ -71,7 +65,6 @@ export const Change_PinCode_Passcode_Confirm = (props: Props) => {
       }
       // ________________________
 
-
     });
   }, []);
 
@@ -79,9 +72,10 @@ export const Change_PinCode_Passcode_Confirm = (props: Props) => {
   const close = () => {
     props.navigation.goBack();
   };
+
   return (
     <View style={{ flex: 1 }}>
-      <Passcode submitting={submitting} navigation={props.navigation} close={close}
+      <Passcode submitting={false} navigation={props.navigation} close={close}
                 message={t("cards.messages.2")} onSubmit={onSubmit} route={props.route}
                 title={t("cards.renterNewPincode")} />
     </View>

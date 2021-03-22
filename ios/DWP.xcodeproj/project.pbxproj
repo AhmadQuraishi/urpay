@@ -65,7 +65,7 @@
 		18BDFA84BB78468AB549E914 /* Cairo-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Cairo-Regular.ttf"; path = "../assets/fonts/Cairo-Regular.ttf"; sourceTree = "<group>"; };
 		2A3ED809D917CA22E359286E /* libPods-DWP.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-DWP.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		2A9394FB25EA95E40062ADBE /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../Resources/CERTIFICATE/Firebase/GoogleService-Info.plist"; sourceTree = "<group>"; };
-		2AE822A525EE00DC00F056B9 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../Resources/CERTIFICATE/Firebase/GoogleService-Info.plist"; sourceTree = "<group>"; };
+		2AE822A525EE00DC00F056B9 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		2AF8088C252B49C60033670D /* DWP.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = DWP.entitlements; path = DWP/DWP.entitlements; sourceTree = "<group>"; };
 		2AF80950252DA8C90033670D /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = assets; path = DWP/assets; sourceTree = "<group>"; };
 		2AF80956252DA8D40033670D /* main.jsbundle */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; name = main.jsbundle; path = DWP/main.jsbundle; sourceTree = "<group>"; };
@@ -756,6 +756,7 @@
 				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 2LFA4M3X63;
 				ENABLE_BITCODE = NO;
+				ENABLE_ON_DEMAND_RESOURCES = YES;
 				INFOPLIST_FILE = DWP/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 2.5;
@@ -784,6 +785,8 @@
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 4;
 				DEVELOPMENT_TEAM = 2LFA4M3X63;
+				ENABLE_BITCODE = NO;
+				ENABLE_ON_DEMAND_RESOURCES = YES;
 				INFOPLIST_FILE = DWP/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
 				MARKETING_VERSION = 2.5;

@@ -1,29 +1,30 @@
 // @flow
-import * as React from 'react';
+import * as React from "react";
 import {
-    View,
-    ActionSheetIOS,
-    Animated,
-    Platform,
-    TouchableOpacity,
-    Modal,
-    UIManager,
-    findNodeHandle,
-    TouchableHighlight,
-} from 'react-native';
-import {useTranslation} from 'react-i18next';
-import style from './style';
-import Icon from '../Icons';
-import {AppStyles} from '../../App.style';
-import Text from '../Text';
+  View,
+  ActionSheetIOS,
+  Animated,
+  Platform,
+  TouchableOpacity,
+  Modal,
+  UIManager,
+  findNodeHandle,
+  TouchableHighlight,
+} from "react-native";
+import { useTranslation } from "react-i18next";
+import style from "./style";
+import Icon from "../Icons";
+import { AppStyles } from "../../App.style";
+import Text from "../Text";
+import { Util } from "../../util";
 
 type Props = {
-    id?: number,
-    icon: string,
-    iconColor?: string,
-    iconWidth?: number,
-    type: 'native' | 'android',
-    actions: Array<{ label: string | (id: number)=>React.Node, action: ()=>void }>,
+  id?: number,
+  icon: string,
+  iconColor?: string,
+  iconWidth?: number,
+  type: "native" | "android",
+  actions: Array<{ label: string | (id: number)=>React.Node, action: ()=>void }>,
 
 };
 export const ActionSheet = (props: Props) => {
@@ -74,56 +75,62 @@ export const ActionSheet = (props: Props) => {
      * @type {function({nativeEvent: *}): void}
      */
     const onLayoutReady = React.useCallback(({nativeEvent}) => {
-        //get icon location on the screen
-        UIManager.measure(findNodeHandle(androidMenuRef.current), (x, y, iconWidthOnScreen, height, pageX, pageY) => {
-            const {width} = nativeEvent.layout;
-            const iconLeft = pageX;
-            const iconTop = pageY;
-            const iconWidth = iconWidthOnScreen;
+      //get icon location on the screen
+      //get icon location on the screen
 
-            //remove icon width + padding from the left location
-            setMenuPosition({
-                top: iconTop, left: iconLeft - (width - iconWidth + containerPadding),
-            });
-            Animated.spring(androidAnimationRef, {
-                toValue: 1,
-                useNativeDriver: true,
-            }).start();
+      androidMenuRef.current.measure((x, y, width, height, pageX, pageY) => {
+
+        const nativeWidth = nativeEvent.layout.width;
+
+        const iconLeft = pageX;
+        const iconTop = pageY;
+        const iconWidth = width;
+
+        //remove icon width + padding from the left location
+        setMenuPosition({
+          top: iconTop, left: iconLeft - (nativeWidth - iconWidth + containerPadding),
         });
+
+
+        Animated.spring(androidAnimationRef, {
+          toValue: 1,
+          useNativeDriver: true,
+        }).start();
+      });
     }, [menuPosition]);
 
     return (
-        <View ref={androidMenuRef}>
-            <TouchableOpacity onPress={openMenu} style={{padding: 5}}>
-                <Icon name={props.icon} width={props.iconWidth} height={props.iconWidth}
-                      fill={props.iconColor}/>
-            </TouchableOpacity>
-            <Modal visible={isActive} transparent={true}>
-                <TouchableOpacity onPress={closeMenu} activeOpacity={1} style={style.closeOverlay}/>
-                <Animated.View style={[
-                    style.menuContainer,
-                    {
-                        padding: containerPadding,
-                        top: menuPosition.top,
-                        left: menuPosition.left,
-                    },
-                    {
-                        opacity: androidAnimationRef,
-                        transform: [{
-                            scale: androidAnimationRef.interpolate({
-                                inputRange: [0, 1],
-                                outputRange: [0.5, 1],
-                            }),
-                        }],
-                    },
-                ]}>
-                    <View onLayout={onLayoutReady}>
-                        {
-                            props.actions.map((action, index) => {
-                                return (
-                                    <TouchableHighlight key={index} activeOpacity={1}
-                                                        underlayColor="#DDDDDD"
-                                                        style={{
+      <View collapsable={Util.Functions.IsIOS() ? true : false} ref={androidMenuRef}>
+        <TouchableOpacity onPress={openMenu} style={{ padding: 5 }}>
+          <Icon name={props.icon} width={props.iconWidth} height={props.iconWidth}
+                fill={props.iconColor} />
+        </TouchableOpacity>
+        <Modal visible={isActive} transparent={true}>
+          <TouchableOpacity onPress={closeMenu} activeOpacity={1} style={style.closeOverlay} />
+          <Animated.View style={[
+            style.menuContainer,
+            {
+              padding: containerPadding,
+              top: menuPosition.top,
+              left: menuPosition.left,
+            },
+            {
+              opacity: androidAnimationRef,
+              transform: [{
+                scale: androidAnimationRef.interpolate({
+                  inputRange: [0, 1],
+                  outputRange: [0.5, 1],
+                }),
+              }],
+            },
+          ]}>
+            <View onLayout={onLayoutReady}>
+              {
+                props.actions.map((action, index) => {
+                  return (
+                    <TouchableHighlight key={index} activeOpacity={1}
+                                        underlayColor="#DDDDDD"
+                                        style={{
                                                             paddingVertical: 5,
                                                             backgroundColor: '#fff',
                                                         }}

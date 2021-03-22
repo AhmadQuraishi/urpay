@@ -35,18 +35,34 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
     const onClose = () => {
         props.forwardRef.current.onClose();
     };
+
+    const renderHeader = () => {
+        switch (props.transferType) {
+            case 'requestMoney':
+            case 'splitBill':
+            case 'bulkRequest':
+                return t('transfer.paymentRequest');
+            case 'issueNewCard':
+                return t('transfer.payment');
+            default:
+                return t('transfer.payment');
+        }
+    };
+
     const firstPart = React.useCallback(() => {
         switch (props.transferType) {
             case 'requestMoney':
-                return t('transfer.requestMoneyFrom');
             case 'splitBill':
                 return t('transfer.splitBill');
+            case 'bulkRequest':
+                return '';
             case 'issueNewCard':
                 return t('transfer.service');
             default:
                 return t('transfer.sendMoneyTo');
         }
     }, [props.transferType]);
+
     const secondParticipator = React.useCallback(() => {
         switch (props.transferType) {
             case 'requestMoney':
@@ -68,13 +84,29 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                             {t('transfer.confirm')}
                         </Text>
                         <View style={{marginHorizontal: 10}}>
-                            <Amount
-                                amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.total)}
-                                amountStyle={[style.headerColor, style.headerAmtStyle]}
-                                currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
+                            {
+                                props.transferType === 'internationalBenef' ?
+                                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                        {
+                                            transferProcessContext.txnDetails?.estimatedAmount === true &&
+                                            <Text size={5} weight={'bold'}
+                                                  style={{color: AppStyles.primary_color_2}}>≈</Text>
+                                        }
+                                        <Amount
+                                            amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.txnAmt)}
+                                            currency={transferProcessContext.txnDetails?.txnCurrency}
+                                            amountStyle={[style.headerColor, style.headerAmtStyle]}
+                                            currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
+                                    </View>
+                                    :
+                                    <Amount
+                                        amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.total)}
+                                        amountStyle={[style.headerColor, style.headerAmtStyle]}
+                                        currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
+                            }
                         </View>
                         <Text size={8} weight={'regular'} style={style.headerColor}>
-                            {t('transfer.payment')}
+                            {renderHeader()}
                         </Text>
                     </View>
                     <Button_Icon icon={'Cancel'} color={AppStyles.base_color_3} size={15} onPress={onClose}
@@ -82,10 +114,29 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                 </View>
                 <ScrollView showsVerticalScrollIndicator={false}>
                     <View style={style.padding}>
+                        {
+                            props.transferType === 'internationalBenef' && transferProcessContext.txnDetails?.estimatedAmount === true ?
+                                <View style={{
+                                    borderRadius: 5,
+                                    backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
+                                    paddingVertical: 10,
+                                    paddingHorizontal: 5,
+                                }}>
+                                    <Text size={4} weight={'regular'}
+                                          style={{textAlign: 'center'}}>
+                                        Please take note that due to regulations the recipient will receive
+                                        approximately
+                                        ≈ {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveAmount} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveCurrency}
+                                        {'\n'} 1SAR
+                                        = {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedExchangeRate} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveCurrency}
+                                    </Text>
+                                </View>
+                                : null
+                        }
                         <View style={[style.row, {marginBottom: 30}]}>
                             <View>
                                 <Text size={2} weight={'light'}
-                                      style={[style.rowSubHeaderColor, {marginBottom: 10}]}>
+                                      style={[style.rowSubHeaderColor]}>
                                     {firstPart()}
                                 </Text>
                                 {
@@ -170,18 +221,28 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                             <View>
                                                 <Text size={5} weight={'regular'}
                                                       style={[style.rowHeaderColor, {marginVertical: 5}]}>
-                                                    {t('transfer.account')}
+                                                    {
+                                                        transferProcessContext.sendFromDetails?.value1 ?
+                                                            transferProcessContext.sendFromDetails.value1
+                                                            : t('transfer.account')
+                                                    }
                                                 </Text>
-                                                {
-                                                    reduxState.UserDetails.availableBalance >= 0 ?
-                                                        <Amount
-                                                            amount={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
-                                                            amountSize={4}
-                                                            currencySize={0}
-                                                            amountStyle={[style.rowHeaderColor]}
-                                                            currencyStyle={[style.rowHeaderColor]}/>
-                                                        : <Text size={5} weight={'regular'}>*****</Text>
-                                                }
+                                                <Text size={4} weight={'regular'}
+                                                      style={[style.rowHeaderColor, {marginVertical: 5}]}>
+                                                    {
+                                                        transferProcessContext.sendFromDetails?.value2 ?
+                                                            transferProcessContext.sendFromDetails.value2
+                                                            :
+                                                            reduxState.UserDetails.availableBalance >= 0 ?
+                                                                <Amount
+                                                                    amount={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
+                                                                    amountSize={4}
+                                                                    currencySize={0}
+                                                                    amountStyle={[style.rowHeaderColor]}
+                                                                    currencyStyle={[style.rowHeaderColor]}/>
+                                                                : <Text size={5} weight={'regular'}>*****</Text>
+                                                    }
+                                                </Text>
                                             </View>
                                             {
                                                 <Icon name={'URPay'} width={35} height={35}
@@ -211,10 +272,18 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                             <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
                                                 {t('transfer.transferAmt')}
                                             </Text>
-                                            <Amount currencyStyle={style.rowSubHeaderColor}
-                                                    amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.txnAmt)}
-                                                    amountStyle={style.rowHeaderColor}
-                                                    amountSize={4} currencySize={1}/>
+                                            {
+                                                props.transferType === 'internationalBenef' ?
+                                                    <Amount currencyStyle={style.rowSubHeaderColor}
+                                                            amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.sendAmt)}
+                                                            amountStyle={style.rowHeaderColor}
+                                                            amountSize={4} currencySize={1}/>
+                                                    :
+                                                    <Amount currencyStyle={style.rowSubHeaderColor}
+                                                            amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.txnAmt)}
+                                                            amountStyle={style.rowHeaderColor}
+                                                            amountSize={4} currencySize={1}/>
+                                            }
                                         </View>
                                     }
                                     <View style={style.row}>
@@ -235,6 +304,18 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                 amountStyle={style.rowHeaderColor}
                                                 amountSize={4} currencySize={1}/>
                                     </View>
+                                    {
+                                        props.transferType === 'internationalBenef' && transferProcessContext.txnDetails.discount > 0 &&
+                                        < View style={style.row}>
+                                            <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
+                                                Discount
+                                            </Text>
+                                            <Amount currencyStyle={style.rowSubHeaderColor}
+                                                    amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.discount)}
+                                                    amountStyle={style.rowHeaderColor}
+                                                    amountSize={4} currencySize={1}/>
+                                        </View>
+                                    }
                                     <View style={[style.row]}>
                                         <View/>
                                         <View style={{flexDirection: 'column', alignItems: 'flex-end'}}>

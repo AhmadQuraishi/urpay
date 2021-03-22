@@ -31,6 +31,7 @@ import {Amount} from '../../components/Amount';
 import {SplitBill_ContactsInput} from './contactsInputs';
 import {SplitBill_Confirmation} from './confirmation';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import Switcher from '../../components/inputFields/Switcher';
 
 type Props = {
     route: {
@@ -46,6 +47,7 @@ export const SplitBill = (props: Props) => {
     const [selectedTab, setSelectedTab] = React.useState<number>(0);
     const [isContactsOpen, setIsContactsOpen] = React.useState(false);
     const [selectedContacts, setSelectedContacts] = React.useState([]);
+    const [includeMe, setIncludeMe] = React.useState(true);
     const [submittedFormValues, setSubmittedFormValues] = React.useState<null | { note: string, contacts: { name: string, amt: number, currency: string }[] }>(null);
     const contactsListRef = React.useRef();
     const shakeRef = React.useRef(new Animated.Value(0)).current;
@@ -140,6 +142,11 @@ export const SplitBill = (props: Props) => {
         setSelectedTab(id);
     };
 
+    const changeIncludeMeFlag = () => {
+        Util.Functions.LayoutAnimation('easeInEaseOut');
+        setIncludeMe(!includeMe);
+    };
+
 
     const renderFirstRow = () => {
         //todo check with BE - branch name is not coming
@@ -232,23 +239,28 @@ export const SplitBill = (props: Props) => {
                                                           items={[t('splitBill.splitEven'), t('splitBill.byAmt')]}
                                                           type={0}
                                                           activeTab={selectedTab}/>
-                                                    <SplitBill_ContactsInput
-                                                        shakeRef={shakeRef}
-                                                        selectedTab={selectedTab} values={values}
-                                                        txnAmt={txnDetails.amount}
-                                                        selectedContacts={selectedContacts}
-                                                        setSelectedContacts={setSelectedContacts}
-                                                        setFieldValue={setFieldValue}
-                                                        isMyContribution={true}
-                                                        totalAmt={sum}
-                                                        name={t('splitBill.you')} mobile={t('splitBill.contribution')}
-                                                        img={reduxState.UserDetails.profilePic ? Util.Functions.GetProfileImageURI(reduxState.UserDetails.profilePic, 'small') : null}
-                                                    />
+                                                    {
+                                                        includeMe === true &&
+                                                        <SplitBill_ContactsInput
+                                                            shakeRef={shakeRef}
+                                                            selectedTab={selectedTab} values={values}
+                                                            txnAmt={txnDetails.amount}
+                                                            selectedContacts={selectedContacts}
+                                                            setSelectedContacts={setSelectedContacts}
+                                                            setFieldValue={setFieldValue}
+                                                            isMyContribution={true}
+                                                            totalAmt={sum}
+                                                            name={t('splitBill.you')}
+                                                            mobile={t('splitBill.contribution')}
+                                                            img={reduxState.UserDetails.profilePic ? Util.Functions.GetProfileImageURI(reduxState.UserDetails.profilePic, 'small') : null}
+                                                        />
+                                                    }
 
                                                     {
                                                         selectedContacts.map(mobile => (
                                                             <SplitBill_ContactsInput selectedTab={selectedTab}
                                                                                      values={values}
+                                                                                     includeMe={includeMe}
                                                                                      txnAmt={txnDetails.amount}
                                                                                      selectedContacts={selectedContacts}
                                                                                      setSelectedContacts={setSelectedContacts}
@@ -259,6 +271,21 @@ export const SplitBill = (props: Props) => {
                                                                                      mobile={mobile}
                                                                                      img={getContactImgAndName(mobile).img}/>
                                                         ))
+                                                    }
+                                                    {
+                                                        selectedContacts.length > 1 &&
+                                                        <View style={{
+                                                            flexDirection: 'row',
+                                                            justifyContent: 'space-between',
+                                                            alignItems: 'center',
+                                                            marginTop: 10,
+                                                        }}>
+                                                            <Text size={5}>Include Me</Text>
+                                                            <Switcher
+                                                                value={includeMe}
+                                                                upperFunction={changeIncludeMeFlag}
+                                                            />
+                                                        </View>
                                                     }
                                                     <TouchableOpacity onPress={addNewContactToggle}
                                                                       hitSlop={{top: 10, bottom: 10, left: 5, right: 5}}
@@ -281,25 +308,26 @@ export const SplitBill = (props: Props) => {
                                 </FormBody>
                             );
                         }
+                        }
+                        </Form>
+                        </PageContainer>
+                    {
+                        isContactsOpen === true &&
+                        <SliderModal ref={contactsListRef} onClose={addNewContactToggle} isModal={true}
+                        closeOnClickOutside={false}
+                        heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>
+                        <Pages_URPayContacts txnType={'split'} selectedContactsList={selectedContacts}
+                        close={closeContactPage}/>
+                        </SliderModal>
                     }
-                </Form>
-            </PageContainer>
-            {
-                isContactsOpen === true &&
-                <SliderModal ref={contactsListRef} onClose={addNewContactToggle} isModal={true}
-                             closeOnClickOutside={false}
-                             heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>
-                    <Pages_URPayContacts txnType={'split'} selectedContactsList={selectedContacts}
-                                         close={closeContactPage}/>
-                </SliderModal>
-            }
-            {
-                submittedFormValues !== null &&
-                <SplitBill_Confirmation close={closeConfirmPage} billRef={txnDetails.txnId} totalAmt={txnDetails.amount}
-                                        merchantName={txnDetails.merchantName} note={submittedFormValues.note}
-                                        purpose={'001'}
-                                        contacts={submittedFormValues.contacts}/>
-            }
-        </>
-    );
-};
+                    {
+                        submittedFormValues !== null &&
+                        <SplitBill_Confirmation close={closeConfirmPage} billRef={txnDetails.txnId} totalAmt={txnDetails.amount}
+                        merchantName={txnDetails.merchantName} note={submittedFormValues.note}
+                        purpose={'001'}
+                        contacts={submittedFormValues.contacts}/>
+                    }
+                        </>
+                        );
+                    }
+;

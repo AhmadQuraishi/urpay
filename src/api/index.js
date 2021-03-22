@@ -20,6 +20,7 @@ import HelpCenter from './helpCenter';
 import General from './general';
 import Beneficiaries from './beneficiaries';
 import Cards from './cards';
+import Moneygram from './moneygram';
 
 
 class API extends _APIErrorCodes {
@@ -55,6 +56,8 @@ class API extends _APIErrorCodes {
             'X-Principle-Id': data.principleId || this.headerData.principleId,
             'X-Principle-Type': data.principleType || this.headerData.principleType,
             'X-List-VPAN-Token': data.cardsToken || this.headerData.cardsToken,
+            'X-Encryption-Key': data.cardEncryption || this.headerData.cardEncryption,
+            'X-Payload-Signature': this.headerData.moneygramSignature,
         };
         //update previous header if there is any update
         this.headerData = {...this.headerData, data};
@@ -63,13 +66,11 @@ class API extends _APIErrorCodes {
         //         delete this.headerData[hed];
         //     }
         // }
-        // for (const hed in newHeader) {
-        //     if (newHeader[hed] === undefined) {
-        //         delete newHeader[hed];
-        //     }
-        // }
-        console.log('gkfdgjiodjfgopiSEHfioHOFGIhdOFIhfioddHOI', this.headerData);
-        console.log('newHeader', newHeader);
+        for (const hed in newHeader) {
+            if (newHeader[hed] === undefined) {
+                delete newHeader[hed];
+            }
+        }
         return (newHeader);
     };
 
@@ -102,6 +103,8 @@ class API extends _APIErrorCodes {
                 principleId: header['X-Principle-Id'.toLowerCase()],
                 principleType: header['X-Principle-Type'.toLowerCase()],
                 cardsToken: header['x-list-vpan-token'.toLowerCase()],
+                cardEncryption: header['X-Encryption-Key'.toLowerCase()],
+                moneygramSignature: header['X-Payload-Signature'.toLowerCase()],
             });
         } else {
             return ({});
@@ -210,6 +213,7 @@ class API extends _APIErrorCodes {
         Beneficiaries: new Beneficiaries(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         General: new General(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
         Cards: new Cards(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
+        MoneyGram: new Moneygram(this.validateResponse, this.callAPI.bind(this), this.CONSTANTS),
     };
 }
 

@@ -12,6 +12,7 @@ type Props = {
     route: {
         params: {
             id: string,
+            name: string,
             data: BeneficiaryDataTobeSharedType
         }
     }
@@ -33,7 +34,7 @@ export const CreateBeneficiary_Success = (props: Props) => {
     return (
         <>
             <Pages_SuccessPage amt={amount} closeAction={closePage} id={props.route.params.id} type={'beneficiary'}
-                               message={t('beneficiaries.messages.6')}
+                               message={t('beneficiaries.messages.6')} name={props.route.params.data.nickName}
                                actionButton={[
                                    {label: 'Done', action: closePage},
                                ]}

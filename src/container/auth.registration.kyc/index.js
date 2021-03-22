@@ -47,7 +47,7 @@ export const Registration_KYC = (props: Props) => {
                 return;
             }
             try {
-                await Util.SharedProcess.GetConsumerDetails(reduxState.UserDetails.consumerId);
+                await Util.SharedProcess.GetConsumerDetails(reduxState.UserDetails.consumerId,true);
                 resolve();
                 onCancel();
             } catch (e) {

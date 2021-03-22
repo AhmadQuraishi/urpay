@@ -11,30 +11,33 @@ import { GradientContainer } from "../GradientContainer";
 
 
 type Props = {
-  leftIcon:{ icon: string, action: ()=>void, fill?: string ,label:string},
-  rightIcon:{ icon: string, action: ()=>void, fill?: string,label:string },
-  style?:{},
-  height:number
+  leftIcon?: { icon: string, action: ()=>void, fill?: string, label: string },
+  rightIcon: { icon: string, action: ()=>void, fill?: string, label: string },
+  style?: {},
+  height: number
 };
 
 export const Card_Header = (props: Props) => {
-
+console.log("here is your left Icon",props.leftIcon)
+const [left,setLeft]=React.useState(null)
 
 
   return (
-   <>
-     <GradientContainer colors={AppStyles.gradiant_color_6}
+   <View >
+     <GradientContainer colors={AppStyles.gradiant_color_1}
                         style={{
-                          height: props.height, backgroundColor: "transparant", alignItems: "flex-start",
+                          height: props.height, backgroundColor: "transparent", alignItems: "flex-start",
                           justifyContent: "flex-start",
+
                         }}>
        <View style={style.header}>
 
-         <TouchableOpacity style={[{ flex: 1, flexDirection: "row", alignItems: "flex-start" }]}
-                           hitSlop={{ left: 5, top: 5, right: 5, bottom: 5 }} onPress={props.leftIcon.action}>
+         {props.leftIcon ? <TouchableOpacity style={[{ flex: 1, flexDirection: "row", alignItems: "flex-start" }]}
+                                             hitSlop={{ left: 5, top: 5, right: 5, bottom: 5 }}
+                                             onPress={props.leftIcon.action}>
            <Icon name={props.leftIcon.icon} width={20} height={20} fill={AppStyles.base_color_10} />
            <Text style={style.textLeft}>{props.leftIcon.label}</Text>
-         </TouchableOpacity>
+         </TouchableOpacity> : null}
 
          <TouchableOpacity style={[{ flex: 1, alignItems: "flex-end" }]}
                            hitSlop={{ left: 5, top: 5, right: 5, bottom: 5 }} onPress={props.rightIcon.action}>
@@ -46,7 +49,7 @@ export const Card_Header = (props: Props) => {
        </View>
 
      </GradientContainer>
-  </>
+  </View>
   );
 };
 

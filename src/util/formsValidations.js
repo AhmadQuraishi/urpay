@@ -21,7 +21,7 @@ class FormsValidations {
         // }),
     });
 
-    enterAmount = (txnType) => {
+    enterAmount: any = (txnType) => {
         switch (txnType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
@@ -82,7 +82,7 @@ class FormsValidations {
     });
 
     //todo validate iban
-    walletToBank = Yup.object().shape({
+    walletToBank: any = Yup.object().shape({
         bankCode: Yup.string().required(i18n.t('general.messages.1')),
         iban: Yup.string().test('match', i18n.t('beneficiaries.messages.4'), function (value) {
             return Util.Functions.ValidIBAN(value);
@@ -101,6 +101,13 @@ class FormsValidations {
     requestMoney: any = Yup.object().shape({
         comment: Yup.string().required(i18n.t('general.messages.1')),
     });
+
+    internationalTransfer: any = Yup.object().shape({
+        country: Yup.string().required('Please enter'),
+
+    });
+
+
 
 
 }

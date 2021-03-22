@@ -17,7 +17,8 @@ type Props = {
     amt?: ?string,
     id?: ?string,
     closeAction: ()=>void,
-    type: 'topUp' | 'transfer' | 'beneficiary' | 'requestMoney' | 'issueNewCard',
+    type: 'topUp' | 'transfer' | 'beneficiary' | 'requestMoney' | 'issueNewCard' | 'changePin' | 'internationalBenef',
+    name: string,
     message: string,
     tabsActions?: { label: string, action: ()=>void, icon: string, }[],
     actionButton?: { label: string, action: ()=>void }[],
@@ -44,9 +45,13 @@ export const Pages_SuccessPage = (props: Props): any => {
             case 'transfer':
                 return (`${props.message}\n ${props.amt} ${Util.Constants.CURRENCY} ${t('successPage.wasSuccessful')}`);
             case 'beneficiary':
-                return (`${props.message}\n ${props.id} ${t('successPage.wasSuccessful2')}`);
+                return (`${props.message}\n ${props.name} ${t('successPage.wasSuccessful2')}`);
+            case 'internationalBenef':
+                return (`${props.message}\n ${props.id} \n ${t('successPage.wasSuccessful')}`);
             case 'requestMoney':
                 return (`${props.message}\n ${props.id} ${t('successPage.wasSuccessful2')}`);
+            case 'changePin':
+                return (`${props.message}`);
             case 'issueNewCard':
                 return (`${props.message}`);
             default:

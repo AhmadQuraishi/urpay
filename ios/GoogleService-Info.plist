@@ -3,34 +3,34 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>773738239730-gd2ctrshpk4fcimeck8ft2bgvhec8490.apps.googleusercontent.com</string>
+	<string>750714076268-fg99kl0jjgaru91g58i7jkjh1mo8v1ui.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.773738239730-gd2ctrshpk4fcimeck8ft2bgvhec8490</string>
+	<string>com.googleusercontent.apps.750714076268-fg99kl0jjgaru91g58i7jkjh1mo8v1ui</string>
 	<key>API_KEY</key>
-	<string>AIzaSyDH_BjpwOYUDQPNmfwWLOoFS2XDD8rrnp0</string>
+	<string>AIzaSyB62MJRpqtL1Mv0S7hVhBQJeM7CHxQivg4</string>
 	<key>GCM_SENDER_ID</key>
-	<string>773738239730</string>
+	<string>750714076268</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
 	<string>org.reactjs.native.RAJHI</string>
 	<key>PROJECT_ID</key>
-	<string>alrajhi-consumer</string>
+	<string>newco-wallet-dev</string>
 	<key>STORAGE_BUCKET</key>
-	<string>alrajhi-consumer.appspot.com</string>
+	<string>newco-wallet-dev.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
-	<false></false>
+	<false/>
 	<key>IS_ANALYTICS_ENABLED</key>
-	<false></false>
+	<false/>
 	<key>IS_APPINVITE_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>IS_GCM_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>IS_SIGNIN_ENABLED</key>
-	<true></true>
+	<true/>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:773738239730:ios:c8e73022bd567a8aaf226b</string>
+	<string>1:750714076268:ios:27fc23636ea14b2e9aac49</string>
 	<key>DATABASE_URL</key>
-	<string>https://alrajhi-consumer.firebaseio.com</string>
+	<string>https://newco-wallet-dev.firebaseio.com</string>
 </dict>
 </plist>

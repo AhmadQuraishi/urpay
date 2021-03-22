@@ -1,6 +1,7 @@
 // @flow
 
 import {
+    NativeModules,
     Dimensions,
     PixelRatio,
     Platform,
@@ -10,6 +11,7 @@ import {
     LayoutAnimation,
     Share as ReactShare, Animated, Linking,
 } from 'react-native';
+
 import moment from 'moment';
 import Keychain from 'react-native-keychain';
 import CryptoJS from 'react-native-crypto-js';
@@ -182,6 +184,28 @@ class Functions {
         return encrypted;
     }
 
+    GenerateRandomKey(length: number = 16): { key: string, base64Key: string } {
+        const randomChars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+        let result = '';
+        for (let i = 0; i < length; i++) {
+            result += randomChars.charAt(Math.floor(Math.random() * randomChars.length));
+        }
+
+        const x = CryptoJS.enc.Utf8.parse(result);
+        const base64Key = CryptoJS.enc.Base64.stringify(x);
+        return ({
+            key: result,
+            base64Key: base64Key,
+
+        });
+    }
+
+    Base64Converter(value: string) {
+        const x = CryptoJS.enc.Utf8.parse(value);
+        return CryptoJS.enc.Base64.stringify(x);
+    }
+
+
     Logging(text: string, type: 'log' | 'info' | 'error' = 'log') {
         switch (type) {
             case 'log':
@@ -209,10 +233,28 @@ class Functions {
         });
     };
 
-    RSAEncryption(text: string): * {
+    DecryptCardInformation(encryptedInfo: string, key: string): string {
+        const utf8Key = CryptoJS.enc.Utf8.parse(key);
+        var decrypt = CryptoJS.AES.decrypt(encryptedInfo, utf8Key, {
+            iv: CryptoJS.enc.Hex.parse('0000000000000000'),
+            mode: CryptoJS.mode.CBC,
+            padding: CryptoJS.pad.Pkcs7,
+        });
+        return decrypt.toString(CryptoJS.enc.Utf8);
+    }
+
+    RSAEncryption(text: string, action: 'cardsEncryption'): * {
         return new Promise(async (resolve, reject) => {
             try {
-                const encryption = await RSA.encrypt(text, Constants.BE_DB_PUBLIC_KEY);
+                let encryption;
+                switch (action) {
+                    case 'cardsEncryption':
+                        encryption = await RSA.encrypt(text, Constants.CARDS_PUBLIC_KEY);
+                        encryption = encryption.replace(/(\r\n|\n|\r)/gm, '');
+                        break;
+                    default:
+                        encryption = await RSA.encrypt(text, Constants.BE_DB_PUBLIC_KEY);
+                }
                 resolve(encryption);
             } catch (e) {
                 reject(e);
@@ -371,13 +413,65 @@ class Functions {
         }
     }
 
+    NumToHex(n) {
+        let hex = (1 * n).toString(16).toUpperCase();
+        if (hex.length % 2 == 0) {
+            return hex;
+        }
+        return '0' + hex;
+    }
+
+    CalculateCRC(hexstring, invert) {
+        // 16-bit Cyclic Redundancy Check.
+        // The optional 2nd argument should
+        // be set to true if you need little-endian
+        // output.
+        let crcTable = [0x0000, 0x1021, 0x2042, 0x3063, 0x4084, 0x50a5, 0x60c6, 0x70e7, 0x8108, 0x9129, 0xa14a,
+            0xb16b, 0xc18c, 0xd1ad, 0xe1ce, 0xf1ef, 0x1231, 0x0210, 0x3273, 0x2252, 0x52b5, 0x4294,
+            0x72f7, 0x62d6, 0x9339, 0x8318, 0xb37b, 0xa35a, 0xd3bd, 0xc39c, 0xf3ff, 0xe3de, 0x2462,
+            0x3443, 0x0420, 0x1401, 0x64e6, 0x74c7, 0x44a4, 0x5485, 0xa56a, 0xb54b, 0x8528, 0x9509,
+            0xe5ee, 0xf5cf, 0xc5ac, 0xd58d, 0x3653, 0x2672, 0x1611, 0x0630, 0x76d7, 0x66f6, 0x5695,
+            0x46b4, 0xb75b, 0xa77a, 0x9719, 0x8738, 0xf7df, 0xe7fe, 0xd79d, 0xc7bc, 0x48c4, 0x58e5,
+            0x6886, 0x78a7, 0x0840, 0x1861, 0x2802, 0x3823, 0xc9cc, 0xd9ed, 0xe98e, 0xf9af, 0x8948,
+            0x9969, 0xa90a, 0xb92b, 0x5af5, 0x4ad4, 0x7ab7, 0x6a96, 0x1a71, 0x0a50, 0x3a33, 0x2a12,
+            0xdbfd, 0xcbdc, 0xfbbf, 0xeb9e, 0x9b79, 0x8b58, 0xbb3b, 0xab1a, 0x6ca6, 0x7c87, 0x4ce4,
+            0x5cc5, 0x2c22, 0x3c03, 0x0c60, 0x1c41, 0xedae, 0xfd8f, 0xcdec, 0xddcd, 0xad2a, 0xbd0b,
+            0x8d68, 0x9d49, 0x7e97, 0x6eb6, 0x5ed5, 0x4ef4, 0x3e13, 0x2e32, 0x1e51, 0x0e70, 0xff9f,
+            0xefbe, 0xdfdd, 0xcffc, 0xbf1b, 0xaf3a, 0x9f59, 0x8f78, 0x9188, 0x81a9, 0xb1ca, 0xa1eb,
+            0xd10c, 0xc12d, 0xf14e, 0xe16f, 0x1080, 0x00a1, 0x30c2, 0x20e3, 0x5004, 0x4025, 0x7046,
+            0x6067, 0x83b9, 0x9398, 0xa3fb, 0xb3da, 0xc33d, 0xd31c, 0xe37f, 0xf35e, 0x02b1, 0x1290,
+            0x22f3, 0x32d2, 0x4235, 0x5214, 0x6277, 0x7256, 0xb5ea, 0xa5cb, 0x95a8, 0x8589, 0xf56e,
+            0xe54f, 0xd52c, 0xc50d, 0x34e2, 0x24c3, 0x14a0, 0x0481, 0x7466, 0x6447, 0x5424, 0x4405,
+            0xa7db, 0xb7fa, 0x8799, 0x97b8, 0xe75f, 0xf77e, 0xc71d, 0xd73c, 0x26d3, 0x36f2, 0x0691,
+            0x16b0, 0x6657, 0x7676, 0x4615, 0x5634, 0xd94c, 0xc96d, 0xf90e, 0xe92f, 0x99c8, 0x89e9,
+            0xb98a, 0xa9ab, 0x5844, 0x4865, 0x7806, 0x6827, 0x18c0, 0x08e1, 0x3882, 0x28a3, 0xcb7d,
+            0xdb5c, 0xeb3f, 0xfb1e, 0x8bf9, 0x9bd8, 0xabbb, 0xbb9a, 0x4a75, 0x5a54, 0x6a37, 0x7a16,
+            0x0af1, 0x1ad0, 0x2ab3, 0x3a92, 0xfd2e, 0xed0f, 0xdd6c, 0xcd4d, 0xbdaa, 0xad8b, 0x9de8,
+            0x8dc9, 0x7c26, 0x6c07, 0x5c64, 0x4c45, 0x3ca2, 0x2c83, 0x1ce0, 0x0cc1, 0xef1f, 0xff3e,
+            0xcf5d, 0xdf7c, 0xaf9b, 0xbfba, 0x8fd9, 0x9ff8, 0x6e17, 0x7e36, 0x4e55, 0x5e74, 0x2e93,
+            0x3eb2, 0x0ed1, 0x1ef0];
+        let s = hexstring.match(/../g);
+        let crc = 0xFFFF;
+        let j, i;
+        for (i = 0; i < s.length; i++) {
+            let c = 1 * ('0x' + s[i]);
+            j = (c ^ (crc >> 8)) & 0xFF;
+            crc = crcTable[j] ^ (crc << 8);
+        }
+        let answer = ((crc ^ 0) & 0xFFFF);
+
+        let hex = this.NumToHex(answer);
+
+        //  if ( invert ) return hex.slice(2) + hex.slice(0, 2);
+        return hex;
+    }
+
     GenerateQRCodeDATA(QR: QRType) {
         let tipOrConvenienceIndecator = '';
         let tampleteLanguage = '';
         let additionalData = '';
         let AdditionalAmounts = '';
         let saqrDataObj = {};
-        let crc = '1111';
         //validating postal code should start with 1-8 only
         if (QR.postalCode) {
             let str = QR.postalCode.toString();
@@ -398,7 +492,7 @@ class Functions {
         let startingTime = moment();
         let endingTime = moment().add(3, 'm');
         startingTime = startingTime.format('YYYYDDMMThhmmss');
-        endingTime = endingTime.format('YYYYDDMMThhmmss');
+        endingTimÏe = endingTime.format('YYYYDDMMThhmmss');
         let dateAndTime = `B${startingTime}${endingTime}`;
         //unique id to be time by milli sec
 
@@ -431,7 +525,7 @@ class Functions {
             {name: 'lang', maxLength: 2, id: '00', mandatory: false, value: 'AR'},
             {name: 'ArName', maxLength: 25, id: '01', mandatory: false, value: QR.ArName},
             {name: 'ArCity', maxLength: 15, id: '02', mandatory: false, value: QR.ArCity},
-            {name: 'crc', maxLength: 4, id: '63', mandatory: true, value: crc},//idk....
+            //{name: 'crc', maxLength: 4, id: '63', mandatory: true, value:null},//idk....
             //from here bellow are addtional data .. not sure if it works 100%
             {name: 'billNo', maxLength: 25, id: '01', mandatory: false, value: QR.billNo},
             {name: 'mobileNo', maxLength: 25, id: '02', mandatory: false, value: QR.mobileNo},
@@ -501,6 +595,25 @@ class Functions {
             additionalData = `62${additionalDataLength}${saqrDataObj.billNo}${saqrDataObj.mobileNo}${saqrDataObj.storeLabel}${saqrDataObj.loyeltyNo}${saqrDataObj.RefLabel}${saqrDataObj.CustomerLabel}${saqrDataObj.TerminalLabel}${saqrDataObj.purposeOfTrans}${saqrDataObj.AdditionalConsumerDataReq}${saqrDataObj.MerchantTaxID}${saqrDataObj.MerchantChannel}${AdditionalAmounts}`;
         }
 
+
+        let getCRC = `${saqrDataObj.PayloadFormatIndicator +
+        saqrDataObj.PointofInitiationMethod +
+        saqrDataObj.visa +
+        saqrDataObj.masterCard +
+        saqrDataObj.unionPay +
+        tampleteContent +
+        saqrDataObj.CategoryCode +
+        saqrDataObj.currencyCode +
+        saqrDataObj.transAmount +
+        tipOrConvenienceIndecator +
+        saqrDataObj.countryCode +
+        saqrDataObj.merchantName +
+        saqrDataObj.merchantCity +
+        saqrDataObj.postalCode +
+        additionalData +
+        tampleteLanguage}6304`;
+
+        let CRC = this.CalculateCRC(getCRC);
         let final =
             saqrDataObj.PayloadFormatIndicator +
             saqrDataObj.PointofInitiationMethod +
@@ -518,7 +631,7 @@ class Functions {
             saqrDataObj.postalCode +
             additionalData +
             tampleteLanguage +
-            saqrDataObj.crc;
+            `6304${CRC}`;
         return final;
     }
 
@@ -835,6 +948,10 @@ class Functions {
                 return i18n.t('general.transactionRequestType.MERCHANT_PAYMENT_REQUEST');
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR:
                 return i18n.t('general.transactionRequestType.PAY_MERCHANT_QR');
+            case Constants.TRANSACTION_REQUEST_TYPES.CIN_SARIE:
+                return i18n.t('general.transactionRequestType.CIN_SARIE');
+            case Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
+                return i18n.t('general.transactionRequestType.PAY_MONEY_GRAM');
             default:
                 return '---';
         }
@@ -991,7 +1108,30 @@ class Functions {
                     dateTime: txnData.timeFormat,
                 };
                 break;
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
+                //avatal money gram icon
+                //first name last name -- tile
+                // sub title - delivery method.
+                //amount - send currency
+                title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
+                showData = {
+                    id: txnData.transactionReferenceId,
+                    title: title,
+                    subTitle: this.GetTxnType(txnData.transactionRequestType),
+                    amount: this.MoneyFormat(txnData.amount.value),
+                    currency: txnData.amount.currency,
+                    icon: {
+                        bg: this.GetNameBgColor(title),
+                        color: AppStyles.base_color_10,
+                    },
+                    logoType: 'text',
+                    type: txnData.transactionType,
+                    dateTime: txnData.timeFormat,
+                };
+                break;
+
             default:
+
                 title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 showData = {
                     id: txnData.transactionReferenceId,
@@ -1156,6 +1296,7 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
@@ -1195,8 +1336,45 @@ class Functions {
                     actionsList: [Constants.ACTIONS_LIST.SHARE],
                 };
                 break;
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_SARIE:
+                dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
+                txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
+                txnType = i18n.t(`transactions.${txnData.transactionType}`);
+                receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderValue = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
+                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
+                finalData = {
+                    id: txnData.externalTransactionId,
+                    topContainer: [
+                        {key1: 'Type', value1: txnReqType, key2: 'Category', value2: txnType},
+                        {
+                            key1: 'Reference Number',
+                            value1: txnData.transactionReferenceId,
+                            key2: 'Date',
+                            value2: dateTimeFormat,
+                        },
+                        {
+                            key1: receiverSenderLabel,
+                            value1: receiverSenderValue,
+                            key2: `Amount in ${txnData.amount.currency}`,
+                            value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
+                        },
+                    ],
+                    bottomContainer: [
+
+                        {
+                            key1: `Fees in ${txnData.feeAmount.currency}`,
+                            value1: this.MoneyFormat(txnData.feeAmount.value),
+                            key2: `Vat in ${txnData.feeAmount.currency}`,
+                            value2: this.MoneyFormat(txnData.vatAmount.value),
+                        },
+                    ],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE],
+                };
+                break;
             default:
-                finalData = {};
+                ;
 
         }
         return finalData;
@@ -1426,6 +1604,40 @@ class Functions {
         }
     }
 
+    CreditCardTransactionType(type) {
+
+
+        // item category
+        // Purchase Code : 0001, 0002, 0003, 0004, 0007, 0008, 0071, 0072, 0073, 0074, 0075, 0076, 0077, 0078, 0079, 0080, 0081, 0082
+        // ECOMM Code: 0083, 0084, 0085, 0086, 0087, 0088, 0089, 0090, 0091, 0092
+        // ATM: 0023, 0024, 0025, 0026, 0029, 0030
+
+
+        switch (type) {
+            case '0001' || '0002' || '0003' || '0004' || '0007' || '0008' || '0071' || '0072' || '0073' || '0074' || '0075' || '0076' || '0077' || '0078' || '0079' || '0080' || '0081' || '0082':
+                return 'Purchase Code';
+                break;
+            case '0083' || '0084' || '0085' || '0086' || '0087' || '0088' || '0089' || '0090' || '0091' || '0092':
+                return 'ECOMM Code ';
+                break;
+            case '0023' || '0024' || '0025' || '0026' || '0029' || '0030':
+                return 'ATM';
+                break;
+
+        }
+    }
+
+
+    ColorCode(cardStatus: string): string {
+
+        switch (cardStatus) {
+            case ('03' || '04' || '05' || '07' || '08' || '23' || '24' || '30' || '06'):
+                return 'red';
+            default:
+                return 'black';
+        }
+    }
+
     SendWhatsappMessage(phone: string, message: string): void {
         Linking.openURL(`whatsapp://send?text=${message}&phone=${phone}`);
     }
@@ -1436,6 +1648,42 @@ class Functions {
         const sameNumRegExp = new RegExp('^([0-9])\\1*$');
         return (sameNumRegExp.test(passcode) === false && sequenceCheck.indexOf(passcode) === -1);
     }
+
+    search(cardsListDetail, accountDetailsList) {
+        // const cardsListDetail = [];
+        // const accountDetailsList = [];
+        const cardsListLinked = [];
+        cardsListDetail.map(singleCard => {
+            const linkedAccountsList = singleCard.LinkedAccountsList.map(account => {
+                const cardAccountDetails = _.find(accountDetailsList, (x) => {
+                    return (x.AccountDetails.AccountNumber === account.AccountIdentifier.AccountNumber);
+                });
+                // account.cardDetails = cardAccountDetails;
+                cardsListLinked.push({singleCard, cardAccountDetails});
+                return account;
+            });
+            singleCard.accounts = linkedAccountsList;
+            return singleCard;
+
+        });
+    }
+
+    GetCurrencyFlag(currency: string): string {
+        switch (currency) {
+            case 'SAR':
+                return 'SA';
+            case 'USD':
+                return 'US';
+            case 'GBP':
+                return 'CK';
+            case 'AED':
+                return 'AE';
+            case 'EUR':
+                return 'EU';
+            default:
+                return 'SA';
+        }
+    };
 
 }
 

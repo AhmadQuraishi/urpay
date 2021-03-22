@@ -6,15 +6,20 @@ import type {
   ConsumerOnBoardingReqType,
   ConsumerOnBoardingResType,
   ConsumerPreLoginReqType,
-  ConsumerPreLoginResType, ConsumerRegisterDeviceReqType, ConsumerRegisterDeviceResType,
+    ConsumerPreLoginResType,
+    ConsumerRegisterDeviceReqType,
+    ConsumerRegisterDeviceResType,
   ExecuteYakeenConsumerVerificationReqType,
   ExecuteYakeenConsumerVerificationResType,
   GenerateOTPReqType,
-  GenerateOTPResType, InitiateAbsherConsumerVerificationReqType,
-  InitiateAbsherConsumerVerificationResType, InitiateARBConsumerVerificationReqType,
+    GenerateOTPResType,
+    InitiateAbsherConsumerVerificationReqType,
+    InitiateAbsherConsumerVerificationResType,
+    InitiateARBConsumerVerificationReqType,
   InitiateARBConsumerVerificationResType,
   LoginReqType,
-  LoginResType, RefreshSessionResType,
+    LoginResType,
+    RefreshSessionResType,
   ResendOTPReqType,
   ResendOTPResType,
   UpdateKYCReqType,
@@ -25,7 +30,13 @@ import type {
   PasswordResetRulesInquiryReqType,
   PasswordResetRulesInquiryResType,
   ChangeConsumerPasscodeReqType,
-  ChangeConsumerPasscodeResType, GetDevicesListReqType, RemoveDeviceReqType, ConsumerPrivilegeReqType,
+  ChangeConsumerPasscodeResType,
+  GetDevicesListReqType,
+  RemoveDeviceReqType,
+  ConsumerPrivilegeReqType,
+  InitiateAbsherChangeMobileVerificationReqType,
+  ConfirmAbsherChangeMobileVerificationReqType,
+  ExecuteARBChangeMobileVerificationReqType, ValidateMobileChangeReqType, ChangeMobileNumberReqType,
   ConsumerPrivilegeResType,
 } from "./authentication.types";
 import type { APIResponseHeaderType, APIResponseStructureType, APIResponseType } from "../util/types";
@@ -116,7 +127,9 @@ class AuthenticationMapping {
       withError: false,
       body: {
         isRegistered: body.isRegistered,
-
+                isMobileChanged: body.isMobileChanged,
+                isResetPasswordRequired: body.isResetPasswordRequired,
+                isBlocked: body.isBlocked,
       },
     });
   }
@@ -535,7 +548,7 @@ class AuthenticationMapping {
 
   passwordResetAuthorizationReq(req: PasswordResetAuthorizationReqType) {
 
-    return ({
+        return ({
 
       mobileNumber: req.mobileNumber,
 
@@ -568,37 +581,37 @@ class AuthenticationMapping {
     return ({
       withError: false,
       body: {
-        OTPToken: httpHeader.otpToken,
-      },
-    });
+                OTPToken: httpHeader.otpToken,
+            },
+        });
 
   }
 
-  passwordResetRulesInquiryReq(req: PasswordResetRulesInquiryReqType) {
-    if (req.isLogedIn) {
-      return ({
-        mobileNumber: req.mobileNumber,
-        "poi.number": req["poi.number"],
-        "poi.type": Util.Functions.GetIDType(req["poi.number"]),
+    passwordResetRulesInquiryReq(req: PasswordResetRulesInquiryReqType) {
+        if (req.isLogedIn) {
+            return ({
+                mobileNumber: req.mobileNumber,
+                'poi.number': req['poi.number'],
+                'poi.type': Util.Functions.GetIDType(req['poi.number']),
 
-      });
-    }
-    return ({
+            });
+        }
+        return ({
 
-      mobileNumber: req.mobileNumber,
-      "poi.number": req["poi.number"],
-      "poi.type": Util.Functions.GetIDType(req["poi.number"]),
+            mobileNumber: req.mobileNumber,
+            'poi.number': req['poi.number'],
+            'poi.type': Util.Functions.GetIDType(req['poi.number']),
 
 
-    });
+        });
 
   }
 
 
-  passwordResetRulesInquiryRes(res: *): { body: PasswordResetRulesInquiryResType | null } & APIResponseType {
-    const body = res.body;
-    const header = res.header;
-    const httpHeader = res.http_header;
+    passwordResetRulesInquiryRes(res: *): { body: PasswordResetRulesInquiryResType | null } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
 
     const validate = this.validate(header);
 
@@ -611,41 +624,41 @@ class AuthenticationMapping {
     }
 
 
-    return ({
-      isAllowed: body.isAllowed,
-      isOTPRequired: body.isOTPRequired,
-      validationFields: body?.validationFields?.map(element => element),
+        return ({
+            isAllowed: body.isAllowed,
+            isOTPRequired: body.isOTPRequired,
+            validationFields: body?.validationFields?.map(element => element),
 
-    });
-
-  }
-
-  changeConsumerPasscodeReq(req: ChangeConsumerPasscodeReqType) {
-    return ({
-      action: req.action,
-      currentPasscode: req.currentPasscode,
-      newPasscode: req?.newPasscode,
-      userName: req.userName,
-
-    });
+        });
 
   }
 
-  changeConsumerPasscodeRes(res: *): { body: ChangeConsumerPasscodeResType | null } & APIResponseType {
-    const body = res.body;
-    const header = res.header;
-    const httpHeader = res.http_header;
+    changeConsumerPasscodeReq(req: ChangeConsumerPasscodeReqType) {
+        return ({
+            action: req.action,
+            currentPasscode: req.currentPasscode,
+            newPasscode: req?.newPasscode,
+            userName: req.userName,
+
+        });
+
+  }
+
+    changeConsumerPasscodeRes(res: *): { body: ChangeConsumerPasscodeResType | null } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
 
     const validate = this.validate(header);
 
-    if (validate !== null) {
-      return ({
-        withError: true,
-        errorCode: validate,
-        body: null,
-      });
-    }
-    return ({
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
 
       withError: false,
       body: {},
@@ -719,6 +732,169 @@ class AuthenticationMapping {
       },
     });
   }
+
+    initiateAbsherChangeMobileVerificationReq(req: InitiateAbsherChangeMobileVerificationReqType) {
+        return ({
+            newMobileNumber: req.newMobile,
+            poi: {
+                poiNumber: req.consumerId,
+                poiType: Util.Functions.GetIDType(req.consumerId),
+            },
+
+        });
+    }
+
+    initiateAbsherChangeMobileVerificationRes(res: any) {
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: {
+                otpReference: body.otpReference,
+                otpToken: httpHeader.otpToken,
+                status: body.status,
+
+            },
+        });
+    }
+
+    confirmAbsherChangeMobileVerificationReq(req: ConfirmAbsherChangeMobileVerificationReqType) {
+        return ({
+            newMobileNumber: req.newMobileNumber,
+            otpReference: req.otpReference,
+            otpValue: req.otpValue,
+        });
+    }
+
+    confirmAbsherChangeMobileVerificationRes(res: any) {
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: {
+                status: body.status,
+
+            },
+        });
+    }
+
+    executeARBChangeMobileVerificationReq(req: ExecuteARBChangeMobileVerificationReqType) {
+        return ({
+            newMobileNumber: req.newMobileNumber,
+            poi: {
+                poiNumber: req.consumerId,
+                poiType: Util.Functions.GetIDType(req.consumerId),
+            },
+        });
+    }
+
+    executeARBChangeMobileVerificationRes(res: any) {
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: {
+                status: body.status,
+
+            },
+        });
+    }
+
+    validateMobileChangeReq(req: ValidateMobileChangeReqType) {
+        return ({
+            newMobileNumber: req.newMobileNumber,
+            poi: {
+                poiNumber: req.consumerId,
+                poiType: Util.Functions.GetIDType(req.consumerId),
+            },
+        });
+    }
+
+    validateMobileChangeRes(res: any) {
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: {
+                changeRule: body.changeRule,
+
+            },
+        });
+    }
+
+    changeMobileReq(req: ChangeMobileNumberReqType) {
+        return ({
+            newMobileNumber: req.newMobileNumber,
+            poi: {
+                poiNumber: req.consumerId,
+                poiType: Util.Functions.GetIDType(req.consumerId),
+            },
+        });
+    }
+
+    changeMobileRes(res: any) {
+        const body = res.body;
+        const header = res.header;
+        const httpHeader = res.http_header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: {},
+        });
+    }
 
   consumerPrivilegeReq(req: ConsumerPrivilegeReqType) {
     return ({

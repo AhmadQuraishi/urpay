@@ -14,7 +14,7 @@ import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessA
 import AsyncStorage from '@react-native-community/async-storage';
 import {Util} from '../../util';
 import {PublicRoutes} from '../../routes/RoutesList';
-import type { APIHeaderType } from "../../util/types";
+import type {APIHeaderType} from '../../util/types';
 
 
 type Props = {
@@ -27,7 +27,7 @@ export const Login_Passcode = (props: Props) => {
     const dispatch = useDispatch();
     const [submitting, setSubmitting] = React.useState(false);
 
-    const onOTPForgetPassword =React.useCallback(async ()=>{
+    const onOTPForgetPassword = React.useCallback(async () => {
         try {
 
             const response = await API.API_Calls.Authentication.generateOTP({
@@ -37,7 +37,7 @@ export const Login_Passcode = (props: Props) => {
 
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                setSubmitting(false)
+                setSubmitting(false);
                 return;
             } else {
                 API.setHeaderData({otpToken: response.body.OTPToken});
@@ -55,25 +55,20 @@ export const Login_Passcode = (props: Props) => {
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
-            setSubmitting(false)
+            setSubmitting(false);
             return;
         }
-    })
+    });
 
 
-
-
-
-
-    const onForgotPassword =React.useCallback(async()=>{
+    const onForgotPassword = React.useCallback(async () => {
         try {
             setSubmitting(true);
 
 
-
             const rulesInquiry = await API.API_Calls.Authentication.passwordResetRulesInquiry({
-                mobileNumber : reduxState.LoginProcessStatues.mobile,
-                "poi.number": reduxState.LoginProcessStatues.poiNumber,
+                mobileNumber: reduxState.LoginProcessStatues.mobile,
+                'poi.number': reduxState.LoginProcessStatues.poiNumber,
             });
 
             if (rulesInquiry.withError === true) {
@@ -82,36 +77,33 @@ export const Login_Passcode = (props: Props) => {
                 return;
             }
 
-            if(!rulesInquiry.isAllowed===true){
+            if (!rulesInquiry.isAllowed === true) {
                 dispatch(SetToast(API.getErrorMessage(rulesInquiry.errorCode), 'danger'));
                 setSubmitting(false);
-                return ;
+                return;
             }
 
 
-            if(rulesInquiry?.validationFields?.length){
-            dispatch(SetLoginProcessDataAction({
-                requiredFields :rulesInquiry.validationFields
-            }))
-                if(rulesInquiry.isOTPRequired===true){
-                    console.log('here is the isOTPRequired',rulesInquiry.isOTPRequired)
-                    return onOTPForgetPassword()
+            if (rulesInquiry?.validationFields?.length) {
+                dispatch(SetLoginProcessDataAction({
+                    requiredFields: rulesInquiry.validationFields,
+                }));
+                if (rulesInquiry.isOTPRequired === true) {
+                    console.log('here is the isOTPRequired', rulesInquiry.isOTPRequired);
+                    return onOTPForgetPassword();
                 }
                 setSubmitting(false);
-                return  props.navigation.navigate('ExpiryIDVerification',{requiredFields:rulesInquiry.validationFields});
-            }
-
-            else{
-   ;
-                if(rulesInquiry.isOTPRequired===true){
-                    return onOTPForgetPassword()
+                return props.navigation.navigate('ExpiryIDVerification', {requiredFields: rulesInquiry.validationFields});
+            } else {
+                if (rulesInquiry.isOTPRequired === true) {
+                    return onOTPForgetPassword();
                 }
-                console.log("uth",reduxState.LoginProcessStatues.poiNumber);
-                const authorizedState  = await API.API_Calls.Authentication.passwordResetAuthorization({
-                    mobileNumber : reduxState.LoginProcessStatues.mobile,
+                console.log('uth', reduxState.LoginProcessStatues.poiNumber);
+                const authorizedState = await API.API_Calls.Authentication.passwordResetAuthorization({
+                    mobileNumber: reduxState.LoginProcessStatues.mobile,
                     poiNumber: reduxState.LoginProcessStatues.poiNumber,
-                })
-                if(authorizedState.withError==true){
+                });
+                if (authorizedState.withError === true) {
                     setSubmitting(false);
                     dispatch(SetToast(API.getErrorMessage(authorizedState.errorCode), 'danger'));
                     return;
@@ -119,7 +111,7 @@ export const Login_Passcode = (props: Props) => {
                 console.log( "here is what u need ",authorizedState.body);
                 API.setHeaderData({otpToken: authorizedState.body.OTPToken});
                 setSubmitting(false);
-              return   props.navigation.navigate("ForgotPasscode_Passcode")
+                return props.navigation.navigate('ForgotPasscode_Passcode');
 
             }
 
@@ -129,7 +121,8 @@ export const Login_Passcode = (props: Props) => {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             return;
         }
-    },[])
+    }, []);
+
     const onSubmit = React.useCallback(async (passcode) => {
         return new Promise(async (resolve, reject) => {
             setSubmitting(true);
@@ -185,8 +178,30 @@ export const Login_Passcode = (props: Props) => {
                 setSubmitting(false);
             }
 
+            if (reduxState.LoginProcessStatues.isChangeMobile === true) {
+                changeMobile();
+            }
+
+
         });
     }, []);
+
+    const changeMobile = async () => {
+        try {
+            const response = await API.API_Calls.Authentication.changeMobile({
+                consumerId: reduxState.LoginProcessStatues.poiNumber,
+                newMobileNumber: reduxState.LoginProcessStatues.mobile,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                return;
+            }
+            props.navigation.reset({index: 0, routes: [{name: PublicRoutes.AUTHENTICATION.LOGIN_PASSCODE}]});
+        } catch (e) {
+            console.log(e);
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+        }
+    };
 
     const close = () => {
         //if the user clicks on back we will redirect to login page

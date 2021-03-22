@@ -339,6 +339,7 @@ export const en = {
         enableBio: 'Enable Biometric',
         lightBenefit: 'Light Benefit',
         fullBenefit: 'Full Benefit',
+        cancelChangeMobileAlertTitle: 'Confirmation',
         messages: {
             1: 'You don\'t have an account?',
             2: 'User is not registered',
@@ -354,7 +355,7 @@ export const en = {
             12: 'Please enter your date of birth',
             13: 'Your are verified successfully using Yakeen',
             14: 'You are verified successfully',
-            15: 'Please verify your ID using one of below options',
+            15: 'Please verify your ID using one of the below options',
             16: 'OTP has been sent successfully',
             17: 'Not able to get update consumer information',
             18: 'You have been verified as an AlRajhi Bank customer',
@@ -362,6 +363,8 @@ export const en = {
             20: 'Biometric is disabled on this device. Please enable the biometric from settings to be able to use this feature',
             21: 'The passcode should not be in sequence or consecutive',
             22: 'The passcode is not matched',
+            23: 'Are you sure you want to cancel updating your mobile number?',
+            24: 'Verify your ID in order to update your mobile number',
         },
     },
     beneficiaries: {

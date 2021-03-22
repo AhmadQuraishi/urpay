@@ -78,6 +78,31 @@ export interface APIConstantsInterface {
         SINGLE: string,
     };
 
+    INITIATE_ABSHER_RES_STATUS: {
+        CONFIRMATION_PENDING: string,
+        VERIFICATION_FAILED: string,
+        NO_NEED_VERIFICATION: string,
+        NOT_ALLOWED_TO_CHANGE_MOBILE: string
+    };
+
+    CONFIRM_ABSHER_RES_STATUS: {
+        SUCCESS: string,
+        FAILED: string,
+    };
+
+    EXECUTE_ARB_RES_STATUS: {
+        SUCCESS: string,
+        FAILED: string,
+        NO_NEED_VERIFICATION: string,
+        NOT_ALLOWED_TO_CHANGE_MOBILE: string
+    };
+
+    VALIDATE_CHANGE_MOBILE_RULES: {
+        ALLOWED: string,
+        NOT_ALLOWED: string,
+        VERIFICATION_REQUIRED: string,
+    };
+
     CREDIT_CARD_TYPES: {
         Multicurrency_Card: string,
         Classic_Prepaid: string,

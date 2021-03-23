@@ -512,8 +512,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             }
             API.setHeaderData({moneygramSignature: response.body.token});
             setTxnDetails({
-                txnAmt: response.body.feeInfo.estimatedReceiveAmount ? response.body.feeInfo.receiveAmounts.totalReceiveAmount : response.body.feeInfo.receiveAmounts.totalReceiveAmount,
-                txnCurrency: response.body.feeInfo.estimatedReceiveCurrency ? response.body.feeInfo.receiveAmounts.payoutCurrency : response.body.feeInfo.receiveAmounts.payoutCurrency,
+                txnAmt: response.body.feeInfo.validReceiveAmount ? response.body.feeInfo.validReceiveAmount : response.body.feeInfo.receiveAmounts.totalReceiveAmount,
+                txnCurrency: response.body.feeInfo.validReceiveCurrency ? response.body.feeInfo.validReceiveCurrency : response.body.feeInfo.receiveAmounts.payoutCurrency,
                 vatAmt: response.body.feeInfo.sendAmounts.totalSendTaxes,
                 feeAmt: response.body.feeInfo.sendAmounts.totalSendFees,
                 total: response.body.feeInfo.sendAmounts.totalAmountToCollect,

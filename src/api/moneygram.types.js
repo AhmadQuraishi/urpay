@@ -140,7 +140,7 @@ export type  ValidateMoneyGramTransferReqType = {
     receiverRelationship?: string,
     receiverPhoneCountryCode: string,
     accountNumber: string,
-    bankIdentifier:string,
+    bankIdentifier: string,
     receiveAgentID?: string,
     receiverDynamicFields?: {
         keyValuePair?:
@@ -160,6 +160,8 @@ export type ValidateMoneyGramTransferResType = {
         estimatedReceiveAmount?: number,
         estimatedReceiveCurrency?: string,
         estimatedExchangeRate?: number,
+        validReceiveAmount?: number,
+        validReceiveCurrency?: string,
         sendAmounts: {
             sendAmount: number,
             sendCurrency: string,

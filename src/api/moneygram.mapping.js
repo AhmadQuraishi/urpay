@@ -218,6 +218,8 @@ class MoneyGramMapping {
                     estimatedReceiveAmount: body.feeInfo?.estimatedReceiveAmount,
                     estimatedReceiveCurrency: body.feeInfo?.estimatedReceiveCurrency,
                     estimatedExchangeRate: body.feeInfo?.estimatedExchangeRate,
+                    validReceiveAmount: body.feeInfo?.validReceiveAmount,
+                    validReceiveCurrency: body.feeInfo?.validReceiveCurrency,
                     sendAmounts: {
                         sendAmount: body.feeInfo?.sendAmounts?.sendAmount,
                         sendCurrency: body.feeInfo?.sendAmounts?.sendCurrency,

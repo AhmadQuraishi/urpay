@@ -111,6 +111,7 @@ export const InternationalTransfer = (props: Props): * => {
                 return;
             }
 
+
             const deliveriesGroup = _.groupBy(currenciesResponse.body.countryCurrenciesList, x => (x.deliveryOption));
             const deliveriesList = [];
             for (const deliveryKey in deliveriesGroup) {
@@ -120,45 +121,28 @@ export const InternationalTransfer = (props: Props): * => {
                 }
             }
             if (deliveryID === undefined) {
-                setAgentId(null);
                 setDeliveryOptions(deliveriesList);
                 setCountryCurrencies(null);
             } else if (currency === undefined) {
                 const selectedDelivery = deliveriesGroup[deliveryID];
-                const currenciesList = selectedDelivery.map(x => ({
-                    label: x.receiveCurrency.toUpperCase(),
-                    value: x.receiveCurrency,
-                }));
+                console.log('-----||', selectedDelivery);
+                const currenciesList = selectedDelivery.map(x => {
+                    if (x.receiveAgentId) {
+                        return ({
+                            label: `${x.receiveCurrency.toUpperCase()}(${x.receiveAgentAbbreviation})`,
+                            value: `${x.receiveCurrency}-${x.receiveAgentId}`,
+                        });
+                    } else {
+                        return ({
+                            label: x.receiveCurrency.toUpperCase(),
+                            value: x.receiveCurrency,
+                        });
+                    }
+                });
 
                 setCountryCurrencies(currenciesList);
-            } else {
-                const selectedDelivery = deliveriesGroup[deliveryID];
-                const selectedCurrency = _.find(selectedDelivery, {receiveCurrency: currency});
-                if (selectedCurrency.receiveAgentId) {
-                    setAgentId(selectedCurrency.receiveAgentId);
-                } else {
-                    setAgentId(false);
-                }
             }
-            console.log('DELIV: ', deliveriesList);
-            // const deliveriesList = deliveryOptionsResponse.body.deliveryOptionsList.map(delivery => ({
-            //     label: delivery.deliveryOptionName,
-            //     value: delivery.deliveryOption,
-            // }));
-            //
-            // //setup currencies dropdown options
-            // const currenciesList = currenciesResponse.body.countryCurrenciesList.map(currency => ({
-            //     label: currency.receiveCurrency.toUpperCase(),
-            //     value: currency.receiveCurrency,
-            // }));
-            // //setup currencies dropdown options
-            // console.log('DELIV: ', deliveryOptionsResponse.body, '\n', currenciesResponse.body.countryCurrenciesList);
-            // const deliveriesList = deliveryOptionsResponse.body.deliveryOptionsList.map(delivery => ({
-            //     label: delivery.deliveryOptionName,
-            //     value: delivery.deliveryOption,
-            // }));
-            // setCountryCurrencies(currenciesList);
-            // setDeliveryOptions(deliveriesList);
+
             setTimeout(() => {
                 setLoading(false);
             }, 500);
@@ -199,6 +183,8 @@ export const InternationalTransfer = (props: Props): * => {
 
             //extract dynamic fields from values
             const dynamicFields = getDynamicFields(values);
+
+            const selectedCurrency = values._currency.split('-');
             try {
                 resolve();
                 navigation.push(PrivateRoutes.DASHBOARD.SEND_MONEY_ADD_BENEFICIARY_CONFIRM, {
@@ -216,7 +202,7 @@ export const InternationalTransfer = (props: Props): * => {
                     ],
                     dataToSend: {
                         countryCode: values._countryCode,
-                        currency: values._currency,
+                        currency: selectedCurrency[0],
                         firstName: values._firstName,
                         lastName: values._lastName,
                         mobile: values._mobile,
@@ -225,7 +211,7 @@ export const InternationalTransfer = (props: Props): * => {
                         relationship: values._relationship,
                         receiverPhoneCountryCode: values._phoneCountryCode ? values._phoneCountryCode.split('-')[0] : undefined,
                         type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
-                        agentId: agentId !== false ? agentId : undefined,
+                        agentId: selectedCurrency.length > 1 ? selectedCurrency[1] : undefined,
                         iban: values.accountNumber ? values.accountNumber : undefined,
                         bankIdentifier: values.BANKNAME ? values.BANKNAME : undefined,
                         dynamicFields: {
@@ -267,10 +253,7 @@ export const InternationalTransfer = (props: Props): * => {
                             setFieldValue('_currency', '');
                             getDataRelatedToCountry(values._countryCode, values._deliveryOption);
                         }
-                        if (values._currency && (values._currency !== currentSelectedId.current)) {
-                            currentSelectedId.current = values._currency;
-                            getDataRelatedToCountry(values._countryCode, values._deliveryOption, values._currency);
-                        }
+
                         return (
                             <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
                                 <Field name={'_countryCode'} validate={validateFields}
@@ -292,8 +275,8 @@ export const InternationalTransfer = (props: Props): * => {
                                        component={SelectInput}
                                        options={countryCurrencies || []}/>
                                 {
-                                    agentId !== null &&
-                                    <InternationalTransfer_DynamicFields values={values} agentId={agentId}/>
+                                    values._currency !== '' &&
+                                    <InternationalTransfer_DynamicFields values={values}/>
                                 }
                                 <Button label={'Next'} action={handleSubmit} style={{marginTop: 50}}/>
                             </FormBody>

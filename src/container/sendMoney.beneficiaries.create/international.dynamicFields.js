@@ -20,7 +20,6 @@ import {Util} from '../../util';
 
 type Props = {
     values: Object,
-    agentId?: string,
 };
 export const InternationalTransfer_DynamicFields = (props: Props) => {
 
@@ -28,15 +27,17 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
 
     React.useEffect(() => {
         getDynamicFields();
-    }, []);
+    }, [props.values._currency]);
 
     const getDynamicFields = async () => {
         try {
+            setDynamicFields(null);
+            const selectedCurrency = props.values._currency.split('-');
             const response = await API.API_Calls.MoneyGram.getMoneyGramBeneficiaryDynamicFields({
                 deliveryOption: props.values._deliveryOption,
                 receiveCountry: props.values._countryCode,
-                receiveCurrency: props.values._currency,
-                receiveAgentID: props.agentId === false ? undefined : props.agentId,
+                receiveCurrency: selectedCurrency[0],
+                receiveAgentID: selectedCurrency.length > 1 ? selectedCurrency[1] : undefined,
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));

@@ -1296,7 +1296,6 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
@@ -1334,6 +1333,83 @@ class Functions {
                         },
                     ],
                     actionsList: [Constants.ACTIONS_LIST.SHARE],
+                };
+                break;
+
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
+                dateTimeFormat = moment(txnData.moneygramTransactionInfo.transactionDateAndTime).format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
+                txnReqType = i18n.t(`general.transactionRequestType.${txnData.walletTransactionInfo.transactionRequestType}`);
+                finalData = {
+                    id: txnData.walletTransactionInfo.transactionReferenceNumber,
+                    topContainer: [
+                        {
+                            key1: 'Type',
+                            value1: txnReqType,
+                            key2: 'Status',
+                            value2: txnData.moneygramTransactionInfo.transactionStatus,
+                        },
+                        {
+                            key1: 'Reference Number',
+                            value1: txnData.walletTransactionInfo.transactionReferenceNumber,
+                            key2: 'Date',
+                            value2: dateTimeFormat,
+                        },
+                        {
+                            key1: 'Beneficariy',
+                            value1: `${txnData.moneygramTransactionInfo.receiverFirstName} ${txnData.moneygramTransactionInfo.receiverLastName}`,
+                            key2: `Amount in ${txnData.moneygramTransactionInfo.sendAmountInfo.sendAmount.currency}`,
+                            value2: this.MoneyFormat(txnData.moneygramTransactionInfo.sendAmountInfo.sendAmount.value),
+                        },
+                    ],
+                    bottomContainer: [
+                        {
+                            key1: 'Moneygram Reference',
+                            value1: txnData.moneygramTransactionInfo.referenceNumber,
+                            key2: ' ',
+                            value2: ' ',
+                        },
+                        {
+                            key1: 'Delivery Option',
+                            value1: txnData.moneygramTransactionInfo.deliveryOption,
+                            key2: 'Receive Country',
+                            value2: txnData.moneygramTransactionInfo.receiverCountry,
+                        },
+                        ...txnData.walletTransactionInfo.receiverIBAN ? [
+                            {
+                                key1: 'Agent Name',
+                                value1: txnData.moneygramTransactionInfo.receiveAgentName,
+                                key2: 'Account Number',
+                                value2: txnData.walletTransactionInfo.receiverIBAN,
+                            },
+                        ] : [],
+                        {
+                            key1: `Receive Amount (${txnData.moneygramTransactionInfo.receiveAmountInfo.receiveAmount.currency})`,
+                            value1: txnData.moneygramTransactionInfo.receiveAmountInfo.receiveAmount.value,
+                            key2: 'Exchange Rate',
+                            value2: `1 SAR = ${txnData.moneygramTransactionInfo.exchangeRateApplied}`,
+                        },
+                        {
+                            key1: `Transfer Fees (SAR)`,
+                            value1: txnData.moneygramTransactionInfo.sendAmountInfo.totalSendFees,
+                            key2: 'VAT (SAR)',
+                            value2: txnData.moneygramTransactionInfo.sendAmountInfo.totalSendTaxes,
+                        },
+                        ...txnData.moneygramTransactionInfo.sendAmountInfo.totalDiscountAmount > 0 ? [
+                            {
+                                key1: 'Discount Applied (SAR)',
+                                value1: txnData.moneygramTransactionInfo.sendAmountInfo.totalDiscountAmount,
+                                key2: ' ',
+                                value2: ' ',
+                            },
+                        ] : [],
+                        {
+                            key1: `Receiver Fees (${txnData.moneygramTransactionInfo.receiveAmountInfo.payoutCurrency})`,
+                            value1: txnData.moneygramTransactionInfo.receiveAmountInfo.totalReceiveFees,
+                            key2: `Receiver Taxes (${txnData.moneygramTransactionInfo.receiveAmountInfo.payoutCurrency})`,
+                            value2: txnData.moneygramTransactionInfo.receiveAmountInfo.totalReceiveTaxes,
+                        },
+                    ],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE, Constants.ACTIONS_LIST.MONEYGRAM_CANCEL],
                 };
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_SARIE:

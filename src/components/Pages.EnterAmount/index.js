@@ -39,7 +39,7 @@ import {TouchableOpacity} from 'react-native-gesture-handler';
 import {EnterAmount_TermsAndConditions} from './termsAndConditions';
 
 
-export type EnterAmountExtraFieldsType = { includeFees?: boolean, purposeOfTransfer?: string, note?: string, description?: string, promoCode?: string }
+export type EnterAmountExtraFieldsType = { includeFees?: boolean, purposeOfTransfer?: string, note?: string, description?: string, promoCode?: string, senderIntendedUse?: string, }
 export type EnterAmountActionType = (enteredAmt: string, formatedAmt: string, extraFields: EnterAmountExtraFieldsType) => void
 export type InfoLimitsType = { groupInMaxLimit: number, groupOutMaxLimit: number, walletInLimit: number, walletOutLimit: number }
 type Props = {
@@ -252,7 +252,7 @@ const Pages_EnterAmt = (props: Props) => {
                                                             <Text style={{textAlign: 'left'}} size={4}>
                                                                 {t('topUp.transactionLimit')}
                                                             </Text>
-                                                            <Text size={4} weight={"bold"} style={{textAlign: 'left'}}>
+                                                            <Text size={4} weight={'bold'} style={{textAlign: 'left'}}>
                                                                 {Util.Functions.MoneyFormat(txnMaxLimit)}
                                                             </Text>
                                                         </View>
@@ -261,7 +261,7 @@ const Pages_EnterAmt = (props: Props) => {
                                                             <Text style={{textAlign: 'right'}} size={4}>
                                                                 {t('topUp.remainingThisMonth')}
                                                             </Text>
-                                                            <Text weight={"bold"} style={{textAlign: 'right'}} size={4}>
+                                                            <Text weight={'bold'} style={{textAlign: 'right'}} size={4}>
                                                                 {Util.Functions.MoneyFormat(monthlyLimit - consumedLimit)}
                                                             </Text>
                                                         </View>
@@ -350,6 +350,12 @@ const Pages_EnterAmt = (props: Props) => {
                                         <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
                                                component={SelectInput} style={{marginVertical: 10}}
                                                options={Util.Constants.MONEY_GRAM_PURPOSE_OF_TRANSFER}/>
+                                    }
+                                    {
+                                        props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM &&
+                                        <Field name={'senderIntendedUse'} label={'Intended Use'}
+                                               component={SelectInput} style={{marginVertical: 10}}
+                                               options={Util.Constants.MONEY_GRAM_INTENDED_USE}/>
                                     }
                                     {
                                         [

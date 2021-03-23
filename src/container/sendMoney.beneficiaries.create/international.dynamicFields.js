@@ -63,7 +63,8 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
 
                 });
             });
-            setDynamicFields(listToSet);
+            const ls = _.filter(listToSet, {mandatory: true});
+            setDynamicFields(ls);
         } catch (e) {
             console.log(e);
             dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));

@@ -16,25 +16,32 @@ import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
-type Props = null | {
+type States = null | {
     id: string,
     topContainer: { key1: string, value1: string, key2: string, value2: string }[],
     bottomContainer: { key1: string, value1: string, key2: string, value2: string }[],
     actionsList: string[],
 };
-export const TransactionDetails = (props) => {
+type Props = {
+    route: {
+        params: {
+            txnId: string,
+        }
+    }
+}
+export const TransactionDetails = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const {t} = useTranslation();
     const dispatch = useDispatch();
-    const [data, setData] = React.useState<Props>(null);
+    const [data, setData] = React.useState<States>(null);
 
     React.useEffect(() => {
         dispatch(SetIsTabsShowing(false));
         const params = props.route.params;
         getTxnDetails(params.txnId);
-        return(()=>{
+        return (() => {
             dispatch(SetIsTabsShowing(true));
-        })
+        });
     }, []);
 
     const getTxnDetails = async (id: string) => {
@@ -46,8 +53,17 @@ export const TransactionDetails = (props) => {
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
+                let moneygramResponse;
+                if (response.body.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM) {
+                    moneygramResponse = await getMoneyGramDetails();
+                }
+                console.log('----', moneygramResponse);
+                if (moneygramResponse) {
+                    moneygramResponse.transactionRequestType = response.body.transactionRequestType;
+                    response.body = moneygramResponse;
+                }
                 const mapping = Util.Functions.GetTransactionDetailsData(response.body);
-                console.log("here i you maping ", mapping);
+                console.log('here i you maping ', mapping);
                 setData(mapping);
             }
         } catch (e) {
@@ -55,6 +71,23 @@ export const TransactionDetails = (props) => {
             console.log(e);
             dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
         }
+    };
+
+    const getMoneyGramDetails = async () => {
+        try {
+            const response = await API.API_Calls.MoneyGram.getMoneygramDetails({
+                txnRefNum: props.route.params.txnId,
+                walletNum: reduxState.UserDetails.wallets[0].id,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                return;
+            }
+            return response.body;
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+        }
+
     };
 
     const goBack = React.useCallback(() => {
@@ -67,6 +100,10 @@ export const TransactionDetails = (props) => {
 
     const split = () => {
         props.navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {id: data.id});
+    };
+
+    const mg_cancel = () => {
+        props.navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_CANCEL, {id: data.id});
     };
 
     const actionsList = () => {
@@ -86,6 +123,12 @@ export const TransactionDetails = (props) => {
                         label: t('general.split'),
                         icon: 'SplitBill',
                         action: split,
+                    });
+                case Util.Constants.ACTIONS_LIST.MONEYGRAM_CANCEL:
+                    return ({
+                        label: t('general.mg_cancel'),
+                        icon: 'SplitBill',
+                        action: mg_cancel,
                     });
                 default:
                     return ({

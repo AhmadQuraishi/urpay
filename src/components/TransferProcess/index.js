@@ -493,6 +493,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 sendAmount: parseFloat(amount),
                 sendCurrency: 'SAR',
                 promoCode: enterAmtScreenDetails.current.promoCode,
+                senderIntendedUseOfMGIServices: enterAmtScreenDetails.current.senderIntendedUse,
                 transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
                 receiveCountry: props.sendTo.countryCode,
                 receiveCurrency: props.sendTo.currency,

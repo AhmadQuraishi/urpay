@@ -46,6 +46,53 @@ export const Registration = (props: Props) => {
     }, []);
 
 
+    const otpAndNavigate = async (mobile, id, registrationInfo, actions) => {
+        //send the OTP
+        try {
+            let otpPurpose;
+            if (registrationInfo.isRegistered === false) {
+                otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION;
+            } else {
+                if (registrationInfo.isMobileChanged === true) {
+                    otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
+                } else {
+                    otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN;
+                }
+            }
+
+            const response = await API.API_Calls.Authentication.generateOTP({
+                mobileNumber: mobile,
+                purpose: otpPurpose,
+            });
+
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                actions.setSubmitting(false);
+                return;
+            } else {
+                actions.setSubmitting(false);
+
+                //set data in reducer
+                dispatch(SetLoginProcessDataAction({
+                    mobile: mobile,
+                    poiNumber: id,
+                    otpRef: response.body.OTPReference,
+                    otpToken: response.body.OTPToken,
+                    otpPurpose: otpPurpose,
+                }));
+                API.setHeaderData({otpToken: response.body.OTPToken});
+                if (registrationInfo.isRegistered === false) {
+                    props.navigation.push('Registration_OTP');
+                } else {
+                    props.navigation.push('Login_OTP');
+                }
+            }
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
+            actions.setSubmitting(false);
+        }
+    };
+
     /**
      * handle form submit
      * @type {function(*, *): Promise<undefined>}
@@ -133,51 +180,11 @@ export const Registration = (props: Props) => {
                     return;
                 }
                 //send the OTP
-                try {
-                    let otpPurpose;
-                    if (registrationInfo.isRegistered === false) {
-                        otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION;
-                    } else {
-                        if (registrationInfo.isMobileChanged === true) {
-                            otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
-                        } else {
-                            otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN;
-                        }
-                    }
-
-                    const response = await API.API_Calls.Authentication.generateOTP({
-                        mobileNumber: mobile,
-                        purpose: otpPurpose,
-                    });
-
-                    if (response.withError === true) {
-                        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                        actions.setSubmitting(false);
-                        return;
-                    } else {
-                        actions.setSubmitting(false);
-
-                        //set data in reducer
-                        dispatch(SetLoginProcessDataAction({
-                            mobile: mobile,
-                            poiNumber: values.id,
-                            otpRef: response.body.OTPReference,
-                            otpToken: response.body.OTPToken,
-                            otpPurpose: otpPurpose,
-                        }));
-                        API.setHeaderData({otpToken: response.body.OTPToken});
-                        if (registrationInfo.isRegistered === false) {
-                            props.navigation.push('Registration_OTP');
-                        } else {
-                            props.navigation.push('Login_OTP');
-                        }
-                    }
-                } catch (e) {
-                    dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
-                    actions.setSubmitting(false);
-                }
+                await otpAndNavigate(mobile, values.id, registrationInfo, actions);
             });
 
+        } else {
+            await otpAndNavigate(mobile, values.id, registrationInfo, actions);
         }
 
 

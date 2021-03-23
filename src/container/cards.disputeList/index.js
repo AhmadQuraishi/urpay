@@ -24,12 +24,15 @@ import FormBody from "../../components/FormBody";
 import { Form } from "../../components/Form";
 import InputField from "../../components/inputFields/TextInputField";
 import { ListView_FlatListItemTransactional } from "../../components/listView.FlatListItemTransactional";
+import { ActivityIndicator } from "../../components/ActivityIndicator";
+import { ListView } from "../../components/ListView";
 
 
 export const Card_Dispute_List = (props: Props) => {
   const reduxState: ReducerTypes = useSelector(state => state);
   const { t } = useTranslation();
   const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
+  //const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
   const dispatch = useDispatch();
   React.useEffect(() => {
     callAPI();
@@ -74,6 +77,28 @@ export const Card_Dispute_List = (props: Props) => {
   const goBack = () => {
     props.navigation.goBack();
   };
+  const onRefresh = async () => {
+    // return new Promise(async (resolve) => {
+    //   //get list and start from page 0
+    //   await callAPI(1);
+    //   pageDetails.current = { ...pageDetails.current, pageNumber: 1 };
+    //   resolve();
+    // });
+  };
+  const onLoadMore = async () => {
+    // return new Promise(async (resolve) => {
+    //   const { numberOfRecords, pageNumber, recordPerPage } = pageDetails.current;
+    //   if ((pageNumber * recordPerPage) >= numberOfRecords) {
+    //     resolve();
+    //   } else {
+    //     const newPageNumber = pageNumber + 1;
+    //     await callAPI(newPageNumber);
+    //     pageDetails.current = { ...pageDetails.current, pageNumber: newPageNumber };
+    //     resolve();
+    //   }
+    // });
+
+  };
   const itemRender = React.useCallback((x) => {
 
     const showData = x;
@@ -87,7 +112,8 @@ export const Card_Dispute_List = (props: Props) => {
         //   bg: showData.icon?.bg,
         //   iconColor: showData.icon?.color,
         // }}
-                                          onPress={() => navigateToDetails(showData)}
+                                          onPress={() => {
+                                          }}
                                           transactionType={showData.type}
                                           secRow={{
                                             leftValue: showData.subTitle,
@@ -130,6 +156,13 @@ export const Card_Dispute_List = (props: Props) => {
               padding: 15,
             }}>{t("cards.disputeTransaction")}</Text></View>
 
+          {
+            /*show the list*/
+            props.data === null ? <ActivityIndicator /> :
+              <ListView data={data} isSectionList={false} onLoadMore={onLoadMore}
+                        renderComponent={itemRender}
+                        onRefresh={onRefresh} />
+          }
         </View>
       </View>
 

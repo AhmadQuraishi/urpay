@@ -133,8 +133,7 @@ export const Cards_Details = (props: Props) => {
     const paymentControl = () => {
         // dispatch(SetComingSoon(true));
         // return;
-        // // console.log(props.cardDetails);
-
+        console.log(props.cardDetails);
         props.navigation.push(PrivateRoutes.CARDS.PAYMENT_CONTROL, {
             vPan: props.vPan,
             cardDetails: props.cardDetails,

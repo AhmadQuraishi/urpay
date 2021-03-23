@@ -97,6 +97,7 @@ export const Card_PaymentControl = (props: Props) => {
     const restrictionPeriod = () => {
         props.navigation.push(PrivateRoutes.CARDS.RESTRICTION_PERIOD, {cardDetails: props.route.params.cardDetails});
     };
+
     const onSubmit = async () => {
         try {
             const response = await API.API_Calls.Cards.cardRiskPreferencesManage({

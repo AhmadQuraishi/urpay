@@ -42,8 +42,9 @@ export const Card_RestrictionPeriod = (props: Props) => {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 return;
             } else {
-                setFormData({DateTimeFrom:getDate(response.body.DateTimeFrom).format('DD/MM/YYY'),
-                    DateTimeTo:getDate(response.body.DateTimeTo).format('DD/MM/YYY'),
+                setFormData({
+                    DateTimeFrom:getDate(response.body.DateTimeFrom),
+                    DateTimeTo:getDate(response.body.DateTimeTo),
                     allowedCountries:response.body.allowedCountries,
                     transactions:response.body.transactions,
                 });

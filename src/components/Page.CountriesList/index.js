@@ -40,7 +40,7 @@ export const Pages_CountriesList = (props: Props) => {
     };
 
 let Countries = [
-    {name: "All",code:"All"},
+    {name: "Select All",code:"All"},
     {name: "Afghanistan",code:"004"},
     {name: "Albania", code: "008"},
     {name: "Algeria", code: "012"},
@@ -202,19 +202,17 @@ let Countries = [
             setSelectedCountries([code]);
         }
         else {
-            setSelectedCountries([...selectedCountries, code]);
+            if (copiedList.indexOf('All') > -1) {
+                copiedList.splice(copiedList.indexOf('All'), 1);
+            }
+            setSelectedCountries([...copiedList, code]);
         }
-
     };
 
 
     const renderItem = ({item}) => {
-        let isSelected;
-        if (selectedCountries.indexOf('All') > -1){
-            isSelected = item.name === 'All'?  true : false
-        }
-       else isSelected = selectedCountries.indexOf(item.code) > -1;
-        return (
+        let isSelected = selectedCountries.indexOf(item.code) > -1;
+      return (
             <Countries_Item onClick={onSelect} name={item.name} code={item.code} isSelected={isSelected} />
         );
     };

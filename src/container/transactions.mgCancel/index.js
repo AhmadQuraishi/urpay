@@ -17,6 +17,7 @@ import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useDispatch, useSelector} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import {SelectInput} from '../../components/inputFields/SelectInput';
 
 type Props = {
     route: {
@@ -38,15 +39,17 @@ export const Moneygram_Cancel = (props: Props) => {
                 const response = await API.API_Calls.MoneyGram.canelMoneygram({
                     walletNum: reduxState.UserDetails.wallets[0].id,
                     txnRef: props.route.params.id,
-                    reason: values.comment,
+                    reason: values.reason,
                 });
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                    reject();
                     return;
                 }
                 dispatch(SetToast('Cancel request has been sent successfully', 'success'));
                 props.navigation.reset({index: 0, routes: [{name: PrivateRoutes.DASHBOARD.TRANSACTIONS_LIST}]});
             } catch (e) {
+                reject();
                 dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
             }
         });
@@ -56,16 +59,14 @@ export const Moneygram_Cancel = (props: Props) => {
     return (
         <PageContainer withPadding={false} withScroll={false}>
             <AppHeader headerText={'Cancel Request'} leftIcon={{icon: 'Back', action: goBack}}/>
-            <Form initialValues={{comment: ''}} onSubmit={onSubmit}>
+            <Form initialValues={{reason: ''}} onSubmit={onSubmit}>
                 {
                     ({handleSubmit, isSubmitting, resetForm}) => (
                         <FormBody backgroundColor={AppStyles.base_color_10} handleKeyboard={true}>
                             <View style={{backgroundColor: AppStyles.base_color_10}}>
-                                <Field name={'comment'} component={InputField}
-                                       keyboardType={'default'} multiline={true} numberOfLines={5}
-                                       label={t('requests.comment')}
-                                       placeholder={t('requests.pleaseEnter')}
-                                       style={{marginBottom: 20}} inputFieldStyle={{height: 100}}/>
+                                <Field name={'reason'} label={'Reason'}
+                                       component={SelectInput} style={{marginVertical: 10}}
+                                       options={Util.Constants.MONEY_GRAM_CANCEL_REASON}/>
                                 <View style={{
                                     flexDirection: 'row',
                                     justifyContent: 'space-around',

@@ -1160,12 +1160,14 @@ class Functions {
 
         let dateTimeFormat, txnReqType, txnType, receiverSenderLabel, receiverSenderValue,
             receiverSenderBottomContainerLabel, isExpense;
+        console.log('XXYYYYYYYY', txnData);
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM_REVERSAL:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
@@ -1339,6 +1341,7 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
                 dateTimeFormat = moment(txnData.moneygramTransactionInfo.transactionDateAndTime).format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.walletTransactionInfo.transactionRequestType}`);
+                const allowedToCancel = ['PRCSS', 'AVAIL', 'AFR'].indexOf(txnData.moneygramTransactionInfo.transactionStatus) > -1;
                 finalData = {
                     id: txnData.walletTransactionInfo.transactionReferenceNumber,
                     topContainer: [
@@ -1409,7 +1412,7 @@ class Functions {
                             value2: txnData.moneygramTransactionInfo.receiveAmountInfo.totalReceiveTaxes,
                         },
                     ],
-                    actionsList: [Constants.ACTIONS_LIST.SHARE, Constants.ACTIONS_LIST.MONEYGRAM_CANCEL],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE, ...allowedToCancel === true ? [Constants.ACTIONS_LIST.MONEYGRAM_CANCEL] : []],
                 };
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_SARIE:

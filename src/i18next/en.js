@@ -94,6 +94,7 @@ export const en = {
             CIN_BANK: 'CIN BANK',
             CIN_SARIE: 'Incoming Local Transfer',
             PAY_MONEY_GRAM: 'Money Gram',
+            PAY_MONEY_GRAM_REVERSAL:'PAY MONEY GRAM REVERSAL',
             CONSUMER_MONEY_REQUEST: 'CONSUMER MONEY REQUEST',
             MERCHANT_PAYMENT_REQUEST: 'MERCHANT PAYMENT REQUEST',
             SEND_MONEY: 'SEND MONEY',

@@ -101,9 +101,6 @@ export const Card_WalletToWallet = (props: Props) => {
         };
 
         const onCardSelected = (x: OnCardSelectType) => {
-          console.log("________________________________________________");
-          console.log(x);
-          console.log("________________________________________________");
           //close modal
           modalRef.current.onClose();
           let result;
@@ -112,20 +109,27 @@ export const Card_WalletToWallet = (props: Props) => {
               to: { isWallet: null },
               from: { isWallet: x.isMainWallet, account: x.account },
             };
-
+            setTransferAbility(true);
           } else {
             result = {
               ...selectedAccounts,
               to: { isWallet: x.isMainWallet, account: x.account },
             };
-
+            setTransferAbility(true);
           }
           setSelectedAccounts(result);
           if (x.type === "from") {
             return;
-          } else if (x.type === "to" && (result.from.account === result.to.account || result.from.isWallet === result.to.isWallet)) {
+          } else if (x.type === "to" && ((result.from.isWallet === true) && (result.to.isWallet === true)) && (getAccountDetails(result.from.account, result.from.isWallet) === getAccountDetails(result.to.account, result.to.isWallet))) {
+            // console.log(x.isMainWallet)
+            // console.log(x.isMainWallet)
             dispatch(SetToast(t("cards.messages.14"), "danger"));
-
+            result = {
+              to: { isWallet: null },
+              from: { isWallet: x.isMainWallet, account: x.account },
+            };
+            setSelectedAccounts(result);
+            setTransferAbility(true);
             return;
           }
           const from = getAccountDetails(result.from.account, result.from.isWallet);
@@ -186,16 +190,18 @@ export const Card_WalletToWallet = (props: Props) => {
         };
 
   const onInputChange = (value) => {
-    // setTransferAbility(true);
+    setTransferAbility(true);
     // setInputValue(null);
+    console.log("BEF: ", value);
     console.log("_________________________________");
     console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
     console.log(getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).balance);
     console.log("_________________________________");
-    // if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
-    //   setInputValue(t("cards.messages.15"));
-    //   return;
-    // }
+    if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
+      setInputValue(t("cards.messages.15"));
+      return;
+    }
+    console.log("VALUE: ", value);
     setTransferAbility(false);
     setAmount(value);
   };
@@ -271,7 +277,8 @@ export const Card_WalletToWallet = (props: Props) => {
                                         justifyContent: 'space-between',
                                         alignItems: 'center',
                                     }}>
-                                      <Text size={5} weight={"regular"} style={[style.label]}>Amount</Text>
+                                      <Text size={5} weight={"regular"} style={[style.label]}>Amount
+                                        in {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency}</Text>
                                       {
                                         exchangeRate.rate ?
                                           <Text size={3}>

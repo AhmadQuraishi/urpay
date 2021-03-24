@@ -378,7 +378,7 @@ class Cards extends CardsMapping {
     }
 
     async executeCardUnLoad(req: ExecuteCardUnLoadReqType): any {
-        const FUNCTION_URL = `v1/cards/execute-card-unload`;
+        const FUNCTION_URL = `v1/cards/unload/execute`;
 
         const requestData = this.executeCardUnLoadReq(req);
         const msgRqHdr: APIHeaderType = {};

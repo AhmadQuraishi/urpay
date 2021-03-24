@@ -129,7 +129,7 @@ export const InternationalTransfer = (props: Props): * => {
                 const currenciesList = selectedDelivery.map(x => {
                     if (x.receiveAgentId) {
                         return ({
-                            label: `${x.receiveCurrency.toUpperCase()}(${x.receiveAgentAbbreviation})`,
+                            label: `${x.receiveCurrency.toUpperCase()} - ${x.receiveAgentAbbreviation}`,
                             value: `${x.receiveCurrency}-${x.receiveAgentId}`,
                         });
                     } else {

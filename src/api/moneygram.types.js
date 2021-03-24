@@ -11,6 +11,10 @@ export interface MoneyGramsInterface {
     validateMoneyGramTransfer(req: ValidateMoneyGramTransferReqType): Promise<{ body: ValidateMoneyGramTransferResType } & APIResponseType>
 
     executeMoneyGramTransfer(req: ExecuteMoneygramReqType): Promise<{ body: ExecuteMoneygramRestype } & APIResponseType>
+
+    getMoneygramDetails(req: GetMoneyGramDetailsReqType): Promise<{ body: GetMoneyGramDetailsResTypes } & APIResponseType>
+
+    canelMoneygram(req: CancelMoneygramReqType): Promise<{ body: CancelMoneygramResType } & APIResponseType>
 }
 
 
@@ -140,7 +144,7 @@ export type  ValidateMoneyGramTransferReqType = {
     receiverRelationship?: string,
     receiverPhoneCountryCode: string,
     accountNumber: string,
-    bankIdentifier:string,
+    bankIdentifier: string,
     receiveAgentID?: string,
     receiverDynamicFields?: {
         keyValuePair?:
@@ -160,6 +164,8 @@ export type ValidateMoneyGramTransferResType = {
         estimatedReceiveAmount?: number,
         estimatedReceiveCurrency?: string,
         estimatedExchangeRate?: number,
+        validReceiveAmount?: number,
+        validReceiveCurrency?: string,
         sendAmounts: {
             sendAmount: number,
             sendCurrency: string,
@@ -186,5 +192,35 @@ export type ExecuteMoneygramRestype = {
     expectedDateOfDelivery: string,
     transactionDateTime: string,
 }
+
+export type GetMoneyGramDetailsReqType = {
+    txnRefNum: string,
+    walletNum: string,
+};
+export type GetMoneyGramDetailsResType = {}
+
+export type CancelMoneygramReqType = {
+    txnRef: string,
+    walletNum: string,
+    reason: string,
+}
+export type CancelMoneygramResType = {}
+
+/**
+ * type: transactionRequestType
+ * status: moneygramTransactionInfo.transactionStatus
+ * reference: transactionReferenceNumber,
+ * date: transactionDateAndTime,
+ * benefiicary: moneygramTransactionInfo.receiverFirstName & lastName
+ * Amount In SAR: moneygramTransactionInfo.sendAmountInfo.sendAmount.value,
+ * ---------
+ * Moneygram Reference: moneygramTransactionInfo.referenceNumber,
+ * delivery option, receiverCountry
+ * if(we have iban), left: receiveAgentName, right: IBAN
+ * receiveAmount(currency), 1SAR = exchangeRateApplied
+ * Transfer Fees(SAR):sendAmountInfo.totalSendFees, VAT(SAR): sendAmountInfo.totalSendTaxes
+ * Discount Applied (SAR) totalDiscountAmount
+ * Reciever Fees (XXX) totalReceiveFees, Reciever Taxes (XXX) totalReceiveTaxes
+ */
 
 

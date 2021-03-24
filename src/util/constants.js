@@ -79,6 +79,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         PAY_MERCHANT_QR: 'PAY_MERCHANT_QR',
         CIN_SARIE: 'CIN_SARIE',
         PAY_MONEY_GRAM: 'PAY_MONEY_GRAM',
+        PAY_MONEY_GRAM_REVERSAL: 'PAY_MONEY_GRAM_REVERSAL',
         CARD_UNLOAD: 'CARD_UNLOAD',
     };
 
@@ -251,6 +252,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         SHARE: 'SHARE',
         SPLIT: 'SPLIT',
         DISPUTE: 'DISPUTE',
+        MONEYGRAM_CANCEL: 'MG_CANCEL',
     };
     FORGET_PASSWORD_FIELDS = {
         ID_FIELDS: ['ID_EXPIRY_DATE', 'ID_EXPIRY_DATE_HIJRI'],
@@ -307,6 +309,21 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         {label: 'PURCHASE_GOODS', value: 'PURCHASE_GOODS'},
         {label: 'SALARY', value: 'SALARY'},
         {label: 'I_DO_NOT_KNOW', value: 'I_DO_NOT_KNOW'},
+    ];
+
+    MONEY_GRAM_CANCEL_REASON=[
+        {label:'NO RCV LOC', value:'NO_RCV_LOC'},
+        {label:'WRONG SERVICE', value:'WRONG_SERVICE'},
+        {label:'NO TQ', value:'NO_TQ'},
+        {label:'INCORRECT AMT', value:'INCORRECT_AMT'},
+        {label:'MS NOT USED', value:'MS_NOT_USED'},
+    ]
+
+    MONEY_GRAM_INTENDED_USE = [
+        {label: 'BUSINESS RELATED', value: 'BUSINESS_RELATED'},
+        {label: 'CHARITY SUPPORT', value: 'CHARITY_SUPPORT'},
+        {label: 'FAMILY FRIENDS SUPPORT', value: 'FAMILY_FRIENDS_SUPPORT'},
+        {label: 'THIRD PARTY', value: 'THIRD_PARTY'},
     ];
 
     MONEY_GRAM_OCCUPATION_OPTIONS = [
@@ -451,49 +468,49 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
                     type: this.CREDIT_CARD_TYPES.VISA,
                 },
                 {
-                    id: "bb",
-                    title: "Platinum - Royal",
-                    bg: "",
-                    bgType: "static",
+                    id: 'bb',
+                    title: 'Platinum - Royal',
+                    bg: '',
+                    bgType: 'static',
                     type: this.CREDIT_CARD_TYPES.VISA,
                 },
             ],
         },
     ];
     CLAIM_REASON =
-      [
-          { value: "30", label: "SERVICES NOT PROVIDED OR GOODS NOT RECEIVED" },
-          { value: "32", label: "FRAUD TRAN BEFORE VALID DATE (UK) D" },
-          { value: "41", label: " CANCELLED RECURRING TXN" },
-          { value: "53", label: "NOT AS DESCRIBED OR DEFECTIVE GOODS" },
-          { value: "57", label: "UNAUTHORISED MULTIPLE TXNS" },
-          { value: "60", label: "ILLEGIBLE FULFILLMENT" },
-          { value: "62", label: "COUNTERFEIT TRANSACTION" },
-          { value: "70", label: "CARD RECOVERY BULLETIN OR EXCEPTION FILE " },
-          { value: "71", label: "DECLINED AUTHORISATION" },
-          { value: "72", label: "NO AUTHORIZATION" },
-          { value: "73", label: "EXPIRED CARD" },
-          { value: "74", label: "LATE PRESENTMENT" },
-          { value: "75", label: "TXN NOT RECOGNIZED" },
-          { value: "76", label: "WRONG CURRENCY OR TXNCODE OR DOMESTIC TXN PROC. VIOLATION" },
-          { value: "77", label: "NON-MATCHING ACCOUNT NUMBER" },
-          { value: "78", label: "SERVICE CODE VIOLATION" },
-          { value: "80", label: "INCORRECT TXN AMOUNT OR PAN " },
-          { value: "81", label: "FRAUD - CARD PRESENT ENVIRONMENT" },
-          { value: "82", label: "DUPLICATE PROCESSING " },
-          { value: "83", label: "FRAUD - CARD ABSENT ENVIRONMENT" },
-          { value: "85", label: "CREDIT NOT PROCESSED" },
-          { value: "86", label: "PAID BY OTHER MEANS" },
-          { value: "90", label: "NON-RECEIPT OF CASH OR LOAD TXN VALUE AT ATM OR LOAD DEVICE " },
-          { value: "93", label: "RISK IDENTIFICATION SERVICE" },
-          { value: "28", label: "CARDHOLDER REQUESTS SIGNED COPY" },
-          { value: "29", label: "VEHICLE LEASING TRANSACTION (COPY)" },
-          { value: "96", label: "TXN EXCEEDS LIMITED AMOUNT In case the claim type is a retreival request" },
-          { value: "30", label: "CARDHOLDER/DISPUTE (COPY)" },
-          { value: "32", label: "CARDHOLDER DOES NOT RECOGNIZE TRANSACTION" },
-          { value: "33", label: "FRAUD ANALYSIS REQUEST " },
-          { value: "34", label: "LEGAL PROCESS REQUEST" },
-      ];
+        [
+            {value: '30', label: 'SERVICES NOT PROVIDED OR GOODS NOT RECEIVED'},
+            {value: '32', label: 'FRAUD TRAN BEFORE VALID DATE (UK) D'},
+            {value: '41', label: ' CANCELLED RECURRING TXN'},
+            {value: '53', label: 'NOT AS DESCRIBED OR DEFECTIVE GOODS'},
+            {value: '57', label: 'UNAUTHORISED MULTIPLE TXNS'},
+            {value: '60', label: 'ILLEGIBLE FULFILLMENT'},
+            {value: '62', label: 'COUNTERFEIT TRANSACTION'},
+            {value: '70', label: 'CARD RECOVERY BULLETIN OR EXCEPTION FILE '},
+            {value: '71', label: 'DECLINED AUTHORISATION'},
+            {value: '72', label: 'NO AUTHORIZATION'},
+            {value: '73', label: 'EXPIRED CARD'},
+            {value: '74', label: 'LATE PRESENTMENT'},
+            {value: '75', label: 'TXN NOT RECOGNIZED'},
+            {value: '76', label: 'WRONG CURRENCY OR TXNCODE OR DOMESTIC TXN PROC. VIOLATION'},
+            {value: '77', label: 'NON-MATCHING ACCOUNT NUMBER'},
+            {value: '78', label: 'SERVICE CODE VIOLATION'},
+            {value: '80', label: 'INCORRECT TXN AMOUNT OR PAN '},
+            {value: '81', label: 'FRAUD - CARD PRESENT ENVIRONMENT'},
+            {value: '82', label: 'DUPLICATE PROCESSING '},
+            {value: '83', label: 'FRAUD - CARD ABSENT ENVIRONMENT'},
+            {value: '85', label: 'CREDIT NOT PROCESSED'},
+            {value: '86', label: 'PAID BY OTHER MEANS'},
+            {value: '90', label: 'NON-RECEIPT OF CASH OR LOAD TXN VALUE AT ATM OR LOAD DEVICE '},
+            {value: '93', label: 'RISK IDENTIFICATION SERVICE'},
+            {value: '28', label: 'CARDHOLDER REQUESTS SIGNED COPY'},
+            {value: '29', label: 'VEHICLE LEASING TRANSACTION (COPY)'},
+            {value: '96', label: 'TXN EXCEEDS LIMITED AMOUNT In case the claim type is a retreival request'},
+            {value: '30', label: 'CARDHOLDER/DISPUTE (COPY)'},
+            {value: '32', label: 'CARDHOLDER DOES NOT RECOGNIZE TRANSACTION'},
+            {value: '33', label: 'FRAUD ANALYSIS REQUEST '},
+            {value: '34', label: 'LEGAL PROCESS REQUEST'},
+        ];
 
 }
 

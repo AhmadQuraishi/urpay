@@ -3,7 +3,7 @@ import type {APIConstantsInterface} from './_constants.types';
 import type {
     GetMoneyGramBeneficiaryDynamicFieldsReqType,
     ValidateMoneyGramTransferReqType,
-    GetMoneyGramLookupReqType, ExecuteMoneygramReqType,
+    GetMoneyGramLookupReqType, ExecuteMoneygramReqType, GetMoneyGramDetailsReqType, CancelMoneygramReqType,
 } from './moneygram.types';
 import type {APIHeaderType} from '../util/types';
 import MoneyGramMapping from './moneygram.mapping';
@@ -75,6 +75,38 @@ class Moneygram extends MoneyGramMapping {
                 type: this.CONSTANTS.API_URL_TYPES.WALLET,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.executeMoneyGramRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async getMoneygramDetails(req: GetMoneyGramDetailsReqType): any {
+        const FUNCTION_URL = `v1/consumers/wallets/${req.walletNum}/moneygram/transactions/${req.txnRefNum}`;
+
+        const requestData = this.getMoneygramDetailsReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.WALLET,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.getMoneygramDetailsRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async canelMoneygram(req: CancelMoneygramReqType): any {
+        const FUNCTION_URL = `v1/transfers/moneygram/reverse`;
+
+        const requestData = this.cancelMoneygramReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.WALLET,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.cancelMoneygramRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

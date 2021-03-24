@@ -1,8 +1,9 @@
 import _ from 'lodash';
 import type {APIResponseStructureType, APIResponseType} from '../util/types';
 import type {
+    CancelMoneygramReqType,
     GetMoneyGramBeneficiaryDynamicFieldsReqType,
-    GetMoneyGramBeneficiaryDynamicFieldsResType,
+    GetMoneyGramBeneficiaryDynamicFieldsResType, GetMoneyGramDetailsReqType,
     GetMoneyGramLookupReqType,
     GetMoneyGramLookupResType,
     ValidateMoneyGramTransferReqType,
@@ -218,12 +219,14 @@ class MoneyGramMapping {
                     estimatedReceiveAmount: body.feeInfo?.estimatedReceiveAmount,
                     estimatedReceiveCurrency: body.feeInfo?.estimatedReceiveCurrency,
                     estimatedExchangeRate: body.feeInfo?.estimatedExchangeRate,
+                    validReceiveAmount: body.feeInfo?.validReceiveAmount,
+                    validReceiveCurrency: body.feeInfo?.validReceiveCurrency,
                     sendAmounts: {
                         sendAmount: body.feeInfo?.sendAmounts?.sendAmount,
                         sendCurrency: body.feeInfo?.sendAmounts?.sendCurrency,
                         totalSendFees: body.feeInfo?.sendAmounts?.totalSendFees,
                         totalDiscountAmount: body.feeInfo?.sendAmounts?.totalDiscountAmount,
-                        totalSendTaxes: body.feeInfo?.sendAmounts?.totalSendFees,
+                        totalSendTaxes: body.feeInfo?.sendAmounts?.totalSendTaxes,
                         totalAmountToCollect: body.feeInfo?.sendAmounts?.totalAmountToCollect,
                     },
                     receiveAmounts: {
@@ -263,6 +266,54 @@ class MoneyGramMapping {
                 expectedDateOfDelivery: body.expectedDateOfDelivery,
                 transactionDateTime: body.transactionDateTime,
             },
+
+        });
+    }
+
+    getMoneygramDetailsReq(req: GetMoneyGramDetailsReqType) {
+        return ({});
+    }
+
+    getMoneygramDetailsRes(res) {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: body,
+
+        });
+    }
+
+    cancelMoneygramReq(req: CancelMoneygramReqType) {
+        return ({
+            transactionReferenceId: req.txnRef,
+            walletNumber: req.walletNum,
+            reversalReason: req.reason,
+        });
+    }
+
+    cancelMoneygramRes(res) {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: body,
 
         });
     }

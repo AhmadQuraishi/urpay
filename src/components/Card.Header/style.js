@@ -39,6 +39,7 @@ header:{
     fontSize: 15,
     color: AppStyles.base_color_10,
     fontWeight: "bold",
+    top: -10,
   },
 
   // floatView: {
@@ -55,7 +56,7 @@ header:{
     marginVertical: 30,
     width: "90%",
     alignSelf: "center",
-    top: -20,
+    // top: -20,
 
 
   },

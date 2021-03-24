@@ -939,21 +939,21 @@ class Functions {
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
                 return i18n.t('general.transactionRequestType.PAY_DYNAMIC_QR');
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
-                return i18n.t("general.transactionRequestType.PAY_STATIC_QR");
+                return i18n.t('general.transactionRequestType.PAY_STATIC_QR');
             case Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
-                return i18n.t("general.transactionRequestType.SEND_MONEY");
+                return i18n.t('general.transactionRequestType.SEND_MONEY');
             case Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
-                return i18n.t("general.transactionRequestType.CONSUMER_MONEY_REQUEST");
+                return i18n.t('general.transactionRequestType.CONSUMER_MONEY_REQUEST');
             case Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
-                return i18n.t("general.transactionRequestType.MERCHANT_PAYMENT_REQUEST");
+                return i18n.t('general.transactionRequestType.MERCHANT_PAYMENT_REQUEST');
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR:
-                return i18n.t("general.transactionRequestType.PAY_MERCHANT_QR");
+                return i18n.t('general.transactionRequestType.PAY_MERCHANT_QR');
             case Constants.TRANSACTION_REQUEST_TYPES.CIN_SARIE:
                 return i18n.t('general.transactionRequestType.CIN_SARIE');
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
                 return i18n.t('general.transactionRequestType.PAY_MONEY_GRAM');
             default:
-                return "---";
+                return '---';
         }
     }
 
@@ -1340,25 +1340,25 @@ class Functions {
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
-                receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t("transactions.sender") : i18n.t("transactions.receiver");
-                receiverSenderValue = i18n.language === "en" ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
-                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t("transactions.sender") : i18n.t("transactions.receiver");
+                receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderValue = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
+                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 isExpense = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT;
                 finalData = {
                     id: txnData.externalTransactionId,
                     topContainer: [
-                        { key1: "Type", value1: txnReqType, key2: "Category", value2: txnType },
+                        {key1: 'Type', value1: txnReqType, key2: 'Category', value2: txnType},
                         {
-                            key1: "Reference Number",
+                            key1: 'Reference Number',
                             value1: txnData.transactionReferenceId,
-                            key2: "Date",
+                            key2: 'Date',
                             value2: dateTimeFormat,
                         },
                         {
                             key1: receiverSenderLabel,
                             value1: receiverSenderValue,
                             key2: `Amount in ${txnData.amount.currency}`,
-                            value2: `${isExpense ? "-" : ""}${this.MoneyFormat(txnData.amount.value)}`,
+                            value2: `${isExpense ? '-' : ''}${this.MoneyFormat(txnData.amount.value)}`,
                         },
                     ],
                     bottomContainer: [
@@ -1604,6 +1604,40 @@ class Functions {
         }
     }
 
+    CreditCardTransactionType(type) {
+
+
+        // item category
+        // Purchase Code : 0001, 0002, 0003, 0004, 0007, 0008, 0071, 0072, 0073, 0074, 0075, 0076, 0077, 0078, 0079, 0080, 0081, 0082
+        // ECOMM Code: 0083, 0084, 0085, 0086, 0087, 0088, 0089, 0090, 0091, 0092
+        // ATM: 0023, 0024, 0025, 0026, 0029, 0030
+
+
+        switch (type) {
+            case '0001' || '0002' || '0003' || '0004' || '0007' || '0008' || '0071' || '0072' || '0073' || '0074' || '0075' || '0076' || '0077' || '0078' || '0079' || '0080' || '0081' || '0082':
+                return 'Purchase Code';
+                break;
+            case '0083' || '0084' || '0085' || '0086' || '0087' || '0088' || '0089' || '0090' || '0091' || '0092':
+                return 'ECOMM Code ';
+                break;
+            case '0023' || '0024' || '0025' || '0026' || '0029' || '0030':
+                return 'ATM';
+                break;
+
+        }
+    }
+
+
+    ColorCode(cardStatus: string): string {
+
+        switch (cardStatus) {
+            case ('03' || '04' || '05' || '07' || '08' || '23' || '24' || '30' || '06'):
+                return 'red';
+            default:
+                return 'black';
+        }
+    }
+
     SendWhatsappMessage(phone: string, message: string): void {
         Linking.openURL(`whatsapp://send?text=${message}&phone=${phone}`);
     }
@@ -1633,6 +1667,23 @@ class Functions {
 
         });
     }
+
+    GetCurrencyFlag(currency: string): string {
+        switch (currency) {
+            case 'SAR':
+                return 'SA';
+            case 'USD':
+                return 'US';
+            case 'GBP':
+                return 'CK';
+            case 'AED':
+                return 'AE';
+            case 'EUR':
+                return 'EU';
+            default:
+                return 'SA';
+        }
+    };
 
 }
 

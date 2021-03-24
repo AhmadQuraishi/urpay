@@ -24,10 +24,11 @@ const [left,setLeft]=React.useState(null)
 
   return (
    <View >
-     <GradientContainer colors={AppStyles.gradiant_color_6}
+     <GradientContainer colors={AppStyles.gradiant_color_1}
                         style={{
                           height: props.height, backgroundColor: "transparent", alignItems: "flex-start",
                           justifyContent: "flex-start",
+
                         }}>
        <View style={style.header}>
 

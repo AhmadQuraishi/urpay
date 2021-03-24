@@ -1,15 +1,24 @@
 import CardsMapping from './cards.mapping';
-import type { APIHeaderType } from "../util/types";
+import type {APIHeaderType} from '../util/types';
 import type {
-    GetCardsDetailsReqType, GetCardsListInquiryReqType,
-    GetCardFeeReqType, GetCardEmbossingInfoReqType, CardManageReqType,
-    CardCancelReqType, CardClaimManageReqType,
-    CardClaimsInquiryReqType, CardPendingAuthorizationsInquiryReqType,
-    CardPinManageReqType, CardRiskPreferencesInquiryReqType,
+    GetCardsDetailsReqType,
+    GetCardsListInquiryReqType,
+    GetCardFeeReqType,
+    GetCardEmbossingInfoReqType,
+    CardManageReqType,
+    CardCancelReqType,
+    CardClaimManageReqType,
+    CardClaimsInquiryReqType,
+    CardPendingAuthorizationsInquiryReqType,
+    CardPinManageReqType,
+    CardRiskPreferencesInquiryReqType,
     CardFailoverManageReqType,
-    CreditCardTransactionsInquiryReqType, CreditCardStatusUpdateInquiryReqType,
-} from "./cards.types";
-import type { APIConstantsInterface } from "./_constants.types";
+    CreditCardTransactionsInquiryReqType,
+    CreditCardStatusUpdateInquiryReqType,
+    ForexRateReqType,
+    ValidateCardLoadReqType, ValidateCardUnLoadReqType, ExecuteCardUnLoadReqType,
+} from './cards.types';
+import type {APIConstantsInterface} from './_constants.types';
 import type {MoneyRequestCreateReqType} from './moneyRequest.types';
 import {CardIssuanceReqType} from './cards.types';
 
@@ -35,7 +44,7 @@ class Cards extends CardsMapping {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
-            console.log(requestData);
+            console.log(response);
             return Promise.resolve(this.getCardsDetailsRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -46,14 +55,12 @@ class Cards extends CardsMapping {
     async getCardsListInquiry(req: GetCardsListInquiryReqType): any {
         const FUNCTION_URL = `v1/cards/list`;
         const requestData = this.getCardsListInquiryReq(req);
-        console.log(req);
         const msgRqHdr: APIHeaderType = {};
         try {
             const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
-            console.log(response);
             return Promise.resolve(this.getCardsListInquiryRes(response));
         } catch (e) {
             return Promise.reject(e);
@@ -121,7 +128,7 @@ class Cards extends CardsMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI("post", {
+            const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, requestData, msgRqHdr);
@@ -132,13 +139,13 @@ class Cards extends CardsMapping {
     }
 
     async cardClaimManage(req: CardClaimManageReqType): any {
-        const FUNCTION_URL = `v1/cards/claims/manage`;
+        const FUNCTION_URL = `v1/cards/claim/manage`;
 
         const requestData = this.cardClaimManageReq(req);
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI("post", {
+            const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, requestData, msgRqHdr);
@@ -190,7 +197,7 @@ class Cards extends CardsMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI("post", {
+            const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, requestData, msgRqHdr);
@@ -237,7 +244,7 @@ class Cards extends CardsMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI("post", {
+            const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, requestData, msgRqHdr);
@@ -265,19 +272,19 @@ class Cards extends CardsMapping {
     }
 
     async creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): any {
-    const FUNCTION_URL = `v1/cards/${req.cardId}/transactions`;
+        const FUNCTION_URL = `v1/cards/${req.cardId}/transactions`;
 
         const requestData = this.creditCardTransactionsInquiryReq(req);
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI("get", {
+            const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
 
 
-          return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
+            return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
         } catch (e) {
             return Promise.reject(e);
         }
@@ -290,7 +297,7 @@ class Cards extends CardsMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI("put", {
+            const response = await this.CallAPI('put', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, requestData, msgRqHdr);
@@ -299,6 +306,93 @@ class Cards extends CardsMapping {
             return Promise.reject(e);
         }
     }
+
+    async forexRate(req: ForexRateReqType): any {
+        const FUNCTION_URL = `v1/forex/rates`;
+
+        const requestData = this.forexRateReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.forexRateRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async validateCardLoad(req: ValidateCardLoadReqType): any {
+        const FUNCTION_URL = `v1/cards/validate-card-load`;
+
+        const requestData = this.validateCardLoadReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.validateCardLoadRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async executeCardLoad(req: ValidateCardLoadReqType): any {
+        const FUNCTION_URL = `v1/cards/load/execute`;
+
+        const requestData = this.executeCardLoadReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.executeCardLoadRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async validateCardUnLoad(req: ValidateCardUnLoadReqType): any {
+        const FUNCTION_URL = `v1/cards/unload/validate`;
+
+        const requestData = this.validateCardUnLoadReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.validateCardUnLoadRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async executeCardUnLoad(req: ExecuteCardUnLoadReqType): any {
+        const FUNCTION_URL = `v1/cards/execute-card-unload`;
+
+        const requestData = this.executeCardUnLoadReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.executeCardUnLoadRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+
 }
 
 export default Cards;

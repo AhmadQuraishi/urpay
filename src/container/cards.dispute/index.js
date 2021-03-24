@@ -49,15 +49,38 @@ export const Card_Dispute = (props: Props) => {
   const onSubmit = async (values: { reasonForDispute: string, disputeDescription: string }) => {
 
     try {
+      console.log("props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan");
+      console.log(props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
       const response = await API.API_Calls.Cards.cardClaimManage({
-          TlogId: props.route.params.ItemId,
+          TlogId: 570,
           OperationMode: "create",
-          ClaimReason: values.reasonForDispute,
+          CardIdentifier: {
+            Vpan: "0001000000000068",
+          },
+          NewClaimStatus: 0,
+          ClaimAmount: {
+            Amount: 100,
+            Currency: {
+              AlphaCode: "SAR",
+              CurrCode: "682",
+            },
+          },
+          ClaimReason: "30",
           AccountIdentifier:
-            { InstitutionCode: "0001" },
+            {
+              AccountNumber: "4068200010000296",
+              InstitutionCode: "0001",
+            },
           UserMemo: {
             Memo: values.disputeDescription,
+            ExternalReference: "string",
+            UserName: "username"
+            ,
           },
+          Channel: "CTX",
+          AmountFlag: "F",
+          ClaimType: "15",
+          CreditCustomer: "false",
         },
       );
 
@@ -90,9 +113,9 @@ export const Card_Dispute = (props: Props) => {
           <Text size={6} weight={"bold"}
                 style={{ color: AppStyles.base_color_5, marginLeft: 20, padding: 15 }}>{t("cards.selectedCard")}</Text>
           <View>
-            {console.log("_____________props.route.params.cardDetails_____________")}
-            {console.log(props.route.params.cardDetails)}
-            {console.log("_____________props.route.params.cardDetails_____________")}
+            {/*{console.log("_____________props.route.params.cardDetails_____________")}*/}
+            {/*{console.log(props.route.params.cardDetails)}*/}
+            {/*{console.log("_____________props.route.params.cardDetails_____________")}*/}
             <Cards_CreditCard2 type={"VISA"}
                                cardNum={props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
                                userName={props.route.params.cardDetails.cardDetailsList[0].cardDetails.fullName}

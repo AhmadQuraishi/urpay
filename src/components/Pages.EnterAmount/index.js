@@ -35,6 +35,8 @@ import {EnterAmount_LimitInfo} from './limitInfo';
 import Icons from '../Icons';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {ActivityIndicator} from '../ActivityIndicator';
+import {TouchableOpacity} from 'react-native-gesture-handler';
+import {EnterAmount_TermsAndConditions} from './termsAndConditions';
 
 
 export type EnterAmountExtraFieldsType = { includeFees?: boolean, purposeOfTransfer?: string, note?: string, description?: string, promoCode?: string }
@@ -72,6 +74,7 @@ const Pages_EnterAmt = (props: Props) => {
     const [consumedLimit, setConsumedLimit] = React.useState(0);
     const [txnMaxLimit, setTxnMaxLimit] = React.useState(0);
     const [showInfoLimit, setShowInfoLimit] = React.useState(false);
+    const [isTermsOpen, setIsTermsOpen] = React.useState(false);
     //this will have the information about the transaction limit, will be used inside info modal
     const infoLimitsDetails = React.useRef<InfoLimitsType>({});
     const amountToSend = React.useRef(0);
@@ -196,6 +199,10 @@ const Pages_EnterAmt = (props: Props) => {
         setShowInfoLimit(!showInfoLimit);
     };
 
+    const toggleTermsAndConditions = () => {
+        setIsTermsOpen(!isTermsOpen);
+    };
+
 
     const onSubmit = (values) => {
         if (amountToSend.current <= 0) {
@@ -203,11 +210,10 @@ const Pages_EnterAmt = (props: Props) => {
             return Promise.resolve();
         }
         Keyboard.dismiss();
-        console.log('AMOUNT: ', amountToSend);
+
         const formattedAmt = Util.Functions.MoneyFormat(amountToSend.current);
         props.action(amountToSend.current, formattedAmt, {
-            note: values.note,
-            description: values.description,
+            ...values,
             purposeOfTransfer: values.purposeOfTransfer || '001',
         });
         return Promise.resolve();
@@ -229,142 +235,177 @@ const Pages_EnterAmt = (props: Props) => {
             <Form onSubmit={onSubmit} initialValues={{}}
                   validateSchema={Util.FormValidations.enterAmount(props.txnType)}>
                 {
-                    ({handleSubmit, isSubmitting}) => (
-                        <FormBody handleKeyboard={true}>
-                            <View style={{flex: 1}}>
-                                {props.showAccountInfo &&
-                                <View>
-                                    {loading === true ?
-                                        <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-                                            <ActivityIndicator size={'large'}/>
-                                        </View> :
-                                        <View style={{flex: 1}}>
-                                            <View style={style.row}>
-                                                <View style={style.rowWithIcon}>
-                                                    <Text style={{textAlign: 'left'}} size={4}>
-                                                        {t('topUp.transactionLimit')}
-                                                    </Text>
-                                                    <Text size={4} style={{textAlign: 'left'}}>
-                                                        {Util.Functions.MoneyFormat(txnMaxLimit)}
-                                                    </Text>
-                                                </View>
-                                                <View style={style.rowWithIcon}>
+                    ({handleSubmit, isSubmitting, values, setFieldValue}) => {
+                        return (
+                            <FormBody handleKeyboard={true}>
+                                <View style={{flex: 1}}>
+                                    {
+                                        props.showAccountInfo &&
+                                        <View>
+                                            {loading === true ?
+                                                <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+                                                    <ActivityIndicator size={'large'}/>
+                                                </View> :
+                                                <View style={{flex: 1}}>
+                                                    <View style={style.row}>
+                                                        <View style={style.rowWithIcon}>
+                                                            <Text style={{textAlign: 'left'}} size={4}>
+                                                                {t('topUp.transactionLimit')}
+                                                            </Text>
+                                                            <Text size={4} weight={"bold"} style={{textAlign: 'left'}}>
+                                                                {Util.Functions.MoneyFormat(txnMaxLimit)}
+                                                            </Text>
+                                                        </View>
+                                                        <View style={style.rowWithIcon}>
 
-                                                    <Text style={{textAlign: 'right'}} size={4}>
-                                                        {t('topUp.remainingThisMonth')}
-                                                    </Text>
-                                                    <Text style={{textAlign: 'right'}} size={4}>
-                                                        {Util.Functions.MoneyFormat(monthlyLimit - consumedLimit)}
-                                                    </Text>
-                                                </View>
-                                            </View>
-
-
-                                            {
-                                                [
-                                                    Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
-                                                ].indexOf(props.txnType) > -1 &&
-                                                <View style={style.row}>
-                                                    <Text size={4} style={{}}>
-                                                        Exchange Rate
-                                                    </Text>
-                                                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                                        <Amount
-                                                            amount={Util.Functions.MoneyFormat(parseFloat(1))}
-                                                            amountStyle={{fontSize: Util.Functions.FontSize(4)}}
-                                                            currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
-                                                            currency={Util.Constants.CURRENCIES_LIST.SAR}
-                                                            isNumberBold={false}/>
-                                                        <Text size={5}> = </Text>
-                                                        <Amount
-                                                            amount={Util.Functions.MoneyFormat(parseFloat(props.exchangeRate))}
-                                                            amountStyle={{fontSize: Util.Functions.FontSize(4)}}
-                                                            currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
-                                                            currency={props.amount2Currency} isNumberBold={false}/>
+                                                            <Text style={{textAlign: 'right'}} size={4}>
+                                                                {t('topUp.remainingThisMonth')}
+                                                            </Text>
+                                                            <Text weight={"bold"} style={{textAlign: 'right'}} size={4}>
+                                                                {Util.Functions.MoneyFormat(monthlyLimit - consumedLimit)}
+                                                            </Text>
+                                                        </View>
                                                     </View>
+
+
+                                                    {
+                                                        [
+                                                            Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
+                                                        ].indexOf(props.txnType) > -1 &&
+                                                        <View style={style.row}>
+                                                            <Text size={4} style={{}}>
+                                                                Exchange Rate
+                                                            </Text>
+                                                            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                                                <Amount
+                                                                    amount={Util.Functions.MoneyFormat(parseFloat(1))}
+                                                                    amountStyle={{fontSize: Util.Functions.FontSize(4)}}
+                                                                    currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
+                                                                    currency={Util.Constants.CURRENCIES_LIST.SAR}
+                                                                    isNumberBold={false}/>
+                                                                <Text size={5}> = </Text>
+                                                                <Amount
+                                                                    amount={Util.Functions.MoneyFormat(parseFloat(props.exchangeRate))}
+                                                                    amountStyle={{fontSize: Util.Functions.FontSize(4)}}
+                                                                    currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
+                                                                    currency={props.amount2Currency}
+                                                                    isNumberBold={false}/>
+                                                            </View>
+                                                        </View>
+                                                    }
+                                                    <View style={style.row}>
+
+                                                        <Text size={4} style={{}}>
+                                                            {t('topUp.currentBalance')}
+                                                        </Text>
+
+                                                        <Amount
+                                                            amount={Util.Functions.MoneyFormat(parseFloat(reduxState.UserDetails.availableBalance))}
+                                                            amountStyle={{fontSize: Util.Functions.FontSize(4)}}
+                                                            currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
+                                                            currency={'SAR'}/>
+                                                    </View>
+                                                </View>}
+                                            {
+                                                props.showIncludeFeesToggle === true &&
+                                                <View style={style.row}>
+
+                                                    <Text size={4} style={{}}>
+                                                        {t('topUp.includeFees')}
+                                                    </Text>
+                                                    <Switcher value={includeFeesFlag} upperFunction={onFeesChange}/>
                                                 </View>
                                             }
-                                            <View style={style.row}>
-
-                                                <Text size={4} style={{}}>
-                                                    {t('topUp.currentBalance')}
-                                                </Text>
-
-                                                <Amount
-                                                    amount={Util.Functions.MoneyFormat(parseFloat(reduxState.UserDetails.availableBalance))}
-                                                    amountStyle={{fontSize: Util.Functions.FontSize(4)}}
-                                                    currencyStyle={{fontSize: Util.Functions.FontSize(0)}}
-                                                    currency={'SAR'}/>
-                                            </View>
-                                        </View>}
-                                    {
-                                        props.showIncludeFeesToggle === true &&
-                                        <View style={style.row}>
-
-                                            <Text size={4} style={{}}>
-                                                {t('topUp.includeFees')}
-                                            </Text>
-                                            <Switcher value={includeFeesFlag} upperFunction={onFeesChange}/>
                                         </View>
                                     }
-                                </View>
-                                }
-                                {
-                                    props.message ?
-                                        <View style={{
-                                            borderRadius: 5,
-                                            backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
-                                            paddingVertical: 10,
-                                            paddingHorizontal: 5,
-                                        }}>
-                                            <Text size={4} weight={'regular'}
-                                                  style={{
-                                                      textAlign: 'center',
-                                                  }}>{props.message}</Text>
+                                    {
+                                        props.message ?
+                                            <View style={{
+                                                borderRadius: 5,
+                                                backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
+                                                paddingVertical: 10,
+                                                paddingHorizontal: 5,
+                                            }}>
+                                                <Text size={4} weight={'regular'}
+                                                      style={{
+                                                          textAlign: 'center',
+                                                      }}>{props.message}</Text>
+                                            </View>
+                                            : null
+                                    }
+                                    {
+                                        [
+                                            Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY,
+                                            Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
+                                            Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
+                                            Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
+                                            Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
+                                        ].indexOf(props.txnType) > -1 &&
+                                        <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
+                                               component={SelectInput} style={{marginVertical: 10}}
+                                               options={Util.Constants.PURPOSE_OF_TRANSFER}/>
+                                    }
+                                    {
+                                        props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM &&
+                                        <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
+                                               component={SelectInput} style={{marginVertical: 10}}
+                                               options={Util.Constants.MONEY_GRAM_PURPOSE_OF_TRANSFER}/>
+                                    }
+                                    {
+                                        [
+                                            Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY,
+                                            Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
+                                            Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
+                                            Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
+                                            Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
+                                            Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST,
+                                        ].indexOf(props.txnType) > -1 &&
+                                        <Field name={'description'} label={'Note'} placeholder={'Optional'}
+                                               component={InputField}/>
+                                    }
+                                    {
+                                        props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM &&
+                                        <Field name={'promoCode'} label={'Promo Code'} placeholder={'Optional'}
+                                               component={InputField}/>
+                                    }
+                                    {
+                                        props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM &&
+                                        <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 20}}>
+                                            <Field name={'termsAndConditions'} component={Switcher}/>
+                                            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                                                <Text size={4} weight={'light'} style={{marginLeft: 10}}>I agree to
+                                                    the</Text>
+                                                <TouchableOpacity style={{marginLeft: 2}}
+                                                                  onPress={toggleTermsAndConditions}>
+                                                    <Text size={4} weight={'bold'}
+                                                          style={{color: AppStyles.primary_color_2}}>terms &
+                                                        conditions</Text>
+                                                </TouchableOpacity>
+                                            </View>
                                         </View>
-                                        : null
-                                }
-                                {
-                                    [
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY,
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
-                                    ].indexOf(props.txnType) > -1 &&
-                                    <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
-                                           component={SelectInput} style={{marginVertical: 10}}
-                                           options={Util.Constants.PURPOSE_OF_TRANSFER}/>
-                                }
-                                {
-                                    [
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY,
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET,
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR,
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR,
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
-                                        Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST,
-                                    ].indexOf(props.txnType) > -1 &&
-                                    <Field name={'description'} label={'Note'} placeholder={'Optional'}
-                                           component={InputField}/>
-                                }
-                                {
-                                    props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM &&
-                                    <Field name={'promoCode'} label={'Promo Code'} placeholder={'Optional'}
-                                           component={InputField}/>
-                                }
-                                <Button style={style.butt} label={t('general.submit')} action={handleSubmit}
-                                        disabled={isSubmitting || props.disableButton || loading}/>
-                            </View>
-                        </FormBody>
-                    )
+                                    }
+                                    {
+                                        <EnterAmount_TermsAndConditions show={isTermsOpen}
+                                                                        setValue={setFieldValue}
+                                                                        close={toggleTermsAndConditions}/>
+                                    }
+                                    <Button style={style.butt} label={t('general.submit')} action={handleSubmit}
+                                            disabled={
+                                                isSubmitting ||
+                                                props.disableButton ||
+                                                loading ||
+                                                (props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM && values.termsAndConditions !== 'true')}/>
+                                </View>
+                            </FormBody>
+                        );
+                    }
                 }
             </Form>
             {
                 showInfoLimit === true &&
                 <EnterAmount_LimitInfo onClose={showLimitsInfoToggle} infoLimit={infoLimitsDetails.current}/>
             }
+
         </View>
     );
 };

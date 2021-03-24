@@ -501,6 +501,7 @@ export const tl = {
         'E430067': 'OTP is not verified',
         'E430068': 'Technical error while performing the operation, please try again later!',
         'E430102': 'You exceed number of wrong attempts',
+        'E430096':'The entered date does not match, please enter a valid date',
         //==============================
         'E200888': 'Technical error while performing the operation, please try again later!',
         'E200989': 'Technical error while performing the operation, please try again later!',

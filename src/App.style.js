@@ -61,15 +61,16 @@ class AppStyles {
     gradiant_color_2 = ['#6f0091', '#f02b3a'];
     gradiant_color_3 = ['#e00000', '#fdb725'];
     gradiant_color_4 = ['#198300', '#5de000'];
-    gradiant_color_5 = ['#1445b9', '#47c7ec'];
-    gradiant_color_6 = ['#1445b9','#1445b9','#47c7ec'];
+    gradiant_color_5 = ["#1445b9", "#47c7ec"];
+    gradiant_color_6 = ["#142E8C", "#1445b9"];
 
 
     disabled_opacity: number = 0.5;
     header_height = hasNotch() ? 90 : 60;
+    inputHeight = 50;
     page_padding = 15;
     card_border_radius = 10;
-    tabs_height = hasNotch() ? 90 + platformTabHandel() : 70 + platformTabHandel()
+    tabs_height = hasNotch() ? 90 + platformTabHandel() : 70 + platformTabHandel();
 
     constructor(colors: Object) {
 

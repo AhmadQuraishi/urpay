@@ -50,6 +50,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
 
     setAmountAction = async (value, formattedAmt) => {
         //get topUpOptionId from the params
+        console.log("here it is ",formattedAmt);
         const {topUpOptionId} = this.props.route.params;
 
         if (parseFloat(value) > 0) {
@@ -121,54 +122,55 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
             }
         } catch (e) {
             console.log(e);
-          this.props.SetToast(API.getErrorMessage(e.errorCode), "danger");
-          return Promise.reject(e);
+            this.props.SetToast(API.getErrorMessage(e.errorCode), 'danger');
+            return Promise.reject(e);
         }
     };
 
-  closePaymentProcess = () => {
-    this.setState({ showPaymentProcess: false });
-  };
+    closePaymentProcess = () => {
+        this.setState({showPaymentProcess: false});
+    };
 
 
-  onSuccess = (amount: string) => {
-    this.setState({ showPaymentProcess: false });
-    this.props.navigation.navigate("TopupSuccess", { amt: Util.Functions.MoneyFormat(amount) });
-  };
+    onSuccess = (amount: string) => {
+        console.log("here is the amount ",amount);
+        this.setState({showPaymentProcess: false});
+        this.props.navigation.navigate('TopupSuccess', {amt: Util.Functions.MoneyFormat(amount)});
+    };
 
-  onClose = () => {
-    this.props.navigation.goBack();
-  };
-  transactionTypeDecider = () => {
-        const { topUpOptionId } =this.props.route.params
-    switch (topUpOptionId) {
-      case Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY:
-        return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY;
-      default:
-        return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
+    onClose = () => {
+        this.props.navigation.goBack();
+    };
+    transactionTypeDecider = () => {
+        const {topUpOptionId} = this.props.route.params;
+        switch (topUpOptionId) {
+            case Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY:
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY;
+            default:
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
 
+        }
+
+    };
+
+    render() {
+        const {t} = this.props;
+        return (
+            <>
+                <View style={{flex: 1}}>
+                    <Pages_EnterAmt balance={this.props.UserDetails.availableBalance}
+                                    headerTitle={t('topUp.topupPayment')}
+                                    txnType={this.transactionTypeDecider()}
+                                    action={this.setAmountAction} closeAction={this.onClose}/>
+                    {
+                        this.state.showPaymentProcess === true &&
+                        <TopupProcess close={this.closePaymentProcess} amt={this.state.formattedAmt}
+                                      onSuccess={this.onSuccess}/>
+                    }
+                </View>
+            </>
+        );
     }
-
-  };
-
-  render() {
-    const { t } = this.props;
-    return (
-      <>
-        <View style={{ flex: 1 }}>
-          <Pages_EnterAmt balance={this.props.UserDetails.availableBalance}
-                          headerTitle={t("topUp.topupPayment")}
-                          txnType={this.transactionTypeDecider()}
-                          action={this.setAmountAction} closeAction={this.onClose} />
-          {
-            this.state.showPaymentProcess === true &&
-            <TopupProcess close={this.closePaymentProcess} amt={this.state.formattedAmt}
-                          onSuccess={this.onSuccess} />
-          }
-        </View>
-      </>
-    );
-  }
 }
 
 

@@ -48,25 +48,7 @@ export const LastTransactionList = (props) => {
           pageNumber: pageNumber,
         },
       );
-      console.log("_______________nse");
-      console.log(response);
-      console.log("_______________nse");
-      // if (response.withError !== true) {
-      //   setData(response)
-      // for (let x = 0; x < response.body.CreditCardTransactionList.length; x++) {
-      //   const dataToMerge = response.body.CreditCardTransactionList[x];
-      //   console.log(response.body.CreditCardTransactionList[x].CreditTransactionDetails)
-      //   data.push(...dataToMerge);
-      //   console.log("IN THE LOOP")
-      //   console.log(response)
-      // setTxnList(data);
-      // }
-      // if (data?.length === 0) {
-      //   props.modalRef.current.close();
-      // } else {
-      //   setTxnList(data);
 
-      //}
 
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
@@ -87,21 +69,21 @@ export const LastTransactionList = (props) => {
   };
 
   const seeAllAction = React.useCallback(() => {
-    dispatch(SetComingSoon(true));
-    return;
-    // navigation.push(PrivateRoutes.CARDS.TRANSACTIONS);
+    // dispatch(SetComingSoon(true));
+    // return;
+    navigation.push(PrivateRoutes.CARDS.TRANSACTIONS, { cardDetails: props.cardDetails, cardId: props.cardId });
   }, []);
-  const onTxnPressed = React.useCallback((id, data) => {
-    dispatch(SetComingSoon(true));
-    return;
-    // props.modalRef.current.returnToInitial();
-    // // console.log(data);
-    //
-    // console.log("________________________________________");
-    // console.log(props.cardDetails);
-    // console.log("_______________________________________");
-    // navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS,{ txnId: id, txnData:data,cardDetails:props.cardDetails });
-  }, []);
+  const onTxnPressed = (data) => {
+    // dispatch(SetComingSoon(true));
+    // return;
+    props.modalRef.current.returnToInitial();
+    navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS, {
+      txnId: data.itemId,
+      cardDetails: props.cardDetails,
+      cardId: props.cardId,
+      data: data,
+    });
+  };
   return (
     <SliderModal_Expandable ref={props.modalRef} showingHeight={160} totalHeight={400} blurBG={10} bgColor={"#fff"}
                             bgOpacity={1}>
@@ -125,27 +107,31 @@ export const LastTransactionList = (props) => {
                   {
 
                     txnList.CreditCardTransactionList.map((x, index) => {
-                      // {
-                      //   console.log(x.CreditTransactionDetails.Description);
-                      // }
+                      {
+                        console.log(x.CreditTransactionDetails);
+                        console.log("x.CreditTransactionDetails.ItemCategory.CategoryCode");
+                        console.log(x.CreditTransactionDetails);
+                      }
                       const title = i18n.language === "en" ? x.CreditTransactionDetails.CardAcceptorName : x.CreditTransactionDetails.CardAcceptorName;
                       const data = {
                         ItemId: x.CreditTransactionDetails.ItemId,
                         logoType: "text",
                         icon: {
                           icon: "null",
-                          bg: x.CreditTransactionDetails.CardAcceptorName ? Util.Functions.GetNameBgColor(title) : "-",
+                          bg: Util.Functions.GetNameBgColor(x.CreditTransactionDetails.CardAcceptorLocation + " "),
                           color: AppStyles.base_color_10,
                         },
-                        type: x.CreditTransactionDetails.ItemType,
+                        type: Util.Functions.CreditCardTransactionType(x.CreditTransactionDetails.ItemCategory.CategoryCode),
                         subTitle: x.CreditTransactionDetails.Description,
-                        dateTime: Util.Functions.FormatDateRelativeToToday(x.CreditTransactionDetails.TransactionDate),
+                        dateTime: new Date(x.CreditTransactionDetails.TransactionDate).toDateString(),
                         title: x.AdditionalTransactionDetails.CardAcceptorName,
                         amount: Util.Functions.MoneyFormat(x.CreditTransactionDetails.TransactionAmount.Amount),
                         currency: x.CreditTransactionDetails.TransactionAmount.Currency.AlphaCode,
                         refCode: x.CreditTransactionDetails.ReferenceCode,
                         cardNum: x.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
                         cardDetails: props.cardDetails,
+                        accountNumber: x.CreditTransactionDetails.AccountNumber,
+                        vPan: x.CreditTransactionDetails.ResponseCardIdentifier.VPan,
 
                       };
                       return (
@@ -157,7 +143,7 @@ export const LastTransactionList = (props) => {
                                                               bg: data.icon?.bg,
                                                               iconColor: data.icon?.color,
                                                             }}
-                                                            onPress={onTxnPressed}
+                                                            onPress={() => onTxnPressed(data)}
                                                             transactionType={data.type}
                                                             secRow={{
                                                               leftValue: data.subTitle,

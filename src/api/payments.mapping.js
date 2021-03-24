@@ -62,6 +62,8 @@ class PaymentsMapping {
                     paymentRefNum: body.paymentReferenceNumber,
                     require3DSecurity: body.secure3DFlg === true,
                     callBack3DSecurityURL: body.secure3DCallbackURL,
+                    amt:body.totalAmount.value,
+                    currency:body.totalAmount.currency,
                     status: body.status,
                 },
             }
@@ -93,7 +95,7 @@ class PaymentsMapping {
                 body: null,
             });
         }
-
+        console.log( "here is the body firs",body.fees);
         return (
             {
                 withError: false,

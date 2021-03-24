@@ -157,7 +157,7 @@ export type ConfirmAbsherConsumerVerificationReqType = {
 }
 //todo check the expected status with BE
 export type ConfirmAbsherConsumerVerificationResType = {
-  status: string
+  status?: string
 }
 
 export type InitiateARBConsumerVerificationReqType = {

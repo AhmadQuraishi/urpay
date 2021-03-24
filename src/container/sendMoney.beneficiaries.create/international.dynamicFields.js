@@ -1,6 +1,8 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
+import _ from 'lodash';
+import {allCountries} from 'country-telephone-data';
 import API from '../../api';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {AppStyles} from '../../App.style';
@@ -28,7 +30,6 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         getDynamicFields();
     }, []);
 
-    console.log('VALUES: ', props.values);
     const getDynamicFields = async () => {
         try {
             const response = await API.API_Calls.MoneyGram.getMoneyGramBeneficiaryDynamicFields({
@@ -80,6 +81,14 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         return error;
     };
 
+    const getPhoneCountryCode = () => {
+        const countries = _.sortBy(allCountries, x => (x.name));
+        return countries.map((v,index) => ({
+            label: `+${v.dialCode} - ${v.name}`,
+            value: `${v.dialCode}-${index}`,
+        }));
+    };
+
 
     const validateStaticFields = (validationType: 'mandatory' | 'email', value) => {
         let error;
@@ -110,8 +119,8 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-            <Field name={`_phoneCountryCode`} label={'Phone Country Code'} keyboardType={'numeric'}
-                   component={InputField} placeholder={'Please enter'}
+            <Field name={`_phoneCountryCode`} label={'Phone Country Code'} type={'searchable'} keyboardType={'numeric'}
+                   component={SelectInput} options={getPhoneCountryCode()} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
             <Field name={`_mobile`} label={'Mobile'} keyboardType={'numeric'}
@@ -133,6 +142,14 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
 
             {
                 dynamicFields.map((field, index) => {
+                    console.log('FFI: ', field);
+                    if(field.isLov){
+                        return(
+                            <Field name={`${field.name}`} component={SelectInput} type={'searchable'} label={field.label}
+                                   placholder={'Select'} options={field.lov}
+                                   style={style.fieldType}/>
+                        )
+                    }
                     switch (field.fieldType) {
                         case API.CONSTANTS.MONEYGRAM_DATA_TYPES.STRING:
                         case API.CONSTANTS.MONEYGRAM_DATA_TYPES.TEXT:

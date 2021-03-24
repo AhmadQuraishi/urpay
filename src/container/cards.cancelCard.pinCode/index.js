@@ -74,6 +74,7 @@ export const Cancel_Card_Passcode = (props: Props) => {
       const response = API.API_Calls.Cards.cardCancel({
         UserId: reduxState.UserDetails.consumerId,
         CustomerId: reduxState.UserDetails.consumerId,
+        CardType: props.route.params.cardDetails.cardDetailsList[0].cardProduct.productCode,
         VPAN: props.route.params.vPan,
       });
 

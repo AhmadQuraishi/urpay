@@ -1555,6 +1555,24 @@ class CardsMapping {
         });
     }
 
+    cardExchangeCurrencyReq(req){
+        return({
+            // Action: ,
+            // Vpan: string,
+            // CustomerCode: string,
+            // FromAccountCurrency: {
+            //     AlphaCode: str
+            // },
+            // ToAccountCurrency: {
+            //     AlphaCode: str
+            // },
+            // TransferAmount: 0,
+            // ItemSource: string,
+            // ItemReferenceCode: string,
+            // Description: string
+        })
+    }
+
 }
 
 export default CardsMapping;

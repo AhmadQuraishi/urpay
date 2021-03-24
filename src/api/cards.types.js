@@ -433,10 +433,10 @@ export type CardManageResType = {
 
 export type CardCancelReqType = {
 
-  UserId: string,
-  CustomerId: string,
-  CardType: string,
-  VPAN: string
+    UserId: string,
+    CustomerId: string,
+    CardType: string,
+    VPAN: string
 
 }
 export type CardCancelResType = {}
@@ -1036,5 +1036,13 @@ export type ExecuteCardUnLoadReqType = {
 export type ExecuteCardUnLoadResType = {}
 
 export type CardExchangeCurrencyReqType = {
+    type: 'validate' | 'execute',
+    vpan:string,
+    consumerId:string,
+    fromCurrency:string,
+    toCurrency:string,
+    amount:string,
+
 }
+export type CardExchangeCurrencyResType = {}
 

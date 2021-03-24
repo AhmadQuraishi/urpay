@@ -58,6 +58,7 @@ export const ur = {
         split: 'Split',
         skip: 'Skip',
         cashWithdrawal: 'Cash Withdrawal',
+        scanCard:'Scan Your Card',
         transactionRequestType: {
             PAY: 'ادائیگی والیٹ',
             PAY_WALLET: 'ادائیگی والیٹ',

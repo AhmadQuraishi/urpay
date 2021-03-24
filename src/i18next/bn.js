@@ -58,6 +58,7 @@ export const bn = {
         split: 'বিভক্ত',
         skip: 'এড়িয়ে যান',
         cashWithdrawal: 'Cash Withdrawal',
+        scanCard:'Scan Your Card',
         transactionRequestType: {
             PAY: 'পে ওয়াললেট',
             PAY_WALLET: 'পে ওয়াললেট',

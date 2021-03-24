@@ -83,27 +83,27 @@ export const Pages_ScanQR = (props: Props) => {
                 style={{ width: "100%", height: "100%" }}
                 onTextRecognized={props.scanningType === "card" ? onTextRead : undefined}
                 onBarCodeRead={props.scanningType === "qrCode" ? onScan : undefined} />
-      { props.scanningType === "qrCode"?<View>
       <View style={style.overlay} />
       <Icon name={"Scanning"} width={300} height={300} fill={"rgba(255,255,255,0.5)"}
             style={{ position: "absolute" }} />
-      <View style={style.centerIcon}>
+      {props.scanningType === "qrCode" && <View style={style.centerIcon}>
         <Icon name={"Animation_Scanning"} fill={"#fff"}
               style={{ width: "100%", height: "100%", position: "absolute" }} />
-        {
-          props.scanningType === "qrCode" &&
+
           <View style={{ width: 30, height: 30 }}>
             <Icon name={"ScanQR"} fill={"#fff"} />
           </View>
-        }
-        {
-          props.scanningType === "card" &&
-          <View style={{ width: 30, height: 30 }}>
-            <Icon name={"ScanQR"} fill={"#fff"} />
-          </View>
-        }
+
         <Text size={4} weight={"light"} style={style.scanText}>{t("general.scanQRCode")}</Text>
-      </View>
+      </View>}
+      {props.scanningType === "card" && <View style={style.centerIcon}>
+          <Icon name={"Animation_Scanning"} fill={"#fff"}
+                style={{ width: "100%", height: "100%", position: "absolute" }} />
+        <View style={{ width: 30, height: 30 }}>
+          <Icon name={"ScanQR"} fill={"#fff"} />
+        </View>
+        <Text size={4} weight={"light"} style={style.scanText}>{t("general.scanCard")}</Text>
+        </View>}
 
       <TouchableOpacity style={style.footerContainer} onPress={props.showQRCode}>
         <View style={style.footerBarcodeSection}>
@@ -117,7 +117,6 @@ export const Pages_ScanQR = (props: Props) => {
       {
         props.children
       }
-</View>:<></>}
 
     </View>
   );

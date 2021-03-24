@@ -58,6 +58,7 @@ export const hi = {
         split: 'Split',
         skip: 'Skip',
         cashWithdrawal: 'Cash Withdrawal',
+        scanCard:'Scan Your Card',
         transactionRequestType: {
             PAY: 'भुगतान वॉलेट ',
             PAY_WALLET: 'भुगतान वॉलेट ',

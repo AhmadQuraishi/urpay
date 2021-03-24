@@ -58,6 +58,7 @@ export const tl = {
         split: 'Split',
         skip: 'Skip',
         cashWithdrawal: 'Cash Withdrawal',
+        scanCard:'Scan Your Card',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',

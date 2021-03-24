@@ -78,6 +78,7 @@ export const en = {
         benefits: 'Benefits',
         confirm: 'Confirm',
         cashWithdrawal: 'Cash Withdrawal',
+        scanCard:'Scan Your Card',
         transactionRequestType: {
           PAY: "PAY WALLET",
           PAY_WALLET: "PAY WALLET",

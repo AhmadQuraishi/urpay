@@ -61,6 +61,7 @@ export const ar = {
         urPayCards: 'URPay Cards',
         benefits: 'Benefits',
         cashWithdrawal: 'السحب النقدي',
+        scanCard:'Scan Your Card',
         transactionRequestType: {
           PAY: " مدفوعات المحفظة",
           PAY_WALLET: " مدفوعات المحفظة",

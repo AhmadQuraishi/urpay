@@ -575,7 +575,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     targetVpan: props.sendTo.vpan,
                     userId: reduxState.UserDetails.consumerId,
                 });
-            } else {
+            } else if (props.sendTo.to.isWallet === true) {
                 response = await API.API_Calls.Cards.validateCardUnLoad({
                     walletNum: reduxState.UserDetails.wallets[0].id,
                     refCode: Util.Functions.GenerateRandomKey(12).key,
@@ -583,6 +583,16 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     transactionAmount: props.sendTo.amt,
                     vpan: props.sendTo.vpan,
                     customerCode: reduxState.UserDetails.consumerId,
+                });
+            } else {
+                resposne = await API.API_Calls.Cards.cardExchangeCurrency({
+                    type: 'validate',
+                    description: 'Testing',
+                    vpan: props.sendTo.vpan,
+                    amount: props.sendTo.amt,
+                    toCurrency: props.sendTo.to.currency,
+                    fromCurrency: props.sendTo.from.currency,
+                    consumerId: reduxState.UserDetails.consumerId,
                 });
             }
             if (response.withError === true) {

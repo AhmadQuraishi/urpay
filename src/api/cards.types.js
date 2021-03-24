@@ -44,6 +44,8 @@ export interface CardsInterface {
     validateCardUnLoad(req: ValidateCardUnLoadReqType): Promise<{ body: ValidateCardUnLoadResType } & APIResponseType>,
 
     executeCardUnLoad(req: ExecuteCardUnLoadReqType): Promise<{ body: ExecuteCardUnLoadResType } & APIResponseType>,
+
+    cardExchangeCurrency(req: CardExchangeCurrencyReqType): Promise<{ body: CardExchangeCurrencyResType } & APIResponseType>,
 }
 
 export type GetCardsDetailsReqType = {
@@ -1037,12 +1039,12 @@ export type ExecuteCardUnLoadResType = {}
 
 export type CardExchangeCurrencyReqType = {
     type: 'validate' | 'execute',
-    vpan:string,
-    consumerId:string,
-    fromCurrency:string,
-    toCurrency:string,
-    amount:string,
-
+    vpan: string,
+    consumerId: string,
+    fromCurrency: string,
+    toCurrency: string,
+    amount: string,
+    description: string,
 }
 export type CardExchangeCurrencyResType = {}
 

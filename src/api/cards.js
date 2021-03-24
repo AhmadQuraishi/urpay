@@ -16,7 +16,7 @@ import type {
     CreditCardTransactionsInquiryReqType,
     CreditCardStatusUpdateInquiryReqType,
     ForexRateReqType,
-    ValidateCardLoadReqType, ValidateCardUnLoadReqType, ExecuteCardUnLoadReqType,
+    ValidateCardLoadReqType, ValidateCardUnLoadReqType, ExecuteCardUnLoadReqType, CardExchangeCurrencyReqType,
 } from './cards.types';
 import type {APIConstantsInterface} from './_constants.types';
 import type {MoneyRequestCreateReqType} from './moneyRequest.types';
@@ -278,13 +278,13 @@ class Cards extends CardsMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI("get", {
+            const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
-            console.log("____________");
+            console.log('____________');
             console.log(JSON.stringify(response));
-            console.log("____________");
+            console.log('____________');
 
             return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
         } catch (e) {
@@ -389,6 +389,23 @@ class Cards extends CardsMapping {
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.executeCardUnLoadRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async cardExchangeCurrency(req: CardExchangeCurrencyReqType): any {
+        const FUNCTION_URL = `v1/cards/currency-exchange`;
+
+        const requestData = this.cardExchangeCurrencyReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.cardExchangeCurrencyRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

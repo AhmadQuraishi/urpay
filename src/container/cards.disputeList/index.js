@@ -32,7 +32,7 @@ export const Card_Dispute_List = (props: Props) => {
   const reduxState: ReducerTypes = useSelector(state => state);
   const { t } = useTranslation();
   const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
-  //const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
+  const [data, setData] = React.useState(props.route.params.cardDetails);
   const dispatch = useDispatch();
   React.useEffect(() => {
     callAPI();
@@ -61,6 +61,7 @@ export const Card_Dispute_List = (props: Props) => {
       } else {
         console.log("HOPEFULL__________________________________22");
         dispatch(SetToast("list is displaying", "success"));
+        setData(response.body);
         console.log("called successfully");
         console.log(response.body[0]);
 

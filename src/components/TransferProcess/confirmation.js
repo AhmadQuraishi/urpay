@@ -115,21 +115,60 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                 <ScrollView showsVerticalScrollIndicator={false}>
                     <View style={style.padding}>
                         {
-                            props.transferType === 'internationalBenef' && transferProcessContext.txnDetails?.estimatedAmount === true ?
+                            props.transferType === 'internationalBenef' && transferProcessContext.txnDetails?.moneyGramBodyDetails ?
                                 <View style={{
                                     borderRadius: 5,
                                     backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
                                     paddingVertical: 10,
                                     paddingHorizontal: 5,
                                 }}>
-                                    <Text size={4} weight={'regular'}
-                                          style={{textAlign: 'center'}}>
-                                        Please take note that due to regulations the recipient will receive
-                                        approximately
-                                        ≈ {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveAmount} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveCurrency}
-                                        {'\n'} 1SAR
-                                        = {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedExchangeRate} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveCurrency}
-                                    </Text>
+
+                                    {
+                                        transferProcessContext.txnDetails?.estimatedAmount === true ?
+                                            <Text size={4} weight={'regular'}
+                                                  style={{textAlign: 'center'}}>
+                                                Please note due to regulations the recipient will receive
+                                                approximately
+                                                ≈ {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveAmount} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveCurrency}
+                                                {'\n\n'}
+                                                <Text size={4} weight={'bold'} style={{textAlign: 'center'}}>Exchange
+                                                    Rate</Text>
+                                                {'\n'}
+                                                1SAR
+                                                = {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedExchangeRate} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.estimatedReceiveCurrency}
+                                            </Text>
+                                            :
+                                            <Text size={4} weight={'regular'}
+                                                  style={{textAlign: 'center'}}>
+                                                1SAR
+                                                = {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.exchangeRateApplied} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.receiveAmounts.payoutCurrency}
+                                            </Text>
+
+                                    }
+
+                                    {
+                                        transferProcessContext.txnDetails?.moneyGramBodyDetails?.feeInfo?.receiveAmounts?.totalReceiveTaxes > 0 &&
+                                        <>
+                                            <Text size={4} weight={'bold'} style={{textAlign: 'center', marginTop:10}}>
+                                                Tax deducted from recipient
+                                            </Text>
+                                            <Text size={4} weight={'regular'} style={{textAlign: 'center'}}>
+                                              {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.receiveAmounts.totalReceiveTaxes} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.receiveAmounts.payoutCurrency}
+                                            </Text>
+                                        </>
+                                    }
+
+                                    {
+                                        transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.receiveAmounts.totalReceiveFees > 0 &&
+                                        <>
+                                            <Text size={4} weight={'bold'} style={{textAlign: 'center', marginTop:10}}>
+                                                Fees deducted from recipient
+                                            </Text>
+                                            <Text size={4} weight={'regular'} style={{textAlign: 'center'}}>
+                                                {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.receiveAmounts.totalReceiveFees} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.receiveAmounts.payoutCurrency}
+                                            </Text>
+                                        </>
+                                    }
                                 </View>
                                 : null
                         }

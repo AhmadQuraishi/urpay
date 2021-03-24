@@ -144,10 +144,10 @@ export interface APIConstantsInterface {
     };
 
     MONEYGRAM_SENDER_USAGE: {
-        BUSINESS_RELATED: 'BUSINESS_RELATED',
-        CHARITY_SUPPORT: 'CHARITY_SUPPORT',
-        FAMILY_FRIENDS_SUPPORT: 'FAMILY_FRIENDS_SUPPORT',
-        THIRD_PARTY: 'THIRD_PARTY',
+        BUSINESS_RELATED: string,
+        CHARITY_SUPPORT:string,
+        FAMILY_FRIENDS_SUPPORT: string,
+        THIRD_PARTY: string,
     };
 
     MONEYGRAM_DATA_TYPES: {

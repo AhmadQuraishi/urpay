@@ -76,7 +76,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                         const {transactionIdentifier, paymentData, paymentMethod} = paymentProcess.details;
                         const response = await API.API_Calls.Payments.executeApplePay({
                             walletNum: this.props.UserDetails.wallets[0].id,
-                            amt: validateResponse.total,
+                            amt: value,
                             currency: 'SAR',
                             applePayToken: transactionIdentifier,
                             paymentData: JSON.stringify(paymentData),
@@ -114,7 +114,6 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
             if (response.withError === true) {
                 this.props.SetToast(API.getErrorMessage(response.errorCode), 'danger');
             } else {
-                console.log('RES: ', response.body[0]);
                 const fees = parseFloat(response.body[0].feeAmt.value);
                 const vat = parseFloat(response.body[0].vatAmt.value);
                 const total = parseFloat(txnAmt) + fees + vat;

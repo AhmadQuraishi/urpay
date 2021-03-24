@@ -837,10 +837,8 @@ class CardsMapping {
     }
 
     cardPendingAuthorizationsInquiryRes(res: any): { body: CardPendingAuthorizationsInquiryResType } & APIResponseType {
-
         const body = res.body;
         const header = res.header;
-
         const validate = this.validate(header);
 
         if (validate !== null) {
@@ -929,7 +927,6 @@ class CardsMapping {
                 })),
             }
         );
-
     }
 
     cardRiskPreferencesInquiryReq(req: CardRiskPreferencesInquiryReqType): any {
@@ -949,22 +946,8 @@ class CardsMapping {
                 body: null,
             });
         }
-        let formData;
-        if (body.RiskPreferences === undefined) {
-            formData = [
-                {
-                    RestrictionPeriod: {
-                        DateTimeFrom: moment(),
-                        DateTimeTo: moment().add(1, 'year'),
-                    },
-                    CountryRestrictions: {AllAllowed: true},
-                    TransactionTypeRestrictions: {
-                        AllowedList: ['1', '3'],
-                    },
-                },
-            ];
-        } else {
-            formData = body.RiskPreferences.map(element => ({
+
+        let formData = body.RiskPreferences.map(element => ({
                 RestrictionPeriod: {
                     DateTimeFrom: element.RestrictionPeriod?.DateTimeFrom,
                     DateTimeTo: element.RestrictionPeriod?.DateTimeTo,
@@ -985,12 +968,12 @@ class CardsMapping {
                     AllowedList: element.TransactionTypeRestrictions?.AllowedList,
                 },
             }));
-        }
+
         return ({
             body: {
                 DateTimeFrom: formData[0].RestrictionPeriod.DateTimeFrom,
                 DateTimeTo: formData[0].RestrictionPeriod.DateTimeTo,
-                allowedCountries: formData[0].CountryRestrictions.AllAllowed === true ? ["All"] : formData[0].CountryRestrictions?.NoneAllowed === true ? [] : formData[formData.length - 1].CountryRestrictions.AllowedList,
+                allowedCountries: formData[0].CountryRestrictions.AllAllowed === true ? ["All"] : formData[0].CountryRestrictions.AllowedList,
                 transactions: {
                     atm: formData[0].TransactionTypeRestrictions.NoneAllowed === false ? formData[0].TransactionTypeRestrictions.AllowedList.indexOf("1") > -1 : false,
                     eComm: formData[0].TransactionTypeRestrictions.NoneAllowed === false ? formData[0].TransactionTypeRestrictions.AllowedList.indexOf("3") > -1 : false,
@@ -1009,19 +992,19 @@ class CardsMapping {
                     DateTimeTo: req.DateTimeTo,
                 },
                 CountryRestrictions: {
-                    AllAllowed: req.CountryRestrictions[0] === 'All' ? true : false,
-                    NoneAllowed: req.CountryRestrictions.length === 0 ? true : false,
-                    AllowedList: req.CountryRestrictions[0] === 'All' ? [] : req.CountryRestrictions,
+                    AllAllowed:req.CountryRestrictions[0] === 'All' ? true : false,
+                    NoneAllowed:false,
+                    AllowedList: req.CountryRestrictions[0] === 'All' ? null : req.CountryRestrictions,
                 },
                 MccRestrictions: {
                     AllAllowed: true,
                     NoneAllowed: false,
-                    AllowedList: [],
+                    AllowedList:null,
                 },
                 TransactionTypeRestrictions: {
                     AllAllowed: req.TransactionTypeRestrictions.length === 4 ? true : false,
                     NoneAllowed: req.TransactionTypeRestrictions.length === 0 ? true : false,
-                    AllowedList: req.TransactionTypeRestrictions,
+                    AllowedList: req.TransactionTypeRestrictions.length === 0 ? null : req.TransactionTypeRestrictions,
                 },
             },
             Action: 'AU',
@@ -1032,7 +1015,7 @@ class CardsMapping {
         const body = res.body;
         const header = res.header;
         const validate = this.validate(header);
-
+        console.log(body)
         if (validate !== null) {
             return ({
                 withError: true,

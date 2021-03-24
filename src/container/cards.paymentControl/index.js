@@ -145,6 +145,7 @@ export const Card_PaymentControl = (props: Props) => {
     };
 
 
+
     const goBack = () => {
         props.navigation.goBack();
     };

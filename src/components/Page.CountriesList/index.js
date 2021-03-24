@@ -97,7 +97,6 @@ let Countries = [
     {name:"Cyprus",code:"196"},
     {name:"Czechia",code:"203"},
     {name:"Côte d'Ivoire",code:"384"},
-    {name:"Saudi Arabia",code:"682"},
     {name:"Canada",code:"124"},
     {name:"China",code:"156"},
     {name:"Denmark",code:"208"},

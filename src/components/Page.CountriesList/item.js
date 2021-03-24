@@ -7,6 +7,7 @@ import Text from '../Text';
 import {Util} from '../../util';
 import {RadioButton_Item} from '../inputFields/RadioButton/item';
 import {AppStyles} from '../../App.style';
+import {CheckBox} from '../Checkbox';
 
 type Props = {
     name: string,
@@ -64,7 +65,7 @@ export const Countries_Item = (props: Props) => {
                 <Icon name={getLanguageFlag()} width={40} height={40}/>
                 <Text size={8} weight={'regular'} style={{marginLeft: 10}}>{props.name}</Text>
             </View>
-            <RadioButton_Item size={25} isSelected={props.isSelected} onPress={props.onClick} id={props.code}/>
+            <CheckBox size={25} isSelected={props.isSelected} onPress={props.onClick} id={props.code}/>
         </TouchableOpacity>
     );
 };

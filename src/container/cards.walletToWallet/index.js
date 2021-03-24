@@ -101,41 +101,47 @@ export const Card_WalletToWallet = (props: Props) => {
         };
 
         const onCardSelected = (x: OnCardSelectType) => {
+          console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
+          console.log("______________________________________");
+          console.log("______________________________________");
+          console.log("______________________________________");
+          console.log(x);
+          console.log("______________________________________");
+          console.log("______________________________________");
+          console.log("______________________________________");
           setTransferAbility(true);
-            //close modal
-            modalRef.current.onClose();
+          //close modal
+          modalRef.current.onClose();
           let result;
           if (x.type === "from") {
             result = {
               to: { isWallet: null },
               from: { isWallet: x.isMainWallet, account: x.account },
             };
-
+            setSelectedAccounts(result);
           } else {
             result = {
               ...selectedAccounts,
               to: { isWallet: x.isMainWallet, account: x.account },
             };
-
+            setSelectedAccounts(result);
           }
-          //setSelectedAccounts(result);
-          // if (x.type === "from") {
-          //
-          // } else
-          if (x.type === "to" && (getAccountDetails(result.from.account, result.from.isWallet) === getAccountDetails(result.to.account, result.to.isWallet) || result.from.isWallet === result.to.isWallet)) {
+          // setSelectedAccounts(result);
+          if (x.type === "from") {
+            return;
+          } else if (x.type === "to" && (getAccountDetails(result.from.account, result.from.isWallet) === getAccountDetails(result.to.account, result.to.isWallet) || result.from.isWallet === result.to.isWallet)) {
             dispatch(SetToast(t("cards.messages.14"), "danger"));
             result = {
+              ...selectedAccounts,
               to: { isWallet: null },
-              from: { isWallet: x.isMainWallet, account: x.account },
+
             };
             setSelectedAccounts(result);
-
             return;
           }
-          setSelectedAccounts(result);
+          // setSelectedAccounts(result);
             const from = getAccountDetails(result.from.account, result.from.isWallet);
             const to = getAccountDetails(result.to.account, result.to.isWallet);
-
             getForexRage(from.currency, to.currency);
         };
 
@@ -193,14 +199,15 @@ export const Card_WalletToWallet = (props: Props) => {
   const onInputChange = (value) => {
     // setTransferAbility(true);
     // setInputValue(null);
-    // console.log("_________________________________")
-    // console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
-    // console.log("_________________________________")
+    console.log("_________________________________");
+    console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
+    console.log(getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).balance);
+    console.log("_________________________________");
     // if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
     //   setInputValue(t("cards.messages.15"));
     //   return;
     // }
-    //setTransferAbility(false);
+    setTransferAbility(false);
     // setAmount(value);
   };
   // const amountGreater = (value) => {

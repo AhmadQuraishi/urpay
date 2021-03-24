@@ -567,21 +567,35 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             let response;
             if (props.sendTo.from.isWallet === true) {
                 response = await API.API_Calls.Cards.validateCardLoad({
-                    targetCurrencyAlpha: props.sendTo.to.currency,
-                    targetCurrencyCode: props.sendTo.to.currencyCode,
-                    targetAmt: parseFloat(props.sendTo.amt),
-                    sourceWalletNum: reduxState.UserDetails.wallets[0].id,
-                    targetVpan: props.sendTo.vpan,
-                    userId: reduxState.UserDetails.consumerId,
+                    // targetCurrencyAlpha: props.sendTo.to.currency,
+                    // targetCurrencyCode: props.sendTo.to.currencyCode,
+                    // targetAmt: parseFloat(props.sendTo.amt),
+                    // sourceWalletNum: reduxState.UserDetails.wallets[0].id,
+                    // targetVpan: props.sendTo.vpan,
+                    // userId: reduxState.UserDetails.consumerId,
+                    targetCardVPAN: props.sendTo.vpan,
+                    sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
+                    targetAmount: {
+                        currency: props.sendTo.to.currency,
+                        value: parseFloat(props.sendTo.amt),
+                    },
+                    transactionRequestType: "CARD_LOADING",
                 });
             } else {
                 response = await API.API_Calls.Cards.validateCardUnLoad({
-                    walletNum: reduxState.UserDetails.wallets[0].id,
-                    refCode: Util.Functions.GenerateRandomKey(12).key,
-                    transactionCurrency: props.sendTo.to.currency,
-                    transactionAmount: props.sendTo.amt,
-                    vpan: props.sendTo.vpan,
-                    customerCode: reduxState.UserDetails.consumerId,
+                    // walletNum: reduxState.UserDetails.wallets[0].id,
+                    // refCode: Util.Functions.GenerateRandomKey(12).key,
+                    // transactionCurrency: props.sendTo.to.currency,
+                    // transactionAmount: props.sendTo.amt,
+                    // vpan: props.sendTo.vpan,
+                    // customerCode: reduxState.UserDetails.consumerId,
+                    sourceCardVPAN: props.sendTo.vpan,
+                    targetWallet: reduxState.UserDetails.wallets[0].id,
+                    sourceAmount: {
+                        currency: props.sendTo.to.currency,
+                        value: parseFloat(props.sendTo.amt),
+                    },
+                    transactionRequestType: "CARD_UNLOADING",
                 });
             }
             if (response.withError === true) {
@@ -755,26 +769,45 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 } else if (props.transferType === 'betweenCards') {
                     if (props.sendTo.from.isWallet === true) {
                         response = await API.API_Calls.Cards.executeCardLoad({
-                            walletNum: reduxState.UserDetails.wallets[0].id,
-                            transactionCurrency: props.sendTo.to.currency,
-                            transactionAmount: parseFloat(props.sendTo.amt),
-                            customerCode: reduxState.UserDetails.consumerId,
-                            vpan: props.sendTo.vpan,
-                            description: 'testing',
-                            refCode: Util.Functions.GenerateRandomKey(12).key,
+                            targetCardVPAN: props.sendTo.vpan,
+                            sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
+                            targetAmount: {
+                                currency: props.sendTo.to.currency,
+                                value: parseFloat(props.sendTo.amt),
+                            },
+                            transactionRequestType: "CARD_LOADING",
+                            // walletNum: reduxState.UserDetails.wallets[0].id,
+                            // transactionCurrency: props.sendTo.to.currency,
+                            // transactionAmount: parseFloat(props.sendTo.amt),
+                            //customerCode: reduxState.UserDetails.consumerId,
+                            // vpan: props.sendTo.vpan,
+                            //description: 'testing',
+                            // refCode: Util.Functions.GenerateRandomKey(12).key,
                         });
                     } else {
                         response = await API.API_Calls.Cards.executeCardUnLoad({
-                            txnRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.CARD_UNLOAD,
-                            targetCurrency: props.sendTo.to.currency,
-                            targetCurrencyCode: props.sendTo.to.currencyCode,
-                            targetAmount: parseFloat(props.sendTo.amt),
-                            sourceCurrency: props.sendTo.from.currency,
-                            sourceCurrencyCode: props.sendTo.from.currencyCode,
-                            sourceAmt: parseFloat(props.sendTo.amt),
+                            // txnRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.CARD_UNLOAD,
+                            // targetCurrency: props.sendTo.to.currency,
+                            // targetCurrencyCode: props.sendTo.to.currencyCode,
+                            // targetAmount: parseFloat(props.sendTo.amt),
+                            // sourceCurrency: props.sendTo.from.currency,
+                            // sourceCurrencyCode: props.sendTo.from.currencyCode,
+                            // sourceAmt: parseFloat(props.sendTo.amt),
+                            // targetWallet: reduxState.UserDetails.wallets[0].id,
+                            // sourceVpan: props.sendTo.vpan,
+                            // userId: reduxState.UserDetails.consumerId,
+                            sourceCardVPAN: props.sendTo.vpan,
                             targetWallet: reduxState.UserDetails.wallets[0].id,
-                            sourceVpan: props.sendTo.vpan,
-                            userId: reduxState.UserDetails.consumerId,
+                            sourceAmount: {
+                                currency: props.sendTo.from.currency,
+                                value: parseFloat(props.sendTo.amt),
+                            },
+                            targetAmount: {
+                                currency: props.sendTo.to.currency,
+                                value: parseFloat(props.sendTo.amt),
+                            },
+                            transactionRequestType: "CARD_UNLOADING",
+
                         });
                     }
                 } else {

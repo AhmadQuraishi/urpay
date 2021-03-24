@@ -327,7 +327,7 @@ class Cards extends CardsMapping {
     }
 
     async validateCardLoad(req: ValidateCardLoadReqType): any {
-        const FUNCTION_URL = `v1/cards/validate-card-load`;
+        const FUNCTION_URL = `v1/cards/load/validate`;
 
         const requestData = this.validateCardLoadReq(req);
         const msgRqHdr: APIHeaderType = {};

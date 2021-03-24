@@ -101,6 +101,7 @@ export const Card_WalletToWallet = (props: Props) => {
         };
 
         const onCardSelected = (x: OnCardSelectType) => {
+          setTransferAbility(true);
             //close modal
             modalRef.current.onClose();
           let result;
@@ -109,22 +110,29 @@ export const Card_WalletToWallet = (props: Props) => {
               to: { isWallet: null },
               from: { isWallet: x.isMainWallet, account: x.account },
             };
-            setTransferAbility(true);
+
           } else {
             result = {
               ...selectedAccounts,
               to: { isWallet: x.isMainWallet, account: x.account },
             };
-            setTransferAbility(true);
+
           }
-            setSelectedAccounts(result);
-          if (x.type === "from") {
-            return;
-          } else if (x.type === "to" && (result.from.account === result.to.account || result.from.isWallet === result.to.isWallet)) {
+          //setSelectedAccounts(result);
+          // if (x.type === "from") {
+          //
+          // } else
+          if (x.type === "to" && (getAccountDetails(result.from.account, result.from.isWallet) === getAccountDetails(result.to.account, result.to.isWallet) || result.from.isWallet === result.to.isWallet)) {
             dispatch(SetToast(t("cards.messages.14"), "danger"));
-            setTransferAbility(true);
+            result = {
+              to: { isWallet: null },
+              from: { isWallet: x.isMainWallet, account: x.account },
+            };
+            setSelectedAccounts(result);
+
             return;
           }
+          setSelectedAccounts(result);
             const from = getAccountDetails(result.from.account, result.from.isWallet);
             const to = getAccountDetails(result.to.account, result.to.isWallet);
 
@@ -183,26 +191,30 @@ export const Card_WalletToWallet = (props: Props) => {
         };
 
   const onInputChange = (value) => {
-
-    setInputValue(null);
-    if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
-      setInputValue(t("cards.messages.15"));
-      return;
-    }
-    setTransferAbility(false);
-    setAmount(value);
+    // setTransferAbility(true);
+    // setInputValue(null);
+    // console.log("_________________________________")
+    // console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
+    // console.log("_________________________________")
+    // if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
+    //   setInputValue(t("cards.messages.15"));
+    //   return;
+    // }
+    //setTransferAbility(false);
+    // setAmount(value);
   };
-  const amountGreater = (value) => {
-    if (value.amount > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
-      setTransferAbility(false);
-      return t("cards.messages.15");
-    }
-
-  };
+  // const amountGreater = (value) => {
+  //   if (value.amount > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
+  //     setTransferAbility(false);
+  //     return t("cards.messages.15");
+  //   }
+  //
+  // };
 
   const closeConfirm = (isSuccess: boolean) => {
     if (isSuccess) {
       setSubmittedValue(null);
+      // props.route.params.getCardDetails(props.route.params.vpan)
       props.navigation.goBack();
       return;
     }

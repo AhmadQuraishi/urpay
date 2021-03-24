@@ -121,16 +121,23 @@ export const Cards = (props: Props) => {
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
             } else {
-                API.setHeaderData({cardsToken: response.body.cardsListToken});
-                const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
-                setData(newData);
+                let newData;
+                API.setHeaderData({ cardsToken: response.body.cardsListToken });
+                if (response.body?.cardDetailsList) {
+                    newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
+                    setData(newData);
+                }
 
                 startAnimation(newData.length);
+                if (response.body.cardDetailsList.length === 1) {
+                    setTopDetails(160);
+                    setLength(80);
+                }
             }
-            if (response.body.cardDetailsList.length === 1) {
-                setTopDetails(160);
-                setLength(80);
-            }
+            // if (response.body.cardDetailsList.length === 1) {
+            //     setTopDetails(160);
+            //     setLength(80);
+            // }
         } catch (e) {
             if (e?.errorCode === 'E430063') {
                 if (data === null) {
@@ -218,7 +225,10 @@ export const Cards = (props: Props) => {
 
     const transferAction = (vpan) => {
         // dispatch(SetComingSoon(true));
-        props.navigation.push(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {vpan: vpan});
+        props.navigation.push(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
+            vpan: vpan,
+            getCardDetails: getCardDetails,
+        });
     };
 
     const transactionsListStatus = (isEmpty: booelan) => {

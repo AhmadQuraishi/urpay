@@ -1408,14 +1408,21 @@ class CardsMapping {
 
     validateCardLoadReq(req: ValidateCardLoadReqType) {
         return ({
-            UserId: req.userId,
-            TargetCardVPAN: req.targetVpan,
-            SourceWalletNumber: req.sourceWalletNum,
-            TargetAmount: req.targetAmt,
-            TargetCurrency: {
-                CurrCode: req.targetCurrencyCode,
-                AlphaCode: req.targetCurrencyAlpha,
+            // UserId: req.userId,
+            // TargetCardVPAN: req.targetVpan,
+            // SourceWalletNumber: req.sourceWalletNum,
+            // TargetAmount: req.targetAmt,
+            // TargetCurrency: {
+            //     CurrCode: req.targetCurrencyCode,
+            //     AlphaCode: req.targetCurrencyAlpha,
+            // },
+            targetCardVPAN: req.targetCardVPAN,
+            sourceWalletNumber: req.sourceWalletNumber,
+            targetAmount: {
+                currency: req.targetAmount.currency,
+                value: req.targetAmount.value,
             },
+            transactionRequestType: req.transactionRequestType,
         });
     }
 
@@ -1438,28 +1445,17 @@ class CardsMapping {
 
     executeCardLoadReq(req: ExecuteCardLoadReqType) {
         return ({
-            Vpan: req.vpan,
-            CustomerCode: req.customerCode,
-            TransactionAmount: {
-                Amount: req.transactionAmount,
-                Currency: {
-                    AlphaCode: req.transactionCurrency,
-                },
+
+            targetCardVPAN: req.targetCardVPAN,
+            sourceWalletNumber: req.sourceWalletNumber,
+            targetAmount: {
+                currency: req.targetAmount.currency,
+                value: req.targetAmount.value,
             },
-            ItemReferenceCode: req.refCode,
-            Description: 'string',
-            TransactionDetails: {
-                TransactionDate: '2021-02-09',
-                TerminalCode: 'ONLINE',
-            },
-            ExternalAccountDetails: {
-                Action: 'U',
-                AccountNumber: req.walletNum,
-                AccountCurrency: {
-                    AlphaCode: 'SAR',
-                },
-            },
+            transactionRequestType: req.transactionRequestType,
         });
+
+
     }
 
     executeCardLoadRes(res) {
@@ -1482,23 +1478,31 @@ class CardsMapping {
 
     validateCardUnLoadReq(req: ValidateCardUnLoadReqType) {
         return ({
-            Vpan: req.vpan,
-            CustomerCode: req.customerCode,
-            TransactionAmount: {
-                Amount: req.transactionAmount,
-                Currency: {
-                    AlphaCode: req.transactionCurrency,
-                },
+            // Vpan: req.vpan,
+            // CustomerCode: req.customerCode,
+            // TransactionAmount: {
+            //     Amount: req.transactionAmount,
+            //     Currency: {
+            //         AlphaCode: req.transactionCurrency,
+            //     },
+            // },
+            // ItemReferenceCode: req.refCode,
+            // Description: req.description,
+            // ExternalAccountDetails: {
+            //     Action: 'U',
+            //     AccountNumber: req.walletNum,
+            //     AccountCurrency: {
+            //         AlphaCode: 'SAR',
+            //     },
+            // },
+
+            sourceCardVPAN: req.sourceCardVPAN,
+            targetWallet: req.targetWallet,
+            sourceAmount: {
+                currency: req.sourceAmount.currency,
+                value: req.sourceAmount.value,
             },
-            ItemReferenceCode: req.refCode,
-            Description: req.description,
-            ExternalAccountDetails: {
-                Action: 'U',
-                AccountNumber: req.walletNum,
-                AccountCurrency: {
-                    AlphaCode: 'SAR',
-                },
-            },
+            transactionRequestType: req.transactionRequestType,
         });
     }
 
@@ -1521,20 +1525,34 @@ class CardsMapping {
 
     executeCardUnLoadReq(req: ExecuteCardUnLoadReqType) {
         return ({
-            UserId: req.userId,
-            SourceCardVPAN: req.sourceVpan,
-            TargetWalletNumber: req.targetWallet,
-            SourceAmount: req.sourceAmt,
-            SourceCurrency: {
-                CurrCode: req.sourceCurrencyCode,
-                AlphaCode: req.sourceCurrency,
+
+
+            sourceCardVPAN: req.sourceCardVPAN,
+            targetWallet: req.targetWallet,
+            sourceAmount: {
+                currency: req.sourceAmount.currency,
+                value: req.sourceAmount.value,
             },
-            TargetAmount: req.targetAmount,
-            TargetCurrency: {
-                CurrCode: req.targetCurrencyCode,
-                AlphaCode: req.targetCurrency,
+            targetAmount: {
+                currency: req.targetAmount.currency,
+                value: req.targetAmount.value,
             },
-            TransactionRequestType: req.txnRequestType,
+            transactionRequestType: req.transactionRequestType,
+
+            // UserId: req.userId,
+            // SourceCardVPAN: req.sourceVpan,
+            // TargetWalletNumber: req.targetWallet,
+            // SourceAmount: req.sourceAmt,
+            // SourceCurrency: {
+            //     CurrCode: req.sourceCurrencyCode,
+            //     AlphaCode: req.sourceCurrency,
+            // },
+            // TargetAmount: req.targetAmount,
+            // TargetCurrency: {
+            //     CurrCode: req.targetCurrencyCode,
+            //     AlphaCode: req.targetCurrency,
+            // },
+            // TransactionRequestType: req.txnRequestType,
         });
     }
 

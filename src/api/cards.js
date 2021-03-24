@@ -327,7 +327,7 @@ class Cards extends CardsMapping {
     }
 
     async validateCardLoad(req: ValidateCardLoadReqType): any {
-        const FUNCTION_URL = `v1/cards/validate-card-load`;
+        const FUNCTION_URL = `v1/cards/load/validate`;
 
         const requestData = this.validateCardLoadReq(req);
         const msgRqHdr: APIHeaderType = {};
@@ -378,7 +378,7 @@ class Cards extends CardsMapping {
     }
 
     async executeCardUnLoad(req: ExecuteCardUnLoadReqType): any {
-        const FUNCTION_URL = `v1/cards/execute-card-unload`;
+        const FUNCTION_URL = `v1/cards/unload/execute`;
 
         const requestData = this.executeCardUnLoadReq(req);
         const msgRqHdr: APIHeaderType = {};

@@ -1439,7 +1439,22 @@ class CardsMapping {
         }
         return ({
             withError: false,
-            body: {},
+            body: {
+                feeAmount: {
+                    currency: body.feeAmount.currency,
+                    value: body.feeAmount.value,
+                },
+                vatAmount: {
+                    currency: body.vatAmount.currency,
+                    value:  body.vatAmount.value
+                },
+                exchangeRate:body.exchangeRate,
+                sourceAmount: {
+                    currency: body.sourceAmount.currency,
+                    value: body.sourceAmount.value
+                }
+
+            },
         });
     }
 
@@ -1519,7 +1534,22 @@ class CardsMapping {
         }
         return ({
             withError: false,
-            body: {},
+            body: {
+
+                targetAmount: {
+                    currency: body.targetAmount.currency,
+                    value: body.targetAmount.value,
+                },
+                exchangeRate: body.exchangeRate,
+                feeAmount: {
+                    currency: body.feeAmount.currency,
+                    value: body.feeAmount.value
+                },
+                vatAmount: {
+                    currency: body.vatAmount.currency,
+                    value: body.vatAmount.value
+                }
+            },
         });
     }
 

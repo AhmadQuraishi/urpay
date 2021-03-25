@@ -130,7 +130,6 @@ export const Card_WalletToWallet = (props: Props) => {
              to: { isWallet: null },};
          setSelectedAccounts(result);
          return;
-
      }
 
       result = {
@@ -141,10 +140,7 @@ export const Card_WalletToWallet = (props: Props) => {
       return;
     }
     const from = getAccountDetails(result.from.account, result.from.isWallet);
-    console.log(from, "_______________FROM FROM FROM______________________");
-    console.log(from, "_______________FROM FROM FROM______________________");
-    console.log(from, "_______________FROM FROM FROM______________________");
-    console.log(from, "_______________FROM FROM FROM______________________");
+
     setFromBalance(from);
     const to = getAccountDetails(result.to.account, result.to.isWallet);
     getForexRage(from.currency, to.currency);
@@ -209,7 +205,7 @@ export const Card_WalletToWallet = (props: Props) => {
     console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
     console.log(fromBalance);
     console.log("_________________________________");
-    if (value > fromBalance) {
+    if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
       setInputValue(t("cards.messages.15"));
       return;
     }
@@ -290,7 +286,7 @@ export const Card_WalletToWallet = (props: Props) => {
                                         alignItems: 'center',
                                     }}>
                                       <Text size={5} weight={"regular"} style={[style.label]}>Amount
-                                        in {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency}</Text>
+                                        in {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}</Text>
                                       {
                                         exchangeRate.rate ?
                                           <Text size={3}>

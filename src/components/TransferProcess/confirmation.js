@@ -172,6 +172,58 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                 </View>
                                 : null
                         }
+                        {
+                            props.transferType === 'betweenCards' ?
+                                <View style={{
+                                    borderRadius: 5,
+                                    backgroundColor: `rgba(${Util.Functions.HexToRgb(AppStyles.supporting_color_3)},0.2)`,
+                                    paddingVertical: 10,
+                                    paddingHorizontal: 5,
+                                }}>
+
+                                    {
+                                        props.sendTo?.exchangeAmount === true ?
+                                            <Text size={4} weight={'regular'}
+                                                  style={{textAlign: 'center'}}>
+                                                Please note due to regulations the recipient will receive
+                                                approximately
+                                                ≈ {props.sendTo.exchangeAmount} {props.sendTo.from.currency}
+                                                {'\n\n'}
+                                                <Text size={4} weight={'bold'} style={{textAlign: 'center'}}>Exchange
+                                                    Rate</Text>
+                                                {'\n'}
+                                                1SAR
+                                                = {props.sendTo.exchangeAmount} {props.sendTo.to.currency}
+                                            </Text>
+                                            :<>
+                                                <Text size={4} weight={'regular'}
+                                                      style={{textAlign: 'center'}}>
+                                                    {/*Please note due to regulations the recipient will receive*/}
+                                                    {/*approximately*/}
+                                                    {/*≈ {props.sendTo.amt} {props.sendTo.to.currency}*/}
+                                                    {/*{'\n\n'}*/}
+                                                    <Text size={4} weight={'bold'} style={{textAlign: 'center'}}>Exchange
+                                                        Rate</Text>
+                                                    {'\n'}
+                                                    {/*1SAR*/}
+                                                    {/*= {props.sendTo.exchangeAmount} {props.sendTo.to.currency}*/}
+                                                </Text>
+                                            <Text size={4} weight={'regular'}
+                                                  style={{textAlign: 'center'}}>
+
+                                                1 {props.sendTo.from.currency}
+                                                = {props.sendTo.exchangeRate} {props.sendTo.to.currency}
+                                            </Text>
+                                            </>
+
+                                    }
+
+
+
+
+                                </View>
+                                : null
+                        }
                         <View style={[style.row, {marginBottom: 30}]}>
                             <View>
                                 <Text size={2} weight={'light'}

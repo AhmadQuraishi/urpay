@@ -1152,6 +1152,19 @@ class Functions {
         return showData;
     }
 
+     getAllowedCountries(val){
+        console.log("--------------------",val)
+        if (val.AllAllowed === true){
+            let i;
+            let array = []
+            for (i = 0; i < Util.Constants.COUNTRIES.length; i++) {
+                array.push(Util.Constants.COUNTRIES[i].code)
+            }
+            return array
+        }
+        else return val.AllowedList
+    }
+
 
     GetTransactionDetailsData(txnData: any) {
         let finalData: {

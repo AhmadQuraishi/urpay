@@ -849,14 +849,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     setSubmitting(false);
                     return;
                 } else {
-                    if (props.transferType === 'issueNewCard'){
-                        const setCardPref = await API.API_Calls.Cards.cardRiskPreferencesManage({
-                            Vpan: response.body.CardDetails.ResponseCardIdentifier.VPan,
-                            CustomerCode: reduxState.UserDetails.consumerId,
-                            CountryRestrictions:['682'],
-                            TransactionTypeRestrictions:['1','3'],
-                        });
-                    }
                     //store transaction id before set success to true
                     if (props.transferType === 'internationalBenef') {
                         resultTxnId.current = response.body.referenceNumber;

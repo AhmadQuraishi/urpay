@@ -353,7 +353,7 @@ const Pages_EnterAmt = (props: Props) => {
                                     }
                                     {
                                         props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM &&
-                                        <Field name={'senderIntendedUse'} label={'Intended Use'}
+                                        <Field name={'senderIntendedUse'} label={'Reason'}
                                                component={SelectInput} style={{marginVertical: 10}}
                                                options={Util.Constants.MONEY_GRAM_INTENDED_USE}/>
                                     }

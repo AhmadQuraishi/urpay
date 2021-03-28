@@ -1005,7 +1005,22 @@ export type ValidateCardLoadReqType = {
     transactionRequestType: string
 
 }
-export type ValidateCardLoadResType = {}
+export type ValidateCardLoadResType = {
+
+    feeAmount: {
+        currency: string,
+        value: number
+    },
+    vatAmount: {
+        currency: string,
+        value: number
+    },
+    exchangeRate:number,
+    sourceAmount: {
+        currency: string,
+        value: number
+    }
+}
 
 export type ExecuteCardLoadReqType = {
 
@@ -1041,7 +1056,23 @@ export type ValidateCardUnLoadReqType = {
     // txnDate: string,
     // walletNum: string,
 }
-export type ValidateCardUnLoadResType = {}
+export type ValidateCardUnLoadResType = {
+
+    targetAmount: {
+        currency: string,
+        value: number
+    },
+    exchangeRate: number,
+    feeAmount: {
+        currency: string,
+        value: number
+    },
+    vatAmount: {
+        currency: string,
+        value: number
+    }
+
+}
 
 export type ExecuteCardUnLoadReqType = {
     sourceCardVPAN: string,

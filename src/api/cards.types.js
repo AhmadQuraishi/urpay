@@ -21,6 +21,8 @@ export interface CardsInterface {
 
     cardIssuance(req: CardIssuanceReqType): Promise<{ body: CardIssuanceResType } & APIResponseType>,
 
+    cardIssuanceValidate(req: CardIssuanceValidateReqType): Promise<{ body: CardIssuanceValidateResType } & APIResponseType>,
+
     cardPendingAuthorizationsInquiry(req: CardPendingAuthorizationsInquiryReqType): Promise<{ body: CardPendingAuthorizationsInquiryResType } & APIResponseType>,
 
     cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
@@ -663,6 +665,21 @@ export type CardIssuanceResType = {
         L1numberNFirstName: string,
         L1numberNLastName: string
     }
+}
+
+export type CardIssuanceValidateReqType = {
+    cardProduct: string,
+    cardType: string,
+    consumerId: string,
+    embossingName: string,
+    txnRequestType: string,
+    walletNumber: string,
+}
+export type CardIssuanceValidateResType = {
+    feeAmt: string,
+    feeCurrency: string,
+    vatAmt: string,
+    vatCurrency: string,
 }
 
 

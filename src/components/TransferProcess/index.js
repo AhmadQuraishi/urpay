@@ -619,12 +619,16 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
 
             setTxnDetails({
                 txnAmt: props.sendTo.amt,
-                txnCurrency: 'EEE',
-                vatAmt: 0,
-                feeAmt: 0,
-                total: props.sendTo.amt,
+                txnCurrency: props.sendTo.to.currency,
+                vatAmt: response.body.vatAmount.value,
+                feeAmt: response.body.feeAmount.value,
+                total: response.body.sourceAmount?(response.body.sourceAmount.value+response.body.feeAmount.value+response.body.vatAmount.value):(response.body.targetAmount.value+response.body.feeAmount.value+response.body.vatAmount.value),
                 sendAmt: '343',
             });
+            console.log("__________________setTxnDetails_________________")
+            console.log("__________________setTxnDetails_________________")
+            console.log( response.body.vatAmount.value)
+            console.log(response.body.feeAmount.value)
 
         } else {
             try {

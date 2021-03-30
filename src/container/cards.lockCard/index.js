@@ -26,7 +26,7 @@ export const Lock_Card = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const {t} = useTranslation();
     const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
-    const [statusCode, setStatusCode] = React.useState(Util.Constants.CARDS_STATUS.find(o => o.label === "Safe Block"));
+    const [statusCode, setStatusCode] = React.useState(Util.Constants.CARDS_STATUS.find(o => o.label === "Temporary Block"));
     const dispatch = useDispatch();
 
 
@@ -55,7 +55,7 @@ export const Lock_Card = (props: Props) => {
                 console.log('WE REACHED AFTER TH API OF LOCK BUT WITH AN ERROR');
                 return;
             } else {
-                dispatch(SetToast("your card has been safely locked", "success"));
+                dispatch(SetToast("Your card has been successfully locked ", 'success'));
               props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
             }
         } catch (e) {

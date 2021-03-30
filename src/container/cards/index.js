@@ -125,6 +125,9 @@ export const Cards = (props: Props) => {
                 API.setHeaderData({ cardsToken: response.body.cardsListToken });
                 if (response.body?.cardDetailsList) {
                     newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
+                    if(response.body.cardDetailsList.length === 0){
+                        setTop(200)
+                    }
                     setData(newData);
                 }
 

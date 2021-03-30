@@ -539,6 +539,10 @@ export const en = {
             13: 'Make your purchases in stores and in apps without swiping your card and shipping details. Add a new card and enjoy a better experience!',
             14: 'Please select a destination  wallet different from the source wallet.',
             15: 'Amount entered is more than the available balance',
+            16:'By submitting a dispute, I acknowledge and agree on the following\n' +
+                ' \n' +
+                '- Resolution period (60-day maximum)\n' +
+                '- Wrong dispute fee (SAR 50)',
 
         },
     },
@@ -686,6 +690,7 @@ export const en = {
         'E700007': 'Technical error while performing the operation, please try again later!',
         'E700008': 'Technical error while performing the operation, please try again later!',
         'E800019': 'Account has a balance or blocked amount',
+        'E800238':'Maximum number of primary cards [5] exceeded for product [0001][Visa Platinum Prepaid MC] and customer'
     },
 
 };

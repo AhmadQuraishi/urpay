@@ -172,7 +172,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 setSendToDetails({
                     value1: 'New Card Issuance',
                     value2: _.find(Util.Constants.CARDS_PRODUCTS_LIST, {id: props.sendTo.cardProduct}).title,
-                    value3: props.sendTo.embossingName,
+                  //  value3: props.sendTo.embossingName,
                     value4: props.sendTo.applicationAddress.city || '---',
                 });
                 setSendToDetails;
@@ -762,7 +762,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         applicationAddress: props.sendTo.applicationAddress,
                         cardProduct: props.sendTo.cardProduct,
                         cardType: props.sendTo.cardType,
-                        embossingName: props.sendTo.embossingName,
+                       // embossingName: props.sendTo.embossingName,
                         userId: props.sendTo.userId,
                         walletNumber: props.sendTo.walletNumber,
                     });

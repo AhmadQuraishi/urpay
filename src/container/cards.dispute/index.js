@@ -27,6 +27,14 @@ import { SelectInput } from "../../components/inputFields/SelectInput";
 
 type Props = {
   ItemId: string,
+  tLogID:string,
+  action:string,
+  Vpan:string,
+  amountNotEdited:number,
+  currency:string,
+  currencyCode:string,
+  accountNumber:string,
+  InstitutionCode: string,
 
 };
 
@@ -41,6 +49,7 @@ export const Card_Dispute = (props: Props) => {
     console.log("_____________props.route.params.cardDetails_____________");
     console.log(props.route.params.data);
     console.log("_____________props.route.params.cardDetails_____________");
+
   }, []);
   const cancel = () => {
 
@@ -61,7 +70,7 @@ export const Card_Dispute = (props: Props) => {
       console.log(props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
       const response = await API.API_Calls.Cards.cardClaimManage({
           TlogId: props.route.params.data.tLogID,
-          OperationMode: "create",
+          OperationMode: props.action,
           CardIdentifier: {
             Vpan: props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
           },
@@ -77,7 +86,7 @@ export const Card_Dispute = (props: Props) => {
         AccountIdentifier:
           {
             AccountNumber: props.route.params.data.accountNumber,
-            InstitutionCode: "0001",
+            InstitutionCode: props.InstitutionCode,
           },
           UserMemo: {
             Memo: values.disputeDescription,
@@ -85,7 +94,7 @@ export const Card_Dispute = (props: Props) => {
             UserName: "username"
             ,
           },
-          Channel: "Wallet",
+          Channel:props.Channel,
           AmountFlag: "F",
           ClaimType: claimType,
           CreditCustomer: "false",
@@ -105,7 +114,6 @@ export const Card_Dispute = (props: Props) => {
         dispatch(SetToast("your claim has been successfully raised", "success"));
         setSubmitting(false);
         props.navigation.goBack();
-
       }
     } catch (e) {
       console.log("first catch");
@@ -156,7 +164,7 @@ export const Card_Dispute = (props: Props) => {
               <Text size={4} weight={"regular"}
                     style={{
                       textAlign: "center",
-                    }}>{t("cards.messages.7")}</Text>
+                    }}>{t("cards.messages.16")}</Text>
               <Text size={4} weight={"regular"}
                     style={{
                       textAlign: "center",
@@ -219,4 +227,9 @@ export const Card_Dispute = (props: Props) => {
 
     </View>
   );
+};
+Card_Dispute.defaultProps = {
+  InstitutionCode: "0001",
+  action:"create",
+  Channel:"Wallet",
 };

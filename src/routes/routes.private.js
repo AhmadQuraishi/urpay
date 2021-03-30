@@ -20,6 +20,8 @@ import {Util} from '../util';
 import {RequestMoney} from '../container/requests.requestMoney';
 import {Requests_RequestList} from '../container/requests.requestsList';
 import {Notifications} from '../container/notifications';
+import {Chat} from '../container/chat';
+import {Chat_Item} from '../container/chat/item'
 import {TransactionsList} from '../container/transactions.list';
 import {TransactionDetails} from '../container/transactions.details';
 import Registration_IDVerification from '../container/auth.registration.idVerification';
@@ -74,6 +76,8 @@ const DashboardRoutes = () => {
       <StackNavigation.Screen name={"TopupSuccess"} component={Topup_Success} />
       <StackNavigation.Screen name={"ProfileKYC"} component={Profile_KYC} />
       <StackNavigation.Screen name={"Notification"} component={Notifications} />
+      <StackNavigation.Screen name={"Chat"} component={Chat}/>
+      <StackNavigation.Screen name={"Chat_Item"} component={Chat_Item}/>
       <StackNavigation.Screen name={"SendMoney"} component={SendMoneyRoutes} />
       <StackNavigation.Screen name={"SendMoney_AddBeneficiary"} component={Beneficiaries_SendMoney} />
       <StackNavigation.Screen name={"addBeneficiary_confirm"} component={Beneficiaries_SendMoney_Confirm} />

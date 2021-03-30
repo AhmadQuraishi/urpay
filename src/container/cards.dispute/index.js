@@ -27,14 +27,6 @@ import { SelectInput } from "../../components/inputFields/SelectInput";
 
 type Props = {
   ItemId: string,
-  tLogID:string,
-  action:string,
-  Vpan:string,
-  amountNotEdited:number,
-  currency:string,
-  currencyCode:string,
-  accountNumber:string,
-  InstitutionCode: string,
 
 };
 
@@ -114,6 +106,7 @@ export const Card_Dispute = (props: Props) => {
         dispatch(SetToast("your claim has been successfully raised", "success"));
         setSubmitting(false);
         props.navigation.goBack();
+
       }
     } catch (e) {
       console.log("first catch");

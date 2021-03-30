@@ -71,6 +71,7 @@ class API extends _APIErrorCodes {
                 delete newHeader[hed];
             }
         }
+        console.log('-----> HEADER: \n', JSON.stringify(newHeader));
         return (newHeader);
     };
 

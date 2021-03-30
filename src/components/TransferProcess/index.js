@@ -175,7 +175,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                   //  value3: props.sendTo.embossingName,
                     value4: props.sendTo.applicationAddress.city || '---',
                 });
-                setSendToDetails;
             } else {
                 await getConsumerDisplayView();
             }
@@ -544,9 +543,13 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             });
         } else if (props.transferType === 'issueNewCard') {
             try {
-                const response = await API.API_Calls.Cards.getCardFee({
-                    cardProductCode: props.sendTo.cardProduct,
-                    feeCode: API.CONSTANTS.CARDS_FEE_CODES.ISSUE_NEW_CARD,
+                const response = await API.API_Calls.Cards.cardIssuanceValidate({
+                    cardProduct: props.sendTo.cardProduct,
+                    cardType: 'VIRTUAL',
+                    walletNumber: reduxState.UserDetails.wallets[0].id,
+                    embossingName: reduxState.UserDetails.consumerFirstName?.en,
+                    txnRequestType: 'PLATINUM_CARD_ISSUANCE',
+                    consumerId: reduxState.UserDetails.consumerId,
                 });
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -555,9 +558,9 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 console.log('RESPONS: ', response.body);
                 setTxnDetails({
                     txnAmt: null,
-                    vatAmt: 0,
-                    feeAmt: response.body.applicableFeeList ? response.body.applicableFeeList[0].feeAmount : 0,
-                    total: response.body.applicableFeeList ? response.body.applicableFeeList[0].feeAmount : 0,
+                    vatAmt: response.body.vatAmt ? response.body.vatAmt : 0,
+                    feeAmt: response.body.feeAmt ? response.body.feeAmt : 0,
+                    total: response.body.vatAmt + response.body.feeAmt,
                 });
             } catch (e) {
                 confirmModalRef.current.onClose();
@@ -580,9 +583,9 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         currency: props.sendTo.to.currency,
                         value: parseFloat(props.sendTo.amt),
                     },
-                    transactionRequestType: "CARD_LOADING",
+                    transactionRequestType: 'CARD_LOADING',
                 });
-            } else {
+            } else if (props.sendTo.to.isWallet === true) {
                 response = await API.API_Calls.Cards.validateCardUnLoad({
                     // walletNum: reduxState.UserDetails.wallets[0].id,
                     // refCode: Util.Functions.GenerateRandomKey(12).key,
@@ -596,7 +599,17 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         currency: props.sendTo.to.currency,
                         value: parseFloat(props.sendTo.amt),
                     },
-                    transactionRequestType: "CARD_UNLOADING",
+                    transactionRequestType: 'CARD_UNLOADING',
+                });
+            } else {
+                resposne = await API.API_Calls.Cards.cardExchangeCurrency({
+                    type: 'validate',
+                    description: 'Testing',
+                    vpan: props.sendTo.vpan,
+                    amount: props.sendTo.amt,
+                    toCurrency: props.sendTo.to.currency,
+                    fromCurrency: props.sendTo.from.currency,
+                    consumerId: reduxState.UserDetails.consumerId,
                 });
             }
             if (response.withError === true) {
@@ -606,12 +619,16 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
 
             setTxnDetails({
                 txnAmt: props.sendTo.amt,
-                txnCurrency: 'EEE',
-                vatAmt: 0,
-                feeAmt: 0,
-                total: props.sendTo.amt,
+                txnCurrency: props.sendTo.to.currency,
+                vatAmt: response.body.vatAmount.value,
+                feeAmt: response.body.feeAmount.value,
+                total: response.body.sourceAmount?(response.body.sourceAmount.value+response.body.feeAmount.value+response.body.vatAmount.value):(response.body.targetAmount.value+response.body.feeAmount.value+response.body.vatAmount.value),
                 sendAmt: '343',
             });
+            console.log("__________________setTxnDetails_________________")
+            console.log("__________________setTxnDetails_________________")
+            console.log( response.body.vatAmount.value)
+            console.log(response.body.feeAmount.value)
 
         } else {
             try {
@@ -776,7 +793,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                                 currency: props.sendTo.to.currency,
                                 value: parseFloat(props.sendTo.amt),
                             },
-                            transactionRequestType: "CARD_LOADING",
+                            transactionRequestType: 'CARD_LOADING',
                             // walletNum: reduxState.UserDetails.wallets[0].id,
                             // transactionCurrency: props.sendTo.to.currency,
                             // transactionAmount: parseFloat(props.sendTo.amt),
@@ -807,7 +824,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                                 currency: props.sendTo.to.currency,
                                 value: parseFloat(props.sendTo.amt),
                             },
-                            transactionRequestType: "CARD_UNLOAD",
+                            transactionRequestType: 'CARD_UNLOAD',
 
                         });
                     }

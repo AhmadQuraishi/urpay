@@ -184,6 +184,7 @@ export const InternationalTransfer = (props: Props): * => {
             //extract dynamic fields from values
             const dynamicFields = getDynamicFields(values);
 
+            console.log('DYNAMIC: ', dynamicFields)
             const selectedCurrency = values._currency.split('-');
             try {
                 resolve();
@@ -197,8 +198,32 @@ export const InternationalTransfer = (props: Props): * => {
                         {label: 'Country Code', value: values._countryCode},
                         {label: 'Full Name', value: `${values._firstName} ${values._lastName}`},
                         {label: 'mobile', value: values._mobile},
-                        {label: 'Delivery Option', value: values._deliveryOption},
-                        {label: 'Currency', value: values._currency},
+                        {
+                            label: 'Delivery Option',
+                            value: _.find(deliveryOption, {value: values._deliveryOption}).label
+                        },
+                        {
+                            label: 'Currency',
+                            value: _.find(countryCurrencies, {value: values._currency}).label
+                        },
+                        {
+                            label: 'Relationship',
+                            value: _.find(Util.Constants.RELATION_SHIP_LIST, {value: values._relationship}).label
+                        },
+                        ...values?.accountNumber ?
+                            [
+                                {
+                                    label: 'Account Number',
+                                    value: values.accountNumber
+                                }
+                            ] : [],
+                        ...dynamicFields ? dynamicFields.map(key => {
+                            const objKey = Object.keys(key)[0];
+                            return ({
+                                label: objKey,
+                                value: key[objKey]
+                            })
+                        }) : []
                     ],
                     dataToSend: {
                         countryCode: values._countryCode,
@@ -276,7 +301,7 @@ export const InternationalTransfer = (props: Props): * => {
                                        options={countryCurrencies || []}/>
                                 {
                                     values._currency !== '' &&
-                                    <InternationalTransfer_DynamicFields values={values}/>
+                                    <InternationalTransfer_DynamicFields values={values} setFieldValue={setFieldValue}/>
                                 }
                                 <Button label={'Next'} action={handleSubmit} style={{marginTop: 50}}/>
                             </FormBody>

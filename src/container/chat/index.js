@@ -48,6 +48,7 @@ export const Chat = (props: Props) => {
   const [isContactsOpen, setIsContactsOpen] = React.useState(false);
   const [isChatOpen, setIsChatOpen] = React.useState(false);
   const [users, setUsers] = React.useState([]);
+  console.log("contactDetails",reduxState.ContactsList[0].mobile)
 
   for (let i = 0; i < reduxState.ContactsList.length; i++) {
     if (reduxState.ContactsList[i].isURPay == true) {
@@ -69,10 +70,17 @@ export const Chat = (props: Props) => {
     dbRef.on("child_added", val => {
       let person = val.val();
 
-      person.phone = val.key;
+      // person.phone = val.key;
       console.log("this is a person", person.phone);
       console.log("all users",users);
-      users.push({ "name": person.name });
+      //reduxState.ContactsList
+      for (let i =0; i< 3; i++){
+    let phoneNumber = reduxState.ContactsList[i].mobile
+    let firstName = reduxState.ContactsList[i].firstName
+        users.push({"name": firstName, "phone":phoneNumber})
+    console.log("info",phoneNumber,firstName)
+      }
+      users.push({ "name": person.name, "phone":"00966548872403" });
       console.log("users ", users);
       // if (person.phone === User.phone) {
       //   User.name = person.name;
@@ -94,13 +102,13 @@ export const Chat = (props: Props) => {
     // setSelectedContact()
     setIsChatOpen(!isChatOpen);
   };
-  // const closeContactPage = (contacts) => {
-  //   console.log("contact", contacts)
-  //   if (contacts) {
-  //     setSelectedContact(contacts);
-  //   }
-  //   contactsListRef.current.onClose();
-  // };
+  const closeContactPage = (contacts) => {
+    console.log("contact", contacts)
+    if (contacts) {
+      setSelectedContact(contacts);
+    }
+    contactsListRef.current.onClose();
+  };
   console.log("this is from api");
   // console.log("this is the contact the list",reduxState.ContactsList)
   // const [showLoader, setShowLoader] = React.useState(false);
@@ -142,11 +150,13 @@ export const Chat = (props: Props) => {
       <View>
         <TouchableOpacity
           // onPress={setSelectedContact(item.name)}
+          onPressIn={()=>{setSelectedContact(item.phone)}}
           onPress={addChatToggle}
           style={{ padding: 10, borderBottomColor: "#cccccc", borderBottomWidth: 1 }}>
           <Text style={{ fontSize: 20 }}
             //onPress={onPressName.bind(this)}
-                onPress={(event) => setSelectedContact(event._dispatchInstances.memoizedProps.children)}
+            //     onPress={(event) => console.log("itttttt",item.name, event._dispatchInstances.memoizedProps)}
+            //      onPress={() => setSelectedContact(item.phone)}
           >
             {item.name}
           </Text>
@@ -180,9 +190,9 @@ export const Chat = (props: Props) => {
               renderItem={renderRow}
               keyExtractor={item => item.name}
             />
-            <Text>Hello</Text>
           </SafeAreaView>
         </View>
+        <View>
         {/*{*/}
         {/*  isContactsOpen == true &&*/}
         {/*  <SliderModal ref={contactsListRef} onClose={addNewContactToggle} isModal={true}*/}
@@ -193,6 +203,7 @@ export const Chat = (props: Props) => {
         {/*  </SliderModal>*/}
 
         {/*}*/}
+        </View>
         {/*{console.log()}*/}
 
 
@@ -217,14 +228,14 @@ export const Chat = (props: Props) => {
       {/*  <Chat_Item selectedContacts={selectedContacts[0]} ></Chat_Item>*/}
       {/*</PageContainer>*/}
       {/*}*/}
-      {isChatOpen == true &&
+      {isChatOpen == true && selectedContact != "" &&
       <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
         {console.log("con",selectedContact)}
-        <AppHeader headerText={selectedContact} leftIcon={{icon: 'Back', action: goBack}}/>
+        <AppHeader headerText={selectedContact} leftIcon={{icon: 'Back', action: addChatToggle}}/>
         <Chat_Item selectedContact={selectedContact} ></Chat_Item>
       </PageContainer>
       }
     </>
 
   );
-};
+}

@@ -29,13 +29,14 @@ export const Chat_Item = (props: Props) => {
   //need to include messageList state as array such as
   const [messageList, setMessageList] = React.useState([]);
   const [otherChat, setOtherChat]= React.useState("")
+  // setOtherChat()
   console.log("this is props", props.selectedContact);
-  // if (props.selectedContact == "Abdullah") {
-  //   setOtherChat("00966548872403");
+  // if (props.selectedContact =="") {
+  //   setOtherChat("00");
   //
   // }
-  // if (props.selectedContact == "Ali") {
-  //   setOtherChat("00996545330708");
+  // else {
+  //   setOtherChat(props.selectedContact);
   //
   // }
   // const messageList = React.useRef([]);
@@ -53,8 +54,8 @@ export const Chat_Item = (props: Props) => {
       .ref("messages")
       // .child(mobileNumber) //this is the current user phone
       // .child(props.selectedContacts) //this is the person you chat with
-      .child("00966548872403") //this is the current user phone
-      .child("00996545330708") //this is the person you chat with
+      .child(mobileNumber) //this is the current user phone
+      .child(props.selectedContact) //this is the person you chat with
       .on("child_added", value => { //this is when we add messages
         //this need to be change to the useState hooks
         // messageList.current = value.val();
@@ -74,11 +75,11 @@ export const Chat_Item = (props: Props) => {
     // for the sender and for the receiver.
     if (textMessage.length > 0) {
       console.log("this is mobileNumber", mobileNumber);
-      console.log("this is ", otherChat);
+      console.log("this is other ", otherChat);
       let messageID = firebase.database()
         .ref("messages")
-        .child("00996545330708") //this is the current user phone
-        .child("00966548872403") //this is the person you chat with
+        .child(mobileNumber) //this is the current user phone
+        .child(props.selectedContact) //this is the person you chat with
         .push().key;
       let updates = {};
       let message = {
@@ -87,10 +88,10 @@ export const Chat_Item = (props: Props) => {
         from: mobileNumber,
       };
       updates[
-      "messages/" + "00996545330708" + "/" + "00966548872403" + "/" + messageID
+      "messages/" + mobileNumber + "/" + props.selectedContact + "/" + messageID
         ] = message;
       updates[
-      "messages/" + "00966548872403" + "/" + "00996545330708" + "/" + messageID
+      "messages/" + props.selectedContact + "/" + mobileNumber + "/" + messageID
         ] = message;
       firebase
         .database()
@@ -117,8 +118,8 @@ export const Chat_Item = (props: Props) => {
         style={{
           flexDirection: "row",
           width: "80%",
-          alignSelf: item.from === "00966548872403" ? "flex-end" : "flex-start",
-          backgroundColor: item.from === "00966548872403" ? "#00A398" : "#7cb342",
+          alignSelf: item.from === mobileNumber ? "flex-end" : "flex-start",
+          backgroundColor: item.from === mobileNumber ? "#00A398" : "#7cb342",
           // alignSelf: 'flex-end',
           // backgroundColor: '#7cb342',
           borderRadius: 10,

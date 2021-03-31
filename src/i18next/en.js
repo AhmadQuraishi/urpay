@@ -102,7 +102,7 @@ export const en = {
             COUT_BANK_ACCOUNT: 'COUT BANK ACCOUNT',
             PARTNER: 'PARTNER',
             PAY_MERCHANT_QR: 'Merchant QR Payment',
-
+            MERCHANT_REFUND:'Merchant Refund',
         },
         messages: {
             1: 'This field is required',

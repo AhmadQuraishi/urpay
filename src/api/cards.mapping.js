@@ -38,6 +38,7 @@ import type {
 } from './cards.types';
 import moment from 'moment';
 import {object} from 'yup';
+import {Util} from '../util'
 
 let _ = require('lodash');
 
@@ -949,22 +950,7 @@ class CardsMapping {
                 body: null,
             });
         }
-        let formData;
-        if (body.RiskPreferences === undefined) {
-            formData = [
-                {
-                    RestrictionPeriod: {
-                        DateTimeFrom: moment(),
-                        DateTimeTo: moment().add(1, 'year'),
-                    },
-                    CountryRestrictions: {AllAllowed: true},
-                    TransactionTypeRestrictions: {
-                        AllowedList: ['1', '3'],
-                    },
-                },
-            ];
-        } else {
-            formData = body.RiskPreferences.map(element => ({
+        let formData = body.RiskPreferences.map(element => ({
                 RestrictionPeriod: {
                     DateTimeFrom: element.RestrictionPeriod?.DateTimeFrom,
                     DateTimeTo: element.RestrictionPeriod?.DateTimeTo,
@@ -985,12 +971,12 @@ class CardsMapping {
                     AllowedList: element.TransactionTypeRestrictions?.AllowedList,
                 },
             }));
-        }
-        return ({
+        let countries = Util.Functions.getAllowedCountries(formData[0].CountryRestrictions)
+            return ({
             body: {
                 DateTimeFrom: formData[0].RestrictionPeriod.DateTimeFrom,
                 DateTimeTo: formData[0].RestrictionPeriod.DateTimeTo,
-                allowedCountries: formData[0].CountryRestrictions.AllAllowed === true ? ['All'] : formData[0].CountryRestrictions?.NoneAllowed === true ? [] : formData[formData.length - 1].CountryRestrictions.AllowedList,
+                allowedCountries:countries,
                 transactions: {
                     atm: formData[0].TransactionTypeRestrictions.NoneAllowed === false ? formData[0].TransactionTypeRestrictions.AllowedList.indexOf('1') > -1 : false,
                     eComm: formData[0].TransactionTypeRestrictions.NoneAllowed === false ? formData[0].TransactionTypeRestrictions.AllowedList.indexOf('3') > -1 : false,
@@ -1000,6 +986,9 @@ class CardsMapping {
     }
 
     cardRiskPreferencesManageReq(req) {
+        if (req.CountryRestrictions[0] !== 'All'){
+            req.CountryRestrictions.push('682')
+        }
         return ({
             Vpan: req.Vpan,
             CustomerCode: req.CustomerCode,

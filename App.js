@@ -8,6 +8,7 @@
  */
 import 'react-native-gesture-handler';
 import React from 'react';
+import {NativeModules} from 'react-native';
 import axios from 'axios';
 import {Provider, connect} from 'react-redux';
 import {createStore} from 'redux';
@@ -102,6 +103,10 @@ class App extends React.Component<{}, StatesTypes> {
         if (I18nManager.isRTL && lang === Util.Constants.LANGUAGES.EN) {
             Util.Functions.ChangeLanguage(Util.Constants.LANGUAGES.EN, false);
         }
+
+
+        //Native Module Test
+        NativeModules.AppleWallet.TestPrint("khaled Jabari")
     }
 
     logUserOut = async () => {

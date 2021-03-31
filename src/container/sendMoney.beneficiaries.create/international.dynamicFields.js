@@ -81,6 +81,9 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         if (!value && field.mandatory === true) {
             error = 'Please enter';
         }
+        if (value && (value.length > field.maxLength || value.length < field.minLength)) {
+            error = 'Please enter a valid value';
+        }
         return error;
     };
 
@@ -151,7 +154,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                         case API.CONSTANTS.MONEYGRAM_DATA_TYPES.DEC:
                         case API.CONSTANTS.MONEYGRAM_DATA_TYPES.INT:
                             let keyboardType;
-                            if (field.fiedlType === API.CONSTANTS.MONEYGRAM_DATA_TYPES.INT || API.CONSTANTS.MONEYGRAM_DATA_TYPES.DEC) {
+                            if (field.fieldType === API.CONSTANTS.MONEYGRAM_DATA_TYPES.INT || field.fieldType === API.CONSTANTS.MONEYGRAM_DATA_TYPES.DEC) {
                                 keyboardType = 'numeric';
                             } else {
                                 keyboardType = 'default';

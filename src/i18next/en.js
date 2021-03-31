@@ -543,6 +543,7 @@ export const en = {
                 ' \n' +
                 '- Resolution period (60-day maximum)\n' +
                 '- Wrong dispute fee (SAR 50)',
+            17:'One of the Currencies should be SAR'
 
         },
     },

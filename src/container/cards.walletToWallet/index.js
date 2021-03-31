@@ -112,6 +112,7 @@ export const Card_WalletToWallet = (props: Props) => {
         to: { isWallet: null },
         from: { isWallet: x.isMainWallet, account: x.account },
       };
+      setTransferAbility(true);
     } else {
             result = {
               ...selectedAccounts,

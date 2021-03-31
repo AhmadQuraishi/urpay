@@ -39,7 +39,9 @@ export const CreateBeneficiary_Success = (props: Props) => {
                                    {label: 'Done', action: closePage},
                                ]}
                                tabsActions={[
-                                   {label: 'Send', action: sendMoney, icon: 'SendMoney_Menu'},
+                                   ...props.route.params.data.bankCode ? [
+                                       {label: 'Send', action: sendMoney, icon: 'SendMoney_Menu'}
+                                   ] : [],
                                ]}/>
             {
                 showSendMoney === true &&

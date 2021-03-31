@@ -84,8 +84,9 @@ export const Pages_SuccessPage = (props: Props): any => {
 
                 </Text>
                 {
-                    props.tabsActions && props.tabsActions.length &&
-                    <TabsActions actions={props.tabsActions}/>
+                    props.tabsActions && props.tabsActions.length > 1 ?
+                        <TabsActions actions={props.tabsActions}/>
+                        : null
                 }
                 {
                     props.actionButton && props.actionButton.map((butt, index) => {

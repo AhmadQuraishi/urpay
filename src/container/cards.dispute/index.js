@@ -27,6 +27,9 @@ import { SelectInput } from "../../components/inputFields/SelectInput";
 
 type Props = {
   ItemId: string,
+  Channel:string,
+  InstitutionCode: string,
+  action:string,
 
 };
 

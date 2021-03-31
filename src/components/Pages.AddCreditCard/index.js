@@ -19,6 +19,7 @@ import {useTranslation} from 'react-i18next';
 import {Button_Icon} from '../Button.Icon';
 import PageContainer from '../PageContainer';
 import {AppHeader} from '../AppHeader';
+import style from "../../container/profile/style";
 
 
 type Props = {
@@ -28,7 +29,8 @@ type Props = {
 export const Pages_AddCreditCard = (props: Props) => {
     const dispatch = useDispatch();
     const {t} = useTranslation();
-    const refsList = {cardName: React.useRef(), expiry: React.useRef(), cvv: React.useRef()};
+    const [saveCard,setSaveCard]=React.useState(false)
+    const refsList = {cardName: React.useRef(), expiry: React.useRef(), cvv: React.useRef(),cardAlies:React.useRef()};
     const [cardDetails, setCardDetails] = React.useState({num: '', name: ''});
 
     /**
@@ -73,9 +75,12 @@ export const Pages_AddCreditCard = (props: Props) => {
                 cardNumber: '',
                 expiry: '',
                 cvv: '',
+                cardAlias:"",
+                isPrimary:false,
+                saveCard:saveCard
             }} onSubmit={onSubmit} validateSchema={Util.FormValidations.addCard}>
                 {
-                    ({handleSubmit, isSubmitting, values}) => {
+                    ({handleSubmit, isSubmitting, values ,setFieldValue}) => {
                         return (
                             <FormBody handleKeyboard={true}>
                                 <Cards_CreditCard cardNum={values.cardNumber || 'XXXXXXXXXXXXXXXX'}
@@ -118,11 +123,37 @@ export const Pages_AddCreditCard = (props: Props) => {
                                                placeholder={'XXX'}
                                                style={{marginBottom: 10, flex: 1}}/>
                                     </View>
-
+                                    <View style={{flexDirection:"row", justifyContent:"space-between"}}>
+                                        <Text size={6} weight={'light'} style={[style.label]}>{props.label}</Text>
+                                        <Switcher
+                                          value={saveCard}
+                                          upperFunction={(value)=>{setFieldValue("isPrimary",value)
+                                              setSaveCard(value)}}
+                                        />
+                                    </View>
+                                    <Field forwardRef={refsList.cardAlias}
+                                           name={'cardAlias'}
+                                           component={InputField}
+                                           label={'Nik Name'}
+                                           disabled={!saveCard}
+                                           blurOnSubmit={false}
+                                           placeholder={'NikName'}
+                                           style={{marginBottom: 10}}
+                                          maxLength={16}/>
+                                    <View style={{flexDirection:"row", justifyContent:"space-between"}}>
+                                        <Text size={6} weight={'light'} style={[style.label]}>set it as Primary cards</Text>
+                                        <Switcher
+                                          disabled={!saveCard}
+                                          value={values.isPrimary}
+                                          upperFunction={(value)=>{setFieldValue("isPrimary",value)}}
+                                        />
+                                    </View>
                                     <Button label={'Submit'} action={handleSubmit} type={'primary'}
                                             style={{marginTop: 30, marginBottom: 30}}/>
                                     <View style={{flex: 1}}/>
                                 </View>
+
+
                             </FormBody>
                         );
                     }

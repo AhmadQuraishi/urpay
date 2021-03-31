@@ -3,13 +3,15 @@ import * as React from 'react';
 import {TouchableOpacity, View} from 'react-native';
 import style from "./style";
 import Text from "../Text";
-import {AppStyles} from "../../App.style";
+import { AppStyles } from "../../App.style";
 import Icon from "../Icons";
 
 
 type Props = {
-    goBack: ()=>void,
-    addCard: ()=>void,
+  goBack: ()=>void,
+  addCard: ()=>void,
+  savedCards:any,
+  removeCard:()=>void
 };
 export const TopupProcess_SelectCard = (props: Props) => {
     return (
@@ -37,20 +39,16 @@ export const TopupProcess_SelectCard = (props: Props) => {
                     <Icon name={'RightArrow'} width={15} height={15} fill={'black'}/>
                 </View>
             </View>
-            <View style={style.row}>
-                <View>
-                    <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_1, marginBottom: 5}}>
-                        Ali Bashiti
-                    </Text>
-                    <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
-                        234 XXXX XXXX
-                    </Text>
-                </View>
-                <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                    <Icon name={'Visa'} width={30} height={30} fill={'black'} style={{marginRight: 5}}/>
-                    <Icon name={'RightArrow'} width={15} height={15} fill={'black'}/>
-                </View>
             </View>
-        </View>
-    );
+          </TouchableOpacity>
+       )}
+</ScrollView>
+      </View>
+      <View style={[style.bottomRow,{justifyContent:"center"}]}>
+          <Text size={5} weight={"regular"} style={{ color:"red", marginBottom: 5,textAlign:"center" }}>
+          Press and hold to Delete an Item
+          </Text>
+      </View>
+    </View>
+  );
 };

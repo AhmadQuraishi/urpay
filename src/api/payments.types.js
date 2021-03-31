@@ -10,6 +10,14 @@ export interface PaymentsInterface {
     confirmCardTopUp(req: ConfirmCardTopUpReqType): Promise<{ body: ConfirmCardTopUpResType } & APIResponseType>,
 
     executeApplePay(req: ExecuteApplePayReqType): Promise<{ body: ExecuteApplePayResType } & APIResponseType>,
+
+    getConsumerSavedCard(req:GetConsumerSavedCardReqType): Promise<{body:GetConsumerSavedCardResType} & APIResponseType>
+
+    createSavedCard(req:CreateSavedCardReqType): Promise<{body:CreateSavedCardResType} & APIResponseType>
+
+    deleteSavedCard(req: DeleteSavedCardReqType): Promise<{body:DeleteSavedCardReqType}& APIResponseType>
+
+    updateSavedCard(req:UpdateSavedCardReqType):Promise<{body:UpdateSavedCardResType}& APIResponseType>
 }
 
 
@@ -83,3 +91,55 @@ export type ExecuteApplePayResType = {
     status: string,
     txnRefNum: string,
 }
+
+export type GetConsumerSavedCardReqType={
+    consumerPartyId?:string ,
+    consumerUserId?:string,
+    savedCardId?:string
+}
+
+export type GetConsumerSavedCardResType = {
+            cardAlias: string,
+            isPrimary?: boolean,
+            maskedCardNumber: string,
+            type: "TOP-UP",
+            savedCardId: string
+        }[]
+
+export type CreateSavedCardReqType={
+    type: "Credit",
+    cardAlias: string,
+    isPrimary?: true,
+    cardNumber: string,
+    expiryMonth: string,
+    expiryYear: string
+}
+
+
+export type CreateSavedCardResType={
+    savedCardId?:string
+}
+
+export type DeleteSavedCardReqType ={
+    consumerId: string,
+    savedCardId:string
+
+
+}
+
+export type DeleteSavedCardResType={
+
+}
+
+export type UpdateSavedCardReqType={
+    cardAlias: string,
+    consumerPartyId: string,
+    consumerUserId: string,
+    isPrimary?: boolean,
+    savedCardId: string
+}
+export type UpdateSavedCardResType={
+    savedCardId: string
+}
+
+

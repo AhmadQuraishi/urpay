@@ -12,8 +12,9 @@ class Ut {
     /**
      * This function will be called after language initialization
      */
-    initializeLang() {
+    initializeLang(i18n) {
         this.FormValidations = new FormValidations();
+        this.Constants.initializeLang(i18n)
     }
 
     Constants = Constants;

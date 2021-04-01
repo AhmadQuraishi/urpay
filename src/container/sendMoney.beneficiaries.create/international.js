@@ -35,6 +35,7 @@ export type InternationalStaticFields = {
     _mobile: string,
     _phoneCountryCode: string,
     _relationship: string,
+    _other:string
 }
 
 type Props = {};
@@ -209,6 +210,7 @@ export const InternationalTransfer = (props: Props): * => {
                         deliveryOption: values._deliveryOption,
                         nickName: values._nickname,
                         relationship: values._relationship,
+                        otherRelationship:values.other,
                         receiverPhoneCountryCode: values._phoneCountryCode ? values._phoneCountryCode.split('-')[0] : undefined,
                         type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
                         agentId: selectedCurrency.length > 1 ? selectedCurrency[1] : undefined,

@@ -16,13 +16,15 @@ import Text from '../../components/Text';
 import InputField from '../../components/inputFields/TextInputField';
 import {DatePicker} from '../../components/inputFields/DatePicker';
 import {Util} from '../../util';
+import {useTranslation} from 'react-i18next';
+
 
 
 type Props = {
     values: Object,
 };
 export const InternationalTransfer_DynamicFields = (props: Props) => {
-
+    const {t} = useTranslation();
     const [dynamicFields, setDynamicFields] = React.useState(null);
 
     React.useEffect(() => {
@@ -113,7 +115,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
             <Field name={`_nickname`} label={'Nickname'} keyboardType={'default'}
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
-                   style={style.fieldStyle}/>
+                   maxLength={15}                   style={style.fieldStyle}/>
             <Field name={`_firstName`} label={'First Name'} keyboardType={'default'}
                    component={InputField} placeholder={'Please enter'}
                    validate={validateStaticFields.bind(this, 'mandatory')}
@@ -134,6 +136,14 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    component={SelectInput} options={Util.Constants.RELATION_SHIP_LIST}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
+            {
+                props.values._relationship === '005' &&
+                <Field name={'_other'} placeholder={t('beneficiaries.messages.5')} type={'text'}
+                       keyboardType={'default'}
+                       validate={validateStaticFields.bind(this, 'mandatory')}
+                       label={t('beneficiaries.other')} style={style.fieldStyle}
+                       component={InputField}/>
+            }
 
             {
                 dynamicFields.map((field, index) => {

@@ -34,7 +34,7 @@ import type {
     ForexRateReqType,
     ValidateCardLoadReqType,
     ExecuteCardLoadReqType,
-    ValidateCardUnLoadReqType, ExecuteCardUnLoadReqType, CardExchangeCurrencyReqType, CardAuthParamUpdateReqType,
+    ValidateCardUnLoadReqType, ExecuteCardUnLoadReqType, CardExchangeCurrencyReqType, CardIssuanceValidateReqType,CardAuthParamUpdateReqType
 } from './cards.types';
 import moment from 'moment';
 import {object} from 'yup';
@@ -1067,7 +1067,6 @@ class CardsMapping {
         });
     }
 
-
     cardPinManageReq(req: CardPinManageReqType): any {
         return ({
             Vpan: req.vPan,
@@ -1221,6 +1220,37 @@ class CardsMapping {
 
             },
         });
+    }
+
+    cardIssuanceValidateReq(req: CardIssuanceValidateReqType): any {
+        return ({
+            cardProduct: req.cardProduct,
+            cardType: req.cardType,
+            consumerId: req.consumerId,
+            embossingName: req.embossingName,
+            transactionRequestType: req.txnRequestType,
+            walletNumber: req.walletNumber,
+        });
+    }
+
+    cardIssuanceValidateRes(res): any {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: {
+                    feeAmt: body.fees[0].feeAmount.value,
+                    feeCurrency: body.fees[0].feeAmount.currency,
+                    vatAmt: body.fees[0].vatAmount.value,
+                    vatCurrency: body.fees[0].vatAmount.currency,
+                },
+            });
+        }
     }
 
     creditCardTransactionsInquiryReq(req: CreditCardTransactionsInquiryReqType): any {

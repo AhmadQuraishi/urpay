@@ -201,7 +201,7 @@ export const Cards = (props: Props) => {
                     // duration: 1000,
                     useNativeDriver: true,
                 }));
-            ySize = ySize + 100;
+            ySize = ySize + 50;
             setTop(ySize);
         }
         setAnimationListTransform(transformArray);
@@ -271,7 +271,7 @@ export const Cards = (props: Props) => {
         for (let x = 0; x < data.length; x++) {
 
             transformArray.push(Animated.spring(animationListTransform[index], {
-                toValue: {x: 0, y: 40 - (68 * index)},
+                toValue: {x: 0, y: 40 - (300 * index)},
                 // duration: 1500,
                 useNativeDriver: true,
             }));
@@ -297,6 +297,7 @@ export const Cards = (props: Props) => {
     };
 
     const navigateToDetails = () => {
+        console.log("Navigated");
         setShowCardDetails(true);
     };
 

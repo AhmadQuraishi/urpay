@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {TouchableOpacity, View} from 'react-native';
+import { Platform, TouchableOpacity, View } from "react-native";
 import style from './style';
 import LinearGradient from 'react-native-linear-gradient';
 import {AppStyles} from '../../App.style';
@@ -106,7 +106,7 @@ export const Cards_CreditCard2 = (props: Props) => {
             {
                 props.cardDetails ? (
                     <View>
-                        <TouchableOpacity onPress={props.onDetailsPress} style={{ top: 170 }}>
+                        <TouchableOpacity onPress={props.onDetailsPress} style={{ top:Platform.OS==="ios"?170:0,marginTop:Platform.OS==="ios"?0:40}}>
                             <View style={style.centerTab}>
                                 <Card style={style.cardTab}>
                                     <Text style={style.tabText}>{t("general.cardInformation")}</Text>

@@ -90,7 +90,7 @@ export const Beneficiaries_SendMoney_Confirm = (props: Props): * => {
                         <Text size={8} style={style.profileHeaderLabel}>{params.profileShowingName}</Text>
                     </View>
                 </GradientContainer>
-                <ScrollView showsVerticalScrollIndicator={false} style={[style.main]} contentContainerStyle={{flex: 1}}>
+                <ScrollView showsVerticalScrollIndicator={false} style={[style.main]} contentContainerStyle={{paddingBottom:80}}>
                     <View style={{flex: 1}}>
                         {
                             params.details.map((item, index) => {
@@ -104,7 +104,7 @@ export const Beneficiaries_SendMoney_Confirm = (props: Props): * => {
 
                     <View>
                         <Button label={t('moneyGram.confirm')} action={onConfirm} type={'primary'}
-                                style={{marginBottom: 10, marginTop: 50,alignSelf:'center'}}/>
+                                style={{marginTop: 50,alignSelf:'center'}}/>
                     </View>
                 </ScrollView>
             </PageContainer>

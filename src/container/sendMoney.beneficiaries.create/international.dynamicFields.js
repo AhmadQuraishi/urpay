@@ -3,6 +3,7 @@ import * as React from 'react';
 import {View} from 'react-native';
 import _ from 'lodash';
 import {allCountries} from 'country-telephone-data';
+import CountriesISO from 'country-iso-3-to-2';
 import API from '../../api';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {AppStyles} from '../../App.style';
@@ -21,6 +22,7 @@ import {useTranslation} from 'react-i18next';
 
 type Props = {
     values: Object,
+    setFieldValue(name: string, value: string): void,
 };
 export const InternationalTransfer_DynamicFields = (props: Props) => {
     const {t} = useTranslation();
@@ -29,6 +31,22 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
     React.useEffect(() => {
         getDynamicFields();
     }, [props.values._currency]);
+
+    React.useEffect(() => {
+        if (props.values._countryCode) {
+            const countries = _.sortBy(allCountries, x => (x.name));
+            const phoneCountryCodesList = countries.map((v, index) => ({
+                label: `+${v.dialCode} - ${v.name}`,
+                countryCode: v.iso2,
+                value: `${v.dialCode}-${index}`,
+            }));
+            const obj = _.find(phoneCountryCodesList, {countryCode: CountriesISO(props.values._countryCode).toLowerCase()})
+            if (obj) {
+                props.setFieldValue('_phoneCountryCode', obj.value);
+            }
+        }
+    }, [dynamicFields])
+
 
     const getDynamicFields = async () => {
         try {
@@ -82,6 +100,9 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         if (!value && field.mandatory === true) {
             error = t('beneficiaries.pleaseEnter');
         }
+        if (value && (value.length > field.maxLength || value.length < field.minLength)) {
+            error = 'Please enter a valid value';
+        }
         return error;
     };
 
@@ -94,14 +115,27 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
     };
 
 
-    const validateStaticFields = (validationType: 'mandatory' | 'email', value) => {
+    const validateStaticFields = (validationType: 'mandatory' | 'email' | 'english', value) => {
+        console.log('VALIDATE: ', validationType, value);
         let error;
         switch (validationType) {
             case 'mandatory':
                 if (!value) {
                     error = t('beneficiaries.pleaseEnter');
                 }
+                break;
+            case 'english':
+                if (!value) {
+                    error = 'Please enter';
+                }else {
+                    const reg = new RegExp('^[a-zA-Z0-9]+$');
+                    if (reg.test(value) === false) {
+                        error = 'Please enter a valid value';
+                    }
+                }
+
         }
+        console.log('REUR: ', error)
         return error;
     };
 
@@ -117,11 +151,11 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    style={style.fieldStyle}/>
             <Field name={`_firstName`} label={t('beneficiaries.firstName')} keyboardType={'default'}
                    component={InputField} placeholder={t('beneficiaries.pleaseEnter')}
-                   validate={validateStaticFields.bind(this, 'mandatory')}
+                   validate={validateStaticFields.bind(this, 'english')}
                    style={style.fieldStyle}/>
             <Field name={`_lastName`} label={t('beneficiaries.lastName')} keyboardType={'default'}
                    component={InputField} placeholder={t('beneficiaries.pleaseEnter')}
-                   validate={validateStaticFields.bind(this, 'mandatory')}
+                   validate={validateStaticFields.bind(this, 'english')}
                    style={style.fieldStyle}/>
             <Field name={`_phoneCountryCode`} label={t('beneficiaries.phoneCode')} type={'searchable'} keyboardType={'numeric'}
                    component={SelectInput} options={getPhoneCountryCode()} placeholder={t('beneficiaries.pleaseSelect')}
@@ -153,7 +187,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                         case API.CONSTANTS.MONEYGRAM_DATA_TYPES.DEC:
                         case API.CONSTANTS.MONEYGRAM_DATA_TYPES.INT:
                             let keyboardType;
-                            if (field.fiedlType === API.CONSTANTS.MONEYGRAM_DATA_TYPES.INT || API.CONSTANTS.MONEYGRAM_DATA_TYPES.DEC) {
+                            if (field.fieldType === API.CONSTANTS.MONEYGRAM_DATA_TYPES.INT || field.fieldType === API.CONSTANTS.MONEYGRAM_DATA_TYPES.DEC) {
                                 keyboardType = 'numeric';
                             } else {
                                 keyboardType = 'default';

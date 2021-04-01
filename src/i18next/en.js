@@ -108,7 +108,6 @@ export const en = {
             PLATINUM_CARD_ISSUANCE: 'PLATINUM',
             CLASSIC_CARD_ISSUANCE: 'CLASSIC',
         },
-    },
         messages: {
             1: 'This field is required',
             2: 'Set your biometrics for easier future login',
@@ -456,7 +455,6 @@ export const en = {
         saveAndSend: 'Save & Send',
         saveAndexit: 'Save & Exit',
         save: 'Save',
-        relationship: 'Relationship',
         other: 'Other',
         internationalCreation: {
             country: 'Country',
@@ -515,7 +513,6 @@ export const en = {
             2: 'All notifications has been cleared successfully',
             3: 'Notification has been deleted successfully',
         },
-
     },
     transactions: {
         transactions: 'Transactions',

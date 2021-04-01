@@ -5,8 +5,7 @@ import React from 'react';
 import Keychain from 'react-native-keychain';
 import API from '../api';
 import {Util} from './index';
-import i18n from '../i18next/i18n';
-
+import i18n from "../i18next/i18n";
 class Constants {
 
     constructor(): * {
@@ -312,8 +311,8 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         {label: 'Tax ID', value: 'TAX'},
     ];
 
-    MONEY_GRAM_PURPOSE_OF_TRANSFER = [
-        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.BUSINESS_EXPENSE'), value: 'BUSINESS_EXPENSE'},
+     MONEY_GRAM_PURPOSE_OF_TRANSFER = [
+        {label: `${t('moneyGram.exchangeRate')}`, value: 'BUSINESS_EXPENSE'},
         {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.DONATION'), value: 'DONATION'},
         {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.EDUCATION_TRAIN'), value: 'EDUCATION_TRAIN'},
         {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.GIFT'), value: 'GIFT'},
@@ -327,7 +326,8 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.PURCHASE_GOODS'), value: 'PURCHASE_GOODS'},
         {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.SALARY'), value: 'SALARY'},
         {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.I_DO_NOT_KNOW'), value: 'I_DO_NOT_KNOW'},
-    ];
+
+     ];
 
     MONEY_GRAM_CANCEL_REASON = [
         {label: 'NO RCV LOC', value: 'NO_RCV_LOC'},
@@ -336,7 +336,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         {label: 'INCORRECT AMT', value: 'INCORRECT_AMT'},
         {label: 'MS NOT USED', value: 'MS_NOT_USED'},
     ];
-
+    //
     MONEY_GRAM_INTENDED_USE = [
         {label: i18n.t('moneyGram.INTENDED_USE.BUSINESS_RELATED'), value: 'BUSINESS_RELATED'},
         {label: i18n.t('moneyGram.INTENDED_USE.CHARITY_SUPPORT'), value: 'CHARITY_SUPPORT'},
@@ -344,7 +344,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         {label: i18n.t('moneyGram.INTENDED_USE.THIRD_PARTY'), value: 'THIRD_PARTY'},
     ];
     MONEY_GRAM_OCCUPATION_OPTIONS = [
-        {label: t('moneyGram.OCCUPATION_OPTIONS.ADMIN'), value: 'ADMIN'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.ADMIN'), value: 'ADMIN'},
         {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.AGRICULTURE'), value: 'AGRICULTURE'},
         {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.AUTOMOTIVE_SALES'), value: 'AUTOMOTIVE_SALES'},
         {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.BANKING'), value: 'BANKING'},

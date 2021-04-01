@@ -78,6 +78,10 @@ export const Chat = (props: Props) => {
     //   console.log("this is a person", person.phone);
     //   console.log("all users", users);
     //   //reduxState.ContactsList
+
+
+    /* this should return the list of the contact that the user previously had a chat with
+    *  */
       for (let i = 0; i < 3; i++) {
         let phoneNumber = reduxState.ContactsList[i].mobile;
         let firstName = reduxState.ContactsList[i].firstName;
@@ -199,6 +203,8 @@ export const Chat = (props: Props) => {
           {/*</SafeAreaView>*/}
         </View>
         <View>
+          {/*need to fix the URPayContacts to bbe able to get a new UR contact*/}
+          {/*and start a conversation with*/}
           {
             isContactsOpen == true &&
             <SliderModal ref={contactsListRef} onClose={addNewContactToggle} isModal={true}

@@ -31,6 +31,7 @@ export const Dashboard_TopSection = (props: Props): * => {
   // UNSAFE_componentWillMount() {
     // Initialize Firebase
   React.useEffect(()=>{
+
     const config = {
       apiKey: "AIzaSyBa4DlyvSx1yxyebmWvzbvC7s3UqmrqIOA",
       authDomain: "cloud-messaging-86581.firebaseapp.com",
@@ -41,7 +42,12 @@ export const Dashboard_TopSection = (props: Props): * => {
       appId: ":594438218163:android:c28cb4e1960892a73a6bc6",
       // measurementId: MEASUMENT_ID,
     };
-    firebase.initializeApp(config);
+    // firebase.initializeApp(config);
+    if (!firebase.apps.length) {
+      firebase.initializeApp(config);
+    }else {
+      firebase.app(); // if already initialized, use that one
+    }
   },[]);
     // const config = {
     //   apiKey: "AIzaSyBa4DlyvSx1yxyebmWvzbvC7s3UqmrqIOA",

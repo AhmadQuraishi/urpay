@@ -1,41 +1,40 @@
 {
   "project_info": {
-    "project_number": "750714076268",
-    "firebase_url": "https://newco-wallet-dev.firebaseio.com",
-    "project_id": "newco-wallet-dev",
-    "storage_bucket": "newco-wallet-dev.appspot.com"
+    "project_number": "594438218163",
+    "project_id": "cloud-messaging-86581",
+    "storage_bucket": "cloud-messaging-86581.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:750714076268:android:8bd196bcc02afcb79aac49",
+        "mobilesdk_app_id": "1:594438218163:android:c28cb4e1960892a73a6bc6",
         "android_client_info": {
-          "package_name": "com.dwp"
+          "package_name": "com.test.cloudMessage"
         }
       },
       "oauth_client": [
         {
-          "client_id": "750714076268-bilnllekm2lahm0u603gshdfa7p7r28o.apps.googleusercontent.com",
+          "client_id": "594438218163-vogbflmkeplsdt1ouotbg2m23ucdtv49.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyCmHn63ui8zKvDp8D8DNoeCrWHmsufn6nw"
+          "current_key": "AIzaSyBa4DlyvSx1yxyebmWvzbvC7s3UqmrqIOA"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "750714076268-bilnllekm2lahm0u603gshdfa7p7r28o.apps.googleusercontent.com",
+              "client_id": "594438218163-vogbflmkeplsdt1ouotbg2m23ucdtv49.apps.googleusercontent.com",
               "client_type": 3
             },
             {
-              "client_id": "750714076268-fg99kl0jjgaru91g58i7jkjh1mo8v1ui.apps.googleusercontent.com",
+              "client_id": "594438218163-c84inrrtq1722rrfsjg9f1kd3vqtv717.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "org.reactjs.native.RAJHI"
+                "bundle_id": "com.test.cloudMessage"
               }
             }
           ]

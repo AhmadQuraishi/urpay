@@ -17,6 +17,7 @@ import firebase from "firebase";
 import type { ReducerTypes } from "../../redux/redux.reducers";
 import { useSelector } from "react-redux";
 import style from "../requests.bulkRequest/style";
+import database from '@react-native-firebase/database';
 
 type Props = {
   selectedContact: string,
@@ -49,8 +50,7 @@ export const Chat_Item = (props: Props) => {
   React.useEffect(() => {
     console.log("phone number", mobileNumber);
     console.log("another user number", props.selectedContact);
-    firebase
-      .database()
+    firebase.database()
       .ref("messages")
       // .child(mobileNumber) //this is the current user phone
       // .child(props.selectedContacts) //this is the person you chat with
@@ -93,8 +93,7 @@ export const Chat_Item = (props: Props) => {
       updates[
       "messages/" + props.selectedContact + "/" + mobileNumber + "/" + messageID
         ] = message;
-      firebase
-        .database()
+      database()
         .ref()
         .update(updates);
       setTextMessage("");
@@ -151,7 +150,7 @@ export const Chat_Item = (props: Props) => {
         <FlatList
           style={{ padding: 10, height: height * 0.3 }}
           data={messageList}
-          renderItem={renderRow}
+          renderItem={(renderRow)}
           keyExtractor={(item, index) => index.toString()}
         />
         <View
@@ -193,21 +192,6 @@ export const Chat_Item = (props: Props) => {
     </KeyboardAvoidingView>
   );
 };
-{/*<TouchableOpacity*/
-}
-{/*  onPress={this.sendMessage}*/
-}
-{/*  style={{paddingBottom: 10, marginLeft: 5}}>*/
-}
-{/*  <Image*/
-}
-{/*    source={require('../images/send-button.png')}*/
-}
-{/*    style={{width: 20, height: 20, marginRight: 5, marginLeft: 5}}*/
-}
-{/*  />*/
-}
-{/*</TouchableOpacity>*/
-}
+
 
 

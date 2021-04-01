@@ -18,6 +18,7 @@ import { Chat_Item } from "./item";
 import PageContainer from "../../components/PageContainer";
 import { AppHeader } from "../../components/AppHeader";
 import { useTranslation } from "react-i18next";
+// import database from '@react-native-firebase/database';
 // import style from './style';
 // import {AppHeader} from '../../components/AppHeader';
 // import API from '../../api';
@@ -48,7 +49,7 @@ export const Chat = (props: Props) => {
   const [isContactsOpen, setIsContactsOpen] = React.useState(false);
   const [isChatOpen, setIsChatOpen] = React.useState(false);
   const [users, setUsers] = React.useState([]);
-  console.log("contactDetails",reduxState.ContactsList[0].mobile)
+  console.log("contactDetails", reduxState.ContactsList[0].mobile);
 
   for (let i = 0; i < reduxState.ContactsList.length; i++) {
     if (reduxState.ContactsList[i].isURPay == true) {
@@ -61,40 +62,43 @@ export const Chat = (props: Props) => {
 
   }
   React.useEffect(() => {
+    // this.renderRow(item)
     // Your code here
     // we need to retrive the the users we previously message
     // firebase.database().ref(user phone number).key() which should bring all the
     // phone number of the other users and should show a the name that assosiated with that number
     // we might need to use the forEach to implement that.
     let dbRef = firebase.database().ref("users");
-    dbRef.on("child_added", val => {
-      let person = val.val();
-
-      // person.phone = val.key;
-      console.log("this is a person", person.phone);
-      console.log("all users",users);
-      //reduxState.ContactsList
-      for (let i =0; i< 3; i++){
-    let phoneNumber = reduxState.ContactsList[i].mobile
-    let firstName = reduxState.ContactsList[i].firstName
-        users.push({"name": firstName, "phone":phoneNumber})
-    console.log("info",phoneNumber,firstName)
+    // dbRef.on("child_added", val => {
+    //
+    //   let person = val.val();
+    //   console.log("this is person",person)
+    //
+    //   // person.phone = val.key;
+    //   console.log("this is a person", person.phone);
+    //   console.log("all users", users);
+    //   //reduxState.ContactsList
+      for (let i = 0; i < 3; i++) {
+        let phoneNumber = reduxState.ContactsList[i].mobile;
+        let firstName = reduxState.ContactsList[i].firstName;
+        users.push({ "name": firstName, "phone": phoneNumber });
+        console.log("info", phoneNumber, firstName);
       }
-      users.push({ "name": person.name, "phone":"00966548872403" });
-      console.log("users ", users);
-      // if (person.phone === User.phone) {
-      //   User.name = person.name;
-      //   console.log(person.name)
-      //   // setUsers(person.name)
-      // } else {
-      //   // setUsers(prevUsers => {
-      //   //   return {
-      //   //     users: [...prevUsers.users, person],
-      //   //   };
-      //   // });
-      // }
-    });
-  }, []);
+    //   users.push({ "name": person.name, "phone": "966585822545" });
+    //   console.log("users ", users);
+    //   // if (person.phone === User.phone) {
+    //   //   User.name = person.name;
+    //   //   console.log(person.name)
+    //   //   // setUsers(person.name)
+    //   // } else {
+    //   //   // setUsers(prevUsers => {
+    //   //   //   return {
+    //   //   //     users: [...prevUsers.users, person],
+    //   //   //   };
+    //   //   // });
+    //   // }
+    // });
+  }, [users]);
   const addNewContactToggle = () => {
     setIsContactsOpen(!isContactsOpen);
   };
@@ -103,7 +107,7 @@ export const Chat = (props: Props) => {
     setIsChatOpen(!isChatOpen);
   };
   const closeContactPage = (contacts) => {
-    console.log("contact", contacts)
+    console.log("contact", contacts);
     if (contacts) {
       setSelectedContact(contacts);
     }
@@ -150,7 +154,9 @@ export const Chat = (props: Props) => {
       <View>
         <TouchableOpacity
           // onPress={setSelectedContact(item.name)}
-          onPressIn={()=>{setSelectedContact(item.phone)}}
+          onPressIn={() => {
+            setSelectedContact(item.phone);
+          }}
           onPress={addChatToggle}
           style={{ padding: 10, borderBottomColor: "#cccccc", borderBottomWidth: 1 }}>
           <Text style={{ fontSize: 20 }}
@@ -184,25 +190,25 @@ export const Chat = (props: Props) => {
 
         </TouchableOpacity>
         <View>
-          <SafeAreaView>
+          {/*<SafeAreaView>*/}
             <FlatList
               data={users}
-              renderItem={renderRow}
+              renderItem={(renderRow)}
               keyExtractor={item => item.name}
             />
-          </SafeAreaView>
+          {/*</SafeAreaView>*/}
         </View>
         <View>
-        {/*{*/}
-        {/*  isContactsOpen == true &&*/}
-        {/*  <SliderModal ref={contactsListRef} onClose={addNewContactToggle} isModal={true}*/}
-        {/*               closeOnClickOutside={false}*/}
-        {/*               heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>*/}
-        {/*    <Pages_URPayContacts txnType={'chat'} selectedContactsList={selectedContact}*/}
-        {/*                         close={closeContactPage}/>*/}
-        {/*  </SliderModal>*/}
+          {
+            isContactsOpen == true &&
+            <SliderModal ref={contactsListRef} onClose={addNewContactToggle} isModal={true}
+                         closeOnClickOutside={false}
+                         heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>
+              <Pages_URPayContacts txnType={'chat'} selectedContactsList={selectedContact}
+                                   close={closeContactPage}/>
+            </SliderModal>
 
-        {/*}*/}
+          }
         </View>
         {/*{console.log()}*/}
 
@@ -215,12 +221,7 @@ export const Chat = (props: Props) => {
 
 
       </PageContainer>}
-      {/*{selectedContacts.length != 0 &&*/}
-      {/*<PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>*/}
-      {/*  <AppHeader headerText={selectedContacts[0]} leftIcon={{icon: 'Back', action: goBack}}/>*/}
-      {/*  <Chat_Item></Chat_Item>*/}
-      {/*</PageContainer>*/}
-      {/*  }*/}
+
       {console.log("this is select abc", selectedContact)}
       {/*{selectedContacts.length > 1 &&*/}
       {/*<PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>*/}
@@ -230,9 +231,9 @@ export const Chat = (props: Props) => {
       {/*}*/}
       {isChatOpen == true && selectedContact != "" &&
       <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
-        {console.log("con",selectedContact)}
-        <AppHeader headerText={selectedContact} leftIcon={{icon: 'Back', action: addChatToggle}}/>
-        <Chat_Item selectedContact={selectedContact} ></Chat_Item>
+        {console.log("con", selectedContact)}
+        <AppHeader headerText={selectedContact} leftIcon={{ icon: "Back", action: addChatToggle }} />
+        <Chat_Item selectedContact={selectedContact}></Chat_Item>
       </PageContainer>
       }
     </>

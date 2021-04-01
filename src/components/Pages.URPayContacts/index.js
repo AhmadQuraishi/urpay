@@ -45,7 +45,7 @@ export const Pages_URPayContacts = (props: Props) => {
     };
 
     const getContactsList = () => {
-        const urPayContacts = _.filter(reduxState.ContactsList, {isURPay: true});
+        const urPayContacts = _.filter(reduxState.ContactsList, {isURPay: false});
         setUrPayContacts(urPayContacts);
         setTimeout(() => {
             setSelectedContacts(props.selectedContactsList);

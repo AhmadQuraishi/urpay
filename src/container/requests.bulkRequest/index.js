@@ -307,8 +307,8 @@ export const Requests_BulkRequest = (props: Props) => {
                 <SliderModal ref={contactsListRef} onClose={addNewContactToggle} isModal={true}
                              closeOnClickOutside={false}
                              heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>
-                    {/*<Pages_URPayContacts txnType={'split'} selectedContactsList={selectedContacts}*/}
-                    {/*                     close={closeContactPage}/>*/}
+                    <Pages_URPayContacts txnType={'split'} selectedContactsList={selectedContacts}
+                                         close={closeContactPage}/>
                 </SliderModal>
             }
             {

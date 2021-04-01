@@ -2,7 +2,7 @@
 
 import {ScrollView} from 'react-native';
 import React from 'react';
-import {i18n as Translation} from '../i18next';
+import {i18n as Translation} from '../i18next/i18n';
 import Keychain from 'react-native-keychain';
 import API from '../api';
 import {Util} from './index';

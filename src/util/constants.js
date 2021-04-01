@@ -5,6 +5,7 @@ import React from 'react';
 import Keychain from 'react-native-keychain';
 import API from '../api';
 import {Util} from './index';
+import i18n from '../i18next/i18n';
 
 class Constants {
 
@@ -312,20 +313,20 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     ];
 
     MONEY_GRAM_PURPOSE_OF_TRANSFER = [
-        {label: 'BUSINESS_EXPENSE', value: 'BUSINESS_EXPENSE'},
-        {label: 'DONATION', value: 'DONATION'},
-        {label: 'EDUCATION_TRAIN', value: 'EDUCATION_TRAIN'},
-        {label: 'GIFT', value: 'GIFT'},
-        {label: 'INVEST_SAVING', value: 'INVEST_SAVING'},
-        {label: 'LEGAL_OBLIGATION', value: 'LEGAL_OBLIGATION'},
-        {label: 'LOAN', value: 'LOAN'},
-        {label: 'TRAVEL_EXPENSES', value: 'TRAVEL_EXPENSES'},
-        {label: 'BILLS', value: 'BILLS'},
-        {label: 'FOOD', value: 'FOOD'},
-        {label: 'MEDICAL', value: 'MEDICAL'},
-        {label: 'PURCHASE_GOODS', value: 'PURCHASE_GOODS'},
-        {label: 'SALARY', value: 'SALARY'},
-        {label: 'I_DO_NOT_KNOW', value: 'I_DO_NOT_KNOW'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.BUSINESS_EXPENSE'), value: 'BUSINESS_EXPENSE'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.DONATION'), value: 'DONATION'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.EDUCATION_TRAIN'), value: 'EDUCATION_TRAIN'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.GIFT'), value: 'GIFT'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.INVEST_SAVING'), value: 'INVEST_SAVING'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.LEGAL_OBLIGATION'), value: 'LEGAL_OBLIGATION'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.LOAN'), value: 'LOAN'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.TRAVEL_EXPENSES'), value: 'TRAVEL_EXPENSES'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.BILLS'), value: 'BILLS'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.FOOD'), value: 'FOOD'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.MEDICAL'), value: 'MEDICAL'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.PURCHASE_GOODS'), value: 'PURCHASE_GOODS'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.SALARY'), value: 'SALARY'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.I_DO_NOT_KNOW'), value: 'I_DO_NOT_KNOW'},
     ];
 
     MONEY_GRAM_CANCEL_REASON = [
@@ -337,38 +338,37 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     ];
 
     MONEY_GRAM_INTENDED_USE = [
-        {label: 'BUSINESS RELATED', value: 'BUSINESS_RELATED'},
-        {label: 'CHARITY SUPPORT', value: 'CHARITY_SUPPORT'},
-        {label: 'FAMILY FRIENDS SUPPORT', value: 'FAMILY_FRIENDS_SUPPORT'},
-        {label: 'THIRD PARTY', value: 'THIRD_PARTY'},
+        {label: i18n.t('moneyGram.INTENDED_USE.BUSINESS_RELATED'), value: 'BUSINESS_RELATED'},
+        {label: i18n.t('moneyGram.INTENDED_USE.CHARITY_SUPPORT'), value: 'CHARITY_SUPPORT'},
+        {label: i18n.t('moneyGram.INTENDED_USE.FAMILY_FRIENDS_SUPPORT'), value: 'FAMILY_FRIENDS_SUPPORT'},
+        {label: i18n.t('moneyGram.INTENDED_USE.THIRD_PARTY'), value: 'THIRD_PARTY'},
     ];
-
     MONEY_GRAM_OCCUPATION_OPTIONS = [
-        {label: 'ADMIN', value: 'ADMIN'},
-        {label: 'AGRICULTURE', value: 'AGRICULTURE'},
-        {label: 'AUTOMOTIVE_SALES', value: 'AUTOMOTIVE_SALES'},
-        {label: 'BANKING', value: 'BANKING'},
-        {label: 'CLERGY', value: 'CLERGY'},
-        {label: 'COMPUTER', value: 'COMPUTER'},
-        {label: 'CUSTOMER_CARE', value: 'CUSTOMER_CARE'},
-        {label: 'EDUCATION', value: 'EDUCATION'},
-        {label: 'ENGINEER', value: 'ENGINEER'},
-        {label: 'FACTORY', value: 'FACTORY'},
-        {label: 'HEALTH_SERVICES', value: 'HEALTH_SERVICES'},
-        {label: 'PUBLIC_OFFICIAL', value: 'PUBLIC_OFFICIAL'},
-        {label: 'RESTAURANT', value: 'RESTAURANT'},
-        {label: 'RETIRED', value: 'RETIRED'},
-        {label: 'STUDENT', value: 'STUDENT'},
-        {label: 'UNEMPLOYED', value: 'UNEMPLOYED'},
-        {label: 'CONSULTING', value: 'CONSULTING'},
-        {label: 'ENTERTAINMENT', value: 'ENTERTAINMENT'},
-        {label: 'EXECUTIVE', value: 'EXECUTIVE'},
-        {label: 'EXPLICIT_SERVICES', value: 'EXPLICIT_SERVICES'},
-        {label: 'HUMAN_RESOURCES', value: 'HUMAN_RESOURCES'},
-        {label: 'LEGAL', value: 'LEGAL'},
-        {label: 'PERSONAL_SERVICES', value: 'PERSONAL_SERVICES'},
-        {label: 'SPORT', value: 'SPORT'},
-        {label: 'ENTREPRENEUR', value: 'ENTREPRENEUR'},
+        {label: t('moneyGram.OCCUPATION_OPTIONS.ADMIN'), value: 'ADMIN'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.AGRICULTURE'), value: 'AGRICULTURE'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.AUTOMOTIVE_SALES'), value: 'AUTOMOTIVE_SALES'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.BANKING'), value: 'BANKING'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.CLERGY'), value: 'CLERGY'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.COMPUTER'), value: 'COMPUTER'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.CUSTOMER_CARE'), value: 'CUSTOMER_CARE'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.EDUCATION'), value: 'EDUCATION'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.ENGINEER'), value: 'ENGINEER'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.FACTORY'), value: 'FACTORY'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.HEALTH_SERVICES'), value: 'HEALTH_SERVICES'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.PUBLIC_OFFICIAL'), value: 'PUBLIC_OFFICIAL'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.RESTAURANT'), value: 'RESTAURANT'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.RETIRED'), value: 'RETIRED'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.STUDENT'), value: 'STUDENT'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.UNEMPLOYED'), value: 'UNEMPLOYED'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.CONSULTING'), value: 'CONSULTING'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.ENTERTAINMENT'), value: 'ENTERTAINMENT'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.EXECUTIVE'), value: 'EXECUTIVE'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.EXPLICIT_SERVICES'), value: 'EXPLICIT_SERVICES'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.HUMAN_RESOURCES'), value: 'HUMAN_RESOURCES'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.LEGAL'), value: 'LEGAL'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.PERSONAL_SERVICES'), value: 'PERSONAL_SERVICES'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.SPORT'), value: 'SPORT'},
+        {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.ENTREPRENEUR'), value: 'ENTREPRENEUR'},
     ];
 
     //________________________________________ Cards ______________________________

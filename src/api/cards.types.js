@@ -31,6 +31,8 @@ export interface CardsInterface {
 
     cardRiskPreferencesManage(req: CardRiskPreferencesManageReqType): Promise<{ body: CardRiskPreferencesManageReqType } & APIResponseType>,
 
+    CardAuthParamUpdate(req:CardAuthParamUpdateReqType): Promis<{ body:CardAuthParamUpdateResType} & APIResponseType>,
+
     creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>,
 
     creditCardStatusUpdateInquiry(req: CreditCardStatusUpdateInquiryReqType): Promise<{ body: CreditCardStatusUpdateInquiryResType } & APIResponseType>,
@@ -240,11 +242,9 @@ export type GetCardsListInquiryResType = {
 }
 
 export type GetCardFeeReqType = {
-
     cardProductCode: string,
     feeCode?: string,
     vpan?: string,
-
 }
 
 export type GetCardFeeResType = {
@@ -832,6 +832,19 @@ export type  CardRiskPreferencesManageReqType = {
 }
 
 export type CardRiskPreferencesManageResType = {}
+
+export type CardAuthParamUpdateReqType ={
+    CardIdentifier: {
+        Vpan: string,
+        SequenceNumbe?:number,
+        ExpiryDate?:string
+    },
+    AuthParamPosition:number,
+    AuthParamValue:string,
+    Description?: string
+}
+
+export type CardAuthParamUpdateResType ={}
 
 export type CreditCardTransactionsInquiryReqType = {
     cardId: string,

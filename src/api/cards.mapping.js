@@ -34,7 +34,7 @@ import type {
     ForexRateReqType,
     ValidateCardLoadReqType,
     ExecuteCardLoadReqType,
-    ValidateCardUnLoadReqType, ExecuteCardUnLoadReqType, CardExchangeCurrencyReqType,
+    ValidateCardUnLoadReqType, ExecuteCardUnLoadReqType, CardExchangeCurrencyReqType, CardAuthParamUpdateReqType,
 } from './cards.types';
 import moment from 'moment';
 import {object} from 'yup';
@@ -973,6 +973,7 @@ class CardsMapping {
             }));
         let countries = Util.Functions.getAllowedCountries(formData[0].CountryRestrictions)
             return ({
+            withError:false,
             body: {
                 DateTimeFrom: formData[0].RestrictionPeriod.DateTimeFrom,
                 DateTimeTo: formData[0].RestrictionPeriod.DateTimeTo,
@@ -1030,9 +1031,42 @@ class CardsMapping {
             });
         }
         return ({
+            withError:false,
             body: {},
         });
     }
+
+    CardAuthParamUpdateReq(req:CardAuthParamUpdateReqType):any{
+        return ({
+            CardIdentifier: {
+                Vpan: req.CardIdentifier.Vpan,
+                SequenceNumbe:0,
+                ExpiryDate:req.CardIdentifier.ExpiryDate,
+            },
+            AuthParamPosition:req.AuthParamPosition,
+            AuthParamValue:req.AuthParamValue,
+            Description:req.Description,
+        })
+    }
+
+    CardAuthParamUpdateRes(res: any): { body: CardAuthParamUpdateResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError:false,
+            body: {},
+        });
+    }
+
 
     cardPinManageReq(req: CardPinManageReqType): any {
         return ({

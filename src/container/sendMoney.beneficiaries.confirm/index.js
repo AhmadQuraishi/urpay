@@ -103,8 +103,8 @@ export const Beneficiaries_SendMoney_Confirm = (props: Props): * => {
                     </View>
 
                     <View>
-                        <Button label={t('general.confirm')} action={onConfirm} type={'primary'}
-                                style={{marginBottom: 10, marginTop: 50}}/>
+                        <Button label={t('moneyGram.confirm')} action={onConfirm} type={'primary'}
+                                style={{marginBottom: 10, marginTop: 50,alignSelf:'center'}}/>
                     </View>
                 </ScrollView>
             </PageContainer>

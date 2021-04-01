@@ -16,13 +16,14 @@ import Text from '../../components/Text';
 import InputField from '../../components/inputFields/TextInputField';
 import {DatePicker} from '../../components/inputFields/DatePicker';
 import {Util} from '../../util';
+import {useTranslation} from 'react-i18next';
 
 
 type Props = {
     values: Object,
 };
 export const InternationalTransfer_DynamicFields = (props: Props) => {
-
+    const {t} = useTranslation();
     const [dynamicFields, setDynamicFields] = React.useState(null);
 
     React.useEffect(() => {
@@ -79,7 +80,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
             error = 'Please enter a valid value';
         }
         if (!value && field.mandatory === true) {
-            error = 'Please enter';
+            error = t('beneficiaries.pleaseEnter');
         }
         return error;
     };
@@ -98,7 +99,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         switch (validationType) {
             case 'mandatory':
                 if (!value) {
-                    error = 'Please enter';
+                    error = t('beneficiaries.pleaseEnter');
                 }
         }
         return error;
@@ -110,28 +111,29 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
     }
     return (
         <View>
-            <Field name={`_nickname`} label={'Nickname'} keyboardType={'default'}
-                   component={InputField} placeholder={'Please enter'}
+            <Field name={`_nickname`} label={t('beneficiaries.nickname')} keyboardType={'default'}
+                   component={InputField} placeholder={t('beneficiaries.pleaseEnter')}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-            <Field name={`_firstName`} label={'First Name'} keyboardType={'default'}
-                   component={InputField} placeholder={'Please enter'}
+            <Field name={`_firstName`} label={t('beneficiaries.firstName')} keyboardType={'default'}
+                   component={InputField} placeholder={t('beneficiaries.pleaseEnter')}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-            <Field name={`_lastName`} label={'Last Name'} keyboardType={'default'}
-                   component={InputField} placeholder={'Please enter'}
+            <Field name={`_lastName`} label={t('beneficiaries.lastName')} keyboardType={'default'}
+                   component={InputField} placeholder={t('beneficiaries.pleaseEnter')}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-            <Field name={`_phoneCountryCode`} label={'Phone Country Code'} type={'searchable'} keyboardType={'numeric'}
-                   component={SelectInput} options={getPhoneCountryCode()} placeholder={'Please enter'}
+            <Field name={`_phoneCountryCode`} label={t('beneficiaries.phoneCode')} type={'searchable'} keyboardType={'numeric'}
+                   component={SelectInput} options={getPhoneCountryCode()} placeholder={t('beneficiaries.pleaseSelect')}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-            <Field name={`_mobile`} label={'Mobile'} keyboardType={'numeric'}
-                   component={InputField} placeholder={'Please enter'}
+            <Field name={`_mobile`} label={t('beneficiaries.mobile')} keyboardType={'numeric'}
+                   component={InputField} placeholder={t('beneficiaries.pleaseEnter')}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
-            <Field name={`_relationship`} label={'Relationship'}
+            <Field name={`_relationship`} label={t('beneficiaries.relationsShip')}
                    component={SelectInput} options={Util.Constants.RELATION_SHIP_LIST}
+                   placeholder={t('beneficiaries.pleaseSelect')}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
 

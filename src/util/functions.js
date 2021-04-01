@@ -1024,11 +1024,11 @@ class Functions {
         };
         let title;
         switch (txnData.transactionRequestType) {
+
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_REFUND:
                 title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 showData = {
                     id: txnData.transactionReferenceId,
@@ -1048,6 +1048,7 @@ class Functions {
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_REFUND:
                 title = i18n.language === 'en' ? txnData.counterpartPartyNameEn : txnData.counterpartPartyNameAr;
                 showData = {
                     id: txnData.transactionReferenceId,
@@ -1132,6 +1133,22 @@ class Functions {
                     dateTime: txnData.timeFormat,
                 };
                 break;
+                case Util.Constants.TRANSACTION_REQUEST_TYPES.DEFAULT_CARD_ISSUANCE:
+                case Util.Constants.TRANSACTION_REQUEST_TYPES.PLATINUM_CARD_ISSUANCE:
+                case Util.Constants.TRANSACTION_REQUEST_TYPES.CLASSIC_CARD_ISSUANCE:
+                icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
+                showData = {
+                    id: txnData.transactionReferenceId,
+                    title: `${this.GetTxnType(txnData.transactionRequestType)} (*${txnData.cardSuffix})`,
+                    subTitle: 'Issue Cardّ',
+                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
+                    currency: txnData.amount.currency,
+                    logoType: 'icon',
+                    icon: icon,
+                    type: txnData.transactionType,
+                    dateTime:txnData.timeFormat,
+                };
+                break;
 
             default:
 
@@ -1153,7 +1170,6 @@ class Functions {
     }
 
      getAllowedCountries(val){
-        console.log("--------------------",val)
         if (val.AllAllowed === true){
             let i;
             let array = []
@@ -1176,7 +1192,6 @@ class Functions {
 
         let dateTimeFormat, txnReqType, txnType, receiverSenderLabel, receiverSenderValue,
             receiverSenderBottomContainerLabel, isExpense;
-        console.log('XXYYYYYYYY', txnData);
         switch (txnData.transactionRequestType) {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
@@ -1314,6 +1329,9 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.DEFAULT_CARD_ISSUANCE:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PLATINUM_CARD_ISSUANCE:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CLASSIC_CARD_ISSUANCE:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);

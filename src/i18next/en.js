@@ -467,7 +467,7 @@ export const en = {
             3: 'Your beneficiary with ID',
             4: 'Please enter a valid iban number',
             5: 'Please specify',
-            6: 'Your beneficiary with ID',
+            6: 'Your beneficiary with nickname',
         },
     },
     requests: {

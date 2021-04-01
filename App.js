@@ -95,7 +95,7 @@ class App extends React.Component<{}, StatesTypes> {
             lang = Util.Constants.LANGUAGES.EN;
         }
         initializeLang(lang || 'en', () => {
-            Util.initializeLang();
+            Util.initializeLang(i18n);
             this.setState({loadedLang: true});
 
         });

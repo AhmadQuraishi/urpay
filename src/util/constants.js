@@ -12,7 +12,7 @@ export class Constants {
     constructor(): * {
     }
 
-    BE_DB_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+    BE_DB_PUBLIC_KEY: * = `-----BEGIN PUBLIC KEY-----
     MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA03BB/3FokXQPYDK1d6/T
 rvVR3UK11f3fuSdYJgU6gxI94UjdDNskPbkuQeudZgtwOYepqTyE2V1d47AHa63L
 nqifixPB8Ko3an5ipXtnC2AlJD9xUVZafI5rI1jtKnp1Mw+IGs6NHQ8fIHrvlGdQ
@@ -22,23 +22,23 @@ AYFhcnGWFY9a7AtMRROXC3eQe1hy3FcDPD/C2xSX7LJwYnOx6/uoMQWPGPNZrR6g
 VwIDAQAB
 -----END PUBLIC KEY-----`;
 
-    CARDS_PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
+    CARDS_PUBLIC_KEY: * = `-----BEGIN PUBLIC KEY-----
 MIGeMA0GCSqGSIb3DQEBAQUAA4GMADCBiAKBgG7cnPB7V2vykv09azXKR9G+rjFT
 svKC1pLAYna4diKM9VB4mga2TLY3bBmvBMqcSOkeG1G8OAWe0tHkhsZtISSmJSg1
 B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
 9/5KVnH4YBPs7xTNAgMBAAE=
 -----END PUBLIC KEY-----`;
 
-    PAYMENT_GW_PASS = 'I1cA#N89Y!cc#8q';
-    PAYMENT_GW_KEY = '02736708588002736708588002736708';
-    PAYMENT_GW_TRNS_ID = 'QZtIfHtn233I17a';
-    PAYMENT_GW_IV = 'PGKEYENCDECIVSPC';
-    PAYMENT_HOST_URL = 'https://securepayments.alrajhibank.com.sa/pg/payment/hosted.htm';
+    PAYMENT_GW_PASS: string = 'I1cA#N89Y!cc#8q';
+    PAYMENT_GW_KEY: string = '02736708588002736708588002736708';
+    PAYMENT_GW_TRNS_ID: string = 'QZtIfHtn233I17a';
+    PAYMENT_GW_IV: string = 'PGKEYENCDECIVSPC';
+    PAYMENT_HOST_URL: string = 'https://securepayments.alrajhibank.com.sa/pg/payment/hosted.htm';
 
-    MOBILE_START_CODE = '05';
-    COUNTRY_CODE = '+966';
-    CURRENCY = 'SAR';
-    CURRENCIES_LIST = {
+    MOBILE_START_CODE: string = '05';
+    COUNTRY_CODE: string = '+966';
+    CURRENCY: string = 'SAR';
+    CURRENCIES_LIST: { SAR: string, USD: string } = {
         SAR: 'SAR',
         USD: 'USD',
     };
@@ -277,19 +277,19 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         BIRTHDAY_FIELDS: ['DATE_OF_BIRTH', 'DATE_OF_BIRTH_HIJRI'],
     };
 
-    PURPOSE_OF_TRANSFER = [
-        {label: 'Personal Transfer to Individual', value: '001'},
-        {label: 'Transfer to Family or Friends', value: '002'},
-        {label: 'Labor Working for Individual', value: '004'},
-        {label: 'Travel', value: '005'},
+    PURPOSE_OF_TRANSFER: { label: string, value: string }[] = [
+        {label: i18n.t('general.purposeOfTransferLOV.personal_transfer'), value: '001'},
+        {label: i18n.t('general.purposeOfTransferLOV.transfer_to_family'), value: '002'},
+        {label: i18n.t('general.purposeOfTransferLOV.labor_working_individual'), value: '004'},
+        {label: i18n.t('general.purposeOfTransferLOV.travel'), value: '005'},
     ];
 
-    RELATION_SHIP_LIST = [
-        {label: 'My Own', value: '001'},
-        {label: 'My family', value: '002'},
-        {label: 'My friend', value: '003'},
-        {label: 'Service provider', value: '004'},
-        {label: 'Other', value: '005'},
+    RELATION_SHIP_LIST: { label: string, value: string }[] = [
+        {label: i18n.t('general.relation_ship_lov.my_own'), value: '001'},
+        {label: i18n.t('general.relation_ship_lov.my_family'), value: '002'},
+        {label: i18n.t('general.relation_ship_lov.my_friend'), value: '003'},
+        {label: i18n.t('general.relation_ship_lov.service_provider'), value: '004'},
+        {label: i18n.t('general.relation_ship_lov.other'), value: '005'},
     ];
 
     PRODUCTS = {

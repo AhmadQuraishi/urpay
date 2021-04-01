@@ -62,6 +62,19 @@ export const ar = {
         urPayCards: 'URPay Cards',
         benefits: 'Benefits',
         pleaseSelect: 'الرجاء الاختيار',
+        purposeOfTransferLOV: {
+            personal_transfer: 'تحويل شخصي للأفراد',
+            transfer_to_family: 'تحويل إلى العائلة أو الأصدقاء',
+            labor_working_individual: 'عمالة منزلية تعمل للأفراد',
+            travel: 'سفر',
+        },
+        relation_ship_lov: {
+            my_own: "شخصي",
+            my_family: 'أقارب',
+            my_friend: 'أصدقاء',
+            service_provider: 'مقدم خدمة',
+            other: 'آخر',
+        },
         transactionRequestType: {
             PAY: ' مدفوعات المحفظة',
             PAY_WALLET: ' مدفوعات المحفظة',

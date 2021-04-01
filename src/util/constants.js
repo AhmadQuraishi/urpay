@@ -313,7 +313,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     ];
 
     MONEY_GRAM_PURPOSE_OF_TRANSFER = [
-        {label: i18n.t('moneyGram.exchangeRate'), value: 'BUSINESS_EXPENSE'},
+        {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.BUSINESS_EXPENSE'), value: 'BUSINESS_EXPENSE'},
         {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.DONATION'), value: 'DONATION'},
         {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.EDUCATION_TRAIN'), value: 'EDUCATION_TRAIN'},
         {label: i18n.t('moneyGram.PURPOSE_OF_TRANSFER.GIFT'), value: 'GIFT'},

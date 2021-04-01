@@ -259,7 +259,7 @@ export const en = {
     moneyGram: {
         exchangeRate: 'Exchange Rate',
         promoCode: 'Promo Code',
-        intendedUse: 'Intended Use',
+        reason: 'Reason',
         optional: 'Optional',
         note: 'Note',
         termsAndConditions: 'Terms & Conditions',

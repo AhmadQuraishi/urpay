@@ -149,11 +149,11 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
             <Field name={`_firstName`} label={t('beneficiaries.firstName')} keyboardType={'default'}
-                   component={InputField} placeholder={t('beneficiaries.pleaseEnter')}
+                   component={InputField} placeholder={t('beneficiaries.pleaseEnterEng')}
                    validate={validateStaticFields.bind(this, 'english')}
                    style={style.fieldStyle}/>
             <Field name={`_lastName`} label={t('beneficiaries.lastName')} keyboardType={'default'}
-                   component={InputField} placeholder={t('beneficiaries.pleaseEnter')}
+                   component={InputField} placeholder={t('beneficiaries.pleaseEnterEng')}
                    validate={validateStaticFields.bind(this, 'english')}
                    style={style.fieldStyle}/>
             <Field name={`_phoneCountryCode`} label={t('beneficiaries.phoneCode')} type={'searchable'} keyboardType={'numeric'}

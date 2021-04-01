@@ -115,7 +115,6 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
 
 
     const validateStaticFields = (validationType: 'mandatory' | 'email' | 'english', value) => {
-        console.log('VALIDATE: ', validationType, value);
         let error;
         switch (validationType) {
             case 'mandatory':
@@ -127,7 +126,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                 if (!value) {
                     error = 'Please enter';
                 }else {
-                    const reg = new RegExp('^[a-zA-Z0-9]+$');
+                    const reg = new RegExp('^[a-zA-Z_ ]+$');
                     if (reg.test(value) === false) {
                         error = 'Please enter a valid value';
                     }

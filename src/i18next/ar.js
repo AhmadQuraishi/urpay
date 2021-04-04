@@ -55,7 +55,7 @@ export const ar = {
         youPay: 'You Pay',
         theyPay: 'They Pay',
         enterAmt: 'Enter Amount',
-        perMonth: 'Month',
+        perMonth: 'شهر',
         split: 'تقسيم',
         skip: 'تخطي',
         confirm: 'تأكيد',

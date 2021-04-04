@@ -93,7 +93,7 @@ export const Chat_Item = (props: Props) => {
       updates[
       "messages/" + props.selectedContact + "/" + mobileNumber + "/" + messageID
         ] = message;
-      database()
+      firebase.database()
         .ref()
         .update(updates);
       setTextMessage("");

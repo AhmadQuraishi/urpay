@@ -1,7 +1,7 @@
 //@flow
 import * as React from "react";
 import { View, TouchableOpacity, Text, FlatList, SafeAreaView } from "react-native";
-import firebase from "firebase";
+// import firebase from "firebase";
 import User from "./user";
 // import Pages_ContactsList from "../../components/Pages.ContactsList";
 // import API from "../../api";
@@ -68,7 +68,7 @@ export const Chat = (props: Props) => {
     // firebase.database().ref(user phone number).key() which should bring all the
     // phone number of the other users and should show a the name that assosiated with that number
     // we might need to use the forEach to implement that.
-    let dbRef = firebase.database().ref("users");
+    // let dbRef = firebase.database().ref("users");
     // dbRef.on("child_added", val => {
     //
     //   let person = val.val();
@@ -82,11 +82,16 @@ export const Chat = (props: Props) => {
 
     /* this should return the list of the contact that the user previously had a chat with
     *  */
-      for (let i = 0; i < 3; i++) {
-        let phoneNumber = reduxState.ContactsList[i].mobile;
-        let firstName = reduxState.ContactsList[i].firstName;
-        users.push({ "name": firstName, "phone": phoneNumber });
-        console.log("info", phoneNumber, firstName);
+      for (let i = 0; i < reduxState.ContactsList.length; i++) {
+        // let phoneNumber = reduxState.ContactsList[i].mobile;
+        // let firstName = reduxState.ContactsList[i].firstName;
+        if(reduxState.ContactsList[i].isURPay){
+          let phoneNumber = reduxState.ContactsList[i].mobile;
+          let firstName = reduxState.ContactsList[i].firstName;
+          users.push({ "name": firstName, "phone": phoneNumber });
+        }
+        // users.push({ "name": firstName, "phone": phoneNumber });
+        // console.log("info", phoneNumber, firstName);
       }
     //   users.push({ "name": person.name, "phone": "966585822545" });
     //   console.log("users ", users);
@@ -166,6 +171,7 @@ export const Chat = (props: Props) => {
           <Text style={{ fontSize: 20 }}
             //onPress={onPressName.bind(this)}
             //     onPress={(event) => console.log("itttttt",item.name, event._dispatchInstances.memoizedProps)}
+                onPress={(event) => event._dispatchInstances.memoizedProps}
             //      onPress={() => setSelectedContact(item.phone)}
           >
             {item.name}
@@ -205,16 +211,16 @@ export const Chat = (props: Props) => {
         <View>
           {/*need to fix the URPayContacts to bbe able to get a new UR contact*/}
           {/*and start a conversation with*/}
-          {
-            isContactsOpen == true &&
-            <SliderModal ref={contactsListRef} onClose={addNewContactToggle} isModal={true}
-                         closeOnClickOutside={false}
-                         heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>
-              <Pages_URPayContacts txnType={'chat'} selectedContactsList={selectedContact}
-                                   close={closeContactPage}/>
-            </SliderModal>
+          {/*{*/}
+          {/*  isContactsOpen == true &&*/}
+          {/*  <SliderModal ref={contactsListRef} onClose={addNewContactToggle} isModal={true}*/}
+          {/*               closeOnClickOutside={false}*/}
+          {/*               heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>*/}
+          {/*    <Pages_URPayContacts txnType={'chat'} selectedContactsList={selectedContact}*/}
+          {/*                         close={closeContactPage}/>*/}
+          {/*  </SliderModal>*/}
 
-          }
+          {/*}*/}
         </View>
         {/*{console.log()}*/}
 

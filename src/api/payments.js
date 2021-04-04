@@ -6,6 +6,9 @@ import type {
     ConfirmCardTopUpReqType,
     ExecuteApplePayReqType,
     InitiateCardTopUpReqType,
+    LoyaltyPointTopupConfirmReqType,
+    LoyaltyPointTopupInitiateReqType,
+    LoyaltyPointTopupValidateReqType,
     ValidateCardTopUpReqType,
 } from './payments.types';
 
@@ -83,6 +86,58 @@ class Payments extends PaymentsMapping {
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.executeApplePayRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async loyaltyPointTopupValidate(req: LoyaltyPointTopupValidateReqType): any {
+        const FUNCTION_URL = `v1/topups/loyalty-points/validate`;
+
+        const requestData = this.loyaltyPointTopupValidateReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.loyaltyPointTopupValidateRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async loyaltyPointTopupInitiat(req: LoyaltyPointTopupInitiateReqType): any {
+        const FUNCTION_URL = `v1/topups/loyalty-points/initiate`;
+
+        const requestData = this.loyaltyPointTopupInitiateReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.loyaltyPointTopupInitiateRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+
+    async loyaltyPointTopupConfirm(req: LoyaltyPointTopupConfirmReqType): any {
+        const FUNCTION_URL = `v1/topups/loyalty-points/confirm`;
+
+        const requestData = this.loyaltyPointTopupConfirmReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.loyaltyPointTopupConfirmRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

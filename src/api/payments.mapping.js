@@ -248,7 +248,7 @@ class PaymentsMapping {
                     percentage: fees.percentage,
                     paymentType: fees.type,
                     vatAmt: {value: fees.vatAmount.value, currency: fees.vatAmount.currency},
-                })),
+                }))[0],
             }
         );
     }

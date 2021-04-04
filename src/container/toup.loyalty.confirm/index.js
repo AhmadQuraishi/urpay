@@ -13,12 +13,17 @@ import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {Amount} from '../../components/Amount';
 import {Util} from '../../util';
 import {ConfirmSlider} from '../../components/ConfirmSlider';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {useDispatch, useSelector} from 'react-redux';
+import {SetToast} from '../../redux/redux.actions/setToast';
 
 type Props = {
     amt: string,
     onClose: ()=>void,
 };
 export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
+    const reduxState: ReducerTypes = useSelector(state => state);
+    const dispatch = useDispatch();
     const {t} = useTranslation();
     const modalRef = React.useRef();
     const {width, height} = Util.Functions.GetDeviceDimensions();
@@ -26,15 +31,32 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
 
 
     React.useEffect(() => {
-
+        validateTxn();
     }, []);
 
 
     const validateTxn = async () => {
         try {
-            // API.API_Calls.Payments.loyaltyPointTopupValidate({amount:})
-        } catch (e) {
+            const response = await API.API_Calls.Payments.loyaltyPointTopupValidate({
+                amount: parseFloat(Util.Functions.MoneyFormatRemove(props.amt)),
+                currency: 'SAR',
+                txnType: Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY,
+                walletNum: reduxState.UserDetails.wallets[0].id,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                props.onClose();
+            }
 
+            setTxnDetails({
+                vat: response.body.vatAmt.value,
+                fees: response.body.feeAmt.value,
+                total: parseFloat(props.amt) + parseFloat(response.body.vatAmt.value) + parseFloat(response.body.feeAmt.value),
+            });
+        } catch (e) {
+            console.log(e);
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+            props.onClose();
         }
     };
 
@@ -118,7 +140,7 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
                         <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_5, marginBottom: 5}}>
                             {t('topUp.amount')}
                         </Text>
-                        <Amount amount={props.fees?.total ? props.fees.total : parseFloat(props.amt.replace(/,/g, ''))}
+                        <Amount amount={txnDetails ? Util.Functions.MoneyFormat(txnDetails.total) : 0}
                                 currency={t('general.sar')}
                                 amountStyle={style.amount}
                                 currencyStyle={style.currency}/>

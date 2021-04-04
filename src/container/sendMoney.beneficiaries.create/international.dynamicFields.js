@@ -147,7 +147,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
             <Field name={`_nickname`} label={t('beneficiaries.nickname')} keyboardType={'default'}
                    component={InputField} placeholder={t('beneficiaries.pleaseEnter')}
                    validate={validateStaticFields.bind(this, 'mandatory')}
-                   style={style.fieldStyle}/>
+                   maxLength={15}                   style={style.fieldStyle}/>
             <Field name={`_firstName`} label={t('beneficiaries.firstName')} keyboardType={'default'}
                    component={InputField} placeholder={t('beneficiaries.pleaseEnterEng')}
                    validate={validateStaticFields.bind(this, 'english')}
@@ -169,6 +169,14 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    placeholder={t('beneficiaries.pleaseSelect')}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>
+            {
+                props.values._relationship === '005' &&
+                <Field name={'_other'} placeholder={t('beneficiaries.messages.5')} type={'text'}
+                       keyboardType={'default'}
+                       validate={validateStaticFields.bind(this, 'mandatory')}
+                       label={t('beneficiaries.other')} style={style.fieldStyle}
+                       component={InputField}/>
+            }
 
             {
                 dynamicFields.map((field, index) => {

@@ -330,6 +330,15 @@ export const en = {
             ENTREPRENEUR: 'ENTREPRENEUR',
         },
     },
+    limit:{
+        groupIncome:'Group Incoming',
+        groupOutgoing:'Group outgoing',
+        totalIn:'Total wallet incoming',
+        totalOut:'Total wallet outgoing',
+        messages:{
+            1:'For security & regulatory purpose we have defined the following monthly limits for this type of transactions',
+        }
+    },
     transfer: {
         confirm: 'Confirm',
         payment: 'Payment',

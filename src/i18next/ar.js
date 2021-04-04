@@ -55,7 +55,7 @@ export const ar = {
         youPay: 'You Pay',
         theyPay: 'They Pay',
         enterAmt: 'Enter Amount',
-        perMonth: 'Month',
+        perMonth: 'شهر',
         split: 'تقسيم',
         skip: 'تخطي',
         confirm: 'تأكيد',
@@ -498,6 +498,15 @@ export const ar = {
             1: 'هل أنت متأكد من رغبتك بمسح جميع الاشعارات ؟',
             2: 'تم مسح جميع الإشعارات بنجاح',
             3: 'تم حذف جميع الاشعارات بنجاح',
+        },
+    },
+    limit:{
+        groupIncome:'واردة المجموعة',
+        groupOutgoing:'صادرة المجموعة',
+        totalIn:'مجموع واردات المحفظة',
+        totalOut:'مجموع صادرات المحظة',
+        messages:{
+            1:'لاسباب امنية وتنظيمية لقد حددنا الحدود الشهرية التالية لهذا النوع من المعاملات',
         },
     },
     transactions: {

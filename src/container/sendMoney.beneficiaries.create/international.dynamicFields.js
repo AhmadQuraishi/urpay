@@ -173,8 +173,8 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                 props.values._relationship === '005' &&
                 <Field name={'_other'} placeholder={t('beneficiaries.messages.5')} type={'text'}
                        keyboardType={'default'}
-                       validate={validateStaticFields.bind(this, 'mandatory')}
-                       label={t('beneficiaries.other')} style={style.fieldStyle}
+                       validate={validateStaticFields.bind(this, 'english')}
+                       style={style.fieldStyle}
                        component={InputField}/>
             }
 

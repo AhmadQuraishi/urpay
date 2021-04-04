@@ -181,7 +181,7 @@ export const InternationalTransfer = (props: Props): * => {
 
     const onSubmit = (values: InternationalStaticFields) => {
         return new Promise(async (resolve, reject) => {
-
+            console.log("here are the values",values);
             //extract dynamic fields from values
             const dynamicFields = getDynamicFields(values);
 
@@ -209,8 +209,9 @@ export const InternationalTransfer = (props: Props): * => {
                         },
                         {
                             label: t('beneficiaries.relationship'),
-                            value: _.find(Util.Constants.RELATION_SHIP_LIST, {value: values._relationship}).label
+                            value:values._relationship==="005"?values._other: _.find(Util.Constants.RELATION_SHIP_LIST, {value: values._relationship}).label
                         },
+                        ,
                         ...values?.accountNumber ?
                             [
                                 {
@@ -235,7 +236,7 @@ export const InternationalTransfer = (props: Props): * => {
                         deliveryOption: values._deliveryOption,
                         nickName: values._nickname,
                         relationship: values._relationship,
-                        otherRelationship:values.other,
+                        otherRelationship:values._other,
                         receiverPhoneCountryCode: values._phoneCountryCode ? values._phoneCountryCode.split('-')[0] : undefined,
                         type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
                         agentId: selectedCurrency.length > 1 ? selectedCurrency[1] : undefined,

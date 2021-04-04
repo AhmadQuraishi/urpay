@@ -40,7 +40,7 @@ export const TopupProcess = (props: Props) => {
   const [selectedHeightIndex, setSelectedHeightIndex] = React.useState(1);
   const [selectedCard, setSelectedCard] = React.useState(null);
   const slideAnimation = React.useRef(new Animated.Value(1)).current;
-  const [savedCards,setSavedCards]=React.useState([])
+  const [savedCards, setSavedCards] = React.useState([]);
 
   const validateTxn = async (cardType: CreditCardDetailsType) => {
     try {
@@ -89,34 +89,39 @@ export const TopupProcess = (props: Props) => {
 
   const createSavedCard = async (values) => {
     try {
-      const cardNumber = await  Util.Functions.RSAEncryption(values.cardNumber)
-      const date =values.expiry.split("/")
+      const cardNumber = await Util.Functions.RSAEncryption(values.cardNumber);
+      const date = values.expiry.split("/");
 
       const response = await API.API_Calls.Payments.createSavedCard({
         type: "Credit",
         cardAlias: values.cardAlias,
         cardNumber: cardNumber,
         expiryMonth: date[0],
-        expiryYear: "20"+date[1],
+        expiryYear: "20" + date[1],
       });
       if (response.withError === true) {
-        return dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+        return dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
       }
       return dispatch(SetToast("the hard has been saved seccssfully", "success"));
 
 
     } catch (e) {
-      return dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));    }
+      return dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
+    }
 
 
   };
+  const onSelectSavedCard = React.useCallback((values: CreditCardDetailsType) => {
+    setSelectedCard(values);
 
+  }, []);
 
   const addNewCard = React.useCallback((values: CreditCardDetailsType) => {
     setSelectedCard(values);
-    console.log("here is alll the values required",values);
-    if(values.saveCard){
-    createSavedCard(values)}
+    console.log("here is alll the values required", values);
+    if (values.saveCard) {
+      createSavedCard(values);
+    }
     validateTxn(getTxnType(values.cardNumber));
     updateSelectedPage(1);
   }, []);
@@ -158,9 +163,10 @@ export const TopupProcess = (props: Props) => {
    * @param cardDetails
    * @returns {Promise<unknown>}
    */
-  const submitPayment = async (cardDetails: CreditCardDetailsType) => {
+  const submitPayment = async (cardDetails: CreditCardDetailsType,withSavedCard=false) => {
     const walletNumber = reduxState.UserDetails.wallets[0].id;
     const amount = parseFloat(props.amt.replace(/,/g, ""));
+
     setSubmitting(true);
     try {
       const [cardNum, name, cvv] = await Promise.all([
@@ -171,6 +177,17 @@ export const TopupProcess = (props: Props) => {
       const txnRequestType = Util.Functions.GetCreditCardType(cardDetails.cardNumber);
 
       let requestType = getTxnType(cardDetails.cardNumber);
+
+      let response ={cardId: ,
+        cvv2}
+      if(withSavedCard){
+        response ={
+          na
+        }
+      }
+      else{
+        response ={}
+      }
       var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
         txnRequestType: requestType,
         amt: amount,
@@ -280,21 +297,16 @@ export const TopupProcess = (props: Props) => {
       }
       console.log("here is the response", response.body);
       setSavedCards(response.body);
-      if(response.body.length===0){
-        updateSelectedPage( 3)
-      }
-      else{
-        updateSelectedPage( 2)
+      if (response.body.length === 0) {
+        updateSelectedPage(3);
+      } else {
+        updateSelectedPage(2);
       }
     } catch (e) {
       return dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
 
     }
   };
-
-
-
-
 
 
   return (
@@ -329,9 +341,10 @@ export const TopupProcess = (props: Props) => {
         <View style={{ width: width }}>
           <TopupProcess_SelectCard
             removeCard={remove}
+            setSelectedCard={onSelectSavedCard}
             savedCards={savedCards}
             goBack={updateSelectedPage.bind(this, 1)}
-                                   addCard={updateSelectedPage.bind(this, 3)} />
+            addCard={updateSelectedPage.bind(this, 3)} />
         </View>
         <View style={{ width: width }}>
           <Pages_AddCreditCard close={updateSelectedPage.bind(this, 1)} onSubmit={addNewCard} />

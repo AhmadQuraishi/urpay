@@ -18,7 +18,8 @@ type Props = {
   goBack: ()=>void,
   addCard: ()=>void,
   savedCards:any,
-  removeCard:()=>void
+  removeCard:()=>void,
+  setSelectedCard:()=>void
 };
 export const TopupProcess_SelectCard = (props: Props) => {
   const [cards, setCards] = React.useState([]);

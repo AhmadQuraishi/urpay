@@ -220,7 +220,7 @@ export type CreditCardDetailsType = {
     cardHolderName: string,
     cardNumber: string,
     expiry: string,
-    cvv: string,
+    cvv?: string,
     saveCard: string,//boolean but will be as string
     nickname: string,
     isFav: string,//boolean but will be as string

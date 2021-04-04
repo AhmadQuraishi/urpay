@@ -31,6 +31,15 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
         props.onClose();
     }, []);
 
+    const onSelect=React.useCallback((element)=>{
+
+        ele
+        cardHolderName: '',
+          cardNumber: '',
+          expiry: '',
+          cardAlias:element.cardAlias,
+          saveCard:true
+    })
 
     const renderCardType = (cardNum) => {
         const icon = Util.Functions.RenderCardTypeIcon(cardNum, 30, '#000');

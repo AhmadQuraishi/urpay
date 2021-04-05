@@ -371,6 +371,11 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.SPORT'), value: 'SPORT'},
         {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.ENTREPRENEUR'), value: 'ENTREPRENEUR'},
     ];
+    MONEY_GRAM_DELIVRY_OPTIONS = {
+        WILL_CALL :i18n.t('beneficiaries.WILL_CALL'),
+        BANK_DEPOSIT:i18n.t('beneficiaries.BANK_DEPOSIT')
+    }
+
 
     //________________________________________ Cards ______________________________
     CARDS_STATUS =

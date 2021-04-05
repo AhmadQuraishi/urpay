@@ -33,6 +33,7 @@ export type BeneficiaryDetails = {
     nickName: string,
     partyId: string,
     relationship: string,
+    deliveryOption:string,
     status: string,
     type: string,
     userId: string

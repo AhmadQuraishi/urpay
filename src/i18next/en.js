@@ -1,4 +1,5 @@
 import {Util} from '../util';
+import {View} from 'react-native';
 
 export const en = {
     general: {
@@ -330,6 +331,14 @@ export const en = {
             ENTREPRENEUR: 'ENTREPRENEUR',
         },
     },
+    contacts:{
+        contactName:'Account Holder Name',
+        bankName:'Bank Name',
+        iban:'IBAN',
+        sendMoney:'Send Money',
+        delete:'Delete',
+        details:'Details',
+    },
     limit:{
         groupIncome:'Group Incoming',
         groupOutgoing:'Group outgoing',
@@ -478,6 +487,8 @@ export const en = {
         saveAndexit: 'Save & Exit',
         save: 'Save',
         other: 'Other',
+        BANK_DEPOSIT:'Account Deposit',
+        WILL_CALL:'10 Minute Service',
         internationalCreation: {
             country: 'Country',
             currency: 'Currency',

@@ -61,6 +61,97 @@ export const Dashboard = (props: Props): any => {
         // const reachedToTheEnd = layoutMeasurement.height + contentOffset.y >= contentSize.height - 0;
     };
 
+
+    const panResponder =
+        PanResponder.create({
+            onMoveShouldSetPanResponder: (evt, state) => {
+                return true
+            },
+            onPanResponderGrant: (evt, state) => {
+                if (yAnimatedValue._value > 10) {
+                    yAnimatedValue.setOffset(10);
+                    return;
+                }
+                if (yAnimatedValue._value < 0) {
+                    yAnimatedValue.setOffset(0);
+                    return;
+                }
+                yAnimatedValue.setOffset(yAnimatedValue._value);
+            },
+            onPanResponderMove: (evt, state) => {
+                const offset = yAnimatedValue._offset;
+                yAnimatedValue.setValue(-state.dy);
+            },
+
+            onPanResponderRelease: (evt, state) => {
+                //This is very important line
+                const offset = yAnimatedValue._offset;
+                yAnimatedValue.flattenOffset();
+
+
+                const yDistance = -state.dy;
+                console.log(offset);
+                switch (Math.abs(Math.round(offset))) {
+                    case 0:
+                        if (yDistance < 0) {
+                            //scroll down - nothing
+                            yAnimatedValue.setValue(0);
+                        } else {
+                            if (yDistance > 5) {
+                                // yAnimatedValue.setValue(10);
+                                Animated.spring(yAnimatedValue, {
+                                    toValue: 10,
+                                    tension: 1
+                                }).start();
+                            } else {
+                                // yAnimatedValue.setValue(5);
+                                Animated.spring(yAnimatedValue, {
+                                    toValue: 5,
+                                    tension: 1
+                                }).start();
+                            }
+                        }
+                        break;
+                    case 5:
+                        if (yDistance > 0) {
+                            // yAnimatedValue.setValue(5);
+                            Animated.spring(yAnimatedValue, {
+                                toValue: 10,
+                                tension: 1
+                            }).start();
+                        } else {
+                            // yAnimatedValue.setValue(-5);
+                            Animated.spring(yAnimatedValue, {
+                                toValue: 0,
+                                tension: 1
+                            }).start();
+                        }
+                        break;
+                    case 10:
+                        if (yDistance > 0) {
+                            yAnimatedValue.setValue(10);
+                        } else {
+                            if (yDistance < -5) {
+                                // yAnimatedValue.setValue(-10);
+                                Animated.spring(yAnimatedValue, {
+                                    toValue: 0,
+                                    tension: 1
+                                }).start();
+                            } else {
+                                // yAnimatedValue.setValue(-5);
+                                Animated.spring(yAnimatedValue, {
+                                    toValue: 5,
+                                    tension: 1
+                                }).start();
+                            }
+                        }
+                        break;
+                }
+
+
+            }
+        })
+
     return (
         <>
             <ScrollView horizontal={false} pagingEnabled={false} bounces={true} scrollEventThrottle={16}

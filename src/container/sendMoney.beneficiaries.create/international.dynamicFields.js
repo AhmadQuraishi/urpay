@@ -40,12 +40,12 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                 countryCode: v.iso2,
                 value: `${v.dialCode}-${index}`,
             }));
-            const obj = _.find(phoneCountryCodesList, {countryCode: CountriesISO(props.values._countryCode).toLowerCase()})
+            const obj = _.find(phoneCountryCodesList, {countryCode: CountriesISO(props.values._countryCode).toLowerCase()});
             if (obj) {
                 props.setFieldValue('_phoneCountryCode', obj.value);
             }
         }
-    }, [dynamicFields])
+    }, [dynamicFields]);
 
 
     const getDynamicFields = async () => {
@@ -77,7 +77,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                     placeholder: field.exampleFormat,
                     lov: field.enumerated === true ? field.enumeratedValues.enumeratedValueInfo.map(val => ({
                         label: val.label,
-                        value: val.value,
+                        value: field.xmlTag === 'BANKNAME' ? `${val.value}-${val.label}` : val.value,
                     })) : null,
 
                 });
@@ -126,7 +126,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
             case 'english':
                 if (!value) {
                     error = 'Please enter';
-                }else {
+                } else {
                     const reg = new RegExp('^[a-zA-Z_ ]+$');
                     if (reg.test(value) === false) {
                         error = 'Please enter a valid value';
@@ -134,7 +134,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                 }
 
         }
-        console.log('REUR: ', error)
+        console.log('REUR: ', error);
         return error;
     };
 
@@ -147,7 +147,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
             <Field name={`_nickname`} label={t('beneficiaries.nickname')} keyboardType={'default'}
                    component={InputField} placeholder={t('beneficiaries.pleaseEnter')}
                    validate={validateStaticFields.bind(this, 'mandatory')}
-                   maxLength={15}                   style={style.fieldStyle}/>
+                   maxLength={15} style={style.fieldStyle}/>
             <Field name={`_firstName`} label={t('beneficiaries.firstName')} keyboardType={'default'}
                    component={InputField} placeholder={t('beneficiaries.pleaseEnterEng')}
                    validate={validateStaticFields.bind(this, 'english')}
@@ -156,7 +156,8 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                    component={InputField} placeholder={t('beneficiaries.pleaseEnterEng')}
                    validate={validateStaticFields.bind(this, 'english')}
                    style={style.fieldStyle}/>
-            <Field name={`_phoneCountryCode`} label={t('beneficiaries.phoneCode')} type={'searchable'} keyboardType={'numeric'}
+            <Field name={`_phoneCountryCode`} label={t('beneficiaries.phoneCode')} type={'searchable'}
+                   keyboardType={'numeric'}
                    component={SelectInput} options={getPhoneCountryCode()} placeholder={t('beneficiaries.pleaseSelect')}
                    validate={validateStaticFields.bind(this, 'mandatory')}
                    style={style.fieldStyle}/>

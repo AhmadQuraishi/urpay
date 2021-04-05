@@ -55,7 +55,7 @@ export const ContactDetails = (props: Props) => {
                     nickName: response.body.nickName,
                     fullName: `${response.body.firstName} ${response.body.lastName}`,
                     iban: response.body.iban,
-                    bankName: response.body.bankName,
+                    bankName: response.body.branchName,
                     status: response.body.status,
                     bankCode: '',
                     type: response.body.type,

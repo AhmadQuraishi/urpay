@@ -47,6 +47,16 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         }
     }, [dynamicFields]);
 
+    const labels = (label) => {
+        switch (label){
+            case 'Bank Name':
+                return t('beneficiaries.bankName')
+            case 'Bank Account Number':
+                return t('beneficiaries.bankAccNum')
+            case 'Purpose of Transaction':
+                return t('beneficiaries.PurposeOfTrans')
+        }
+    }
 
     const getDynamicFields = async () => {
         try {
@@ -76,8 +86,8 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                     validation: field.validationRegEx,
                     placeholder: field.exampleFormat,
                     lov: field.enumerated === true ? field.enumeratedValues.enumeratedValueInfo.map(val => ({
-                        label: val.label,
-                        value: field.xmlTag === 'BANKNAME' ? `${val.value}-${val.label}` : val.value,
+                        label:labels(val.label),
+                        value:field.xmlTag === 'BANKNAME' ? `${val.value}-${val.label}` : val.value,
                     })) : null,
 
                 });

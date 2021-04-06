@@ -331,11 +331,11 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     ];
 
     MONEY_GRAM_CANCEL_REASON = [
-        {label: 'NO RCV LOC', value: 'NO_RCV_LOC'},
-        {label: 'WRONG SERVICE', value: 'WRONG_SERVICE'},
-        {label: 'NO TQ', value: 'NO_TQ'},
-        {label: 'INCORRECT AMT', value: 'INCORRECT_AMT'},
-        {label: 'MS NOT USED', value: 'MS_NOT_USED'},
+        {label: i18n.t('moneyGram.NO_RCV_LOC'), value: 'NO_RCV_LOC'},
+        {label: i18n.t('moneyGram.WRONG_SERVICE'), value: 'WRONG_SERVICE'},
+        //{label: 'NO TQ', value: 'NO_TQ'},
+        {label: i18n.t('moneyGram.INCORRECT_AMT'), value: 'INCORRECT_AMT'},
+        //{label: 'MS NOT USED', value: 'MS_NOT_USED'},
     ];
     //
     MONEY_GRAM_INTENDED_USE = [

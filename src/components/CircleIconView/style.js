@@ -5,7 +5,6 @@ const style = StyleSheet.create({
         // overflow: 'hidden',
         alignItems: 'center',
         justifyContent: 'center',
-        shadowOpacity: 0.2,
         shadowOffset: {width: 1, height: 2},
         shadowRadius: 5,
         elevation: 1,

@@ -1,6 +1,6 @@
 // @flow
 import React, {useState} from 'react';
-import {Platform, StyleSheet, TextInput, View} from 'react-native';
+import {Platform, StyleSheet, Animated, TextInput, View} from 'react-native';
 import style from './style';
 import Text from '../../Text';
 import {AppStyles} from '../../../App.style';
@@ -39,8 +39,7 @@ type InputFieldProps = {
     inputFieldStyle?: any,
 };
 
-const InputField = (props: InputFieldProps) => {
-
+const InputField = (props: InputFieldProps): * => {
     const [isFocused, handleFocus] = useState(false);
     const currentInputValue = React.useRef('');
 
@@ -122,7 +121,7 @@ const InputField = (props: InputFieldProps) => {
     };
 
     return (
-        <View style={[props.style]}>
+        <Animated.View style={[props.style]}>
             {
                 props.label &&
                 <Text size={5} weight={'regular'} style={[SharedStyles.label, getLabelStyleFromType()]}>
@@ -163,7 +162,7 @@ const InputField = (props: InputFieldProps) => {
                     : null
             }
 
-        </View>
+        </Animated.View>
     );
 };
 

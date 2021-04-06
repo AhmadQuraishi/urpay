@@ -51,13 +51,13 @@ class AppStyles {
     body_bg_color_1 = '#142e8c';
     body_bg_color_2 = '#1445b9';
     body_bg_color_3 = '#3cccf1';
-    body_bg_color_4 = '#f3f7fd';
+    body_bg_color_4 = '#f2f2f2';
     body_bg_color_5 = '#ffffff';
     body_bg_color_6 = '#20242a';
     body_bg_color_7 = '#2a3036';
     body_bg_color_8 = '#000000';
 
-    gradiant_color_1 = ['#7133ce', '#1236ba'];
+    gradiant_color_1 = ['#042570','#4e72bb'];
     gradiant_color_2 = ['#6f0091', '#f02b3a'];
     gradiant_color_3 = ['#e00000', '#fdb725'];
     gradiant_color_4 = ['#198300', '#5de000'];
@@ -67,6 +67,7 @@ class AppStyles {
 
     disabled_opacity: number = 0.5;
     header_height = hasNotch() ? 90 : 60;
+    dashboard_header_height = hasNotch() ? 120 : 80;
     inputHeight = 50;
     page_padding = 15;
     card_border_radius = 10;

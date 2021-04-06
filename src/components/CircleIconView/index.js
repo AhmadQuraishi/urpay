@@ -13,6 +13,7 @@ type Props = {
     bg?: string,
     icon?: { name: string, color: string },
     label?: string,
+    withShadow: boolean,
     style?: any,
 };
 export const CircleIconView = (props: Props): any => {
@@ -31,6 +32,7 @@ export const CircleIconView = (props: Props): any => {
                 width: props.size,
                 height: props.size,
                 shadowColor: props.bg ? props.bg === '#fff' || props.bg === '#ffffff' ? '#000' : props.bg : '#000',
+                shadowOpacity: props.withShadow === true ? 0.2 : 0,
             }, props.style]}>
             <View style={[style.insideContainer, {
                 width: props.size,

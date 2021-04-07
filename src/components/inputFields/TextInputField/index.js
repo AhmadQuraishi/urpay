@@ -1,6 +1,6 @@
 // @flow
 import React, {useState} from 'react';
-import {Platform, StyleSheet, TextInput, View} from 'react-native';
+import {Platform, StyleSheet, Animated, TextInput, View} from 'react-native';
 import style from './style';
 import Text from '../../Text';
 import {AppStyles} from '../../../App.style';
@@ -21,7 +21,7 @@ type InputFieldProps = {
     /*it will return if the field is valid and the formatted string,
     in case of invalid(false) we don't have to update currentInputValue
     */
-    fieldFormatter?: (value: string, prevValue:string)=>string | false,
+    fieldFormatter?: (value: string, prevValue: string)=>string | false,
     blurOnSubmit?: boolean,
     placeholder: String,
     onChange?: (value: string) => void,
@@ -39,8 +39,7 @@ type InputFieldProps = {
     inputFieldStyle?: any,
 };
 
-const InputField = (props: InputFieldProps) => {
-
+const InputField = (props: InputFieldProps): * => {
     const [isFocused, handleFocus] = useState(false);
     const currentInputValue = React.useRef('');
 
@@ -99,7 +98,7 @@ const InputField = (props: InputFieldProps) => {
      * @returns {[*]}
      */
     const textInputStyle = () => {
-        const isInvalid = props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true;
+        const isInvalid = props.form && props.form.errors && props.form.errors[props.field.name] && (props.form.touched[props.field.name] === true || props.form.submitCount > 0);
         const isPhoneField = false;
         return StyleFieldBasedOnProps(isFocused, props.styleType, isInvalid, isPhoneField, props.disabled === true);
     };
@@ -122,7 +121,7 @@ const InputField = (props: InputFieldProps) => {
     };
 
     return (
-        <View style={[props.style]}>
+        <Animated.View style={[props.style]}>
             {
                 props.label &&
                 <Text size={5} weight={'regular'} style={[SharedStyles.label, getLabelStyleFromType()]}>
@@ -152,7 +151,7 @@ const InputField = (props: InputFieldProps) => {
                     returnKeyType={props.returnKeyType}/>
             </View>
             {
-                props.form && props.form.errors && props.form.errors[props.field.name] && props.form.touched[props.field.name] === true ?
+                props.form && props.form.errors && props.form.errors[props.field.name] && (props.form.touched[props.field.name] === true || props.form.submitCount > 0) ?
                     <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>
                         {props.form.errors[props.field.name]}
                     </Text>
@@ -163,7 +162,7 @@ const InputField = (props: InputFieldProps) => {
                     : null
             }
 
-        </View>
+        </Animated.View>
     );
 };
 

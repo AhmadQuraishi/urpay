@@ -37,7 +37,7 @@ export const SharedStyles: any = StyleSheet.create({
         paddingRight: 5,
         height: inputFieldHeight,
         fontSize: inputFieldHeight / 3.3,
-        borderRadius: 4,
+        borderRadius: AppStyles.card_border_radius,
         paddingHorizontal: 15,
         borderColor: AppStyles.base_color_8,
         textAlign: I18nManager.isRTL ? 'right' : 'left',

@@ -221,7 +221,13 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     }, []);
 
     const onMoneyEntered = (enteredValue, formattedAmt, extraDetails) => {
+        if(Util.Functions.MoneyFormatRemove(formattedAmt)>reduxState.UserDetails.availableBalance){
+            return (dispatch(SetToast("you enterere more mony then the available ","danger")))
+        }
         console.log('RESULLLL: ', extraDetails);
+        if(amount>reduxState.UserDetails.availableBalance){
+            return (dispatch(SetToast("you enterere more mony then the available ","danger")))
+        }
         return new Promise((resolve) => {
             resolve();
             enterAmtScreenDetails.current = extraDetails;
@@ -326,7 +332,9 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
      * @returns {Promise<void>}
      */
     const validateTxn = async (amount: number | string) => {
+
         const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
+
         Util.Functions.LayoutAnimation();
         if (props.transferType === 'toMerchant') {
             try {

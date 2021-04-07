@@ -1,5 +1,5 @@
 // @flow
-import Constants from './constants';
+import {Constants} from './constants';
 import Functions from './functions';
 import SharedProcess from './sharedProcess';
 import FormValidations from './formsValidations';
@@ -14,9 +14,10 @@ class Ut {
      */
     initializeLang() {
         this.FormValidations = new FormValidations();
+        this.Constants = new Constants();
     }
 
-    Constants = Constants;
+    Constants = new Constants();
     Functions = Func;
     SharedProcess = SharedProcess;
     FormValidations = new FormValidations();

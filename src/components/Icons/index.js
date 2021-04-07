@@ -121,6 +121,9 @@ import ChangePin from '../../assets/icons/75-changePin-01.svg';
 import CancelCard from '../../assets/icons/76-CancelCard-01.svg';
 import Moneygram from '../../assets/icons/moneygram.svg';
 
+//new design
+import DashboardProfileHeader from '../../assets/icons/dashboard_profile_header.svg';
+
 
 import {Util} from '../../util';
 import i18n from '../../i18next/i18n';
@@ -380,6 +383,9 @@ function Icon(props: Props): any {
                                 style={[style]}/>;
         case 'Moneygram':
             return <Moneygram {...props} width={width} height={height} fill={fill}
+                              style={[style]}/>;
+        case 'DashboardProfileHeader':
+            return <DashboardProfileHeader {...props} width={width} height={height} fill={fill}
                               style={[style]}/>;
 
         //=================================== LOTTIE ========================

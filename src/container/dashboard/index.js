@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, ScrollView, RefreshControl} from 'react-native';
+import {View, ScrollView, RefreshControl, Animated} from 'react-native';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useDispatch, useSelector} from 'react-redux';
 import {Dashboard_TopSection} from './topSection';
@@ -14,10 +14,12 @@ import {Util} from '../../util';
 import {AppStyles} from '../../App.style';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import {Dashboard_NotificationPermission} from './notificationPermission';
+import {DashboardHeader} from './header';
 
 type Props = {};
 export const Dashboard = (props: Props): any => {
     const currentOffset = React.useRef(0);
+    const yAnimatedValue = React.useRef(new Animated.Value(0)).current;
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
     const [refreshing, setRefreshing] = React.useState(false);
@@ -25,6 +27,7 @@ export const Dashboard = (props: Props): any => {
     //used to show and hide txn list
     const modalRef = React.useRef();
     // const dispatch =
+
 
     React.useEffect(() => {
         const unsubscribe = props.navigation.addListener('focus', () => {
@@ -55,19 +58,14 @@ export const Dashboard = (props: Props): any => {
         }
     };
 
-    const handleScroll = ({nativeEvent}) => {
-        const {layoutMeasurement, contentOffset, contentSize} = nativeEvent;
-        // const scrollPosition = contentOffset.y;
-        // const reachedToTheEnd = layoutMeasurement.height + contentOffset.y >= contentSize.height - 0;
-    };
-
     return (
         <>
+            <DashboardHeader animationVar={yAnimatedValue}/>
             <ScrollView horizontal={false} pagingEnabled={false} bounces={true} scrollEventThrottle={16}
-                        onScroll={handleScroll}
-                        refreshControl={<RefreshControl style={{backgroundColor: AppStyles.body_bg_color_1}}
-                                                        tintColor={Util.Functions.IsIOS() ? '#fff' : AppStyles.primary_color_2}
-                                                        colors={[Util.Functions.IsIOS() ? '#fff' : AppStyles.primary_color_2]}
+                        onScroll={Animated.event([{nativeEvent: {contentOffset: {y: yAnimatedValue}}}])}
+                        refreshControl={<RefreshControl style={{backgroundColor: AppStyles.body_bg_color_4}}
+                                                        tintColor={ AppStyles.primary_color_2}
+                                                        colors={[AppStyles.primary_color_2]}
                                                         refreshing={refreshing}
                                                         onRefresh={onRefresh}/>}
                         showsVerticalScrollIndicator={false}
@@ -75,20 +73,21 @@ export const Dashboard = (props: Props): any => {
                             paddingBottom: 200 + AppStyles.tabs_height,
                             backgroundColor: AppStyles.body_bg_color_4,
                         }}>
-                <Dashboard_TopSection/>
-                {
-                    reduxState.UserDetails.isNotificationAlertShowing &&
-                    <Dashboard_NotificationPermission/>
-                }
-                {
-                    reduxState.UserDetails.wallets[0].tier !== Util.Constants.TIERS_LIST.C &&
-                    <Dashboard_Tier/>
-                }
+                {/*<Dashboard_TopSection/>*/}
+                {/*{*/}
+                {/*    reduxState.UserDetails.isNotificationAlertShowing &&*/}
+                {/*    <Dashboard_NotificationPermission/>*/}
+                {/*}*/}
+                {/*{*/}
+                {/*    reduxState.UserDetails.wallets[0].tier !== Util.Constants.TIERS_LIST.C &&*/}
+                {/*    <Dashboard_Tier/>*/}
+                {/*}*/}
+                <View style={{marginTop:40}}/>
                 <Dashboard_QuickTransfers/>
                 <Dashboard_MarketPlace/>
-                <Dashboard_Promotions/>
+                {/*<Dashboard_Promotions/>*/}
             </ScrollView>
-            <Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>
+            {/*<Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
         </>
     );
 };

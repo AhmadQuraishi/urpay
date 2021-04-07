@@ -78,7 +78,14 @@ export const Cards_Transaction_Details = (props) => {
 
   const getTxnDetails = async () => {
     //setData(props.route.params.data)
+    let actionList = [];
+
     let dat = props.route.params.data;
+    if (dat.tLogID === null || dat.tLogID === 0) {
+      actionList = ["SHARE"];
+    } else {
+      actionList = ["SHARE", "DISPUTE"];
+    }
     let finalData = {
       id: dat.itemId,
       topContainer: [{ key1: "Merchant", value1: dat.title, key2: "Type", value2: dat.type },
@@ -90,7 +97,7 @@ export const Cards_Transaction_Details = (props) => {
           value2: dat.cardNum.replace("_", "***").substring(6),
         }],
       bottomContainer: [{}],
-      actionsList: ["SHARE", "DISPUTE"],
+      actionsList: actionList,
     };
     setData(finalData);
 
@@ -107,10 +114,11 @@ export const Cards_Transaction_Details = (props) => {
 
 
   const dispute = () => {
-    dispatch(SetComingSoon(true));
-    return;
-    // props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE,
-    //   { ItemId: props.route.params.data.itemId, cardDetails: props.route.params.cardDetails });
+    // dispatch(SetComingSoon(true));
+    // return;
+
+    props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE,
+      { data: props.route.params.data, cardDetails: props.route.params.cardDetails });
   };
 
   const actionsList = () => {

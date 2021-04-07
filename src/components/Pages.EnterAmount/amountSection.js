@@ -177,7 +177,7 @@ export const EnterAmount_AmountSection = (props: Props) => {
         const getInputFieldsLabels = (): { label1: string, label2?: string } => {
             switch (props.txnType) {
                 case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
-                    return ({label1: 'You Send', label2: 'They Get'});
+                    return ({label1: t('moneyGram.youSend'), label2:t('moneyGram.theyGet')});
                 default:
                     return ({label1: t('general.enterAmt')});
             }

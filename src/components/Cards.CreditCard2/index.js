@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {TouchableOpacity, View} from 'react-native';
+import { Platform, TouchableOpacity, View } from "react-native";
 import style from './style';
 import LinearGradient from 'react-native-linear-gradient';
 import {AppStyles} from '../../App.style';
@@ -23,17 +23,39 @@ type Props = {
     style?: any,
 };
 export const Cards_CreditCard2 = (props: Props) => {
-    const {t} = useTranslation();
+    const { t } = useTranslation();
+    // const [expireyDate, setExpireyDate] = React.useState();
+
+
+    React.useEffect(() => {
+
+    }, []);
+    const date = (val) => {
+
+        if (props.cardDetails) {
+            let date = new Date(props.cardDetails.renewedOn);
+            let mm = date.getMonth() + 1;
+            let yyyy = date.getFullYear().toString();
+
+            if (mm < 10) {
+                mm = "0" + mm;
+            }
+
+            return mm + "/" + yyyy.substring(2, 4);
+        }
+
+
+    };
     const renderCardType = () => {
-        const {cardNum} = props;
+        const { cardNum } = props;
         const icon = Util.Functions.RenderCardTypeIcon(cardNum);
         if (icon) {
             return (
-                <View style={{position: 'absolute', top: 0, left: 10}}>
-                    {
-                        icon
-                    }
-                </View>
+              <View style={{ position: "absolute", top: 0, left: 10 }}>
+                  {
+                      icon
+                  }
+              </View>
             );
         } else {
             return null;
@@ -72,8 +94,7 @@ export const Cards_CreditCard2 = (props: Props) => {
                                 ></View>
                             <View></View>
                             <Text size={0.1} weight={"bold"} style={style.cardNumber}>
-                                {props.cardDetails ? (<>{(new Date(props.cardDetails.renewedOn).toString().slice(4, 7)) + "/"}
-                                    {new Date(props.cardDetails.renewedOn).toString().slice(13, 16)}</>) : null}
+                                {props.cardDetails ? <>{date(props.cardDetails.renewedOn)}</> : null}
                             </Text>
                         </View>
                         <Text size={3} style={style.name}>
@@ -85,7 +106,7 @@ export const Cards_CreditCard2 = (props: Props) => {
             {
                 props.cardDetails ? (
                     <View>
-                        <TouchableOpacity onPress={props.onDetailsPress} style={{ top: 170 }}>
+                        <TouchableOpacity onPress={props.onDetailsPress} style={{ top:Platform.OS==="ios"?170:0,marginTop:Platform.OS==="ios"?0:40}}>
                             <View style={style.centerTab}>
                                 <Card style={style.cardTab}>
                                     <Text style={style.tabText}>{t("general.cardInformation")}</Text>

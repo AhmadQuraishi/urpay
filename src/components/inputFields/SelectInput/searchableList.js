@@ -66,8 +66,7 @@ export const SelectInput_Searchable = (props: Props) => {
             <View style={{flex: 1}}>
                 <AppHeader headerText={props.title}
                            statusBarColor={AppStyles.primary_color_2}
-                           leftIcon={{icon: 'Cancel', action: props.onClose}}
-                />
+                           leftIcon={{icon: 'Cancel', action: props.onClose}}/>
                 <View style={style.searchContainer}>
                     <Icon name={'Search'} width={25} height={25} fill={AppStyles.base_color_5}
                           style={style.searchIcons}/>

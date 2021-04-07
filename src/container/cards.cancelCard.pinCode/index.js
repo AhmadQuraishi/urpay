@@ -68,13 +68,19 @@ export const Cancel_Card_Passcode = (props: Props) => {
     });
   }, []);
 
-  const callCancel = () => {
+  const callCancel = async () => {
+    let cardType;
+    if (props.route.params.cardDetails.cardDetailsList[0].cardProduct.productCode === "0002") {
+      cardType = "PREPAID";
+    } else {
+      cardType = "MULTICURR";
+    }
 
     try {
-      const response = API.API_Calls.Cards.cardCancel({
+      const response = await API.API_Calls.Cards.cardCancel({
         UserId: reduxState.UserDetails.consumerId,
         CustomerId: reduxState.UserDetails.consumerId,
-        CardType: props.route.params.cardDetails.cardDetailsList[0].cardProduct.productCode,
+        CardType: cardType,
         VPAN: props.route.params.vPan,
       });
 
@@ -82,15 +88,24 @@ export const Cancel_Card_Passcode = (props: Props) => {
 
 
       if (response.withError === true) {
-        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
-        console.log("WE REACHED AFTER TH API OF CANCELLATION BUT WITH AN ERROR");
+        if (response.errorCode === "E000203") {
+          dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+          console.log("WE REACHED AFTER TH API OF CANCELLATION BUT WITH AN ERROR");
+          setSubmitting(false);
+        } else {
+          dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+          console.log("WE REACHED AFTER TH API OF CANCELLATION BUT WITH AN ERROR");
+          setSubmitting(false);
+          return;
+        }
 
-        return;
       } else {
         dispatch(SetToast("Your card has been canceled successfully", "success"));
+        setSubmitting(false);
         props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.CARDS.CARDS_LIST }] });
       }
     } catch (e) {
+      setSubmitting(false);
       console.log("first catch");
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
 

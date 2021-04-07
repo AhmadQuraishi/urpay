@@ -25,7 +25,7 @@ export const DetailsScreen_Item = (props: Props): * => {
 
     return (
         <View style={[style.itemContainer, props.style]}>
-            <View style={{flexDirection: 'column'}}>
+            <View style={{flexDirection: 'column',marginLeft:10}}>
                 <Text size={4} style={{color: AppStyles.base_color_5, marginBottom: 5}}>{props.title}</Text>
                 <Text size={5}>{props.subTitle}</Text>
             </View>

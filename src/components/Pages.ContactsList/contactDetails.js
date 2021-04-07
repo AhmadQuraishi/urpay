@@ -18,12 +18,14 @@ import Text from '../Text';
 import Button from '../Button';
 import {TransferProcess} from '../TransferProcess';
 import {Beneficiary_Send} from '../../container/sendMoney.beneficiaries.send';
+import {useTranslation} from 'react-i18next';
 
 type Props = { close: ()=>void, delete: ()=>void } & ContactItemPropsType;
 export const ContactDetails = (props: Props) => {
     const [details, setDetails] = React.useState<{ nickName: string, fullName: string, iban: string, bankName: string, bankCode: string, status: string, relationship: string, type: string, }>(null);
     const [showSend, setShowSend] = React.useState(false);
     const dispatch = useDispatch();
+    const {t} = useTranslation();
 
     React.useEffect(() => {
         if (props.type === 'beneficiaries' || props.type === 'internationalBenef') {
@@ -55,7 +57,7 @@ export const ContactDetails = (props: Props) => {
                     nickName: response.body.nickName,
                     fullName: `${response.body.firstName} ${response.body.lastName}`,
                     iban: response.body.iban,
-                    bankName: response.body.bankName,
+                    bankName: response.body.branchName,
                     status: response.body.status,
                     bankCode: '',
                     type: response.body.type,
@@ -84,7 +86,7 @@ export const ContactDetails = (props: Props) => {
         return (
             <PageContainer withPadding={false}>
                 <GradientContainer colors={AppStyles.gradiant_color_1} style={{paddingBottom: 40}}>
-                    <AppHeader leftIcon={{icon: 'Back', action: props.close}} headerText={'Details'}
+                    <AppHeader leftIcon={{icon: 'Back', action: props.close}} headerText={t('contacts.details')}
                                style={{backgroundColor: 'transparent'}}/>
                 </GradientContainer>
                 <ScrollView showsVerticalScrollIndicator={false} style={[style.main]} contentContainerStyle={{flex: 1}}>
@@ -99,7 +101,7 @@ export const ContactDetails = (props: Props) => {
             <PageContainer withPadding={false}>
                 <GradientContainer colors={AppStyles.gradiant_color_1}
                                    style={{paddingBottom: 40}}>
-                    <AppHeader leftIcon={{icon: 'Back', action: props.close}} headerText={'Details'}
+                    <AppHeader leftIcon={{icon: 'Back', action: props.close}} headerText={t('contacts.details')}
                                style={{backgroundColor: 'transparent'}}/>
                     <View style={style.profileHeaderContainer}>
                         <CircleIconView style={{marginBottom: 10}} icon={{color: '#fff'}}
@@ -110,18 +112,18 @@ export const ContactDetails = (props: Props) => {
                     </View>
                 </GradientContainer>
                 <ScrollView showsVerticalScrollIndicator={false} style={[style.main]} contentContainerStyle={{flex: 1}}>
-                    <View style={{flex: 1}}>
-                        <ContactDetails_Item title={'Account Holder Name'}
+                    <View style={{flex: 1,marginLeft:10}}>
+                        <ContactDetails_Item title={t('contacts.contactName')}
                                              subTitle={details.fullName}/>
-                        <ContactDetails_Item title={'Bank Name'} subTitle={details.bankName}/>
-                        <ContactDetails_Item title={'IBAN'} subTitle={details.iban}
+                        <ContactDetails_Item title={t('contacts.bankName')} subTitle={details.bankName}/>
+                        <ContactDetails_Item title={t('contacts.iban')} subTitle={details.iban}
                                              copyValue={details.iban}/>
                     </View>
 
-                    <View>
-                        <Button label={'Send Money'} action={sendMoneyToggle} type={'primary'}
+                    <View style={{marginLeft:10}}>
+                        <Button label={t('contacts.sendMoney')} action={sendMoneyToggle} type={'primary'}
                                 style={{marginBottom: 10, marginTop: 50}}/>
-                        <Button label={'Delete'} action={onDelete} type={'tertiary'}
+                        <Button label={t('contacts.delete')} action={onDelete} type={'tertiary'}
                                 fontStyle={{color: AppStyles.secondary_color_3}} style={style.deleteButton}/>
                     </View>
                 </ScrollView>

@@ -18,6 +18,8 @@ export type LoginProcessDataType = {
     deviceId: string,
     securityToken?: string,
     refreshSecurityToken?: string,
+    isChangeMobile: boolean,
+    isChangeMobileRequireVerification: boolean,
     requiredFields?:Array<string>,
     otpPurpose?:string,
     isRegistered:boolean

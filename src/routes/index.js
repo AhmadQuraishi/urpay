@@ -39,18 +39,19 @@ const MainRoutes = (props) => {
 
 
     React.useEffect(() => {
-        axios.get(Env.strap_url2, {params: {deviceId: getUniqueId()}})
-            .then(response => {
-                if (response.data?.length === 0) {
-                    setIsAllowed(true);
-                } else {
-                    setIsAllowed(true);
-                }
-            })
-            .catch(e => {
-                setIsAllowed(true);
-                console.log(e);
-            });
+        setIsAllowed(true);
+        // axios.get(Env.strap_url2, {params: {deviceId: getUniqueId()}})
+        //     .then(response => {
+        //         if (response.data?.length === 0) {
+        //             setIsAllowed(true);
+        //         } else {
+        //             setIsAllowed(true);
+        //         }
+        //     })
+        //     .catch(e => {
+        //         setIsAllowed(true);
+        //         console.log(e);
+        //     });
     }, []);
 
     React.useEffect(() => {

@@ -28,6 +28,15 @@ export const Registration = (props: Props) => {
     const {t} = useTranslation();
     const idRef = React.useRef();
 
+    React.useEffect(() => {
+        //clear flag in case the user cancel change mobile number
+        dispatch(SetLoginProcessDataAction({
+                isChangeMobile: undefined,
+                isChangeMobileRequireVerification: undefined,
+            }),
+        );
+    }, []);
+
     const goBack = React.useCallback(() => {
         props.navigation.navigate('Tour');
     }, []);
@@ -37,56 +46,23 @@ export const Registration = (props: Props) => {
     }, []);
 
 
-    /**
-     * handle form submit
-     * @type {function(*, *): Promise<undefined>}
-     */
-    const onSubmit = React.useCallback(async (values, actions) => {
-        //get mobile number and concatenate with '05';
-        const mobile = Util.Constants.COUNTRY_CODE + values.mobile.substring(1);
-
-        //check if the user is registered and based on that we will redirect the user
-        let registrationInfo: { isRegistered:boolean,isMobileChanged:boolean };
-        try {
-            //check if the user is registered in
-            const result = await API.API_Calls.Authentication.preLogin({
-                mobile: mobile,
-                poiNum: values.id,
-            });
-
-            //check if there is an error
-            if (result.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(result.errorCode), 'danger'));
-                actions.setSubmitting(false);
-                return;
-            } else {
-                registrationInfo={
-                    isRegistered:result.body.isRegistered,
-                    isMobileChanged:result.body.mobileChanged
-                }
-            }
-        } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
-            actions.setSubmitting(false);
-            return;
-        }
-
+    const otpAndNavigate = async (mobile, id, registrationInfo, actions) => {
         //send the OTP
         try {
             let otpPurpose;
-            if(registrationInfo.isRegistered === false){
-                otpPurpose= Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION
-            }else{
-                if(registrationInfo.isMobileChanged === true){
-                    otpPurpose= Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE
-                }else{
-                    otpPurpose= Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN
+            if (registrationInfo.isRegistered === false) {
+                otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_REGISTRATION;
+            } else {
+                if (registrationInfo.isMobileChanged === true) {
+                    otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
+                } else {
+                    otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN;
                 }
             }
 
             const response = await API.API_Calls.Authentication.generateOTP({
                 mobileNumber: mobile,
-                purpose: otpPurpose
+                purpose: otpPurpose,
             });
 
             if (response.withError === true) {
@@ -99,10 +75,10 @@ export const Registration = (props: Props) => {
                 //set data in reducer
                 dispatch(SetLoginProcessDataAction({
                     mobile: mobile,
-                    poiNumber: values.id,
+                    poiNumber: id,
                     otpRef: response.body.OTPReference,
                     otpToken: response.body.OTPToken,
-                    otpPurpose:otpPurpose
+                    otpPurpose: otpPurpose,
                 }));
                 API.setHeaderData({otpToken: response.body.OTPToken});
                 if (registrationInfo.isRegistered === false) {
@@ -115,6 +91,103 @@ export const Registration = (props: Props) => {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
             actions.setSubmitting(false);
         }
+    };
+
+    /**
+     * handle form submit
+     * @type {function(*, *): Promise<undefined>}
+     */
+    const onSubmit = React.useCallback(async (values, actions) => {
+        //get mobile number and concatenate with '05';
+        const mobile = Util.Constants.COUNTRY_CODE + values.mobile.substring(1);
+
+        //check if the user is registered and based on that we will redirect the user
+        let registrationInfo: { isRegistered: boolean, isMobileChanged: boolean };
+        let preLoginResponse;
+        let otpPurpose;
+        try {
+            //check if the user is registered in
+            preLoginResponse = await API.API_Calls.Authentication.preLogin({
+                mobile: mobile,
+                poiNum: values.id,
+            });
+
+            //check if there is an error
+            if (preLoginResponse.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(preLoginResponse.errorCode), 'danger'));
+                actions.setSubmitting(false);
+                return;
+            } else if (preLoginResponse.body.isRegistered === true) {
+                registrationInfo = {
+                    isRegistered: true,
+                    isMobileChanged: preLoginResponse.body.isMobileChanged,
+                };
+            } else {
+                registrationInfo = {
+                    isRegistered: false,
+                    isMobileChanged: false,
+                };
+            }
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
+            actions.setSubmitting(false);
+            return;
+        }
+
+        //check if the user is trying to change mobile number.
+        if (registrationInfo.isRegistered === true && registrationInfo.isMobileChanged === true) {
+            Util.Functions.Alert('Change Mobile', 'Are you sure you want to change mobile number?', '33', 'Yes', 'Cancel', async (id, isSuccess) => {
+                if (isSuccess) {
+                    try {
+                        const response = await API.API_Calls.Authentication.validateMobileChange({
+                            consumerId: values.id,
+                            newMobileNumber: mobile,
+                        });
+                        if (response.withError === true) {
+                            dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                            actions.setSubmitting(false);
+                            return;
+                        }
+                        if (response.body.changeRule === API.CONSTANTS.VALIDATE_CHANGE_MOBILE_RULES.NOT_ALLOWED) {
+                            dispatch(SetToast('You are not allowed to change mobile number. You have to verify your account', 'warning'));
+                            return;
+                        } else if (response.body.changeRule === API.CONSTANTS.VALIDATE_CHANGE_MOBILE_RULES.ALLOWED) {
+                            otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
+                            dispatch(SetLoginProcessDataAction({
+                                    isChangeMobile: true,
+                                    isChangeMobileRequireVerification: false,
+                                }),
+                            );
+                        } else if (response.body.changeRule === API.CONSTANTS.VALIDATE_CHANGE_MOBILE_RULES.VERIFICATION_REQUIRED) {
+                            otpPurpose = Util.Constants.OTP_GENERATION_PURPOSE.CONSUMER_LOGIN_NEW_MOBILE;
+                            dispatch(SetLoginProcessDataAction({
+                                    isChangeMobile: true,
+                                    isChangeMobileRequireVerification: true,
+                                }),
+                            );
+                        } else {
+                            dispatch(SetLoginProcessDataAction({isChangeMobile: undefined}));
+                            dispatch(SetToast('Something wrong', 'danger'));
+                            return;
+                        }
+                    } catch (e) {
+                        console.log(e);
+                        dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+                        return;
+                    }
+
+                } else {
+                    return;
+                }
+                //send the OTP
+                await otpAndNavigate(mobile, values.id, registrationInfo, actions);
+            });
+
+        } else {
+            await otpAndNavigate(mobile, values.id, registrationInfo, actions);
+        }
+
+
     }, []);
 
     return (

@@ -1,5 +1,5 @@
 // @flow
-import * as React from "react";
+import * as React from 'react';
 import {
     Text,
     RefreshControl,
@@ -10,8 +10,8 @@ import {
     TouchableOpacity,
     Dimensions,
     Platform,
-} from "react-native";
-import { useTranslation } from "react-i18next";
+} from 'react-native';
+import {useTranslation} from 'react-i18next';
 import {AppHeader} from '../../components/AppHeader';
 import {Cards_CreditCard2} from '../../components/Cards.CreditCard2';
 import {Card_Header} from '../../components/Card.Header';
@@ -28,23 +28,25 @@ import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {AppStyles} from '../../App.style';
 import {Cards_BalanceCards} from '../../components/Cards.BalanceCards';
 import {SliderModal_Expandable} from '../../components/SliderModal.Expandable';
-import {bindActionCreators} from 'redux';
-import {SetLoginStatus} from '../../redux/redux.actions/setLoginStatus';
-import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
-import {TapAndPay} from './tapAndPay';
-import {LastTransactionList} from '../cards.transactionList';
-import {Cards_Info} from '../cards.info';
-import {Cards_Pockets} from '../cards.pockets';
-import {PrivateRoutes} from '../../routes/RoutesList';
-import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
-import {Cards_BalanceCardsSelection} from '../../components/Cards.BalanceCardsSelection';
+import { bindActionCreators } from "redux";
+import { SetLoginStatus } from "../../redux/redux.actions/setLoginStatus";
+import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
+import { TapAndPay } from "./tapAndPay";
+import { LastTransactionList } from "../cards.transactionList";
+import { Cards_Info } from "../cards.info";
+import { Cards_Pockets } from "../cards.pockets";
+import { PrivateRoutes } from "../../routes/RoutesList";
+import SetComingSoon from "../../redux/redux.actions/setShowComingSoon";
+import { Cards_BalanceCardsSelection } from "../../components/Cards.BalanceCardsSelection";
+import { Cards_Empty } from "../cards.emptyCards";
+import { retrySymbolicateLogNow } from "react-native/Libraries/LogBox/Data/LogBoxData";
 
 type Props = {};
 
 export const CardDetailsContext = React.createContext(null);
 export const Cards = (props: Props) => {
-    const {t} = useTranslation();
-    const {height, width} = Dimensions.get('window');
+    const { t } = useTranslation();
+    const { height, width } = Dimensions.get("window");
     const [disabled, setDisabled] = React.useState(false);
     const [animationListTransform, setAnimationListTransform] = React.useState([]);
     const [animationListOpacity, setAnimationListOpacity] = React.useState([]);
@@ -62,7 +64,10 @@ export const Cards = (props: Props) => {
     const modalRef3 = React.useRef();
     const disableTxnModalSlider = React.useRef(false);
     const [top, setTop] = React.useState(0);
-    const [left, setLeft] = React.useState(null);
+    const [left, setLeft] = React.useState({
+        icon: "", action: () => {
+        }, label: t("general.urPayCards"),
+    });
     const [topCards, setTopCards] = React.useState(0);
     const [topDetails, setTopDetails] = React.useState(-40);
     const [length, setLength] = React.useState(0);
@@ -91,29 +96,48 @@ export const Cards = (props: Props) => {
         callAPI(0);
         return unsubscribe();
     }, []);
+    const dateDetails = (val) => {
+
+        let value;
+        let date = new Date(val);
+        let mm = date.getMonth() + 1;
+        let yyyy = date.getFullYear().toString();
+
+        if (mm < 10) {
+            mm = "0" + mm;
+        }
+
+        value = mm + "/" + yyyy.substring(2, 4);
+        return value;
+
+    };
 
     const callAPI = async (pageNumber = 0) => {
         try {
             const response = await API.API_Calls.Cards.getCardsListInquiry(
-                {consumerId: reduxState.UserDetails.consumerId},
+              { consumerId: reduxState.UserDetails.consumerId },
             );
 
-
             if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
             } else {
-                API.setHeaderData({cardsToken: response.body.cardsListToken});
-                const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
-                setData(newData);
-                console.log('response.body.cardDetailsList[0]_______________________');
-                console.log(response.body.cardDetailsList[0]);
-                console.log('response.body.cardDetailsList[0]_______________________');
+                let newData;
+                API.setHeaderData({ cardsToken: response.body.cardsListToken });
+                if (response.body?.cardDetailsList) {
+                    newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
+                    setData(newData);
+                }
+
                 startAnimation(newData.length);
+                if (response.body.cardDetailsList.length === 1) {
+                    setTopDetails(160);
+                    setLength(80);
+                }
             }
-            if (response.body.cardDetailsList.length === 1) {
-                setTopDetails(160);
-                setLength(80);
-            }
+            // if (response.body.cardDetailsList.length === 1) {
+            //     setTopDetails(160);
+            //     setLength(80);
+            // }
         } catch (e) {
             if (e?.errorCode === 'E430063') {
                 if (data === null) {
@@ -137,6 +161,10 @@ export const Cards = (props: Props) => {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
                 setCardDetails(response.body);
+                console.log("__________expiryDate____________");
+                console.log(dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate));
+                console.log("__________expiryDate____________");
+                // let renewDate = await dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate)
                 setCardDetailsProp({
                     earned: response.body.accountDetailsList[0].accountDetails.availableBalance,
                     renewedOn: response.body.cardDetailsList[0].cardDetails.expiryDate,
@@ -173,7 +201,7 @@ export const Cards = (props: Props) => {
                     // duration: 1000,
                     useNativeDriver: true,
                 }));
-            ySize = ySize + 100;
+            ySize = ySize + 50;
             setTop(ySize);
         }
         setAnimationListTransform(transformArray);
@@ -197,7 +225,10 @@ export const Cards = (props: Props) => {
 
     const transferAction = (vpan) => {
         // dispatch(SetComingSoon(true));
-        props.navigation.push(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {vpan: vpan});
+        props.navigation.push(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
+            vpan: vpan,
+            getCardDetails: getCardDetails,
+        });
     };
 
     const transactionsListStatus = (isEmpty: booelan) => {
@@ -207,7 +238,6 @@ export const Cards = (props: Props) => {
     };
 
     const onRefresh = async () => {
-        console.log(cardDetails);
         if (cardDetails === false) {
             setRefreshing(true);
             await callAPI(0);
@@ -218,16 +248,13 @@ export const Cards = (props: Props) => {
 
     const moveCard = async (index, vPanCard, priority) => {
 
-        // bindActionCreators({ SetIsTabsShowing}, dispatch);
-        // dispatch(SetIsTabsShowing(false))
+
         await getCardDetails(vPanCard);
         setRefreshing(false);
         setHeightHead(200);
         setTopCards(-60);
         setTop(50);
 
-        // console.log("__________________PRIORITY PLEASE WORK__________________");
-        // console.log(priority);
         setPriority(priority);
 
         if (length === 1) {
@@ -244,7 +271,7 @@ export const Cards = (props: Props) => {
         for (let x = 0; x < data.length; x++) {
 
             transformArray.push(Animated.spring(animationListTransform[index], {
-                toValue: {x: 0, y: 40 - (68 * index)},
+                toValue: {x: 0, y: 40 - (300 * index)},
                 // duration: 1500,
                 useNativeDriver: true,
             }));
@@ -270,6 +297,7 @@ export const Cards = (props: Props) => {
     };
 
     const navigateToDetails = () => {
+        console.log("Navigated");
         setShowCardDetails(true);
     };
 
@@ -303,28 +331,34 @@ export const Cards = (props: Props) => {
                 backgroundColor: AppStyles.body_bg_color_4,
             }} showsVerticalScrollIndicator={false}
                         ref={scrollRef}
-                      refreshControl={<RefreshControl style={{ backgroundColor: AppStyles.body_bg_color_1 }}
-                                                      tintColor={Util.Functions.IsIOS() ? "#fff" : AppStyles.primary_color_2}
-                                                      colors={[Util.Functions.IsIOS() ? "#fff" : AppStyles.primary_color_2]}
-                                                      refreshing={refreshing}
-                                                      onRefresh={onRefresh} />}
+                        refreshControl={<RefreshControl style={{backgroundColor: AppStyles.body_bg_color_1}}
+                                                        tintColor={Util.Functions.IsIOS() ? '#fff' : AppStyles.primary_color_2}
+                                                        colors={[Util.Functions.IsIOS() ? '#fff' : AppStyles.primary_color_2]}
+                                                        refreshing={refreshing}
+                                                        onRefresh={onRefresh}/>}
             >
-                {/*<PageContainer withPadding={false} style={style.pageContainer}>*/}
+
                 <Card_Header leftIcon={left}
                              rightIcon={{action: benefits, label: t('general.benefits')}} height={heightHead}>
                     {
-                        cardDetails ? <>
-                            {/*<View*/}
-                            {/*  style={{ zIndex: 3 }}>{cardProduct(cardDetails.cardDetailsList[0].cardProduct.productCode)}</View>*/}
+                        cardDetails && cardDetails.accountDetailsList.length > 1 ? <>
+
                             <Cards_BalanceCardsSelection
-                                cardsList={cardDetails.accountDetailsList.map(card => ({
-                                        amt: card.accountDetails.availableBalance,
-                                        currency: card.accountDetails.currency.alphaCode,
-                                        actionText: 'Transfer',
-                                        label: 'Available Limit',
-                                        action: transferAction.bind(this, vPan),
-                                    }),
-                                )}/></> : null
+                              cardsList={cardDetails.accountDetailsList.map(card => ({
+                                    amt: card.accountDetails.availableBalance,
+                                    currency: card.accountDetails.currency.alphaCode,
+                                    actionText: "Transfer",
+                                    label: "Available Limit",
+                                    action: transferAction.bind(this, vPan),
+                                }),
+                              )} /></> : null
+                    }
+                    {
+                        cardDetails?.accountDetailsList?.length === 1 &&
+                        <Cards_BalanceCards amt={cardDetails.accountDetailsList[0].accountDetails.availableBalance}
+                                            label={'Available Limit'}
+                                            action={transferAction.bind(this, vPan)}
+                                            actionText={'Transfer'}/>
                     }
                 </Card_Header>
                 <CardDetailsContext.Provider value={{cardDetails: cardDetails}}>
@@ -333,33 +367,23 @@ export const Cards = (props: Props) => {
                             <ActivityIndicator/>
                             :
                             (data.length ? <>
-                                {/*//  contentContainerStyle={{ height: 200 * data.length}}
-                                   */}
-                                {/*  <ScrollView  showsVerticalScrollIndicator={false}*/}
-                                {/*              ref={scrollRef}>*/}
-                                {/*<View style={style.cardContainer}>*/}
+
                                 {
                                     animationListTransform.map((card, index) => {
                                             const cardInfo = data[index];
                                             const vPanCard = cardInfo.cardDetails.responseCardIdentifier.vPan;
                                             const priority = cardInfo.accountDetailsList[0].accountDetails.priority;
-                                            const maskedPan = cardInfo.cardDetails.responseCardIdentifier.maskedPan
+                                            const maskedPan = cardInfo.cardDetails.responseCardIdentifier.maskedPan;
 
-                                            {
-                                                console.log(cardInfo.accountDetailsList[0]);
-                                            }
-                                            {
-                                                console.log('_____________________________________');
-                                            }
-                                            return (
+
+                                        return (
                                                 <>
-                                                    {/*<TouchableOpacity onPress={() => moveCard(index, vPanCard)}*/}
-                                                    {/*                  disabled={disabled}>*/}
-                                                    <Animated.View style={{
+
+                                                <Animated.View style={{
                                                         opacity: animationListOpacity[index],
                                                         transform: card.getTranslateTransform(),
                                                         top: topCards,
-                                                marginTop:index===0||cardDetails?0:-150,
+                                                        marginTop: index === 0 || cardDetails ? 0 : -150,
                                                         zIndex: 1,
                                                     }} key={index}>
                                                         <TouchableOpacity
@@ -384,23 +408,20 @@ export const Cards = (props: Props) => {
                                                                                accountDetailsList={cardInfo.accountDetailsList}/>}
                                                         </TouchableOpacity>
                                                     </Animated.View>
-                                                    {/*{showDetails ? <Cards_Details vPan={cardInfo.cardDetails.responseCardIdentifier.vPan} /> : null}*/}
-                                                    {/*</TouchableOpacity>*/}
-                                                    {/*{cardDetails ? null : <Cards_Pockets availableBalance={cardInfo.cardDetails} />}*/}
+
                                                 </>
                                             );
-                                        },
+                                      },
                                     )
                                 }
                                 {
                                     cardDetails ? null :
-                                        <View style={[style.addButton, {top: top, paddingBottom: 20}]}>
-                                            <AddCardButton top={top} title={'Add New Card'} onPress={addNewCard}/>
-                                        </View>
+                                      <View style={[style.addButton, { top: top, paddingBottom: 20 }]}>
+                                          <AddCardButton top={top} title={"Add New Card"} onPress={addNewCard} />
+                                      </View>
                                 }
-                                {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
-                                {/*{cardDetails ? <Cards_Details vPan={vPan} /> : null}*/}
-                            </> : <></>)
+
+                            </> : <><Cards_Empty /></>)
                     }
                     {
                         cardDetails ?
@@ -408,18 +429,7 @@ export const Cards = (props: Props) => {
                                            top={topDetails} priority={priority} setPriority={setPriority}/> : null
                     }
                 </CardDetailsContext.Provider>
-                {/*{cardDetails ? <Index modalRef={modalRef2}*/}
-                {/*                                    cardId={cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} /> :*/}
-                {/*  null}*/}
-                {/*<TapAndPay modalRef={modalRef} txnListStatus={transactionsListStatus} />*/}
-                {/*{*/}
-                {/*    (cardDetails && showCardDetails) ? <Cards_Info close={closeCardDetails} cardInfo={{*/}
-                {/*        cardName: cardDetails.cardDetailsList[0].cardDetails.embossingName,*/}
-                {/*        cardNumber: cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,*/}
-                {/*        expirationDate: cardDetails.cardDetailsList[0].cardDetails.expiryDate,*/}
-                {/*        cvv: "string",*/}
-                {/*    }} modalRef={modalRef3} modalRef2={modalRef2} onStateChange={closeInfo} /> : null*/}
-                {/*}*/}
+
             </ScrollView>
             {
                 (cardDetails && showCardDetails) ? <Cards_Info close={closeCardDetails} cardInfo={{

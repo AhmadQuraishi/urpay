@@ -23,6 +23,7 @@ import Button from "../../components/Button";
 import FormBody from "../../components/FormBody";
 import { Form } from "../../components/Form";
 import InputField from "../../components/inputFields/TextInputField";
+import { SelectInput } from "../../components/inputFields/SelectInput";
 
 type Props = {
   ItemId: string,
@@ -32,13 +33,13 @@ type Props = {
 export const Card_Dispute = (props: Props) => {
   const reduxState: ReducerTypes = useSelector(state => state);
   const { t } = useTranslation();
-  //const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
+  const [submitting, setSubmitting] = React.useState(false);
   const dispatch = useDispatch();
 
 
   React.useEffect(() => {
     console.log("_____________props.route.params.cardDetails_____________");
-    console.log(props.route.params.cardDetails);
+    console.log(props.route.params.data);
     console.log("_____________props.route.params.cardDetails_____________");
   }, []);
   const cancel = () => {
@@ -47,53 +48,68 @@ export const Card_Dispute = (props: Props) => {
 
 
   const onSubmit = async (values: { reasonForDispute: string, disputeDescription: string }) => {
+    setSubmitting(true);
+    let claimType;
+    if (values.reasonForDispute === "28" || "29" || "30" || "32" || "33" || "34") {
+      claimType = "15";
 
+    } else {
+      claimType = "14";
+    }
     try {
       console.log("props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan");
       console.log(props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
       const response = await API.API_Calls.Cards.cardClaimManage({
-          TlogId: 570,
+          TlogId: props.route.params.data.tLogID,
           OperationMode: "create",
           CardIdentifier: {
-            Vpan: "0001000000000068",
+            Vpan: props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
           },
           NewClaimStatus: 0,
-          ClaimAmount: {
-            Amount: 100,
-            Currency: {
-              AlphaCode: "SAR",
-              CurrCode: "682",
-            },
+        ClaimAmount: {
+          Amount: props.route.params.data.amountNotEdited,
+          Currency: {
+            AlphaCode: props.route.params.data.currency,
+            CurrCode: props.route.params.data.currencyCode,
           },
-          ClaimReason: "30",
-          AccountIdentifier:
-            {
-              AccountNumber: "4068200010000296",
-              InstitutionCode: "0001",
-            },
+        },
+        ClaimReason: values.reasonForDispute,
+        AccountIdentifier:
+          {
+            AccountNumber: props.route.params.data.accountNumber,
+            InstitutionCode: "0001",
+          },
           UserMemo: {
             Memo: values.disputeDescription,
             ExternalReference: "string",
             UserName: "username"
             ,
           },
-          Channel: "CTX",
+          Channel: "WLT",
           AmountFlag: "F",
-          ClaimType: "15",
+          ClaimType: claimType,
           CreditCustomer: "false",
         },
       );
 
       if (response.withError === true) {
-        dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
-        console.log("WE REACHED AFTER TH API OF LOCK BUT WITH AN ERROR");
+        if (response.errorCode === "E200905") {
+          dispatch(SetToast("Claim has already been raised", "danger"));
+        } else {
+          dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+          console.log("WE REACHED AFTER TH API OF LOCK BUT WITH AN ERROR");
+        }
+        setSubmitting(false);
         return;
       } else {
-        dispatch(SetToast("your card has been safely locked", "success"));
+        dispatch(SetToast("your claim has been successfully raised", "success"));
+        setSubmitting(false);
+        props.navigation.goBack();
 
       }
     } catch (e) {
       console.log("first catch");
+      setSubmitting(false);
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
       return;
     }
@@ -146,16 +162,16 @@ export const Card_Dispute = (props: Props) => {
                       textAlign: "center",
                     }}>{t("cards.messages.9")}</Text>
             </View>
-            <View style={{
-              flexDirection: "row",
-              justifyContent: "space-between",
-              alignItems: "center",
-              marginBottom: 10,
-              padding: 10,
-            }}>
-              {/*  <Text size={6} type={'label'}>Reason for cancellation</Text>*/}
+            {/*<View style={{*/}
+            {/*  flexDirection: "row",*/}
+            {/*  justifyContent: "space-between",*/}
+            {/*  alignItems: "center",*/}
+            {/*  marginBottom: 10,*/}
+            {/* paddingHorizontal: 10,*/}
+            {/*}}>*/}
+            {/*  /!*  <Text size={6} type={'label'}>Reason for cancellation</Text>*!/*/}
 
-            </View>
+            {/*</View>*/}
             {/*{*/}
             {/*  switchList.limit &&*/}
             {/*  <Form initialValues={{}} onSubmit={()=>consloe.log('')}>*/}
@@ -181,18 +197,19 @@ export const Card_Dispute = (props: Props) => {
           <Text size={6} weight={"bold"} style={{
             color: AppStyles.base_color_5,
             marginLeft: 20,
-            padding: 15,
+            paddingHorizontal: 15,
           }}>{t("cards.disputeTransaction")}</Text>
           <Form initialValues={{ reasonForDispute: "", disputeDescription: "" }} onSubmit={onSubmit}>
-            {({ handleSubmit, isSubmitting }) => (
+            {({ handleSubmit, submitting }) => (
               <FormBody handleKeyboard={false} backgroundColor={"transparent"}>
-                <Field name={"reasonForDispute"} component={InputField} label={t("cards.disputeReason")}
+                <Field name={"reasonForDispute"} component={SelectInput} options={Util.Constants.CLAIM_REASON}
+                       label={t("cards.disputeReason")}
                        placeholder={t("cards.messages.11")} style={{ marginBottom: 10, flex: 1 }} />
                 <Field name={"disputeDescription"} component={InputField} label={t("cards.disputedDescription")}
                        multiline={true}
                        numberOfLines={6} maxLength={512} placeholder={t("cards.messages.11")}
                        style={{ marginBottom: 10, flex: 1 }} />
-                <Button label={"Confirm"} action={handleSubmit} style={"primary"} />
+                <Button label={"Confirm"} action={handleSubmit} disabled={submitting} style={"primary"} />
               </FormBody>
             )
             }

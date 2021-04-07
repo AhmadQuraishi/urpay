@@ -21,6 +21,8 @@ export interface CardsInterface {
 
     cardIssuance(req: CardIssuanceReqType): Promise<{ body: CardIssuanceResType } & APIResponseType>,
 
+    cardIssuanceValidate(req: CardIssuanceValidateReqType): Promise<{ body: CardIssuanceValidateResType } & APIResponseType>,
+
     cardPendingAuthorizationsInquiry(req: CardPendingAuthorizationsInquiryReqType): Promise<{ body: CardPendingAuthorizationsInquiryResType } & APIResponseType>,
 
     cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
@@ -30,6 +32,8 @@ export interface CardsInterface {
     cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): Promise<{ body: CardRiskPreferencesInquiryResType } & APIResponseType>,
 
     cardRiskPreferencesManage(req: CardRiskPreferencesManageReqType): Promise<{ body: CardRiskPreferencesManageReqType } & APIResponseType>,
+
+    CardAuthParamUpdate(req:CardAuthParamUpdateReqType): Promis<{ body:CardAuthParamUpdateResType} & APIResponseType>,
 
     creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>,
 
@@ -44,6 +48,8 @@ export interface CardsInterface {
     validateCardUnLoad(req: ValidateCardUnLoadReqType): Promise<{ body: ValidateCardUnLoadResType } & APIResponseType>,
 
     executeCardUnLoad(req: ExecuteCardUnLoadReqType): Promise<{ body: ExecuteCardUnLoadResType } & APIResponseType>,
+
+    cardExchangeCurrency(req: CardExchangeCurrencyReqType): Promise<{ body: CardExchangeCurrencyResType } & APIResponseType>,
 }
 
 export type GetCardsDetailsReqType = {
@@ -238,11 +244,9 @@ export type GetCardsListInquiryResType = {
 }
 
 export type GetCardFeeReqType = {
-
     cardProductCode: string,
     feeCode?: string,
     vpan?: string,
-
 }
 
 export type GetCardFeeResType = {
@@ -435,6 +439,7 @@ export type CardCancelReqType = {
 
     UserId: string,
     CustomerId: string,
+    CardType: string,
     VPAN: string
 
 }
@@ -662,6 +667,21 @@ export type CardIssuanceResType = {
     }
 }
 
+export type CardIssuanceValidateReqType = {
+    cardProduct: string,
+    cardType: string,
+    consumerId: string,
+    embossingName: string,
+    txnRequestType: string,
+    walletNumber: string,
+}
+export type CardIssuanceValidateResType = {
+    feeAmt: string,
+    feeCurrency: string,
+    vatAmt: string,
+    vatCurrency: string,
+}
+
 
 export type CardPendingAuthorizationsInquiryReqType = {
     cardId: string,
@@ -830,6 +850,19 @@ export type  CardRiskPreferencesManageReqType = {
 
 export type CardRiskPreferencesManageResType = {}
 
+export type CardAuthParamUpdateReqType ={
+    CardIdentifier: {
+        Vpan: string,
+        SequenceNumbe?:number,
+        ExpiryDate?:string
+    },
+    AuthParamPosition:number,
+    AuthParamValue:string,
+    Description?: string
+}
+
+export type CardAuthParamUpdateResType ={}
+
 export type CreditCardTransactionsInquiryReqType = {
     cardId: string,
     pageSize: number,
@@ -986,51 +1019,124 @@ export type ForexRateResType = {
 }
 
 export type ValidateCardLoadReqType = {
-    userId: string,
-    targetVpan: string,
-    sourceWalletNum: string,
-    targetAmt: string,
-    targetCurrencyCode: string,
-    targetCurrencyAlpha: string,
+    // userId: string,
+    // targetVpan: string,
+    // sourceWalletNum: string,
+    // targetAmt: string,
+    // targetCurrencyCode: string,
+    // targetCurrencyAlpha: string,
+
+    targetCardVPAN: string,
+    sourceWalletNumber: string,
+    targetAmount: {
+        currency: string,
+        value: number
+    },
+    transactionRequestType: string
+
 }
-export type ValidateCardLoadResType = {}
+export type ValidateCardLoadResType = {
+
+    feeAmount: {
+        currency: string,
+        value: number
+    },
+    vatAmount: {
+        currency: string,
+        value: number
+    },
+    exchangeRate:number,
+    sourceAmount: {
+        currency: string,
+        value: number
+    }
+}
 
 export type ExecuteCardLoadReqType = {
-    vpan: string,
-    customerCode: string,
-    transactionAmount: number,
-    transactionCurrency: string,
-    refCode: string,
-    description: string,
-    txnDate: string,
-    walletNum: string,
+
+
+    targetCardVPAN: string,
+    sourceWalletNumber: string,
+    targetAmount: {
+        currency: string,
+        value: number,
+    },
+    transactionRequestType: string
+
+
 }
 export type ExecuteCardLoadResType = {}
 
 
 export type ValidateCardUnLoadReqType = {
-    vpan: string,
-    customerCode: string,
-    transactionAmount: number,
-    transactionCurrency: string,
-    refCode: string,
-    description: string,
-    txnDate: string,
-    walletNum: string,
+
+    sourceCardVPAN: string,
+    targetWallet: string,
+    sourceAmount: {
+        currency: string,
+        value: number
+    },
+    transactionRequestType: string
+    // vpan: string,
+    // customerCode: string,
+    // transactionAmount: number,
+    // transactionCurrency: string,
+    // refCode: string,
+    // description: string,
+    // txnDate: string,
+    // walletNum: string,
 }
-export type ValidateCardUnLoadResType = {}
+export type ValidateCardUnLoadResType = {
+
+    targetAmount: {
+        currency: string,
+        value: number
+    },
+    exchangeRate: number,
+    feeAmount: {
+        currency: string,
+        value: number
+    },
+    vatAmount: {
+        currency: string,
+        value: number
+    }
+
+}
 
 export type ExecuteCardUnLoadReqType = {
-    userId: string,
-    sourceVpan: string,
+    sourceCardVPAN: string,
     targetWallet: string,
-    sourceAmt: number,
-    sourceCurrency: string,
-    sourceCurrencyCode: string,
-    targetAmount: number,
-    targetCurrency: string,
-    targetCurrencyCode: string,
-    txnRequestType: string,
+    sourceAmount: {
+        currency: string,
+        value: number
+    },
+    targetAmount: {
+        currency: string,
+        value: number,
+    },
+    transactionRequestType: string
+    // userId: string,
+    // sourceVpan: string,
+    // targetWallet: string,
+    // sourceAmt: number,
+    // sourceCurrency: string,
+    // sourceCurrencyCode: string,
+    // targetAmount: number,
+    // targetCurrency: string,
+    // targetCurrencyCode: string,
+    // txnRequestType: string,
 }
 export type ExecuteCardUnLoadResType = {}
+
+export type CardExchangeCurrencyReqType = {
+    type: 'validate' | 'execute',
+    vpan: string,
+    consumerId: string,
+    fromCurrency: string,
+    toCurrency: string,
+    amount: string,
+    description: string,
+}
+export type CardExchangeCurrencyResType = {}
 

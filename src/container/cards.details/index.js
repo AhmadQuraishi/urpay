@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions} from 'react-native';
+import { Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions, Platform } from "react-native";
 import {useTranslation} from 'react-i18next';
 import style from './style';
 import API from '../../api';
@@ -121,20 +121,19 @@ export const Cards_Details = (props: Props) => {
         // });
     };
     const dispute = () => {
-        // dispatch(SetComingSoon(true));
-        // return;
+        dispatch(SetComingSoon(true));
+        return;
         // console.log(props.cardDetails);
-        //
-        props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE, {
-            vPan: props.vPan,
-            cardDetails: props.cardDetails,
-        });
+
+        // props.navigation.push(PrivateRoutes.CARDS.CARD_DISPUTE_LIST, {
+        //     vPan: props.vPan,
+        //     cardDetails: props.cardDetails,
+        // });
     };
     const paymentControl = () => {
         // dispatch(SetComingSoon(true));
         // return;
-        // // console.log(props.cardDetails);
-
+        console.log(props.cardDetails);
         props.navigation.push(PrivateRoutes.CARDS.PAYMENT_CONTROL, {
             vPan: props.vPan,
             cardDetails: props.cardDetails,
@@ -190,7 +189,7 @@ export const Cards_Details = (props: Props) => {
     };
     return (
       <PageContainer withScroll={false} withPadding={false}
-                     style={{ top: props.top, backgroundColor: "transparent", zIndex: 135 }}>
+                     style={{ marginTop: Platform.OS==="ios"?props.top:-650, backgroundColor: "transparent", zIndex: 135 }}>
           {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
           <View style={style.appleButton}>
               <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>

@@ -23,12 +23,16 @@ import Button from "../../components/Button";
 import FormBody from "../../components/FormBody";
 import { Form } from "../../components/Form";
 import InputField from "../../components/inputFields/TextInputField";
+import { ListView_FlatListItemTransactional } from "../../components/listView.FlatListItemTransactional";
+import { ActivityIndicator } from "../../components/ActivityIndicator";
+import { ListView } from "../../components/ListView";
 
 
 export const Card_Dispute_List = (props: Props) => {
   const reduxState: ReducerTypes = useSelector(state => state);
   const { t } = useTranslation();
   const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
+  const [data, setData] = React.useState(props.route.params.cardDetails);
   const dispatch = useDispatch();
   React.useEffect(() => {
     callAPI();
@@ -42,6 +46,7 @@ export const Card_Dispute_List = (props: Props) => {
   const callAPI = async (val) => {
     console.log(props.route.params.vPan);
     try {
+      console.log("HOPEFULL__________________________________000");
       const response = await API.API_Calls.Cards.cardClaimsInquiry({
           customerCode: reduxState.UserDetails.consumerId,
           cardId: props.route.params.vPan,
@@ -49,13 +54,16 @@ export const Card_Dispute_List = (props: Props) => {
       );
 
       if (response.withError === true) {
+        console.log("HOPEFULL__________________________________111");
         dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
         console.log("WE REACHED AFTER TH API OF LOCK BUT WITH AN ERROR");
         return;
       } else {
+        console.log("HOPEFULL__________________________________22");
         dispatch(SetToast("list is displaying", "success"));
+        setData(response.body);
         console.log("called successfully");
-        console.log(response);
+        console.log(response.body[0]);
 
       }
     } catch (e) {
@@ -70,6 +78,57 @@ export const Card_Dispute_List = (props: Props) => {
   const goBack = () => {
     props.navigation.goBack();
   };
+  const onRefresh = async () => {
+    // return new Promise(async (resolve) => {
+    //   //get list and start from page 0
+    //   await callAPI(1);
+    //   pageDetails.current = { ...pageDetails.current, pageNumber: 1 };
+    //   resolve();
+    // });
+  };
+  const onLoadMore = async () => {
+    // return new Promise(async (resolve) => {
+    //   const { numberOfRecords, pageNumber, recordPerPage } = pageDetails.current;
+    //   if ((pageNumber * recordPerPage) >= numberOfRecords) {
+    //     resolve();
+    //   } else {
+    //     const newPageNumber = pageNumber + 1;
+    //     await callAPI(newPageNumber);
+    //     pageDetails.current = { ...pageDetails.current, pageNumber: newPageNumber };
+    //     resolve();
+    //   }
+    // });
+
+  };
+  const itemRender = React.useCallback((x) => {
+
+    const showData = x;
+
+    return (
+      <ListView_FlatListItemTransactional key={`${showData.ClaimId}_${x.index}`}
+                                          id={showData.ClaimId}
+        // iconType={showData.logoType}
+        // leftIcon={showData.icon?.icon}
+        // iconSettings={{
+        //   bg: showData.icon?.bg,
+        //   iconColor: showData.icon?.color,
+        // }}
+                                          onPress={() => {
+                                          }}
+                                          transactionType={showData.type}
+                                          secRow={{
+                                            leftValue: showData.subTitle,
+                                            rightValue: showData.dateTime,
+                                          }}
+                                          firstRow={{
+                                            leftValue: showData.title,
+                                            rightValue: {
+                                              val: showData.amount,
+                                              currency: showData.currency,
+                                            },
+                                          }} />
+    );
+  }, []);
   return (
     <View style={{ flex: 1, backgroundColor: AppStyles.body_bg_color_4 }}>
       <AppHeader headerText={t("cards.disputeList")} leftIcon={{ icon: "Back", action: goBack }}
@@ -98,6 +157,13 @@ export const Card_Dispute_List = (props: Props) => {
               padding: 15,
             }}>{t("cards.disputeTransaction")}</Text></View>
 
+          {
+            /*show the list*/
+            props.data === null ? <ActivityIndicator /> :
+              <ListView data={data} isSectionList={false} onLoadMore={onLoadMore}
+                        renderComponent={itemRender}
+                        onRefresh={onRefresh} />
+          }
         </View>
       </View>
 

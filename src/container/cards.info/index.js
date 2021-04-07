@@ -108,9 +108,24 @@ export const Cards_Info = (props: Props) => {
     setPassed(null);
     props.close();
 
-
   };
 
+  const date = (val) => {
+
+    if (props.cardInfo) {
+      let date = new Date(val);
+      let mm = date.getMonth() + 1;
+      let yyyy = date.getFullYear().toString();
+
+      if (mm < 10) {
+        mm = "0" + mm;
+      }
+
+      return mm + "/" + yyyy.substring(2, 4);
+    }
+
+
+  };
 
   if (passed) {
     return (
@@ -130,21 +145,31 @@ export const Cards_Info = (props: Props) => {
           </Text><View></View></View>
         {data ? <View style={style.tapAndPay}>
           <View />
-          <Text style={style.tapAndPayText}>{t("general.cardHolderName")}</Text>
-          <Text style={style.apiText}>{props.cardInfo.cardName}</Text>
-          <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-            <View>
-              <Text style={style.tapAndPayText}>{t("general.cardNumber")}</Text>
-              <Text style={style.apiNumber}>{data.clearPan}</Text>
-            </View>
-            <TouchableOpacity onPress={() => Clipboard.setString(data.clearPan)}>
+          <View style={{ flexDirection: "column", justifyContent: "space-between" }}>
+            <Text style={style.tapAndPayText}>{t("general.cardHolderName")}</Text>
+          </View>
+          <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+            <Text style={style.apiText}>{props.cardInfo.cardName}</Text>
+            <TouchableOpacity onPress={() => Clipboard.setString(props.cardInfo.cardName)}>
               <Icon name={"Copy"} width={20} height={20} fill={AppStyles.base_color_10}
-                    onPress={() => Clipboard.setString(data.clearPan)} /></TouchableOpacity>
+                    onPress={() => Clipboard.setString(props.cardInfo.cardName)} /></TouchableOpacity>
+          </View>
+          <View style={{ flexDirection: "column", justifyContent: "space-between" }}>
+            <Text style={style.tapAndPayText}>{t("general.cardNumber")}</Text>
+            <View>
+              <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
+                <Text style={style.apiNumber}>{data.clearPan}</Text>
+                <TouchableOpacity onPress={() => Clipboard.setString(data.clearPan)}>
+                  <Icon name={"Copy"} width={20} height={20} fill={AppStyles.base_color_10}
+                        onPress={() => Clipboard.setString(data.clearPan)} /></TouchableOpacity>
+              </View>
+            </View>
+
           </View>
           <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
             <View><Text style={style.tapAndPayText}>{t("general.expirationDate")}</Text>
               <Text
-                style={style.apiText}>{new Date(props.cardInfo.expirationDate).getMonth() + 1}/{new Date(props.cardInfo.expirationDate).getFullYear()}</Text>
+                style={style.apiText}>{date(props.cardInfo.expirationDate)}</Text>
             </View>
 
             <View><Text style={style.tapAndPayText}>{t("general.cvv")}</Text>

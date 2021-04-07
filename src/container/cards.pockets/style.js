@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { AppStyles } from "../../App.style";
 
 const style = StyleSheet.create({
@@ -6,7 +6,8 @@ const style = StyleSheet.create({
     height: 150,
     width: "100%",
     backgroundColor: AppStyles.body_bg_color_4,
-    top: 40,
+    top: Platform.OS==="ios"?40:0,
+    marginTop:Platform.OS==="ios"?0:-80,
     zIndex: 10,
 
   },

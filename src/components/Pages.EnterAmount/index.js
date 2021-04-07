@@ -39,7 +39,7 @@ import {TouchableOpacity} from 'react-native-gesture-handler';
 import {EnterAmount_TermsAndConditions} from './termsAndConditions';
 
 
-export type EnterAmountExtraFieldsType = { includeFees?: boolean, purposeOfTransfer?: string, note?: string, description?: string, promoCode?: string }
+export type EnterAmountExtraFieldsType = { includeFees?: boolean, purposeOfTransfer?: string, note?: string, description?: string, promoCode?: string, senderIntendedUse?: string, }
 export type EnterAmountActionType = (enteredAmt: string, formatedAmt: string, extraFields: EnterAmountExtraFieldsType) => void
 export type InfoLimitsType = { groupInMaxLimit: number, groupOutMaxLimit: number, walletInLimit: number, walletOutLimit: number }
 type Props = {
@@ -252,7 +252,7 @@ const Pages_EnterAmt = (props: Props) => {
                                                             <Text style={{textAlign: 'left'}} size={4}>
                                                                 {t('topUp.transactionLimit')}
                                                             </Text>
-                                                            <Text size={4} weight={"bold"} style={{textAlign: 'left'}}>
+                                                            <Text size={4} weight={'bold'} style={{textAlign: 'left'}}>
                                                                 {Util.Functions.MoneyFormat(txnMaxLimit)}
                                                             </Text>
                                                         </View>
@@ -261,7 +261,7 @@ const Pages_EnterAmt = (props: Props) => {
                                                             <Text style={{textAlign: 'right'}} size={4}>
                                                                 {t('topUp.remainingThisMonth')}
                                                             </Text>
-                                                            <Text weight={"bold"} style={{textAlign: 'right'}} size={4}>
+                                                            <Text weight={'bold'} style={{textAlign: 'right'}} size={4}>
                                                                 {Util.Functions.MoneyFormat(monthlyLimit - consumedLimit)}
                                                             </Text>
                                                         </View>
@@ -274,7 +274,7 @@ const Pages_EnterAmt = (props: Props) => {
                                                         ].indexOf(props.txnType) > -1 &&
                                                         <View style={style.row}>
                                                             <Text size={4} style={{}}>
-                                                                Exchange Rate
+                                                                {t('moneyGram.exchangeRate')}
                                                             </Text>
                                                             <View style={{flexDirection: 'row', alignItems: 'center'}}>
                                                                 <Amount
@@ -348,8 +348,16 @@ const Pages_EnterAmt = (props: Props) => {
                                     {
                                         props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM &&
                                         <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
+                                               placeholder={t('general.pleaseEnter')}
                                                component={SelectInput} style={{marginVertical: 10}}
                                                options={Util.Constants.MONEY_GRAM_PURPOSE_OF_TRANSFER}/>
+                                    }
+                                    {
+                                        props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM &&
+                                        <Field name={'senderIntendedUse'} label={t('moneyGram.reason')}
+                                               placeholder={t('general.pleaseEnter')}
+                                               component={SelectInput} style={{marginVertical: 10}}
+                                               options={Util.Constants.MONEY_GRAM_INTENDED_USE}/>
                                     }
                                     {
                                         [
@@ -360,12 +368,12 @@ const Pages_EnterAmt = (props: Props) => {
                                             Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
                                             Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST,
                                         ].indexOf(props.txnType) > -1 &&
-                                        <Field name={'description'} label={'Note'} placeholder={'Optional'}
+                                        <Field name={'description'} label={t('moneyGram.note')} placeholder={t('moneyGram.optional')}
                                                component={InputField}/>
                                     }
                                     {
                                         props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM &&
-                                        <Field name={'promoCode'} label={'Promo Code'} placeholder={'Optional'}
+                                        <Field name={'promoCode'} label={t('moneyGram.promoCode')} placeholder={t('moneyGram.optional')}
                                                component={InputField}/>
                                     }
                                     {
@@ -373,13 +381,11 @@ const Pages_EnterAmt = (props: Props) => {
                                         <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 20}}>
                                             <Field name={'termsAndConditions'} component={Switcher}/>
                                             <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                                <Text size={4} weight={'light'} style={{marginLeft: 10}}>I agree to
-                                                    the</Text>
+                                                <Text size={4} weight={'light'} style={{marginLeft: 10}}>{t('moneyGram.agree')}</Text>
                                                 <TouchableOpacity style={{marginLeft: 2}}
                                                                   onPress={toggleTermsAndConditions}>
                                                     <Text size={4} weight={'bold'}
-                                                          style={{color: AppStyles.primary_color_2}}>terms &
-                                                        conditions</Text>
+                                                          style={{color: AppStyles.primary_color_2}}>{t('moneyGram.termsAndConditions')}</Text>
                                                 </TouchableOpacity>
                                             </View>
                                         </View>

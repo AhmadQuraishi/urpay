@@ -76,10 +76,8 @@ export const SelectInput = (props: Props) => {
     const onSelect = (value) => {
         if (props.form) {
             const found = _.find(props.options, {value: value});
-            if (found) {
-                props.form.setFieldTouched(props.field.name, true);
-                props.form.setFieldValue(props.field.name, value);
-            }
+            props.form.setFieldTouched(props.field.name, true);
+            props.form.setFieldValue(props.field.name, value);
         } else {
             props.onValueChange(value);
         }
@@ -246,6 +244,7 @@ export const SelectInput = (props: Props) => {
                         </TouchableOpacity>
                         <Picker selectedValue={iosValue}
                                 onValueChange={onIOSValueSelect}>
+                            <Picker.Item label={t('general.pleaseSelect')} value={undefined}/>
                             {
                                 props.options.map((option, index) => {
                                     return (

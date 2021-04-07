@@ -21,6 +21,7 @@ import Icon from '../../components/Icons';
 import {Pages_CountriesList} from '../../components/Page.CountriesList';
 import {SliderModal} from '../../components/SliderModal';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
+import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 
 
 export const Card_PaymentControl = (props: Props) => {
@@ -91,12 +92,13 @@ export const Card_PaymentControl = (props: Props) => {
     };
 
     const spendingLimit = () => {
-        props.navigation.push(PrivateRoutes.CARDS.SPENDING_LIMIT_FORM, {cardDetails: props.route.params.cardDetails});
+        dispatch(SetComingSoon(true));
     };
 
     const restrictionPeriod = () => {
         props.navigation.push(PrivateRoutes.CARDS.RESTRICTION_PERIOD, {cardDetails: props.route.params.cardDetails});
     };
+
     const onSubmit = async () => {
         try {
             const response = await API.API_Calls.Cards.cardRiskPreferencesManage({
@@ -142,6 +144,7 @@ export const Card_PaymentControl = (props: Props) => {
             return;
         }
     };
+
 
 
     const goBack = () => {

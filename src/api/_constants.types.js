@@ -78,6 +78,31 @@ export interface APIConstantsInterface {
         SINGLE: string,
     };
 
+    INITIATE_ABSHER_RES_STATUS: {
+        CONFIRMATION_PENDING: string,
+        VERIFICATION_FAILED: string,
+        NO_NEED_VERIFICATION: string,
+        NOT_ALLOWED_TO_CHANGE_MOBILE: string
+    };
+
+    CONFIRM_ABSHER_RES_STATUS: {
+        SUCCESS: string,
+        FAILED: string,
+    };
+
+    EXECUTE_ARB_RES_STATUS: {
+        SUCCESS: string,
+        FAILED: string,
+        NO_NEED_VERIFICATION: string,
+        NOT_ALLOWED_TO_CHANGE_MOBILE: string
+    };
+
+    VALIDATE_CHANGE_MOBILE_RULES: {
+        ALLOWED: string,
+        NOT_ALLOWED: string,
+        VERIFICATION_REQUIRED: string,
+    };
+
     CREDIT_CARD_TYPES: {
         Multicurrency_Card: string,
         Classic_Prepaid: string,
@@ -119,10 +144,10 @@ export interface APIConstantsInterface {
     };
 
     MONEYGRAM_SENDER_USAGE: {
-        BUSINESS_RELATED: 'BUSINESS_RELATED',
-        CHARITY_SUPPORT: 'CHARITY_SUPPORT',
-        FAMILY_FRIENDS_SUPPORT: 'FAMILY_FRIENDS_SUPPORT',
-        THIRD_PARTY: 'THIRD_PARTY',
+        BUSINESS_RELATED: string,
+        CHARITY_SUPPORT:string,
+        FAMILY_FRIENDS_SUPPORT: string,
+        THIRD_PARTY: string,
     };
 
     MONEYGRAM_DATA_TYPES: {

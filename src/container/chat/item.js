@@ -15,9 +15,10 @@ import { AppStyles } from "../../App.style";
 import { Button_Icon } from "../../components/Button.Icon";
 import firebase from "firebase";
 import type { ReducerTypes } from "../../redux/redux.reducers";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import style from "../requests.bulkRequest/style";
 import database from '@react-native-firebase/database';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 type Props = {
   selectedContact: string,
@@ -30,6 +31,9 @@ export const Chat_Item = (props: Props) => {
   //need to include messageList state as array such as
   const [messageList, setMessageList] = React.useState([]);
   const [otherChat, setOtherChat]= React.useState("")
+  const [readStatus, setReadStatus] = React.useState("")
+  const dispatch = useDispatch();
+  const flatList=React.useRef()
   // setOtherChat()
   console.log("this is props", props.selectedContact);
   // if (props.selectedContact =="") {
@@ -46,36 +50,60 @@ export const Chat_Item = (props: Props) => {
   // we can use ref(user phone number) for each user that start a conversation such as
   // firebase.database().ref(mobileNumber).child(anotherUserMobileNumber).on(set the value of the message)
   // this wi
+  React.useEffect(() => {
+    dispatch(SetIsTabsShowing(false));
+    return (() => {
+      dispatch(SetIsTabsShowing(true));
+    });
+  }, []);
   let { height, width } = Dimensions.get("window");
   React.useEffect(() => {
-    console.log("phone number", mobileNumber);
-    console.log("another user number", props.selectedContact);
-    firebase.database()
+
+    // console.log("phone number", mobileNumber);
+    // console.log("another user number", props.selectedContact);
+    const dbValue = firebase.database()
       .ref("messages")
-      // .child(mobileNumber) //this is the current user phone
-      // .child(props.selectedContacts) //this is the person you chat with
       .child(mobileNumber) //this is the current user phone
-      .child(props.selectedContact) //this is the person you chat with
-      .on("child_added", value => { //this is when we add messages
+      .child(props.selectedContact)
+
+    // dbValue.once("value", function(snapshot) {
+    //   console.log(snapshot)
+    //   snapshot.forEach(function(child) {
+    //     console.log("this is the child ref",child.ref)
+    //     child.ref.update({
+    //       readStatus: true
+    //     });
+    //   });
+    // });
+      //this is the person you chat with
+    dbValue.on("child_added", value => { //this is when we add messages
         //this need to be change to the useState hooks
         // messageList.current = value.val();
-        setMessageList(messageList => [...messageList, value.val()]);
-        // this.setState(prevState => {
-        //   return {
-        //     messageList: [...prevState.messageList, value.val()],
-        //   };
-        // });
+      //   console.log("this is a value", value.val().readStatus)
+      // value.ref.update({readStatus: true});
+      // value.val().readStatus = true;
+      // console.log("this is a value after", value.val().readStatus)
+
+        setMessageList(messageList =>[...messageList, value.val()]);
+        // flatList.current.scrollToEnd()
       });
 
-  }, []);
+
+
+
+  }, [
+]);
   //
+  const handleChange = ()=>{
+    props.onChange(readStatus)
+  }
   // sending message to the other user including saving it to the database
   const sendMessage = async () => {
     //get the path to the message key to be able to update it in list of messages
     // for the sender and for the receiver.
     if (textMessage.length > 0) {
-      console.log("this is mobileNumber", mobileNumber);
-      console.log("this is other ", otherChat);
+      // console.log("this is mobileNumber", mobileNumber);
+      // console.log("this is other ", otherChat);
       let messageID = firebase.database()
         .ref("messages")
         .child(mobileNumber) //this is the current user phone
@@ -86,6 +114,7 @@ export const Chat_Item = (props: Props) => {
         message: textMessage,
         time: firebase.database.ServerValue.TIMESTAMP,
         from: mobileNumber,
+        readStatus: false,
       };
       updates[
       "messages/" + mobileNumber + "/" + props.selectedContact + "/" + messageID
@@ -97,6 +126,19 @@ export const Chat_Item = (props: Props) => {
         .ref()
         .update(updates);
       setTextMessage("");
+
+      firebase.database()
+        .ref("messages")
+        .child(mobileNumber) //this is the current user phone
+        .child(props.selectedContact).once("value", function(snapshot) {
+        console.log(snapshot)
+        snapshot.forEach(function(child) {
+          console.log("this is the child ref",child.ref)
+          child.ref.update({
+            readStatus: true
+          });
+        });
+      });
     }
 
   };
@@ -111,8 +153,14 @@ export const Chat_Item = (props: Props) => {
     return result;
   };
   const renderRow = ({ item }) => {
+    // if(item.readStatus == false){
+    //   setMessageList()
+    // }
+    // item.readStatus = true
+    // console.log("one item",item.readStatus)
     // console.log(item)
     return (
+
       <View
         style={{
           flexDirection: "row",
@@ -124,6 +172,7 @@ export const Chat_Item = (props: Props) => {
           borderRadius: 10,
           marginBottom: 10,
         }}>
+
         <Text style={{ color: "#fff", padding: 7, fontSize: 16 }}>
           {item.message}
         </Text>
@@ -132,10 +181,11 @@ export const Chat_Item = (props: Props) => {
         </Text>
       </View>
 
+
     );
   };
 
-
+console.log("list message", messageList)
   return (
     <KeyboardAvoidingView
       behavior="height"
@@ -148,7 +198,8 @@ export const Chat_Item = (props: Props) => {
     >
       <SafeAreaView>
         <FlatList
-          style={{ padding: 10, height: height * 0.3 }}
+          ref={flatList}
+          style={{ padding: 10, height: height * 0.8 }}
           data={messageList}
           renderItem={(renderRow)}
           keyExtractor={(item, index) => index.toString()}
@@ -163,7 +214,7 @@ export const Chat_Item = (props: Props) => {
 
           <TextInput
             style={{
-              padding: 20,
+              padding: 10,
               borderWidth: 2,
               borderColor: "#cccc",
               width: "80%",
@@ -172,13 +223,13 @@ export const Chat_Item = (props: Props) => {
               color: "#000000",
             }}
             value={textMessage}
-            placeholder="type message here..."
+            placeholder="Write a message"
             onChangeText={textMessage => setTextMessage(textMessage)}
           />
           <TouchableOpacity
             onPress={"sendMessage"}
             style={{ paddingBottom: 10, marginLeft: 5 }}>
-            <Button_Icon style={style.addIcon} icon={"Plus"}
+            <Button_Icon style={style.addIcon} icon={"SendMessage"}
                          color={AppStyles.base_color_10} size={15}
                          onPress={sendMessage} />
             {/*<Button_Icon style={{ padding: 5 }} icon={"Chat"} size={25}*/}
@@ -187,8 +238,6 @@ export const Chat_Item = (props: Props) => {
           </TouchableOpacity>
         </View>
       </SafeAreaView>
-      <Text>Hello</Text>
-      <Text>Hello</Text>
     </KeyboardAvoidingView>
   );
 };

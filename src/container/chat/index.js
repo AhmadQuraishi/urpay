@@ -1,6 +1,7 @@
 //@flow
 import * as React from "react";
 import { View, TouchableOpacity, Text, FlatList, SafeAreaView } from "react-native";
+// import { ListItem } from 'react-native-elements'
 // import firebase from "firebase";
 import User from "./user";
 // import Pages_ContactsList from "../../components/Pages.ContactsList";
@@ -18,6 +19,7 @@ import { Chat_Item } from "./item";
 import PageContainer from "../../components/PageContainer";
 import { AppHeader } from "../../components/AppHeader";
 import { useTranslation } from "react-i18next";
+import firebase from "firebase";
 // import database from '@react-native-firebase/database';
 // import style from './style';
 // import {AppHeader} from '../../components/AppHeader';
@@ -49,19 +51,13 @@ export const Chat = (props: Props) => {
   const [isContactsOpen, setIsContactsOpen] = React.useState(false);
   const [isChatOpen, setIsChatOpen] = React.useState(false);
   const [users, setUsers] = React.useState([]);
-  console.log("contactDetails", reduxState.ContactsList[0].mobile);
+  const [otherPersonName, setOtherPersonName] = React.useState("");
+  const [allUsers, setAllUsers] = React.useState([]);
+  const [readStatus, setReadStatus] = React.useState(true);
+  const [counter, setCounter]= React.useState(0)
 
-  for (let i = 0; i < reduxState.ContactsList.length; i++) {
-    if (reduxState.ContactsList[i].isURPay == true) {
-      console.log("this is the contact the list", reduxState.ContactsList[i]);
-      console.log(reduxState.ContactsList[i].fullName);
-      // setPerson({name: reduxState.ContactsList[i].fullName, phone: reduxState.ContactsList[i].phone})
-      // const contactList = reduxState.ContactsList[i];
-      break;
-    }
-
-  }
   React.useEffect(() => {
+
     // this.renderRow(item)
     // Your code here
     // we need to retrive the the users we previously message
@@ -82,173 +78,186 @@ export const Chat = (props: Props) => {
 
     /* this should return the list of the contact that the user previously had a chat with
     *  */
-      for (let i = 0; i < reduxState.ContactsList.length; i++) {
-        // let phoneNumber = reduxState.ContactsList[i].mobile;
-        // let firstName = reduxState.ContactsList[i].firstName;
-        if(reduxState.ContactsList[i].isURPay){
-          let phoneNumber = reduxState.ContactsList[i].mobile;
-          let firstName = reduxState.ContactsList[i].firstName;
-          users.push({ "name": firstName, "phone": phoneNumber });
-        }
-        // users.push({ "name": firstName, "phone": phoneNumber });
-        // console.log("info", phoneNumber, firstName);
+
+    const yourMobileNumber = reduxState.UserDetails.mobile;
+    const usersList = [];
+    const allList = [];
+    for (let i = 0; i < reduxState.ContactsList.length; i++) {
+      if (reduxState.ContactsList[i].isURPay) {
+        // console.log("this is a the full name of the user", reduxState.ContactsList[i].fullName)
+        let phoneNumber = reduxState.ContactsList[i].mobile;
+        let fullName = reduxState.ContactsList[i].fullName;
+        let test= true;
+
+
+        const previousChat = firebase.database()
+          .ref("messages");
+
+        previousChat.child(yourMobileNumber)
+          .child(reduxState.ContactsList[i].mobile)
+          .on("value",function(snapshot) {
+          // var a = snapshot.hasChildren();
+          // console.log("this is the snap", snapshot.hasChildren(), i, yourMobileNumber)
+          // if (snapshot.hasChildren()) {
+            snapshot.forEach(function(childSnapshot) {
+              // key will be "ada" the first time and "alan" the second time
+              // var key = childSnapshot.key;
+              // console.log("child key", childSnapshot.val().readStatus)
+              console.log("readStatus i", readStatus, i);
+              if (childSnapshot.val().readStatus === false) {
+                test = false;
+                console.log("inside if ")
+                addCounter();
+                // addReadStatusToggle();
+                setReadStatus(childSnapshot.val().readStatus);
+                console.log("readStatus i", readStatus, i);
+                console.log("this is val", childSnapshot.val().readStatus);
+                // break;
+              }
+              // if(childSnapshot.val().readStatus === true){
+              //   setReadStatus(childSnapshot.val().readStatus)
+              // }
+                // else{
+                //   setReadStatus(true);
+                // }
+
+                // childData will be the actual contents of the child
+                // var childData = childSnapshot.val();
+                });
+            // console.log("this is val",snapshot.val())
+            // // const newSnap =snapshot.val();
+            // // newSnap.
+            // if(snapshot.val().readStatus == false){
+            //   console.log("this is val",snapshot.val().readStatus)
+            // }
+
+            console.log("this is before user last", readStatus);
+            usersList.push({ "name": fullName, "phone": phoneNumber, "readStatus": readStatus });
+            // console.log("inside if snap", usersList)
+            setUsers(usersList);
+            // addReadStatusToggle();
+            // setReadStatus(true)
+
+
+          // }
+
+        });
+        // if(isContactsOpen){
+
+        // allList.push({ "name": fullName, "phone": phoneNumber, "readStatus": readStatus });
+        // // console.log("all list", allList)
+        // setAllUsers(allList);
+        // //}
+
+
       }
-    //   users.push({ "name": person.name, "phone": "966585822545" });
-    //   console.log("users ", users);
-    //   // if (person.phone === User.phone) {
-    //   //   User.name = person.name;
-    //   //   console.log(person.name)
-    //   //   // setUsers(person.name)
-    //   // } else {
-    //   //   // setUsers(prevUsers => {
-    //   //   //   return {
-    //   //   //     users: [...prevUsers.users, person],
-    //   //   //   };
-    //   //   // });
-    //   // }
-    // });
-  }, [users]);
+
+
+      // setUsers(usersList);
+    }
+    // setReadStatus(true)
+    // users.push({ "name": firstName, "phone": phoneNumber });
+    // console.log("info", phoneNumber, firstName);
+
+  }, []);
+
+  const addReadStatusToggle =()=>{
+    setReadStatus(!readStatus)
+  }
   const addNewContactToggle = () => {
     setIsContactsOpen(!isContactsOpen);
   };
   const addChatToggle = () => {
-    // setSelectedContact()
     setIsChatOpen(!isChatOpen);
   };
-  const closeContactPage = (contacts) => {
-    console.log("contact", contacts);
-    if (contacts) {
-      setSelectedContact(contacts);
-    }
-    contactsListRef.current.onClose();
-  };
-  console.log("this is from api");
-  // console.log("this is the contact the list",reduxState.ContactsList)
-  // const [showLoader, setShowLoader] = React.useState(false);
-  // const selectedContactDetails = React.useRef({id: null, mobile: null});
-  // const onPageClose = React.useCallback(() => {
-  //   props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
-  // }, []);
-  // const onContactSelected = React.useCallback(async ({id, mobile}) => {
-  //   try {
-  //     setShowLoader(true);
-  //     const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({mobile: mobile});
-  //     if (response.withError === true) {
-  //       dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-  //       setShowLoader(false);
-  //     } else {
-  //       selectedContactDetails.current = {id: id, mobile: mobile};
-  //       setShowLoader(false);
-  //       setShowEnterAmount(true);
-  //     }
-  //   } catch (e) {
-  //     setShowLoader(false);
-  //     dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
-  //   }
-  //
-  // }, []);
+  const addCounter = ()=>{
+    setCounter(counter => counter+1)
+  }
   const goBack = React.useCallback(() => {
     props.navigation.goBack();
   }, []);
 
   const onPressName = (selectedContact) => {
-    console.log("target ", selectedContact.target);
-    console.log("this is memo props", selectedContact._dispatchInstances.memoizedProps.children);
+    // console.log("target ", selectedContact.target);
+    // console.log("this is memo props", selectedContact._dispatchInstances.memoizedProps.children);
     setSelectedContact(selectedContact);
 
   };
+  //to show the all contact
+  const onButtonPress = () => {
+    addNewContactToggle();
+    setUsers(allUsers);
+
+
+  };
+  const onNamePress = (item) => {
+    setSelectedContact(item.phone);
+    setOtherPersonName(item.name);
+    setCounter(0);
+    addChatToggle();
+    addNewContactToggle();
+    // addReadStatusToggle();
+  };
   const renderRow = ({ item }) => {
-    console.log("this is item", item);
+    console.log("this is item.readStatus", item.readStatus);
     return (
       <View>
         <TouchableOpacity
-          // onPress={setSelectedContact(item.name)}
-          onPressIn={() => {
-            setSelectedContact(item.phone);
-          }}
-          onPress={addChatToggle}
+          onPress={onNamePress.bind(this, item)}
           style={{ padding: 10, borderBottomColor: "#cccccc", borderBottomWidth: 1 }}>
-          <Text style={{ fontSize: 20 }}
-            //onPress={onPressName.bind(this)}
-            //     onPress={(event) => console.log("itttttt",item.name, event._dispatchInstances.memoizedProps)}
-                onPress={(event) => event._dispatchInstances.memoizedProps}
-            //      onPress={() => setSelectedContact(item.phone)}
-          >
+          <Text style={{ fontSize: 20 }}>
             {item.name}
           </Text>
+          <View>{counter>0?  <Text>{counter} Not Read</Text>: <Text>Read</Text>}</View>
         </TouchableOpacity>
       </View>
     );
   };
-  // console.log("length",selectedContact.length)
+console.log("this is counter",counter)
   return (
     <>
       {/*{ selectedContacts.length === 0 &&*/}
       {isChatOpen == false &&
       <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
         <AppHeader headerText={"Chat"} leftIcon={{ icon: "Back", action: goBack }} />
+        <View>
+          <FlatList
+            data={users}
+            renderItem={renderRow}
+            keyExtractor={item => item.name}
+            // keyExtractor={(item, index) => index.toString()}
+          />
+        </View>
 
         <TouchableOpacity
           hitSlop={{ top: 10, bottom: 10, left: 5, right: 5 }}
           style={style.addIconContainer}>
           <Button_Icon style={style.addIcon} icon={"Plus"}
                        color={AppStyles.base_color_10} size={15}
-                       onPress={addNewContactToggle} />
+                       onPress={onButtonPress} />
           <Text size={4}
                 style={{ color: AppStyles.primary_color_2, marginLeft: 5 }}>Add a
             new Chat</Text>
-
         </TouchableOpacity>
-        <View>
-          {/*<SafeAreaView>*/}
-            <FlatList
-              data={users}
-              renderItem={(renderRow)}
-              keyExtractor={item => item.name}
-            />
-          {/*</SafeAreaView>*/}
-        </View>
         <View>
           {/*need to fix the URPayContacts to bbe able to get a new UR contact*/}
           {/*and start a conversation with*/}
-          {/*{*/}
-          {/*  isContactsOpen == true &&*/}
-          {/*  <SliderModal ref={contactsListRef} onClose={addNewContactToggle} isModal={true}*/}
-          {/*               closeOnClickOutside={false}*/}
-          {/*               heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>*/}
-          {/*    <Pages_URPayContacts txnType={'chat'} selectedContactsList={selectedContact}*/}
-          {/*                         close={closeContactPage}/>*/}
-          {/*  </SliderModal>*/}
-
-          {/*}*/}
         </View>
-        {/*{console.log()}*/}
+      </PageContainer>
+      }
+
+      {
+
+      }
 
 
-        {/*<View>*/}
-        {/*  <TouchableOpacity>*/}
-        {/*    <Text style={{fontSize: 20}}>{person.name}</Text>*/}
-        {/*  </TouchableOpacity>*/}
-        {/*</View>*/}
-
-
-      </PageContainer>}
-
-      {console.log("this is select abc", selectedContact)}
-      {/*{selectedContacts.length > 1 &&*/}
-      {/*<PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>*/}
-      {/*  <AppHeader headerText={selectedContacts[0]} leftIcon={{icon: 'Back', action: goBack}}/>*/}
-      {/*  <Chat_Item selectedContacts={selectedContacts[0]} ></Chat_Item>*/}
-      {/*</PageContainer>*/}
-      {/*}*/}
       {isChatOpen == true && selectedContact != "" &&
       <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
-        {console.log("con", selectedContact)}
-        <AppHeader headerText={selectedContact} leftIcon={{ icon: "Back", action: addChatToggle }} />
+        <AppHeader headerText={otherPersonName} leftIcon={{ icon: "Back", action: addChatToggle }} />
         <Chat_Item selectedContact={selectedContact}></Chat_Item>
       </PageContainer>
       }
     </>
 
   );
-}
+};

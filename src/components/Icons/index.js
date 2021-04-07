@@ -120,6 +120,7 @@ import LockCard from '../../assets/icons/74-lock-card-01.svg';
 import ChangePin from '../../assets/icons/75-changePin-01.svg';
 import CancelCard from '../../assets/icons/76-CancelCard-01.svg';
 import Moneygram from '../../assets/icons/moneygram.svg';
+import SendMessage from '../../assets/icons/round-send.svg';
 
 
 import {Util} from '../../util';
@@ -381,6 +382,9 @@ function Icon(props: Props): any {
         case 'Moneygram':
             return <Moneygram {...props} width={width} height={height} fill={fill}
                               style={[style]}/>;
+        case 'SendMessage':
+            return <SendMessage {...props} width={width} height={height} fill={fill}
+                                           style={[style]}/>
 
         //=================================== LOTTIE ========================
         case 'Animation_Profile':

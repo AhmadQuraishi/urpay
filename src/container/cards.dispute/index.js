@@ -30,6 +30,7 @@ type Props = {
   Channel:string,
   InstitutionCode: string,
   action:string,
+  transactionType:string,
 
 };
 
@@ -37,10 +38,21 @@ export const Card_Dispute = (props: Props) => {
   const reduxState: ReducerTypes = useSelector(state => state);
   const { t } = useTranslation();
   const [submitting, setSubmitting] = React.useState(false);
+  const [options,setOptions]=React.useState()
   const dispatch = useDispatch();
 
 
   React.useEffect(() => {
+    let result
+    if(transactionType==="ECOM"){
+      result = Util.Constants.CLAIM_REASON.filter(reason => reason.value !=="81")
+    }else if(transactionType==="POS"){
+      result = Util.Constants.CLAIM_REASON.filter(reason => reason.value !=="83")
+
+    }else{
+      result = Util.Constants.CLAIM_REASON.filter(reason => reason.value !=="83" && reason.value !=="81")
+    }
+    setOptions(result)
     console.log("_____________props.route.params.cardDetails_____________");
     console.log(props.route.params.data);
     console.log("_____________props.route.params.cardDetails_____________");
@@ -112,7 +124,7 @@ export const Card_Dispute = (props: Props) => {
 
       }
     } catch (e) {
-      console.log("first catch");
+      console.log("first catch");t
       setSubmitting(false);
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
       return;

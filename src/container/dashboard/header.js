@@ -27,7 +27,7 @@ export const DashboardHeader = (props: Props): * => {
             <Animated.View style={[style.profileMovedPart, {
                 opacity: props.animationVar.interpolate({
                     inputRange: [0, 60],
-                    outputRange: [1, 0],
+                    outputRange: [1, 1],
                     extrapolateLeft: 'clamp',
                 }),
                 transform: [{

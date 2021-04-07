@@ -15,10 +15,12 @@ import {AppStyles} from '../../App.style';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import {Dashboard_NotificationPermission} from './notificationPermission';
 import {DashboardHeader} from './header';
+import {Banner} from '../../components/Banner';
 
 type Props = {};
 export const Dashboard = (props: Props): any => {
     const currentOffset = React.useRef(0);
+    const bannerSize = React.useRef(Util.Functions.GetDeviceDimensions().width - 50).current;
     const yAnimatedValue = React.useRef(new Animated.Value(0)).current;
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
@@ -61,10 +63,10 @@ export const Dashboard = (props: Props): any => {
     return (
         <>
             <DashboardHeader animationVar={yAnimatedValue}/>
-            <ScrollView horizontal={false} pagingEnabled={false} bounces={true} scrollEventThrottle={16}
+            <ScrollView horizontal={false} scrollEnabled={true} pagingEnabled={false} bounces={true} scrollEventThrottle={16}
                         onScroll={Animated.event([{nativeEvent: {contentOffset: {y: yAnimatedValue}}}])}
                         refreshControl={<RefreshControl style={{backgroundColor: AppStyles.body_bg_color_4}}
-                                                        tintColor={ AppStyles.primary_color_2}
+                                                        tintColor={AppStyles.primary_color_2}
                                                         colors={[AppStyles.primary_color_2]}
                                                         refreshing={refreshing}
                                                         onRefresh={onRefresh}/>}
@@ -72,17 +74,38 @@ export const Dashboard = (props: Props): any => {
                         contentContainerStyle={{
                             paddingBottom: 200 + AppStyles.tabs_height,
                             backgroundColor: AppStyles.body_bg_color_4,
+                            paddingHorizontal: AppStyles.page_padding,
                         }}>
                 {/*<Dashboard_TopSection/>*/}
-                {/*{*/}
-                {/*    reduxState.UserDetails.isNotificationAlertShowing &&*/}
-                {/*    <Dashboard_NotificationPermission/>*/}
-                {/*}*/}
-                {/*{*/}
-                {/*    reduxState.UserDetails.wallets[0].tier !== Util.Constants.TIERS_LIST.C &&*/}
-                {/*    <Dashboard_Tier/>*/}
-                {/*}*/}
-                <View style={{marginTop:40}}/>
+                {
+                    reduxState.UserDetails.isNotificationAlertShowing &&
+                    <Dashboard_NotificationPermission/>
+                }
+                {
+                    reduxState.UserDetails.wallets[0].tier !== Util.Constants.TIERS_LIST.C &&
+                    <Dashboard_Tier/>
+                }
+                <View style={{marginTop: 40}}/>
+                <Banner
+                    items={[
+                        {
+                            img:'https://media.istockphoto.com/photos/bright-blue-defocused-blurred-motion-abstract-background-picture-id1047234038?k=6&m=1047234038&s=612x612&w=0&h=O1lP8GIn46sboZL5bnMsznd4A1tRNJ7iXm1MMVh5I5c=',
+                            text1:'Name',
+                            text2:'N22',
+                        },
+                        {
+                            img:'https://cdn2.vectorstock.com/i/1000x1000/89/51/watercolor-grunge-colorful-banner-background-vector-19998951.jpg',
+                            text1:'Name',
+                            text2:'N22',
+                        },
+                        {
+                            img:'https://cdn2.vectorstock.com/i/1000x1000/89/51/watercolor-grunge-colorful-banner-background-vector-19998951.jpg',
+                            text1:'Name',
+                            text2:'N22',
+                        }
+                    ]}
+                    style={{}} action={() => {
+                }}/>
                 <Dashboard_QuickTransfers/>
                 <Dashboard_MarketPlace/>
                 {/*<Dashboard_Promotions/>*/}

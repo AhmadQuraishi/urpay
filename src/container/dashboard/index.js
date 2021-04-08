@@ -15,6 +15,8 @@ import {AppStyles} from '../../App.style';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import {Dashboard_NotificationPermission} from './notificationPermission';
 import {DashboardHeader} from './header';
+import {Card_Main_Container} from "../../components/Card.Main.Container";
+import Button from "../../components/Button";
 
 type Props = {};
 export const Dashboard = (props: Props): any => {
@@ -85,7 +87,11 @@ export const Dashboard = (props: Props): any => {
                 <View style={{marginTop:40}}/>
                 <Dashboard_QuickTransfers/>
                 <Dashboard_MarketPlace/>
+                <Card_Main_Container iconAction={()=>{}} height={33} leftTitleBottom={"33,33,222"}
+                                     rightTitleTop={"&&&"} leftTitleBottomExt={"SAR"} leftTitleTop={"MODHI MUHAMMAD"}/>
                 {/*<Dashboard_Promotions/>*/}
+                <Button label={"Fahad Muhammad Aldughaiyem"} action={()=>{}} icon={"More"}  />
+
             </ScrollView>
             {/*<Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
         </>

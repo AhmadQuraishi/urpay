@@ -35,7 +35,9 @@ export const Chat_Item = (props: Props) => {
   const dispatch = useDispatch();
   const flatList=React.useRef()
   // setOtherChat()
+  const phone = props.selectedContact["phone"];
   console.log("this is props", props.selectedContact);
+  console.log("this is props", props.selectedContact["phone"]);
   // if (props.selectedContact =="") {
   //   setOtherChat("00");
   //
@@ -64,7 +66,16 @@ export const Chat_Item = (props: Props) => {
     const dbValue = firebase.database()
       .ref("messages")
       .child(mobileNumber) //this is the current user phone
-      .child(props.selectedContact)
+      .child(phone)
+    dbValue.on("value", function(snapshot) {
+      console.log(snapshot)
+      snapshot.forEach(function(child) {
+        console.log("this is the child ref",child.ref)
+        child.ref.update({
+          readStatus: true
+        });
+      });
+    });
 
     // dbValue.once("value", function(snapshot) {
     //   console.log(snapshot)
@@ -79,10 +90,6 @@ export const Chat_Item = (props: Props) => {
     dbValue.on("child_added", value => { //this is when we add messages
         //this need to be change to the useState hooks
         // messageList.current = value.val();
-      //   console.log("this is a value", value.val().readStatus)
-      // value.ref.update({readStatus: true});
-      // value.val().readStatus = true;
-      // console.log("this is a value after", value.val().readStatus)
 
         setMessageList(messageList =>[...messageList, value.val()]);
         // flatList.current.scrollToEnd()
@@ -94,51 +101,55 @@ export const Chat_Item = (props: Props) => {
   }, [
 ]);
   //
-  const handleChange = ()=>{
-    props.onChange(readStatus)
-  }
+  // const handleChange = ()=>{
+  //   props.onChange(readStatus)
+  // }
   // sending message to the other user including saving it to the database
   const sendMessage = async () => {
     //get the path to the message key to be able to update it in list of messages
     // for the sender and for the receiver.
     if (textMessage.length > 0) {
-      // console.log("this is mobileNumber", mobileNumber);
-      // console.log("this is other ", otherChat);
       let messageID = firebase.database()
         .ref("messages")
         .child(mobileNumber) //this is the current user phone
-        .child(props.selectedContact) //this is the person you chat with
+        .child(phone) //this is the person you chat with
         .push().key;
       let updates = {};
-      let message = {
+      let messageAnotherUser = {
         message: textMessage,
         time: firebase.database.ServerValue.TIMESTAMP,
         from: mobileNumber,
         readStatus: false,
       };
+      let yourMessage = {
+        message: textMessage,
+        time: firebase.database.ServerValue.TIMESTAMP,
+        from: mobileNumber,
+        readStatus: true,
+      };
       updates[
-      "messages/" + mobileNumber + "/" + props.selectedContact + "/" + messageID
-        ] = message;
+      "messages/" + mobileNumber + "/" + phone + "/" + messageID
+        ] = yourMessage;
       updates[
-      "messages/" + props.selectedContact + "/" + mobileNumber + "/" + messageID
-        ] = message;
+      "messages/" + phone + "/" + mobileNumber + "/" + messageID
+        ] = messageAnotherUser;
       firebase.database()
         .ref()
         .update(updates);
       setTextMessage("");
 
-      firebase.database()
-        .ref("messages")
-        .child(mobileNumber) //this is the current user phone
-        .child(props.selectedContact).once("value", function(snapshot) {
-        console.log(snapshot)
-        snapshot.forEach(function(child) {
-          console.log("this is the child ref",child.ref)
-          child.ref.update({
-            readStatus: true
-          });
-        });
-      });
+      // firebase.database()
+      //   .ref("messages")
+      //   .child(mobileNumber) //this is the current user phone
+      //   .child(props.selectedContact).once("value", function(snapshot) {
+      //   console.log(snapshot)
+      //   snapshot.forEach(function(child) {
+      //     console.log("this is the child ref",child.ref)
+      //     child.ref.update({
+      //       readStatus: true
+      //     });
+      //   });
+      // });
     }
 
   };
@@ -167,8 +178,6 @@ export const Chat_Item = (props: Props) => {
           width: "80%",
           alignSelf: item.from === mobileNumber ? "flex-end" : "flex-start",
           backgroundColor: item.from === mobileNumber ? "#00A398" : "#7cb342",
-          // alignSelf: 'flex-end',
-          // backgroundColor: '#7cb342',
           borderRadius: 10,
           marginBottom: 10,
         }}>

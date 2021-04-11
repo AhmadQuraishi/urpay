@@ -117,6 +117,8 @@ import SADAD from '../../assets/icons/brands_logo_sadad.svg';
 import STC from '../../assets/icons/stc.svg';
 import Info from '../../assets/icons/infoIcon.svg';
 import LockCard from '../../assets/icons/74-lock-card-01.svg';
+import ShowPassword from '../../assets/icons/3-show-01.svg';
+import HidePassword from '../../assets/icons/2-hide-01.svg';
 import ChangePin from '../../assets/icons/75-changePin-01.svg';
 import CancelCard from '../../assets/icons/76-CancelCard-01.svg';
 import Moneygram from '../../assets/icons/moneygram.svg';
@@ -146,6 +148,10 @@ type Props = {
 function Icon(props: Props): any {
     const {width, height, fill, style, isYouth} = props;
     switch (props.name) {
+        case 'HidePassword':
+            return <HidePassword width={width} height={height} fill={fill}/>;
+        case 'ShowPassword':
+            return <ShowPassword width={width} height={height} fill={fill}/>;
         case 'LockCard':
             return <LockCard width={width} height={height} fill={fill}/>;
         case 'ChangePin':

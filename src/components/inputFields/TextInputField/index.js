@@ -165,22 +165,22 @@ const InputField = (props: InputFieldProps): * => {
                     keyboardType={props.keyboardType}
                     maxLength={props.maxLength}
                     returnKeyType={props.returnKeyType}/>
-                {props.type === 'password'?<TouchableOpacity onPress={actionPass} style={style.iconContainer}>
-                    <Icon name={"More"} height={20} width={20} fill={AppStyles.base_color_3}/>
-                </TouchableOpacity>:null}
+                {/*{props.type === 'password'?<TouchableOpacity onPress={actionPass} style={style.iconContainer}>*/}
+                {/*    <Icon name={"More"} height={20} width={20} fill={AppStyles.base_color_3}/>*/}
+                {/*</TouchableOpacity>:null}*/}
             </View>
 
-            {/*{*/}
-            {/*    props.form && props.form.errors && props.form.errors[props.field.name] && (props.form.touched[props.field.name] === true || props.form.submitCount > 0) ?*/}
-            {/*        <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>*/}
-            {/*            {props.form.errors[props.field.name]}*/}
-            {/*        </Text>*/}
-            {/*        : props.validationMessage ?*/}
-            {/*        <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>*/}
-            {/*            {props.validationMessage}*/}
-            {/*        </Text>*/}
-            {/*        : null*/}
-            {/*}*/}
+            {
+                props.form && props.form.errors && props.form.errors[props.field.name] && (props.form.touched[props.field.name] === true || props.form.submitCount > 0) ?
+                    <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>
+                        {props.form.errors[props.field.name]}
+                    </Text>
+                    : props.validationMessage ?
+                    <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>
+                        {props.validationMessage}
+                    </Text>
+                    : null
+            }
 
         </Animated.View>
     );

@@ -41,6 +41,10 @@ export const TopupProcess = (props: Props) => {
   const [selectedCard, setSelectedCard] = React.useState(null);
   const slideAnimation = React.useRef(new Animated.Value(1)).current;
   const [savedCards, setSavedCards] = React.useState([]);
+  React.useEffect(() => {
+    console.log("here is useEffect");
+    getSavedList();
+  }, []);
 
   const validateTxn = async (cardType: CreditCardDetailsType) => {
     try {
@@ -89,11 +93,13 @@ export const TopupProcess = (props: Props) => {
 
   const createSavedCard = async (values) => {
     try {
+      console.log("all values", values);
       const cardNumber = await Util.Functions.RSAEncryption(values.cardNumber);
       const date = values.expiry.split("/");
 
       const response = await API.API_Calls.Payments.createSavedCard({
         type: "Credit",
+        isPrimary: values.isPrimary,
         cardAlias: values.cardAlias,
         cardNumber: cardNumber,
         expiryMonth: date[0],
@@ -102,7 +108,7 @@ export const TopupProcess = (props: Props) => {
       if (response.withError === true) {
         return dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
       }
-      return dispatch(SetToast("the hard has been saved seccssfully", "success"));
+      return dispatch(SetToast("card has been saved seccssfully", "success"));
 
 
     } catch (e) {
@@ -112,15 +118,24 @@ export const TopupProcess = (props: Props) => {
 
   };
   const onSelectSavedCard = React.useCallback((values: CreditCardDetailsType) => {
-    setSelectedCard(values);
+    setValidateData(null);
+    console.log("here is the nuumber", values.savedCardInfo.maskedCardNumber.replace("*", 1));
+    setSelectedCard(prev => ({ ...prev, ...values }));
+    validateTxn(getTxnType(values.savedCardInfo.maskedCardNumber.replace("*", 1)));
+
+    updateSelectedPage(1);
 
   }, []);
 
-  const addNewCard = React.useCallback((values: CreditCardDetailsType) => {
+  const addNewCard = React.useCallback((values) => {
+
+    console.log("here is all the values required");
+    console.log("here is all the values required", values);
     setSelectedCard(values);
-    console.log("here is alll the values required", values);
     if (values.saveCard) {
       createSavedCard(values);
+    } else {
+      setSelectedCard(values);
     }
     validateTxn(getTxnType(values.cardNumber));
     updateSelectedPage(1);
@@ -163,55 +178,67 @@ export const TopupProcess = (props: Props) => {
    * @param cardDetails
    * @returns {Promise<unknown>}
    */
-  const submitPayment = async (cardDetails: CreditCardDetailsType,withSavedCard=false) => {
+  const submitPayment = async (cardDetails: CreditCardDetailsType) => {
     const walletNumber = reduxState.UserDetails.wallets[0].id;
     const amount = parseFloat(props.amt.replace(/,/g, ""));
-
+    let rowCcv = cardDetails.isSavedCard ? cardDetails.savedCardInfo.cvv2 : cardDetails.cvv;
+    console.log("this is row", rowCcv);
     setSubmitting(true);
     try {
-      const [cardNum, name, cvv] = await Promise.all([
-        Util.Functions.RSAEncryption(cardDetails.cardNumber),
-        Util.Functions.RSAEncryption(cardDetails.cardHolderName),
-        Util.Functions.RSAEncryption(cardDetails.cvv),
-      ]);
+
       const txnRequestType = Util.Functions.GetCreditCardType(cardDetails.cardNumber);
-
-      let requestType = getTxnType(cardDetails.cardNumber);
-
-      let response ={cardId: ,
-        cvv2}
-      if(withSavedCard){
-        response ={
-          na
-        }
+      let requestType;
+      let request = {};
+      if (cardDetails.isSavedCard) {
+        const cvv = await Util.Functions.RSAEncryption(rowCcv);
+        requestType = getTxnType(cardDetails.savedCardInfo.maskedCardNumber.replace("*", "1"));
+        request = {
+          amt: amount,
+          walletNum: walletNumber,
+          consumerId: reduxState.UserDetails.consumerId,
+          txnRequestType: requestType,
+          currency: Util.Constants.CURRENCIES_LIST.SAR,
+          savedCardInfo: {
+            cardId: cardDetails.savedCardInfo.cardId,
+            cvv2: cvv,
+          },
+          saveCardFlag: "Y",
+          isSavedCard: true,
+        };
+      } else {
+        const [cardNum, name, cvv] = await Promise.all([
+          Util.Functions.RSAEncryption(cardDetails.cardNumber),
+          Util.Functions.RSAEncryption(cardDetails.cardHolderName),
+          Util.Functions.RSAEncryption(rowCcv),
+        ]);
+        requestType = getTxnType(cardDetails.cardNumber);
+        request = {
+          txnRequestType: requestType,
+          amt: amount,
+          cardHolderName: name,
+          cardNum: cardNum,
+          consumerId: reduxState.UserDetails.consumerId,
+          walletNum: walletNumber,
+          currency: Util.Constants.CURRENCIES_LIST.SAR,
+          cvv2: cvv,
+          displayNumber: cardDetails.cardNumber.substring(0, 4),
+          type: Util.Constants.TOPUP_TYPES.CREDIT,
+          walletNum: walletNumber,
+          expiryDate: cardDetails.expiry,
+          cardNetwork: Util.Functions.GetCreditCardType(cardDetails.cardNumber),
+        };
       }
-      else{
-        response ={}
-      }
-      var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp({
-        txnRequestType: requestType,
-        amt: amount,
-        cardHolderName: name,
-        cardNum: cardNum,
-        currency: Util.Constants.CURRENCIES_LIST.SAR,
-        cvv2: cvv,
-        displayNumber: cardDetails.cardNumber.substring(0, 4),
-        type: Util.Constants.TOPUP_TYPES.CREDIT,
-        walletNum: walletNumber,
-        expiryDate: cardDetails.expiry,
-        cardNetwork: Util.Functions.GetCreditCardType(cardDetails.cardNumber),
-
-      });
+      var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp(request);
 
       if (initiateResponse.withError === true) {
         dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), "danger"));
         stopLoader();
         return Promise.reject();
       } else {
-        if (initiateResponse.body.require3DSecurity === false && initiateResponse.body.status === Util.Constants.PAYMENT_STATUSES.SUCCESS) {
+        if (initiateResponse.body.require3DSecurity === false && (initiateResponse.body.status === Util.Constants.PAYMENT_STATUSES.SUCCESS || initiateResponse.body.status === "3DS_REDIRECT")) {
           stopLoader();
           props.onSuccess(validateData.total);
-        } else if (initiateResponse.body.require3DSecurity === false && initiateResponse.body.status !== Util.Constants.PAYMENT_STATUSES.SUCCESS) {
+        } else if (initiateResponse.body.require3DSecurity === false && (initiateResponse.body.status == !Util.Constants.PAYMENT_STATUSES.SUCCESS || initiateResponse.body.status == !"3DS_REDIRECT")) {
           dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), "danger"));
         } else if (initiateResponse.body.require3DSecurity === true) {
           setSubmitting(false);
@@ -286,7 +313,7 @@ export const TopupProcess = (props: Props) => {
   };
 
   const getSavedList = async () => {
-    console.log("her");
+
     try {
 
       const response = await API.API_Calls.Payments.getConsumerSavedCard({
@@ -295,17 +322,39 @@ export const TopupProcess = (props: Props) => {
       if (response.withError === true) {
         return dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
       }
-      console.log("here is the response", response.body);
       setSavedCards(response.body);
       if (response.body.length === 0) {
         updateSelectedPage(3);
       } else {
-        updateSelectedPage(2);
+        const defaultCard = response.body.filter(element => element.isPrimary === true);
+
+        if (defaultCard.length === 0) {
+          updateSelectedPage(2);
+        } else {
+
+          onSelectSavedCard({
+            savedCardInfo: {
+              maskedCardNumber: defaultCard[0].maskedCardNumber,
+              cardAlias: defaultCard[0].cardAlias,
+              cardId: defaultCard[0].savedCardId,
+              cvv2: "",
+            },
+            saveCardFlag: "Y",
+            isSavedCard: true,
+          });
+        }
       }
     } catch (e) {
       return dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
 
     }
+  };
+
+  const onChangeSavedCardCcv = (value) => {
+    let newsaved = { ...selectedCard };
+    newsaved.savedCardInfo.cvv2 = value;
+    setSelectedCard(newsaved);
+
   };
 
 
@@ -331,7 +380,8 @@ export const TopupProcess = (props: Props) => {
           }],
         }}>
         <View style={{ width: width }}>
-          <TopupProcess_ConfirmStep onClose={onClose} addNewCardAction={getSavedList}
+          <TopupProcess_ConfirmStep onClose={onClose} addNewCardAction={updateSelectedPage.bind(this, 2)}
+                                    setSelectedCard={onChangeSavedCardCcv}
 
                                     amt={props.amt} onConfirm={submitPayment.bind(this, selectedCard)}
                                     changeCard={updateSelectedPage.bind(this, 2)} fees={validateData}
@@ -341,7 +391,7 @@ export const TopupProcess = (props: Props) => {
         <View style={{ width: width }}>
           <TopupProcess_SelectCard
             removeCard={remove}
-            setSelectedCard={onSelectSavedCard}
+            onSelectSavedCard={onSelectSavedCard}
             savedCards={savedCards}
             goBack={updateSelectedPage.bind(this, 1)}
             addCard={updateSelectedPage.bind(this, 3)} />

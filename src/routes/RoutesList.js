@@ -25,6 +25,7 @@ export const PrivateRoutes = {
         SPLIT_BILL: 'SplitBill',
         PROFILE_MANAGE_DEVICES: 'ProfileManageDevices',
         MONEYGRAM_CANCEL: 'mgCancel',
+        ProfileManageCards:"ProfileManageCards"
     },
     CARDS: {
         CARDS_LIST: 'Cards', ADD_NEW: 'addNewCard',

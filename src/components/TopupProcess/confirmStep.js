@@ -13,7 +13,7 @@ import type {CreditCardDetailsType} from '../../util/types';
 import {Util} from '../../util';
 import {Button_Icon} from '../Button.Icon';
 import {ActivityIndicator} from '../ActivityIndicator';
-
+import InputField from "../inputFields/TextInputField"
 type Props = {
     isConfirmDisabled: boolean,
     amt: string,
@@ -23,23 +23,24 @@ type Props = {
     changeCard: ()=>void,
     addNewCardAction: ()=>void,
     onConfirm: ()=>void,
+    setSelectedCard:()=>void
 };
 export const TopupProcess_ConfirmStep = (props: Props) => {
     const {t} = useTranslation();
-
+    const[cvv,setCvv]=React.useState("")
     const onClose = React.useCallback(() => {
         props.onClose();
     }, []);
 
-    const onSelect=React.useCallback((element)=>{
+    React.useEffect(()=>{
+        if(props.selectedCardDetails!==null&&props.fees===null)
+        setCvv("")
+    },[props.selectedCardDetails,props.fees])
+const cvvSetter=(value)=>{
+    props.setSelectedCard(value)
+    setCvv(value)
+}
 
-        ele
-        cardHolderName: '',
-          cardNumber: '',
-          expiry: '',
-          cardAlias:element.cardAlias,
-          saveCard:true
-    })
 
     const renderCardType = (cardNum) => {
         const icon = Util.Functions.RenderCardTypeIcon(cardNum, 30, '#000');
@@ -83,15 +84,28 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                     <View>
                         <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_1, marginBottom: 5}}>
                             {
-                                props.selectedCardDetails === null ? t('topUp.noCardAvailable') : props.selectedCardDetails.cardHolderName
+                                props.selectedCardDetails === null ? t('topUp.noCardAvailable') :props.selectedCardDetails.isSavedCard?props.selectedCardDetails.savedCardInfo.cardAlias: props.selectedCardDetails.cardHolderName
                             }
                         </Text>
                         {
                             props.selectedCardDetails !== null &&
                             <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
-                                ******{props.selectedCardDetails.cardNumber.substring(props.selectedCardDetails.cardNumber.length - 4)}
+                                {props.selectedCardDetails.isSavedCard?props.selectedCardDetails.savedCardInfo.maskedCardNumber:
+                                `******${props.selectedCardDetails.cardNumber.substring(props.selectedCardDetails.cardNumber.length - 4)}`}
                             </Text>
                         }
+                        {props.selectedCardDetails?.isSavedCard &&
+                        <InputField
+                        name={"cvv"}
+                        value={cvv}
+                        styleType={1}
+                        placeholder={"ccv"}
+                        onChange={cvvSetter}
+                        type={'text'}
+    keyboardType={'numeric'}
+    maxLength={3}/>}
+
+
                     </View>
                     <View style={{flexDirection: 'row', alignItems: 'center'}}>
                         {
@@ -100,10 +114,12 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                                 :
                                 <>
                                     {
-                                        renderCardType(props.selectedCardDetails.cardNumber)
+                                        renderCardType(props.selectedCardDetails.maskedCardNumber)
                                     }
                                     {/*<Icon name={'Visa'} width={30} height={30} fill={'black'} style={{marginRight: 5}}/>*/}
+                                    <TouchableOpacity onPress={props.changeCard}>
                                     <Icon name={'RightArrow'} width={15} height={15} fill={'black'}/>
+                                    </TouchableOpacity>
                                 </>
                         }
                     </View>
@@ -173,7 +189,7 @@ export const TopupProcess_ConfirmStep = (props: Props) => {
                 </View>
                 <View style={{width: '90%', alignSelf: 'center'}}>
                     <ConfirmSlider placeholder={'Testing'} onConfirm={props.onConfirm}
-                                   isDisabled={props.isConfirmDisabled === true}/>
+                                   isDisabled={props.isConfirmDisabled||(props.selectedCardDetails.isSavedCard&&cvv.length<3) === true}/>
                 </View>
             </View>
         </>

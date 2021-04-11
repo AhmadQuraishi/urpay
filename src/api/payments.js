@@ -25,7 +25,7 @@ class Payments extends PaymentsMapping {
     }
 
     async initiateCardTopUp(req: InitiateCardTopUpReqType): any {
-        const FUNCTION_URL = `v1/topups/card/initiate`;
+        const FUNCTION_URL = `v2/topups/card/initiate`;
 
         const requestData = this.initiateCardTopUpReq(req);
         const msgRqHdr: APIHeaderType = {};

@@ -19,7 +19,8 @@ type Props = {
   addCard: ()=>void,
   savedCards:any,
   removeCard:()=>void,
-  setSelectedCard:()=>void
+  onSelectCard:()=>void,
+
 };
 export const TopupProcess_SelectCard = (props: Props) => {
   const [cards, setCards] = React.useState([]);
@@ -34,10 +35,10 @@ export const TopupProcess_SelectCard = (props: Props) => {
   }, []);
 
   const cardRemoveAlert=(card)=>{
-
+    console.log("here is your card ",card);
     Util.Functions.Alert("Remove card",` Are you sure yuo want to remove ${card.cardAlias} ?`, '0', 'Yes', 'Cancel', (id, isSuccess) => {
       if (isSuccess === true) {
-          props.removeCard(card.id)
+          props.removeCard(card.savedCardId)
       }
     });
   }
@@ -64,9 +65,24 @@ export const TopupProcess_SelectCard = (props: Props) => {
 
     }
   };
+  const chooseCard=(card)=>{
+    props.onSelectSavedCard({
+
+
+      savedCardInfo:{
+        maskedCardNumber:card.maskedCardNumber,
+        cardAlias:card.cardAlias,
+        cardId:card.savedCardId,
+        cvv2:""},
+           saveCardFlag:"Y",
+      isSavedCard:true,
+    })
+
+  }
+
   return (
     <View style={[style.padding,{justifyContent:"space-between",height:'78%'}]}>
-      <View >
+
       <View style={style.row}>
         <TouchableOpacity style={{ flexDirection: "row", alignItems: "center" }} onPress={props.goBack}>
           <Icon name={"Back"} width={10} height={10} fill={AppStyles.base_color_4} />
@@ -81,8 +97,7 @@ export const TopupProcess_SelectCard = (props: Props) => {
 <ScrollView>
   {props.savedCards.map((element, index) =>
 
-          <TouchableOpacity onPress={() => {
-          }} onLongPress={() => cardRemoveAlert({id:element.savedCardId,cardAlias:element.cardAlias})}>
+          <TouchableOpacity onPress={() => chooseCard(element)} onLongPress={()=>cardRemoveAlert(element)} >
             <View style={style.row}>
             <View>
               <Text size={5} weight={"regular"} style={{ color: AppStyles.base_color_1, marginBottom: 5 }}>
@@ -101,12 +116,7 @@ export const TopupProcess_SelectCard = (props: Props) => {
           </TouchableOpacity>
        )}
 </ScrollView>
-      </View>
-      <View style={[style.bottomRow,{justifyContent:"center"}]}>
-          <Text size={5} weight={"regular"} style={{ color:"red", marginBottom: 5,textAlign:"center" }}>
-          Press and hold to Delete an Item
-          </Text>
-      </View>
+
     </View>
   );
 };

@@ -23,6 +23,7 @@ export interface PaymentsInterface {
 
 export type InitiateCardTopUpReqType = {
     walletNum: string,
+    consumerId:string,
     txnRequestType: string,
     amt: number,
     currency: string,
@@ -32,7 +33,12 @@ export type InitiateCardTopUpReqType = {
     cvv2: string,
     expiryDate: string,
     displayNumber: string,
-    type: string
+    type: string,
+    savedCardInfo?:{
+        cardId:string,
+        cvv2:string
+    },
+    saveCardFlag?:string
 }
 
 
@@ -132,9 +138,7 @@ export type DeleteSavedCardResType={
 }
 
 export type UpdateSavedCardReqType={
-    cardAlias: string,
-    consumerPartyId: string,
-    consumerUserId: string,
+    cardAlias?: string,
     isPrimary?: boolean,
     savedCardId: string
 }

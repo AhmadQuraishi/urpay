@@ -56,12 +56,14 @@ export const Pages_AddCreditCard = (props: Props) => {
 
 
     const onSubmit = (values) => {
+        console.log('here are values',values);
         const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
         if (cardType === false) {
             dispatch(SetToast(t('topUp.messages.5'), 'warning', false));
             return Promise.resolve();
         } else {
-            props.onSubmit(values);
+            console.log("here ");
+            props.onSubmit({...values,saveCard:saveCard});
             return Promise.resolve();
         }
     };
@@ -124,14 +126,13 @@ export const Pages_AddCreditCard = (props: Props) => {
                                                style={{marginBottom: 10, flex: 1}}/>
                                     </View>
                                     <View style={{flexDirection:"row", justifyContent:"space-between"}}>
-                                        <Text size={6} weight={'light'} style={[style.label]}>{props.label}</Text>
+                                        <Text size={6} weight={'light'} style={[style.label]}>save this card</Text>
                                         <Switcher
                                           value={saveCard}
-                                          upperFunction={(value)=>{setFieldValue("isPrimary",value)
-                                              setSaveCard(value)}}
+                                          upperFunction={(value)=>{setSaveCard(value)}}
                                         />
                                     </View>
-                                    <Field forwardRef={refsList.cardAlias}
+                                    {saveCard&& <Field forwardRef={refsList.cardAlias}
                                            name={'cardAlias'}
                                            component={InputField}
                                            label={'Nik Name'}
@@ -139,15 +140,17 @@ export const Pages_AddCreditCard = (props: Props) => {
                                            blurOnSubmit={false}
                                            placeholder={'NikName'}
                                            style={{marginBottom: 10}}
-                                          maxLength={16}/>
-                                    <View style={{flexDirection:"row", justifyContent:"space-between"}}>
+                                          maxLength={16}/>}
+                                    {saveCard&& <View style={{flexDirection:"row", justifyContent:"space-between"}}>
                                         <Text size={6} weight={'light'} style={[style.label]}>set it as Primary cards</Text>
                                         <Switcher
                                           disabled={!saveCard}
                                           value={values.isPrimary}
-                                          upperFunction={(value)=>{setFieldValue("isPrimary",value)}}
+                                          upperFunction={(value)=>{
+                                              console.log("here is the value ",value);
+                                              setFieldValue("isPrimary",value)}}
                                         />
-                                    </View>
+                                    </View>}
                                     <Button label={'Submit'} action={handleSubmit} type={'primary'}
                                             style={{marginTop: 30, marginBottom: 30}}/>
                                     <View style={{flex: 1}}/>

@@ -382,7 +382,8 @@ class Functions {
 
         const isVisa = visaReg.test(cardNumber);
         const isMaster = masterReg.test(cardNumber);
-        const isMada = Constants.MADA_BIN.indexOf(cardNumber.substring(0, 6)) > -1;
+        console.log("here is the new card number",cardNumber);
+        const isMada = Constants.MADA_BIN.indexOf(cardNumber?.substring(0, 6)) > -1;
 
         //we have to check mada first because MADA is subset of VISA & MASTER
         if (isMada) {

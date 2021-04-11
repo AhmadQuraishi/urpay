@@ -24,6 +24,23 @@ class PaymentsMapping {
 
     initiateCardTopUpReq(req: InitiateCardTopUpReqType): any {
         //get expiry month & year from MM/YY format to be able to convert it to MM-YYYY format
+        if(req.saveCardFlag==="Y"){
+            return({
+                walletNumber: req.walletNum,
+                consumerId:req.consumerId,
+                transactionRequestType: req.txnRequestType,
+                amount: {
+                    value: req.amt,
+                    currency: req.currency,
+                },
+                savedCardInfo:{
+                    cardId:req.savedCardInfo.cardId,
+                    cvv2:req.savedCardInfo.cvv2
+                },
+                saveCardFlag:req.saveCardFlag
+            })
+        }
+
         const [month, year] = req.expiryDate.split('/');
         return ({
             walletNumber: req.walletNum,
@@ -41,6 +58,7 @@ class PaymentsMapping {
                 cardSuffix: req.displayNumber,
                 type: req.type,
             },
+
         });
     }
 
@@ -251,7 +269,7 @@ class PaymentsMapping {
         return ({
             type: req.type,
             cardAlias: req.cardAlias,
-            isPrimary: false,
+            isPrimary: req.isPrimary,
             cardNumber: req.cardNumber,
             expiryMonth: req.expiryMonth,
             expiryYear: req.expiryYear
@@ -283,8 +301,6 @@ class PaymentsMapping {
     updateSavedCardReq(req: UpdateSavedCardReqType): any {
         return ({
             cardAlias: req.cardAlias,
-            consumerPartyId: req.consumerPartyId,
-            consumerUserId: req.consumerUserId,
             isPrimary:req.isPrimary ,
             savedCardId: req.savedCardId
         });

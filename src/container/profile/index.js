@@ -72,6 +72,13 @@ const Profile = (props) => {
             },
         },
         {
+            label: t('profile.mangeCards'),
+            icon: 'Preferences',
+            action: () => {
+                navigation.push(PrivateRoutes.DASHBOARD.ProfileManageCards);
+            },
+        },
+        {
             label: t('profile.manageDevices'),
             icon: 'Preferences',
             action: () => {

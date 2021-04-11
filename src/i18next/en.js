@@ -315,6 +315,7 @@ export const en = {
         manageDevices: 'Manage Devices',
         remove: 'Remove',
         loggedInDevices: 'Logged In Devices',
+        mangeCards:"Manage Cards",
         messages: {
             1: 'Not able to get devices list',
             2: 'Device has been removed successfully',

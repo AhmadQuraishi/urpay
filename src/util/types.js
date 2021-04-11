@@ -217,11 +217,17 @@ export type QRType = {
 }
 
 export type CreditCardDetailsType = {
-    cardHolderName: string,
-    cardNumber: string,
-    expiry: string,
+    cardHolderName?: string,
+    cardNumber?: string,
+    expiry?: string,
     cvv?: string,
-    saveCard: string,//boolean but will be as string
-    nickname: string,
+    saveCard?: string,//boolean but will be as string
+    nickname?: string,
     isFav: string,//boolean but will be as string
+    savedCardInfo?:{
+        maskedCardNumber:string,
+        cardAlias:string,
+        cardId:string,
+        cvv2:string},
+    isSavedCard?:boolean,
 }

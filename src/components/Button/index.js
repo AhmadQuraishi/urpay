@@ -1,9 +1,10 @@
 // @flow
 import React from 'react';
-import {ActivityIndicator, TouchableOpacity} from 'react-native';
+import {ActivityIndicator, TouchableOpacity,View} from 'react-native';
 import style from './style';
 import {AppStyles} from '../../App.style';
 import Text from '../Text';
+import Icon from "../Icons";
 
 export type ButtonProps = {
     key?: any,
@@ -52,11 +53,13 @@ const Button = (props: ButtonProps) => {
             onPress={props.action} disabled={props.disabled}>
             {
                 props.loading ? <ActivityIndicator color={setTextColor()}/>
-                    :
+                    :<View style={style.mainContent}>
+                        {props.icon?<Icon name={props.icon} width={18} height={18} fill={AppStyles.base_color_8}/>:null}
                     <Text weight={props.type === 'primary' ? 'bold' : 'regular'} size={props.type === 'primary' ? 7 : 6}
                           style={[{color: setTextColor()}, props.fontStyle]}>
                         {props.label}
                     </Text>
+                      </View>
             }
         </TouchableOpacity>
     );

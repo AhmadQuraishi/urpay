@@ -36,10 +36,11 @@ export const Cards_Details = (props: Props) => {
     const [lockUCard, setLockUCard] = React.useState("");
     const [action, setAction] = React.useState("");
     //const [label, setLabel] = React.useState();
+    const [classic,setClassic]= React.useState(false);
 
 
     React.useEffect(() => {
-        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "50") {
+        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "51") {
             setLockUCard("unlockCard");
             setDisabled(false);
         } else if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "00") {
@@ -48,6 +49,9 @@ export const Cards_Details = (props: Props) => {
         } else {
             setLockUCard("lockCard");
             setDisabled(true);
+        }
+        if(props.cardDetails.cardDetailsList[0].cardProduct.productCode === '0002'){
+            setClassic(true)
         }
 
         // if (lockUCard === "lockCard") {
@@ -103,7 +107,9 @@ export const Cards_Details = (props: Props) => {
 
         priorityVal = props.priority > 0;
 
-
+if(classic){
+    return
+}
         props.navigation.push(PrivateRoutes.CARDS.CARD_AUTOFUND, {
             vPan: props.vPan,
             cardDetails: props.cardDetails,
@@ -111,6 +117,8 @@ export const Cards_Details = (props: Props) => {
             setPriority: props.setPriority,
         });
     };
+
+
     const replacementRequest = () => {
         dispatch(SetComingSoon(true));
         return;
@@ -139,7 +147,41 @@ export const Cards_Details = (props: Props) => {
             cardDetails: props.cardDetails,
         });
     };
+let element;
+if(classic){
+    element=[
+        {
+            title: t("Request a replacment"),
+            summary: t("is your card lost or stolens"),
+            action: replacementRequest,
+        },
+        {
+            title: t("Disputes"),
+            summary: t("Manage and track your claims"),
+            action: dispute,
+        }];
 
+}else{
+
+    element=[
+        {
+            title: t("Automatic Funding"),
+            summary: t("Auto withdrawel settings for insufficient funds"),
+            action: autoFund,
+        }
+        , {
+            title: t("Request a replacment"),
+            summary: t("is your card lost or stolens"),
+            action: replacementRequest,
+        },
+        {
+            title: t("Disputes"),
+            summary: t("Manage and track your claims"),
+            action: dispute,
+        }];
+
+
+}
 
     const actions = [
         {
@@ -165,22 +207,7 @@ export const Cards_Details = (props: Props) => {
                 action: paymentControl,
             }],
     }, {
-        label: t("general.managment"), elements: [
-            {
-                title: t("Automatic Funding"),
-                summary: t("Auto withdrawel settings for insufficient funds"),
-                action: autoFund,
-            }
-            , {
-                title: t("Request a replacment"),
-                summary: t("is your card lost or stolens"),
-                action: replacementRequest,
-            },
-            {
-                title: t("Disputes"),
-                summary: t("Manage and track your claims"),
-                action: dispute,
-            }],
+        label: t("general.managment"), elements: element,
     }];
 
 

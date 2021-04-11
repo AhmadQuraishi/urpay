@@ -18,8 +18,8 @@ class AppStyles {
     //=========== COLORS ============
     primary_color_1 = '#0c1256';
     primary_color_2 = '#142e8c';
-    primary_color_3 = '#198300';
-    primary_color_4 = '#5de000';
+    primary_color_3 = '#C86A13';
+    primary_color_4 = '#FFFFFF';
 
     secondary_color_1 = '#6f0091';
     secondary_color_2 = '#f02b3a';

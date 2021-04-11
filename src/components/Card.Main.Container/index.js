@@ -27,7 +27,7 @@ export const Card_Main_Container = (props: Props) => {
 
 
     return (
-        <View style={[style.mainContainer,props.style]} >
+        <View style={[style.mainContainer,props.style,]} >
             {/*<View styel={style.shape}>*/}
 
             {/*</View>*/}
@@ -35,9 +35,13 @@ export const Card_Main_Container = (props: Props) => {
                 <Text weight={"normal"} style={style.topRow1}>{props.leftTitleTop?props.leftTitleTop:null}</Text>
                 <Text weight={"light"} style={style.topRow2}>{props.rightTitleTop?props.rightTitleTop:null}</Text>
             </View>
-                <View style={style.line1}>
+                <View >
+            {/*<View style={style.line1}>*/}
+            {/*</View>*/}
                 </View>
-                <View style={style.line2}>
+                <View >
+            {/*<View style={style.line1}>*/}
+            {/*</View>*/}
                 </View>
             <View style={style.bottomRow}>
                 <View style={style.currencyCode}>

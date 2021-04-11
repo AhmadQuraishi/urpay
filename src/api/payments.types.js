@@ -112,17 +112,15 @@ export type LoyaltyPointTopupInitiateReqType = {
     walletNum: string,
 }
 export type LoyaltyPointTopupInitiateResType = {
-    feeCategory: string,
-    feeAmt: { value: number, currency: string },
-    percentage?: number,
-    paymentType: string,
-    vatAmt: { value: number, currency: string }
+    transactionReferenceId:string,
+    mobileNumber:string,
+    otpToken:string,
+    fees:[],
 }
 
 export type LoyaltyPointTopupConfirmReqType = {
     amount: string,
     currency: string,
-    txnType: string,
     walletNum: string,
     otpValue: string,
     otpToken: string,

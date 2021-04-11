@@ -267,7 +267,6 @@ class PaymentsMapping {
     loyaltyPointTopupInitiateRes(res: any): { body: LoyaltyPointTopupInitiateResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
-
         const validate = this.validate(header);
 
         if (validate !== null) {
@@ -291,7 +290,7 @@ class PaymentsMapping {
                         percentage: fees.percentage,
                         paymentType: fees.type,
                         vatAmt: {value: fees.vatAmount.value, currency: fees.vatAmount.currency},
-                    })),
+                    }))[0],
                 },
             }
         );
@@ -305,7 +304,6 @@ class PaymentsMapping {
                 value: req.amount,
                 currency: req.currency,
             },
-            transactionRequestType: req.txnType,
             otpToken: req.otpToken,
             otpValue: req.otpValue,
             transactionReferenceId: req.txnRefNumb,
@@ -315,7 +313,6 @@ class PaymentsMapping {
     loyaltyPointTopupConfirmRes(res: any): { body: LoyaltyPointTopupConfirmResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
-
         const validate = this.validate(header);
 
         if (validate !== null) {

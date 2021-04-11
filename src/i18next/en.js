@@ -259,6 +259,7 @@ export const en = {
             3: 'Add Money by one of the following methods:',
             4: 'Not able to generate Apple Pay Payment',
             5: 'Card type is not supported',
+            6: 'Select Amount'
         },
     },
     sendMoney: {

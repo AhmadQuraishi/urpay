@@ -11,7 +11,6 @@ import API from '../../api';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {Util} from '../../util';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
-import {Topup_Loyalty_Confirm} from '../toup.loyalty.confirm';
 
 
 type Props = {
@@ -25,8 +24,8 @@ type States = {
     enteredAmt: string | number,
     formattedAmt: string,
     showPaymentProcess: boolean,
-    showLoyaltyPointProcess: boolean,
     submitting: boolean,
+
 };
 
 class Topup_EnterAmount_V2 extends React.Component<Props, States> {
@@ -35,7 +34,6 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
         this.state = {
             enteredAmt: null,
             showPaymentProcess: false,
-            showLoyaltyPointProcess: false,
             formattedAmt: null,
             submitting: false,
         };
@@ -60,9 +58,6 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
             switch (topUpOptionId) {
                 case Util.Constants.TOP_UP_OPTION_IDS.DEBIT_CREDIT_CARD:
                     this.setState({enteredAmt: value, showPaymentProcess: true, formattedAmt: formattedAmt});
-                    break;
-                case Util.Constants.TOP_UP_OPTION_IDS.LOYALTY_POINTS:
-                    this.setState({enteredAmt: value, showLoyaltyPointProcess: true, formattedAmt: formattedAmt});
                     break;
                 case Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY:
                     try {
@@ -133,8 +128,10 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
     };
 
     closePaymentProcess = () => {
-        this.setState({showPaymentProcess: false, showLoyaltyPointProcess: false});
+        this.setState({showPaymentProcess: false});
     };
+
+
 
 
     onSuccess = (amount: string) => {
@@ -155,9 +152,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY;
             default:
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
-
         }
-
     };
 
     render() {
@@ -173,10 +168,6 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
                         this.state.showPaymentProcess === true &&
                         <TopupProcess close={this.closePaymentProcess} amt={this.state.formattedAmt}
                                       onSuccess={this.onSuccess}/>
-                    }
-                    {
-                        this.state.showLoyaltyPointProcess === true &&
-                        <Topup_Loyalty_Confirm amt={this.state.formattedAmt} onClose={this.closePaymentProcess}/>
                     }
                 </View>
             </>

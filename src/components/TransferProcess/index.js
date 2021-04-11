@@ -222,11 +222,11 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
 
     const onMoneyEntered = (enteredValue, formattedAmt, extraDetails) => {
         if(Util.Functions.MoneyFormatRemove(formattedAmt)>reduxState.UserDetails.availableBalance){
-            return (dispatch(SetToast("you enterere more mony then the available ","danger")))
+            return (dispatch(SetToast("you entered more money then the available ","danger")))
         }
         console.log('RESULLLL: ', extraDetails);
-        if(amount>reduxState.UserDetails.availableBalance){
-            return (dispatch(SetToast("you enterere more mony then the available ","danger")))
+        if(props.amount > reduxState.UserDetails.availableBalance){
+            return (dispatch(SetToast("you entered more mony then the available ","danger")))
         }
         return new Promise((resolve) => {
             resolve();

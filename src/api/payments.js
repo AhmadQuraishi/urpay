@@ -110,14 +110,13 @@ class Payments extends PaymentsMapping {
 
     async loyaltyPointTopupInitiat(req: LoyaltyPointTopupInitiateReqType): any {
         const FUNCTION_URL = `v1/topups/loyalty-points/initiate`;
-
         const requestData = this.loyaltyPointTopupInitiateReq(req);
         const msgRqHdr: APIHeaderType = {};
 
         try {
             const response = await this.CallAPI('post', {
                 url: FUNCTION_URL,
-                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP
             }, requestData, msgRqHdr);
             return Promise.resolve(this.loyaltyPointTopupInitiateRes(response));
         } catch (e) {

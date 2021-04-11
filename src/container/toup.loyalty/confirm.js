@@ -16,10 +16,12 @@ import {ConfirmSlider} from '../../components/ConfirmSlider';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useDispatch, useSelector} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
+import {Topup_OTP} from './otp';
 
 type Props = {
     amt: string,
     onClose: ()=>void,
+    onSuccess:(string)=>void,
 };
 export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
     const reduxState: ReducerTypes = useSelector(state => state);
@@ -27,13 +29,17 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
     const {t} = useTranslation();
     const modalRef = React.useRef();
     const {width, height} = Util.Functions.GetDeviceDimensions();
-    const [txnDetails, setTxnDetails] = React.useState<{ vat: string, fees: string, total: string }>(null);
+    const [txnDetails, setTxnDetails] = React.useState<{ vat: string, fees: string, total: string,otpToken:string,mobile:string,txnRefNum:string }>(null);
+    const [showPasscode, setShowPasscode] = React.useState(false);
 
 
     React.useEffect(() => {
         validateTxn();
     }, []);
 
+    const closePasscode = React.useCallback((closeUsingRef: boolean) => {
+        setShowPasscode(false);
+    }, []);
 
     const validateTxn = async () => {
         try {
@@ -41,13 +47,12 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
                 amount: parseFloat(Util.Functions.MoneyFormatRemove(props.amt)),
                 currency: 'SAR',
                 txnType: Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY,
-                walletNum: reduxState.UserDetails.wallets[0].id,
+                walletNum:reduxState.UserDetails.wallets[0].id,
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 props.onClose();
             }
-
             setTxnDetails({
                 vat: response.body.vatAmt.value,
                 fees: response.body.feeAmt.value,
@@ -60,8 +65,60 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
         }
     };
 
+    const InitiatOTP = async () => {
+        try {
+            const response = await API.API_Calls.Payments.loyaltyPointTopupInitiat({
+                walletNum:reduxState.UserDetails.wallets[0].id,
+                amount: parseFloat(Util.Functions.MoneyFormatRemove(props.amt)),
+                currency: 'SAR',
+                txnType:Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                props.onClose();
+            }
+            setTxnDetails({...txnDetails,
+                txnRefNum:response.body.transactionReferenceId,
+                mobile:response.body.mobileNumber,
+                otpToken:response.body.otpToken,
+            });
+             setShowPasscode(true)
+        } catch (e) {
+            console.log(e);
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+            props.onClose();
+        }
+    };
+
+    const onSubmit = async (otp) => {
+        console.log("===============>",txnDetails)
+        try {
+            const response = await API.API_Calls.Payments.loyaltyPointTopupConfirm({
+                walletNum:reduxState.UserDetails.wallets[0].id,
+                amount: parseFloat(Util.Functions.MoneyFormatRemove(props.amt)),
+                currency: 'SAR',
+                otpToken:txnDetails.otpToken,
+                otpValue:otp,
+                txnRefNumb: txnDetails.txnRefNum,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                props.onClose();
+            }
+            else  {
+                props.onSuccess(parseFloat(Util.Functions.MoneyFormatRemove(props.amt)))
+            }
+        } catch (e) {
+            console.log(e);
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+            props.onClose();
+
+        }
+    }
+
 
     return (
+        <>
         <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10}
                      isModal={false}
                      heightSizes={[600, height]} selectedHeightIndex={1}>
@@ -147,11 +204,16 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
                     </View>
                 </View>
                 <View style={{width: '90%', alignSelf: 'center'}}>
-                    <ConfirmSlider placeholder={'Testing'} onConfirm={props.onConfirm}
+                    <ConfirmSlider placeholder={'Testing'} onConfirm={InitiatOTP}
                                    isDisabled={props.isConfirmDisabled === true}/>
                 </View>
             </View>
 
         </SliderModal>
+    {
+        showPasscode === true &&
+        <Topup_OTP close={closePasscode} onSubmit={onSubmit}/>
+    }
+    </>
     );
 };

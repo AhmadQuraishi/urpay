@@ -76,8 +76,10 @@ export const TopupList: * = (props: Props): * => {
         if (optionId === Util.Constants.TOP_UP_OPTION_IDS.BANK_TRANSFER) {
             //no need to enter amount.
             setShowIBANK(true);
-        } else if ([Util.Constants.TOP_UP_OPTION_IDS.DEBIT_CREDIT_CARD, Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY, Util.Constants.TOP_UP_OPTION_IDS.LOYALTY_POINTS].indexOf(optionId) > -1) {
+        } else if ([Util.Constants.TOP_UP_OPTION_IDS.DEBIT_CREDIT_CARD, Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY].indexOf(optionId) > -1) {
             props.navigation.push('TopupEnterAmount', {topUpOptionId: optionId});
+        }else if (Util.Constants.TOP_UP_OPTION_IDS.LOYALTY_POINTS.indexOf(optionId) > -1) {
+            props.navigation.push('TopupLoyaltyCards', {topUpOptionId: optionId});
         } else {
             dispatch(SetComingSoon(true));
         }

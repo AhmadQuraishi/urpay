@@ -135,6 +135,8 @@ const InputField = (props: InputFieldProps): * => {
             props.onSubmitEditing();
         }
     };
+    /* Fill 1 */
+
 
     return (
         <Animated.View style={[props.style]}>
@@ -144,7 +146,7 @@ const InputField = (props: InputFieldProps): * => {
                     {props.label}
                 </Text>
             }
-            <View style={{flexDirection:"row",justifyContent:'center'}}>
+            <View style={{justifyContent:'center'}}>
                 <TextInput
                     allowFontScaling={false}
                     ref={props.forwardRef}

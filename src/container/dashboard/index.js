@@ -92,8 +92,8 @@ export const Dashboard = (props: Props): any => {
                 <View style={{marginTop:40}}/>
                 <Dashboard_QuickTransfers/>
                 <Dashboard_MarketPlace/>
-                {/*<Card_Main_Container iconAction={()=>{}} height={33} leftTitleBottom={"33,33,222"}*/}
-                {/*                     rightTitleTop={"&&&"} leftTitleBottomExt={"SAR"} leftTitleTop={"MODHI MUHAMMAD"}/>*/}
+                <Card_Main_Container iconAction={()=>{}} height={33} leftTitleBottom={"33,33,222"}
+                                     rightTitleTop={"864795830"} leftTitleBottomExt={"SAR"} leftTitleTop={"Main Account"}/>
                 {/*<Dashboard_Promotions/>*/}
                 <Button label={"Fahad Muhammad Aldughaiyem"} action={()=>{}} icon={"More"}/>
                <View>

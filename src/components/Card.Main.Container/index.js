@@ -27,20 +27,26 @@ export const Card_Main_Container = (props: Props) => {
 
 
     return (
-        <View style={style.mainContainer} >
+        <View style={[style.mainContainer,props.style]} >
+            {/*<View styel={style.shape}>*/}
+
+            {/*</View>*/}
             <View style={style.topRow}>
-                <Text weight={"normal"} style={style.topRow}>{props.leftTitleTop?props.leftTitleTop:null}</Text>
-                <Text weight={"light"} style={style.topRow}>{props.rightTitleTop?props.rightTitleTop:null}</Text>
+                <Text weight={"normal"} style={style.topRow1}>{props.leftTitleTop?props.leftTitleTop:null}</Text>
+                <Text weight={"light"} style={style.topRow2}>{props.rightTitleTop?props.rightTitleTop:null}</Text>
             </View>
+                <View style={style.line1}>
+                </View>
+                <View style={style.line2}>
+                </View>
             <View style={style.bottomRow}>
                 <View style={style.currencyCode}>
                 <Text weight={"normal"} style={style.amount}>{props.leftTitleBottom?props.leftTitleBottom:null}</Text>
                 <Text weight={"normal"} style={style.currency}>{props.leftTitleBottomExt?props.leftTitleBottomExt:null}</Text>
                 </View>
                 <TouchableOpacity action={props.iconAction}>
-                    <Icon name={"MoreVertical"} height={12} width={12}/>
+                    <Icon name={"MoreMenuFilledVertical"} height={18} width={18} fill={"#FFFFFF"}/>
                 </TouchableOpacity>
-
             </View>
         </View>
     );

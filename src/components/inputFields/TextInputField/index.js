@@ -1,11 +1,12 @@
 // @flow
 import React, {useState} from 'react';
-import {Platform, StyleSheet, Animated, TextInput, View} from 'react-native';
+import {Platform, StyleSheet, Animated, TextInput, View, TouchableOpacity} from 'react-native';
 import style from './style';
 import Text from '../../Text';
 import {AppStyles} from '../../../App.style';
 import {Util} from '../../../util';
 import {FieldLabelStyle, GetMainFieldType, SharedStyles, StyleFieldBasedOnProps} from '../_sharedStyle';
+import Icon from "../../Icons";
 
 type InputFieldProps = {
     forwardRef?: any,//this will be used to get the ref from parent
@@ -42,6 +43,21 @@ type InputFieldProps = {
 const InputField = (props: InputFieldProps): * => {
     const [isFocused, handleFocus] = useState(false);
     const currentInputValue = React.useRef('');
+    const [password, setPassword] = useState(true);
+
+
+    React.useEffect(()=>{
+        if(props.type==='password'){
+            setPassword(true)
+        }
+    }, [])
+
+    const actionPass =()=>{
+        setPassword(!password)
+
+    }
+
+
 
     const onBlur = React.useCallback((e) => {
         if (props.form) {
@@ -128,7 +144,7 @@ const InputField = (props: InputFieldProps): * => {
                     {props.label}
                 </Text>
             }
-            <View style={{justifyContent: 'center'}}>
+            <View style={{flexDirection:"row",justifyContent:'center'}ii}>
                 <TextInput
                     allowFontScaling={false}
                     ref={props.forwardRef}
@@ -143,24 +159,28 @@ const InputField = (props: InputFieldProps): * => {
                     blurOnSubmit={props.blurOnSubmit}
                     multiline={props.multiline}
                     numberOfLines={props.numberOfLines}
-                    secureTextEntry={props.type === 'password'}
+                    secureTextEntry={password}
                     defaultValue={props.initialValue}
                     editable={!isFieldDisabled()}
                     keyboardType={props.keyboardType}
                     maxLength={props.maxLength}
                     returnKeyType={props.returnKeyType}/>
+                {props.type === 'password'?<TouchableOpacity onPress={actionPass} style={style.iconContainer}>
+                    <Icon name={"More"} height={20} width={20} fill={AppStyles.base_color_3}/>
+                </TouchableOpacity>:null}
             </View>
-            {
-                props.form && props.form.errors && props.form.errors[props.field.name] && (props.form.touched[props.field.name] === true || props.form.submitCount > 0) ?
-                    <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>
-                        {props.form.errors[props.field.name]}
-                    </Text>
-                    : props.validationMessage ?
-                    <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>
-                        {props.validationMessage}
-                    </Text>
-                    : null
-            }
+
+            {/*{*/}
+            {/*    props.form && props.form.errors && props.form.errors[props.field.name] && (props.form.touched[props.field.name] === true || props.form.submitCount > 0) ?*/}
+            {/*        <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>*/}
+            {/*            {props.form.errors[props.field.name]}*/}
+            {/*        </Text>*/}
+            {/*        : props.validationMessage ?*/}
+            {/*        <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>*/}
+            {/*            {props.validationMessage}*/}
+            {/*        </Text>*/}
+            {/*        : null*/}
+            {/*}*/}
 
         </Animated.View>
     );

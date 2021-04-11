@@ -17,6 +17,11 @@ import {Dashboard_NotificationPermission} from './notificationPermission';
 import {DashboardHeader} from './header';
 import {Card_Main_Container} from "../../components/Card.Main.Container";
 import Button from "../../components/Button";
+import {Field} from 'formik';
+import InputField from '../../components/inputFields/TextInputField';
+import FormBody from "../../components/FormBody";
+import {Form} from "../../components/Form";
+import style from "../sendMoney.beneficiaries.create/style";
 
 type Props = {};
 export const Dashboard = (props: Props): any => {
@@ -87,11 +92,24 @@ export const Dashboard = (props: Props): any => {
                 <View style={{marginTop:40}}/>
                 <Dashboard_QuickTransfers/>
                 <Dashboard_MarketPlace/>
-                <Card_Main_Container iconAction={()=>{}} height={33} leftTitleBottom={"33,33,222"}
-                                     rightTitleTop={"&&&"} leftTitleBottomExt={"SAR"} leftTitleTop={"MODHI MUHAMMAD"}/>
+                {/*<Card_Main_Container iconAction={()=>{}} height={33} leftTitleBottom={"33,33,222"}*/}
+                {/*                     rightTitleTop={"&&&"} leftTitleBottomExt={"SAR"} leftTitleTop={"MODHI MUHAMMAD"}/>*/}
                 {/*<Dashboard_Promotions/>*/}
-                <Button label={"Fahad Muhammad Aldughaiyem"} action={()=>{}} icon={"More"}  />
+                <Button label={"Fahad Muhammad Aldughaiyem"} action={()=>{}} icon={"More"}/>
+               <View>
+                <Form initialValues={{ reasonForDispute: "", disputeDescription: "" }} onSubmit={()=>{}} >
+                    {({ handleSubmit, submitting }) => (
+                        <FormBody handleKeyboard={false} backgroundColor={"transparent"} >
 
+                            <Field name={'iban'} placeholder={'whatever'} type={'password'}
+                                   keyboardType={'default'} style={style.fieldStyle}
+                                   label={'beneficiaries'} component={InputField} />
+                            <Button label={"Confirm"} action={handleSubmit} disabled={submitting} style={"primary"} />
+                        </FormBody>
+                    )
+                    }
+                </Form>
+               </View>
             </ScrollView>
             {/*<Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
         </>

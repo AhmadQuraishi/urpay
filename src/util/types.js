@@ -92,6 +92,8 @@ export interface FunctionsInterface {
         transactionType: string,
     };
 
+    getAllowedCountries(val:object): any,
+
     CheckContactsPermission(askForPermission: boolean): Promise<boolean>;
 
     Share(message: string): void;

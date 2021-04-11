@@ -58,6 +58,7 @@ class BeneficiariesMapping {
                             nickName: x.nickName,
                             partyId: x.partyId,
                             relationship: x.relationship,
+                            deliveryOption:x.deliveryOption,
                             status: x.status,
                             type: x.type,
                             userId: x.userId,

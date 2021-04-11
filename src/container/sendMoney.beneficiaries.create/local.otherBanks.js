@@ -143,7 +143,7 @@ export const LocalTransfer_OtherBanks = (props: Props) => {
                         const bankDetails = _.find(banksList, {value: values.bankCode});
                         const relationShip = _.find(Util.Constants.RELATION_SHIP_LIST, {value: values.relationship});
                         navigation.push(PrivateRoutes.DASHBOARD.SEND_MONEY_ADD_BENEFICIARY_CONFIRM, {
-                            pageTitle: 'Confirm',
+                            pageTitle: t('moneyGram.confirm'),
                             profileShowingName: values.nickname,
                             profileShowingLetters: values.fullName,
                             details: [

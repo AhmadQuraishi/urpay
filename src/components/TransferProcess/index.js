@@ -175,7 +175,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     value3: props.sendTo.embossingName,
                     value4: props.sendTo.applicationAddress.city || '---',
                 });
-                setSendToDetails;
             } else {
                 await getConsumerDisplayView();
             }
@@ -222,7 +221,13 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     }, []);
 
     const onMoneyEntered = (enteredValue, formattedAmt, extraDetails) => {
+        if(Util.Functions.MoneyFormatRemove(formattedAmt)>reduxState.UserDetails.availableBalance){
+            return (dispatch(SetToast("you enterere more mony then the available ","danger")))
+        }
         console.log('RESULLLL: ', extraDetails);
+        if(amount>reduxState.UserDetails.availableBalance){
+            return (dispatch(SetToast("you enterere more mony then the available ","danger")))
+        }
         return new Promise((resolve) => {
             resolve();
             enterAmtScreenDetails.current = extraDetails;
@@ -327,7 +332,9 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
      * @returns {Promise<void>}
      */
     const validateTxn = async (amount: number | string) => {
+
         const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
+
         Util.Functions.LayoutAnimation();
         if (props.transferType === 'toMerchant') {
             try {
@@ -544,9 +551,13 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             });
         } else if (props.transferType === 'issueNewCard') {
             try {
-                const response = await API.API_Calls.Cards.getCardFee({
-                    cardProductCode: props.sendTo.cardProduct,
-                    feeCode: API.CONSTANTS.CARDS_FEE_CODES.ISSUE_NEW_CARD,
+                const response = await API.API_Calls.Cards.cardIssuanceValidate({
+                    cardProduct: props.sendTo.cardProduct,
+                    cardType: 'VIRTUAL',
+                    walletNumber: reduxState.UserDetails.wallets[0].id,
+                    embossingName: reduxState.UserDetails.consumerFirstName?.en,
+                    txnRequestType: 'PLATINUM_CARD_ISSUANCE',
+                    consumerId: reduxState.UserDetails.consumerId,
                 });
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -555,9 +566,9 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 console.log('RESPONS: ', response.body);
                 setTxnDetails({
                     txnAmt: null,
-                    vatAmt: 0,
-                    feeAmt: response.body.applicableFeeList ? response.body.applicableFeeList[0].feeAmount : 0,
-                    total: response.body.applicableFeeList ? response.body.applicableFeeList[0].feeAmount : 0,
+                    vatAmt: response.body.vatAmt ? response.body.vatAmt : 0,
+                    feeAmt: response.body.feeAmt ? response.body.feeAmt : 0,
+                    total: response.body.vatAmt + response.body.feeAmt,
                 });
             } catch (e) {
                 confirmModalRef.current.onClose();
@@ -580,7 +591,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         currency: props.sendTo.to.currency,
                         value: parseFloat(props.sendTo.amt),
                     },
-                    transactionRequestType: "CARD_LOADING",
+                    transactionRequestType: 'CARD_LOADING',
                 });
             } else if (props.sendTo.to.isWallet === true) {
                 response = await API.API_Calls.Cards.validateCardUnLoad({
@@ -596,7 +607,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         currency: props.sendTo.to.currency,
                         value: parseFloat(props.sendTo.amt),
                     },
-                    transactionRequestType: "CARD_UNLOADING",
+                    transactionRequestType: 'CARD_UNLOADING',
                 });
             } else {
                 resposne = await API.API_Calls.Cards.cardExchangeCurrency({
@@ -790,7 +801,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                                 currency: props.sendTo.to.currency,
                                 value: parseFloat(props.sendTo.amt),
                             },
-                            transactionRequestType: "CARD_LOADING",
+                            transactionRequestType: 'CARD_LOADING',
                             // walletNum: reduxState.UserDetails.wallets[0].id,
                             // transactionCurrency: props.sendTo.to.currency,
                             // transactionAmount: parseFloat(props.sendTo.amt),
@@ -821,7 +832,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                                 currency: props.sendTo.to.currency,
                                 value: parseFloat(props.sendTo.amt),
                             },
-                            transactionRequestType: "CARD_UNLOAD",
+                            transactionRequestType: 'CARD_UNLOAD',
 
                         });
                     }

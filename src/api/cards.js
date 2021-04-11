@@ -16,7 +16,12 @@ import type {
     CreditCardTransactionsInquiryReqType,
     CreditCardStatusUpdateInquiryReqType,
     ForexRateReqType,
-    ValidateCardLoadReqType, ValidateCardUnLoadReqType, ExecuteCardUnLoadReqType, CardExchangeCurrencyReqType,
+    ValidateCardLoadReqType,
+    ValidateCardUnLoadReqType,
+    ExecuteCardUnLoadReqType,
+    CardExchangeCurrencyReqType,
+    CardIssuanceValidateReqType,
+    CardAuthParamUpdateReqType,
 } from './cards.types';
 import type {APIConstantsInterface} from './_constants.types';
 import type {MoneyRequestCreateReqType} from './moneyRequest.types';
@@ -237,6 +242,21 @@ class Cards extends CardsMapping {
         }
     }
 
+    async CardAuthParamUpdate(req: CardAuthParamUpdateReqType): any {
+        const FUNCTION_URL = `v1/cards/authparam/update`;
+        const requestData = this.CardAuthParamUpdateReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('put', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.CardAuthParamUpdateRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
     async cardFailoverManage(req: CardFailoverManageReqType): any {
         const FUNCTION_URL = `v1/cards/failover/manage`;
 
@@ -266,6 +286,23 @@ class Cards extends CardsMapping {
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.cardIssuanceRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async cardIssuanceValidate(req: CardIssuanceValidateReqType): any {
+        const FUNCTION_URL = `v1/cards/issuance/validate`;
+
+        const requestData = this.cardIssuanceValidateReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.cardIssuanceValidateRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

@@ -21,6 +21,8 @@ export interface CardsInterface {
 
     cardIssuance(req: CardIssuanceReqType): Promise<{ body: CardIssuanceResType } & APIResponseType>,
 
+    cardIssuanceValidate(req: CardIssuanceValidateReqType): Promise<{ body: CardIssuanceValidateResType } & APIResponseType>,
+
     cardPendingAuthorizationsInquiry(req: CardPendingAuthorizationsInquiryReqType): Promise<{ body: CardPendingAuthorizationsInquiryResType } & APIResponseType>,
 
     cardPinManage(req: CardPinManageReqType): Promise<{ body: CardPinManageResType } & APIResponseType>,
@@ -30,6 +32,8 @@ export interface CardsInterface {
     cardRiskPreferencesInquiry(req: CardRiskPreferencesInquiryReqType): Promise<{ body: CardRiskPreferencesInquiryResType } & APIResponseType>,
 
     cardRiskPreferencesManage(req: CardRiskPreferencesManageReqType): Promise<{ body: CardRiskPreferencesManageReqType } & APIResponseType>,
+
+    CardAuthParamUpdate(req:CardAuthParamUpdateReqType): Promis<{ body:CardAuthParamUpdateResType} & APIResponseType>,
 
     creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>,
 
@@ -240,11 +244,9 @@ export type GetCardsListInquiryResType = {
 }
 
 export type GetCardFeeReqType = {
-
     cardProductCode: string,
     feeCode?: string,
     vpan?: string,
-
 }
 
 export type GetCardFeeResType = {
@@ -665,6 +667,21 @@ export type CardIssuanceResType = {
     }
 }
 
+export type CardIssuanceValidateReqType = {
+    cardProduct: string,
+    cardType: string,
+    consumerId: string,
+    embossingName: string,
+    txnRequestType: string,
+    walletNumber: string,
+}
+export type CardIssuanceValidateResType = {
+    feeAmt: string,
+    feeCurrency: string,
+    vatAmt: string,
+    vatCurrency: string,
+}
+
 
 export type CardPendingAuthorizationsInquiryReqType = {
     cardId: string,
@@ -832,6 +849,19 @@ export type  CardRiskPreferencesManageReqType = {
 }
 
 export type CardRiskPreferencesManageResType = {}
+
+export type CardAuthParamUpdateReqType ={
+    CardIdentifier: {
+        Vpan: string,
+        SequenceNumbe?:number,
+        ExpiryDate?:string
+    },
+    AuthParamPosition:number,
+    AuthParamValue:string,
+    Description?: string
+}
+
+export type CardAuthParamUpdateResType ={}
 
 export type CreditCardTransactionsInquiryReqType = {
     cardId: string,

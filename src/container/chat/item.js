@@ -17,9 +17,7 @@ import firebase from "firebase";
 import type { ReducerTypes } from "../../redux/redux.reducers";
 import { useDispatch, useSelector } from "react-redux";
 import style from "../requests.bulkRequest/style";
-import database from '@react-native-firebase/database';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
-
 type Props = {
   selectedContact: string,
 }
@@ -138,38 +136,24 @@ export const Chat_Item = (props: Props) => {
         .update(updates);
       setTextMessage("");
 
-      // firebase.database()
-      //   .ref("messages")
-      //   .child(mobileNumber) //this is the current user phone
-      //   .child(props.selectedContact).once("value", function(snapshot) {
-      //   console.log(snapshot)
-      //   snapshot.forEach(function(child) {
-      //     console.log("this is the child ref",child.ref)
-      //     child.ref.update({
-      //       readStatus: true
-      //     });
-      //   });
-      // });
+
     }
 
   };
   const convertTime = time => {
     let d = new Date(time);
     let c = new Date();
+    // the day and month
+
+    //
     let result = (d.getHours() < 10 ? "0" : "") + d.getHours() + ":";
     result += (d.getMinutes() < 10 ? "0" : "") + d.getMinutes();
     if (c.getDay() !== d.getDay()) {
-      result = d.getDay() + " " + d.getMonth() + " " + result;
+      result = d.getDay() + "/" + d.getMonth() + " " + result;
     }
     return result;
   };
   const renderRow = ({ item }) => {
-    // if(item.readStatus == false){
-    //   setMessageList()
-    // }
-    // item.readStatus = true
-    // console.log("one item",item.readStatus)
-    // console.log(item)
     return (
 
       <View
@@ -177,7 +161,7 @@ export const Chat_Item = (props: Props) => {
           flexDirection: "row",
           width: "80%",
           alignSelf: item.from === mobileNumber ? "flex-end" : "flex-start",
-          backgroundColor: item.from === mobileNumber ? "#00A398" : "#7cb342",
+          backgroundColor: item.from === mobileNumber ? "#002c8c" : "#006fa3",
           borderRadius: 10,
           marginBottom: 10,
         }}>
@@ -208,11 +192,17 @@ console.log("list message", messageList)
       <SafeAreaView>
         <FlatList
           ref={flatList}
-          style={{ padding: 10, height: height * 0.8 }}
+
+          // style={{ padding: 10, height: height * 0.8 }}
+          // getItemLayout={(messageList, index) => (
+          //   {length: 5, offset: 5 * index, index}
+          // )}
           data={messageList}
+          // inverted
           renderItem={(renderRow)}
           keyExtractor={(item, index) => index.toString()}
         />
+
         <View
           style={{
             flexDirection: "row",

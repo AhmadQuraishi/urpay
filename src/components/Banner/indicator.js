@@ -16,10 +16,7 @@ export const Indicator = (props: Props): * => {
             {
                 new Array(props.length).fill(null).map((_, index) => {
                     return (
-                        <Animated.View key={index} style={{
-                            width: 10,
-                            height: 10,
-                            borderRadius: 10 / 2,
+                        <Animated.View key={index} style={[style.item,{
                             backgroundColor: props.animationVar.interpolate({
                                 inputRange: new Array(props.length).fill(null).map((_, inputIndex) => {
                                     return (inputIndex * props.height);
@@ -32,8 +29,7 @@ export const Indicator = (props: Props): * => {
                                     }
                                 }),
                             }),
-                            marginBottom: 5,
-                        }}/>);
+                        }]}/>);
                 })
             }
         </View>

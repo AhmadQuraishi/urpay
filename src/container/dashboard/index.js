@@ -16,8 +16,19 @@ import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import {Dashboard_NotificationPermission} from './notificationPermission';
 import {DashboardHeader} from './header';
 import {Banner} from '../../components/Banner';
+import {CardsSlider} from '../../components/Cards.Slider';
+import Text from '../../components/Text';
+import {Cards_BalanceCards} from '../../components/Cards.BalanceCards';
 
 type Props = {};
+const ITEMS = (props) => {
+    return <View style={{width: '100%', height: '100%', backgroundColor: 'green'}}/>;
+};
+const Contents = (props) => {
+    return <View style={{width: '100%', height: 200, backgroundColor: 'gray'}}>
+        <Text>{props.counter}</Text>
+    </View>;
+};
 export const Dashboard = (props: Props): any => {
     const currentOffset = React.useRef(0);
     const bannerSize = React.useRef(Util.Functions.GetDeviceDimensions().width - 50).current;
@@ -60,10 +71,43 @@ export const Dashboard = (props: Props): any => {
         }
     };
 
+    const ContentA = () => {
+        return (
+            <View style={{
+                width: '100%',
+                backgroundColor: AppStyles.base_color_5,
+                height: 250,
+                alignItems: 'center',
+                justifyContent: 'center',
+            }}>
+                <Text size={10} weight={'bold'} color={'red'}>
+                    CONTENT - A
+                </Text>
+            </View>
+        );
+    };
+
+    const ContentB = () => {
+        return (
+            <View style={{
+                width: '100%',
+                backgroundColor: 'blue',
+                height: '100%',
+                alignItems: 'center',
+                justifyContent: 'center',
+            }}>
+                <Text size={10} weight={'bold'} color={'red'}>
+                    CONTENT - A
+                </Text>
+            </View>
+        );
+    };
+
     return (
         <>
             <DashboardHeader animationVar={yAnimatedValue}/>
-            <ScrollView horizontal={false} scrollEnabled={true} pagingEnabled={false} bounces={true} scrollEventThrottle={16}
+            <ScrollView horizontal={false} scrollEnabled={true} pagingEnabled={false} bounces={true}
+                        scrollEventThrottle={16}
                         onScroll={Animated.event([{nativeEvent: {contentOffset: {y: yAnimatedValue}}}])}
                         refreshControl={<RefreshControl style={{backgroundColor: AppStyles.body_bg_color_4}}
                                                         tintColor={AppStyles.primary_color_2}
@@ -89,23 +133,33 @@ export const Dashboard = (props: Props): any => {
                 <Banner
                     items={[
                         {
-                            img:'https://media.istockphoto.com/photos/bright-blue-defocused-blurred-motion-abstract-background-picture-id1047234038?k=6&m=1047234038&s=612x612&w=0&h=O1lP8GIn46sboZL5bnMsznd4A1tRNJ7iXm1MMVh5I5c=',
-                            text1:'Name',
-                            text2:'N22',
+                            bg: 'https://media.istockphoto.com/photos/bright-blue-defocused-blurred-motion-abstract-background-picture-id1047234038?k=6&m=1047234038&s=612x612&w=0&h=O1lP8GIn46sboZL5bnMsznd4A1tRNJ7iXm1MMVh5I5c=',
+                            text1: 'Name',
+                            text2: 'N22',
+                            bgType: 'img',
                         },
                         {
-                            img:'https://cdn2.vectorstock.com/i/1000x1000/89/51/watercolor-grunge-colorful-banner-background-vector-19998951.jpg',
-                            text1:'Name',
-                            text2:'N22',
+                            bg: AppStyles.gradiant_color_1,
+                            text1: 'Name',
+                            text2: 'N22',
+                            bgType: 'color',
                         },
                         {
-                            img:'https://cdn2.vectorstock.com/i/1000x1000/89/51/watercolor-grunge-colorful-banner-background-vector-19998951.jpg',
-                            text1:'Name',
-                            text2:'N22',
-                        }
+                            bg: 'https://cdn2.vectorstock.com/i/1000x1000/89/51/watercolor-grunge-colorful-banner-background-vector-19998951.jpg',
+                            text1: 'Name',
+                            text2: 'N22',
+                            bgType: 'img',
+                        },
                     ]}
                     style={{}} action={() => {
                 }}/>
+                <CardsSlider cardsList={[
+                    {id: 1, component: ContentB},
+                    {id: 2, component: ContentB},
+                    {id: 3, component: ContentB},
+                    {id: 4, component: ContentB},
+                ]}
+                             contentList={[ContentA, Contents, Contents, Contents]}/>
                 <Dashboard_QuickTransfers/>
                 <Dashboard_MarketPlace/>
                 {/*<Dashboard_Promotions/>*/}

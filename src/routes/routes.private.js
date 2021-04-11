@@ -93,6 +93,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'ProfileLimits'} component={Profile_Limits}/>
             <StackNavigation.Screen name={'ProfileManageDevices'} component={Profile_ManageDevices}/>
             <StackNavigation.Screen name={'ProfileManageCards'} component={MangeCards}/>
+          <StackNavigation.Screen name={'ProfileManageCardsAddCard'} component={Mange_Card_Details}/>
           <StackNavigation.Screen name={'requestMoneyDetails'} component={Requests_RequestDetails}/>
             <StackNavigation.Screen name={'Registration_AbsherVerification_OTP'}
                                     component={Registration_AbsherVerification_OTP}/>

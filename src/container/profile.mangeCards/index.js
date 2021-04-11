@@ -20,6 +20,7 @@ import { Loader } from "../../components/Loader";
 import { SliderModal } from "../../components/SliderModal";
 import InputField from "../../components/inputFields/TextInputField";
 import Button from "../../components/Button";
+import { PrivateRoutes } from "../../routes/RoutesList";
 
 type Props = {}
 
@@ -41,7 +42,7 @@ export const MangeCards = (props: Props) => {
 
 
   const onAddCard = React.useCallback(() => {
-
+    props.navigation.push('ProfileManageCardsAddCard')
   }, []);
 
 
@@ -55,7 +56,20 @@ export const MangeCards = (props: Props) => {
         setLoading(false);
         return dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
       }
-      setSavedCards(response.body);
+      let savedCardList = response.body
+      let defaultCard
+      savedCardList.find((element,index)=>{if(element.isPrimary===true){
+        console.log("we are inside logic",element,index);
+        defaultCard=element
+        delete savedCardList[index];
+      return({elm:element,index:index})}})
+
+      console.log("here is the primary",defaultCard);
+
+      savedCardList.unshift(defaultCard)
+
+
+      setSavedCards(savedCardList);
       setLoading(false);
 
     } catch (e) {
@@ -65,37 +79,50 @@ export const MangeCards = (props: Props) => {
     }
   };
 
-  const createSavedCard = async (values) => {
+
+  const remove = async (cardId) => {
     try {
+      console.log("we are in remove carss",cardId);
+      selectedCard.current = cardId
+      setLoading(true);
+      const response = await API.API_Calls.Payments.deleteSavedCard({
+        consumerId: reduxState.UserDetails.consumerId,
+        savedCardId: selectedCard.current,
 
-      console.log("all values", values);
-      const cardNumber = await Util.Functions.RSAEncryption(values.cardNumber);
-      const date = values.expiry.split("/");
-
-      const response = await API.API_Calls.Payments.createSavedCard({
-        type: "Credit",
-        isPrimary: values.isPrimary,
-        cardAlias: values.cardAlias,
-        cardNumber: cardNumber,
-        expiryMonth: date[0],
-        expiryYear: "20" + date[1],
       });
       if (response.withError === true) {
+        selectedCard.current =null
+          setLoading(false);
         return dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
       }
-      return dispatch(SetToast("card has been saved seccssfully", "success"));
 
+      setLoading(true);
+      selectedCard.current =null
+        await getSavedList();
+      return dispatch(SetToast("the chad has been deleted", "success"));
 
     } catch (e) {
+      setLoading(false);
+      selectedCard.current =null
       return dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
+
     }
-
-
   };
+  const cardRemoveAlert=(card)=>{
+    console.log("here is your card ",card);
+    Util.Functions.Alert("Remove card",` Are you sure yuo want to remove ${card.cardAlias} ?`, '0', 'Yes', 'Cancel', (id, isSuccess) => {
+      if (isSuccess === true) {
+        console.log("here is your card ",card);
+        remove(card.savedCardId)
+      }
+    });
+  }
+
+
   const setDefault =async(id,value) => {
 
       try {
-        console.log("We got the value",value);
+
         setOpenModal(false);
         setLoading(true);
         selectedCard.current=id
@@ -161,9 +188,13 @@ export const MangeCards = (props: Props) => {
   }
 
   const goBack = () => {
-    props.navigation.goBack();
+props.navigation.reset({index: 0, routes: [{name: PrivateRoutes.DASHBOARD.PROFILE}]});
+    ;
   };
 
+const onClose =()=>{
+  modalRef.current.close
+  }
   return (
     <View>
       <AppHeader headerText={t("profile.profile")}
@@ -174,15 +205,20 @@ export const MangeCards = (props: Props) => {
       {
         loading && <Loader visible={true} />
       }
+      {loading?null:savedCards.length===0? <Icon name={"Empty_Saved_Cards"} style={{width:300,height:300,alignSelf:"center"}} />:
       <ScrollView contentContainerStyle={{ paddingHorizontal: 10 }}>
         {savedCards.map((element, index) =>
-          <CardRow element={element} updateCardName={updateCardName} setDefault={setDefault} />,
+          <CardRow element={element} updateCardName={updateCardName} setDefault={setDefault} cardRemoveAlert={cardRemoveAlert} />,
         )}
-      </ScrollView>
+      </ScrollView>}
       {openModal && <SliderModal ref={modalRef} onClose={()=>modalRef.current.onClose()} bgColor={AppStyles.base_color_10}
                                  isModal={false}
                                  heightSizes={[500]} selectedHeightIndex={1}>
         <View style={{ justifyContent: "space-between" ,paddingTop:30,paddingHorizontal:20}}>
+          <TouchableOpacity onPress={onClose} hitSlop={{top: 5, bottom: 5, left: 5, right: 5}}
+                            style={style.closeIcon}>
+            <Icon name={'Cancel'} width={20} height={20} fill={AppStyles.base_color_10}/>
+          </TouchableOpacity>
           <InputField
             name={"nickName"}
             label={"Nick Name"}

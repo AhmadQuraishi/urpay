@@ -45,7 +45,7 @@ export const CardRow = (props: Props) => {
   };
   const removeCard = () => {
 
-    props.removeCard(props.element.savedCardId);
+    props.cardRemoveAlert(props.element);
   };
   const getActionsList=()=>{
     return([{ label: "update", action: updateNickname }, {

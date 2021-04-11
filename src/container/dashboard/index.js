@@ -22,6 +22,7 @@ import InputField from '../../components/inputFields/TextInputField';
 import FormBody from "../../components/FormBody";
 import {Form} from "../../components/Form";
 import style from "../sendMoney.beneficiaries.create/style";
+import {CircleIconView} from "../../components/CircleIconView";
 
 type Props = {};
 export const Dashboard = (props: Props): any => {
@@ -109,6 +110,7 @@ export const Dashboard = (props: Props): any => {
                     )
                     }
                 </Form>
+
                </View>
             </ScrollView>
             {/*<Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}

@@ -144,7 +144,7 @@ const InputField = (props: InputFieldProps): * => {
                     {props.label}
                 </Text>
             }
-            <View style={{flexDirection:"row",justifyContent:'center'}ii}>
+            <View style={{flexDirection:"row",justifyContent:'center'}}>
                 <TextInput
                     allowFontScaling={false}
                     ref={props.forwardRef}

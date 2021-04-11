@@ -3,10 +3,20 @@ import {AppStyles} from '../../App.style';
 
 const style = StyleSheet.create({
     mainContainer: {
-        width: '100%',
-        top: -25,
-        borderRadius: AppStyles.card_border_radius,
+        padding: 10,
         overflow: 'hidden',
+        top: -50,
+    },
+
+    cardContainer: {
+        width: '100%',
+        borderRadius: AppStyles.card_border_radius,
+        backgroundColor: AppStyles.base_color_10,
+        shadowOffset: {width: 0, height: 3},
+        shadowRadius: 5,
+        shadowOpacity: 1,
+        shadowColor: `rgba(0, 0, 0, 0.3)`,
+        elevation: 5,
     },
 });
 

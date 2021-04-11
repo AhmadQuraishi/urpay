@@ -19,13 +19,12 @@ import {Banner} from '../../components/Banner';
 import {CardsSlider} from '../../components/Cards.Slider';
 import Text from '../../components/Text';
 import {Cards_BalanceCards} from '../../components/Cards.BalanceCards';
+import {Card_Main_Container} from '../../components/Card.Main.Container';
 
 type Props = {};
-const ITEMS = (props) => {
-    return <View style={{width: '100%', height: '100%', backgroundColor: 'green'}}/>;
-};
+
 const Contents = (props) => {
-    return <View style={{width: '100%', height: 200, backgroundColor: 'gray'}}>
+    return <View style={{width: '100%', height: 200}}>
         <Text>{props.counter}</Text>
     </View>;
 };
@@ -75,7 +74,6 @@ export const Dashboard = (props: Props): any => {
         return (
             <View style={{
                 width: '100%',
-                backgroundColor: AppStyles.base_color_5,
                 height: 250,
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -103,6 +101,14 @@ export const Dashboard = (props: Props): any => {
         );
     };
 
+    const cardListContainer = () => {
+        return (
+            <Card_Main_Container style={{width: '100%', height: '100%'}} leftTitleBottom={'100.00'}
+                                 leftTitleBottomExt={'SAR'} leftTitleTop={'Khaled Jabari'}
+                                 rightTitleTop={'Testing'}/>
+        );
+    };
+
     return (
         <>
             <DashboardHeader animationVar={yAnimatedValue}/>
@@ -118,7 +124,6 @@ export const Dashboard = (props: Props): any => {
                         contentContainerStyle={{
                             paddingBottom: 200 + AppStyles.tabs_height,
                             backgroundColor: AppStyles.body_bg_color_4,
-                            paddingHorizontal: AppStyles.page_padding,
                         }}>
                 {/*<Dashboard_TopSection/>*/}
                 {
@@ -130,34 +135,36 @@ export const Dashboard = (props: Props): any => {
                     <Dashboard_Tier/>
                 }
                 <View style={{marginTop: 40}}/>
-                <Banner
-                    items={[
-                        {
-                            bg: 'https://media.istockphoto.com/photos/bright-blue-defocused-blurred-motion-abstract-background-picture-id1047234038?k=6&m=1047234038&s=612x612&w=0&h=O1lP8GIn46sboZL5bnMsznd4A1tRNJ7iXm1MMVh5I5c=',
-                            text1: 'Name',
-                            text2: 'N22',
-                            bgType: 'img',
-                        },
-                        {
-                            bg: AppStyles.gradiant_color_1,
-                            text1: 'Name',
-                            text2: 'N22',
-                            bgType: 'color',
-                        },
-                        {
-                            bg: 'https://cdn2.vectorstock.com/i/1000x1000/89/51/watercolor-grunge-colorful-banner-background-vector-19998951.jpg',
-                            text1: 'Name',
-                            text2: 'N22',
-                            bgType: 'img',
-                        },
-                    ]}
-                    style={{}} action={() => {
-                }}/>
-                <CardsSlider cardsList={[
-                    {id: 1, component: ContentB},
-                    {id: 2, component: ContentB},
-                    {id: 3, component: ContentB},
-                    {id: 4, component: ContentB},
+                <View style={{paddingHorizontal: AppStyles.page_padding}}>
+                    <Banner
+                        items={[
+                            {
+                                bg: 'https://media.istockphoto.com/photos/bright-blue-defocused-blurred-motion-abstract-background-picture-id1047234038?k=6&m=1047234038&s=612x612&w=0&h=O1lP8GIn46sboZL5bnMsznd4A1tRNJ7iXm1MMVh5I5c=',
+                                text1: 'Name',
+                                text2: 'N22',
+                                bgType: 'img',
+                            },
+                            {
+                                bg: AppStyles.gradiant_color_1,
+                                text1: 'Name',
+                                text2: 'N22',
+                                bgType: 'color',
+                            },
+                            {
+                                bg: 'https://cdn2.vectorstock.com/i/1000x1000/89/51/watercolor-grunge-colorful-banner-background-vector-19998951.jpg',
+                                text1: 'Name',
+                                text2: 'N22',
+                                bgType: 'img',
+                            },
+                        ]}
+                        style={{}} action={() => {
+                    }}/>
+                </View>
+                <CardsSlider style={{marginTop:20}} cardHeight={120} cardsList={[
+                    {id: 1, component: cardListContainer},
+                    {id: 2, component: cardListContainer},
+                    {id: 3, component: cardListContainer},
+                    {id: 4, component: cardListContainer},
                 ]}
                              contentList={[ContentA, Contents, Contents, Contents]}/>
                 <Dashboard_QuickTransfers/>

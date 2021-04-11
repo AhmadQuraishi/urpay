@@ -13,6 +13,7 @@ type Props = {
     cardsList: React.Node[],
     contentList: React.Node[],
     onCardChange: (index: number)=>void,
+    style: any,
 };
 export const CardsSlider = (props: Props): * => {
     const [selectedIndex, setSelectedIndex] = React.useState(0);
@@ -43,10 +44,9 @@ export const CardsSlider = (props: Props): * => {
                         height: props.cardHeight || 100,
                         transform: [{
                             scale: scrollAnimationRef.interpolate({
-                                inputRange: [itemLocation - (padding * 2), (itemLocation - padding + 10), itemLocation + (padding * 2)],
-                                outputRange: [0.7, 1, 0.7],
+                                inputRange: [itemLocation - (padding * 2), (itemLocation - padding), itemLocation + (padding * 2)],
+                                outputRange: [0.8, 1, 0.8],
                                 extrapolate: 'clamp',
-
                             }),
                         }],
                     },
@@ -81,6 +81,7 @@ export const CardsSlider = (props: Props): * => {
         }
 
         const lastCardIndex = props.cardsList.length - 1;
+        Util.Functions.LayoutAnimation('easeInEaseOut');
         if (index > lastCardIndex) {
             flatListRef.current?.scrollToIndex({animated: true, index: lastCardIndex, viewPosition: 0.5});
             setSelectedIndex(lastCardIndex);
@@ -91,9 +92,10 @@ export const CardsSlider = (props: Props): * => {
     };
 
     return (
-        <View style={style.mainContainer}>
+        <View style={[style.mainContainer, props.style]}>
             <View style={{zIndex: 5}}>
                 <FlatList ref={flatListRef}
+                          showsHorizontalScrollIndicator={false}
                           scrollEventThrottle={16}
                           onScroll={Animated.event([{nativeEvent: {contentOffset: {x: scrollAnimationRef}}}], {
                               listener: setDirection,

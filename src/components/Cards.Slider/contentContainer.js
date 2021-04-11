@@ -2,6 +2,7 @@
 import * as React from 'react';
 import {View} from 'react-native';
 import style from './contentContainer.style';
+import {AppStyles} from '../../App.style';
 
 type Props = {
     content: React.Node,
@@ -11,7 +12,9 @@ export const CardSliderContentContainer = (props: Props): * => {
     const Node = props.content[props.index];
     return (
         <View style={style.mainContainer}>
-            <Node/>
+            <View style={style.cardContainer}>
+                <Node/>
+            </View>
         </View>
     );
 };

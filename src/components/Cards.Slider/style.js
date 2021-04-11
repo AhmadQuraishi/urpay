@@ -5,10 +5,7 @@ const style = StyleSheet.create({
     mainContainer: {
         zIndex: 10,
     },
-    itemContainer: {
-        borderRadius: AppStyles.card_border_radius,
-        overflow: 'hidden',
-    },
+    itemContainer: {},
 });
 
 export default style;

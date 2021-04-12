@@ -16,6 +16,7 @@ export type BalanceCardType = {
     label: string,
     action: ()=>void,
     actionText: string,
+    solidBackGround:boolean
 };
 export const Cards_BalanceCards = (props: BalanceCardType) => {
     const {t} = useTranslation();
@@ -26,7 +27,7 @@ export const Cards_BalanceCards = (props: BalanceCardType) => {
     };
     return (
         <View style={style.mainContainer}>
-            <BlurContainer blurAmount={5} style={style.innerContainer}/>
+            <BlurContainer blurAmount={5} style={[style.innerContainer,{backgroundColor: props.solidBackGround&&!Util.Functions.IsIOS()?`rgba(0, 0, 0, 0.9)`:`rgba(0, 0, 0, 0.4)`}]}/>
             <View style={style.column}>
                 <View style={style.amountContainer}>
                     <Text size={8} weight={'bold'}

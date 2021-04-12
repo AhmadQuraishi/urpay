@@ -25,6 +25,7 @@ type States = {
     formattedAmt: string,
     showPaymentProcess: boolean,
     submitting: boolean,
+
 };
 
 class Topup_EnterAmount_V2 extends React.Component<Props, States> {
@@ -50,7 +51,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
 
     setAmountAction = async (value, formattedAmt) => {
         //get topUpOptionId from the params
-        console.log("here it is ",formattedAmt);
+        console.log('here it is ', formattedAmt);
         const {topUpOptionId} = this.props.route.params;
 
         if (parseFloat(value) > 0) {
@@ -131,8 +132,10 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
     };
 
 
+
+
     onSuccess = (amount: string) => {
-        console.log("here is the amount ",amount);
+        console.log('here is the amount ', amount);
         this.setState({showPaymentProcess: false});
         this.props.navigation.navigate('TopupSuccess', {amt: Util.Functions.MoneyFormat(amount)});
     };
@@ -145,11 +148,11 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
         switch (topUpOptionId) {
             case Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY:
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY;
+            case Util.Constants.TOP_UP_OPTION_IDS.LOYALTY_POINTS:
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY;
             default:
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA;
-
         }
-
     };
 
     render() {

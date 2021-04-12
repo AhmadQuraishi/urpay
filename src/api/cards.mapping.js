@@ -34,10 +34,11 @@ import type {
     ForexRateReqType,
     ValidateCardLoadReqType,
     ExecuteCardLoadReqType,
-    ValidateCardUnLoadReqType, ExecuteCardUnLoadReqType,
+    ValidateCardUnLoadReqType, ExecuteCardUnLoadReqType, CardExchangeCurrencyReqType, CardIssuanceValidateReqType,CardAuthParamUpdateReqType
 } from './cards.types';
 import moment from 'moment';
 import {object} from 'yup';
+import {Util} from '../util'
 
 let _ = require('lodash');
 
@@ -594,13 +595,13 @@ class CardsMapping {
 
     }
 
-  cardCancelReq(req: CardCancelReqType): any {
-    return ({
-      UserId: req.UserId,
-      CustomerId: req.CustomerId,
-      CardType: req.CardType,
-      VPAN: req.VPAN,
-    });
+    cardCancelReq(req: CardCancelReqType): any {
+        return ({
+            UserId: req.UserId,
+            CustomerId: req.CustomerId,
+            CardType: req.CardType,
+            VPAN: req.VPAN,
+        });
 
     }
 
@@ -730,38 +731,38 @@ class CardsMapping {
                 withError: false,
                 body: body.map(outerElement => ({
 
-          claimId: outerElement.ClaimId,
-          TlogId: outerElement.TlogId,
-          ClaimStatus: outerElement.ClaimStatus,
-          ResponseCardIdentifier: {
-            MaskedPan: outerElement.ResponseCardIdentifier.MaskedPan,
-            VPan: outerElement.ResponseCardIdentifier.VPan,
-            Seqno: outerElement.ResponseCardIdentifier.Seqno,
-          },
-          TransactionDetails: {
-            TlogId: outerElement.TransactionDetails.TlogId,
-            stan: outerElement.TransactionDetails.Stan,
-            retreivalReferenceNumber: outerElement.TransactionDetails.RetreivalReferenceNumber,
-            responseCardIdentifier: {
-              MaskedPan: outerElement.TransactionDetails,
-              VPan: outerElement.TransactionDetails.ResponseCardIdentifier.VPan,
-              seqno: outerElement.TransactionDetails.ResponseCardIdentifier.Seqno,
-            },
-            cardAcceptorLocation: outerElement.TransactionDetails.CardAcceptorLocation,
-            mcc: outerElement.TransactionDetails.Mcc,
-            acquirerCountry: outerElement.TransactionDetails.AcquirerCountry,
-            acquirerCountryDetails: {
-              isoCode: outerElement.TransactionDetails.AcquirerCountryDetails.IsoCode,
-              alpha3: outerElement.TransactionDetails.AcquirerCountryDetails.Alpha3,
-              alpha2: outerElement.TransactionDetails.AcquirerCountryDetails.Alpha2,
-              defaultCurrency: {
-                currCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.CurrCode,
-                alphaCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
-              },
-              description: outerElement.TransactionDetails.AcquirerCountryDetails.Description?.map(element => ({
+                    claimId: outerElement.ClaimId,
+                    TlogId: outerElement.TlogId,
+                    ClaimStatus: outerElement.ClaimStatus,
+                    ResponseCardIdentifier: {
+                        MaskedPan: outerElement.ResponseCardIdentifier.MaskedPan,
+                        VPan: outerElement.ResponseCardIdentifier.VPan,
+                        Seqno: outerElement.ResponseCardIdentifier.Seqno,
+                    },
+                    TransactionDetails: {
+                        TlogId: outerElement.TransactionDetails.TlogId,
+                        stan: outerElement.TransactionDetails.Stan,
+                        retreivalReferenceNumber: outerElement.TransactionDetails.RetreivalReferenceNumber,
+                        responseCardIdentifier: {
+                            MaskedPan: outerElement.TransactionDetails,
+                            VPan: outerElement.TransactionDetails.ResponseCardIdentifier.VPan,
+                            seqno: outerElement.TransactionDetails.ResponseCardIdentifier.Seqno,
+                        },
+                        cardAcceptorLocation: outerElement.TransactionDetails.CardAcceptorLocation,
+                        mcc: outerElement.TransactionDetails.Mcc,
+                        acquirerCountry: outerElement.TransactionDetails.AcquirerCountry,
+                        acquirerCountryDetails: {
+                            isoCode: outerElement.TransactionDetails.AcquirerCountryDetails.IsoCode,
+                            alpha3: outerElement.TransactionDetails.AcquirerCountryDetails.Alpha3,
+                            alpha2: outerElement.TransactionDetails.AcquirerCountryDetails.Alpha2,
+                            defaultCurrency: {
+                                currCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.CurrCode,
+                                alphaCode: outerElement.TransactionDetails.AcquirerCountryDetails.DefaultCurrency.AlphaCode,
+                            },
+                            description: outerElement.TransactionDetails.AcquirerCountryDetails.Description?.map(element => ({
 
-                language: element.Language,
-                description: element.Description,
+                                language: element.Language,
+                                description: element.Description,
 
 
                             })),
@@ -949,22 +950,7 @@ class CardsMapping {
                 body: null,
             });
         }
-        let formData;
-        if (body.RiskPreferences === undefined) {
-            formData = [
-                {
-                    RestrictionPeriod: {
-                        DateTimeFrom: moment(),
-                        DateTimeTo: moment().add(1, 'year'),
-                    },
-                    CountryRestrictions: {AllAllowed: true},
-                    TransactionTypeRestrictions: {
-                        AllowedList: ['1', '3'],
-                    },
-                },
-            ];
-        } else {
-            formData = body.RiskPreferences.map(element => ({
+        let formData = body.RiskPreferences.map(element => ({
                 RestrictionPeriod: {
                     DateTimeFrom: element.RestrictionPeriod?.DateTimeFrom,
                     DateTimeTo: element.RestrictionPeriod?.DateTimeTo,
@@ -985,21 +971,25 @@ class CardsMapping {
                     AllowedList: element.TransactionTypeRestrictions?.AllowedList,
                 },
             }));
-        }
-        return ({
+        let countries = Util.Functions.getAllowedCountries(formData[0].CountryRestrictions)
+            return ({
+            withError:false,
             body: {
                 DateTimeFrom: formData[0].RestrictionPeriod.DateTimeFrom,
                 DateTimeTo: formData[0].RestrictionPeriod.DateTimeTo,
-                allowedCountries: formData[0].CountryRestrictions.AllAllowed === true ? ["All"] : formData[0].CountryRestrictions?.NoneAllowed === true ? [] : formData[formData.length - 1].CountryRestrictions.AllowedList,
+                allowedCountries:countries,
                 transactions: {
-                    atm: formData[0].TransactionTypeRestrictions.NoneAllowed === false ? formData[0].TransactionTypeRestrictions.AllowedList.indexOf("1") > -1 : false,
-                    eComm: formData[0].TransactionTypeRestrictions.NoneAllowed === false ? formData[0].TransactionTypeRestrictions.AllowedList.indexOf("3") > -1 : false,
+                    atm: formData[0].TransactionTypeRestrictions.NoneAllowed === false ? formData[0].TransactionTypeRestrictions.AllowedList.indexOf('1') > -1 : false,
+                    eComm: formData[0].TransactionTypeRestrictions.NoneAllowed === false ? formData[0].TransactionTypeRestrictions.AllowedList.indexOf('3') > -1 : false,
                 },
             },
         });
     }
 
     cardRiskPreferencesManageReq(req) {
+        if (req.CountryRestrictions[0] !== 'All'){
+            req.CountryRestrictions.push('682')
+        }
         return ({
             Vpan: req.Vpan,
             CustomerCode: req.CustomerCode,
@@ -1041,6 +1031,38 @@ class CardsMapping {
             });
         }
         return ({
+            withError:false,
+            body: {},
+        });
+    }
+
+    CardAuthParamUpdateReq(req:CardAuthParamUpdateReqType):any{
+        return ({
+            CardIdentifier: {
+                Vpan: req.CardIdentifier.Vpan,
+                SequenceNumbe:0,
+                ExpiryDate:req.CardIdentifier.ExpiryDate,
+            },
+            AuthParamPosition:req.AuthParamPosition,
+            AuthParamValue:req.AuthParamValue,
+            Description:req.Description,
+        })
+    }
+
+    CardAuthParamUpdateRes(res: any): { body: CardAuthParamUpdateResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError:false,
             body: {},
         });
     }
@@ -1200,6 +1222,37 @@ class CardsMapping {
         });
     }
 
+    cardIssuanceValidateReq(req: CardIssuanceValidateReqType): any {
+        return ({
+            cardProduct: req.cardProduct,
+            cardType: req.cardType,
+            consumerId: req.consumerId,
+            embossingName: req.embossingName,
+            transactionRequestType: req.txnRequestType,
+            walletNumber: req.walletNumber,
+        });
+    }
+
+    cardIssuanceValidateRes(res): any {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: {
+                    feeAmt: body.fees[0].feeAmount.value,
+                    feeCurrency: body.fees[0].feeAmount.currency,
+                    vatAmt: body.fees[0].vatAmount.value,
+                    vatCurrency: body.fees[0].vatAmount.currency,
+                },
+            });
+        }
+    }
+
     creditCardTransactionsInquiryReq(req: CreditCardTransactionsInquiryReqType): any {
         return ({
             cardId: req.cardId,
@@ -1247,7 +1300,7 @@ class CardsMapping {
                             TlogId: element.CreditTransactionDetails.TlogId,
                             AccountNumber: element.CreditTransactionDetails.AccountNumber,
                             ResponseCardIdentifier: {
-                                MaskedPan: element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan ? element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan : "",
+                                MaskedPan: element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan ? element.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan : '',
                                 VPan: element.CreditTransactionDetails.ResponseCardIdentifier.VPan,
                                 Seqno: element.CreditTransactionDetails.ResponseCardIdentifier.Seqno,
                             },
@@ -1439,7 +1492,22 @@ class CardsMapping {
         }
         return ({
             withError: false,
-            body: {},
+            body: {
+                feeAmount: {
+                    currency: body.feeAmount.currency,
+                    value: body.feeAmount.value,
+                },
+                vatAmount: {
+                    currency: body.vatAmount.currency,
+                    value:  body.vatAmount.value
+                },
+                exchangeRate:body.exchangeRate,
+                sourceAmount: {
+                    currency: body.sourceAmount.currency,
+                    value: body.sourceAmount.value
+                }
+
+            },
         });
     }
 
@@ -1519,7 +1587,22 @@ class CardsMapping {
         }
         return ({
             withError: false,
-            body: {},
+            body: {
+
+                targetAmount: {
+                    currency: body.targetAmount.currency,
+                    value: body.targetAmount.value,
+                },
+                exchangeRate: body.exchangeRate,
+                feeAmount: {
+                    currency: body.feeAmount.currency,
+                    value: body.feeAmount.value
+                },
+                vatAmount: {
+                    currency: body.vatAmount.currency,
+                    value: body.vatAmount.value
+                }
+            },
         });
     }
 
@@ -1570,6 +1653,39 @@ class CardsMapping {
         return ({
             withError: false,
             body: {},
+        });
+    }
+
+    cardExchangeCurrencyReq(req: CardExchangeCurrencyReqType) {
+        return ({
+            Action: req.type === 'validate' ? 'V' : 'P',
+            Vpan: req.vpan,
+            CustomerCode: req.consumerId,
+            FromAccountCurrency: {
+                AlphaCode: req.fromCurrency,
+            },
+            ToAccountCurrency: {
+                AlphaCode: req.toCurrency,
+            },
+            TransferAmount: req.amount,
+            Description: req.description,
+        });
+    }
+
+    cardExchangeCurrencyRes(res) {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: body,
         });
     }
 

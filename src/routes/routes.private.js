@@ -58,6 +58,7 @@ import {Card_AutoFund} from '../container/cards.autoFund';
 import {Card_Dispute_List} from '../container/cards.disputeList';
 import {Cards_Transactions} from '../container/cards.transactions';
 import {Cards_Transaction_Details} from '../container/cards.transaction.details';
+import Topup_LoyeltyCards from '../container/toup.loyalty';
 //Card_Dispute
 import {Card_Dispute} from '../container/cards.dispute';
 import {Moneygram_Cancel} from '../container/transactions.mgCancel';
@@ -75,6 +76,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'Profile'} component={Profile}/>
             <StackNavigation.Screen name={'TopupList'} component={TopupList}/>
             <StackNavigation.Screen name={'TopupEnterAmount'} component={Topup_EnterAmount_V2}/>
+            <StackNavigation.Screen name={'TopupLoyaltyCards'} component={Topup_LoyeltyCards}/>
             <StackNavigation.Screen name={'TopupCardManage'} component={Topup_CardManagement}/>
             <StackNavigation.Screen name={'TopupSuccess'} component={Topup_Success}/>
             <StackNavigation.Screen name={'ProfileKYC'} component={Profile_KYC}/>

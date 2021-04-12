@@ -10,6 +10,13 @@ export interface PaymentsInterface {
     confirmCardTopUp(req: ConfirmCardTopUpReqType): Promise<{ body: ConfirmCardTopUpResType } & APIResponseType>,
 
     executeApplePay(req: ExecuteApplePayReqType): Promise<{ body: ExecuteApplePayResType } & APIResponseType>,
+
+    loyaltyPointTopupValidate(req: LoyaltyPointTopupValidateReqType): Promise<{ body: LoyaltyPointTopupValidateResType } & APIResponseType>,
+
+    loyaltyPointTopupInitiat(req: LoyaltyPointTopupInitiateReqType): Promise<{ body: LoyaltyPointTopupInitiateResType } & APIResponseType>,
+
+    loyaltyPointTopupConfirm(req: LoyaltyPointTopupConfirmReqType): Promise<{ body: LoyaltyPointTopupConfirmResType } & APIResponseType>,
+
 }
 
 
@@ -34,8 +41,8 @@ export type InitiateCardTopUpResType = {
     require3DSecurity: boolean,
     callBack3DSecurityURL?: string,
     status?: string,
-    amt:number,
-    currency:string
+    amt: number,
+    currency: string
 }
 
 
@@ -71,15 +78,54 @@ export type ExecuteApplePayReqType = {
     amt: number,
     currency: string,
     applePayToken: string,
-    paymentData:string,
+    paymentData: string,
     displayNumber: string,
-    transactionRequestType:string,
-    cardSuffix:string,
-    cardNetwork:string,
+    transactionRequestType: string,
+    cardSuffix: string,
+    cardNetwork: string,
     cardType: string
 }
 
 export type ExecuteApplePayResType = {
     status: string,
     txnRefNum: string,
+}
+
+export type LoyaltyPointTopupValidateReqType = {
+    amount: string,
+    currency: string,
+    txnType: string,
+    walletNum: string,
+}
+export type LoyaltyPointTopupValidateResType = {
+    feeCategory: string,
+    feeAmt: { value: number, currency: string },
+    percentage?: number,
+    paymentType: string,
+    vatAmt: { value: number, currency: string }
+}
+
+export type LoyaltyPointTopupInitiateReqType = {
+    amount: string,
+    currency: string,
+    txnType: string,
+    walletNum: string,
+}
+export type LoyaltyPointTopupInitiateResType = {
+    transactionReferenceId:string,
+    mobileNumber:string,
+    otpToken:string,
+    fees:[],
+}
+
+export type LoyaltyPointTopupConfirmReqType = {
+    amount: string,
+    currency: string,
+    walletNum: string,
+    otpValue: string,
+    otpToken: string,
+    txnRefNumb: string,
+}
+export type LoyaltyPointTopupConfirmResType = {
+    transactionStatus: string,
 }

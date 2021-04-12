@@ -103,14 +103,15 @@ export const Card_WalletToWallet = (props: Props) => {
 
   const onCardSelected = (x: OnCardSelectType) => {
     //close modal
-    modalRef.current.onClose();
+      setTransferAbility(true);
+
+      modalRef.current.onClose();
     let result;
     if (x.type === "from") {
       result = {
         to: { isWallet: null },
         from: { isWallet: x.isMainWallet, account: x.account },
       };
-      setTransferAbility(true);
     } else {
             result = {
               ...selectedAccounts,
@@ -123,9 +124,15 @@ export const Card_WalletToWallet = (props: Props) => {
     if (x.type === "from") {
       return;
     } else if (result.from.isWallet === "true" && result.to.isWallet === "true") {
-      // console.log(x.isMainWallet)
-      // console.log(x.isMainWallet)
-      dispatch(SetToast(t("cards.messages.14"), "danger"));
+        dispatch(SetToast(t("cards.messages.14"), "danger"));
+
+     if(x.type === "to"){
+         result = {
+             ...selectedAccounts,
+             to: { isWallet: null },};
+         setSelectedAccounts(result);
+         return;
+     }
       result = {
           ...selectedAccounts,
         to: { isWallet: null },
@@ -215,7 +222,7 @@ if(from.currency==="SAR"||to.currency==="SAR"){
     console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
     console.log(fromBalance);
     console.log("_________________________________");
-    if (value > fromBalance) {
+    if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
       setInputValue(t("cards.messages.15"));
       return;
     }
@@ -296,7 +303,7 @@ if(from.currency==="SAR"||to.currency==="SAR"){
                                         alignItems: 'center',
                                     }}>
                                       <Text size={5} weight={"regular"} style={[style.label]}>Amount
-                                        in {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency}</Text>
+                                        in {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}</Text>
                                       {
                                         exchangeRate.rate ?
                                           <Text size={3}>

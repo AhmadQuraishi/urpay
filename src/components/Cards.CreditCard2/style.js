@@ -1,4 +1,4 @@
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { AppStyles } from "../../App.style";
 
 
@@ -63,7 +63,7 @@ const style = StyleSheet.create({
     paddingHorizontal: 40,
     flexDirection: "row",
     justifyContent: "space-evenly",
-    top: 199,
+    top: Platform.OS==="ios"?199:0,
   },
   columnLine: {
     borderRightWidth: 1,
@@ -71,7 +71,6 @@ const style = StyleSheet.create({
   },
   cardTab: {
     flex: 1,
-    position: "absolute",
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",

@@ -35,6 +35,7 @@ export type InternationalStaticFields = {
     _mobile: string,
     _phoneCountryCode: string,
     _relationship: string,
+    _other: string
 }
 
 type Props = {};
@@ -180,25 +181,48 @@ export const InternationalTransfer = (props: Props): * => {
 
     const onSubmit = (values: InternationalStaticFields) => {
         return new Promise(async (resolve, reject) => {
-
             //extract dynamic fields from values
             const dynamicFields = getDynamicFields(values);
-
             const selectedCurrency = values._currency.split('-');
             try {
                 resolve();
                 navigation.push(PrivateRoutes.DASHBOARD.SEND_MONEY_ADD_BENEFICIARY_CONFIRM, {
                     type: 'moneygram',
-                    pageTitle: 'Confirm',
+                    pageTitle: t('moneyGram.confirm'),
                     profileShowingName: values._nickname,
                     profileShowingLetters: `${values._firstName} ${values._lastName}`,
                     details: [
-                        {label: 'Nickname', value: values._nickname},
-                        {label: 'Country Code', value: values._countryCode},
-                        {label: 'Full Name', value: `${values._firstName} ${values._lastName}`},
-                        {label: 'mobile', value: values._mobile},
-                        {label: 'Delivery Option', value: values._deliveryOption},
-                        {label: 'Currency', value: values._currency},
+                        {label: t('beneficiaries.nickname'), value: values._nickname},
+                        {label: t('beneficiaries.countryCode'), value: values._countryCode},
+                        {label: t('beneficiaries.fullName'), value: `${values._firstName} ${values._lastName}`},
+                        {label: t('beneficiaries.mobile'), value: values._mobile},
+                        {
+                            label: t('beneficiaries.internationalCreation.deliveryOption'),
+                            value: _.find(deliveryOption, {value: values._deliveryOption}).label,
+                        },
+                        {
+                            label: t('beneficiaries.internationalCreation.currency'),
+                            value: _.find(countryCurrencies, {value: values._currency}).label,
+                        },
+                        {
+                            label: t('beneficiaries.relationsShip'),
+                            value: values._relationship === '005' ? values._other : _.find(Util.Constants.RELATION_SHIP_LIST, {value: values._relationship}).label,
+                        },
+                        ,
+                        ...values?.accountNumber ?
+                            [
+                                {
+                                    label: 'Account Number',
+                                    value: values.accountNumber,
+                                },
+                            ] : [],
+                        ...dynamicFields ? dynamicFields.map(key => {
+                            const objKey = Object.keys(key)[0];
+                            return ({
+                                label: objKey,
+                                value: objKey === 'BANKNAME' ? key[objKey].split('-')[1] : key[objKey],
+                            });
+                        }) : [],
                     ],
                     dataToSend: {
                         countryCode: values._countryCode,
@@ -209,11 +233,13 @@ export const InternationalTransfer = (props: Props): * => {
                         deliveryOption: values._deliveryOption,
                         nickName: values._nickname,
                         relationship: values._relationship,
+                        otherRelationship: values._other,
                         receiverPhoneCountryCode: values._phoneCountryCode ? values._phoneCountryCode.split('-')[0] : undefined,
                         type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
                         agentId: selectedCurrency.length > 1 ? selectedCurrency[1] : undefined,
                         iban: values.accountNumber ? values.accountNumber : undefined,
-                        bankIdentifier: values.BANKNAME ? values.BANKNAME : undefined,
+                        bankIdentifier: values.BANKNAME ? values.BANKNAME.split('-')[0] : undefined,
+                        branchName: values.BANKNAME ? values.BANKNAME.split('-')[1] : undefined,
                         dynamicFields: {
                             keyValuePair: dynamicFields,
                         },
@@ -258,27 +284,27 @@ export const InternationalTransfer = (props: Props): * => {
                             <FormBody handleKeyboard={true} backgroundColor={'transparent'}>
                                 <Field name={'_countryCode'} validate={validateFields}
                                        label={t('beneficiaries.internationalCreation.country')}
-                                       placeholder={'Please Select'} type={'searchable'}
+                                       placeholder={t('beneficiaries.pleaseSelect')} type={'searchable'}
                                        style={style.fieldStyle} disabled={countriesList === null}
                                        component={SelectInput}
                                        options={countriesList}/>
                                 <Field name={'_deliveryOption'}
                                        label={t('beneficiaries.internationalCreation.deliveryOption')}
-                                       placeholder={'Please Select'}
+                                       placeholder={t('beneficiaries.pleaseSelect')}
                                        style={style.fieldStyle} disabled={deliveryOption === null}
                                        component={SelectInput}
                                        options={deliveryOption || []}/>
                                 <Field name={'_currency'}
                                        label={t('beneficiaries.internationalCreation.currency')}
-                                       placeholder={'Please Select'} type={'native'}
+                                       placeholder={t('beneficiaries.pleaseSelect')} type={'native'}
                                        style={style.fieldStyle} disabled={countryCurrencies === null}
                                        component={SelectInput}
                                        options={countryCurrencies || []}/>
                                 {
                                     values._currency !== '' &&
-                                    <InternationalTransfer_DynamicFields values={values}/>
+                                    <InternationalTransfer_DynamicFields values={values} setFieldValue={setFieldValue}/>
                                 }
-                                <Button label={'Next'} action={handleSubmit} style={{marginTop: 50}}/>
+                                <Button label={t('beneficiaries.next')} action={handleSubmit} style={{marginTop: 50}}/>
                             </FormBody>
                         );
 

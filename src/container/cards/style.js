@@ -1,4 +1,4 @@
-import {StyleSheet} from "react-native";
+import {StyleSheet, Platform} from "react-native";
 import {AppStyles} from "../../App.style";
 
 const btHeight = 40;
@@ -53,7 +53,7 @@ const style = StyleSheet.create({
     //backgroundColor: "pink"
   },
   cards: {
-    position: "absolute",
+    position:Platform.OS==="ios"? "absolute":"relative",
     height: 120,
     width: "85%",
     alignSelf: "center",

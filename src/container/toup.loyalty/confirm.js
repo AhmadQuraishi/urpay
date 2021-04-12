@@ -78,7 +78,7 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
                 props.onClose();
             }
             setTxnDetails({...txnDetails,
-                txnRefNum:response.body.transactionReferenceId,
+                txnRefNum:response.body.txnRefNum,
                 mobile:response.body.mobileNumber,
                 otpToken:response.body.otpToken,
             });

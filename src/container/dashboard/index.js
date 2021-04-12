@@ -20,6 +20,8 @@ import {CardsSlider} from '../../components/Cards.Slider';
 import Text from '../../components/Text';
 import {Cards_BalanceCards} from '../../components/Cards.BalanceCards';
 import {Card_Main_Container} from '../../components/Card.Main.Container';
+import Button from '../../components/Button';
+import {Dashboard_Accounts} from './accounts';
 
 type Props = {};
 
@@ -70,44 +72,7 @@ export const Dashboard = (props: Props): any => {
         }
     };
 
-    const ContentA = () => {
-        return (
-            <View style={{
-                width: '100%',
-                height: 250,
-                alignItems: 'center',
-                justifyContent: 'center',
-            }}>
-                <Text size={10} weight={'bold'} color={'red'}>
-                    CONTENT - A
-                </Text>
-            </View>
-        );
-    };
 
-    const ContentB = () => {
-        return (
-            <View style={{
-                width: '100%',
-                backgroundColor: 'blue',
-                height: '100%',
-                alignItems: 'center',
-                justifyContent: 'center',
-            }}>
-                <Text size={10} weight={'bold'} color={'red'}>
-                    CONTENT - A
-                </Text>
-            </View>
-        );
-    };
-
-    const cardListContainer = () => {
-        return (
-            <Card_Main_Container style={{width: '100%', height: '100%'}} leftTitleBottom={'100.00'}
-                                 leftTitleBottomExt={'SAR'} leftTitleTop={'Khaled Jabari'}
-                                 rightTitleTop={'Testing'}/>
-        );
-    };
 
     return (
         <>
@@ -160,13 +125,8 @@ export const Dashboard = (props: Props): any => {
                         style={{}} action={() => {
                     }}/>
                 </View>
-                <CardsSlider style={{marginTop:20}} cardHeight={120} cardsList={[
-                    {id: 1, component: cardListContainer},
-                    {id: 2, component: cardListContainer},
-                    {id: 3, component: cardListContainer},
-                    {id: 4, component: cardListContainer},
-                ]}
-                             contentList={[ContentA, Contents, Contents, Contents]}/>
+
+                <Dashboard_Accounts/>
                 <Dashboard_QuickTransfers/>
                 <Dashboard_MarketPlace/>
                 {/*<Dashboard_Promotions/>*/}

@@ -91,7 +91,6 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
     };
 
     const onSubmit = async (otp) => {
-        console.log("===============>",txnDetails)
         try {
             const response = await API.API_Calls.Payments.loyaltyPointTopupConfirm({
                 walletNum:reduxState.UserDetails.wallets[0].id,
@@ -109,7 +108,6 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
                 props.onSuccess(parseFloat(Util.Functions.MoneyFormatRemove(props.amt)))
             }
         } catch (e) {
-            console.log(e);
             dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
             props.onClose();
 

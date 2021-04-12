@@ -299,11 +299,11 @@ class PaymentsMapping {
 
     loyaltyPointTopupConfirmReq(req: LoyaltyPointTopupConfirmReqType): any {
         return ({
-            walletNumber: req.walletNum,
             amount: {
                 value: req.amount,
                 currency: req.currency,
             },
+            walletNumber: req.walletNum,
             otpToken: req.otpToken,
             otpValue: req.otpValue,
             transactionReferenceId: req.txnRefNumb,

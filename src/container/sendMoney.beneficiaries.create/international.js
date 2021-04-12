@@ -205,7 +205,7 @@ export const InternationalTransfer = (props: Props): * => {
                             value: _.find(countryCurrencies, {value: values._currency}).label,
                         },
                         {
-                            label: t('beneficiaries.relationship'),
+                            label: t('beneficiaries.relationsShip'),
                             value: values._relationship === '005' ? values._other : _.find(Util.Constants.RELATION_SHIP_LIST, {value: values._relationship}).label,
                         },
                         ,

@@ -79,7 +79,8 @@ export const TopupList: * = (props: Props): * => {
         } else if ([Util.Constants.TOP_UP_OPTION_IDS.DEBIT_CREDIT_CARD, Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY].indexOf(optionId) > -1) {
             props.navigation.push('TopupEnterAmount', {topUpOptionId: optionId});
         }else if (Util.Constants.TOP_UP_OPTION_IDS.LOYALTY_POINTS.indexOf(optionId) > -1) {
-            props.navigation.push('TopupLoyaltyCards', {topUpOptionId: optionId});
+            dispatch(SetComingSoon(true));
+            //props.navigation.push('TopupLoyaltyCards', {topUpOptionId: optionId});
         } else {
             dispatch(SetComingSoon(true));
         }

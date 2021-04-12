@@ -53,7 +53,7 @@ const Topup_LoyeltyCards = (props) => {
         </View>
     )
 
-    const amounts=[{amount:'50',currency:'SAR'},{amount:'150',currency:'SAR'},{amount:'500',currency:'SAR'},{amount:'50',currency:'SAR'},{amount:'50',currency:'SAR'},{amount:'50',currency:'SAR'},{amount:'50',currency:'SAR'}]
+    const amounts=[{amount:'50',currency:'SAR'},{amount:'150',currency:'SAR'},{amount:'500',currency:'SAR'}]
 
         return (
           <View style={{flex: 1,backgroundColor: AppStyles.body_bg_color_4}}>

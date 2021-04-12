@@ -116,32 +116,44 @@ export const Card_WalletToWallet = (props: Props) => {
               ...selectedAccounts,
               to: { isWallet: x.isMainWallet, account: x.account },
             };
+
             setTransferAbility(true);
           }
           setSelectedAccounts(result);
     if (x.type === "from") {
       return;
-    } else if (x.type === "to" && (result.from.isWallet === result.to.isWallet)) {
+    } else if (result.from.isWallet === "true" && result.to.isWallet === "true") {
       // console.log(x.isMainWallet)
       // console.log(x.isMainWallet)
       dispatch(SetToast(t("cards.messages.14"), "danger"));
       result = {
+          ...selectedAccounts,
         to: { isWallet: null },
-        from: { isWallet: x.isMainWallet, account: x.account },
+
       };
       setSelectedAccounts(result);
-      setTransferAbility(true);
+
       return;
     }
     const from = getAccountDetails(result.from.account, result.from.isWallet);
-    console.log(from, "_______________FROM FROM FROM______________________");
-    console.log(from, "_______________FROM FROM FROM______________________");
-    console.log(from, "_______________FROM FROM FROM______________________");
-    console.log(from, "_______________FROM FROM FROM______________________");
+
     setFromBalance(from);
     const to = getAccountDetails(result.to.account, result.to.isWallet);
-
+if(from.currency==="SAR"||to.currency==="SAR"){
+    setTransferAbility(true);
     getForexRage(from.currency, to.currency);
+}else{
+    dispatch(SetToast("One of the transfers should be SAR", "danger"));
+    result = {
+        ...selectedAccounts,
+        to: { isWallet: null },
+
+    };
+    setSelectedAccounts(result);
+
+    return;
+}
+
   };
 
         const getForexRage = async (sourceCurrency: string, destinationCurrency: string) => {

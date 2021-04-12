@@ -425,7 +425,7 @@ export const Cards = (props: Props) => {
                     {
                         cardDetails ?
                             <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails}
-                                           top={topDetails} priority={priority} setPriority={setPriority}/> : null
+                                           top={topDetails} priority={priority} setPriority={setPriority} cardType={cardDetails.cardDetailsList[0].cardProduct.productCode}/> : null
                     }
                 </CardDetailsContext.Provider>
 

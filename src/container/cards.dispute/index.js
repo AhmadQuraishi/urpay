@@ -159,8 +159,8 @@ export const Card_Dispute = (props: Props) => {
                     }}>{t("cards.messages.7")}</Text>
               <Text size={4} weight={"regular"}
                     style={{
-                      textAlign: "center",
-                    }}>{t("cards.messages.9")}</Text>
+                      // textAlign: "flex-start",
+                    }}>{t("cards.messages.16")}</Text>
             </View>
             {/*<View style={{*/}
             {/*  flexDirection: "row",*/}

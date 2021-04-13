@@ -1712,7 +1712,16 @@ class Functions {
         return unsubscribe;
     }
 
+     figmaWidth(width,totalWidth=375){
+         const {width: SCREEN_WIDTH, height: SCREEN_HEIGHT} = Dimensions.get('window');
 
+         return (width/totalWidth)*SCREEN_WIDTH
+     }
+    figmaHeight(height,totalHeight=812){
+        const {width: SCREEN_WIDTH, height: SCREEN_HEIGHT} = Dimensions.get('window');
+
+        return (height/totalHeight)*SCREEN_HEIGHT
+    }
     /**
      * used to navigate to specific page when user click on the push notification
      * @param pushPayload

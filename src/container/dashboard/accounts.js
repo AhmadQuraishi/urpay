@@ -16,10 +16,15 @@ export const Dashboard_Accounts = (props: Props) => {
                 alignItems: 'center',
                 justifyContent: 'center',
             }}>
-                <View style={{flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', width: '100%'}}>
-                    <Button label={'Add Money'} action={() => {
+                <View style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    width: '100%',
+                }}>
+                    <Button label={'Add Money'} icon={'ArrowDownWithLine'} action={() => {
                     }} type={'primary'} style={{width: '45%'}}/>
-                    <Button label={'Add Money'} action={() => {
+                    <Button label={'Send Money'} icon={'ArrowUpWithLine'} action={() => {
                     }} type={'primary'} style={{width: '45%'}}/>
                 </View>
             </View>

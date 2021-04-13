@@ -5,7 +5,6 @@ import {Util} from "../../util";
 const btHeight = 50;
 const style = StyleSheet.create({
     mainContainer: {
-
         width:  '100%',
         alignItems: 'center',
         justifyContent: 'center',

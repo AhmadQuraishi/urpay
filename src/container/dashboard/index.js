@@ -22,6 +22,7 @@ import {Cards_BalanceCards} from '../../components/Cards.BalanceCards';
 import {Card_Main_Container} from '../../components/Card.Main.Container';
 import Button from '../../components/Button';
 import {Dashboard_Accounts} from './accounts';
+import {Dashboard_Banner} from './banner';
 
 type Props = {};
 
@@ -73,7 +74,6 @@ export const Dashboard = (props: Props): any => {
     };
 
 
-
     return (
         <>
             <DashboardHeader animationVar={yAnimatedValue}/>
@@ -100,35 +100,10 @@ export const Dashboard = (props: Props): any => {
                     <Dashboard_Tier/>
                 }
                 <View style={{marginTop: 40}}/>
-                <View style={{paddingHorizontal: AppStyles.page_padding}}>
-                    <Banner
-                        items={[
-                            {
-                                bg: 'https://media.istockphoto.com/photos/bright-blue-defocused-blurred-motion-abstract-background-picture-id1047234038?k=6&m=1047234038&s=612x612&w=0&h=O1lP8GIn46sboZL5bnMsznd4A1tRNJ7iXm1MMVh5I5c=',
-                                text1: 'Name',
-                                text2: 'N22',
-                                bgType: 'img',
-                            },
-                            {
-                                bg: AppStyles.gradiant_color_1,
-                                text1: 'Name',
-                                text2: 'N22',
-                                bgType: 'color',
-                            },
-                            {
-                                bg: 'https://cdn2.vectorstock.com/i/1000x1000/89/51/watercolor-grunge-colorful-banner-background-vector-19998951.jpg',
-                                text1: 'Name',
-                                text2: 'N22',
-                                bgType: 'img',
-                            },
-                        ]}
-                        style={{}} action={() => {
-                    }}/>
-                </View>
-
+                <Dashboard_Banner/>
                 <Dashboard_Accounts/>
-                <Dashboard_QuickTransfers/>
-                <Dashboard_MarketPlace/>
+                {/*<Dashboard_QuickTransfers/>*/}
+                {/*<Dashboard_MarketPlace/>*/}
                 {/*<Dashboard_Promotions/>*/}
             </ScrollView>
             {/*<Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}

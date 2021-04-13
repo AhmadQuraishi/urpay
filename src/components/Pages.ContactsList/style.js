@@ -41,15 +41,25 @@ const style = StyleSheet.create({
         padding: AppStyles.page_padding,
     },
     item: {
-        flexDirection: 'row',
         alignItems: 'center',
-        marginBottom: 20,
+        flexDirection: 'row',
+        backgroundColor:'#fff',
+        padding: 10,
+        marginBottom:20,
+        marginHorizontal:5,
+        borderRadius:AppStyles.card_border_radius,
+        shadowOffset: {width: 0, height:3},
+        shadowRadius:3,
+        shadowOpacity: 1,
+        shadowColor:`rgba(193, 193, 193, 0.25)`,
+        elevation: 5,
     },
     item_name: {
         flex: 1,
         flexDirection: 'column',
         marginLeft: 10,
         paddingRight: 20,
+
     },
     item_nameCircle: {
         overflow: 'hidden',

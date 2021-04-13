@@ -23,6 +23,7 @@ import FormBody from "../../components/FormBody";
 import {Form} from "../../components/Form";
 import style from "../sendMoney.beneficiaries.create/style";
 import {CircleIconView} from "../../components/CircleIconView";
+import {Section_Container} from "../../components/Section.Container";
 
 type Props = {};
 export const Dashboard = (props: Props): any => {
@@ -111,6 +112,9 @@ export const Dashboard = (props: Props): any => {
                     }
                 </Form>
 
+
+                   <Section_Container currency={"Sar"} amount={"22"}
+                                      status={"Paid"} title={"StarBucks"} icon={{type:"text",bg:'pink',label:"modhi",withShadow:true,icon2:{name:"More",color:"black"},bg2:"grey"}}/>
                </View>
             </ScrollView>
             {/*<Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}

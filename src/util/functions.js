@@ -954,6 +954,12 @@ class Functions {
                 return i18n.t('general.transactionRequestType.PAY_MONEY_GRAM');
             case Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_REFUND:
                 return i18n.t('general.transactionRequestType.MERCHANT_REFUND');
+            case Constants.TRANSACTION_REQUEST_TYPES.DEFAULT_CARD_ISSUANCE:
+                return i18n.t('general.transactionRequestType.DEFAULT_CARD_ISSUANCE');
+            case Constants.TRANSACTION_REQUEST_TYPES.PLATINUM_CARD_ISSUANCE:
+                return i18n.t('general.transactionRequestType.PLATINUM_CARD_ISSUANCE');
+            case Constants.TRANSACTION_REQUEST_TYPES.CLASSIC_CARD_ISSUANCE:
+                return i18n.t('general.transactionRequestType.DEFAULT_CARD_ISSUANCE');
             default:
                 return '---';
         }
@@ -1136,11 +1142,12 @@ class Functions {
                 case Util.Constants.TRANSACTION_REQUEST_TYPES.DEFAULT_CARD_ISSUANCE:
                 case Util.Constants.TRANSACTION_REQUEST_TYPES.PLATINUM_CARD_ISSUANCE:
                 case Util.Constants.TRANSACTION_REQUEST_TYPES.CLASSIC_CARD_ISSUANCE:
+                    console.log("==============",txnData)
                 icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
                 showData = {
                     id: txnData.transactionReferenceId,
                     title: `${this.GetTxnType(txnData.transactionRequestType)} (*${txnData.cardSuffix})`,
-                    subTitle: 'Issue Cardّ',
+                    subTitle: 'Issue Card',
                     amount: Util.Functions.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
                     logoType: 'icon',

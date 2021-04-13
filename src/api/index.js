@@ -139,6 +139,8 @@ class API extends _APIErrorCodes {
                     return {base: this.CONSTANTS.API_URLS.STRAPI_API, path: apiURL.url};
                 case Constants.API_URL_TYPES.GENERAL:
                     return {base: this.CONSTANTS.API_URLS.WALLET_CORE_API, path: apiURL.url};
+                case 'SOUP':
+                    return {base: 'http://localhost:8080', path: apiURL.url};
                 default:
                     return this.CONSTANTS.API_URLS.WALLET_CORE_API;
             }

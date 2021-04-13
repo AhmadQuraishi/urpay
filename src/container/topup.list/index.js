@@ -54,7 +54,7 @@ export const TopupList: * = (props: Props): * => {
             icons: [{name: 'SADAD', color: '#071e74'}],
         },
         {
-            id: Util.Constants.TOP_UP_OPTION_IDS.SADAD,
+            id: Util.Constants.TOP_UP_OPTION_IDS.LOYALTY_POINTS,
             header: t('topUp.loyaltyCashback'),
             description: t('topUp.loyaltyCashback_description'),
             icons: [{}],
@@ -76,8 +76,11 @@ export const TopupList: * = (props: Props): * => {
         if (optionId === Util.Constants.TOP_UP_OPTION_IDS.BANK_TRANSFER) {
             //no need to enter amount.
             setShowIBANK(true);
-        } else if (optionId === Util.Constants.TOP_UP_OPTION_IDS.DEBIT_CREDIT_CARD || optionId === Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY) {
+        } else if ([Util.Constants.TOP_UP_OPTION_IDS.DEBIT_CREDIT_CARD, Util.Constants.TOP_UP_OPTION_IDS.APPLE_PAY].indexOf(optionId) > -1) {
             props.navigation.push('TopupEnterAmount', {topUpOptionId: optionId});
+        }else if (Util.Constants.TOP_UP_OPTION_IDS.LOYALTY_POINTS.indexOf(optionId) > -1) {
+            dispatch(SetComingSoon(true));
+            //props.navigation.push('TopupLoyaltyCards', {topUpOptionId: optionId});
         } else {
             dispatch(SetComingSoon(true));
         }

@@ -1,5 +1,6 @@
 import {Util} from '../util';
 import {View} from 'react-native';
+import i18n from './i18n';
 
 export const en = {
     general: {
@@ -258,6 +259,7 @@ export const en = {
             3: 'Add Money by one of the following methods:',
             4: 'Not able to generate Apple Pay Payment',
             5: 'Card type is not supported',
+            6: 'Select Amount'
         },
     },
     sendMoney: {
@@ -281,6 +283,9 @@ export const en = {
         theyGet: 'They Get',
         agree: 'I agree to the',
         confirm: "Confirm",
+        NO_RCV_LOC:'The receiver could not find any location near by',
+        WRONG_SERVICE:'Incorrect delivery option',
+        INCORRECT_AMT:'Wrong amount',
         PURPOSE_OF_TRANSFER: {
             BUSINESS_EXPENSE: 'BUSINESS EXPENSE',
             DONATION: 'DONATION',
@@ -483,6 +488,9 @@ export const en = {
         mobile: 'Mobile',
         bankCode: 'Bank Code',
         iban: 'IBAN',
+        bankName:'Bank Name',
+        bankAccNum:'Bank Account Number',
+        PurposeOfTrans:'Purpose of Transaction',
         saveAndSend: 'Save & Send',
         saveAndexit: 'Save & Exit',
         save: 'Save',

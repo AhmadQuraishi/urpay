@@ -578,6 +578,7 @@ export const en = {
         receiverMobile: 'Receiver Mobile',
         addMoney: 'Add Money',
         cardEndingWith: 'Card Ending With',
+        issueCard:'Issue Card',
     },
     splitBill: {
         splitBill: 'Split Bill',

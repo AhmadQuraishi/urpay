@@ -556,7 +556,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     cardType: 'VIRTUAL',
                     walletNumber: reduxState.UserDetails.wallets[0].id,
                     embossingName: reduxState.UserDetails.consumerFirstName?.en,
-                    txnRequestType: 'PLATINUM_CARD_ISSUANCE',
+                    txnRequestType: props.sendTo.cardProduct === '0001'?'PLATINUM_CARD_ISSUANCE':'CLASSIC_CARD_ISSUANCE',
                     consumerId: reduxState.UserDetails.consumerId,
                 });
                 if (response.withError === true) {

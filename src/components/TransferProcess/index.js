@@ -787,7 +787,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         applicationAddress: props.sendTo.applicationAddress,
                         cardProduct: props.sendTo.cardProduct,
                         cardType: props.sendTo.cardType,
-                        embossingName: props.sendTo.embossingName,
+                        // embossingName: props.sendTo.embossingName,
                         userId: props.sendTo.userId,
                         walletNumber: props.sendTo.walletNumber,
                     });

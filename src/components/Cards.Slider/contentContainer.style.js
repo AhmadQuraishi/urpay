@@ -18,7 +18,7 @@ const style = StyleSheet.create({
         shadowOffset: {width: 0, height: 3},
         shadowRadius: 5,
         shadowOpacity: 1,
-        shadowColor: `rgba(0, 0, 0, 0.3)`,
+        shadowColor: `rgba(193, 193, 193, 0.25)`,
         elevation: 5,
     },
 });

@@ -58,7 +58,7 @@ const Button = (props: ButtonProps) => {
                         : <View style={style.mainContent}>
                             {props.icon ? <Icon name={props.icon} width={18} height={18}
                                                 fill={props.iconFill || AppStyles.base_color_8}/> : null}
-                            <Text weight={props.type === 'primary' ? 'bold' : 'regular'} size={props.type === 'primary' ? 7 : 6}
+                            <Text weight={'regular'} size={props.type === 'primary' ? 7 : 6}
                                   style={[{color: setTextColor()}, props.fontStyle]}>
                                 {props.label}
                             </Text>

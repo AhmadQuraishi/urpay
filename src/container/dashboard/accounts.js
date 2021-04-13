@@ -23,9 +23,9 @@ export const Dashboard_Accounts = (props: Props) => {
                     width: '100%',
                 }}>
                     <Button label={'Add Money'} icon={'ArrowDownWithLine'} action={() => {
-                    }} type={'primary'} style={{width: '45%'}}/>
+                    }} type={'primary'} style={{width: '49%'}}/>
                     <Button label={'Send Money'} icon={'ArrowUpWithLine'} action={() => {
-                    }} type={'primary'} style={{width: '45%'}}/>
+                    }} type={'primary'} style={{width: '49%'}}/>
                 </View>
             </View>
         );

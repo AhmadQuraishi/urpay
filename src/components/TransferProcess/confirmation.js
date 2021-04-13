@@ -30,8 +30,8 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
     const transferProcessContext: TransferProcessContextTypes = React.useContext(TransferProcessContext);
 
     const {t} = useTranslation();
-    const {width} = Util.Functions.GetDeviceDimensions();
-
+    const {width,height} = Util.Functions.GetDeviceDimensions();
+    console.log("here is your height",height);
     const onClose = () => {
         props.forwardRef.current.onClose();
     };
@@ -73,11 +73,16 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                 return t('transfer.from');
         }
     }, [props.transferType]);
-
+const modalHeightGenerator =React.useCallback(()=>{
+    if(height<600){
+        return 560
+    }
+    return 680
+    },[])
     return (
         <SliderModal ref={props.forwardRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
-                     heightSizes={[680]} selectedHeightIndex={1} isModal={false}>
-            <View style={{width: width, height: 680}}>
+                     heightSizes={[modalHeightGenerator()]} selectedHeightIndex={1} isModal={false}>
+            <View style={{width: width, height: modalHeightGenerator()}}>
                 <View style={[style.row, style.padding, {borderBottomWidth: 0}]}>
                     <View style={style.header}>
                         <Text size={8} weight={'regular'} style={style.headerColor}>

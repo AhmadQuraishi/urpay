@@ -115,7 +115,7 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
                                     height: 45,
                                     alignItems: 'center',
                                     justifyContent: 'center',
-                                    backgroundColor: AppStyles.primary_color_2,
+                                    backgroundColor: AppStyles.primary_color_3,
                                     borderRadius: 45 / 2,
                                     marginTop: -10,
                                 }}>
@@ -138,12 +138,12 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
                             <TouchableOpacity key={route.name} onPress={onPress.bind(this, index)}
                                               style={{flex: 1, alignItems: 'center'}}>
                                 <Icon name={isFocused ? `${iconName}_Filled` : iconName}
-                                      fill={AppStyles.primary_color_2}
+                                      fill={AppStyles.primary_color_3}
                                       width={30} height={30}/>
                                 <Text size={2} weight={isFocused ? 'regular' : 'light'}
                                       style={[{
                                           marginTop: 10,
-                                          color: isFocused ? AppStyles.primary_color_2 : AppStyles.base_color_4,
+                                          color: isFocused ? AppStyles.primary_color_3 : AppStyles.base_color_4,
                                           textAlign: 'center',
                                       }]}>
                                     {options.tabBarLabel}

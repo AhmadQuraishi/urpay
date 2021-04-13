@@ -326,7 +326,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
     render() {
         const {t, type} = this.props;
         return (
-            <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
+            <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_4}>
                 <AppHeader
                     headerText={type === 'sendMoney' ? t('sendMoney.sendMoney') : t('sendMoney.requestMoney')}
                     statusBarColor={AppStyles.primary_color_2}

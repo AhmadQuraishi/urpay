@@ -203,7 +203,7 @@ export const TransactionsList = (props: Props) => {
         );
     }, []);
     return (
-        <View style={{backgroundColor: AppStyles.body_bg_color_5, flex: 1}}>
+        <View style={{backgroundColor: AppStyles.body_bg_color_4, flex: 1}}>
             <AppHeader headerText={t('transactions.transactions')} leftIcon={{icon: 'Back', action: goBack}}
                        style={{backgroundColor: AppStyles.primary_color_2}}
                        rightIcon={[{

@@ -37,15 +37,16 @@ const style = StyleSheet.create({
     },
     contactsList: {
         flex: 1,
-        backgroundColor: AppStyles.base_color_10,
+        backgroundColor: AppStyles.body_bg_color_4,
         padding: AppStyles.page_padding,
     },
     item: {
         alignItems: 'center',
         flexDirection: 'row',
         backgroundColor:'#fff',
-        padding: 10,
+        paddingHorizontal: 10,
         marginBottom:20,
+        paddingVertical:15,
         marginHorizontal:5,
         borderRadius:AppStyles.card_border_radius,
         shadowOffset: {width: 0, height:3},

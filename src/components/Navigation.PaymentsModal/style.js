@@ -28,7 +28,7 @@ const style = StyleSheet.create({
         alignSelf: 'center',
     },
     closeIcon: {
-        backgroundColor: AppStyles.primary_color_2,
+        backgroundColor: AppStyles.primary_color_3,
         width: 50,
         height: 50,
         borderRadius: 25,

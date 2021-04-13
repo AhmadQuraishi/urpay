@@ -34,22 +34,19 @@ export const Cards_Details = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const [disabled, setDisabled] = React.useState(false);
     const [lockUCard, setLockUCard] = React.useState("");
-    const [action, setAction] = React.useState("");
+    const [action, setAction] = React.useState([]);
     //const [label, setLabel] = React.useState();
 
 
     React.useEffect(() => {
-        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "50") {
+        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "51") {
             setLockUCard("unlockCard");
-            setDisabled(false);
-        } else if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "00") {
-            setLockUCard("lockCard");
             setDisabled(false);
         } else {
             setLockUCard("lockCard");
             setDisabled(true);
         }
-
+        actionSetting()
         // if (lockUCard === "lockCard") {
         //     setLabel({
         //         label: t(`cards.lockCard`),
@@ -75,7 +72,7 @@ export const Cards_Details = (props: Props) => {
 
     };
     const lockCard = () => {
-        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "50") {
+        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "51") {
             props.navigation.push(PrivateRoutes.CARDS.UNLOCK_CARD, {
                 vPan: props.vPan,
                 cardDetails: props.cardDetails,
@@ -100,17 +97,15 @@ export const Cards_Details = (props: Props) => {
         let priorityVal;
         console.log("props.priority");
         console.log(props.priority);
-
         priorityVal = props.priority > 0;
-
-
-        props.navigation.push(PrivateRoutes.CARDS.CARD_AUTOFUND, {
+        props.navigation.push(PrivateRoutes.CARDS.CARD_AUTOFUND,{
             vPan: props.vPan,
             cardDetails: props.cardDetails,
             priority: priorityVal,
             setPriority: props.setPriority,
         });
     };
+
     const replacementRequest = () => {
         dispatch(SetComingSoon(true));
         return;
@@ -182,6 +177,36 @@ export const Cards_Details = (props: Props) => {
                 action: dispute,
             }],
     }];
+    const actionsList2 = [{
+        label: t('general.security'),
+        elements: [
+            {
+                title: t("general.paymentControl"),
+                summary: t("general.personalizeLimits"),
+                action: paymentControl,
+            }],
+    }, {
+        label: t("general.managment"), elements: [
+             {
+                title: t("Request a replacment"),
+                summary: t("is your card lost or stolens"),
+                action: replacementRequest,
+            },
+            {
+                title: t("Disputes"),
+                summary: t("Manage and track your claims"),
+                action: dispute,
+            }],
+    }];
+    const actionSetting =()=>{
+
+if(props.cardType=== "0002"){
+    setAction(actionsList2)
+}else {
+    setAction(actionsList)
+}
+    }
+
 
 
     const goBack = () => {
@@ -216,7 +241,7 @@ export const Cards_Details = (props: Props) => {
 
             <Card style={style.functionPlaceContainer}>
                 {/*<ScrollView style={style.scrollView} contentContainerStyle={{ height: 300 }}>*/}
-                {actionsList.map(elm => (
+                {action.map(elm => (
                     <View style={style.functionListContainer}>
                         <Text
                             style={{

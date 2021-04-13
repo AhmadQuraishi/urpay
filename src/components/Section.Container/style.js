@@ -29,12 +29,14 @@ backgroundColor:AppStyles.primary_color_4,
             alignContent:"center",
 
 
+
 },
     status:{
         fontStyle: "normal",
         fontWeight: "normal",
         lineHeight: 22,
-        alignContent:"center"
+        alignContent:"center",
+        color:AppStyles.secondary_color_5,
 
     },
     amount:{
@@ -48,6 +50,8 @@ backgroundColor:AppStyles.primary_color_4,
         fontWeight: "normal",
         lineHeight: 16,
         alignContent:"center",
+
+        color:AppStyles.secondary_color_5,
     },
     amountSection:{
         flexDirection:"row",

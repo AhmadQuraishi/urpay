@@ -105,22 +105,22 @@ export type ExecuteApplePayResType = {
     txnRefNum: string,
 }
 
-export type GetConsumerSavedCardReqType={
-    consumerPartyId?:string ,
-    consumerUserId?:string,
-    savedCardId?:string
+export type GetConsumerSavedCardReqType = {
+    consumerPartyId?: string,
+    consumerUserId?: string,
+    savedCardId?: string
 }
 
 export type GetConsumerSavedCardResType = {
-            cardAlias: string,
-            isPrimary?: boolean,
-            maskedCardNumber: string,
-            type: "TOP-UP",
-            savedCardId: string
-        }[]
+    cardAlias: string,
+    isPrimary?: boolean,
+    maskedCardNumber: string,
+    type: 'TOP-UP',
+    savedCardId: string
+}[]
 
-export type CreateSavedCardReqType={
-    type: "Credit",
+export type CreateSavedCardReqType = {
+    type: 'Credit',
     cardAlias: string,
     isPrimary?: true,
     cardNumber: string,
@@ -129,30 +129,27 @@ export type CreateSavedCardReqType={
 }
 
 
-export type CreateSavedCardResType={
-    savedCardId?:string
+export type CreateSavedCardResType = {
+    savedCardId?: string
 }
 
-export type DeleteSavedCardReqType ={
+export type DeleteSavedCardReqType = {
     consumerId: string,
-    savedCardId:string
+    savedCardId: string
 
 
 }
 
-export type DeleteSavedCardResType={
+export type DeleteSavedCardResType = {}
 
-}
-
-export type UpdateSavedCardReqType={
+export type UpdateSavedCardReqType = {
     cardAlias?: string,
     isPrimary?: boolean,
     savedCardId: string
 }
-export type UpdateSavedCardResType={
+export type UpdateSavedCardResType = {
     savedCardId: string
 }
-
 
 
 export type LoyaltyPointTopupValidateReqType = {

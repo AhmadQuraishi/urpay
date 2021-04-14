@@ -36,7 +36,7 @@ export const Cards_Transactions = (props: Props) => {
   const searchValues = React.useRef<SearchValuesType>({});
   const pageDetails = React.useRef<{ pageNumber: number, recordPerPage: number, numberOfRecords: null | number }>({
     pageNumber: 1,
-    recordPerPage: 20,
+    recordPerPage: 10,
     numberOfRecords: null,
   });
 
@@ -58,9 +58,9 @@ export const Cards_Transactions = (props: Props) => {
 
       const response = await API.API_Calls.Cards.creditCardTransactionsInquiry({
         cardId: props.route.params.cardId,
-        pageSize: pageNumber * pageDetails.current.recordPerPage,
+        pageSize: pageDetails.current.recordPerPage,
         //pageDetails.current.pageNumber,
-        pageNumber: pageDetails.current.pageNumber,
+        pageNumber:pageNumber,
 
       });
       if (response.withError === true) {
@@ -90,13 +90,13 @@ export const Cards_Transactions = (props: Props) => {
 
   const onLoadMore = async () => {
     return new Promise(async (resolve) => {
-      const { numberOfRecords, pageNumber, recordPerPage } = pageDetails.current;
+      const {numberOfRecords, pageNumber, recordPerPage} = pageDetails.current;
       if ((pageNumber * recordPerPage) >= numberOfRecords) {
         resolve();
       } else {
         const newPageNumber = pageNumber + 1;
         await callAPI(newPageNumber);
-        pageDetails.current = { ...pageDetails.current, pageNumber: newPageNumber };
+        pageDetails.current = {...pageDetails.current, pageNumber: newPageNumber};
         resolve();
       }
     });
@@ -107,7 +107,7 @@ export const Cards_Transactions = (props: Props) => {
     return new Promise(async (resolve) => {
       //get list and start from page 0
       await callAPI(1);
-      pageDetails.current = { ...pageDetails.current, pageNumber: 1 };
+    pageDetails.current = { ...pageDetails.current, pageNumber: 1 };
       resolve();
     });
   };

@@ -454,6 +454,7 @@ class TransfersMapping {
                     value: body.vatAmount.value,
                     currency: body.vatAmount.currency,
                   },
+                    vpan:body.vpan,
                 },
             }
         );

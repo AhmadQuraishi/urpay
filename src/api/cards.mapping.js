@@ -1669,6 +1669,8 @@ class CardsMapping {
             },
             TransferAmount: req.amount,
             Description: req.description,
+            ItemSource: "CORTEX",
+            ItemReferenceCode: new Date().getTime(),
         });
     }
 

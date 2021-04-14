@@ -212,6 +212,7 @@ export type TransactionDetailsResType = {
     value: number,
     currency: string,
   },
+    vpan:string,
 }
 
 export type WalletToBankValidateReqType = {

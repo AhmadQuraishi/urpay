@@ -97,7 +97,9 @@ export const TransactionDetails = (props: Props) => {
     const share = () => {
         Util.Functions.Share('TXN Details');
     };
-
+    const Dispute = () => {
+        props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE, {id: data.id});
+    };
     const split = () => {
         props.navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {id: data.id});
     };

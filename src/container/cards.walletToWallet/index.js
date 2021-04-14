@@ -146,6 +146,17 @@ export const Card_WalletToWallet = (props: Props) => {
 
     setFromBalance(from);
     const to = getAccountDetails(result.to.account, result.to.isWallet);
+    if(from.currency!=="SAR" && result.to.isWallet){
+        dispatch(SetToast("Loading the wallet with a foreign currency is not supported", "danger"));
+        result = {
+            ...selectedAccounts,
+            to: { isWallet: null },
+
+        };
+        setSelectedAccounts(result);
+
+        return;
+    }
 if(from.currency==="SAR"||to.currency==="SAR"){
     setTransferAbility(true);
     getForexRage(from.currency, to.currency);

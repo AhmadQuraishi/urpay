@@ -1137,6 +1137,8 @@ export type CardExchangeCurrencyReqType = {
     toCurrency: string,
     amount: string,
     description: string,
+    ItemSource: string,
+    ItemReferenceCode:string,
 }
 export type CardExchangeCurrencyResType = {}
 

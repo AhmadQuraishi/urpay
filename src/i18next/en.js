@@ -122,6 +122,8 @@ export const en = {
             DEFAULT_CARD_ISSUANCE: 'DEFAULT',
             PLATINUM_CARD_ISSUANCE: 'PLATINUM',
             CLASSIC_CARD_ISSUANCE: 'CLASSIC',
+            CARD_LOADING:'CARD LOADING',
+            CARD_UNLOAD:'CARD UNLOAD',
         },
         messages: {
             1: 'This field is required',

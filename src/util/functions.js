@@ -955,6 +955,12 @@ class Functions {
                 return i18n.t('general.transactionRequestType.PAY_MONEY_GRAM');
             case Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_REFUND:
                 return i18n.t('general.transactionRequestType.MERCHANT_REFUND');
+            case Constants.TRANSACTION_REQUEST_TYPES.DEFAULT_CARD_ISSUANCE:
+                return i18n.t('general.transactionRequestType.DEFAULT_CARD_ISSUANCE');
+            case Constants.TRANSACTION_REQUEST_TYPES.PLATINUM_CARD_ISSUANCE:
+                return i18n.t('general.transactionRequestType.PLATINUM_CARD_ISSUANCE');
+            case Constants.TRANSACTION_REQUEST_TYPES.CLASSIC_CARD_ISSUANCE:
+                return i18n.t('general.transactionRequestType.CLASSIC_CARD_ISSUANCE');
             default:
                 return '---';
         }
@@ -1141,7 +1147,7 @@ class Functions {
                 showData = {
                     id: txnData.transactionReferenceId,
                     title: `${this.GetTxnType(txnData.transactionRequestType)} (*${txnData.cardSuffix})`,
-                    subTitle: 'Issue Cardّ',
+                    subTitle: 'Issue Card',
                     amount: Util.Functions.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
                     logoType: 'icon',
@@ -1330,9 +1336,6 @@ class Functions {
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.DEFAULT_CARD_ISSUANCE:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.PLATINUM_CARD_ISSUANCE:
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.CLASSIC_CARD_ISSUANCE:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
@@ -1524,6 +1527,48 @@ class Functions {
                             value1:'FREE',
                             key2: `Vat`,
                             value2:'FREE',
+                        },
+                    ],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE],
+                };
+                break;
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.DEFAULT_CARD_ISSUANCE:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PLATINUM_CARD_ISSUANCE:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CLASSIC_CARD_ISSUANCE:
+                dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
+                txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
+                txnType = i18n.t(`transactions.${txnData.transactionType}`);
+                receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                finalData = {
+                    id: txnData.transactionReferenceId,
+                    topContainer: [
+                        {key1: 'Type', value1: i18n.t('transactions.issueCard'), key2: 'Category', value2: txnType},
+                        {
+                            key1: 'Reference Number',
+                            value1: txnData.transactionReferenceId,
+                            key2: 'Date',
+                            value2: dateTimeFormat,
+                        },
+                        {
+                            key1: 'Card type',
+                            value1: txnReqType,
+                            key2: `Amount in ${txnData.amount.currency}`,
+                            value2: this.MoneyFormat(txnData.amount.value),
+                        },
+                    ],
+                    bottomContainer: [
+                        {
+                            key1: i18n.t('transactions.cardEndingWith'),
+                            value1: `*${txnData.cardSuffix}`,
+                            key2: '',
+                            value2: ' ',
+                        },
+                        {
+                            key1: `Fees in ${txnData.feeAmount.currency}`,
+                            value1: this.MoneyFormat(txnData.feeAmount.value),
+                            key2: `Vat in ${txnData.feeAmount.currency}`,
+                            value2: this.MoneyFormat(txnData.vatAmount.value),
                         },
                     ],
                     actionsList: [Constants.ACTIONS_LIST.SHARE],

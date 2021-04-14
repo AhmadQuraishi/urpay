@@ -221,12 +221,12 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
     }, []);
 
     const onMoneyEntered = (enteredValue, formattedAmt, extraDetails) => {
-        if(Util.Functions.MoneyFormatRemove(formattedAmt)>reduxState.UserDetails.availableBalance){
-            return (dispatch(SetToast("you enterere more mony then the available ","danger")))
+        if (Util.Functions.MoneyFormatRemove(formattedAmt) > reduxState.UserDetails.availableBalance) {
+            return (dispatch(SetToast('you entered more money then the available ', 'danger')));
         }
         console.log('RESULLLL: ', extraDetails);
-        if(amount>reduxState.UserDetails.availableBalance){
-            return (dispatch(SetToast("you enterere more mony then the available ","danger")))
+        if (props.amount > reduxState.UserDetails.availableBalance) {
+            return (dispatch(SetToast('you entered more mony then the available ', 'danger')));
         }
         return new Promise((resolve) => {
             resolve();
@@ -555,10 +555,11 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     cardProduct: props.sendTo.cardProduct,
                     cardType: 'VIRTUAL',
                     walletNumber: reduxState.UserDetails.wallets[0].id,
-                    embossingName: reduxState.UserDetails.consumerFirstName?.en,
-                    txnRequestType: 'PLATINUM_CARD_ISSUANCE',
+                    // embossingName: reduxState.UserDetails.consumerFirstName?.en,
+                    txnRequestType: props.sendTo.cardProduct === '0001' ? 'PLATINUM_CARD_ISSUANCE' : 'CLASSIC_CARD_ISSUANCE',
                     consumerId: reduxState.UserDetails.consumerId,
                 });
+                console.log('------->>>', response);
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     return;
@@ -630,13 +631,13 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 txnCurrency: props.sendTo.to.currency,
                 vatAmt: response.body.vatAmount.value,
                 feeAmt: response.body.feeAmount.value,
-                total: response.body.sourceAmount?(response.body.sourceAmount.value+response.body.feeAmount.value+response.body.vatAmount.value):(response.body.targetAmount.value+response.body.feeAmount.value+response.body.vatAmount.value),
+                total: response.body.sourceAmount ? (response.body.sourceAmount.value + response.body.feeAmount.value + response.body.vatAmount.value) : (response.body.targetAmount.value + response.body.feeAmount.value + response.body.vatAmount.value),
                 sendAmt: '343',
             });
-            console.log("__________________setTxnDetails_________________")
-            console.log("__________________setTxnDetails_________________")
-            console.log( response.body.vatAmount.value)
-            console.log(response.body.feeAmount.value)
+            console.log('__________________setTxnDetails_________________');
+            console.log('__________________setTxnDetails_________________');
+            console.log(response.body.vatAmount.value);
+            console.log(response.body.feeAmount.value);
 
         } else {
             try {
@@ -787,7 +788,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         applicationAddress: props.sendTo.applicationAddress,
                         cardProduct: props.sendTo.cardProduct,
                         cardType: props.sendTo.cardType,
-                        embossingName: props.sendTo.embossingName,
+                        // embossingName: props.sendTo.embossingName,
                         userId: props.sendTo.userId,
                         walletNumber: props.sendTo.walletNumber,
                     });

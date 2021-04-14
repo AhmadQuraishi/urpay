@@ -307,7 +307,6 @@ class TransfersMapping {
                 body: null,
             });
         }
-
         var list;
         if (validate === 'E430063') {
             list = [];
@@ -342,7 +341,6 @@ class TransfersMapping {
 
             }));
         }
-
         //group list by date only
         const groupedList = (_.groupBy(list, function (o) {
             return o.transactionDateAndTime.format('l');

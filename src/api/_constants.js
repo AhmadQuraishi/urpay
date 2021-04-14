@@ -16,6 +16,7 @@ class Constants {
         WALLET_TOPUP_API: Env.base_url_2,
         WALLET_GENERAL_API: Env.base_url_2,
         STRAPI_API: Env.strapi_url,
+
     };
 
     NOTIFICATIONS_CLEAR_FUNCTIONS = {

@@ -668,11 +668,11 @@ export type CardIssuanceResType = {
 }
 
 export type CardIssuanceValidateReqType = {
-    cardProduct: string,
+    cardProduct: '0001'|'0002',
     cardType: string,
     consumerId: string,
     embossingName: string,
-    txnRequestType: string,
+    txnRequestType:'PLATINUM_CARD_ISSUANCE'|'CLASSIC_CARD_ISSUANCE',
     walletNumber: string,
 }
 export type CardIssuanceValidateResType = {

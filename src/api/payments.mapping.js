@@ -13,6 +13,10 @@ import type {
     LoyaltyPointTopupInitiateReqType,
     ValidateCardTopUpReqType,
     ValidateCardTopUpResType,
+  GetConsumerSavedCardReqType,GetConsumerSavedCardResType,
+  CreateSavedCardReqType,CreateSavedCardResType,
+  DeleteSavedCardReqType,DeleteSavedCardResType,
+  UpdateSavedCardReqType,UpdateSavedCardResType
 } from './payments.types';
 
 class PaymentsMapping {
@@ -25,6 +29,23 @@ class PaymentsMapping {
 
     initiateCardTopUpReq(req: InitiateCardTopUpReqType): any {
         //get expiry month & year from MM/YY format to be able to convert it to MM-YYYY format
+        if(req.saveCardFlag==="Y"){
+            return({
+                walletNumber: req.walletNum,
+                consumerId:req.consumerId,
+                transactionRequestType: req.txnRequestType,
+                amount: {
+                    value: req.amt,
+                    currency: req.currency,
+                },
+                savedCardInfo:{
+                    cardId:req.savedCardInfo.cardId,
+                    cvv2:req.savedCardInfo.cvv2
+                },
+                saveCardFlag:req.saveCardFlag
+            })
+        }
+
         const [month, year] = req.expiryDate.split('/');
         return ({
             walletNumber: req.walletNum,
@@ -42,6 +63,7 @@ class PaymentsMapping {
                 cardSuffix: req.displayNumber,
                 type: req.type,
             },
+
         });
     }
 
@@ -330,6 +352,137 @@ class PaymentsMapping {
                     transactionStatus: body.transactionStatus,
                 },
             }
+        );
+    }
+
+
+
+    getConsumerSavedCardReq(req: GetConsumerSavedCardReqType): any {
+        return ({
+            consumerPartyId:req.consumerPartyId ,
+            consumerUserId:req.consumerUserId,
+            savedCardId:req.savedCardId
+        });
+    }
+
+    getConsumerSavedCardRes(res: any): { body: GetConsumerSavedCardResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+          {
+              withError: false,
+              body: body.map(element=>({
+                  cardAlias: element.cardAlias,
+                  isPrimary: element.isPrimary,
+                  maskedCardNumber: element.maskedCardNumber,
+                  type: element.type,
+                  savedCardId: element.savedCardId
+              }))
+          }
+        );
+    }
+    createSavedCardReq(req: CreateSavedCardReqType): any {
+        return ({
+            type: req.type,
+            cardAlias: req.cardAlias,
+            isPrimary: req.isPrimary,
+            cardNumber: req.cardNumber,
+            expiryMonth: req.expiryMonth,
+            expiryYear: req.expiryYear
+        });
+    }
+    createSavedCardRes(res: any): { body: ExecuteApplePayResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+          {
+              withError: false,
+              body: {
+                  savedCardId:body.savedCardId
+              },
+          }
+        );
+    }
+    updateSavedCardReq(req: UpdateSavedCardReqType): any {
+        return ({
+            cardAlias: req.cardAlias,
+            isPrimary:req.isPrimary ,
+            savedCardId: req.savedCardId
+        });
+    }
+    updateSavedCardRes(res: any): { body: UpdateSavedCardResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+          {
+              withError: false,
+              body: {
+                  status: body.status,
+                  txnRefNum: body.transactionReferenceNumber,
+              },
+          }
+        );
+    }
+    deleteSavedCardReq(req: DeleteSavedCardReqType): any {
+        return ({
+
+            consumerId: req.consumerId
+        });
+    }
+    deleteSavedCardRes(res: any): { body: DeleteSavedCardResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+          {
+              withError: false,
+              body: {
+
+              },
+          }
         );
     }
 

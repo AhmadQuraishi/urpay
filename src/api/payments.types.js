@@ -17,11 +17,20 @@ export interface PaymentsInterface {
 
     loyaltyPointTopupConfirm(req: LoyaltyPointTopupConfirmReqType): Promise<{ body: LoyaltyPointTopupConfirmResType } & APIResponseType>,
 
+
+    getConsumerSavedCard(req: GetConsumerSavedCardReqType): Promise<{ body: GetConsumerSavedCardResType } & APIResponseType>
+
+    createSavedCard(req: CreateSavedCardReqType): Promise<{ body: CreateSavedCardResType } & APIResponseType>
+
+    deleteSavedCard(req: DeleteSavedCardReqType): Promise<{ body: DeleteSavedCardReqType } & APIResponseType>
+
+    updateSavedCard(req: UpdateSavedCardReqType): Promise<{ body: UpdateSavedCardResType } & APIResponseType>
 }
 
 
 export type InitiateCardTopUpReqType = {
     walletNum: string,
+    consumerId: string,
     txnRequestType: string,
     amt: number,
     currency: string,
@@ -31,7 +40,12 @@ export type InitiateCardTopUpReqType = {
     cvv2: string,
     expiryDate: string,
     displayNumber: string,
-    type: string
+    type: string,
+    savedCardInfo?: {
+        cardId: string,
+        cvv2: string
+    },
+    saveCardFlag?: string
 }
 
 
@@ -112,10 +126,10 @@ export type LoyaltyPointTopupInitiateReqType = {
     walletNum: string,
 }
 export type LoyaltyPointTopupInitiateResType = {
-    transactionReferenceId:string,
-    mobileNumber:string,
-    otpToken:string,
-    fees:[],
+    transactionReferenceId: string,
+    mobileNumber: string,
+    otpToken: string,
+    fees: [],
 }
 
 export type LoyaltyPointTopupConfirmReqType = {
@@ -129,3 +143,51 @@ export type LoyaltyPointTopupConfirmReqType = {
 export type LoyaltyPointTopupConfirmResType = {
     transactionStatus: string,
 }
+
+export type GetConsumerSavedCardReqType = {
+    consumerPartyId?: string,
+    consumerUserId?: string,
+    savedCardId?: string
+}
+
+export type GetConsumerSavedCardResType = {
+    cardAlias: string,
+    isPrimary?: boolean,
+    maskedCardNumber: string,
+    type: 'TOP-UP',
+    savedCardId: string
+}[]
+
+export type CreateSavedCardReqType = {
+    type: 'Credit',
+    cardAlias: string,
+    isPrimary?: true,
+    cardNumber: string,
+    expiryMonth: string,
+    expiryYear: string
+}
+
+
+export type CreateSavedCardResType = {
+    savedCardId?: string
+}
+
+export type DeleteSavedCardReqType = {
+    consumerId: string,
+    savedCardId: string
+
+
+}
+
+export type DeleteSavedCardResType = {}
+
+export type UpdateSavedCardReqType = {
+    cardAlias?: string,
+    isPrimary?: boolean,
+    savedCardId: string
+}
+export type UpdateSavedCardResType = {
+    savedCardId: string
+}
+
+

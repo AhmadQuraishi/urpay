@@ -131,6 +131,7 @@ import SarieLogo from '../../assets/icons/SARIE-logoicon.svg';
 import IOS from '../../assets/icons/apple.svg';
 
 
+
 type Props = {
     name: string,
     width: number,
@@ -443,6 +444,13 @@ function Icon(props: Props): any {
                             loop={true}
                             style={style}/>
             );
+
+        case "Empty_Saved_Cards":
+            return(
+            <LottieView source={require("../../assets/icons/saved-credit-card")} speed={1}
+                        autoPlay
+                        loop={true}
+                        style={style}/>)
 
 
         default:

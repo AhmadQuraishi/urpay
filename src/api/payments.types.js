@@ -105,6 +105,56 @@ export type ExecuteApplePayResType = {
     txnRefNum: string,
 }
 
+export type GetConsumerSavedCardReqType={
+    consumerPartyId?:string ,
+    consumerUserId?:string,
+    savedCardId?:string
+}
+
+export type GetConsumerSavedCardResType = {
+            cardAlias: string,
+            isPrimary?: boolean,
+            maskedCardNumber: string,
+            type: "TOP-UP",
+            savedCardId: string
+        }[]
+
+export type CreateSavedCardReqType={
+    type: "Credit",
+    cardAlias: string,
+    isPrimary?: true,
+    cardNumber: string,
+    expiryMonth: string,
+    expiryYear: string
+}
+
+
+export type CreateSavedCardResType={
+    savedCardId?:string
+}
+
+export type DeleteSavedCardReqType ={
+    consumerId: string,
+    savedCardId:string
+
+
+}
+
+export type DeleteSavedCardResType={
+
+}
+
+export type UpdateSavedCardReqType={
+    cardAlias?: string,
+    isPrimary?: boolean,
+    savedCardId: string
+}
+export type UpdateSavedCardResType={
+    savedCardId: string
+}
+
+
+
 export type LoyaltyPointTopupValidateReqType = {
     amount: string,
     currency: string,
@@ -144,50 +194,6 @@ export type LoyaltyPointTopupConfirmResType = {
     transactionStatus: string,
 }
 
-export type GetConsumerSavedCardReqType = {
-    consumerPartyId?: string,
-    consumerUserId?: string,
-    savedCardId?: string
-}
 
-export type GetConsumerSavedCardResType = {
-    cardAlias: string,
-    isPrimary?: boolean,
-    maskedCardNumber: string,
-    type: 'TOP-UP',
-    savedCardId: string
-}[]
-
-export type CreateSavedCardReqType = {
-    type: 'Credit',
-    cardAlias: string,
-    isPrimary?: true,
-    cardNumber: string,
-    expiryMonth: string,
-    expiryYear: string
-}
-
-
-export type CreateSavedCardResType = {
-    savedCardId?: string
-}
-
-export type DeleteSavedCardReqType = {
-    consumerId: string,
-    savedCardId: string
-
-
-}
-
-export type DeleteSavedCardResType = {}
-
-export type UpdateSavedCardReqType = {
-    cardAlias?: string,
-    isPrimary?: boolean,
-    savedCardId: string
-}
-export type UpdateSavedCardResType = {
-    savedCardId: string
-}
 
 

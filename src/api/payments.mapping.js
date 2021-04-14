@@ -13,10 +13,10 @@ import type {
     LoyaltyPointTopupInitiateReqType,
     ValidateCardTopUpReqType,
     ValidateCardTopUpResType,
-  GetConsumerSavedCardReqType,GetConsumerSavedCardResType,
-  CreateSavedCardReqType,CreateSavedCardResType,
-  DeleteSavedCardReqType,DeleteSavedCardResType,
-  UpdateSavedCardReqType,UpdateSavedCardResType
+    GetConsumerSavedCardReqType, GetConsumerSavedCardResType,
+    CreateSavedCardReqType, CreateSavedCardResType,
+    DeleteSavedCardReqType, DeleteSavedCardResType,
+    UpdateSavedCardReqType, UpdateSavedCardResType,
 } from './payments.types';
 
 class PaymentsMapping {
@@ -29,21 +29,21 @@ class PaymentsMapping {
 
     initiateCardTopUpReq(req: InitiateCardTopUpReqType): any {
         //get expiry month & year from MM/YY format to be able to convert it to MM-YYYY format
-        if(req.saveCardFlag==="Y"){
-            return({
+        if (req.saveCardFlag === 'Y') {
+            return ({
                 walletNumber: req.walletNum,
-                consumerId:req.consumerId,
+                consumerId: req.consumerId,
                 transactionRequestType: req.txnRequestType,
                 amount: {
                     value: req.amt,
                     currency: req.currency,
                 },
-                savedCardInfo:{
-                    cardId:req.savedCardInfo.cardId,
-                    cvv2:req.savedCardInfo.cvv2
+                savedCardInfo: {
+                    cardId: req.savedCardInfo.cardId,
+                    cvv2: req.savedCardInfo.cvv2,
                 },
-                saveCardFlag:req.saveCardFlag
-            })
+                saveCardFlag: req.saveCardFlag,
+            });
         }
 
         const [month, year] = req.expiryDate.split('/');
@@ -318,6 +318,46 @@ class PaymentsMapping {
         );
     }
 
+    getConsumerSavedCardReq(req: GetConsumerSavedCardReqType): any {
+        return ({
+            consumerPartyId: req.consumerPartyId,
+            consumerUserId: req.consumerUserId,
+            savedCardId: req.savedCardId,
+        });
+    }
+
+    getConsumerSavedCardRes(res: any): { body: GetConsumerSavedCardResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    txnRefNum: body.transactionReferenceId,
+                    mobile: body.mobileNumber,
+                    otpToken: body.otpToken,
+                    fees: body.fees.map(fees => ({
+                        category: fees.category,
+                        feeAmt: {value: fees.feeAmount.value, currency: fees.feeAmount.currency},
+                        percentage: fees.percentage,
+                        paymentType: fees.type,
+                        vatAmt: {value: fees.vatAmount.value, currency: fees.vatAmount.currency},
+                    }))[0],
+                },
+            }
+        );
+    }
+
 
     loyaltyPointTopupConfirmReq(req: LoyaltyPointTopupConfirmReqType): any {
         return ({
@@ -356,12 +396,11 @@ class PaymentsMapping {
     }
 
 
-
     getConsumerSavedCardReq(req: GetConsumerSavedCardReqType): any {
         return ({
-            consumerPartyId:req.consumerPartyId ,
-            consumerUserId:req.consumerUserId,
-            savedCardId:req.savedCardId
+            consumerPartyId: req.consumerPartyId,
+            consumerUserId: req.consumerUserId,
+            savedCardId: req.savedCardId,
         });
     }
 
@@ -380,18 +419,19 @@ class PaymentsMapping {
         }
 
         return (
-          {
-              withError: false,
-              body: body.map(element=>({
-                  cardAlias: element.cardAlias,
-                  isPrimary: element.isPrimary,
-                  maskedCardNumber: element.maskedCardNumber,
-                  type: element.type,
-                  savedCardId: element.savedCardId
-              }))
-          }
+            {
+                withError: false,
+                body: body.map(element => ({
+                    cardAlias: element.cardAlias,
+                    isPrimary: element.isPrimary,
+                    maskedCardNumber: element.maskedCardNumber,
+                    type: element.type,
+                    savedCardId: element.savedCardId,
+                })),
+            }
         );
     }
+
     createSavedCardReq(req: CreateSavedCardReqType): any {
         return ({
             type: req.type,
@@ -399,9 +439,10 @@ class PaymentsMapping {
             isPrimary: req.isPrimary,
             cardNumber: req.cardNumber,
             expiryMonth: req.expiryMonth,
-            expiryYear: req.expiryYear
+            expiryYear: req.expiryYear,
         });
     }
+
     createSavedCardRes(res: any): { body: ExecuteApplePayResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
@@ -417,21 +458,23 @@ class PaymentsMapping {
         }
 
         return (
-          {
-              withError: false,
-              body: {
-                  savedCardId:body.savedCardId
-              },
-          }
+            {
+                withError: false,
+                body: {
+                    savedCardId: body.savedCardId,
+                },
+            }
         );
     }
+
     updateSavedCardReq(req: UpdateSavedCardReqType): any {
         return ({
             cardAlias: req.cardAlias,
-            isPrimary:req.isPrimary ,
-            savedCardId: req.savedCardId
+            isPrimary: req.isPrimary,
+            savedCardId: req.savedCardId,
         });
     }
+
     updateSavedCardRes(res: any): { body: UpdateSavedCardResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
@@ -447,21 +490,23 @@ class PaymentsMapping {
         }
 
         return (
-          {
-              withError: false,
-              body: {
-                  status: body.status,
-                  txnRefNum: body.transactionReferenceNumber,
-              },
-          }
+            {
+                withError: false,
+                body: {
+                    status: body.status,
+                    txnRefNum: body.transactionReferenceNumber,
+                },
+            }
         );
     }
+
     deleteSavedCardReq(req: DeleteSavedCardReqType): any {
         return ({
 
-            consumerId: req.consumerId
+            consumerId: req.consumerId,
         });
     }
+
     deleteSavedCardRes(res: any): { body: DeleteSavedCardResType } & APIResponseType {
         const body = res.body;
         const header = res.header;
@@ -477,12 +522,130 @@ class PaymentsMapping {
         }
 
         return (
-          {
-              withError: false,
-              body: {
+            {
+                withError: false,
+                body: {},
+            }
+        );
+    }
 
-              },
-          }
+
+    loyaltyPointTopupValidateReq(req: LoyaltyPointInitiateValidateReqType): any {
+        return ({
+            walletNumber: req.walletNum,
+            amount: {
+                value: req.amount,
+                currency: req.currency,
+            },
+            transactionRequestType: req.txnType,
+        });
+    }
+
+    loyaltyPointTopupValidateRes(res: any): { body: ValidateCardTopUpResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: body.fees.map(fees => ({
+                    category: fees.category,
+                    feeAmt: {value: fees.feeAmount.value, currency: fees.feeAmount.currency},
+                    percentage: fees.percentage,
+                    paymentType: fees.type,
+                    vatAmt: {value: fees.vatAmount.value, currency: fees.vatAmount.currency},
+                }))[0],
+            }
+        );
+    }
+
+    loyaltyPointTopupInitiateReq(req: LoyaltyPointTopupInitiateReqType): any {
+        return ({
+            walletNumber: req.walletNum,
+            amount: {
+                value: req.amount,
+                currency: req.currency,
+            },
+            transactionRequestType: req.txnType,
+        });
+    }
+
+    loyaltyPointTopupInitiateRes(res: any): { body: LoyaltyPointTopupInitiateResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    txnRefNum: body.transactionReferenceId,
+                    mobile: body.mobileNumber,
+                    otpToken: body.otpToken,
+                    fees: body.fees.map(fees => ({
+                        category: fees.category,
+                        feeAmt: {value: fees.feeAmount.value, currency: fees.feeAmount.currency},
+                        percentage: fees.percentage,
+                        paymentType: fees.type,
+                        vatAmt: {value: fees.vatAmount.value, currency: fees.vatAmount.currency},
+                    }))[0],
+                },
+            }
+        );
+    }
+
+
+    loyaltyPointTopupConfirmReq(req: LoyaltyPointTopupConfirmReqType): any {
+        return ({
+            amount: {
+                value: req.amount,
+                currency: req.currency,
+            },
+            walletNumber: req.walletNum,
+            otpToken: req.otpToken,
+            otpValue: req.otpValue,
+            transactionReferenceId: req.txnRefNumb,
+        });
+    }
+
+    loyaltyPointTopupConfirmRes(res: any): { body: LoyaltyPointTopupConfirmResType } & APIResponseType {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+
+        return (
+            {
+                withError: false,
+                body: {
+                    transactionStatus: body.transactionStatus,
+                },
+            }
         );
     }
 

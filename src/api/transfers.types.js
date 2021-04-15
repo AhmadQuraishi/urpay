@@ -202,6 +202,7 @@ export type TransactionDetailsResType = {
     value: number,
     currency: string,
   },
+    originalAmount:{ value: number, currency: string },
   parentTransactionReferenceNumber: string,
   transactionDateAndTime: string,
   transactionReferenceId: string,

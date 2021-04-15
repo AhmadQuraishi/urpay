@@ -1627,6 +1627,7 @@ class Functions {
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 finalData = {
                     id: txnData.transactionReferenceId,
+                    vpan:txnData.vpan,
                     topContainer: [
                         {key1: 'Type', value1: i18n.t('transactions.issueCard'), key2: 'Category', value2: txnType},
                         {

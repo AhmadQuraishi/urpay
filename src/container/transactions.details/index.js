@@ -34,6 +34,7 @@ export const TransactionDetails = (props: Props) => {
     const {t} = useTranslation();
     const dispatch = useDispatch();
     const [data, setData] = React.useState<States>(null);
+    const [data2, setData2] = React.useState(null);
 
     React.useEffect(() => {
         dispatch(SetIsTabsShowing(false));
@@ -66,6 +67,7 @@ export const TransactionDetails = (props: Props) => {
 
 
                 }
+                setData2(response.body)
                 const mapping = Util.Functions.GetTransactionDetailsData(response.body);
                 console.log('here i you maping ', mapping);
                 setData(mapping);
@@ -102,7 +104,14 @@ export const TransactionDetails = (props: Props) => {
         Util.Functions.Share('TXN Details');
     };
     const Dispute = () => {
-        props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE, {id: data.id});
+        props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE,
+            {   vpan:data2.vpan ,
+                tLogID:data2.transactionReferenceId,
+                amountNotEdited:data2.originalAmount.value,
+                currency:data2.originalAmount.currency,
+                currencyCode:data2.originalAmount.currency,
+                accountNumber:data2.accountNumber,
+ });
     };
     const split = () => {
         props.navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {id: data.id});

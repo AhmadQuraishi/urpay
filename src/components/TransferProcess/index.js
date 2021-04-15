@@ -611,7 +611,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     transactionRequestType: 'CARD_UNLOADING',
                 });
             } else {
-                resposne = await API.API_Calls.Cards.cardExchangeCurrency({
+                response = await API.API_Calls.Cards.cardExchangeCurrency({
                     type: 'validate',
                     description: 'Testing',
                     vpan: props.sendTo.vpan,

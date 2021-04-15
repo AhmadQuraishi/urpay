@@ -69,12 +69,11 @@ export const Cards_Transactions = (props: Props) => {
         //update number of records
         pageDetails.current = {
           ...pageDetails.current,
-          pageNumber: pageDetails.current.pageNumber + 1,
           numberOfRecords: response.body.PageDetails.TotalNumberOfResults,
         };
 
         //const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.transactions);
-        setData(response.body.CreditCardTransactionList);
+        setData([...data||[],...response.body.CreditCardTransactionList]);
       }
     } catch (e) {
       if (e?.errorCode === "E430063") {
@@ -173,7 +172,6 @@ export const Cards_Transactions = (props: Props) => {
     // }, [searchValues.current]);
 
   const navigateToDetails = (showData) => {
-      console.log(showData);
       // dispatch(SetComingSoon(true));
       // return;
       //  props.modalRef.current.returnToInitial();
@@ -186,10 +184,6 @@ export const Cards_Transactions = (props: Props) => {
     };
 
   const itemRender = React.useCallback((x) => {
-    console.log("XXXXXXXXXXXXXXXXXXX");
-    console.log(x);
-    console.log(x.item.CreditTransactionDetails.BillingAmount);
-    console.log("XXXXXXXXXXXXXXXXXXX");
     const showData = {
       ItemId: x.item.CreditTransactionDetails.ItemId,
       logoType: "text",
@@ -254,9 +248,6 @@ export const Cards_Transactions = (props: Props) => {
         {/*</View>*/}
       </AppHeader>
       <View style={{ padding: AppStyles.page_padding }}>
-        {console.log("WHATS IN THE DATA________________")}
-        {console.log(data)}
-        {console.log("WHATS IN THE DATA________________")}
         {
           /*show the list*/
           props.data === null ? <ActivityIndicator /> :

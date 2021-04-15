@@ -62,6 +62,10 @@ export const TransactionDetails = (props: Props) => {
                     moneygramResponse.transactionRequestType = response.body.transactionRequestType;
                     response.body = moneygramResponse;
                 }
+                if(response.body.vpan){
+
+
+                }
                 const mapping = Util.Functions.GetTransactionDetailsData(response.body);
                 console.log('here i you maping ', mapping);
                 setData(mapping);
@@ -131,6 +135,12 @@ export const TransactionDetails = (props: Props) => {
                         label: t('general.mg_cancel'),
                         icon: 'SplitBill',
                         action: mg_cancel,
+                    });
+                case Util.Constants.ACTIONS_LIST.DISPUTE:
+                    return ({
+                        label: t('cards.Dispute'),
+                        icon: 'SplitBill',
+                        action: Dispute,
                     });
                 default:
                     return ({

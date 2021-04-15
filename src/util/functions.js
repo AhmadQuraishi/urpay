@@ -1616,6 +1616,48 @@ class Functions {
                     actionsList: [Constants.ACTIONS_LIST.SHARE],
                 };
                 break;
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_ECOM:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_POS:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_ATM:
+                dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
+                txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
+                txnType = i18n.t(`transactions.${txnData.transactionType}`);
+                receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                finalData = {
+                    id: txnData.transactionReferenceId,
+                    topContainer: [
+                        {key1: 'Type', value1: i18n.t('transactions.issueCard'), key2: 'Category', value2: txnType},
+                        {
+                            key1: 'Reference Number',
+                            value1: txnData.transactionReferenceId,
+                            key2: 'Date',
+                            value2: dateTimeFormat,
+                        },
+                        {
+                            key1: 'Card type',
+                            value1: txnReqType,
+                            key2: `Amount in ${txnData.amount.currency}`,
+                            value2: this.MoneyFormat(txnData.amount.value),
+                        },
+                    ],
+                    bottomContainer: [
+                        {
+                            key1: i18n.t('transactions.cardEndingWith'),
+                            value1: `*${txnData.cardSuffix}`,
+                            key2: '',
+                            value2: ' ',
+                        },
+                        {
+                            key1: `Fees in ${txnData.feeAmount.currency}`,
+                            value1: this.MoneyFormat(txnData.feeAmount.value),
+                            key2: `Vat in ${txnData.feeAmount.currency}`,
+                            value2: this.MoneyFormat(txnData.vatAmount.value),
+                        },
+                    ],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE,Constants.ACTIONS_LIST.DISPUTE],
+                };
+
 
             default:
                 ;

@@ -38,9 +38,7 @@ export const Card_Dispute = (props: Props) => {
 
 
   React.useEffect(() => {
-    console.log("_____________props.route.params.cardDetails_____________");
-    console.log(props.route.params.data);
-    console.log("_____________props.route.params.cardDetails_____________");
+
   }, []);
   const cancel = () => {
 
@@ -60,23 +58,23 @@ export const Card_Dispute = (props: Props) => {
       console.log("props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan");
       console.log(props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
       const response = await API.API_Calls.Cards.cardClaimManage({
-          TlogId: props.route.params.data.tLogID,
+          TlogId: props.route.params.tLogID,
           OperationMode: "create",
           CardIdentifier: {
-            Vpan: props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
+            Vpan: props.route.params.vpan,
           },
           NewClaimStatus: 0,
         ClaimAmount: {
-          Amount: props.route.params.data.amountNotEdited,
+          Amount: props.route.params.amountNotEdited,
           Currency: {
-            AlphaCode: props.route.params.data.currency,
-            CurrCode: props.route.params.data.currencyCode,
+            AlphaCode: props.route.params.currency,
+            CurrCode: props.route.params.currencyCode,
           },
         },
         ClaimReason: values.reasonForDispute,
         AccountIdentifier:
           {
-            AccountNumber: props.route.params.data.accountNumber,
+            AccountNumber: props.route.params.accountNumber,
             InstitutionCode: "0001",
           },
           UserMemo: {

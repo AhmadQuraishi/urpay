@@ -151,9 +151,9 @@ function Icon(props: Props): any {
     const {width, height, fill, style, isYouth} = props;
     switch (props.name) {
         case 'HidePassword':
-            return <HidePassword width={width} height={height} fill={fill}/>;
+            return <HidePassword width={width} height={height} fill={fill} style={style}/>;
         case 'ShowPassword':
-            return <ShowPassword width={width} height={height} fill={fill}/>;
+            return <ShowPassword width={width} height={height} fill={fill} style={style}/>;
         case 'LockCard':
             return <LockCard width={width} height={height} fill={fill}/>;
         case 'ChangePin':

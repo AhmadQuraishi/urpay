@@ -44,16 +44,24 @@ const InputField = (props: InputFieldProps): * => {
     const [isFocused, handleFocus] = useState(false);
     const currentInputValue = React.useRef('');
     const [password, setPassword] = useState(true);
+    const [icon, setIcon] = useState(null);
 
 
     React.useEffect(()=>{
         if(props.type==='password'){
             setPassword(true)
+            setIcon("ShowPassword")
+
         }
     }, [])
 
     const actionPass =()=>{
         setPassword(!password)
+        if(icon==="ShowPassword") {
+            setIcon("HidePassword")
+        }else{
+            setIcon("ShowPassword")
+        }
 
     }
 
@@ -167,9 +175,9 @@ const InputField = (props: InputFieldProps): * => {
                     keyboardType={props.keyboardType}
                     maxLength={props.maxLength}
                     returnKeyType={props.returnKeyType}/>
-                {/*{props.type === 'password'?<TouchableOpacity onPress={actionPass} style={style.iconContainer}>*/}
-                {/*    <Icon name={"More"} height={20} width={20} fill={AppStyles.base_color_3}/>*/}
-                {/*</TouchableOpacity>:null}*/}
+                {props.type === 'password'?<TouchableOpacity onPress={actionPass} style={style.iconContainer}>
+                    <Icon name={`${icon}`} height={20} width={20} fill={AppStyles.primary_color_3}/>
+                </TouchableOpacity>:null}
             </View>
 
             {

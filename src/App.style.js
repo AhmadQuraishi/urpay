@@ -25,6 +25,8 @@ class AppStyles {
     secondary_color_2 = '#f02b3a';
     secondary_color_3 = '#e00000';
     secondary_color_4 = '#fdb725';
+    secondary_color_5 = '#787E8C';
+
 
     supporting_color_1 = '#1445b9';
     supporting_color_2 = '#071e74';

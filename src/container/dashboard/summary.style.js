@@ -7,6 +7,7 @@ const style = StyleSheet.create({
         paddingTop: 20,
         paddingBottom: 0,
         paddingHorizontal: 10,
+        marginBottom: 20,
         backgroundColor: AppStyles.base_color_10,
         borderRadius: AppStyles.card_border_radius,
     },

@@ -1657,7 +1657,8 @@ class Functions {
                             value2: this.MoneyFormat(txnData.vatAmount.value),
                         },
                     ],
-                    actionsList: [Constants.ACTIONS_LIST.SHARE,Constants.ACTIONS_LIST.DISPUTE],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE],
+                    // actionsList: [Constants.ACTIONS_LIST.SHARE,Constants.ACTIONS_LIST.DISPUTE],
                 };
 
 

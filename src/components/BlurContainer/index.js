@@ -11,7 +11,7 @@ type Props = {
 export const BlurContainer = (props: Props) => {
     if(Platform.OS ==="android"){
         return(
-          <View style={props.style}>
+          <View style={[props.style,{background:"transparent"}]}>
               {props.children}
           </View>
         )

@@ -1,6 +1,7 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
+import style from './accounts.style';
 import {CardsSlider} from '../../components/Cards.Slider';
 import {Card_Main_Container} from '../../components/Card.Main.Container';
 import Button from '../../components/Button';
@@ -11,17 +12,8 @@ export const Dashboard_Accounts = (props: Props) => {
 
     const cardContent = (index: number) => {
         return (
-            <View style={{
-                width: '100%',
-                alignItems: 'center',
-                justifyContent: 'center',
-            }}>
-                <View style={{
-                    flexDirection: 'row',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    width: '100%',
-                }}>
+            <View style={style.cardContent}>
+                <View style={style.cardContentContainer}>
                     <Button label={'Add Money'} icon={'ArrowDownWithLine'} action={() => {
                     }} type={'primary'} style={{width: '49%'}}/>
                     <Button label={'Send Money'} icon={'ArrowUpWithLine'} action={() => {

@@ -24,6 +24,9 @@ import {Form} from "../../components/Form";
 import style from "../sendMoney.beneficiaries.create/style";
 import {CircleIconView} from "../../components/CircleIconView";
 import {Section_Container} from "../../components/Section.Container";
+import CardNew from "../../components/CardNew";
+
+
 
 type Props = {};
 export const Dashboard = (props: Props): any => {
@@ -98,24 +101,26 @@ export const Dashboard = (props: Props): any => {
                                      rightTitleTop={"864795830"} leftTitleBottomExt={"SAR"} leftTitleTop={"Main Account"}/>
                 {/*<Dashboard_Promotions/>*/}
                 <Button label={"Fahad Muhammad Aldughaiyem"} action={()=>{}} icon={"More"}/>
-               <View>
-                <Form initialValues={{ reasonForDispute: "", disputeDescription: "" }} onSubmit={()=>{}} >
-                    {({ handleSubmit, submitting }) => (
-                        <FormBody handleKeyboard={false} backgroundColor={"transparent"} >
+               {/*<View>*/}
+               {/* <Form initialValues={{ reasonForDispute: "", disputeDescription: "" }} onSubmit={()=>{}} >*/}
+               {/*     {({ handleSubmit, submitting }) => (*/}
+               {/*         <FormBody handleKeyboard={false} backgroundColor={"transparent"} >*/}
 
-                            <Field name={'iban'} placeholder={'whatever'} type={'password'}
-                                   keyboardType={'default'} style={style.fieldStyle}
-                                   label={'beneficiaries'} component={InputField} />
-                            <Button label={"Confirm"} action={handleSubmit} disabled={submitting} style={"primary"} />
-                        </FormBody>
-                    )
-                    }
-                </Form>
+               {/*             <Field name={'iban'} placeholder={'whatever'} type={'password'}*/}
+               {/*                    keyboardType={'default'} style={style.fieldStyle}*/}
+               {/*                    label={'beneficiaries'} component={InputField} />*/}
+               {/*             <Button label={"Confirm"} action={handleSubmit} disabled={submitting} style={"primary"} />*/}
+               {/*         </FormBody>*/}
+               {/*     )*/}
+               {/*     }*/}
+               {/* </Form>*/}
 
 
-                   <Section_Container currency={"Sar"} amount={"22"}
-                                      status={"Paid"} title={"StarBucks"} icon={{type:"text",bg:'pink',label:"modhi",withShadow:true,icon2:{name:"More",color:"black"},bg2:"grey"}}/>
-               </View>
+               {/*    <Section_Container currency={"Sar"} amount={"22"}*/}
+               {/*                       status={"Paid"} title={"StarBucks"} icon={{type:"text",bg:'pink',label:"modhi",withShadow:true,icon2:{name:"More",color:"black"},bg2:"grey"}}/>*/}
+
+               {/*</View>*/}
+                <CardNew/>
             </ScrollView>
             {/*<Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
         </>

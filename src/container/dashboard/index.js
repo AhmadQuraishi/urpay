@@ -120,7 +120,7 @@ export const Dashboard = (props: Props): any => {
                {/*                       status={"Paid"} title={"StarBucks"} icon={{type:"text",bg:'pink',label:"modhi",withShadow:true,icon2:{name:"More",color:"black"},bg2:"grey"}}/>*/}
 
                {/*</View>*/}
-                <CardNew/>
+                <CardNew cardNum={"2345543245679876"} expireyDate={"October 13, 2014 11:13:00"}/>
             </ScrollView>
             {/*<Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
         </>

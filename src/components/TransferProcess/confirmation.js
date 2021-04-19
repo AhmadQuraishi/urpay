@@ -81,8 +81,8 @@ const modalHeightGenerator =React.useCallback(()=>{
     },[])
     return (
         <SliderModal ref={props.forwardRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
-                     heightSizes={[modalHeightGenerator()]} selectedHeightIndex={1} isModal={false}>
-            <View style={{width: width, height: modalHeightGenerator()}}>
+                     heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
+            <View style={{width: width, height: height}}>
                 <View style={[style.row, style.padding, {borderBottomWidth: 0}]}>
                     <View style={style.header}>
                         <Text size={8} weight={'regular'} style={style.headerColor}>

@@ -124,11 +124,11 @@ import CancelCard from '../../assets/icons/76-CancelCard-01.svg';
 import Moneygram from '../../assets/icons/moneygram.svg';
 import ArrowUpWithLine from '../../assets/icons/arrowUpWithLine.svg';
 import ArrowDownWithLine from '../../assets/icons/arrowDownWithLine.svg';
-import FillBackGround from "../../assets/icons/regestrationFill.svg"
+
 //new design
 import DashboardProfileHeader from '../../assets/icons/dashboard_profile_header.svg';
-
-
+import FillBackGround from "../../assets/icons/regestrationFill.svg"
+import Verification  from "../../assets/icons/urPayVerification.svg"
 import {Util} from '../../util';
 import i18n from '../../i18next/i18n';
 
@@ -404,6 +404,10 @@ function Icon(props: Props): any {
         case "FillBackGround":
             return <FillBackGround {...props} width={width} height={height} fill={fill}
         style={[style]}/>
+
+        case"Verification":
+            return <Verification {...props} width={width} height={height} fill={fill}
+                                   style={[style]}/>
         //=================================== LOTTIE ========================
         case 'Animation_Profile':
             return (

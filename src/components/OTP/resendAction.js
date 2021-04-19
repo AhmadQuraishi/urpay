@@ -55,10 +55,10 @@ export const OTP_ResendAction = (props: Props) => {
   };
     return (
         <View style={{alignItems: 'center', marginTop: 40}}>
-            <Text size={5} style={{color: AppStyles.base_color_10}}>Time Remaining: {counter} </Text>
+            <Text size={5} style={{color: AppStyles.base_color_1}}>Time Remaining: {counter} </Text>
 
-            <Button label={'Resend'} action={resetCounter} disabled={isEnabled === false} type={'quaternary'}
-                    style={{maxWidth: 200, marginTop:25}}/>
+            <Button label={'Resend'} action={resetCounter} disabled={isEnabled === false} type={'primary'}
+                    style={{maxWidth: 200, marginTop:25,marginBottom:20}}/>
         </View>
     );
 };

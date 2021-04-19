@@ -13,8 +13,7 @@ export type Props = {
   resendAction?: ()=>void,
   onSubmit: (value: string)=>Promise<*>,
   setForceResend: ()=>void,
-  forceResend: boolean
-
+  forceResend: boolean,
 }
 
 type States = {
@@ -128,6 +127,18 @@ export class OTPInputField extends Component<Props, States> {
         }
     };
 
+    borderStyle=(index)=>{
+        if(this.state.passcode.length === 0 || this.state.passcode.length-1 === index){
+            return ({
+                borderBottomColor: AppStyles.primary_color_3
+            })
+        }else{
+            return({
+                borderBottomColor:'transparent'
+            })
+        }
+    }
+
     resendAction: * = async (): * => {
         this.setState({resending: true});
         await this.props.resendAction();
@@ -150,15 +161,8 @@ export class OTPInputField extends Component<Props, States> {
                         {
                             this.state.animationVariables.map((animation, index) => {
                                 return (
-                                    <Animated.View key={index} style={[style.otpFields, {
-                                        transform: [{
-                                            scale: animation.interpolate({
-                                                inputRange: [0, 1],
-                                                outputRange: [1, 1.2],
-                                            }),
-                                        }],
-                                    }]}>
-                                        <Text size={12} weight={'regular'} style={style.otpText}>
+                                    <Animated.View key={index} style={[style.otpFields, this.borderStyle(index)]}>
+                                        <Text size={20} weight={'regular'} style={style.otpText}>
                                             {this.state.passcode[index]}
                                         </Text>
                                     </Animated.View>

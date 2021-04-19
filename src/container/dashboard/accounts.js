@@ -6,16 +6,21 @@ import {CardsSlider} from '../../components/Cards.Slider';
 import {Card_Main_Container} from '../../components/Card.Main.Container';
 import Button from '../../components/Button';
 
-type Props = {};
+type Props = {
+    topupRef: *,
+};
 export const Dashboard_Accounts = (props: Props) => {
 
+
+    const addMoney = () => {
+        props.topupRef.current.open();
+    };
 
     const cardContent = (index: number) => {
         return (
             <View style={style.cardContent}>
                 <View style={style.cardContentContainer}>
-                    <Button label={'Add Money'} icon={'ArrowDownWithLine'} action={() => {
-                    }} type={'primary'} style={{width: '49%'}}/>
+                    <Button label={'Add Money'} icon={'ArrowDownWithLine'} action={addMoney} type={'primary'} style={{width: '49%'}}/>
                     <Button label={'Send Money'} icon={'ArrowUpWithLine'} action={() => {
                     }} type={'primary'} style={{width: '49%'}}/>
                 </View>

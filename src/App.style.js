@@ -52,7 +52,7 @@ class AppStyles {
 
     body_bg_color_1 = '#142e8c';
     body_bg_color_2 = '#1445b9';
-    body_bg_color_3 = '#3cccf1';
+    body_bg_color_3 = '#56A3A6';
     body_bg_color_4 = '#f2f2f2';
     body_bg_color_5 = '#ffffff';
     body_bg_color_6 = '#20242a';

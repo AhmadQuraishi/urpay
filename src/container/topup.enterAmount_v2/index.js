@@ -103,7 +103,7 @@ class Topup_EnterAmount_V2 extends React.Component<Props, States> {
     };
 
 
-    validateApplePayTxn = async (txnAmt: string): Promsie<{ fees: string, vat: string, total: string }> => {
+    validateApplePayTxn = async (txnAmt: string): Promise<{ fees: string, vat: string, total: string }> => {
         try {
             const response = await API.API_Calls.Payments.validateCardTopUp({
                 amt: parseFloat(txnAmt),

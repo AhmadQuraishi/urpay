@@ -8,13 +8,18 @@ import {AppStyles} from '../../App.style';
 import Icon from '../../components/Icons';
 import KeyboardAvoidingView from '../../components/KeyboardAvoidingView';
 import {GradientContainer} from '../../components/GradientContainer';
+import type {TopupOptionsContextType} from './index.type';
+import {useContext} from 'react';
+import {TopupOptionsContext} from './index';
 
 type Props = {};
 export const TopupOptions_AmountSection = (props: Props) => {
+    const TopupOptionsContextState: TopupOptionsContextType = useContext(TopupOptionsContext);
     const [amt, setAmt] = React.useState('');
     const [isFocused, setIsFocused] = React.useState(false);
 
     const onInputChange = (value) => {
+        TopupOptionsContextState.amt.current = value;
         setAmt(value);
     };
 

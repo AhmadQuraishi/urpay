@@ -41,6 +41,7 @@ export const Dashboard = (props: Props): any => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const [refreshing, setRefreshing] = React.useState(false);
     const disableTxnModalSlider = React.useRef(false);
+    const topupRef = React.useRef();
     //used to show and hide txn list
     const modalRef = React.useRef();
     // const dispatch =
@@ -103,9 +104,9 @@ export const Dashboard = (props: Props): any => {
                 }
                 <View style={{marginTop: 40}}/>
                 <Dashboard_Banner/>
-                <Dashboard_Accounts/>
+                <Dashboard_Accounts topupRef={topupRef}/>
                 <Dashboard_Summary/>
-                <TopupOptions/>
+                <TopupOptions ref={topupRef}/>
                 {/*<Dashboard_QuickTransfers/>*/}
                 {/*<Dashboard_MarketPlace/>*/}
                 {/*<Dashboard_Promotions/>*/}

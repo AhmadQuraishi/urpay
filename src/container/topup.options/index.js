@@ -7,28 +7,19 @@ import {BlurContainer} from '../../components/BlurContainer';
 import {TopupOptions_Types} from './types';
 import {TopupOptions_CardHeader} from './cardHeader';
 import type {TopupOptionsContextType} from './index.type';
+import {ToupOptions_SectionsContainer} from './sectionsContainer';
 
 type Props = {};
 export const TopupOptionsContext: TopupOptionsContextType = React.createContext(null);
-export const TopupOptions = React.forwardRef((props: Props, ref) => {
+export const TopupOptions = (props: Props) => {
     const [isOpen, setIsOpen] = React.useState(true);
     const [selectedTopupOption, setSelectedTopupOption] = React.useState(null);
-    const animation1Ref = React.useRef(Animated.Value(0)).current;
 
     React.useEffect(() => {
         setIsOpen(true);
     }, []);
 
 
-    const modalRender = () => {
-        return (
-            <View>
-                <TopupOptions_CardHeader/>
-                <TopupOptions_AmountSection/>
-                <TopupOptions_Types/>
-            </View>
-        );
-    };
 
     return (
         <Modal visible={true} transparent={true} animationType={'slide'}>
@@ -37,7 +28,7 @@ export const TopupOptions = React.forwardRef((props: Props, ref) => {
                 <TopupOptionsContext.Provider value={{topupOptions: {selectedTopupOption, setSelectedTopupOption}}}>
                     <View style={style.mainContainer}>
                         {
-                            setIsOpen && modalRender()
+                            isOpen && <ToupOptions_SectionsContainer/>
                         }
 
                     </View>
@@ -45,4 +36,4 @@ export const TopupOptions = React.forwardRef((props: Props, ref) => {
             </BlurContainer>
         </Modal>
     );
-});
+};

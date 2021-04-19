@@ -126,6 +126,11 @@ import ArrowUpWithLine from '../../assets/icons/arrowUpWithLine.svg';
 import ArrowDownWithLine from '../../assets/icons/arrowDownWithLine.svg';
 import FillBackGround from '../../assets/icons/regestrationFill.svg';
 import Expand from '../../assets/icons/expand.svg';
+import TopupCurve from '../../assets/icons/topupCurve.svg';
+import RajhiLogo from '../../assets/icons/RajhiLogo.svg';
+import Cashback from '../../assets/icons/Cashback.svg';
+import Voucher from '../../assets/icons/Voucher.svg';
+
 //new design
 import DashboardProfileHeader from '../../assets/icons/dashboard_profile_header.svg';
 
@@ -407,7 +412,19 @@ function Icon(props: Props): any {
                                    style={[style]}/>;
         case 'Expand':
             return <Expand {...props} width={width} height={height} fill={fill}
-                                   style={[style]}/>;
+                           style={[style]}/>;
+        case 'TopupCurve':
+            return <TopupCurve {...props} width={width} height={height} fill={fill}
+                               style={[style]}/>;
+        case 'RajhiLogo':
+            return <RajhiLogo {...props} width={width} height={height} fill={fill}
+                               style={[style]}/>;
+        case 'Cashback':
+            return <Cashback {...props} width={width} height={height} fill={fill}
+                              style={[style]}/>;
+        case 'Voucher':
+            return <Voucher {...props} width={width} height={height} fill={fill}
+                             style={[style]}/>;
 
         //=================================== LOTTIE ========================
         case 'Animation_Profile':

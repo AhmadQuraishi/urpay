@@ -24,6 +24,7 @@ import Button from '../../components/Button';
 import {Dashboard_Accounts} from './accounts';
 import {Dashboard_Banner} from './banner';
 import {Dashboard_Summary} from './summary';
+import {TopupOptions} from '../topup.options';
 
 type Props = {};
 
@@ -104,6 +105,7 @@ export const Dashboard = (props: Props): any => {
                 <Dashboard_Banner/>
                 <Dashboard_Accounts/>
                 <Dashboard_Summary/>
+                <TopupOptions/>
                 {/*<Dashboard_QuickTransfers/>*/}
                 {/*<Dashboard_MarketPlace/>*/}
                 {/*<Dashboard_Promotions/>*/}

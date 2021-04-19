@@ -10,6 +10,10 @@ import type {
     LoyaltyPointTopupInitiateReqType,
     LoyaltyPointTopupValidateReqType,
     ValidateCardTopUpReqType,
+  DeleteSavedCardReqType,
+  UpdateSavedCardReqType,
+  CreateSavedCardReqType,
+  GetConsumerSavedCardReqType
 } from './payments.types';
 
 
@@ -24,7 +28,7 @@ class Payments extends PaymentsMapping {
     }
 
     async initiateCardTopUp(req: InitiateCardTopUpReqType): any {
-        const FUNCTION_URL = `v1/topups/card/initiate`;
+        const FUNCTION_URL = `v2/topups/card/initiate`;
 
         const requestData = this.initiateCardTopUpReq(req);
         const msgRqHdr: APIHeaderType = {};
@@ -81,11 +85,77 @@ class Payments extends PaymentsMapping {
         const msgRqHdr: APIHeaderType = {};
 
         try {
-            const response = await this.CallAPI('post', {
+            const response = await this.CallAPI('get', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.executeApplePayRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async getConsumerSavedCard(req: GetConsumerSavedCardReqType): any {
+        const FUNCTION_URL = `v1/topups/saved-cards`;
+
+        const requestData = this.getConsumerSavedCardReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('get', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            },{}, requestData, msgRqHdr);
+            return Promise.resolve(this.getConsumerSavedCardRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+    async deleteSavedCard(req: DeleteSavedCardReqType): any {
+        const FUNCTION_URL = `v1/topups/saved-cards/${req.savedCardId}`;
+
+        const requestData = this.deleteSavedCardReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('delete', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.deleteSavedCardRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+    async updateSavedCard(req: UpdateSavedCardReqType): any {
+        const FUNCTION_URL = `v1/topups/saved-cards`;
+
+        const requestData = this.updateSavedCardReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('put', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.updateSavedCardRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async createSavedCard(req: CreateSavedCardReqType): any {
+        const FUNCTION_URL = `v1/topups/saved-cards`;
+
+        const requestData = this.createSavedCardReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.createSavedCardRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

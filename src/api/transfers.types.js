@@ -202,6 +202,7 @@ export type TransactionDetailsResType = {
     value: number,
     currency: string,
   },
+    originalAmount:{ value: number, currency: string },
   parentTransactionReferenceNumber: string,
   transactionDateAndTime: string,
   transactionReferenceId: string,
@@ -212,6 +213,7 @@ export type TransactionDetailsResType = {
     value: number,
     currency: string,
   },
+    vpan:string,
 }
 
 export type WalletToBankValidateReqType = {

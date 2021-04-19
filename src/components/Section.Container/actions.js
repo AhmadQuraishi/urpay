@@ -49,7 +49,7 @@ export const Actions = (props: Props) => {
                                   style={[{
                                       width: undefined,
                                       padding: 20,
-                                  }, [0, action.length - 1].indexOf(index) > -1 ? style.actionContainer : null]}>
+                                  }, [0, props.actions.length - 1].indexOf(index) > -1 ? style.actionContainer : null]}>
                                 <Icon name={action.icon} width={20} height={20} fill={AppStyles.primary_color_3}/>
                             </Card>
                         );

@@ -4,15 +4,22 @@ import {AppStyles} from "../../App.style";
 
 const leftMargin = 20;
 const style = StyleSheet.create({
+    touchable:{
+        height:"65%",
+        width:"50%",
+        borderRadius:20,
+        backgroundColor:AppStyles.supporting_color_2,
+    },
 card:{
-   //flex:1,
-    height:"75%",
-    width:"50%",
+  //flex:1,
+   //  height:"65%",
+   //  width:"50%",
     backgroundColor:AppStyles.supporting_color_2,
     borderRadius:20,
     padding:10,
-    justifyContent:"flex-end",
+    justifyContent:"center",
     alignItems:"flex-start",
+    paddingBottom:20,
 },
     sim:{
 
@@ -24,12 +31,19 @@ card:{
 
     },
     signature:{
+     backgroundColor: AppStyles.base_color_10,
+        width:"80%",
+        height:"20%",
+        marginBottom:15,
+        //lineHeight: 4,
 
     },
     cardNumber: {
         color: AppStyles.base_color_10,
-        letterSpacing: 4,
-        marginBottom: 2,
+        letterSpacing: 2,
+       // marginBottom: 2,
+        lineHeight: 25,
+        justifyContent:"flex-end",
 
 
     },
@@ -37,19 +51,48 @@ card:{
         color: AppStyles.base_color_10,
         letterSpacing: 1,
         marginBottom: 2,
+        fontSize:6,
+    },
+    data:{
+        color: AppStyles.base_color_10,
+        justifyContent:"flex-start",
+        letterSpacing: 1,
+        marginBottom: 2,
+        fontSize:12,
     },
     dateContainer: {
         flexDirection: "row",
-        alignItems: "flex-end",
+        //alignItems: "center",
+        justifyContent:"space-between",
+        paddingBottom:2,
+      //  padding:10,
     },
     cardNumberContainer:{
         justifyContent:"flex-end",
-        alignItems:"flex-start",
+        alignItems:"flex-end",
+     //   padding:10,
+       // justifyContent:"flex-end",
+        //alignItems:"flex-end",
+
         // bottom:10,
     },
     cardHolderName:{
-
+        justifyContent:"flex-end",
+        alignItems:"flex-start",
+    marginBottom:10,
+borderBottomWidth:1,
+        color:AppStyles.base_color_10,
+        borderColor:AppStyles.base_color_10,
+        width:"80%",
+       // paddingBottom: 5,
     },
+    cardHolderSig:{
+
+        color:AppStyles.base_color_10,
+        width:"80%",
+       // paddingBottom: 5,
+    },
+
 
 
 })

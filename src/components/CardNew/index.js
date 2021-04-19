@@ -1,13 +1,17 @@
 import React from 'react';
-import {View, TouchableOpacity} from 'react-native';
+import {View, TouchableOpacity,ImageBackground} from 'react-native';
 import Text from '../Text';
 import style from './style';
+import {AppStyles} from "../../App.style";
 
 type Props = {
     style?: *,
     onPress: ()=>void,
     cardNum:string,
-    expireyDate:string
+    expireyDate:string,
+    cardHolderName:string,
+    securityCode:string,
+    image:string,
 }
 
 const CardNew = (props: Props) => {
@@ -31,6 +35,8 @@ const CardNew = (props: Props) => {
 
         return (
             <TouchableOpacity  onPress={()=>{}}>
+                <View style={style.touchable}>
+                <ImageBackground source={props.image} style={{width:"100%",height:"100%",}}  imageStyle={{borderRadius:20}}>
                <View style={style.card}>
 {/*<View style={style.icon}>*/}
 
@@ -38,9 +44,21 @@ const CardNew = (props: Props) => {
 {/*                   <View style={style.sim}>*/}
 
 {/*                   </View>*/}
-{/*                   <View style={style.visa}>*/}
-
+{/*                   <View style={style.cardHolderSig}>*/}
+{/*                       <Text size={0} weight={"bold"} style={style.cardHolderName}>*/}
+{/*                               {"Authorized Signature"}*/}
+{/*                       </Text>*/}
+{/*                       <View style={style.signature}></View>*/}
 {/*                   </View>*/}
+                   <View style={style.cardHolderName}>
+                       <Text size={0} weight={"bold"} style={style.cardHolderName}>
+                           {"Authorized Signature"}
+                       </Text>
+                       <View style={style.signature}></View>
+                       <Text size={0} weight={"normal"} style={style.cardHolderName}>
+                           {props.cardHolderName}
+                       </Text>
+                   </View>
                    <View style={style.cardNumberContainer}>
                    <Text size={8} weight={'bold'} style={style.cardNumber}>
                        {
@@ -55,23 +73,47 @@ const CardNew = (props: Props) => {
                        }
                    </Text>
                    </View>
+                   <View style={style.data}>
                    <View style={style.dateContainer}>
                        <View>
-                           <Text size={0.02} weight={"bold"} style={style.expires}>
-                               {"EXPIRES"}
+                           <Text size={0} weight={"light"} style={style.expires}>
+                               {"EXP."}
                            </Text>
-                           <Text size={0.2} weight={"bold"} style={style.expires}>
-                               {"END OF"}
+                           <Text size={0} weight={"light"} style={style.expires}>
+                               {"DATE"}
                            </Text
                            ></View>
-                       <View>
-
-                       </View>
-                       <Text size={4} weight={"bold"} style={style.expires}>
+{/*                       <View>*/}
+{/*<Text weight={"light"} >   </Text>*/}
+{/*                       </View>*/}
+                       <Text size={6} weight={"light"} style={style.data}>
                            {props.expireyDate ? <>{date()}</> : null}
                        </Text>
                    </View>
+                   {/*<View>*/}
+                   {/*    <Text weight={"light"} >   </Text>*/}
+                   {/*</View>*/}
+                   <View style={style.dateContainer}>
+                       <View>
+                           <Text size={0} weight={"light"} style={style.expires}>
+                               {"SECURITY"}
+                           </Text>
+                           <Text size={0} weight={"light"} style={style.expires}>
+                               {"CODE"}
+                           </Text>
+                       </View>
+                       <View>
+                           <Text weight={"light"} >   </Text>
+                       </View>
+                       <Text size={6} weight={"light"} style={style.data}>
+                           {props.securityCode}
+                       </Text>
+                   </View>
+                   </View>
+
                </View>
+                </ImageBackground>
+                </View>
             </TouchableOpacity>
         );
 

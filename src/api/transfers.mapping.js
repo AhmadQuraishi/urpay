@@ -307,7 +307,6 @@ class TransfersMapping {
                 body: null,
             });
         }
-
         var list;
         if (validate === 'E430063') {
             list = [];
@@ -342,7 +341,6 @@ class TransfersMapping {
 
             }));
         }
-
         //group list by date only
         const groupedList = (_.groupBy(list, function (o) {
             return o.transactionDateAndTime.format('l');
@@ -446,6 +444,8 @@ class TransfersMapping {
                     value: body.feeAmount.value,
                     currency: body.feeAmount.currency,
                   },
+                    originalAmount:{currency:body.originalAmount.currency,
+                        value:body.originalAmount.value},
                   parentTransactionReferenceNumber: body.parentTransactionReferenceNumber,
                   transactionDateAndTime: moment(body.transactionDateAndTime),
                   transactionReferenceId: body.transactionReferenceId,
@@ -456,6 +456,7 @@ class TransfersMapping {
                     value: body.vatAmount.value,
                     currency: body.vatAmount.currency,
                   },
+                    vpan:body.vpan,
                 },
             }
         );

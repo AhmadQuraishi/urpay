@@ -76,23 +76,23 @@ export const Card_Dispute = (props: Props) => {
       console.log("props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan");
       console.log(props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
       const response = await API.API_Calls.Cards.cardClaimManage({
-          TlogId: props.route.params.data.tLogID,
+          TlogId: props.route.params.tLogID,
           OperationMode: props.action,
           CardIdentifier: {
-            Vpan: props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
+            Vpan: props.route.params.vpan,
           },
           NewClaimStatus: 0,
         ClaimAmount: {
-          Amount: props.route.params.data.amountNotEdited,
+          Amount: props.route.params.amountNotEdited,
           Currency: {
-            AlphaCode: props.route.params.data.currency,
-            CurrCode: props.route.params.data.currencyCode,
+            AlphaCode: props.route.params.currency,
+            CurrCode: props.route.params.currencyCode,
           },
         },
         ClaimReason: values.reasonForDispute,
         AccountIdentifier:
           {
-            AccountNumber: props.route.params.data.accountNumber,
+            AccountNumber: props.route.params.accountNumber,
             InstitutionCode: props.InstitutionCode,
           },
           UserMemo: {
@@ -175,8 +175,8 @@ export const Card_Dispute = (props: Props) => {
                     }}>{t("cards.messages.16")}</Text>
               <Text size={4} weight={"regular"}
                     style={{
-                      textAlign: "center",
-                    }}>{t("cards.messages.9")}</Text>
+                      // textAlign: "flex-start",
+                    }}>{t("cards.messages.16")}</Text>
             </View>
             {/*<View style={{*/}
             {/*  flexDirection: "row",*/}

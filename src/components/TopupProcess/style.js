@@ -39,7 +39,18 @@ const style = StyleSheet.create({
         flex:1,
         paddingBottom: 50,
         backgroundColor: AppStyles.body_bg_color_4
-    }
+    },
+    bottomRow: {
+        flexDirection: 'row',
+        borderBottomWidth: 1,
+        borderTopWidth:1,
+        borderTopColor:  AppStyles.base_color_8,
+        borderBottomColor: AppStyles.base_color_8,
+        paddingBottom: 15,
+        paddingTop: 15,
+        alignItems: 'center',
+        justifyContent: 'space-between'
+    },
 })
 
 export default style

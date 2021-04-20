@@ -43,32 +43,32 @@ type Props = {
     }
 }
 export const Card_WalletToWallet = (props: Props) => {
-  const reduxState: ReducerTypes = useSelector(state => state);
-  const dispatch = useDispatch();
-  const [selectedField, setSelectedField] = React.useState(null);
-  const [balances, setBalances] = React.useState<BalancesType[]>(null);
-  const [selectedAccounts, setSelectedAccounts] = React.useState<SelectedAccountType>(null);
-  const [inputValue, setInputValue] = React.useState(null);
-  const [fromBalance, setFromBalance] = React.useState();
+        const reduxState: ReducerTypes = useSelector(state => state);
+        const dispatch = useDispatch();
+        const [selectedField, setSelectedField] = React.useState(null);
+        const [balances, setBalances] = React.useState<BalancesType[]>(null);
+        const [selectedAccounts, setSelectedAccounts] = React.useState<SelectedAccountType>(null);
+        const [inputValue, setInputValue] = React.useState(null);
+        const [fromBalance, setFromBalance] = React.useState();
 
-  const [exchangeRate, setExchangeRate] = React.useState<{ isLoading: boolean, rate: number }>({
-    isLoading: false,
-    rate: 0,
-  });
-  const [submittedValue, setSubmittedValue] = React.useState<CardTransferSubmittedValue>(null);
-  const [amount, setAmount] = React.useState(0);
+        const [exchangeRate, setExchangeRate] = React.useState<{ isLoading: boolean, rate: number }>({
+            isLoading: false,
+            rate: 0,
+        });
+        const [submittedValue, setSubmittedValue] = React.useState<CardTransferSubmittedValue>(null);
+        const [amount, setAmount] = React.useState(0);
 
-  const [transferAbility, setTransferAbility] = React.useState(true);
-  const modalRef = React.useRef();
-  const { t } = useTranslation();
+        const [transferAbility, setTransferAbility] = React.useState(true);
+        const modalRef = React.useRef();
+        const {t} = useTranslation();
 
 
-  React.useEffect(() => {
-    getCardDetails();
-  }, []);
+        React.useEffect(() => {
+            getCardDetails();
+        }, []);
 
-  const getCardDetails = async () => {
-    try {
+        const getCardDetails = async () => {
+            try {
                 const response = await API.API_Calls.Cards.getCardsDetails({
                     cardId: props.route.params.vpan,
                     customerCode: reduxState.UserDetails.consumerId,
@@ -101,53 +101,78 @@ export const Card_WalletToWallet = (props: Props) => {
             props.navigation.goBack();
         };
 
-  const onCardSelected = (x: OnCardSelectType) => {
-    //close modal
-    modalRef.current.onClose();
-    let result;
-    if (x.type === "from") {
-      result = {
-        to: { isWallet: null },
-        from: { isWallet: x.isMainWallet, account: x.account },
-      };
-      setTransferAbility(true);
-    } else {
-            result = {
-              ...selectedAccounts,
-              to: { isWallet: x.isMainWallet, account: x.account },
-            };
-            setTransferAbility(true);
-          }
-          setSelectedAccounts(result);
-    if (x.type === "from") {
-      return;
-    } else if (result.from.isWallet === result.to.isWallet){
-      dispatch(SetToast(t("cards.messages.14"), "danger"));
-      result = {
-        to: { isWallet: null },
-        from: { isWallet: x.isMainWallet, account: x.account },
-      };
-      setSelectedAccounts(result);
-      setTransferAbility(true);
-      return;
-    }else if(((selectedAccounts.from.isWallet||x.isMainWallet) || getAccountDetails(x.account, x.isMainWallet).currency!=="SAR")){
-        dispatch(SetToast(t("cards.messages.17"), "danger"));
-        result = {
-            to: { isWallet: null },
-            from: { isWallet: x.isMainWallet, account: x.account },
+        const onCardSelected = (x: OnCardSelectType) => {
+            //close modal
+            modalRef.current.onClose();
+            let result;
+            if (x.type === 'from') {
+                result = {
+                    to: {isWallet: null},
+                    from: {isWallet: x.isMainWallet, account: x.account},
+                };
+                setTransferAbility(true);
+            } else {
+                result = {
+                    ...selectedAccounts,
+                    to: {isWallet: x.isMainWallet, account: x.account},
+                };
+                setTransferAbility(true);
+            }
+            setSelectedAccounts(result);
+            if (x.type === 'from') {
+                return;
+            } else if (result.from.isWallet === result.to.isWallet) {
+                dispatch(SetToast(t('cards.messages.14'), 'danger'));
+                result = {
+                    to: {isWallet: null},
+                    from: {isWallet: x.isMainWallet, account: x.account},
+                };
+                setSelectedAccounts(result);
+                setTransferAbility(true);
+                return;
+            } else if (((selectedAccounts.from.isWallet || x.isMainWallet) || getAccountDetails(x.account, x.isMainWallet).currency !== 'SAR')) {
+                dispatch(SetToast(t('cards.messages.17'), 'danger'));
+                result = {
+                    ...selectedAccounts,
+                    to: {isWallet: null},
+
+                };
+                setSelectedAccounts(result);
+                setTransferAbility(true);
+                return;
+
+            }
+            const from = getAccountDetails(result.from.account, result.from.isWallet);
+
+            setFromBalance(from);
+            const to = getAccountDetails(result.to.account, result.to.isWallet);
+            if (from.currency !== 'SAR' && result.to.isWallet) {
+                dispatch(SetToast('Loading the wallet with a foreign currency is not supported', 'danger'));
+                result = {
+                    ...selectedAccounts,
+                    to: {isWallet: null},
+
+                };
+                setSelectedAccounts(result);
+
+                return;
+            }
+            if (from.currency === 'SAR' || to.currency === 'SAR') {
+                setTransferAbility(true);
+                getForexRage(from.currency, to.currency);
+            } else {
+                dispatch(SetToast('One of the transfers should be SAR', 'danger'));
+                result = {
+                    ...selectedAccounts,
+                    to: {isWallet: null},
+
+                };
+                setSelectedAccounts(result);
+
+                return;
+            }
+
         };
-        setSelectedAccounts(result);
-        setTransferAbility(true);
-        return;
-
-    }
-    const from = getAccountDetails(result.from.account, result.from.isWallet);
-
-    setFromBalance(from);
-    const to = getAccountDetails(result.to.account, result.to.isWallet);
-
-    getForexRage(from.currency, to.currency);
-  };
 
         const getForexRage = async (sourceCurrency: string, destinationCurrency: string) => {
             try {
@@ -200,40 +225,40 @@ export const Card_WalletToWallet = (props: Props) => {
             }
         };
 
-  const onInputChange = (value) => {
-    setTransferAbility(true);
-    setInputValue(null);
-    console.log("BEF: ", value);
-    console.log("_________________________________");
-    console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
-    console.log(fromBalance);
-    console.log("_________________________________");
-    if (value > fromBalance) {
-      setInputValue(t("cards.messages.15"));
-      return;
-    }
-    console.log("VALUE: ", value);
-    setTransferAbility(false);
-    setAmount(value);
-  };
-  // const amountGreater = (value) => {
-  //   if (value.amount > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
-  //     setTransferAbility(false);
-  //     return t("cards.messages.15");
-  //   }
-  //
-  // };
+        const onInputChange = (value) => {
+            setTransferAbility(true);
+            setInputValue(null);
+            console.log('BEF: ', value);
+            console.log('_________________________________');
+            console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
+            console.log(fromBalance);
+            console.log('_________________________________');
+            if (value > fromBalance) {
+                setInputValue(t('cards.messages.15'));
+                return;
+            }
+            console.log('VALUE: ', value);
+            setTransferAbility(false);
+            setAmount(value);
+        };
+// const amountGreater = (value) => {
+//   if (value.amount > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
+//     setTransferAbility(false);
+//     return t("cards.messages.15");
+//   }
+//
+// };
 
-  const closeConfirm = (isSuccess: boolean) => {
-    if (isSuccess) {
-      setSubmittedValue(null);
-      // props.route.params.getCardDetails(props.route.params.vpan)
-      props.navigation.goBack();
-      return;
-    }
-    setSubmittedValue(null);
+        const closeConfirm = (isSuccess: boolean) => {
+            if (isSuccess) {
+                setSubmittedValue(null);
+                // props.route.params.getCardDetails(props.route.params.vpan)
+                props.navigation.goBack();
+                return;
+            }
+            setSubmittedValue(null);
 
-  };
+        };
 
         const onSubmit = () => {
             setSubmittedValue({
@@ -288,23 +313,23 @@ export const Card_WalletToWallet = (props: Props) => {
                                         justifyContent: 'space-between',
                                         alignItems: 'center',
                                     }}>
-                                      <Text size={5} weight={"regular"} style={[style.label]}>Amount
-                                        in {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency}</Text>
-                                      {
-                                        exchangeRate.rate ?
-                                          <Text size={3}>
-                                            1 {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency} = {exchangeRate.rate} {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}
-                                          </Text>
-                                          : null
-                                      }
+                                        <Text size={5} weight={'regular'} style={[style.label]}>Amount
+                                            in {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency}</Text>
+                                        {
+                                            exchangeRate.rate ?
+                                                <Text size={3}>
+                                                    1 {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency} = {exchangeRate.rate} {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}
+                                                </Text>
+                                                : null
+                                        }
                                     </View>
-                                  <InputField validationMessage={!amount ? "Please enter" : inputValue}
-                                              keyboardType={"numeric"}
-                                              placeholder={"0.00"}
-                                              onChange={onInputChange} />
+                                    <InputField validationMessage={!amount ? 'Please enter' : inputValue}
+                                                keyboardType={'numeric'}
+                                                placeholder={'0.00'}
+                                                onChange={onInputChange}/>
                                 </View>
-                              <Button label={"Transfer"} disabled={transferAbility} action={onSubmit}
-                                      style={{ marginTop: 30 }} />
+                                <Button label={'Transfer'} disabled={transferAbility} action={onSubmit}
+                                        style={{marginTop: 30}}/>
                             </PageContainer>
                     }
                 </PageContainer>

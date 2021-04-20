@@ -257,6 +257,12 @@ export const ar = {
         theyGet:'سيصل',
         agree:'أوافق على',
         confirm: 'تأكيد',
+        NO_RCV_LOC:'لا يوجد فروع لدى المرسل اليه',
+        WRONG_SERVICE:'طريقة التوصيل غير صحيحة',
+        INCORRECT_AMT:'مبلغ الحوالة غير صحيح',
+        bankName:'اسم البنك',
+        bankAccNum:'رقم الحساب البنكي',
+        PurposeOfTrans:'الغرض من التحويل',
         PURPOSE_OF_TRANSFER:{
             BUSINESS_EXPENSE:'نفقات العمل',
             DONATION:'منحة',
@@ -447,6 +453,9 @@ export const ar = {
         save: 'حفظ',
         relationship: 'العلاقة مع المستفيد',
         other: 'أخرى',
+        BANK_DEPOSIT:'Account Deposit',
+        WILL_CALL:'10 Minute Service',
+
         messages: {
             1: 'ادخل الاسم كامل ',
             2: 'الرجاء اختيار العلاقة مع المستفيد',
@@ -499,6 +508,14 @@ export const ar = {
             2: 'تم مسح جميع الإشعارات بنجاح',
             3: 'تم حذف جميع الاشعارات بنجاح',
         },
+    },
+    contacts:{
+        contactName:'Account Holder Name',
+        bankName:'Bank Name',
+        iban:'IBAN',
+        sendMoney:'Send Money',
+        delete:'Delete',
+        details:'Details',
     },
     limit:{
         groupIncome:'واردة المجموعة',

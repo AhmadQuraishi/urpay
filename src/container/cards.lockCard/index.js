@@ -28,8 +28,33 @@ export const Lock_Card = (props: Props) => {
     const [cardsDetails, setCardsDetails] = React.useState(props.route.params.cardDetails);
     const [statusCode, setStatusCode] = React.useState(Util.Constants.CARDS_STATUS.find(o => o.label === "Temporary Block"));
     const dispatch = useDispatch();
+    const [date, setDate] = React.useState();
+
+    React.useEffect(() => {
+        console.log("______________UNLOCK CARD__________");
+        let s=formatDate(props.route.params.cardDetails.cardDetailsList[0].cardDetails.expiryDate)
+        console.log("______________UNLOCK CARD__________");
+      setDate(s)
+    }, []);
 
 
+
+    const formatDate=(date)=> {
+        var d = new Date(date),
+            month = '' + (d.getMonth() + 1),
+            day = '' + d.getDate(),
+            year = d.getFullYear();
+
+        if (month.length < 2)
+            month = '0' + month;
+        if (day.length < 2)
+            day = '0' + day;
+let l= [year, month, day].join('-');
+        console.log("______________UNLOCK CARD__________");
+console.log(l);
+        console.log("______________UNLOCK CARD__________");
+        return l;
+    }
     const cancel = () => {
         callAPI();
     };
@@ -39,7 +64,7 @@ export const Lock_Card = (props: Props) => {
                 CardIdentifier: {
                     Vpan: props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
                     SequenceNumber: 0,
-                    ExpiryDate: props.route.params.cardDetails.cardDetailsList[0].cardDetails.expiryDate.toString(),
+                    ExpiryDate: date,
                 },
                 NewStatus: statusCode.value,
                 ForceUpdate: true,

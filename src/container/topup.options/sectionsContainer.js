@@ -10,6 +10,7 @@ import {TopupOptionsContext} from './index';
 import {Util} from '../../util';
 import {MyIBANDetails} from '../../components/MyIBANDetails';
 import {Topup_ApplePay} from '../topup.applePay';
+import {Topup_Cards} from '../topup.cards';
 
 type Props = {};
 export const ToupOptions_SectionsContainer = (props: Props): * => {
@@ -22,6 +23,7 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
     React.useEffect(() => {
         switch (TopupOptionsContextState.topupOptions.selectedTopupOption) {
             case topupOptionsList.BANK_TRANSFER:
+            case topupOptionsList.CARDS:
                 Animated.timing(animation1Ref, {
                     toValue: 1,
                     duration: 250,
@@ -98,6 +100,10 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
                     {
                         TopupOptionsContextState.topupOptions.selectedTopupOption === topupOptionsList.APPLE_PAY &&
                         <Topup_ApplePay onClose={onClose}/>
+                    }
+                    {
+                        TopupOptionsContextState.topupOptions.selectedTopupOption === topupOptionsList.CARDS &&
+                        <Topup_Cards onClose={onClose}/>
                     }
                 </View>
             </Animated.View>

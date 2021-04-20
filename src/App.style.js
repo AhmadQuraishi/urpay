@@ -59,12 +59,12 @@ class AppStyles {
     body_bg_color_7 = '#2a3036';
     body_bg_color_8 = '#000000';
 
-    gradiant_color_1 = ['#042570','#4e72bb'];
+    gradiant_color_1 = ['#042570', '#4e72bb'];
     gradiant_color_2 = ['#6f0091', '#f02b3a'];
     gradiant_color_3 = ['#e00000', '#fdb725'];
     gradiant_color_4 = ['#198300', '#5de000'];
-    gradiant_color_5 = ["#1445b9", "#47c7ec"];
-    gradiant_color_6 = ["#142E8C", "#1445b9"];
+    gradiant_color_5 = ['#1445b9', '#47c7ec'];
+    gradiant_color_6 = ['#142E8C', '#1445b9'];
 
 
     disabled_opacity: number = 0.5;
@@ -74,6 +74,21 @@ class AppStyles {
     page_padding = 15;
     card_border_radius = 10;
     tabs_height = hasNotch() ? 90 + platformTabHandel() : 70 + platformTabHandel();
+
+    shadow() {
+        return (
+            {
+                shadowColor: this.base_color_1,
+                shadowOffset: {
+                    width: 2,
+                    height: 2,
+                },
+                shadowOpacity: 0.1,
+                shadowRadius: 5,
+                elevation: 1,
+            }
+        );
+    }
 
     constructor(colors: Object) {
 

@@ -25,7 +25,7 @@ export const Topup_ApplePay = (props: Props): * => {
     const [isSuccess, setIsSuccess] = React.useState(null);
 
     React.useEffect(() => {
-        // validateTxn();
+        validateTxn();
     }, []);
 
 
@@ -76,7 +76,7 @@ export const Topup_ApplePay = (props: Props): * => {
         }
     };
 
-    const validateApplePayTxn = async (txnAmt: string): Promise<{ fees: string, vat: string, total: string }> => {
+    const validateApplePayTxn = async (txnAmt: string): Promise<{ fees: number, vat: number, total: number }> => {
         try {
             const response = await API.API_Calls.Payments.validateCardTopUp({
                 amt: parseFloat(txnAmt),
@@ -103,8 +103,8 @@ export const Topup_ApplePay = (props: Props): * => {
 
     return (
         <View style={{minHeight: 300}}>
-            {/*{isSuccess === null && <ActivityIndicator color={AppStyles.primary_color_3} size={'large'}/>}*/}
-            {isSuccess === null && <Topup_ApplePay_Success/>}
+            {isSuccess === null && <ActivityIndicator color={AppStyles.primary_color_3} size={'large'}/>}
+            {isSuccess === true && <Topup_ApplePay_Success/>}
         </View>
     );
 };

@@ -115,7 +115,7 @@ export const Cards = (props: Props) => {
     const callAPI = async (pageNumber = 0) => {
         try {
             const response = await API.API_Calls.Cards.getCardsListInquiry(
-              { consumerId: reduxState.UserDetails.consumerId },
+                { consumerId: reduxState.UserDetails.consumerId },
             );
 
             if (response.withError === true) {
@@ -123,10 +123,10 @@ export const Cards = (props: Props) => {
             } else {
                 let newData;
                 API.setHeaderData({ cardsToken: response.body.cardsListToken });
-                if (response.body?.cardDetailsList?.cardDetailsList) {
+                if (response.body?.cardDetailsList) {
                     newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
                     setData(newData);
-                } else{
+                }else{
                     setData([]);
                 }
 
@@ -136,7 +136,10 @@ export const Cards = (props: Props) => {
                     setLength(80);
                 }
             }
-
+            // if (response.body.cardDetailsList.length === 1) {
+            //     setTopDetails(160);
+            //     setLength(80);
+            // }
         } catch (e) {
             if (e?.errorCode === 'E430063') {
                 if (data === null) {
@@ -147,7 +150,6 @@ export const Cards = (props: Props) => {
             }
         }
     };
-
     const getCardDetails = async (cardVpan) => {
         setvPan(cardVpan);
 

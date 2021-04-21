@@ -85,7 +85,7 @@ class AppStyles {
                 },
                 shadowOpacity: 0.1,
                 shadowRadius: 5,
-                elevation: 1,
+                elevation: 3,
             }
         );
     }

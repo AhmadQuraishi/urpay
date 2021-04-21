@@ -16,6 +16,7 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
     const [isOpen, setIsOpen] = React.useState(false);
     const [selectedTopupOption, setSelectedTopupOption] = React.useState(null);
     const enteredAmt = React.useRef(0);
+    const paddingHorizontal = React.useRef(10).current;
 
 
     const open = () => {
@@ -24,7 +25,7 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
     const close = () => {
         //clear data before close
         setSelectedTopupOption(null);
-        enteredAmt.current =0;
+        enteredAmt.current = 0;
 
         Util.Functions.LayoutAnimation('easeInEaseOut');
         setIsOpen(false);
@@ -43,7 +44,11 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
                 <TouchableOpacity style={{width: '100%', height: '100%', position: 'absolute', top: 0, left: 0}}
                                   onPress={close}/>
                 <TopupOptionsContext.Provider
-                    value={{amt: enteredAmt, topupOptions: {selectedTopupOption, setSelectedTopupOption}}}>
+                    value={{
+                        paddingHorizontal: paddingHorizontal,
+                        amt: enteredAmt,
+                        topupOptions: {selectedTopupOption, setSelectedTopupOption},
+                    }}>
                     <View style={style.mainContainer}>
                         {
                             isOpen && <ToupOptions_SectionsContainer/>

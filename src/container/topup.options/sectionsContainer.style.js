@@ -6,7 +6,6 @@ const style = StyleSheet.create({
         flexDirection: 'row',
     },
     mainContainer: {
-        paddingHorizontal: 10,
         width: Util.Functions.GetDeviceDimensions().width,
     },
 });

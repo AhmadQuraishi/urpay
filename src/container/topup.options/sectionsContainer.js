@@ -19,6 +19,7 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
     const animation2Ref = React.useRef(new Animated.Value(0)).current;
     const [showContent, setShowContent] = React.useState(false);
     const firstLoad = React.useRef(true);
+    const padding = React.useRef(10).current;
 
     React.useEffect(() => {
         switch (TopupOptionsContextState.topupOptions.selectedTopupOption) {
@@ -83,7 +84,7 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
                     }),
                 }],
             }]}>
-                <View style={style.mainContainer}>
+                <View style={[style.mainContainer,{paddingHorizontal: TopupOptionsContextState.paddingHorizontal}]}>
                     {
                         showContent === false &&
                         <>
@@ -92,7 +93,7 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
                         </>
                     }
                 </View>
-                <View style={style.mainContainer}>
+                <View style={[style.mainContainer, {paddingHorizontal: TopupOptionsContextState.paddingHorizontal}]}>
                     {
                         TopupOptionsContextState.topupOptions.selectedTopupOption === topupOptionsList.BANK_TRANSFER &&
                         <MyIBANDetails onClose={onClose}/>

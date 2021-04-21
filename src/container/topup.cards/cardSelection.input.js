@@ -8,23 +8,24 @@ import Icon from '../../components/Icons';
 import {Util} from '../../util';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 
-type Props = {};
+type Props = {
+    addNewCardAction: ()=>void,
+};
 export const _CardSelectionInput = (props: Props): * => {
     const [isOpen, setIsOpen] = React.useState(false);
-    const [selectedCard, setSelectedCard] = React.useState(false);
     const [cardsList, setCardsList] = React.useState<null | { id: string, label: string, icon: string, iconColor: string }[]>(null);
 
     React.useEffect(() => {
 
     }, []);
 
-    const getCardsList=async()=>{
-        try{
+    const getCardsList = async () => {
+        try {
 
-        }catch (e) {
+        } catch (e) {
 
         }
-    }
+    };
 
     const toggleOpen = () => {
         Util.Functions.LayoutAnimation('easeInEaseOut');
@@ -36,14 +37,17 @@ export const _CardSelectionInput = (props: Props): * => {
         <View style={style.mainContainer}>
             <TouchableOpacity style={style.cardSelectionField} onPress={toggleOpen}>
                 <Text size={4} weight={'bold'} color={AppStyles.base_color_1}>
-                    ***3433
+                    {
+                        cardsList === null ? <ActivityIndicator color={AppStyles.primary_color_3} size={'small'}/> :
+                            'Please select'
+                    }
                 </Text>
                 <Icon name={'DownArrow'} width={20} height={20} fill={AppStyles.primary_color_3}/>
             </TouchableOpacity>
             {
                 isOpen === true &&
                 <View>
-                    <TouchableOpacity onPress={setSelectedCard} style={style.row}>
+                    <TouchableOpacity onPress={props.addNewCardAction} style={style.row}>
                         <Text size={4} weight={'regular'} color={AppStyles.base_color_1}>
                             Add new card
                         </Text>
@@ -64,7 +68,7 @@ export const _CardSelectionInput = (props: Props): * => {
                                         {card.label}
                                     </Text>
                                     <View style={style.row}>
-                                        <Icon name={card.icon} width={25} height={25} fill={card.iconColor || '#000'}
+                                        <Icon name={card.icon} width={30} height={30} fill={card.iconColor || '#000'}
                                               style={style.icon}/>
                                     </View>
                                 </TouchableOpacity>

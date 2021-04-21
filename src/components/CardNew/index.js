@@ -36,7 +36,7 @@ const CardNew = (props: Props) => {
         return (
             <TouchableOpacity  onPress={()=>{}}>
                 <View style={style.touchable}>
-                <ImageBackground source={props.image} style={{width:"100%",height:"100%",}}  imageStyle={{borderRadius:20}}>
+                <ImageBackground source={props.image} style={{width:"100%",}}  imageStyle={{borderRadius:20}}>
                <View style={style.card}>
 {/*<View style={style.icon}>*/}
 

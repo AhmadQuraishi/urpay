@@ -31,7 +31,7 @@ class AppStyles {
     supporting_color_1 = '#1445b9';
     supporting_color_2 = '#071e74';
     supporting_color_3 = '#47c7ec';
-    supporting_color_4 = '#47c6b4';
+    supporting_color_4 = '#000928';
     supporting_color_5 = '#85b8fd';
 
     base_color_1 = '#000000';

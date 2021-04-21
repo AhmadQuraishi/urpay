@@ -634,7 +634,9 @@ export const en = {
                 ' \n' +
                 '- Resolution period (60-day maximum)\n' +
                 '- Wrong dispute fee (SAR 50)',
-            17:'One of the Currencies should be SAR'
+            17:'One of the Currencies should be SAR',
+            18:'In case of lack of available funds, a top up will automatically occur from the source account to complete the payment',
+            19:'Helps you manage expenses by deciding where, when and how money is used'
 
         },
     },

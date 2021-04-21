@@ -50,6 +50,7 @@ export const PrivateRoutes = {
         CARD_AUTOFUND: 'card_auto_fund',
         TRANSACTIONS: 'transaction_cards',
         TRANSACTION_DETAILS: 'transaction_Details',
+        CARD_DETAILS:'card_details'
 
     },
     REQUEST_MONEY: {

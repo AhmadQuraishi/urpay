@@ -5,21 +5,21 @@ import {AppStyles} from "../../App.style";
 const leftMargin = 20;
 const style = StyleSheet.create({
     touchable:{
-        height:"65%",
+        height:"60%",
         width:"50%",
-        borderRadius:20,
+      //  borderRadius:20,
         backgroundColor:AppStyles.supporting_color_2,
     },
 card:{
   //flex:1,
    //  height:"65%",
    //  width:"50%",
-    backgroundColor:AppStyles.supporting_color_2,
-    borderRadius:20,
-    padding:10,
+   // backgroundColor:AppStyles.supporting_color_2,
+   // borderRadius:20,
+   // padding:10,
     justifyContent:"center",
     alignItems:"flex-start",
-    paddingBottom:20,
+    //paddingBottom:20,
 },
     sim:{
 

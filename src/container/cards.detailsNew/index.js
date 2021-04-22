@@ -85,7 +85,7 @@ export const Card_Details = (props: Props) => {
                                   vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
                                   priority={props.route.params.priority}/>
 
-                <Cards_Actions vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} navigation={navigate}/>
+                <Cards_Actions vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} navigation={props.navigation}/>
             </View>:<ActivityIndicator/>}
                        </ScrollView>
         </View>

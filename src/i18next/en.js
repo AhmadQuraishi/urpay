@@ -613,6 +613,7 @@ export const en = {
         countries: 'Countries',
         paymentControl: 'Payment Control',
         cardStatus: 'Card Status',
+        security:'Card Security',
         messages: {
             1: 'Please enter the code sent to mobile number',
             2: 'Please set your 4 digit pin code',

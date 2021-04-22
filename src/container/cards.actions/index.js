@@ -26,7 +26,9 @@ export const Cards_Actions = (props: Props) => {
 
     }
     const cardSecurity=()=>{
-
+        props.navigation.push(PrivateRoutes.CARDS.CARD_SECURITY,{
+            vPan: props.vPan,
+        });
     }
     const limits=()=>{
 

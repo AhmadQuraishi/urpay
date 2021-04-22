@@ -12,6 +12,7 @@ import {_CardSelectionInput} from './cardSelection.input';
 import {_AddNewCard} from './cardSelection.add';
 import Card from '../../components/Card';
 import {Util} from '../../util';
+import {_AddCardConfirmation} from './cardSelection.add.confirm';
 
 type Props = {};
 export const _CardSelection = (props: Props): * => {
@@ -21,25 +22,41 @@ export const _CardSelection = (props: Props): * => {
     const animationRef = React.useRef(new Animated.Value(0)).current;
 
     React.useEffect(() => {
-        if (isAddNewCard === true) {
-            Animated.timing(animationRef, {
-                toValue: 1,
-                duration: 250,
-                useNativeDriver: true,
-            }).start();
-        } else {
-            Animated.timing(animationRef, {
-                toValue: 0,
-                duration: 250,
-                useNativeDriver: true,
-            }).start();
+        console.log('---', TopupCardsContextState);
+        if (!TopupCardsContextState?.cardManage?.cardPage) {
+            return;
         }
-    }, [isAddNewCard]);
+        switch (TopupCardsContextState.cardManage.cardPage) {
+            case 'addNewCard':
+                Animated.timing(animationRef, {
+                    toValue: 1,
+                    duration: 250,
+                    useNativeDriver: true,
+                }).start();
+                break;
+            case 'addNewCardConfirm':
+                Animated.timing(animationRef, {
+                    toValue: 2,
+                    duration: 250,
+                    useNativeDriver: true,
+                }).start();
+                break;
+            case 'addNewCardResult':
+                Animated.timing(animationRef, {
+                    toValue: 3,
+                    duration: 250,
+                    useNativeDriver: true,
+                }).start();
+                break;
+            default:
+                Animated.timing(animationRef, {
+                    toValue: 0,
+                    duration: 250,
+                    useNativeDriver: true,
+                }).start();
+        }
+    }, [TopupCardsContextState]);
 
-    const addNewCard = () => {
-        Util.Functions.LayoutAnimation('easeInEaseOut');
-        setIsAddNewCard(true);
-    };
 
     const onLayout = ({nativeEvent}) => {
         console.log(nativeEvent.layout.width);
@@ -50,10 +67,16 @@ export const _CardSelection = (props: Props): * => {
     const onSubmit = () => {
 
     };
+
     return (
         <Animated.View onLayout={onLayout} style={{
             flexDirection: 'row',
-            transform: [{translateX: animationRef.interpolate({inputRange: [0, 1], outputRange: [0, -screenWidth]})}],
+            transform: [{
+                translateX: animationRef.interpolate({
+                    inputRange: [0, 1, 2, 3],
+                    outputRange: [0, -screenWidth, -screenWidth * 2, -screenWidth * 3],
+                }),
+            }],
         }}>
             {
                 screenWidth === null ? null :
@@ -68,11 +91,19 @@ export const _CardSelection = (props: Props): * => {
                                 <Button_Icon icon={'Cancel'} color={AppStyles.primary_color_3} size={15}
                                              onPress={TopupCardsContextState.close}/>
                             </View>
-                            <_CardSelectionInput addNewCardAction={addNewCard}/>
+                            <_CardSelectionInput/>
                             <Button label={'Next'} action={onSubmit} type={'primary'} style={style.submitButton}/>
                         </Card>
                         <Card style={{width: screenWidth}}>
-                            {isAddNewCard && <_AddNewCard/>}
+                            {
+                                TopupCardsContextState?.cardManage?.cardPage === 'addNewCard' && <_AddNewCard/>
+                            }
+                        </Card>
+                        <Card style={{width: screenWidth}}>
+                            {
+                                TopupCardsContextState?.cardManage?.cardPage === 'addNewCardConfirm' &&
+                                <_AddCardConfirmation/>
+                            }
                         </Card>
                     </>
             }

@@ -13,13 +13,20 @@ import Switcher from '../../components/inputFields/Switcher';
 import {Util} from '../../util';
 import {Cards_CreditCard} from '../../components/Cards.CreditCard';
 import {SetToast} from '../../redux/redux.actions/setToast';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import {useTranslation} from 'react-i18next';
+import type {CreditCardDetailsType} from '../../util/types';
+import API from '../../api';
+import type {Topup_CardsContextType} from './index.type';
+import type {TopupOptionsContextType} from '../topup.options/index.type';
+import {TopupOptionsContext} from '../topup.options';
+import type {ReducerTypes} from '../../redux/redux.reducers';
 
 type Props = {};
-export const _AddNewCard = (props: Props) => {
-
-
+export const _AddNewCard = (props: Props): * => {
+    const TopupCards_ContextState: Topup_CardsContextType = React.useContext(TopupCards_ContextState);
+    const TopupOptionsContextState: TopupOptionsContextType = React.useContext(TopupOptionsContext);
+    const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
     const {t} = useTranslation();
     const [saveCard, setSaveCard] = React.useState(false);
@@ -47,15 +54,37 @@ export const _AddNewCard = (props: Props) => {
     }, []);
 
     const onSubmit = (values) => {
-        const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
-        if (cardType === false) {
-            dispatch(SetToast(t('topUp.messages.5'), 'warning', false));
-            return Promise.resolve();
-        } else {
-            console.log('here ');
-            props.onSubmit({...values, saveCard: saveCard});
-            return Promise.resolve();
-        }
+        return new Promise(async (resolve, reject) => {
+            const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
+            if (cardType === false) {
+                dispatch(SetToast(t('topUp.messages.5'), 'warning', false));
+                return Promise.resolve();
+            } else {
+                try {
+                    const amount = parseFloat(TopupOptionsContextState.amt);
+                    const response = await API.API_Calls.Payments.validateCardTopUp({
+                        amt: amount,
+                        cardNetwork: cardType,
+                        currency: Util.Constants.CURRENCY,
+                        walletNum: reduxState.UserDetails.wallets[0].id,
+                    });
+                    if (response.withError === true) {
+                        dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+                    } else {
+                        const fees = parseFloat(response.body[0].feeAmt.value);
+                        const vat = parseFloat(response.body[0].vatAmt.value);
+
+                        Util.Functions.LayoutAnimation('easeInEaseOut');
+
+                        const total = fees + vat + amount;
+                        console.log('here is the total', total);
+                        // setValidateData(prev => ({fee: fees, vat: vat, total: total}));
+                    }
+                } catch (e) {
+                    dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+                }
+            }
+        });
     };
 
     return (
@@ -117,19 +146,22 @@ export const _AddNewCard = (props: Props) => {
                                         <Switcher
                                             value={saveCard}
                                             upperFunction={(value) => {
+                                                Util.Functions.LayoutAnimation('easeInEaseOut');
                                                 setSaveCard(value);
                                             }}
                                         />
                                     </View>
-                                    {saveCard && <Field forwardRef={refsList.cardAlias}
-                                                        name={'cardAlias'}
-                                                        component={InputField}
-                                                        label={'Nik Name'}
-                                                        disabled={!saveCard}
-                                                        blurOnSubmit={false}
-                                                        placeholder={'NikName'}
-                                                        style={style.field}
-                                                        maxLength={16}/>}
+                                    {
+                                        saveCard && <Field forwardRef={refsList.cardAlias}
+                                                           name={'cardAlias'}
+                                                           component={InputField}
+                                                           label={'Nik Name'}
+                                                           disabled={!saveCard}
+                                                           blurOnSubmit={false}
+                                                           placeholder={'NikName'}
+                                                           style={style.field}
+                                                           maxLength={16}/>
+                                    }
                                     {
                                         saveCard &&
                                         <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
@@ -145,7 +177,8 @@ export const _AddNewCard = (props: Props) => {
                                                 }}
                                             />
                                         </View>}
-                                    <Button label={'Submit'} action={handleSubmit} type={'primary'}
+                                    <Button label={'Submit'} action={handleSubmit} disabled={isSubmitting}
+                                            loading={isSubmitting} type={'primary'}
                                             style={{marginTop: 30, marginBottom: 30}}/>
                                     <View style={{flex: 1}}/>
                                 </View>

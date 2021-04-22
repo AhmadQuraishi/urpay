@@ -10,13 +10,17 @@ type Props = {
 };
 export const Topup_CardsContext = React.createContext({});
 export const Topup_Cards = (props: Props): * => {
-    const [isAddCardOpen, setIsAddCardOpen] = React.useState(false);
+    const [cardPage, setCardPage] = React.useState<'addNewCard' | 'addNewCardConfirm' | 'addNewCardResult'>(null);
+    const [validationData, setValidationData] = React.useState({fees: 0, vat: 0, total: 0});
 
 
     return (
         <View style={style.mainContainer}>
             <Topup_CardsContext.Provider
-                value={{close: props.onClose, cardManage: {isAddCardOpen, setIsAddCardOpen}}}>
+                value={{
+                    close: props.onClose,
+                    cardManage: {cardPage, setCardPage, validation: {validationData, setValidationData}},
+                }}>
                 <_CardSelection/>
             </Topup_CardsContext.Provider>
         </View>

@@ -15,8 +15,8 @@ export type ButtonProps = {
     loading?: boolean,
     disabled?: boolean,
     action: () => void,
-    icon: string,
-    iconFill: string,
+    icon?: string,
+    iconFill?: string,
 };
 
 const Button = (props: ButtonProps) => {

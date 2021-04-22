@@ -7,11 +7,12 @@ import {AppStyles} from '../../App.style';
 import Icon from '../../components/Icons';
 import {Util} from '../../util';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
+import type {Topup_CardsContextType} from './index.type';
+import {Topup_CardsContext} from './index';
 
-type Props = {
-    addNewCardAction: ()=>void,
-};
+type Props = {};
 export const _CardSelectionInput = (props: Props): * => {
+    const TopupCardsContextState: Topup_CardsContextType = React.useContext(Topup_CardsContext);
     const [isOpen, setIsOpen] = React.useState(false);
     const [cardsList, setCardsList] = React.useState<null | { id: string, label: string, icon: string, iconColor: string }[]>(null);
 
@@ -32,6 +33,12 @@ export const _CardSelectionInput = (props: Props): * => {
         setIsOpen(!isOpen);
     };
 
+    const addNewCard = () => {
+        Util.Functions.LayoutAnimation('easeInEaseOut');
+        console.log('ADDD');
+        TopupCardsContextState.cardManage.setCardPage('addNewCard');
+    };
+
 
     return (
         <View style={style.mainContainer}>
@@ -47,7 +54,7 @@ export const _CardSelectionInput = (props: Props): * => {
             {
                 isOpen === true &&
                 <View>
-                    <TouchableOpacity onPress={props.addNewCardAction} style={style.row}>
+                    <TouchableOpacity onPress={addNewCard} style={style.row}>
                         <Text size={4} weight={'regular'} color={AppStyles.base_color_1}>
                             Add new card
                         </Text>

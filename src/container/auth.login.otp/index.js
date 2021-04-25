@@ -93,7 +93,9 @@ export const Login_OTP = (props: Props): any => {
                 });
                 setSubmitting(false);
                 if (response.withError === true) {
-                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                    props.navigation.navigate(PublicRoutes.AUTHENTICATION.LOGIN_CHANGE_MOBILE_VERIFICATION);
+                    return;
+                    // dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 } else {
                     if (response.body.status === API.CONSTANTS.EXECUTE_ARB_RES_STATUS.SUCCESS) {
                         props.navigation.navigate(PublicRoutes.AUTHENTICATION.LOGIN_PASSCODE);

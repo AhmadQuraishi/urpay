@@ -21,6 +21,7 @@ import PageContainer from "../PageContainer";
 import { AppHeader } from "../AppHeader";
 import style from "../QRModal/style";
 import { Pages_ScanQR } from "../Pages.scanQR";
+import style from "../../container/profile/style";
 
 
 type Props = {
@@ -31,7 +32,8 @@ type Props = {
 export const Pages_AddCreditCard = (props: Props) => {
   const dispatch = useDispatch();
   const { t } = useTranslation();
-  const refsList = { cardName: React.useRef(), expiry: React.useRef(), cvv: React.useRef() };
+  const [saveCard,setSaveCard]=React.useState(false)
+    const refsList = { cardName: React.useRef(), expiry: React.useRef(), cvv: React.useRef(),cardAlies:React.useRef() };
   const [isCameraOpen, setIsCameraOpen] = React.useState(false);
   const [cardDetails, setCardDetails] = React.useState({ num: "", name: "" });
   const [previousCardInfo, setPreviousCardInfo] = React.useState(null);
@@ -74,12 +76,13 @@ export const Pages_AddCreditCard = (props: Props) => {
 
 
   const onSubmit = (values) => {
-    const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
+    console.log('here are values',values);const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
     if (cardType === false) {
       dispatch(SetToast(t("topUp.messages.5"), "warning", false));
       return Promise.resolve();
     } else {
-      props.onSubmit(values);
+      console.log("here ");
+            props.onSubmit({...values,saveCard:saveCard});
       return Promise.resolve();
     }
   };

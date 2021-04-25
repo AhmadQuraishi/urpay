@@ -118,7 +118,16 @@ export const Cards_Transaction_Details = (props) => {
     // return;
 
     props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE,
-      { data: props.route.params.data, cardDetails: props.route.params.cardDetails });
+      {  cardDetails: props.route.params.cardDetails
+      ,vpan: props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
+        tLogID:props.route.params.data.tLogID,
+        amountNotEdited:props.route.params.data.amountNotEdited,
+        currency:props.route.params.data.currency,
+        currencyCode:props.route.params.currencyCode,
+        accountNumber:props.route.params.data.accountNumber,
+
+
+      });
   };
 
   const actionsList = () => {

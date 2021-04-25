@@ -7,6 +7,7 @@ export const PrivateRoutes = {
         PROFILE: 'Profile',
         TOP_UP_LIST: 'TopupList',
         TOP_UP_ENTER_AMOUNT: 'TopupEnterAmount',
+        TOP_UP_LOYALTY_CARDS:'TopupLoyaltyCards',
         TOP_CARD_MANAGEMENT: 'TopupCardManage',
         TOP_UP_SUCCESS: 'TopupSuccess',
         PROFILE_KYC: 'ProfileKYC',
@@ -25,6 +26,7 @@ export const PrivateRoutes = {
         SPLIT_BILL: 'SplitBill',
         PROFILE_MANAGE_DEVICES: 'ProfileManageDevices',
         MONEYGRAM_CANCEL: 'mgCancel',
+        ProfileManageCards:"ProfileManageCards"
     },
     CARDS: {
         CARDS_LIST: 'Cards', ADD_NEW: 'addNewCard',

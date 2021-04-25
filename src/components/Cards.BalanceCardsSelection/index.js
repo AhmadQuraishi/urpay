@@ -128,7 +128,7 @@ export class Cards_BalanceCardsSelection extends React.Component<Props, States> 
                                     transform: this.transformTransition(index),
                                 }}>
                                     <Cards_BalanceCards amt={card.amt} currency={card.currency} label={card.label}
-                                                        action={card.action}
+                                                        action={card.action} solidBackGround={true}
                                                         actionText={card.actionText}/>
                                 </Animated.View>
                             </PanGestureHandler>

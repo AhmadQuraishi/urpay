@@ -115,7 +115,7 @@ export const Cards = (props: Props) => {
     const callAPI = async (pageNumber = 0) => {
         try {
             const response = await API.API_Calls.Cards.getCardsListInquiry(
-              { consumerId: reduxState.UserDetails.consumerId },
+                { consumerId: reduxState.UserDetails.consumerId },
             );
 
             if (response.withError === true) {
@@ -126,6 +126,8 @@ export const Cards = (props: Props) => {
                 if (response.body?.cardDetailsList) {
                     newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
                     setData(newData);
+                }else{
+                    setData([]);
                 }
 
                 startAnimation(newData.length);
@@ -148,7 +150,6 @@ export const Cards = (props: Props) => {
             }
         }
     };
-
     const getCardDetails = async (cardVpan) => {
         setvPan(cardVpan);
 
@@ -161,9 +162,7 @@ export const Cards = (props: Props) => {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
                 setCardDetails(response.body);
-                console.log("__________expiryDate____________");
-                console.log(dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate));
-                console.log("__________expiryDate____________");
+
                 // let renewDate = await dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate)
                 setCardDetailsProp({
                     earned: response.body.accountDetailsList[0].accountDetails.availableBalance,
@@ -201,7 +200,7 @@ export const Cards = (props: Props) => {
                     // duration: 1000,
                     useNativeDriver: true,
                 }));
-            ySize = ySize + 50;
+            ySize = ySize + 100;
             setTop(ySize);
         }
         setAnimationListTransform(transformArray);
@@ -271,7 +270,7 @@ export const Cards = (props: Props) => {
         for (let x = 0; x < data.length; x++) {
 
             transformArray.push(Animated.spring(animationListTransform[index], {
-                toValue: {x: 0, y: 40 - (300 * index)},
+                toValue: {x: 0, y: 40 - (68 * index)},
                 // duration: 1500,
                 useNativeDriver: true,
             }));
@@ -421,12 +420,14 @@ export const Cards = (props: Props) => {
                                       </View>
                                 }
 
-                            </> : <><Cards_Empty /></>)
+                            </> : <><Cards_Empty/><View style={[style.addButton, { top: top, paddingBottom: 20 }]}>
+                                <AddCardButton top={top} title={"Add New Card"} onPress={addNewCard} />
+                            </View></>)
                     }
                     {
                         cardDetails ?
                             <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails}
-                                           top={topDetails} priority={priority} setPriority={setPriority}/> : null
+                                           top={topDetails} priority={priority} setPriority={setPriority} cardType={cardDetails.cardDetailsList[0].cardProduct.productCode}/> : null
                     }
                 </CardDetailsContext.Provider>
 

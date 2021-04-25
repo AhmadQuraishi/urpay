@@ -188,8 +188,10 @@ export const MangeCards = (props: Props) => {
     };
 
     const goBack = () => {
-        props.navigation.reset({index: 0, routes: [{name: PrivateRoutes.DASHBOARD.PROFILE}]});
-        ;
+        props.navigation.reset({
+            index: 0,
+            routes: [{name: PrivateRoutes.DASHBOARD.DASHBOARD}, {name: PrivateRoutes.DASHBOARD.PROFILE}],
+        });
     };
 
     const onClose = () => {

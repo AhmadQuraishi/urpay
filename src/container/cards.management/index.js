@@ -77,22 +77,22 @@ export const Cards_Management = (props: Props) => {
 
     return (
         <View style={{marginHorizontal:5,margin:5,}}>
-            <Card onPress={()=>{}} style={{marginBottom:10}}>
-                <View style={{
-                    flexDirection: 'row',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    // marginBottom: 20,
-                    padding: 10,
-                }}><View style={{width:"80%"}}>
-                    <Text size={6} type={'label'} style={{paddingBottom:10,}}>Payment Control</Text>
-                    <Text size={2} type={'label'} style={{color:AppStyles.base_color_4,}}>{t("cards.messages.19")}</Text>
-                </View>
+            {/*<Card onPress={()=>{}} style={{marginBottom:10}}>*/}
+            {/*    <View style={{*/}
+            {/*        flexDirection: 'row',*/}
+            {/*        justifyContent: 'space-between',*/}
+            {/*        alignItems: 'center',*/}
+            {/*        // marginBottom: 20,*/}
+            {/*        padding: 10,*/}
+            {/*    }}><View style={{width:"80%"}}>*/}
+            {/*        <Text size={6} type={'label'} style={{paddingBottom:10,}}>Payment Control</Text>*/}
+            {/*        <Text size={2} type={'label'} style={{color:AppStyles.base_color_4,}}>{t("cards.messages.19")}</Text>*/}
+            {/*    </View>*/}
 
-                    <Switcher value={switchControl}
-                              upperFunction={()=>{}}/>
-                </View>
-            </Card>
+            {/*        <Switcher value={switchControl}*/}
+            {/*                  upperFunction={()=>{}}/>*/}
+            {/*    </View>*/}
+            {/*</Card>*/}
             <Card onPress={()=>{}} style={{marginBottom:10,padding:10}}>
             <View style={{
                 flexDirection: 'row',

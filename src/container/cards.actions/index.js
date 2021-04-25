@@ -23,7 +23,8 @@ export const Cards_Actions = (props: Props) => {
 
 
     const reorderCard=()=>{
-
+        dispatch(SetComingSoon(true));
+        return;
     }
     const cardSecurity=()=>{
         props.navigation.push(PrivateRoutes.CARDS.CARD_SECURITY,{
@@ -31,7 +32,8 @@ export const Cards_Actions = (props: Props) => {
         });
     }
     const limits=()=>{
-
+        dispatch(SetComingSoon(true));
+        return;
     }
     const changePin=()=>{
         props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN_OTP,{
@@ -39,7 +41,8 @@ export const Cards_Actions = (props: Props) => {
         });
     }
     const cardBenefits=()=>{
-
+        dispatch(SetComingSoon(true));
+        return;
     }
     const lostCard=()=>{
 

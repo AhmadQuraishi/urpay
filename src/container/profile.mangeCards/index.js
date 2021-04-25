@@ -65,14 +65,15 @@ export const MangeCards = (props: Props) => {
       return({elm:element,index:index})}})
 
       console.log("here is the primary",defaultCard);
-
-      savedCardList.unshift(defaultCard)
-
+if(defaultCard!==undefined) {
+  savedCardList.unshift(defaultCard)
+}
 
       setSavedCards(savedCardList);
       setLoading(false);
 
     } catch (e) {
+      console.log("e",e);
       setLoading(false);
       return dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
 

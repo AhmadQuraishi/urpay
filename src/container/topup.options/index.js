@@ -15,7 +15,7 @@ export const TopupOptionsContext: TopupOptionsContextType = React.createContext(
 export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
     const [isOpen, setIsOpen] = React.useState(false);
     const [selectedTopupOption, setSelectedTopupOption] = React.useState(null);
-    const enteredAmt = React.useRef(0);
+    const [enteredAmt, setEnteredAmt] = React.useState(0);
     const paddingHorizontal = React.useRef(10).current;
 
 
@@ -46,7 +46,8 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
                 <TopupOptionsContext.Provider
                     value={{
                         paddingHorizontal: paddingHorizontal,
-                        amt: enteredAmt.current,
+                        amt: enteredAmt,
+                        setEnteredAmt: setEnteredAmt,
                         topupOptions: {selectedTopupOption, setSelectedTopupOption},
                     }}>
                     <View style={style.mainContainer}>

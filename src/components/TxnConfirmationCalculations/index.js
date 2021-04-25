@@ -27,7 +27,7 @@ export const TxnConfirmationCalculations = (props: Props): * => {
                         </Text>
                         {
                             x.type === 'amount' ?
-                                <Amount amount={x.value} isNumberBold={true}
+                                <Amount amount={Util.Functions.MoneyFormat(x.value)} isNumberBold={true}
                                         currency={x.currency || Util.Constants.CURRENCIES_LIST.SAR}
                                         amountSize={6} currencySize={1}/>
                                 :

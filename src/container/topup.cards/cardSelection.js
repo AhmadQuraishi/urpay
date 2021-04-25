@@ -96,7 +96,7 @@ export const _CardSelection = (props: Props): * => {
                                     TopupCardsContextState?.cardManage?.cardPage === 'addNewCard' && <_AddNewCard/>
                                 }
                             </Card>
-                            <View style={{width:screenWidth}}>
+                            <View style={{width: screenWidth}}>
                                 <Card>
                                     {
                                         TopupCardsContextState?.cardManage?.cardPage === 'addNewCardConfirm' &&
@@ -105,6 +105,9 @@ export const _CardSelection = (props: Props): * => {
                                 </Card>
                                 <ConfirmSlider onConfirm={onSubmit} isDisabled={false} placeholder={'Slide to Pay'}/>
                             </View>
+                            <Card style={{width: screenWidth}}>
+
+                            </Card>
                         </>
                 }
             </Animated.View>

@@ -49,6 +49,7 @@ export const Dashboard_TopSection = (props: Props): * => {
       firebase.app(); // if already initialized, use that one
     }
 
+
   },[]);
     // const config = {
     //   apiKey: "AIzaSyBa4DlyvSx1yxyebmWvzbvC7s3UqmrqIOA",

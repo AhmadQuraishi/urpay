@@ -65,10 +65,11 @@ export const Chat_Item = (props: Props) => {
       .ref("messages")
       .child(mobileNumber) //this is the current user phone
       .child(phone)
+      // .limitToLast(20)
     dbValue.on("value", function(snapshot) {
       console.log(snapshot)
       snapshot.forEach(function(child) {
-        console.log("this is the child ref",child.ref)
+        // console.log("this is the child ref",child.ref)
         child.ref.update({
           readStatus: true
         });
@@ -124,6 +125,7 @@ export const Chat_Item = (props: Props) => {
         time: firebase.database.ServerValue.TIMESTAMP,
         from: mobileNumber,
         readStatus: true,
+
       };
       updates[
       "messages/" + mobileNumber + "/" + phone + "/" + messageID

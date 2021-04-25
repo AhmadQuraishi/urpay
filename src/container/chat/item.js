@@ -114,6 +114,7 @@ export const Chat_Item = (props: Props) => {
         .child(phone) //this is the person you chat with
         .push().key;
       let updates = {};
+      let updatesAnotherUser = {};
       let messageAnotherUser = {
         message: textMessage,
         time: firebase.database.ServerValue.TIMESTAMP,
@@ -130,12 +131,15 @@ export const Chat_Item = (props: Props) => {
       updates[
       "messages/" + mobileNumber + "/" + phone + "/" + messageID
         ] = yourMessage;
-      updates[
+      updatesAnotherUser[
       "messages/" + phone + "/" + mobileNumber + "/" + messageID
         ] = messageAnotherUser;
       firebase.database()
         .ref()
         .update(updates);
+      firebase.database()
+        .ref()
+        .update(updatesAnotherUser);
       setTextMessage("");
 
 

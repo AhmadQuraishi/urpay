@@ -21,7 +21,7 @@ import PageContainer from "../PageContainer";
 import { AppHeader } from "../AppHeader";
 import style from "../QRModal/style";
 import { Pages_ScanQR } from "../Pages.scanQR";
-import style from "../../container/profile/style";
+// import style from "../../container/profile/style";
 
 
 type Props = {

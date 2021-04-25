@@ -190,8 +190,9 @@ export const Chat = (props: Props) => {
           {/*<View><Text>{item.numUpdated}</Text></View>*/}
           <View>
             <Text>
-              {/*{item.counter}*/}
-              <Icon name={"MarketPlace"} width={25} height={25} fill={AppStyles.primary_color_2} ><View><Text>5</Text></View></Icon >
+              {item.counter}
+              {/*<Icon name={"MarketPlace"} width={25} height={25} fill={AppStyles.primary_color_2} ></Icon >*/}
+
             </Text>
           </View>
           <View>

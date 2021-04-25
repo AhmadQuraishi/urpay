@@ -46,7 +46,7 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
                 <TopupOptionsContext.Provider
                     value={{
                         paddingHorizontal: paddingHorizontal,
-                        amt: enteredAmt,
+                        amt: enteredAmt.current,
                         topupOptions: {selectedTopupOption, setSelectedTopupOption},
                     }}>
                     <View style={style.mainContainer}>

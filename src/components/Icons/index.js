@@ -130,6 +130,7 @@ import TopupCurve from '../../assets/icons/topupCurve.svg';
 import RajhiLogo from '../../assets/icons/RajhiLogo.svg';
 import Cashback from '../../assets/icons/Cashback.svg';
 import Voucher from '../../assets/icons/Voucher.svg';
+import SliderIcon from '../../assets/icons/SliderIcon.svg';
 
 //new design
 import DashboardProfileHeader from '../../assets/icons/dashboard_profile_header.svg';
@@ -142,7 +143,6 @@ import Delete from '../../assets/icons/delete.svg';
 import Android from '../../assets/icons/android.svg';
 import SarieLogo from '../../assets/icons/SARIE-logoicon.svg';
 import IOS from '../../assets/icons/apple.svg';
-
 
 
 type Props = {
@@ -419,13 +419,16 @@ function Icon(props: Props): any {
                                style={[style]}/>;
         case 'RajhiLogo':
             return <RajhiLogo {...props} width={width} height={height} fill={fill}
-                               style={[style]}/>;
+                              style={[style]}/>;
         case 'Cashback':
             return <Cashback {...props} width={width} height={height} fill={fill}
-                              style={[style]}/>;
+                             style={[style]}/>;
         case 'Voucher':
             return <Voucher {...props} width={width} height={height} fill={fill}
-                             style={[style]}/>;
+                            style={[style]}/>;
+        case 'SliderIcon':
+            return <SliderIcon {...props} width={width} height={height} fill={fill}
+                            style={[style]}/>;
 
         //=================================== LOTTIE ========================
         case 'Animation_Profile':
@@ -489,12 +492,12 @@ function Icon(props: Props): any {
                             style={style}/>
             );
 
-        case "Empty_Saved_Cards":
-            return(
-            <LottieView source={require("../../assets/icons/saved-credit-card")} speed={1}
-                        autoPlay
-                        loop={true}
-                        style={style}/>)
+        case 'Empty_Saved_Cards':
+            return (
+                <LottieView source={require('../../assets/icons/saved-credit-card')} speed={1}
+                            autoPlay
+                            loop={true}
+                            style={style}/>);
 
 
         default:

@@ -5,6 +5,11 @@ const style = StyleSheet.create({
     field: {
         marginBottom: 15,
     },
+    closeButton: {
+        position: 'absolute',
+        right: 10,
+        top: 10,
+    },
 });
 
 export default style;

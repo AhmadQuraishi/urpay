@@ -5,7 +5,7 @@ import style from './cardSelection.add.style';
 import Card from '../../components/Card';
 import {Form} from '../../components/Form';
 import FormBody from '../../components/FormBody';
-import {Field} from 'formik';
+import {Field, replace} from 'formik';
 import InputField from '../../components/inputFields/TextInputField';
 import Button from '../../components/Button';
 import Text from '../../components/Text';
@@ -21,11 +21,14 @@ import type {Topup_CardsContextType} from './index.type';
 import type {TopupOptionsContextType} from '../topup.options/index.type';
 import {TopupOptionsContext} from '../topup.options';
 import type {ReducerTypes} from '../../redux/redux.reducers';
+import {Topup_CardsContext} from './index';
+import {Button_Icon} from '../../components/Button.Icon';
+import {AppStyles} from '../../App.style';
 
 type Props = {};
 export const _AddNewCard = (props: Props): * => {
-    const TopupCards_ContextState: Topup_CardsContextType = React.useContext(TopupCards_ContextState);
-    const TopupOptionsContextState: TopupOptionsContextType = React.useContext(TopupOptionsContext);
+    const topupCards_ContextState: Topup_CardsContextType = React.useContext(Topup_CardsContext);
+    const topupOptionsContextState: TopupOptionsContextType = React.useContext(TopupOptionsContext);
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
     const {t} = useTranslation();
@@ -53,15 +56,21 @@ export const _AddNewCard = (props: Props): * => {
         return value;
     }, []);
 
+
+    const onCancel = () => {
+        console.log('CANCEL');
+        topupCards_ContextState.cardManage.setCardPage(null);
+    };
+
     const onSubmit = (values) => {
         return new Promise(async (resolve, reject) => {
             const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
             if (cardType === false) {
                 dispatch(SetToast(t('topUp.messages.5'), 'warning', false));
-                return Promise.resolve();
+                return resolve();
             } else {
                 try {
-                    const amount = parseFloat(TopupOptionsContextState.amt);
+                    const amount = parseFloat(topupOptionsContextState.amt);
                     const response = await API.API_Calls.Payments.validateCardTopUp({
                         amt: amount,
                         cardNetwork: cardType,
@@ -69,7 +78,8 @@ export const _AddNewCard = (props: Props): * => {
                         walletNum: reduxState.UserDetails.wallets[0].id,
                     });
                     if (response.withError === true) {
-                        dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+                        console.log(response.errorCode);
+                        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     } else {
                         const fees = parseFloat(response.body[0].feeAmt.value);
                         const vat = parseFloat(response.body[0].vatAmt.value);
@@ -77,11 +87,20 @@ export const _AddNewCard = (props: Props): * => {
                         Util.Functions.LayoutAnimation('easeInEaseOut');
 
                         const total = fees + vat + amount;
-                        console.log('here is the total', total);
+                        topupCards_ContextState.cardManage.validation.setValidationData({fees, vat, total});
+                        topupCards_ContextState.cardManage.setCardPage('addNewCardConfirm');
                         // setValidateData(prev => ({fee: fees, vat: vat, total: total}));
                     }
                 } catch (e) {
+                    console.log('e', e);
+                    topupCards_ContextState.cardManage.validation.setValidationData({
+                        fees: '23',
+                        vat: '1',
+                        total: '50',
+                    });
+                    topupCards_ContextState.cardManage.setCardPage('addNewCardConfirm');
                     dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+                    return resolve();
                 }
             }
         });
@@ -103,6 +122,9 @@ export const _AddNewCard = (props: Props): * => {
                         <KeyboardAvoidingView enabled behavior={Platform.OS === 'ios' ? 'padding' : null}
                                               style={{flexGrow: 1}} keyboardVerticalOffset={150}>
                             <FormBody handleKeyboard={false} backgroundColor={'transparent'}>
+                                <Button_Icon icon={'Cancel'} color={AppStyles.primary_color_3} size={15}
+                                             style={style.closeButton}
+                                             onPress={onCancel}/>
                                 <View>
                                     <Field name={'cardHolderName'}
                                            component={InputField}

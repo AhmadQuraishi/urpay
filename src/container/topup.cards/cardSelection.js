@@ -13,100 +13,101 @@ import {_AddNewCard} from './cardSelection.add';
 import Card from '../../components/Card';
 import {Util} from '../../util';
 import {_AddCardConfirmation} from './cardSelection.add.confirm';
+import {ConfirmSlider} from '../../components/ConfirmSlider';
 
 type Props = {};
 export const _CardSelection = (props: Props): * => {
-    const TopupCardsContextState: Topup_CardsContextType = React.useContext(Topup_CardsContext);
-    const [screenWidth, setScreenWidth] = React.useState(null);
-    const [isAddNewCard, setIsAddNewCard] = React.useState(false);
-    const animationRef = React.useRef(new Animated.Value(0)).current;
+        const TopupCardsContextState: Topup_CardsContextType = React.useContext(Topup_CardsContext);
+        const [screenWidth, setScreenWidth] = React.useState(null);
+        const [isAddNewCard, setIsAddNewCard] = React.useState(false);
+        const animationRef = React.useRef(new Animated.Value(0)).current;
 
-    React.useEffect(() => {
-        console.log('---', TopupCardsContextState);
-        if (!TopupCardsContextState?.cardManage?.cardPage) {
-            return;
-        }
-        switch (TopupCardsContextState.cardManage.cardPage) {
-            case 'addNewCard':
-                Animated.timing(animationRef, {
-                    toValue: 1,
-                    duration: 250,
-                    useNativeDriver: true,
-                }).start();
-                break;
-            case 'addNewCardConfirm':
-                Animated.timing(animationRef, {
-                    toValue: 2,
-                    duration: 250,
-                    useNativeDriver: true,
-                }).start();
-                break;
-            case 'addNewCardResult':
-                Animated.timing(animationRef, {
-                    toValue: 3,
-                    duration: 250,
-                    useNativeDriver: true,
-                }).start();
-                break;
-            default:
-                Animated.timing(animationRef, {
-                    toValue: 0,
-                    duration: 250,
-                    useNativeDriver: true,
-                }).start();
-        }
-    }, [TopupCardsContextState]);
-
-
-    const onLayout = ({nativeEvent}) => {
-        console.log(nativeEvent.layout.width);
-        setScreenWidth(nativeEvent.layout.width);
-    };
-
-
-    const onSubmit = () => {
-
-    };
-
-    return (
-        <Animated.View onLayout={onLayout} style={{
-            flexDirection: 'row',
-            transform: [{
-                translateX: animationRef.interpolate({
-                    inputRange: [0, 1, 2, 3],
-                    outputRange: [0, -screenWidth, -screenWidth * 2, -screenWidth * 3],
-                }),
-            }],
-        }}>
-            {
-                screenWidth === null ? null :
-                    <>
-                        <Card style={{width: screenWidth, padding: 10}}>
-                            <View style={style.row}>
-                                <View style={style.iconContainer}>
-                                    <Icon name={'Visa'} width={30} height={30} fill={'blue'} style={style.icon}/>
-                                    <Icon name={'Mastercard'} width={30} height={30} style={style.icon}/>
-                                    <Icon name={'MADA'} width={30} height={30} fill={'#000'}/>
-                                </View>
-                                <Button_Icon icon={'Cancel'} color={AppStyles.primary_color_3} size={15}
-                                             onPress={TopupCardsContextState.close}/>
-                            </View>
-                            <_CardSelectionInput/>
-                            <Button label={'Next'} action={onSubmit} type={'primary'} style={style.submitButton}/>
-                        </Card>
-                        <Card style={{width: screenWidth}}>
-                            {
-                                TopupCardsContextState?.cardManage?.cardPage === 'addNewCard' && <_AddNewCard/>
-                            }
-                        </Card>
-                        <Card style={{width: screenWidth}}>
-                            {
-                                TopupCardsContextState?.cardManage?.cardPage === 'addNewCardConfirm' &&
-                                <_AddCardConfirmation/>
-                            }
-                        </Card>
-                    </>
+        React.useEffect(() => {
+            switch (TopupCardsContextState?.cardManage?.cardPage) {
+                case 'addNewCard':
+                    Animated.timing(animationRef, {
+                        toValue: 1,
+                        duration: 250,
+                        useNativeDriver: true,
+                    }).start();
+                    break;
+                case 'addNewCardConfirm':
+                    Animated.timing(animationRef, {
+                        toValue: 2,
+                        duration: 250,
+                        useNativeDriver: true,
+                    }).start();
+                    break;
+                case 'addNewCardResult':
+                    Animated.timing(animationRef, {
+                        toValue: 3,
+                        duration: 250,
+                        useNativeDriver: true,
+                    }).start();
+                    break;
+                default:
+                    console.log('REACHED');
+                    Animated.timing(animationRef, {
+                        toValue: 0,
+                        duration: 250,
+                        useNativeDriver: true,
+                    }).start();
             }
-        </Animated.View>
-    );
-};
+        }, [TopupCardsContextState]);
+
+
+        const onLayout = ({nativeEvent}) => {
+            setScreenWidth(nativeEvent.layout.width);
+        };
+
+
+        const onSubmit = () => {
+
+        };
+        console.log('----->', TopupCardsContextState.cardManage);
+        return (
+            <Animated.View onLayout={onLayout} style={{
+                flexDirection: 'row',
+                transform: [{
+                    translateX: animationRef.interpolate({
+                        inputRange: [0, 1, 2, 3],
+                        outputRange: [0, -screenWidth, -screenWidth * 2, -screenWidth * 3],
+                    }),
+                }],
+            }}>
+                {
+                    screenWidth === null ? null :
+                        <>
+                            <Card style={{width: screenWidth, padding: 10}}>
+                                <View style={style.row}>
+                                    <View style={style.iconContainer}>
+                                        <Icon name={'Visa'} width={30} height={30} fill={'blue'} style={style.icon}/>
+                                        <Icon name={'Mastercard'} width={30} height={30} style={style.icon}/>
+                                        <Icon name={'MADA'} width={30} height={30} fill={'#000'}/>
+                                    </View>
+                                    <Button_Icon icon={'Cancel'} color={AppStyles.primary_color_3} size={15}
+                                                 onPress={TopupCardsContextState.close}/>
+                                </View>
+                                <_CardSelectionInput/>
+                                <Button label={'Next'} action={onSubmit} type={'primary'} style={style.submitButton}/>
+                            </Card>
+                            <Card style={{width: screenWidth}}>
+                                {
+                                    TopupCardsContextState?.cardManage?.cardPage === 'addNewCard' && <_AddNewCard/>
+                                }
+                            </Card>
+                            <View style={{width:screenWidth}}>
+                                <Card>
+                                    {
+                                        TopupCardsContextState?.cardManage?.cardPage === 'addNewCardConfirm' &&
+                                        <_AddCardConfirmation/>
+                                    }
+                                </Card>
+                                <ConfirmSlider onConfirm={onSubmit} isDisabled={false} placeholder={'Slide to Pay'}/>
+                            </View>
+                        </>
+                }
+            </Animated.View>
+        );
+    }
+;

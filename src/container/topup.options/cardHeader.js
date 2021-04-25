@@ -8,7 +8,7 @@ import {GradientContainer} from '../../components/GradientContainer';
 import Text from '../../components/Text';
 
 type Props = {};
-export const TopupOptions_CardHeader = (props: Props) => {
+export const TopupOptions_CardHeader = (props: Props): * => {
     return (
         <View style={style.mainContainer}>
             <View style={style.topIconContainer}>

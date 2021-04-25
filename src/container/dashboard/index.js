@@ -122,9 +122,9 @@ export const Dashboard = (props: Props): any => {
                {/*                       status={"Paid"} title={"StarBucks"} icon={{type:"text",bg:'pink',label:"modhi",withShadow:true,icon2:{name:"More",color:"black"},bg2:"grey"}}/>*/}
 
               {/* /!*</View>*!/*/}
-              {/*  <CardNew cardNum={"2345543245679876"} expireyDate={"October 13, 2014 11:13:00"}*/}
-              {/*           cardHolderName={"Modhi Muhammad"} securityCode={"322"}*/}
-              {/*/>*/}
+                <CardNew cardNum={"2345543245679876"} expireyDate={"October 13, 2014 11:13:00"}
+                         cardHolderName={"Modhi Muhammad"} securityCode={"322"}
+              />
                <Cards_Management/>
                <Cards_Actions/>
             </ScrollView>

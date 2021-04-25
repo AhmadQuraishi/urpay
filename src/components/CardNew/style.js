@@ -5,7 +5,7 @@ import {AppStyles} from "../../App.style";
 const leftMargin = 20;
 const style = StyleSheet.create({
     touchable:{
-        height:"60%",
+       // height:"60%",
         width:"50%",
       //  borderRadius:20,
         backgroundColor:AppStyles.supporting_color_2,

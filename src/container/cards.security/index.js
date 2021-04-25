@@ -98,9 +98,9 @@ export const Card_Security = (props: Props) => {
             case 'ecomm':
                 formStateCopy = {...formState,transactions:{...formState.transactions,eComm:value}};
                 break;
-            case 'countries':
-                formStateCopy = {...formState,allowedCountries:value};
-                break;
+            // case 'countries':
+            //     formStateCopy = {...formState,allowedCountries:value};
+            //     break;
         };
         setFormState(formStateCopy);
     };

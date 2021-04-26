@@ -14,6 +14,8 @@ import Card from '../../components/Card';
 import {Util} from '../../util';
 import {_AddCardConfirmation} from './cardSelection.add.confirm';
 import {ConfirmSlider} from '../../components/ConfirmSlider';
+import API from "../../api";
+import { SetToast } from "../../redux/redux.actions/setToast";
 
 type Props = {};
 export const _CardSelection = (props: Props): * => {
@@ -61,9 +63,45 @@ export const _CardSelection = (props: Props): * => {
         };
 
 
-        const onSubmit = () => {
+        const onSubmit = (values) => {
 
         };
+  const validateTxn = async () => {
+    try {
+
+      const amount = parseFloat(TopupCardsContextState?.cardManage.validation.amt.replace(/,/g, ""));
+      const response = await API.API_Calls.Payments.validateCardTopUp({
+        amt: amount,
+        transactionRequestType:selectedCard.maskedCardNumber.replace("*", 1) ,
+        currency: Util.Constants.CURRENCY,
+        walletNum: reduxState.UserDetails.wallets[0].id,
+      });
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
+      } else {
+
+        const fees = parseFloat(response.body[0].feeAmt.value);
+
+        const vat = parseFloat(response.body[0].vatAmt.value);
+
+        Util.Functions.LayoutAnimation("easeInEaseOut");
+
+        const total = fees + vat + amount;
+        TopupCardsContextState.setValidationData({ fee: fees, vat: vat, total: total });
+        TopupCardsContextState.setInitiationData({
+          savedCardInfo: {
+            cardId: selectedCard.id,
+            cvv2: cvv
+          },
+          saveCardFlag: "Y"
+        })
+        TopupCardsContextState.setCardPage('addNewCardConfirm')
+
+      }
+    } catch (e) {
+      dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
+    }
+  };
         console.log('----->', TopupCardsContextState.cardManage);
         return (
             <Animated.View onLayout={onLayout} style={{

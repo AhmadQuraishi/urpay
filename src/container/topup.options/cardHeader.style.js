@@ -7,6 +7,7 @@ const style = StyleSheet.create({
     topIconContainer: {
         marginTop: -69,
         marginBottom: 20,
+        zIndex:10
     },
     topIconCircle: {
         position: 'absolute',

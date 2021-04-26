@@ -134,8 +134,8 @@ import SliderIcon from '../../assets/icons/SliderIcon.svg';
 
 //new design
 import DashboardProfileHeader from '../../assets/icons/dashboard_profile_header.svg';
-
-
+import FillBackGround from "../../assets/icons/regestrationFill.svg"
+import Verification  from "../../assets/icons/urPayVerification.svg"
 import {Util} from '../../util';
 import i18n from '../../i18next/i18n';
 
@@ -429,7 +429,9 @@ function Icon(props: Props): any {
         case 'SliderIcon':
             return <SliderIcon {...props} width={width} height={height} fill={fill}
                             style={[style]}/>;
-
+        case"Verification":
+            return <Verification {...props} width={width} height={height} fill={fill}
+                                   style={[style]}/>
         //=================================== LOTTIE ========================
         case 'Animation_Profile':
             return (

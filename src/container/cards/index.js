@@ -119,7 +119,13 @@ export const Cards = (props: Props) => {
             );
 
             if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                if (['E430063', 'E800422'].indexOf(response?.errorCode) > -1) {
+                    if (data === null) {
+                        setData([]);
+                    }
+                }else{
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                }
             } else {
                 let newData;
                 API.setHeaderData({cardsToken: response.body.cardsListToken});

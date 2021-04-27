@@ -7,6 +7,7 @@ const style = StyleSheet.create({
     },
     mainContainer: {
         width: Util.Functions.GetDeviceDimensions().width,
+        overflow: 'hidden',
     },
 });
 

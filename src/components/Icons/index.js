@@ -131,11 +131,11 @@ import RajhiLogo from '../../assets/icons/RajhiLogo.svg';
 import Cashback from '../../assets/icons/Cashback.svg';
 import Voucher from '../../assets/icons/Voucher.svg';
 import SliderIcon from '../../assets/icons/SliderIcon.svg';
+import SuccessCheck from '../../assets/icons/SuccessCheck.svg';
 
 //new design
 import DashboardProfileHeader from '../../assets/icons/dashboard_profile_header.svg';
-import FillBackGround from "../../assets/icons/regestrationFill.svg"
-import Verification  from "../../assets/icons/urPayVerification.svg"
+import Verification from '../../assets/icons/urPayVerification.svg';
 import {Util} from '../../util';
 import i18n from '../../i18next/i18n';
 
@@ -428,10 +428,13 @@ function Icon(props: Props): any {
                             style={[style]}/>;
         case 'SliderIcon':
             return <SliderIcon {...props} width={width} height={height} fill={fill}
-                            style={[style]}/>;
-        case"Verification":
+                               style={[style]}/>;
+        case'Verification':
             return <Verification {...props} width={width} height={height} fill={fill}
-                                   style={[style]}/>
+                                 style={[style]}/>;
+        case'SuccessCheck':
+            return <SuccessCheck {...props} width={width} height={height} fill={fill}
+                                 style={[style]}/>;
         //=================================== LOTTIE ========================
         case 'Animation_Profile':
             return (

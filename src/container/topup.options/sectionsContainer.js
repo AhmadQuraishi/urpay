@@ -11,6 +11,7 @@ import {Util} from '../../util';
 import {MyIBANDetails} from '../../components/MyIBANDetails';
 import {Topup_ApplePay} from '../topup.applePay';
 import {Topup_Cards} from '../topup.cards';
+import Topup_LoyeltyCards from '../toup.loyalty';
 
 type Props = {};
 export const ToupOptions_SectionsContainer = (props: Props): * => {
@@ -25,6 +26,7 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
         switch (TopupOptionsContextState.topupOptions.selectedTopupOption) {
             case topupOptionsList.BANK_TRANSFER:
             case topupOptionsList.CARDS:
+            case topupOptionsList.LOYALTY:
                 Animated.timing(animation1Ref, {
                     toValue: 1,
                     duration: 250,
@@ -84,7 +86,7 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
                     }),
                 }],
             }]}>
-                <View style={[style.mainContainer,{paddingHorizontal: TopupOptionsContextState.paddingHorizontal}]}>
+                <View style={[style.mainContainer, {paddingHorizontal: TopupOptionsContextState.paddingHorizontal}]}>
                     {
                         showContent === false &&
                         <>
@@ -105,6 +107,10 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
                     {
                         TopupOptionsContextState.topupOptions.selectedTopupOption === topupOptionsList.CARDS &&
                         <Topup_Cards onClose={onClose}/>
+                    }
+                    {
+                        TopupOptionsContextState.topupOptions.selectedTopupOption === topupOptionsList.LOYALTY &&
+                        <Topup_LoyeltyCards onClose={onClose}/>
                     }
                 </View>
             </Animated.View>

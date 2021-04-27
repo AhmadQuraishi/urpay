@@ -1,19 +1,20 @@
 // @flow
-import React, { Component, useState, useEffect, useRef, useImperativeHandle } from "react";
-import { View, TextInput, Animated, TouchableWithoutFeedback, TouchableOpacity, Platform } from "react-native";
-import style from "./style";
-import Text from "../Text";
-import { AppStyles } from "../../App.style";
-import { OTP_ResendAction } from "./resendAction";
-import OTP from "./index";
+import React, {Component, useState, useEffect, useRef, useImperativeHandle} from 'react';
+import {View, TextInput, Animated, TouchableWithoutFeedback, TouchableOpacity, Platform} from 'react-native';
+import style from './style';
+import Text from '../Text';
+import {AppStyles} from '../../App.style';
+import {OTP_ResendAction} from './resendAction';
+import OTP from './index';
 
 export type Props = {
-  count: number,
-  animateOnClear: boolean,
-  resendAction?: ()=>void,
-  onSubmit: (value: string)=>Promise<*>,
-  setForceResend: ()=>void,
-  forceResend: boolean,
+    count: number,
+    animateOnClear: boolean,
+    resendAction?: ()=>void,
+    onSubmit: (value: string)=>Promise<*>,
+    setForceResend: ()=>void,
+    forceResend: boolean,
+    autoFocus: boolean,
 }
 
 type States = {
@@ -127,17 +128,17 @@ export class OTPInputField extends Component<Props, States> {
         }
     };
 
-    borderStyle=(index)=>{
-        if(this.state.passcode.length === 0 || this.state.passcode.length-1 === index){
+    borderStyle = (index) => {
+        if (this.state.passcode.length === 0 || this.state.passcode.length - 1 === index) {
             return ({
-                borderBottomColor: AppStyles.primary_color_3
-            })
-        }else{
-            return({
-                borderBottomColor:'transparent'
-            })
+                borderBottomColor: AppStyles.primary_color_3,
+            });
+        } else {
+            return ({
+                borderBottomColor: 'transparent',
+            });
         }
-    }
+    };
 
     resendAction: * = async (): * => {
         this.setState({resending: true});
@@ -148,7 +149,8 @@ export class OTPInputField extends Component<Props, States> {
     render() {
         return (
             <>
-                <TouchableWithoutFeedback onPress={this.inputPressed}>
+                <TouchableWithoutFeedback onPress={this.inputPressed}
+                                          hitSlop={{left: 15, right: 15, top: 15, bottom: 15}}>
                     <Animated.View style={[style.inputFieldsMainContainer, {
                         opacity: this.mountAnimation,
                         transform: [{
@@ -175,7 +177,7 @@ export class OTPInputField extends Component<Props, States> {
                                    onChangeText={this.onInputChange}
                                    style={style.inputField}
                                    blurOnSubmit={false}
-                                   autoFocus={true}
+                                   autoFocus={this.props.autoFocus}
                                    keyboardType={'number-pad'}
                         />
                     </Animated.View>
@@ -183,7 +185,7 @@ export class OTPInputField extends Component<Props, States> {
                 {
                     typeof this.props.resendAction === 'function' &&
                     <OTP_ResendAction setForceResend={this.props.setForceResend} forceResend={this.props.forceResend}
-                                      action={this.resendAction} />
+                                      action={this.resendAction}/>
                 }
             </>
         );

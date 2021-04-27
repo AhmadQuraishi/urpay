@@ -64,7 +64,6 @@ export const _CardSelection = (props: Props): * => {
         const onSubmit = () => {
 
         };
-        console.log('----->', TopupCardsContextState.cardManage);
         return (
             <Animated.View onLayout={onLayout} style={{
                 flexDirection: 'row',

@@ -13,10 +13,15 @@ import InputField from "../../components/inputFields/TextInputField"
 import { useDispatch, useSelector } from "react-redux";
 import { SetToast } from "../../redux/redux.actions/setToast";
 import API from "../../api";
+import Button from "../../components/Button";
+import Card from "../../components/Card";
+import type { TopupOptionsContextType } from "../topup.options/index.type";
+import { TopupOptionsContext } from "../topup.options";
 
 type Props = {};
 export const _CardSelectionInput = (props: Props): * => {
     const TopupCardsContextState: Topup_CardsContextType = React.useContext(Topup_CardsContext);
+    const topupOptionsContextState:TopupOptionsContextType = React.useContext(TopupOptionsContext)
     const [isOpen, setIsOpen] = React.useState(false);
     const [cardsList, setCardsList] = React.useState<null | { id: string, label: string, icon: string, iconColor: string }[]>(null);
     const [selectedCard,setSelectedCard]=React.useState(null)
@@ -27,6 +32,19 @@ export const _CardSelectionInput = (props: Props): * => {
         getCardsList()
     }, []);
 
+    const selectCard=(element)=>{
+        console.log("you shoose ",element);
+        setSelectedCard(element)
+        setIsOpen(false)
+        TopupCardsContextState.cardManage.Initiation.setInitiationData({
+            savedCardInfo: {
+                cardId: element.id,
+                cvv2: cvv,
+                maskedCardNumber:element.maskedCardNumber
+            },
+            saveCardFlag: "Y"
+        })
+    }
     const getCardsList = async () => {
         console.log("here is the start");
         let newCardList =[]
@@ -48,7 +66,7 @@ export const _CardSelectionInput = (props: Props): * => {
                 const defaultCard = newCardList.find((element,index) =>{
                     if (element.isPrimary === true) {
                         processedCard=element
-                        setSelectedCard({
+                        selectCard({
                             maskedCardNumber:element.maskedCardNumber,
                             icon: element.maskedCardNumber,
                             label: element.cardAlias,
@@ -89,31 +107,29 @@ export const _CardSelectionInput = (props: Props): * => {
 
     const addNewCard = () => {
         Util.Functions.LayoutAnimation('easeInEaseOut');
-        console.log('ADDD');
         TopupCardsContextState.cardManage.setCardPage('addNewCard');
     };
 
-
-
-    const getTxnType = (cardNumber: string) => {
-        const type = Util.Functions.GetCreditCardType(cardNumber);
-        switch (type) {
-            case Util.Constants.CREDIT_CARD_TYPES.MADA:
-                return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA);
-            case Util.Constants.CREDIT_CARD_TYPES.VISA:
-                return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA);
-            case Util.Constants.CREDIT_CARD_TYPES.MASTER:
-                return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER);
-            default:
-                return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA);
-        }
-    };
-    const selecteCard=(element)=>{
-        set
+    const changePassword =(password)=>{
+        console.log("inside");
+        selectCard(password)
+        TopupCardsContextState.setInitiationData({...TopupCardsContextState.cardManage.setInitiationData,
+            savedCardInfo: {
+                cardId:TopupCardsContextState.cardManage.InitiationData.savedCardInfo.id,
+                cvv2: cvv
+            },
+            saveCardFlag: "Y"
+        })
     }
+
+    const onSubmit = (values) => {
+        validateTxn()
+    };
+
 
 
     return (
+
         <View style={style.mainContainer}>
             <TouchableOpacity style={style.cardSelectionField} onPress={toggleOpen}>
                 <Text size={4} weight={'bold'} color={AppStyles.base_color_1}>
@@ -143,7 +159,7 @@ export const _CardSelectionInput = (props: Props): * => {
                         cardsList === null ? <ActivityIndicator size={'small'} color={AppStyles.primary_color_3}/>
                             :
                             cardsList.map((card) => (
-                                <TouchableOpacity onPress={setSelectedCard} style={style.row}>
+                                <TouchableOpacity onPress={()=>selectCard(card)} style={style.row}>
                                     <Text size={4} weight={'regular'} color={AppStyles.base_color_1}>
                                         {card.maskedCardNumber}
                                     </Text>
@@ -173,5 +189,6 @@ export const _CardSelectionInput = (props: Props): * => {
               keyboardType={'numeric'}
               maxLength={3}/>}
         </View>
+
     );
 };

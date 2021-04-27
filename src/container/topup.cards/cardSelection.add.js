@@ -63,6 +63,7 @@ export const _AddNewCard = (props: Props): * => {
     };
 
     const onSubmit = (values) => {
+        console.log("it dose ennter");
         return new Promise(async (resolve, reject) => {
             const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
             if (cardType === false) {
@@ -83,13 +84,15 @@ export const _AddNewCard = (props: Props): * => {
                     } else {
                         const fees = parseFloat(response.body[0].feeAmt.value);
                         const vat = parseFloat(response.body[0].vatAmt.value);
-
+                        console.log("we are still here ");
                         Util.Functions.LayoutAnimation('easeInEaseOut');
 
                         const total = fees + vat + amount;
                         topupCards_ContextState.cardManage.validation.setValidationData({fees, vat, total});
                         topupCards_ContextState.cardManage.setCardPage('addNewCardConfirm');
                         // setValidateData(prev => ({fee: fees, vat: vat, total: total}));
+                        console.log("we are still here ");
+
                     }
                 } catch (e) {
                     console.log('e', e);

@@ -399,6 +399,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
                         <FlatList
                             data={this.state.filteredContacts || this.state.contacts_beneficiaries_list}
                             renderItem={this.renderItem}
+                            showsVerticalScrollIndicator={false}
                             keyExtractor={item => item.id}
                         />
                     </SafeAreaView>

@@ -91,27 +91,40 @@ export const CardsSlider = (props: Props): * => {
         }
     };
 
+    const RenderCardsList = () => {
+        if (props.cardsList.length === 1) {
+            return (renderItem({item: props.cardsList[0], index: 0}));
+        }
+        return (
+            <FlatList ref={flatListRef}
+                      showsHorizontalScrollIndicator={false}
+                      scrollEventThrottle={16}
+                      onScroll={Animated.event([{nativeEvent: {contentOffset: {x: scrollAnimationRef}}}], {
+                          listener: setDirection,
+                          useNativeDriver: false,
+                      })}
+                      onScrollEndDrag={onScrollEnd}
+                      horizontal={true}
+                      disableIntervalMomentum={false}
+                      decelerationRate={'fast'}
+                      data={props.cardsList}
+                      getItemLayout={getItemLayout}
+                      renderItem={renderItem}
+                      keyExtractor={(item) => item.id}/>
+        );
+    };
+
+
     return (
         <View style={[style.mainContainer, props.style]}>
-            <View style={{zIndex: 5}}>
-                <FlatList ref={flatListRef}
-                          showsHorizontalScrollIndicator={false}
-                          scrollEventThrottle={16}
-                          onScroll={Animated.event([{nativeEvent: {contentOffset: {x: scrollAnimationRef}}}], {
-                              listener: setDirection,
-                              useNativeDriver: false,
-                          })}
-                          onScrollEndDrag={onScrollEnd}
-                          horizontal={true}
-                          disableIntervalMomentum={false}
-                          decelerationRate={'fast'}
-                          data={props.cardsList}
-                          getItemLayout={getItemLayout}
-                          renderItem={renderItem}
-                          keyExtractor={(item) => item.id}/>
+            <View style={{zIndex: 5, alignItems: 'center'}}>
+                {RenderCardsList()}
             </View>
-            <Indicator animationVar={scrollAnimationRef} length={props.cardsList.length} indicatorColor={'#000000'}
-                       width={topCardWidth - ((screenWidth - topCardWidth) / 2)}/>
+            {
+                props.cardsList.length > 1 &&
+                <Indicator animationVar={scrollAnimationRef} length={props.cardsList.length} indicatorColor={'#000000'}
+                           width={topCardWidth - ((screenWidth - topCardWidth) / 2)}/>
+            }
             <CardSliderContentContainer content={props.contentList} index={selectedIndex}/>
         </View>
     );

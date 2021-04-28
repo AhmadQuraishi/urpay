@@ -9,6 +9,10 @@ import {AppStyles} from '../../App.style';
 import {TopupOptionsContext} from '../topup.options';
 import type {TopupOptionsContextType} from '../topup.options/index.type';
 import {TxnConfirmationCalculations} from '../../components/TxnConfirmationCalculations';
+import { ConfirmSlider } from "../../components/ConfirmSlider";
+import { Button_Icon } from "../../components/Button.Icon";
+import { Util } from "../../util";
+import Button from "../../components/Button";
 
 type Props = {};
 export const _AddCardConfirmation = (props: Props): * => {
@@ -17,7 +21,7 @@ export const _AddCardConfirmation = (props: Props): * => {
 
 
     return (
-        <TxnConfirmationCalculations data={[
+        <TxnConfirmationCalculations childrenPosition={'after'} data={[
             {
                 label: 'Amount',
                 value: topupOptionContextState?.amt,
@@ -39,6 +43,11 @@ export const _AddCardConfirmation = (props: Props): * => {
                 type: 'amount',
                 isTotal: true,
             },
-        ]}/>
+        ]}>
+          {Util.Functions.IsIOS()===false?<Button label={'Next'} action={props.submitPayment} type={'primary'} style={style.submitButton}/>
+            :
+            <ConfirmSlider onConfirm={props.submitPayment} isDisabled={false} placeholder={'Slide to Pay'} />
+          }
+        </TxnConfirmationCalculations>
     );
 };

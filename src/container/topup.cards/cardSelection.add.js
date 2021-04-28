@@ -62,51 +62,53 @@ export const _AddNewCard = (props: Props): * => {
         topupCards_ContextState.cardManage.setCardPage(null);
     };
 
-    const onSubmit = (values) => {
-        console.log("it dose ennter");
-        return new Promise(async (resolve, reject) => {
-            const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
-            if (cardType === false) {
-                dispatch(SetToast(t('topUp.messages.5'), 'warning', false));
-                return resolve();
-            } else {
-                try {
-                    const amount = parseFloat(topupOptionsContextState.amt);
-                    const response = await API.API_Calls.Payments.validateCardTopUp({
-                        amt: amount,
-                        cardNetwork: cardType,
-                        currency: Util.Constants.CURRENCY,
-                        walletNum: reduxState.UserDetails.wallets[0].id,
-                    });
-                    if (response.withError === true) {
-                        console.log(response.errorCode);
-                        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                    } else {
-                        const fees = parseFloat(response.body[0].feeAmt.value);
-                        const vat = parseFloat(response.body[0].vatAmt.value);
-                        console.log("we are still here ");
-                        Util.Functions.LayoutAnimation('easeInEaseOut');
+    const onSubmit =async (values) => {
+        await props.validateTxn(values)
 
-                        const total = fees + vat + amount;
-                        topupCards_ContextState.cardManage.validation.setValidationData({fees, vat, total});
-                        topupCards_ContextState.cardManage.setCardPage('addNewCardConfirm');
-                        // setValidateData(prev => ({fee: fees, vat: vat, total: total}));
-                        console.log("we are still here ");
-
-                    }
-                } catch (e) {
-                    console.log('e', e);
-                    topupCards_ContextState.cardManage.validation.setValidationData({
-                        fees: '23',
-                        vat: '1',
-                        total: '50',
-                    });
-                    topupCards_ContextState.cardManage.setCardPage('addNewCardConfirm');
-                    dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
-                    return resolve();
-                }
-            }
-        });
+        // console.log("it dose ennter");
+        // return new Promise(async (resolve, reject) => {
+        //     const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
+        //     if (cardType === false) {
+        //         dispatch(SetToast(t('topUp.messages.5'), 'warning', false));
+        //         return resolve();
+        //     } else {
+        //         try {
+        //             const amount = parseFloat(topupOptionsContextState.amt);
+        //             const response = await API.API_Calls.Payments.validateCardTopUp({
+        //                 amt: amount,
+        //                 cardNetwork: cardType,
+        //                 currency: Util.Constants.CURRENCY,
+        //                 walletNum: reduxState.UserDetails.wallets[0].id,
+        //             });
+        //             if (response.withError === true) {
+        //                 console.log(response.errorCode);
+        //                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+        //             } else {
+        //                 const fees = parseFloat(response.body[0].feeAmt.value);
+        //                 const vat = parseFloat(response.body[0].vatAmt.value);
+        //                 console.log("we are still here ");
+        //                 Util.Functions.LayoutAnimation('easeInEaseOut');
+        //
+        //                 const total = fees + vat + amount;
+        //                 topupCards_ContextState.cardManage.validation.setValidationData({fees, vat, total});
+        //                 topupCards_ContextState.cardManage.setCardPage('addNewCardConfirm');
+        //                 // setValidateData(prev => ({fee: fees, vat: vat, total: total}));
+        //                 console.log("we are still here ");
+        //
+        //             }
+        //         } catch (e) {
+        //             console.log('e', e);
+        //             topupCards_ContextState.cardManage.validation.setValidationData({
+        //                 fees: '23',
+        //                 vat: '1',
+        //                 total: '50',
+        //             });
+        //             topupCards_ContextState.cardManage.setCardPage('addNewCardConfirm');
+        //             dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+        //             return resolve();
+        //         }
+        //     }
+        // });
     };
 
     return (

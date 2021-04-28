@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {TouchableOpacity, View, Animated} from 'react-native';
+import { TouchableOpacity, View, Animated, ScrollView } from "react-native";
 import style from './cardSelection.style';
 import Icon from '../../components/Icons';
 import {Button_Icon} from '../../components/Button.Icon';
@@ -19,6 +19,14 @@ import { SetToast } from "../../redux/redux.actions/setToast";
 import { useDispatch, useSelector } from "react-redux";
 import type { TopupOptionsContextType } from "../topup.options/index.type";
 import { TopupOptionsContext } from "../topup.options";
+import MicroSite from "../../components/MicrositeWebView";
+import { SliderModal } from "../../components/SliderModal";
+import { useCallback } from "react";
+import {Topup_Success} from '../topup.success'
+import { Pages_SuccessPage } from "../../components/Pages.SuccessPage";
+import { useTranslation } from "react-i18next";
+import { GradientContainer } from "../../components/GradientContainer";
+import Text from "../../components/Text";
 
 type Props = {};
 export const _CardSelection = (props: Props): * => {
@@ -26,8 +34,25 @@ export const _CardSelection = (props: Props): * => {
   const TopupCardsContextState: Topup_CardsContextType = React.useContext(Topup_CardsContext);
         const [screenWidth, setScreenWidth] = React.useState(null);
         const [isAddNewCard, setIsAddNewCard] = React.useState(false);
+        const [microSiteURL,setMicroSiteURL]=React.useState(null)
         const animationRef = React.useRef(new Animated.Value(0)).current;
+        const cardInfo=React.useRef({
+    cardNetwork: null,
+      cardNum: null,
+      cardHolderName: null,
+      cvv2: null,
+      expiryDate: null,
+      type: null,
+      savedCardInfo: {
+      cardId: null,
+        cvv2: null,
+        maskedCardNumber:null
+    },
+    saveCardFlag: null
+  })
+  const initiateResponseRef=React.useRef()
   const dispatch = useDispatch();
+  const {t} = useTranslation();
   const reduxState: ReducerTypes = useSelector(state => state);
         React.useEffect(() => {
             switch (TopupCardsContextState?.cardManage?.cardPage) {
@@ -66,12 +91,13 @@ export const _CardSelection = (props: Props): * => {
         const onLayout = ({nativeEvent}) => {
             setScreenWidth(nativeEvent.layout.width);
         };
-  const validateTxn = async () => {
-    try {
 
+  const validateTxn = async (values) => {
+    try {
+      const amount =  parseFloat(topupOptionsContextState.amt)
       const response = await API.API_Calls.Payments.validateCardTopUp({
-        amt: parseFloat(topupOptionsContextState.amt),
-        cardNetwork:TopupCardsContextState.cardManage.Initiation.InitiationData.saveCardFlag==="Y"? Util.Functions.GetCreditCardType(selectedCard.maskedCardNumber.replace("*", 1)):Util.Functions.GetCreditCardType(TopupCardsContextState.cardManage.Initiation.InitiationData.cardNetwork) ,
+        amt:amount,
+        cardNetwork:values.cardHolderName===undefined?getTxnType(values.maskedCardNumber.replace("*", 1)):getTxnType(values.cardNumber) ,
         currency: Util.Constants.CURRENCY,
         walletNum: reduxState.UserDetails.wallets[0].id,
       });
@@ -80,17 +106,12 @@ export const _CardSelection = (props: Props): * => {
         console.log(API.getErrorMessage(e));
         dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
       } else {
-
         const fees = parseFloat(response.body[0].feeAmt.value);
-
         const vat = parseFloat(response.body[0].vatAmt.value);
-
         Util.Functions.LayoutAnimation("easeInEaseOut");
-
         const total = fees + vat + amount;
-        TopupCardsContextState.setValidationData({ fee: fees, vat: vat, total: total });
-        console.log("we reach the end now ");
-        TopupCardsContextState.setCardPage('addNewCardConfirm')
+        TopupCardsContextState.cardManage.validation.setValidationData({ fee: fees, vat: vat, total: total });
+        TopupCardsContextState.cardManage.setCardPage('addNewCardConfirm')
 
       }
     } catch (e) {
@@ -107,20 +128,26 @@ export const _CardSelection = (props: Props): * => {
    * @param cardDetails
    * @returns {Promise<unknown>}
    */
-  const submitPayment = async () => {
+  const submitPayment = React.useCallback(async () => {
     const walletNumber = reduxState.UserDetails.wallets[0].id;
     const amount = parseFloat(topupOptionsContextState.amt.replace(/,/g, ""));
-    let rowCcv = cardDetails.isSavedCard ? cardDetails.savedCardInfo.cvv2 : cardDetails.cvv;
-    console.log("this is row", rowCcv);
-    setSubmitting(true);
+    let rowCcv
+    let requestType
+    if(cardInfo.current.saveCardFlag==="Y") {
+      rowCcv = cardInfo.current.savedCardInfo.cvv2;
+      requestType = getTxnType(cardInfo.current.savedCardInfo.maskedCardNumber.replace("*", "1"));
+    }
+    else{
+      rowCcv =cardInfo.cvv2
+      getTxnType(cardInfo.current.cardNumber);
+    }
+    const cvv = await Util.Functions.RSAEncryption(rowCcv);
+
     try {
 
-      const txnRequestType = Util.Functions.GetCreditCardType(cardDetails.cardNumber);
-      let requestType;
+       txnRequestType = Util.Functions.GetCreditCardType(cardInfo.current.cardNumber);
       let request = {};
-      if (TopupCardsContextState.cardManage.Initiation.InitiationData.saveCardFlag==="Y") {
-        const cvv = await Util.Functions.RSAEncryption(rowCcv);
-        requestType = getTxnType(cardDetails.savedCardInfo.maskedCardNumber.replace("*", "1"));
+      if (cardInfo.current.saveCardFlag==="Y") {
         request = {
           amt: amount,
           walletNum: walletNumber,
@@ -128,19 +155,17 @@ export const _CardSelection = (props: Props): * => {
           txnRequestType: requestType,
           currency: Util.Constants.CURRENCIES_LIST.SAR,
           savedCardInfo: {
-            cardId: TopupCardsContextState.cardManage.Initiation.InitiationData.savedCardInfo.cardId,
+            cardId: cardInfo.current.savedCardInfo.cardId,
             cvv2: cvv,
           },
           saveCardFlag: "Y",
           isSavedCard: true,
         };
       } else {
-        const [cardNum, name, cvv] = await Promise.all([
-          Util.Functions.RSAEncryption(TopupCardsContextState.cardManage.Initiation.InitiationData.cardNum),
-          Util.Functions.RSAEncryption(TopupCardsContextState.cardManage.Initiation.InitiationData.cardHolderName),
-          Util.Functions.RSAEncryption(rowCcv),
+        const [cardNum, name] = await Promise.all([
+          Util.Functions.RSAEncryption(cardInfo.current.cardNum),
+          Util.Functions.RSAEncryption(cardInfo.current.cardHolderName),
         ]);
-        requestType = getTxnType(cardDetails.cardNumber);
         request = {
           txnRequestType: requestType,
           amt: amount,
@@ -150,18 +175,18 @@ export const _CardSelection = (props: Props): * => {
           walletNum: walletNumber,
           currency: Util.Constants.CURRENCIES_LIST.SAR,
           cvv2: cvv,
-          displayNumber: TopupCardsContextState.cardManage.Initiation.InitiationData.cardNum.substring(0, 4),
+          displayNumber: cardInfo.cardNum.substring(0, 4),
           type: Util.Constants.TOPUP_TYPES.CREDIT,
           walletNum: walletNumber,
-          expiryDate: TopupCardsContextState.cardManage.Initiation.InitiationData.expiryDate,
-          cardNetwork: Util.Functions.GetCreditCardType(cardDetails.cardNumber),
+          expiryDate: cardInfo.current.expiryDate,
+          cardNetwork: Util.Functions.GetCreditCardType(cardInfo.current.cardNumber),
         };
       }
       var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp(request);
 
       if (initiateResponse.withError === true) {
         dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), "danger"));
-        stopLoader();
+
         return Promise.reject();
       } else {
         if (initiateResponse.body.require3DSecurity === false && (initiateResponse.body.status === Util.Constants.PAYMENT_STATUSES.SUCCESS || initiateResponse.body.status === "3DS_REDIRECT")) {
@@ -170,7 +195,7 @@ export const _CardSelection = (props: Props): * => {
         } else if (initiateResponse.body.require3DSecurity === false && (initiateResponse.body.status == !Util.Constants.PAYMENT_STATUSES.SUCCESS || initiateResponse.body.status == !"3DS_REDIRECT")) {
           dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), "danger"));
         } else if (initiateResponse.body.require3DSecurity === true) {
-          setSubmitting(false);
+
           //return reject just to return the slider to original place
           let microSiteURL = initiateResponse.body.callBack3DSecurityURL;
           microSiteURL = microSiteURL.replace(/amp;/g, "");
@@ -183,37 +208,94 @@ export const _CardSelection = (props: Props): * => {
       }
     } catch (e) {
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
-      stopLoader();
+
       return Promise.reject();
     }
 
+  },[cardInfo.current])
+
+
+  const confirmPayment =useCallback( async () => {
+    const amount = parseFloat(topupOptionsContextState.amt.replace(/,/g, ""));
+    const walletNumber = reduxState.UserDetails.wallets[0].id;
+
+    //todo we have to check with BE what other statuses we have to handle and what related messages
+    try {
+      const confirmResponse = await API.API_Calls.Payments.confirmCardTopUp({
+        txnRefNum: initiateResponseRef.current.body.txnRefNum,
+        paymentRefNum: initiateResponseRef.current.body.paymentRefNum,
+        amt: initiateResponseRef.current.body.amt,
+        currency: "SAR",
+        walletNum: walletNumber,
+      });
+      if (confirmResponse.withError === true || confirmResponse.body.status !== "SUCCESS") {
+        dispatch(SetToast(API.getErrorMessage(confirmResponse.errorCode), "danger"));
+        TopupCardsContextState.cardManage.setCardPage('addNewCardResult')
+        return;
+      } else {
+        //redirect to the success page
+
+        props.onSuccess(amount);
+        TopupCardsContextState.cardManage.setCardPage('addNewCardResult')
+
+      }
+    } catch (e) {
+      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+      TopupCardsContextState.cardManage.setCardPage('addNewCardResult')
+
+    }
+  },[initiateResponseRef.current])
+
+  const closeMicroSite = (isForcedClose: boolean, withError: boolean, paymentId) => {
+    if (isForcedClose) {
+      dispatch(SetToast(t("topUp.messages.2"), "warning"));
+      setMicroSiteURL(null);
+      setSubmitting(false);
+      return;
+    }
+    setMicroSiteURL(null);
+    confirmPayment();
   };
 
 
+  const getTxnType = (cardNumber: string) => {
+    const type = Util.Functions.GetCreditCardType(cardNumber);
+    switch (type) {
+      case Util.Constants.CREDIT_CARD_TYPES.MADA:
+        return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA);
+      case Util.Constants.CREDIT_CARD_TYPES.VISA:
+        return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA);
+      case Util.Constants.CREDIT_CARD_TYPES.MASTER:
+        return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER);
+      default:
+        return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA);
+    }
+  };  const icon = () => {
+        return (<Icon name={'Animation_Payment_Success'}/>);
+    }
+  const message = () => {
 
+        return (`${t('topUp.messages.1')}\n ${parseFloat(topupOptionsContextState.amt)} ${Util.Constants.CURRENCY} ${t('successPage.wasSuccessful')}`);
 
-  return (
+    }
+
+  return (<View style={{}}>
             <Animated.View onLayout={onLayout} style={{
                 flexDirection: 'row',
-
+              width:Util.Functions.GetDeviceDimensions().width*4,
                 transform: [{
                     translateX: animationRef.interpolate({
                         inputRange: [0, 1, 2, 3],
-                        outputRange: [0, -screenWidth, -screenWidth * 2, -screenWidth * 3],
+                        outputRange: [0, -Util.Functions.GetDeviceDimensions().width, -Util.Functions.GetDeviceDimensions().width * 2, -Util.Functions.GetDeviceDimensions().width * 3],
                     }),
                 }],
             }}>
                 {
                     screenWidth === null ? null :
-                        <>
+                        <View  style={{width:Util.Functions.GetDeviceDimensions().width*4,  flexDirection: 'row',}}>
 
-                          <Card style={{width: screenWidth}} >
-                            {
-                              TopupCardsContextState?.cardManage?.cardPage === 'addNewCard'? <_AddNewCard/>:<_AddNewCard/>
-                            }
 
-                          </Card>
-                            <Card style={{ width: screenWidth,padding: 10}}>
+                            <Card style={{ width: Util.Functions.GetDeviceDimensions().width,padding: 10}}>
                                 <View style={style.row}>
                                     <View style={style.iconContainer}>
                                         <Icon name={'Visa'} width={30} height={30} fill={'blue'} style={style.icon}/>
@@ -223,24 +305,51 @@ export const _CardSelection = (props: Props): * => {
                                     <Button_Icon icon={'Cancel'} color={AppStyles.primary_color_3} size={15}
                                                  onPress={TopupCardsContextState.close}/>
                                 </View>
-                                <_CardSelectionInput/>
-                              <Button label={'Next'} action={validateTxn} type={'primary'} style={style.submitButton}/>
+                                <_CardSelectionInput validateTxn={validateTxn} cardInfo={cardInfo}/>
+
                             </Card>
+                          <Card style={{width: Util.Functions.GetDeviceDimensions().width,zIndex:10}} >
+                            {
+                              TopupCardsContextState?.cardManage?.cardPage === 'addNewCard'? <_AddNewCard/>:<_AddNewCard validateTxn={validateTxn} cardInfo={cardInfo}/>
+                            }
 
+                          </Card>
 
-                                <Card style={{width: screenWidth}}>
+                                <Card style={{width: Util.Functions.GetDeviceDimensions().width,zIndex:15}}>
                                     {
                                         TopupCardsContextState?.cardManage?.cardPage === 'addNewCardConfirm' &&
-                                        <_AddCardConfirmation/>
+                                        <_AddCardConfirmation submitPayment={submitPayment}/>
                                     }
                                 </Card>
-                                <ConfirmSlider onConfirm={onSubmit} isDisabled={false} placeholder={'Slide to Pay'}/>
-                            <Card style={{width: screenWidth}}>
+                          {TopupCardsContextState?.cardManage?.cardPage==='addNewCardResult'&&<Card style={{width: Util.Functions.GetDeviceDimensions().width}}>
+                            <GradientContainer colors={AppStyles.gradiant_color_1} style={{flex:1}}>
+                              <View style={style.animationIcon}>
+                                {
+                                  icon()
+                                }
 
-                            </Card>
-                        </>
+                              </View>
+                              <Text size={9} weight={'bold'} style={style.bigText}>
+                                {
+                                  message()
+                                }
+                              </Text>
+                              <View style={style.lineSeparator}/>
+                              <Text size={6} weight={'regular'} style={[style.bigText, {marginBottom: 10}]}>
+                                {Util.Functions.DateTimeFormat(new Date(), true)}
+
+                              </Text>
+                            </GradientContainer>
+                            </Card>}
+                        </View>
                 }
             </Animated.View>
+      {
+        microSiteURL !== null &&
+        <MicroSite url={microSiteURL} titleText={`Top Up ${Util.Functions.MoneyFormat(topupOptionsContextState.total)}`}
+                   close={closeMicroSite} />
+      }
+    </View>
         );
     }
 ;

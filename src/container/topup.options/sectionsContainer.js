@@ -70,32 +70,12 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
       TopupOptionsContextState.amt.current = 0;
       TopupOptionsContextState.topupOptions.setSelectedTopupOption(null);
     });
-    const getTxnType = (cardNumber: string) => {
-      const type = Util.Functions.GetCreditCardType(cardNumber);
-      switch (type) {
-        case Util.Constants.CREDIT_CARD_TYPES.MADA:
-          return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MADA);
-        case Util.Constants.CREDIT_CARD_TYPES.VISA:
-          return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA);
-        case Util.Constants.CREDIT_CARD_TYPES.MASTER:
-          return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_MASTER);
-        default:
-          return (Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA);
-      }
-    };
-  };
-  const validateTransaction=()=>{
-
   }
-  const insiatePayment=()=>{}
-  const conformPayment =()=>{
-
-  }
-
   return (
-    <View style={{width:Util.Functions.GetDeviceDimensions().width*5}}>
+    <View >
       <TopupOptions_CardHeader />
       <Animated.View style={[style.animationContainer, {
+       width:Util.Functions.GetDeviceDimensions().width*4,
         transform: [{
           translateX: animation1Ref.interpolate({
             inputRange: [0, 1],

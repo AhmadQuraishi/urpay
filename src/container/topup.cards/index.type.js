@@ -16,8 +16,6 @@ export type Topup_CardsContextType = {
         cardPage: _cardPages,
         setCardPage: (page: _cardPages)=>void,
         Initiation:{InitiationData:{
-                amt: number,
-                currency: string,
                 cardNetwork: string,
                 cardNum: string,
                 cardHolderName: string,
@@ -27,7 +25,7 @@ export type Topup_CardsContextType = {
                 savedCardInfo: {
                     cardId: string,
                     cvv2: string,
-                  maskedCardNumber
+                  maskedCardNumber:string
                 },
                 saveCardFlag?: string
             },

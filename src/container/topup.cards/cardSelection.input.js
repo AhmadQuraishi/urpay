@@ -36,14 +36,14 @@ export const _CardSelectionInput = (props: Props): * => {
         console.log("you shoose ",element);
         setSelectedCard(element)
         setIsOpen(false)
-        TopupCardsContextState.cardManage.Initiation.setInitiationData({
+        props.cardInfo.current={...props.cardInfo.current,
             savedCardInfo: {
                 cardId: element.id,
-                cvv2: cvv,
+                cvv2: null,
                 maskedCardNumber:element.maskedCardNumber
             },
             saveCardFlag: "Y"
-        })
+        }
     }
     const getCardsList = async () => {
         console.log("here is the start");
@@ -111,15 +111,16 @@ export const _CardSelectionInput = (props: Props): * => {
     };
 
     const changePassword =(password)=>{
-        console.log("inside");
-        selectCard(password)
-        TopupCardsContextState.setInitiationData({...TopupCardsContextState.cardManage.setInitiationData,
+        console.log("inside",password);
+        setCvv(password)
+        props.cardInfo.current={... props.cardInfo.current,
             savedCardInfo: {
-                cardId:TopupCardsContextState.cardManage.InitiationData.savedCardInfo.id,
-                cvv2: cvv
+                cardId:props.cardInfo.current.savedCardInfo.cardId,
+                cvv2: password,
+                maskedCardNumber:props.cardInfo.current.savedCardInfo.maskedCardNumber
             },
-            saveCardFlag: "Y"
-        })
+
+        }
     }
 
     const onSubmit = (values) => {
@@ -129,7 +130,7 @@ export const _CardSelectionInput = (props: Props): * => {
 
 
     return (
-
+<View>
         <View style={style.mainContainer}>
             <TouchableOpacity style={style.cardSelectionField} onPress={toggleOpen}>
                 <Text size={4} weight={'bold'} color={AppStyles.base_color_1}>
@@ -184,11 +185,12 @@ export const _CardSelectionInput = (props: Props): * => {
               style={{width:"30%",marginTop:10}}
               styleType={1}
               placeholder={"ccv"}
-              onChange={setCvv}
+              onChange={changePassword}
               type={'text'}
               keyboardType={'numeric'}
               maxLength={3}/>}
         </View>
-
+    <Button label={'Next'} action={()=>props.validateTxn({cvv,...selectedCard})} type={'primary'} style={style.submitButton}/>
+</View>
     );
 };

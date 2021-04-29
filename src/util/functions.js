@@ -1031,7 +1031,6 @@ class Functions {
         };
         let title;
         switch (txnData.transactionRequestType) {
-
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:

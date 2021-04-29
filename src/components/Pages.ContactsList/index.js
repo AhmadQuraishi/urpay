@@ -291,12 +291,12 @@ class Pages_ContactsList extends React.Component<Props, State> {
         }
     };
 
-    renderItem = ({item}) => {
+    renderItem = ({item, index}) => {
         const {t} = this.props;
         if (item.type === API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL) {
             return (
                 <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                    <SendMoney_Item id={item.id} name={item.fullName} countryCode={item.countryCode}
+                    <SendMoney_Item id={item.id} index={index} name={item.fullName} countryCode={item.countryCode}
                                     secondRow={item.bankName} type={'beneficiaries'}
                                     isUrPay={false} refreshBeneficiaries={this.getBeneficiariesList}/>
                 </TouchableOpacity>
@@ -304,7 +304,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         } else if (item.type === API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL) {
             return (
                 <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                    <SendMoney_Item id={item.id} name={item.fullName} countryCode={item.countryCode}
+                    <SendMoney_Item id={item.id} index={index} name={item.fullName} countryCode={item.countryCode}
                                     secondRow={Util.Constants.MONEY_GRAM_DELIVRY_OPTIONS[item.deliveryOption]} type={'internationalBenef'}
                                     isUrPay={false} refreshBeneficiaries={this.getBeneficiariesList}/>
                 </TouchableOpacity>
@@ -312,7 +312,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         } else {
             return (
                 <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                    <SendMoney_Item id={item.mobile} name={item.fullName} secondRow={item.mobile} type={'mobile'}
+                    <SendMoney_Item id={item.mobile} index={index} name={item.fullName} secondRow={item.mobile} type={'mobile'}
                                     img={item.img}
                                     isUrPay={item.isURPay}/>
                 </TouchableOpacity>

@@ -2,12 +2,15 @@
 import * as React from 'react';
 import { Animated, Platform, TextInput, TouchableWithoutFeedback } from "react-native";
 import style from './style';
+import { AppStyles } from "../../App.style";
+import { Util } from "../../util";
 
 
 export type Props = {
     count: number,
     animateOnClear: boolean,
-    onSubmit: (value: string)=>Promise<*>
+    onSubmit: (value: string)=>Promise<*>,
+
 }
 type State = {
     animationVariables: any,
@@ -119,6 +122,22 @@ class PasscodeAnimationsFields extends React.Component<Props, State> {
             }), {iterations: 2}).start();
         }
     }
+    borderStyle=(index,total)=>{
+        if(this.state.passcode.length === 0 || this.state.passcode.length-1 === index){
+            return ({
+                backgroundColor: AppStyles.primary_color_3
+            })
+        }else if(this.state.passcode.length-1 > index){
+            return ({
+                backgroundColor: AppStyles.primary_color_3
+            })
+        }
+        else{
+            return({
+                backgroundColor:AppStyles.primary_color_3
+            })
+        }
+    }
 
     render():* {
         return (
@@ -134,9 +153,9 @@ class PasscodeAnimationsFields extends React.Component<Props, State> {
                 }]}>
 
                     {
-                        this.state.animationVariables.map((animation, index) => {
+                        this.state.animationVariables.map((animation, index,arr) => {
                             return (
-                                <Animated.View key={index} style={[style.passcode, {
+                                <Animated.View key={index} style={[style.passcode,this.borderStyle(index,arr.length-1), {
                                     opacity: this.state.passcode.length - 1 >= index ? 1 : 0.5,
                                     transform: [{
                                         scale: animation.interpolate({

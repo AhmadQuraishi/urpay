@@ -9,6 +9,8 @@ import {TopupOptions_CardHeader} from './cardHeader';
 import type {TopupOptionsContextType} from './index.type';
 import {ToupOptions_SectionsContainer} from './sectionsContainer';
 import {Util} from '../../util';
+import Toast from '../../redux/redux.reducers/toasts';
+import CustomToast from '../../components/customToast';
 
 type Props = {};
 export const TopupOptionsContext: TopupOptionsContextType = React.createContext(null);
@@ -39,25 +41,27 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
 
     return (
         <Modal visible={isOpen} transparent={true} animationType={'slide'}>
-            <BlurContainer blurAmount={1} type={'dark'}
-                           style={{width: '100%', height: '100%', justifyContent: 'flex-end'}}>
-                <TouchableOpacity style={{width: '100%', height: '100%', position: 'absolute', top: 0, left: 0}}
-                                  onPress={close}/>
-                <TopupOptionsContext.Provider
-                    value={{
-                        paddingHorizontal: paddingHorizontal,
-                        amt: enteredAmt,
-                        setEnteredAmt: setEnteredAmt,
-                        topupOptions: {selectedTopupOption, setSelectedTopupOption},
-                    }}>
-                    <View style={style.mainContainer}>
-                        {
-                            isOpen && <ToupOptions_SectionsContainer/>
-                        }
+            <CustomToast isParent={false}>
+                <BlurContainer blurAmount={1} type={'dark'}
+                               style={{width: '100%', height: '100%', justifyContent: 'flex-end'}}>
+                    <TouchableOpacity style={{width: '100%', height: '100%', position: 'absolute', top: 0, left: 0}}
+                                      onPress={close}/>
+                    <TopupOptionsContext.Provider
+                        value={{
+                            paddingHorizontal: paddingHorizontal,
+                            amt: enteredAmt,
+                            setEnteredAmt: setEnteredAmt,
+                            topupOptions: {selectedTopupOption, setSelectedTopupOption},
+                        }}>
+                        <View style={style.mainContainer}>
+                            {
+                                isOpen && <ToupOptions_SectionsContainer/>
+                            }
 
-                    </View>
-                </TopupOptionsContext.Provider>
-            </BlurContainer>
+                        </View>
+                    </TopupOptionsContext.Provider>
+                </BlurContainer>
+            </CustomToast>
         </Modal>
     );
 });

@@ -40,7 +40,7 @@ export const MyIBANDetails = (props: Props): * => {
                 Clipboard.setString(reduxState.UserDetails.virtualIBAN || '---');
                 break;
         }
-        dispatch(SetToast(t('general.messages.7'), 'success'));
+        dispatch(SetToast(t('general.messages.7'), 'success',false));
     };
 
     const getName = () => {

@@ -6,7 +6,7 @@ import {Formik} from "formik";
 
 const KeyboardAvoidingView = (props: { children: * }): * => {
     return (
-        <KeyboardView style={{flex: 1, overflow: 'hidden'}}
+        <KeyboardView style={{flexGrow: 1, overflow: 'hidden'}}
                               behavior={Platform.OS === 'ios' ? 'padding' : null}>
             {props.children}
         </KeyboardView>

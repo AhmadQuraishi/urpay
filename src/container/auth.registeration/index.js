@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import { View, Dimensions, TouchableOpacity } from "react-native";
+import {View, Dimensions, TouchableOpacity} from 'react-native';
 import {useDispatch} from 'react-redux';
 import {Field} from 'formik';
 import style from './style';
@@ -17,8 +17,10 @@ import {Util} from '../../util';
 import {AppStyles} from '../../App.style';
 import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
 import {useTranslation} from 'react-i18next';
-import Card from "../../components/Card"
-import Icon from "../../components/Icons";
+import Card from '../../components/Card';
+import Icon from '../../components/Icons';
+import LinearGradient from "react-native-linear-gradient";
+import { GradientContainer } from "../../components/GradientContainer";
 
 type Props = {
     navigation: any,
@@ -28,7 +30,7 @@ export const Registration = (props: Props) => {
     const dispatch = useDispatch();
     const {t} = useTranslation();
     const idRef = React.useRef();
-    const {width,height}=Dimensions.get('window')
+    const {width, height} = Dimensions.get('window');
     React.useEffect(() => {
         //clear flag in case the user cancel change mobile number
         dispatch(SetLoginProcessDataAction({
@@ -192,45 +194,55 @@ export const Registration = (props: Props) => {
     }, []);
 
     return (
-<View style={{width:"100%",height:"100%",justifyContent:"center",alignItems:"center"}}>
-                <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}
-                      validateSchema={Util.FormValidations.registration}>
-                    {
-                        ({handleSubmit, isSubmitting}) => (
+<GradientContainer colors={AppStyles.gradiant_color_1}  style={{width:"100%",height:"100%"}}>
+            <Form initialValues={{mobile: '', id: ''}} onSubmit={onSubmit}
+                  validateSchema={Util.FormValidations.registration}>
+                {
+                    ({handleSubmit, isSubmitting}) => (
 
-                          <FormBody   containerStyle={{borderRadius:10,height:height,padding:0,width:width}}>
-<View style={{alignItems:"center",justifyContent:"center",height:height,backgroundColor: AppStyles.primary_color_1}}>
+                        <FormBody containerStyle={{borderRadius: 10, height: height, padding: 0, width: width}}>
+<GradientContainer colors={AppStyles.gradiant_color_1} style={{height:height,backgroundColor: AppStyles.primary_color_1,paddingHorizontal:10,paddingTop:80}}>
     <Icon name={"FillBackGround"} width={width} height={height}
           style={{position:"absolute",left:0,bottom:0}}
-          fill={AppStyles.base_color_10}/>
-                              <View style={{alignSelf:"center",height:Util.Functions.figmaHeight(461),width:Util.Functions.figmaWidth(345),borderRadius:15,
-                                  paddingHorizontal:Util.Functions.figmaWidth(15),backgroundColor: AppStyles.base_color_10,
-                                  shadowColor: AppStyles.base_color_1,
-                                  shadowOffset: {width: 0, height: 1},
-                                  shadowOpacity: 0.5,
-                                  shadowRadius: 5,
-                                  elevation: 2, }}>
-                              <Text weight={"bold"} size={11} color={AppStyles.primary_color_1} style={{marginBottom:20,marginTop:30}}>Welcome to your URPay Wallet!</Text>
-                                <Text weight={"regular"} size={6}style={{marginBottom:20}}>Log in to your account</Text>
-                                <Field name={'mobile'} component={InputField} keyboardType={'phone-pad'}
-                                       label={i18n.t('authentication.mobile')} placeholder={'05XXXXXX'}
-                                       style={{marginBottom: 20}} nextAutoSelectedRef={idRef} blurOnSubmit={false}/>
-                                <Field forwardRef={idRef} name={'id'} component={InputField} keyboardType={'numeric'}
-                                       label={i18n.t('authentication.id')} placeholder={i18n.t('general.messages.1')}
-                                       style={{marginBottom: 20}}/>
-                                <Button label={i18n.t('authentication.next')} action={handleSubmit}
-                                        loading={isSubmitting} shape={'round'}
-                                        type={'primary'}
-                                        style={{width: '100%', marginTop: 20}}
-                                        disabled={isSubmitting}/>
-                          </View>
-</View>
+                                      fill={AppStyles.base_color_10}/>
+                                <Icon name={"Verification"} width={40} height={60}
+          style={{marginBottom:40,alignSelf:"center"}}
+          fill={"blue"}/>
+                              <View style={{
+                                    alignSelf: 'center',
+
+                                    width: "100%",
+                                    borderRadius: 15,
+                                    paddingHorizontal: 15,
+                                    backgroundColor: AppStyles.base_color_10,
+                                    shadowColor: AppStyles.base_color_1,
+                                    shadowOffset: {width: 0, height: 1},
+                                    shadowOpacity: 0.5,
+                                    shadowRadius: 5,
+                                    elevation: 2,
+                                }}>
+                                    <Text weight={'bold'} size={11} color={AppStyles.primary_color_1}
+                                          style={{marginBottom: 20, marginTop: 30}}>Welcome to your URPay Wallet!</Text>
+                                    <Text weight={'regular'} size={6} style={{marginBottom: 20}}>Log in to your
+                                        account</Text>
+                                    <Field name={'mobile'} component={InputField} keyboardType={'phone-pad'}
+                                           label={i18n.t('authentication.mobile')} placeholder={'05XXXXXX'}
+                                           style={{marginBottom: 20}} nextAutoSelectedRef={idRef} blurOnSubmit={false}/>
+                                    <Field forwardRef={idRef} name={'id'} component={InputField}
+                                           keyboardType={'numeric'}
+                                           label={i18n.t('authentication.id')}
+                                           placeholder={i18n.t('general.messages.1')}
+                                           style={{marginBottom: 20}}/>
+                                    <Button label={i18n.t('authentication.next')} action={handleSubmit}
+                                            loading={isSubmitting} shape={'round'}
+                                            type={'primary'}
+                                        style={{width: '100%', marginTop: 20,marginBottom:20}}
+                                            disabled={isSubmitting}/>
+                                </View>
+</GradientContainer>
                         </FormBody>
-
-                        )
-                    }
-                </Form>
-</View>
-
-    );
+                    )
+                }
+            </Form>
+</GradientContainer>);
 };

@@ -280,6 +280,7 @@ export const _CardSelection = (props: Props): * => {
     }
 
   return (<View style={{}}>
+        return (
             <Animated.View onLayout={onLayout} style={{
                 flexDirection: 'row',
               width:Util.Functions.GetDeviceDimensions().width*4,

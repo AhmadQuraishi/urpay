@@ -104,7 +104,9 @@ export const CardsSlider = (props: Props): * => {
                           onScrollEndDrag={onScrollEnd}
                           horizontal={true}
                           disableIntervalMomentum={false}
-                          decelerationRate={'fast'} data={props.cardsList} getItemLayout={getItemLayout}
+                          decelerationRate={'fast'}
+                          data={props.cardsList}
+                          getItemLayout={getItemLayout}
                           renderItem={renderItem}
                           keyExtractor={(item) => item.id}/>
             </View>

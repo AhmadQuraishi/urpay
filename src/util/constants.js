@@ -44,6 +44,10 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     };
 
 
+    EVENTS_LIST = {
+        TOPUP_OPTIONS: 'TOPUP_OPTIONS',
+    };
+
     POI_TYPES = {
         NATION_ID: 'NAT',
         IQAMA: 'IQA',
@@ -87,7 +91,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         CHARGE_BACK: 'CHARGE_BACK',
         CHARGE_BACK_REVERSAL: 'CHARGE_BACK_REVERSAL',
         REPRESENTEMENT: 'REPRESENTEMENT',
-       // CARD_UNLOAD: 'CARD_UNLOAD',
+        // CARD_UNLOAD: 'CARD_UNLOAD',
         CARD_LOAD: 'CARD_LOAD',
         CARD_LOADING: 'CARD_LOADING',
         CARD_FEES: 'CARD_FEES',
@@ -375,9 +379,9 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.ENTREPRENEUR'), value: 'ENTREPRENEUR'},
     ];
     MONEY_GRAM_DELIVRY_OPTIONS = {
-        WILL_CALL :i18n.t('beneficiaries.WILL_CALL'),
-        BANK_DEPOSIT:i18n.t('beneficiaries.BANK_DEPOSIT')
-    }
+        WILL_CALL: i18n.t('beneficiaries.WILL_CALL'),
+        BANK_DEPOSIT: i18n.t('beneficiaries.BANK_DEPOSIT'),
+    };
 
 
     //________________________________________ Cards ______________________________

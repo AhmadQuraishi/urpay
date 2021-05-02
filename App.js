@@ -122,7 +122,6 @@ class App extends React.Component<{}, StatesTypes> {
             return <ActivityIndicator/>;
         }
         return (
-
             <Provider store={RootReducer}>
                 <CustomToast isParent={true}>
                     <OnStart>

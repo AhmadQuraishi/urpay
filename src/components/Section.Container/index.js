@@ -110,6 +110,7 @@ export const Section_Container = (props: Section_ContainerProps) => {
                             isOpen === true &&
                             <Animated.View style={[style.modalContainer, {
                                 top: position.current.y,
+                                overflow: 'hidden',
                                 transform: [
                                     {
                                         scale: openCloseAnimationRef.interpolate({

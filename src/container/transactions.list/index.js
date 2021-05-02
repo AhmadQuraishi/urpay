@@ -31,6 +31,7 @@ export const TransactionsList = (props: Props) => {
     const {t, i18n} = useTranslation();
     const dispatch = useDispatch();
     const [isWalletAccountSelected, setIsWalletAccountSelected] = React.useState(true);
+    const [cardId, setCardId] = React.useState(null);
     //used to show the loader over the page(on clear all for example)
     const [isLoaderShowing, setIsLoaderShowing] = React.useState(false);
 
@@ -44,12 +45,12 @@ export const TransactionsList = (props: Props) => {
             <AppHeader headerText={t('transactions.transactions')} leftIcon={{icon: 'Back', action: goBack}}
                        style={{backgroundColor: AppStyles.primary_color_2}}>
             </AppHeader>
-            <_AccountsList setIsWallet={setIsWalletAccountSelected}/>
+            <_AccountsList setIsWallet={setIsWalletAccountSelected} setCardId={setCardId}/>
             <PageContainer withScroll={false}>
                 {
                     isWalletAccountSelected === true ?
                         <_WalletTransactions/>
-                        : <_AccountTransactions/>
+                        : <_AccountTransactions cardId={cardId}/>
                 }
             </PageContainer>
             <Loader visible={isLoaderShowing}/>

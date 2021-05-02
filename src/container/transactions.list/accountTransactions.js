@@ -21,7 +21,9 @@ import {useTranslation} from 'react-i18next';
 import {useNavigation} from '@react-navigation/core';
 import type {SearchValuesType} from '../cards.transactions/search';
 
-type Props = {};
+type Props = {
+    cardId: string,
+};
 export const _AccountTransactions = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const {t, i18n} = useTranslation();
@@ -54,7 +56,7 @@ export const _AccountTransactions = (props: Props) => {
 
 
             const response = await API.API_Calls.Cards.creditCardTransactionsInquiry({
-                cardId: props.route.params.cardId,
+                cardId: props.cardId,
                 pageSize: pageDetails.current.recordPerPage,
                 //pageDetails.current.pageNumber,
                 pageNumber: pageNumber,

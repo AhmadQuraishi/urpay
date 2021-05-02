@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, ScrollView, RefreshControl, Animated} from 'react-native';
+import {View, ScrollView, RefreshControl, Animated, DeviceEventEmitter} from 'react-native';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useDispatch, useSelector} from 'react-redux';
 import {Dashboard_TopSection} from './topSection';
@@ -25,9 +25,9 @@ import {Dashboard_Accounts} from './accounts';
 import {Dashboard_Banner} from './banner';
 import {Dashboard_Summary} from './summary';
 import {TopupOptions} from '../topup.options';
-import CardNew from "../../components/CardNew";
-import {Cards_Management} from "../cards.management";
-import {Cards_Actions} from "../cards.actions";
+import CardNew from '../../components/CardNew';
+import {Cards_Management} from '../cards.management';
+import {Cards_Actions} from '../cards.actions';
 
 
 type Props = {};

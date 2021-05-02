@@ -423,7 +423,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                         </View>
                                     </View>
                                     <View style={{width: '90%', alignSelf: 'center'}}>
-                                        <ConfirmSlider placeholder={'Testing'} onConfirm={props.onConfirm}
+                                        <ConfirmSlider onConfirm={props.onConfirm}
                                                        isDisabled={props.isConfirmDisabled === true}/>
                                     </View>
                                 </>

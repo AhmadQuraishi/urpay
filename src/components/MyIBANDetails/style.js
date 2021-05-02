@@ -3,6 +3,7 @@ import {AppStyles} from '../../App.style';
 
 const style = StyleSheet.create({
     mainContainer: {
+        width:'100%',
         backgroundColor: AppStyles.base_color_10,
         borderRadius: 10,
         shadowColor: AppStyles.base_color_8,

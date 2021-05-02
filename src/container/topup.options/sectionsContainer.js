@@ -71,12 +71,12 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
       TopupOptionsContextState.amt.current = 0;
       TopupOptionsContextState.topupOptions.setSelectedTopupOption(null);
     });
-  }
+  };
   return (
-    <View >
+    <View>
       <TopupOptions_CardHeader />
       <Animated.View style={[style.animationContainer, {
-       width:Util.Functions.GetDeviceDimensions().width*4,
+        width: Util.Functions.GetDeviceDimensions().width * 5,
         transform: [{
           translateX: animation1Ref.interpolate({
             inputRange: [0, 1],
@@ -93,10 +93,13 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
             </>
           }
         </View>
-        <View style={[{ paddingHorizontal: TopupOptionsContextState.paddingHorizontal }]}>
+        <View style={[{
+          paddingHorizontal: TopupOptionsContextState.paddingHorizontal,
+          width: Util.Functions.GetDeviceDimensions().width,
+        }]}>
           {
             TopupOptionsContextState.topupOptions.selectedTopupOption === topupOptionsList.BANK_TRANSFER &&
-            <View style={style.mainContainer}>
+            <View>
               <MyIBANDetails onClose={onClose} />
             </View>
           }
@@ -108,7 +111,7 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
           }
           {
             TopupOptionsContextState.topupOptions.selectedTopupOption === topupOptionsList.CARDS &&
-            <View >
+            <View>
               <Topup_Cards onClose={onClose} />
             </View>
           }

@@ -25,6 +25,8 @@ import {Dashboard_Accounts} from './accounts';
 import {Dashboard_Banner} from './banner';
 import {Dashboard_Summary} from './summary';
 import {TopupOptions} from '../topup.options';
+import { BlurView } from "@react-native-community/blur";
+import CustomToast from "../../components/customToast";
 
 type Props = {};
 
@@ -111,6 +113,7 @@ export const Dashboard = (props: Props): any => {
                 {/*<Dashboard_MarketPlace/>*/}
                 {/*<Dashboard_Promotions/>*/}
             </ScrollView>
+
             {/*<Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
         </>
     );

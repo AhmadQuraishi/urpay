@@ -49,6 +49,7 @@ class PaymentsMapping {
         const [month, year] = req.expiryDate.split('/');
         return ({
             walletNumber: req.walletNum,
+            consumerId: req.consumerId,
             transactionRequestType: req.txnRequestType,
             amount: {
                 value: req.amt,
@@ -62,6 +63,7 @@ class PaymentsMapping {
                 expiryDate: `${month}-20${year}`,
                 cardSuffix: req.displayNumber,
                 type: req.type,
+                setPrimaryFlag:req.setPrimaryFlag?"Y":"N"
             },
 
         });

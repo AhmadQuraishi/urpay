@@ -63,8 +63,18 @@ export const _AddNewCard = (props: Props): * => {
     };
 
     const onSubmit =async (values) => {
-        await props.validateTxn(values)
+        console.log("here are the values",values);
+        props.cardInfo.current={
+            cardNum: values.cardNumber,
+            cardHolderName: values.cardHolderName,
+            cvv2: values.cvv,
+            expiryDate: values.expiry,
+            isPrimary: values.isPrimary,
+            cardAlias:values.cardAlias
 
+        }
+        await props.validateTxn(values)
+        topupCards_ContextState.cardManage.setCardPage("addNewCardConfirm");
         // console.log("it dose ennter");
         // return new Promise(async (resolve, reject) => {
         //     const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
@@ -125,7 +135,7 @@ export const _AddNewCard = (props: Props): * => {
                 ({handleSubmit, isSubmitting, values, setFieldValue}) => {
                     return (
                         <KeyboardAvoidingView enabled behavior={Platform.OS === 'ios' ? 'padding' : null}
-                                              style={{flexGrow: 1}} keyboardVerticalOffset={150}>
+                                              style={{flexGrow: 1}} >
                             <FormBody handleKeyboard={false} backgroundColor={'transparent'}>
                                 <Button_Icon icon={'Cancel'} color={AppStyles.primary_color_3} size={15}
                                              style={style.closeButton}

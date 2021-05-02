@@ -13,6 +13,7 @@ type Props = {
 };
 export const Topup_CardsContext = React.createContext({});
 export const Topup_Cards = (props: Props): * => {
+    const widthRef=React.useRef(0)
     const topupOptionsContextState:TopupOptionsContextType = React.useContext(TopupOptionsContext)
     const [cardPage, setCardPage] = React.useState<null | 'addNewCard' | 'addNewCardConfirm' | 'addNewCardResult'>(null);
     const [validationData, setValidationData] = React.useState({fees: 0, vat: 0, total: 0});
@@ -23,6 +24,9 @@ export const Topup_Cards = (props: Props): * => {
             setCardPage(null);
         });
     }, []);
+    const onLayout = ({nativeEvent}) => {
+        widthRef.current =nativeEvent.layout.width;
+    };
 
 
     const updatePage = (page: null | 'addNewCard' | 'addNewCardConfirm' | 'addNewCardResult') => {
@@ -31,13 +35,13 @@ export const Topup_Cards = (props: Props): * => {
     };
 
     return (
-        <View style={style.mainContainer}>
+        <View style={style.mainContainer}  onLayout={onLayout}>
             <Topup_CardsContext.Provider
                 value={{
                     close: props.onClose,
                     cardManage: {cardPage, setCardPage: updatePage, validation: {validationData, setValidationData}},
                 }}>
-                <_CardSelection/>
+                <_CardSelection widthRef={widthRef.current}/>
             </Topup_CardsContext.Provider>
         </View>
     );

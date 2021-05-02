@@ -26,6 +26,10 @@ const style = StyleSheet.create({
     icon: {
         marginLeft: 10,
     },
+    submitButton:{
+        marginTop:10
+    }
+
 });
 
 export default style;

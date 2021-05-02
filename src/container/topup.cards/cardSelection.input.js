@@ -79,7 +79,7 @@ export const _CardSelectionInput = (props: Props): * => {
                     return element.isPrimary === true});
 
 
-                console.log("came to the end");
+
                     newCardList=newCardList.map(element=>{return({
 
                                           maskedCardNumber:element.maskedCardNumber,
@@ -123,8 +123,10 @@ export const _CardSelectionInput = (props: Props): * => {
         }
     }
 
-    const onSubmit = (values) => {
-        validateTxn()
+    const onSubmit =async (values) => {
+        await props.validateTxn({cvv,...selectedCard})
+
+        TopupCardsContextState.cardManage.setCardPage("savedCardConfirm")
     };
 
 
@@ -181,8 +183,9 @@ export const _CardSelectionInput = (props: Props): * => {
             }
             {(selectedCard===null||isOpen===true)?null:<InputField
               name={"cvv"}
+              label={"cvv"}
               value={cvv}
-              style={{width:"30%",marginTop:10}}
+              style={{width:"30%",marginTop:10,marginBottom:10}}
               styleType={1}
               placeholder={"ccv"}
               onChange={changePassword}
@@ -190,7 +193,7 @@ export const _CardSelectionInput = (props: Props): * => {
               keyboardType={'numeric'}
               maxLength={3}/>}
         </View>
-    <Button label={'Next'} action={()=>props.validateTxn({cvv,...selectedCard})} type={'primary'} style={style.submitButton}/>
+    <Button label={'Next'} action={onSubmit} type={'primary'} style={style.submitButton}/>
 </View>
     );
 };

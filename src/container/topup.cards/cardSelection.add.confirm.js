@@ -18,6 +18,10 @@ type Props = {};
 export const _AddCardConfirmation = (props: Props): * => {
     const topupOptionContextState: TopupOptionsContextType = React.useContext(TopupOptionsContext);
     const topup_CardsContextState: Topup_CardsContextType = React.useContext(Topup_CardsContext);
+  const onCancel = () => {
+    console.log('CANCEL');
+    topupCards_ContextState.cardManage.setCardPage(null);
+  };
 
 
     return (
@@ -43,7 +47,8 @@ export const _AddCardConfirmation = (props: Props): * => {
                 type: 'amount',
                 isTotal: true,
             },
-        ]}>
+        ]}
+                                     onCancel={onCancel}>
           {Util.Functions.IsIOS()===false?<Button label={'Next'} action={props.submitPayment} type={'primary'} style={style.submitButton}/>
             :
             <ConfirmSlider onConfirm={props.submitPayment} isDisabled={false} placeholder={'Slide to Pay'} />

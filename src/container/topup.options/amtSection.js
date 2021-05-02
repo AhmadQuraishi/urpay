@@ -32,11 +32,13 @@ export const TopupOptions_AmountSection = (props: Props) => {
     return (
         <View style={{alignItems: 'center'}}>
             <View style={[style.inputFieldContainer, isFocused ? style.focusedInput : null]}>
+
                 <InputField placeholder={'0.00'} type={'number'} returnKeyType={'done'} onFocus={onInputFocus}
                             onFocusOut={onInputBlur}
                             keyboardType={'numeric'}
                             onChange={onInputChange}
                             inputFieldStyle={style.inputField}/>
+
                 <Text size={5} weight={'light'} color={AppStyles.base_color_4} style={style.currencyLabel}>
                     SAR
                 </Text>

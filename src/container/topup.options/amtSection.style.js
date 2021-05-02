@@ -21,6 +21,7 @@ const style = StyleSheet.create({
         backgroundColor: 'transparent',
         color: AppStyles.base_color_1,
         fontSize: Util.Functions.FontSize(15),
+        elevation:0
     },
     currencyLabel: {
         marginBottom: 12,

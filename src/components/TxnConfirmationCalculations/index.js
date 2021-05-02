@@ -6,6 +6,8 @@ import Text from '../Text';
 import {AppStyles} from '../../App.style';
 import {Amount} from '../Amount';
 import {Util} from '../../util';
+import { Button_Icon } from "../Button.Icon";
+import FormBody from "../FormBody";
 
 type Props = {
     data: { label: string, value: string, type?: 'normal' | 'amount', isTotal?: boolean, currency?: string }[],
@@ -15,6 +17,9 @@ type Props = {
 export const TxnConfirmationCalculations = (props: Props): * => {
     return (
         <View style={style.mainContainer}>
+
+
+
             {
                 props.childrenPosition === 'before' && props.children
             }

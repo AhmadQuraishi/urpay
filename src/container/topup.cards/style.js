@@ -3,8 +3,12 @@ import {Util} from '../../util';
 
 const style = StyleSheet.create({
     mainContainer: {
-
-        width:Util.Functions.GetDeviceDimensions().width,
+overflow:"hidden"
+    },
+    closeButton: {
+        position: 'absolute',
+        right: 10,
+        top: 10,
     },
 });
 

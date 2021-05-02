@@ -16,6 +16,8 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import Card from '../../components/Card';
 import PageContainer from '../../components/PageContainer';
+import style from "../topup.cards/cardSelection.style";
+import { Button_Icon } from "../../components/Button.Icon";
 
 type Props = {
     height: number,
@@ -60,6 +62,9 @@ export const Topup_OTP = (props: Props): * => {
         <Card>
             <KeyboardAvoidingView enabled behavior={Platform.OS === 'ios' ? 'padding' : null}
                                   keyboardVerticalOffset={Util.Functions.GetDeviceDimensions().height - props.height}>
+                <Button_Icon icon={"Cancel"} color={AppStyles.primary_color_3} size={15}
+                             style={style.closeButton}
+                             onPress={() => TopupCardsContextState.cardManage.setCardPage("addNewCard")} />
                 <OTP isPage={false} title={'Verification Code'} autoFocus={true}
                      message={'Enter the verification code you received on your registered mobile'}
                      close={onClose} onSubmit={onConfirm} submitting={false}/>

@@ -7,6 +7,11 @@ const style = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'space-between',
     },
+    closeButton: {
+        position: 'absolute',
+        right: 10,
+        top: 10,
+    },
 
 });
 

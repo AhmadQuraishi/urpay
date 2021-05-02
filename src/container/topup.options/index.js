@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, Modal, Animated, TouchableOpacity} from 'react-native';
+import {View, Modal, Animated, TouchableOpacity, StatusBar} from 'react-native';
 import style from './style';
 import {TopupOptions_AmountSection} from './amtSection';
 import {BlurContainer} from '../../components/BlurContainer';
@@ -40,10 +40,13 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
     }));
 
     return (
-        <Modal visible={isOpen} transparent={true} animationType={'slide'}>
+        <Modal visible={isOpen} transparent={true} animationType={'fade'}>
+          <StatusBar hidden/>
             <CustomToast isParent={false}>
+
                 <BlurContainer blurAmount={1} type={'dark'}
-                               style={{width: '100%', height: '100%', justifyContent: 'flex-end'}}>
+                               style={{width: '100%', height: '100%',position:'absolute'}}>
+                  <View   style={{width: '100%', height: '100%', justifyContent: 'flex-end',}}>
                     <TouchableOpacity style={{width: '100%', height: '100%', position: 'absolute', top: 0, left: 0}}
                                       onPress={close}/>
                     <TopupOptionsContext.Provider
@@ -53,14 +56,16 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
                             setEnteredAmt: setEnteredAmt,
                             topupOptions: {selectedTopupOption, setSelectedTopupOption},
                         }}>
-                        <View style={style.mainContainer}>
+                        <View style={[style.mainContainer]} >
                             {
                                 isOpen && <ToupOptions_SectionsContainer/>
                             }
 
                         </View>
                     </TopupOptionsContext.Provider>
+                </View>
                 </BlurContainer>
+
             </CustomToast>
         </Modal>
     );

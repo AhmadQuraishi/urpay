@@ -9,7 +9,7 @@ type Props = {
     blurAmount: number,
 };
 export const BlurContainer = (props: Props) => {
-    if(Platform.OS ==="androiddd"){
+    if(Platform.OS ==="androidd"){
         return(
           <View style={[props.style,{background:"transparent"}]}>
               {props.children}
@@ -18,6 +18,7 @@ export const BlurContainer = (props: Props) => {
     }
 
     return (
+<View style={{flex:1}}>
         <BlurView
             style={props.style}
             blurType={props.type}
@@ -25,8 +26,9 @@ export const BlurContainer = (props: Props) => {
             reducedTransparencyFallbackColor={'white'}
         >
 
-            {props.children}
         </BlurView>
+    {props.children}
+</View>
     );
 };
 BlurContainer.defaultProps = {

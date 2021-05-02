@@ -101,7 +101,7 @@ class CardsMapping {
                                     userData3: x.AccountDetails.UserData3,
                                     userData: x.AccountDetails.UserData,
                                     userData5: x.AccountDetails.UserData5,
-                                    priority:x.AccountDetails.Priority,
+                                    priority: x.AccountDetails.Priority,
                                 },
                         })),
                     cardDetailsList: body.CardDetailsList?.map(elm => ({
@@ -1676,7 +1676,7 @@ class CardsMapping {
             },
             TransferAmount: req.amount,
             Description: req.description,
-            ItemSource: "CORTEX",
+            ItemSource: 'CORTEX',
             ItemReferenceCode: new Date().getTime(),
         });
     }

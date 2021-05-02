@@ -24,6 +24,11 @@ export const CardsSlider = (props: Props): * => {
     const lastScrollOffset = React.useRef(0);
     const offsetDirection = React.useRef<'right' | 'left'>('right');
 
+    React.useEffect(() => {
+        if (typeof props.onCardChange === 'function') {
+            props.onCardChange(selectedIndex);
+        }
+    }, [selectedIndex]);
 
     React.useEffect(() => {
         if (flatListRef) {
@@ -51,7 +56,7 @@ export const CardsSlider = (props: Props): * => {
                         }],
                     },
                 ]}>
-                <Item/>
+                <Item id={item.id}/>
             </Animated.View>
         );
     };

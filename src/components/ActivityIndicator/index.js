@@ -12,7 +12,7 @@ type Props = {
 export const ActivityIndicator = (props: Props) => {
     const isIOS = Util.Functions.IsIOS();
     return (
-        <Loader size={props.size} color={AppStyles.primary_color_2} {...props}/>
+        <Loader size={props.size} color={AppStyles.primary_color_3} {...props}/>
     );
 };
 

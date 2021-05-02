@@ -5,7 +5,7 @@ const style = StyleSheet.create({
     mainContainer: {
         padding: 10,
         overflow: 'hidden',
-        top: -50,
+        marginTop: -50,
     },
 
     cardContainer: {

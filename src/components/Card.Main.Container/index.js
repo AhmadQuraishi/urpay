@@ -22,7 +22,6 @@ type Props = {
 };
 
 export const Card_Main_Container = (props: Props) => {
-    console.log("here is your left Icon",props.leftIcon)
     const [left,setLeft]=React.useState(null)
 
 

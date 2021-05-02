@@ -13,7 +13,7 @@ export const CardSliderContentContainer = (props: Props): * => {
     return (
         <View style={style.mainContainer}>
             <View style={style.cardContainer}>
-                <Node/>
+                <Node index={props.index}/>
             </View>
         </View>
     );

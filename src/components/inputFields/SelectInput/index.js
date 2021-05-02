@@ -40,7 +40,7 @@ type Props = {
     onCancel: ()=>void,
 };
 
-export const SelectInput = (props: Props) => {
+export const SelectInput = (props: Props): * => {
     const [showPicker, setShowPicker] = React.useState(false);
     const [iosValue, setIOSValue] = React.useState(props.form?.values[props.field.name]);
     const {t} = useTranslation();

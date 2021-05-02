@@ -13,6 +13,7 @@ type MicroSiteProps = {
 
 const MicroSite = (props: MicroSiteProps) => {
     const getParams = ({url}) => {
+        console.log("here is you url",url);
         if (!url) {
             props.close(true);
             return false;

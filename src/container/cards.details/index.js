@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import { Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions, Platform } from "react-native";
+import {Text, StyleSheet, View, ScrollView, Animated, TouchableOpacity, Dimensions, Platform} from 'react-native';
 import {useTranslation} from 'react-i18next';
 import style from './style';
 import API from '../../api';
@@ -27,29 +27,29 @@ type Props = {
 };
 
 export const Cards_Details = (props: Props) => {
-    const { t } = useTranslation();
+    const {t} = useTranslation();
     const dispatch = useDispatch();
     const cardDetailsContext = React.useContext(CardDetailsContext);
     const [data, setData] = React.useState(null);
     const reduxState: ReducerTypes = useSelector(state => state);
     const [disabled, setDisabled] = React.useState(false);
-    const [lockUCard, setLockUCard] = React.useState("");
-    const [action, setAction] = React.useState("");
+    const [lockUCard, setLockUCard] = React.useState('');
+    const [action, setAction] = React.useState([]);
     //const [label, setLabel] = React.useState();
 
 
     React.useEffect(() => {
-        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "50") {
-            setLockUCard("unlockCard");
+        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === '51') {
+            setLockUCard('unlockCard');
             setDisabled(false);
-        } else if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "00") {
-            setLockUCard("lockCard");
+        } else if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === '00'||props.cardDetails.cardDetailsList[0].cardDetails.cardStatus ==='50') {
+            setLockUCard('lockCard');
             setDisabled(false);
         } else {
-            setLockUCard("lockCard");
             setDisabled(true);
         }
 
+        actionSetting();
         // if (lockUCard === "lockCard") {
         //     setLabel({
         //         label: t(`cards.lockCard`),
@@ -75,7 +75,7 @@ export const Cards_Details = (props: Props) => {
 
     };
     const lockCard = () => {
-        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === "50") {
+        if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === '51') {
             props.navigation.push(PrivateRoutes.CARDS.UNLOCK_CARD, {
                 vPan: props.vPan,
                 cardDetails: props.cardDetails,
@@ -98,12 +98,9 @@ export const Cards_Details = (props: Props) => {
     };
     const autoFund = () => {
         let priorityVal;
-        console.log("props.priority");
+        console.log('props.priority');
         console.log(props.priority);
-
         priorityVal = props.priority > 0;
-
-
         props.navigation.push(PrivateRoutes.CARDS.CARD_AUTOFUND, {
             vPan: props.vPan,
             cardDetails: props.cardDetails,
@@ -111,6 +108,7 @@ export const Cards_Details = (props: Props) => {
             setPriority: props.setPriority,
         });
     };
+
     const replacementRequest = () => {
         dispatch(SetComingSoon(true));
         return;
@@ -144,15 +142,15 @@ export const Cards_Details = (props: Props) => {
     const actions = [
         {
             label: t(`cards.${lockUCard}`),
-            icon: "LockCard",
+            icon: 'LockCard',
             action: lockCard,
         }, {
-            label: t("general.changePin"),
-            icon: "ChangePin",
+            label: t('general.changePin'),
+            icon: 'ChangePin',
             action: changePin,
         }, {
-            label: t("general.cancelCard"),
-            icon: "CancelCard",
+            label: t('general.cancelCard'),
+            icon: 'CancelCard',
             action: cancelCard,
         }];
 
@@ -160,54 +158,87 @@ export const Cards_Details = (props: Props) => {
         label: t('general.security'),
         elements: [
             {
-                title: t("general.paymentControl"),
-                summary: t("general.personalizeLimits"),
+                title: t('general.paymentControl'),
+                summary: t('general.personalizeLimits'),
                 action: paymentControl,
             }],
     }, {
-        label: t("general.managment"), elements: [
+        label: t('general.managment'), elements: [
             {
-                title: t("Automatic Funding"),
-                summary: t("Auto withdrawel settings for insufficient funds"),
+                title: t('Automatic Funding'),
+                summary: t('Auto withdrawel settings for insufficient funds'),
                 action: autoFund,
             }
             , {
-                title: t("Request a replacment"),
-                summary: t("is your card lost or stolens"),
+                title: t('Request a replacment'),
+                summary: t('is your card lost or stolens'),
                 action: replacementRequest,
             },
             {
-                title: t("Disputes"),
-                summary: t("Manage and track your claims"),
+                title: t('Disputes'),
+                summary: t('Manage and track your claims'),
                 action: dispute,
             }],
     }];
+    const actionsList2 = [{
+        label: t('general.security'),
+        elements: [
+            {
+                title: t('general.paymentControl'),
+                summary: t('general.personalizeLimits'),
+                action: paymentControl,
+            }],
+    }, {
+        label: t('general.managment'), elements: [
+            {
+                title: t('Request a replacment'),
+                summary: t('is your card lost or stolens'),
+                action: replacementRequest,
+            },
+            {
+                title: t('Disputes'),
+                summary: t('Manage and track your claims'),
+                action: dispute,
+            }],
+    }];
+    const actionSetting = () => {
+
+        if (props.cardType === '0002') {
+            setAction(actionsList2);
+        } else {
+            setAction(actionsList);
+        }
+    };
 
 
     const goBack = () => {
 
     };
     return (
-      <PageContainer withScroll={false} withPadding={false}
-                     style={{ marginTop: Platform.OS==="ios"?props.top:-650, backgroundColor: "transparent", zIndex: 135 }}>
-          {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
-          <View style={style.appleButton}>
-              <View style={style.addApple}><Text style={style.appleText}>{"APPLE WALLET"}</Text></View>
-          </View>
-          {/*{console.log("props.cardsList______________")}*/}
-          {/*{console.log(props.cardDetails.accountDetailsList[0])}*/}
-          <View style={style.actionsContainer}>
-              {
-                  actions.map((action, index) => (
-                      <TouchableOpacity disabled={disabled} key={index} onPress={action.action}
-                                        style={style.actionContainer}>
-                          <Icon name={action.icon} width={18} height={18}
-                                fill={AppStyles.base_color_2} />
-                          <Text
-                            style={{ color: AppStyles.base_color_2, marginTop: 2, fontSize: 12 }}>
-                              {action.label}
-                          </Text>
-                      </TouchableOpacity>
+        <PageContainer withScroll={false} withPadding={false}
+                       style={{
+                           marginTop: Platform.OS === 'ios' ? props.top : -650,
+                           backgroundColor: 'transparent',
+                           zIndex: 135,
+                       }}>
+            {/*<ScrollView style={style.scrollView} contentContainerStyle={{ paddingBottom:0 }}>*/}
+            <View style={style.appleButton}>
+                <View style={style.addApple}><Text style={style.appleText}>{'APPLE WALLET'}</Text></View>
+            </View>
+            {/*{console.log("props.cardsList______________")}*/}
+            {/*{console.log(props.cardDetails.accountDetailsList[0])}*/}
+            <View style={style.actionsContainer}>
+                {
+                    actions.map((action, index) => (
+                            <TouchableOpacity disabled={disabled} key={index} onPress={action.action}
+                                              style={style.actionContainer}>
+                                <Icon name={action.icon} width={18} height={18}
+                                      fill={AppStyles.base_color_2}/>
+                                <Text
+                                    style={{color: AppStyles.base_color_2, marginTop: 2, fontSize: 12}}>
+                                    {action.label}
+                                </Text>
+                            </TouchableOpacity>
                         ),
                     )
                 }
@@ -216,7 +247,7 @@ export const Cards_Details = (props: Props) => {
 
             <Card style={style.functionPlaceContainer}>
                 {/*<ScrollView style={style.scrollView} contentContainerStyle={{ height: 300 }}>*/}
-                {actionsList.map(elm => (
+                {action.map(elm => (
                     <View style={style.functionListContainer}>
                         <Text
                             style={{
@@ -224,29 +255,29 @@ export const Cards_Details = (props: Props) => {
                                 marginTop: 2,
                                 marginHorizontal: 10,
                                 fontSize: 12,
-                                fontWeight: "600",
+                                fontWeight: '600',
                             }}>
                             {elm.label}
                         </Text>
                         {
                             elm.elements.map(elements => (
-                              <View style={style.functionsLine}>
-                                  <TouchableOpacity disabled={disabled}
-                                                    onPress={elements.action} style={style.cardFunctionList}>
-                                      <View>
-                                          <Text style={{
-                                              color: AppStyles.base_color_1,
-                                              marginTop: 2,
-                                              fontSize: 15,
-                                              fontWeight: "700",
-                                          }}>{elements.title}
-                                          </Text>
-                                          <Text weight={"900"} size={1}
-                                                style={{
-                                                    color: AppStyles.base_color_1,
-                                                    marginTop: 4,
-                                                    fontSize: 13,
-                                                }}>
+                                <View style={style.functionsLine}>
+                                    <TouchableOpacity disabled={disabled}
+                                                      onPress={elements.action} style={style.cardFunctionList}>
+                                        <View>
+                                            <Text style={{
+                                                color: AppStyles.base_color_1,
+                                                marginTop: 2,
+                                                fontSize: 15,
+                                                fontWeight: '700',
+                                            }}>{elements.title}
+                                            </Text>
+                                            <Text weight={'900'} size={1}
+                                                  style={{
+                                                      color: AppStyles.base_color_1,
+                                                      marginTop: 4,
+                                                      fontSize: 13,
+                                                  }}>
                                                 {elements.summary}
                                             </Text>
                                         </View>

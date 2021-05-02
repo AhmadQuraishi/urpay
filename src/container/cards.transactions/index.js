@@ -36,7 +36,7 @@ export const Cards_Transactions = (props: Props) => {
   const searchValues = React.useRef<SearchValuesType>({});
   const pageDetails = React.useRef<{ pageNumber: number, recordPerPage: number, numberOfRecords: null | number }>({
     pageNumber: 1,
-    recordPerPage: 20,
+    recordPerPage: 10,
     numberOfRecords: null,
   });
 
@@ -58,9 +58,9 @@ export const Cards_Transactions = (props: Props) => {
 
       const response = await API.API_Calls.Cards.creditCardTransactionsInquiry({
         cardId: props.route.params.cardId,
-        pageSize: pageNumber * pageDetails.current.recordPerPage,
+        pageSize: pageDetails.current.recordPerPage,
         //pageDetails.current.pageNumber,
-        pageNumber: pageDetails.current.pageNumber,
+        pageNumber:pageNumber,
 
       });
       if (response.withError === true) {
@@ -69,12 +69,11 @@ export const Cards_Transactions = (props: Props) => {
         //update number of records
         pageDetails.current = {
           ...pageDetails.current,
-          pageNumber: pageDetails.current.pageNumber + 1,
           numberOfRecords: response.body.PageDetails.TotalNumberOfResults,
         };
 
         //const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.transactions);
-        setData(response.body.CreditCardTransactionList);
+        setData([...data||[],...response.body.CreditCardTransactionList]);
       }
     } catch (e) {
       if (e?.errorCode === "E430063") {
@@ -90,13 +89,13 @@ export const Cards_Transactions = (props: Props) => {
 
   const onLoadMore = async () => {
     return new Promise(async (resolve) => {
-      const { numberOfRecords, pageNumber, recordPerPage } = pageDetails.current;
+      const {numberOfRecords, pageNumber, recordPerPage} = pageDetails.current;
       if ((pageNumber * recordPerPage) >= numberOfRecords) {
         resolve();
       } else {
         const newPageNumber = pageNumber + 1;
         await callAPI(newPageNumber);
-        pageDetails.current = { ...pageDetails.current, pageNumber: newPageNumber };
+        pageDetails.current = {...pageDetails.current, pageNumber: newPageNumber};
         resolve();
       }
     });
@@ -107,7 +106,7 @@ export const Cards_Transactions = (props: Props) => {
     return new Promise(async (resolve) => {
       //get list and start from page 0
       await callAPI(1);
-      pageDetails.current = { ...pageDetails.current, pageNumber: 1 };
+    pageDetails.current = { ...pageDetails.current, pageNumber: 1 };
       resolve();
     });
   };
@@ -173,7 +172,6 @@ export const Cards_Transactions = (props: Props) => {
     // }, [searchValues.current]);
 
   const navigateToDetails = (showData) => {
-      console.log(showData);
       // dispatch(SetComingSoon(true));
       // return;
       //  props.modalRef.current.returnToInitial();
@@ -186,10 +184,6 @@ export const Cards_Transactions = (props: Props) => {
     };
 
   const itemRender = React.useCallback((x) => {
-    console.log("XXXXXXXXXXXXXXXXXXX");
-    console.log(x);
-    console.log(x.item.CreditTransactionDetails.BillingAmount);
-    console.log("XXXXXXXXXXXXXXXXXXX");
     const showData = {
       ItemId: x.item.CreditTransactionDetails.ItemId,
       logoType: "text",
@@ -254,9 +248,6 @@ export const Cards_Transactions = (props: Props) => {
         {/*</View>*/}
       </AppHeader>
       <View style={{ padding: AppStyles.page_padding }}>
-        {console.log("WHATS IN THE DATA________________")}
-        {console.log(data)}
-        {console.log("WHATS IN THE DATA________________")}
         {
           /*show the list*/
           props.data === null ? <ActivityIndicator /> :

@@ -34,11 +34,15 @@ import type {
     ForexRateReqType,
     ValidateCardLoadReqType,
     ExecuteCardLoadReqType,
-    ValidateCardUnLoadReqType, ExecuteCardUnLoadReqType, CardExchangeCurrencyReqType, CardIssuanceValidateReqType,CardAuthParamUpdateReqType
+    ValidateCardUnLoadReqType,
+    ExecuteCardUnLoadReqType,
+    CardExchangeCurrencyReqType,
+    CardIssuanceValidateReqType,
+    CardAuthParamUpdateReqType,
 } from './cards.types';
 import moment from 'moment';
 import {object} from 'yup';
-import {Util} from '../util'
+import {Util} from '../util';
 
 let _ = require('lodash');
 
@@ -951,29 +955,29 @@ class CardsMapping {
             });
         }
         let formData = body.RiskPreferences.map(element => ({
-                RestrictionPeriod: {
-                    DateTimeFrom: element.RestrictionPeriod?.DateTimeFrom,
-                    DateTimeTo: element.RestrictionPeriod?.DateTimeTo,
-                },
-                CountryRestrictions: {
-                    AllAllowed: element.CountryRestrictions?.AllAllowed,
-                    NoneAllowed: element.CountryRestrictions?.NoneAllowed,
-                    AllowedList: element.CountryRestrictions?.AllowedList,
-                },
-                MccRestrictions: {
-                    AllAllowed: element.MccRestrictions?.AllAllowed,
-                    NoneAllowed: element.MccRestrictions?.AllAllowed,
-                    AllowedList: element.MccRestrictions?.AllowedList,
-                },
-                TransactionTypeRestrictions: {
-                    AllAllowed: element.TransactionTypeRestrictions?.AllAllowed,
-                    NoneAllowed: element.TransactionTypeRestrictions?.NoneAllowed,
-                    AllowedList: element.TransactionTypeRestrictions?.AllowedList,
-                },
-            }));
-        let countries = Util.Functions.getAllowedCountries(formData[0].CountryRestrictions)
-            return ({
-            withError:false,
+            RestrictionPeriod: {
+                DateTimeFrom: element.RestrictionPeriod?.DateTimeFrom,
+                DateTimeTo: element.RestrictionPeriod?.DateTimeTo,
+            },
+            CountryRestrictions: {
+                AllAllowed: element.CountryRestrictions?.AllAllowed,
+                NoneAllowed: element.CountryRestrictions?.NoneAllowed,
+                AllowedList: element.CountryRestrictions?.AllowedList,
+            },
+            MccRestrictions: {
+                AllAllowed: element.MccRestrictions?.AllAllowed,
+                NoneAllowed: element.MccRestrictions?.AllAllowed,
+                AllowedList: element.MccRestrictions?.AllowedList,
+            },
+            TransactionTypeRestrictions: {
+                AllAllowed: element.TransactionTypeRestrictions?.AllAllowed,
+                NoneAllowed: element.TransactionTypeRestrictions?.NoneAllowed,
+                AllowedList: element.TransactionTypeRestrictions?.AllowedList,
+            },
+        }));
+        let countries = Util.Functions.getAllowedCountries(formData[0].CountryRestrictions);
+        return ({
+            withError: false,
             body: {
                 DateTimeFrom: formData[0].RestrictionPeriod.DateTimeFrom,
                 DateTimeTo: formData[0].RestrictionPeriod.DateTimeTo,
@@ -1236,21 +1240,23 @@ class CardsMapping {
     cardIssuanceValidateRes(res): any {
         const body = res.body;
         const header = res.header;
-
         const validate = this.validate(header);
-
         if (validate !== null) {
             return ({
                 withError: true,
                 errorCode: validate,
-                body: {
-                    feeAmt: body.fees[0].feeAmount.value,
-                    feeCurrency: body.fees[0].feeAmount.currency,
-                    vatAmt: body.fees[0].vatAmount.value,
-                    vatCurrency: body.fees[0].vatAmount.currency,
-                },
+                body: null,
             });
         }
+        return ({
+            withError: false,
+            body: {
+                feeAmt: body.fees[0].feeAmount.value,
+                feeCurrency: body.fees[0].feeAmount.currency,
+                vatAmt: body.fees[0].vatAmount.value,
+                vatCurrency: body.fees[0].vatAmount.currency,
+            },
+        });
     }
 
     creditCardTransactionsInquiryReq(req: CreditCardTransactionsInquiryReqType): any {
@@ -1499,13 +1505,13 @@ class CardsMapping {
                 },
                 vatAmount: {
                     currency: body.vatAmount.currency,
-                    value:  body.vatAmount.value
+                    value: body.vatAmount.value,
                 },
-                exchangeRate:body.exchangeRate,
+                exchangeRate: body.exchangeRate,
                 sourceAmount: {
                     currency: body.sourceAmount.currency,
-                    value: body.sourceAmount.value
-                }
+                    value: body.sourceAmount.value,
+                },
 
             },
         });
@@ -1521,6 +1527,7 @@ class CardsMapping {
                 value: req.targetAmount.value,
             },
             transactionRequestType: req.transactionRequestType,
+            AccountNumber: req.accountNumber,
         });
 
 
@@ -1571,6 +1578,7 @@ class CardsMapping {
                 value: req.sourceAmount.value,
             },
             transactionRequestType: req.transactionRequestType,
+            AccountNumber: req.accountNumber,
         });
     }
 
@@ -1596,12 +1604,12 @@ class CardsMapping {
                 exchangeRate: body.exchangeRate,
                 feeAmount: {
                     currency: body.feeAmount.currency,
-                    value: body.feeAmount.value
+                    value: body.feeAmount.value,
                 },
                 vatAmount: {
                     currency: body.vatAmount.currency,
-                    value: body.vatAmount.value
-                }
+                    value: body.vatAmount.value,
+                },
             },
         });
     }
@@ -1621,6 +1629,7 @@ class CardsMapping {
                 value: req.targetAmount.value,
             },
             transactionRequestType: req.transactionRequestType,
+            AccountNumber: req.accountNumber,
 
             // UserId: req.userId,
             // SourceCardVPAN: req.sourceVpan,
@@ -1669,6 +1678,8 @@ class CardsMapping {
             },
             TransferAmount: req.amount,
             Description: req.description,
+            ItemSource: 'CORTEX',
+            ItemReferenceCode: new Date().getTime(),
         });
     }
 

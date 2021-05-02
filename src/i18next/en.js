@@ -122,6 +122,8 @@ export const en = {
             DEFAULT_CARD_ISSUANCE: 'DEFAULT',
             PLATINUM_CARD_ISSUANCE: 'PLATINUM',
             CLASSIC_CARD_ISSUANCE: 'CLASSIC',
+            CARD_LOADING:'CARD LOADING',
+            CARD_UNLOAD:'CARD UNLOAD',
         },
         messages: {
             1: 'This field is required',
@@ -416,6 +418,7 @@ export const en = {
         manageDevices: 'Manage Devices',
         remove: 'Remove',
         loggedInDevices: 'Logged In Devices',
+        mangeCards:"Manage Cards",
         messages: {
             1: 'Not able to get devices list',
             2: 'Device has been removed successfully',
@@ -650,11 +653,16 @@ export const en = {
             13: 'Make your purchases in stores and in apps without swiping your card and shipping details. Add a new card and enjoy a better experience!',
             14: 'Please select a destination  wallet different from the source wallet.',
             15: 'Amount entered is more than the available balance',
+            16:'By submit a dispute, I acknowledge and agree on the following:\n' +
+                ' \n' +
+                '- Resolution period (60-day maximum)\n' +
+                '- Wrong dispute fee (SAR 50)'
 
         },
     },
     errorCodes: {
         'somethingWrong': 'Something Wrong',
+        'E800238': 'You have reached to the maximum number of cards.',
         'E000203': 'Account has available balance and block code [C] requested is not allowed for accounts with available balance"',
         'E999996': 'Technical error while performing the operation, please try again later!',
         'E999997': 'Technical error while performing the operation, please try again later!',
@@ -739,6 +747,7 @@ export const en = {
         'E430093': 'you have reached to the maximum allowed number of devices, please delink one of your devices in order to be able to link a new device',
         'E440001': 'The entered nickname already exists, please try to enter a new one.',
         'E430096': 'The entered date does not match, please enter a valid date',
+        "E430106":"You have reached to the maximum number of  cards.",
         //==============================
         'E200888': 'Technical error while performing the operation, please try again later!',
         'E200989': 'Technical error while performing the operation, please try again later!',

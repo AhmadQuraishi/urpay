@@ -43,7 +43,9 @@ export const Card_Details = (props: Props) => {
 
     React.useEffect(() => {
         getCardDetails()
+
     }, []);
+
 
 
     const getCardDetails = async () => {
@@ -76,16 +78,19 @@ export const Card_Details = (props: Props) => {
 
     return (
         <View style={{ flex: 1, backgroundColor: AppStyles.body_bg_color_4 }}>
-            <AppHeader headerText={t("cards.card")} leftIcon={{ icon: "Back", action: goBack }}
+            <AppHeader headerText={t("cards.cards")} leftIcon={{ icon: "Back", action: goBack }}
                        style={{ backgroundColor: AppStyles.primary_color_2 }} />
                        <ScrollView>
             {cardsDetails?<View style={{borderTopWidth: 1, borderTopColor: AppStyles.base_color_7, padding: 15}}>
 
                 <Cards_Management accountNumber={cardsDetails.accountDetailsList[0].accountDetails.accountNumber}
                                   vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
-                                  priority={props.route.params.priority}/>
+                                  priority={props.route.params.priority}
+               />
 
-                <Cards_Actions vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} navigation={props.navigation}/>
+                <Cards_Actions vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
+                               cardDetails={cardsDetails}
+                               navigation={props.navigation}/>
             </View>:<ActivityIndicator/>}
                        </ScrollView>
         </View>

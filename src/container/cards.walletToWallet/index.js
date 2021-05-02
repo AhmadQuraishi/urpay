@@ -39,6 +39,8 @@ type Props = {
     route: {
         params: {
             vpan: string,
+            from?: string,
+            to?:string,
         }
     }
 }
@@ -89,6 +91,8 @@ export const Card_WalletToWallet = (props: Props) => {
                     maskedVpan: response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan,
                 });
             });
+            //check if route.params.to is available then auto select to and make the field disabled
+            //check if route.params.from is available then auto select from drop-down and make the field disabled
             setBalances(details);
             setSelectedAccounts({from: {isWallet: true}, to: {isWallet: null}});
         } catch (e) {

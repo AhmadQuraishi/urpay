@@ -976,13 +976,14 @@ class CardsMapping {
                 AllowedList: element.TransactionTypeRestrictions?.AllowedList,
             },
         }));
-        let countries = Util.Functions.getAllowedCountries(formData[0].CountryRestrictions);
+
+        let countries = Util.Functions.getAllowedCountries(formData[0].CountryRestrictions)
         return ({
-            withError: false,
+            withError:false,
             body: {
                 DateTimeFrom: formData[0].RestrictionPeriod.DateTimeFrom,
                 DateTimeTo: formData[0].RestrictionPeriod.DateTimeTo,
-                allowedCountries: countries,
+                allowedCountries:countries,
                 transactions: {
                     atm: formData[0].TransactionTypeRestrictions.NoneAllowed === false ? formData[0].TransactionTypeRestrictions.AllowedList.indexOf('1') > -1 : false,
                     eComm: formData[0].TransactionTypeRestrictions.NoneAllowed === false ? formData[0].TransactionTypeRestrictions.AllowedList.indexOf('3') > -1 : false,
@@ -992,8 +993,8 @@ class CardsMapping {
     }
 
     cardRiskPreferencesManageReq(req) {
-        if (req.CountryRestrictions[0] !== 'All') {
-            req.CountryRestrictions.push('682');
+        if (req.CountryRestrictions[0] !== 'All'){
+            req.CountryRestrictions.push('682')
         }
         return ({
             Vpan: req.Vpan,
@@ -1036,22 +1037,22 @@ class CardsMapping {
             });
         }
         return ({
-            withError: false,
+            withError:false,
             body: {},
         });
     }
 
-    CardAuthParamUpdateReq(req: CardAuthParamUpdateReqType): any {
+    CardAuthParamUpdateReq(req:CardAuthParamUpdateReqType):any{
         return ({
             CardIdentifier: {
-                Vpan: req.CardIdentifier.Vpan,
-                SequenceNumbe: 0,
-                ExpiryDate: req.CardIdentifier.ExpiryDate,
+                Vpan: req.Vpan,
+                SequenceNumber:0,
+                ExpiryDate:req.ExpiryDate,
             },
-            AuthParamPosition: req.AuthParamPosition,
-            AuthParamValue: req.AuthParamValue,
-            Description: req.Description,
-        });
+            AuthParamPosition:req.AuthParamPosition,
+            AuthParamValue:req.AuthParamValue,
+            Description:req.Description,
+        })
     }
 
     CardAuthParamUpdateRes(res: any): { body: CardAuthParamUpdateResType } & APIResponseType {
@@ -1067,7 +1068,7 @@ class CardsMapping {
             });
         }
         return ({
-            withError: false,
+            withError:false,
             body: {},
         });
     }

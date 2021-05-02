@@ -125,8 +125,7 @@ export const Dashboard = (props: Props): any => {
                 <CardNew cardNum={"2345543245679876"} expireyDate={"October 13, 2014 11:13:00"}
                          cardHolderName={"Modhi Muhammad"} securityCode={"322"}
               />
-               <Cards_Management/>
-               <Cards_Actions/>
+
             </ScrollView>
             {/*<Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
         </>

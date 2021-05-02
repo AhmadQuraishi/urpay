@@ -837,7 +837,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                                 currency: props.sendTo.to.currency,
                                 value: parseFloat(props.sendTo.amt),
                             },
-                            accountNumber: props.sendTo.id,
                             transactionRequestType: 'CARD_UNLOAD',
 
                         });

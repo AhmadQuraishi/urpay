@@ -101,6 +101,7 @@ class CardsMapping {
                                     userData3: x.AccountDetails.UserData3,
                                     userData: x.AccountDetails.UserData,
                                     userData5: x.AccountDetails.UserData5,
+                                    priority:x.AccountDetails.Priority,
                                 },
                         })),
                     cardDetailsList: body.CardDetailsList?.map(elm => ({

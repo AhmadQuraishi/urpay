@@ -42,7 +42,7 @@ const Switcher = (props: Props) => {
     return (
         <Switch
             style={[style, styles.switch]} disabled={isFieldDisabled()}
-            trackColor={{false: AppStyles.base_color_8, true: AppStyles.primary_color_2}}
+            trackColor={{false: AppStyles.base_color_8, true: AppStyles.primary_color_3}}
             thumbColor={AppStyles.base_color_10}
             ios_backgroundColor={AppStyles.base_color_7}
             onValueChange={onChange}

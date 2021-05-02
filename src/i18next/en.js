@@ -1,4 +1,6 @@
 import {Util} from '../util';
+import {View} from 'react-native';
+import i18n from './i18n';
 
 export const en = {
     general: {
@@ -120,6 +122,8 @@ export const en = {
             DEFAULT_CARD_ISSUANCE: 'DEFAULT',
             PLATINUM_CARD_ISSUANCE: 'PLATINUM',
             CLASSIC_CARD_ISSUANCE: 'CLASSIC',
+            CARD_LOADING:'CARD LOADING',
+            CARD_UNLOAD:'CARD UNLOAD',
         },
         messages: {
             1: 'This field is required',
@@ -257,6 +261,7 @@ export const en = {
             3: 'Add Money by one of the following methods:',
             4: 'Not able to generate Apple Pay Payment',
             5: 'Card type is not supported',
+            6: 'Select Amount'
         },
     },
     sendMoney: {
@@ -280,6 +285,9 @@ export const en = {
         theyGet: 'They Get',
         agree: 'I agree to the',
         confirm: "Confirm",
+        NO_RCV_LOC:'The receiver could not find any location near by',
+        WRONG_SERVICE:'Incorrect delivery option',
+        INCORRECT_AMT:'Wrong amount',
         PURPOSE_OF_TRANSFER: {
             BUSINESS_EXPENSE: 'BUSINESS EXPENSE',
             DONATION: 'DONATION',
@@ -329,6 +337,14 @@ export const en = {
             SPORT: 'SPORT',
             ENTREPRENEUR: 'ENTREPRENEUR',
         },
+    },
+    contacts:{
+        contactName:'Account Holder Name',
+        bankName:'Bank Name',
+        iban:'IBAN',
+        sendMoney:'Send Money',
+        delete:'Delete',
+        details:'Details',
     },
     limit:{
         groupIncome:'Group Incoming',
@@ -402,6 +418,7 @@ export const en = {
         manageDevices: 'Manage Devices',
         remove: 'Remove',
         loggedInDevices: 'Logged In Devices',
+        mangeCards:"Manage Cards",
         messages: {
             1: 'Not able to get devices list',
             2: 'Device has been removed successfully',
@@ -474,10 +491,15 @@ export const en = {
         mobile: 'Mobile',
         bankCode: 'Bank Code',
         iban: 'IBAN',
+        bankName:'Bank Name',
+        bankAccNum:'Bank Account Number',
+        PurposeOfTrans:'Purpose of Transaction',
         saveAndSend: 'Save & Send',
         saveAndexit: 'Save & Exit',
         save: 'Save',
         other: 'Other',
+        BANK_DEPOSIT:'Account Deposit',
+        WILL_CALL:'10 Minute Service',
         internationalCreation: {
             country: 'Country',
             currency: 'Currency',
@@ -559,6 +581,7 @@ export const en = {
         receiverMobile: 'Receiver Mobile',
         addMoney: 'Add Money',
         cardEndingWith: 'Card Ending With',
+        issueCard:'Issue Card',
     },
     splitBill: {
         splitBill: 'Split Bill',
@@ -613,7 +636,6 @@ export const en = {
         countries: 'Countries',
         paymentControl: 'Payment Control',
         cardStatus: 'Card Status',
-        security:'Card Security',
         messages: {
             1: 'Please enter the code sent to mobile number',
             2: 'Please set your 4 digit pin code',
@@ -631,18 +653,16 @@ export const en = {
             13: 'Make your purchases in stores and in apps without swiping your card and shipping details. Add a new card and enjoy a better experience!',
             14: 'Please select a destination  wallet different from the source wallet.',
             15: 'Amount entered is more than the available balance',
-            16:'By submitting a dispute, I acknowledge and agree on the following\n' +
+            16:'By submit a dispute, I acknowledge and agree on the following:\n' +
                 ' \n' +
                 '- Resolution period (60-day maximum)\n' +
-                '- Wrong dispute fee (SAR 50)',
-            17:'One of the Currencies should be SAR',
-            18:'In case of lack of available funds, a top up will automatically occur from the source account to complete the payment',
-            19:'Helps you manage expenses by deciding where, when and how money is used'
+                '- Wrong dispute fee (SAR 50)'
 
         },
     },
     errorCodes: {
         'somethingWrong': 'Something Wrong',
+        'E800238': 'You have reached to the maximum number of cards.',
         'E000203': 'Account has available balance and block code [C] requested is not allowed for accounts with available balance"',
         'E999996': 'Technical error while performing the operation, please try again later!',
         'E999997': 'Technical error while performing the operation, please try again later!',
@@ -727,6 +747,7 @@ export const en = {
         'E430093': 'you have reached to the maximum allowed number of devices, please delink one of your devices in order to be able to link a new device',
         'E440001': 'The entered nickname already exists, please try to enter a new one.',
         'E430096': 'The entered date does not match, please enter a valid date',
+        "E430106":"You have reached to the maximum number of  cards.",
         //==============================
         'E200888': 'Technical error while performing the operation, please try again later!',
         'E200989': 'Technical error while performing the operation, please try again later!',
@@ -785,7 +806,6 @@ export const en = {
         'E700007': 'Technical error while performing the operation, please try again later!',
         'E700008': 'Technical error while performing the operation, please try again later!',
         'E800019': 'Account has a balance or blocked amount',
-        'E800238':'Maximum number of primary cards [5] exceeded for product [0001][Visa Platinum Prepaid MC] and customer'
     },
 
 };

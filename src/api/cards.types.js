@@ -668,11 +668,11 @@ export type CardIssuanceResType = {
 }
 
 export type CardIssuanceValidateReqType = {
-    cardProduct: string,
+    cardProduct: '0001'|'0002',
     cardType: string,
     consumerId: string,
     embossingName: string,
-    txnRequestType: string,
+    txnRequestType:'PLATINUM_CARD_ISSUANCE'|'CLASSIC_CARD_ISSUANCE',
     walletNumber: string,
 }
 export type CardIssuanceValidateResType = {
@@ -1032,7 +1032,8 @@ export type ValidateCardLoadReqType = {
         currency: string,
         value: number
     },
-    transactionRequestType: string
+    transactionRequestType: string,
+    accountNumber: string,
 
 }
 export type ValidateCardLoadResType = {
@@ -1061,7 +1062,8 @@ export type ExecuteCardLoadReqType = {
         currency: string,
         value: number,
     },
-    transactionRequestType: string
+    transactionRequestType: string,
+    accountNumber:string,
 
 
 }
@@ -1076,7 +1078,8 @@ export type ValidateCardUnLoadReqType = {
         currency: string,
         value: number
     },
-    transactionRequestType: string
+    transactionRequestType: string,
+    accountNumber:string,
     // vpan: string,
     // customerCode: string,
     // transactionAmount: number,
@@ -1115,7 +1118,8 @@ export type ExecuteCardUnLoadReqType = {
         currency: string,
         value: number,
     },
-    transactionRequestType: string
+    transactionRequestType: string,
+    accountNumber:string,
     // userId: string,
     // sourceVpan: string,
     // targetWallet: string,
@@ -1137,6 +1141,8 @@ export type CardExchangeCurrencyReqType = {
     toCurrency: string,
     amount: string,
     description: string,
+    ItemSource: string,
+    ItemReferenceCode:string,
 }
 export type CardExchangeCurrencyResType = {}
 

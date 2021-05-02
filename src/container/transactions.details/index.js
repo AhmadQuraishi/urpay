@@ -34,6 +34,7 @@ export const TransactionDetails = (props: Props) => {
     const {t} = useTranslation();
     const dispatch = useDispatch();
     const [data, setData] = React.useState<States>(null);
+    const [data2, setData2] = React.useState(null);
 
     React.useEffect(() => {
         dispatch(SetIsTabsShowing(false));
@@ -62,6 +63,11 @@ export const TransactionDetails = (props: Props) => {
                     moneygramResponse.transactionRequestType = response.body.transactionRequestType;
                     response.body = moneygramResponse;
                 }
+                if(response.body.vpan){
+
+
+                }
+                setData2(response.body)
                 const mapping = Util.Functions.GetTransactionDetailsData(response.body);
                 console.log('here i you maping ', mapping);
                 setData(mapping);
@@ -97,20 +103,22 @@ export const TransactionDetails = (props: Props) => {
     const share = () => {
         Util.Functions.Share('TXN Details');
     };
-
+    const Dispute = () => {
+        props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE,
+            {   vpan:data2.vpan ,
+                tLogID:data2.transactionReferenceId,
+                amountNotEdited:data2.originalAmount.value,
+                currency:data2.originalAmount.currency,
+                currencyCode:data2.originalAmount.currency,
+                accountNumber:data2.accountNumber,
+ });
+    };
     const split = () => {
         props.navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {id: data.id});
     };
 
     const mg_cancel = () => {
         props.navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_CANCEL, {id: data.id});
-    };
-    const dispute = () => {
-        // dispatch(SetComingSoon(true));
-        // return;
-
-        props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE,
-            { data: props.route.params.data, cardDetails: props.route.params.cardDetails });
     };
 
     const actionsList = () => {
@@ -139,9 +147,9 @@ export const TransactionDetails = (props: Props) => {
                     });
                 case Util.Constants.ACTIONS_LIST.DISPUTE:
                     return ({
-                        label: t('cards.dispute'),
+                        label: t('cards.Dispute'),
                         icon: 'SplitBill',
-                        action: dispute,
+                        action: Dispute,
                     });
                 default:
                     return ({

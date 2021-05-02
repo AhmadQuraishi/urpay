@@ -35,7 +35,7 @@ export type InternationalStaticFields = {
     _mobile: string,
     _phoneCountryCode: string,
     _relationship: string,
-    _other:string
+    _other: string
 }
 
 type Props = {};
@@ -181,17 +181,14 @@ export const InternationalTransfer = (props: Props): * => {
 
     const onSubmit = (values: InternationalStaticFields) => {
         return new Promise(async (resolve, reject) => {
-            console.log("here are the values",values);
             //extract dynamic fields from values
             const dynamicFields = getDynamicFields(values);
-
-            console.log('DYNAMIC: ', dynamicFields)
             const selectedCurrency = values._currency.split('-');
             try {
                 resolve();
                 navigation.push(PrivateRoutes.DASHBOARD.SEND_MONEY_ADD_BENEFICIARY_CONFIRM, {
                     type: 'moneygram',
-                    pageTitle:t('moneyGram.confirm'),
+                    pageTitle: t('moneyGram.confirm'),
                     profileShowingName: values._nickname,
                     profileShowingLetters: `${values._firstName} ${values._lastName}`,
                     details: [
@@ -201,31 +198,31 @@ export const InternationalTransfer = (props: Props): * => {
                         {label: t('beneficiaries.mobile'), value: values._mobile},
                         {
                             label: t('beneficiaries.internationalCreation.deliveryOption'),
-                            value: _.find(deliveryOption, {value: values._deliveryOption}).label
+                            value: _.find(deliveryOption, {value: values._deliveryOption}).label,
                         },
                         {
                             label: t('beneficiaries.internationalCreation.currency'),
-                            value: _.find(countryCurrencies, {value: values._currency}).label
+                            value: _.find(countryCurrencies, {value: values._currency}).label,
                         },
                         {
-                            label: t('beneficiaries.relationship'),
-                            value:values._relationship==="005"?values._other: _.find(Util.Constants.RELATION_SHIP_LIST, {value: values._relationship}).label
+                            label: t('beneficiaries.relationsShip'),
+                            value: values._relationship === '005' ? values._other : _.find(Util.Constants.RELATION_SHIP_LIST, {value: values._relationship}).label,
                         },
                         ,
                         ...values?.accountNumber ?
                             [
                                 {
                                     label: 'Account Number',
-                                    value: values.accountNumber
-                                }
+                                    value: values.accountNumber,
+                                },
                             ] : [],
                         ...dynamicFields ? dynamicFields.map(key => {
                             const objKey = Object.keys(key)[0];
                             return ({
                                 label: objKey,
-                                value: key[objKey]
-                            })
-                        }) : []
+                                value: objKey === 'BANKNAME' ? key[objKey].split('-')[1] : key[objKey],
+                            });
+                        }) : [],
                     ],
                     dataToSend: {
                         countryCode: values._countryCode,
@@ -236,12 +233,13 @@ export const InternationalTransfer = (props: Props): * => {
                         deliveryOption: values._deliveryOption,
                         nickName: values._nickname,
                         relationship: values._relationship,
-                        otherRelationship:values._other,
+                        otherRelationship: values._other,
                         receiverPhoneCountryCode: values._phoneCountryCode ? values._phoneCountryCode.split('-')[0] : undefined,
                         type: API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL,
                         agentId: selectedCurrency.length > 1 ? selectedCurrency[1] : undefined,
                         iban: values.accountNumber ? values.accountNumber : undefined,
-                        bankIdentifier: values.BANKNAME ? values.BANKNAME : undefined,
+                        bankIdentifier: values.BANKNAME ? values.BANKNAME.split('-')[0] : undefined,
+                        branchName: values.BANKNAME ? values.BANKNAME.split('-')[1] : undefined,
                         dynamicFields: {
                             keyValuePair: dynamicFields,
                         },

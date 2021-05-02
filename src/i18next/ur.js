@@ -499,6 +499,7 @@ export const ur = {
         'E430068': 'Technical error while performing the operation, please try again later!',
         'E430102': 'You exceed number of wrong attempts',
         'E430096':'The entered date does not match, please enter a valid date',
+        "E430106":'You have reached to the maximum number of  cards.',
         //==============================
         'E200888': 'Technical error while performing the operation, please try again later!',
         'E200989': 'Technical error while performing the operation, please try again later!',

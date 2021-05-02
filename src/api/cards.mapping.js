@@ -1039,9 +1039,9 @@ class CardsMapping {
     CardAuthParamUpdateReq(req:CardAuthParamUpdateReqType):any{
         return ({
             CardIdentifier: {
-                Vpan: req.CardIdentifier.Vpan,
-                SequenceNumbe:0,
-                ExpiryDate:req.CardIdentifier.ExpiryDate,
+                Vpan: req.Vpan,
+                SequenceNumber:0,
+                ExpiryDate:req.ExpiryDate,
             },
             AuthParamPosition:req.AuthParamPosition,
             AuthParamValue:req.AuthParamValue,

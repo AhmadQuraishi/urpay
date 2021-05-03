@@ -11,6 +11,7 @@ import {GradientContainer} from '../GradientContainer';
 
 type Props = {
     height?: number,
+    withGradiant: boolean,
     statusBarColor?: string | 'transparent',
     headerText?: string,
     leftIcon?: { icon: string, action: ()=>void, fill?: string },
@@ -21,10 +22,19 @@ type Props = {
     children?: any,
 };
 
+const ChildrenContainer = (props: { withGradiant: boolean, style: * }) => {
+    if (props.withGradiant === false) {
+        return (<View style={props.style}>{props.children}</View>);
+    } else {
+        return (
+            <GradientContainer colors={AppStyles.gradiant_color_1} style={props.style}>
+                {props.children}
+            </GradientContainer>);
+    }
+};
 
 export const AppHeader = (props: Props): any => {
     //if we passed a child for the component
-
 
     const renderDefaultHeader = (withChild: boolean) => {
         const mainStyles = [style.mainContainerNoChildren];
@@ -84,7 +94,7 @@ export const AppHeader = (props: Props): any => {
     };
     if (props.children) {
         return (
-            <GradientContainer colors={AppStyles.gradiant_color_1} style={props.style}>
+            <ChildrenContainer withGradiant={props.withGradiant} style={props.style}>
                 <View style={[{flexDirection: 'column'}]}>
                     <StatusBar barStyle={'light-content'}
                                backgroundColor={`rgba(${Util.Functions.HexToRgb(AppStyles.body_bg_color_2)},0.8)`}/>
@@ -102,7 +112,7 @@ export const AppHeader = (props: Props): any => {
                         {props.children}
                     </View>
                 </View>
-            </GradientContainer>
+            </ChildrenContainer>
         );
     } else {
         return (

@@ -78,24 +78,24 @@ export const Card_Security = (props: Props) => {
             label: 'ATM Withdraw',
            desc:'Withdraw cash from card accounts',
         },
-        {
-            value:formState.eComm,
-            function:switcherAction.bind( this,'ecomm'),
-            label: 'Contactless Payment',
-            desc:'Make payments without PIN',
-        },
+        // {
+        //     value:formState.eComm,
+        //     function:switcherAction.bind( this,'ecomm'),
+        //     label: 'Contactless Payment',
+        //     desc:'Make payments without PIN',
+        // },
         {
             value: formState.eComm,
             function:switcherAction.bind( this,'ecomm'),
             label: 'Online Transactions',
             desc:'Allow payments for online transactions',
         },
-        {
-            value: formState.eComm,
-            function:switcherAction.bind( this,'ecomm'),
-            label: 'Swipe Payments',
-            desc:'Add more protection to my card',
-        },
+        // {
+        //     value: formState.eComm,
+        //     function:switcherAction.bind( this,'ecomm'),
+        //     label: 'Swipe Payments',
+        //     desc:'Add more protection to my card',
+        // },
 
     ];
 
@@ -192,22 +192,23 @@ export const Card_Security = (props: Props) => {
                                 <Text size={8} weight={'normal'}>Card Security</Text>
                             </View>
                             <Card  style={{marginBottom:10,padding:10}}>
-                                <TouchableOpacity style={{
-                                    flexDirection: 'row',
-                                    justifyContent: 'space-between',
-                                    alignItems: 'center',
-                                    // marginBottom: 20,
-                                    padding: 10,
-                                }}><View>
-                                    <Text size={6} type={'label'} style={{paddingBottom:10,}}>Location Based Security </Text>
-                                    <Text size={2} type={'label'} style={{color:AppStyles.base_color_4,}}>Add more protection to my card</Text>
-                                </View>
-                                    <Icon name={'RightArrow'} width={20} height={20}
-                                          fill={AppStyles.primary_color_3}/>
+                                {/*<TouchableOpacity style={{*/}
+                                {/*    flexDirection: 'row',*/}
+                                {/*    justifyContent: 'space-between',*/}
+                                {/*    alignItems: 'center',*/}
+                                {/*    // marginBottom: 20,*/}
+                                {/*    padding: 10,*/}
+                                {/*}}>*/}
+                                {/*    <View>*/}
+                                {/*    <Text size={6} type={'label'} style={{paddingBottom:10,}}>Location Based Security </Text>*/}
+                                {/*    <Text size={2} type={'label'} style={{color:AppStyles.base_color_4,}}>Add more protection to my card</Text>*/}
+                                {/*</View>*/}
+                                {/*    <Icon name={'RightArrow'} width={20} height={20}*/}
+                                {/*          fill={AppStyles.primary_color_3}/>*/}
 
 
 
-                                </TouchableOpacity>
+                                {/*</TouchableOpacity>*/}
                             {switchlist.map(item => {
                                 return (
 

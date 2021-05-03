@@ -976,7 +976,6 @@ class CardsMapping {
                 AllowedList: element.TransactionTypeRestrictions?.AllowedList,
             },
         }));
-
         let countries = Util.Functions.getAllowedCountries(formData[0].CountryRestrictions)
         return ({
             withError:false,

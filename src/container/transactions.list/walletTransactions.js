@@ -19,10 +19,12 @@ import {Tabs} from '../../components/Tabs';
 import {TransactionSearch} from './search';
 import Text from '../../components/Text';
 import {Button_Icon} from '../../components/Button.Icon';
+import {useNavigation} from '@react-navigation/core';
 
 type Props = {};
 export const _WalletTransactions = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
+    const navigation = useNavigation();
     const dispatch = useDispatch();
     const {t, i18n} = useTranslation();
     const [data, setData] = React.useState(null);
@@ -164,7 +166,7 @@ export const _WalletTransactions = (props: Props) => {
     }, [searchValues.current]);
 
     const navigateToDetails = React.useCallback((id) => {
-        props.navigation.push('transactionDetails', {txnId: id});
+        navigation.push('transactionDetails', {txnId: id});
     }, []);
 
     const itemRender = React.useCallback(({item}) => {

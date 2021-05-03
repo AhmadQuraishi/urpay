@@ -30,6 +30,7 @@ export const Topup_Cards = (props: Props): * => {
 
 
     const updatePage = (page: null | 'addNewCard' | 'addNewCardConfirm' | 'addNewCardResult') => {
+        console.log('----> Page Name', page);
         Util.Functions.LayoutAnimation('easeInEaseOut');
         setCardPage(page);
     };

@@ -1,11 +1,13 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
+import {View,DeviceEventEmitter} from 'react-native';
 import style from './cardHeader.style';
 import Icon from '../../components/Icons';
 import {AppStyles} from '../../App.style';
 import {GradientContainer} from '../../components/GradientContainer';
 import Text from '../../components/Text';
+import { Button_Icon } from "../../components/Button.Icon";
+import Card from "../../components/Card";
 
 type Props = {};
 export const TopupOptions_CardHeader = (props: Props): * => {
@@ -20,6 +22,12 @@ export const TopupOptions_CardHeader = (props: Props): * => {
             <Text size={8} weight={'bold'} color={AppStyles.base_color_1} style={style.title}>
                 Add Money
             </Text>
+          {props.leftButton==='close'&&<Button_Icon icon={"Cancel"} color={AppStyles.primary_color_3} size={15}
+                       style={{position:"absolute",left:20,top:20}}
+                       onPress={()=>{DeviceEventEmitter.emit('eventKey')}} />}
+          {props.leftButton==='back'&&<Button_Icon icon={"Back"} color={AppStyles.primary_color_3} size={15}
+                                   style={{position:"absolute",left:20,top:20}}
+                                   onPress={()=>{DeviceEventEmitter.emit('eventKey')}} />}
         </View>
     );
 };

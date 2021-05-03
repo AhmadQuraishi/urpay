@@ -14,6 +14,7 @@ import {TopupLoyalityContext} from './index';
 import type {OnInitiateFinishedType, OnValidationFinishedType, TopupLoyalityContextType} from './index.type';
 import {TxnConfirmationCalculations} from '../../components/TxnConfirmationCalculations';
 import Card from '../../components/Card';
+import {View} from 'react-native'
 
 type Props = {
     setPageName: (pageName: string | null)=>void,
@@ -121,7 +122,7 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
         return (<ActivityIndicator color={AppStyles.primary_color_3} size={'small'}/>);
     }
     return (
-        <>
+        <View style={{width:"100%"}}>
             <Card>
                 <TxnConfirmationCalculations
                     data={[
@@ -148,7 +149,9 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
                         },
                     ]}/>
             </Card>
-            <ConfirmSlider onConfirm={initiatOTP}/>
-        </>
+
+            <ConfirmSlider isModel={true}   placeHolder={'conform'}onConfirm={initiatOTP}/>
+
+        </View>
     );
 };

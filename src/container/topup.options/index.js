@@ -19,6 +19,7 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
     const [selectedTopupOption, setSelectedTopupOption] = React.useState(null);
     const [enteredAmt, setEnteredAmt] = React.useState(0);
     const paddingHorizontal = React.useRef(10).current;
+  const [leftButton, setLeftButton] = React.useState('close');
 
 
     React.useEffect(() => {
@@ -62,6 +63,8 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
                         value={{
                             paddingHorizontal: paddingHorizontal,
                             amt: enteredAmt,
+                leftButton: leftButton,
+                setLeftButton: setLeftButton,
                             setEnteredAmt: setEnteredAmt,
                             topupOptions: {selectedTopupOption, setSelectedTopupOption},
                         }}>

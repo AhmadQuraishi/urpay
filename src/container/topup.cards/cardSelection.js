@@ -24,6 +24,7 @@ import { GradientContainer } from "../../components/GradientContainer";
 import Text from "../../components/Text";
 import { Loader } from "../../components/Loader";
 import { _SaveCardConfirmation } from "./cardSelection.savedCard.conform";
+import { _AddCardResult } from "./cardSelection.add.result";
 
 type Props = {};
 export const _CardSelection = (props: Props): * => {
@@ -68,6 +69,7 @@ export const _CardSelection = (props: Props): * => {
           }).start();
           break;
         case "savedCardConfirm":
+          topupOptionsContextState.setLeftButton('back')
           Animated.timing(animationRef, {
             toValue: 3,
             duration: 250,
@@ -75,6 +77,7 @@ export const _CardSelection = (props: Props): * => {
           }).start();
           break;
         case "addNewCardResult":
+          topupOptionsContextState.setLeftButton(null)
           Animated.timing(animationRef, {
             toValue: 4,
             duration: 250,
@@ -83,6 +86,7 @@ export const _CardSelection = (props: Props): * => {
 
           break;
         default:
+          topupOptionsContextState.setLeftButton('close')
           console.log("REACHED");
           Animated.timing(animationRef, {
             toValue: 0,
@@ -311,77 +315,44 @@ export const _CardSelection = (props: Props): * => {
           {
             screenWidth === null ? null :
               <View style={{ width: props.widthRef, flexDirection: "row" }}>
+<View style={{}}>
 
-
-                <Card>
-                  <View style={style.row}>
-                    <View style={style.iconContainer}>
-                      <Icon name={"Visa"} width={30} height={30} fill={"blue"} style={style.icon} />
-                      <Icon name={"Mastercard"} width={30} height={30} style={style.icon} />
-                      <Icon name={"MADA"} width={30} height={30} fill={"#000"} />
-                    </View>
-                    <Button_Icon icon={"Cancel"} color={AppStyles.primary_color_3} size={15}
-                                 onPress={TopupCardsContextState.close} />
-                  </View>
                   <_CardSelectionInput validateTxn={validateTxn} cardInfo={cardInfo} />
 
-                </Card>
-                <Card>
+</View>
+                <View style={{ width: props.widthRef }}>
                   {
                     ( TopupCardsContextState?.cardManage?.cardPage === "addNewCard" || TopupCardsContextState?.cardManage?.cardPage === "addNewCardConfirm")&&
                     <_AddNewCard validateTxn={validateTxn} cardInfo={cardInfo} />
                   }
 
-                </Card>
+                </View>
 
 
-                <Card>
+                <View style={{ width: props.widthRef }}>
                   {
                     TopupCardsContextState?.cardManage?.cardPage === "addNewCardConfirm" &&
-                    <View>
-                      <Button_Icon icon={"Cancel"} color={AppStyles.primary_color_3} size={15}
-                                   style={style.closeButton}
-                                   onPress={() => TopupCardsContextState.cardManage.setCardPage("addNewCard")} />
-                      <_SaveCardConfirmation cardInfo={cardInfo} submitPayment={submitPayment} />
-                    </View>}
-                </Card>
 
-                <Card>
+
+                      <_SaveCardConfirmation cardInfo={cardInfo} submitPayment={submitPayment} />
+                  }
+                </View>
+
+                <View style={{ width: props.widthRef }}>
                   {TopupCardsContextState?.cardManage?.cardPage === "savedCardConfirm" &&
-                  <View>
-                    <Button_Icon icon={"Cancel"} color={AppStyles.primary_color_3} size={15}
-                                 style={style.closeButton}
-                                 onPress={() => TopupCardsContextState.cardManage.setCardPage(null)} />
+
 
                     <_AddCardConfirmation submitPayment={submitPayment} />
-                  </View>}
-                </Card>
+                  }
+                </View>
 
 
-                <Card style={{ padding: 0 ,overflow:"hidden"}}>
+                <View style={{ padding: 0, overflow: "hidden" }}>
                   {TopupCardsContextState?.cardManage?.cardPage === "addNewCardResult" &&
-                  <GradientContainer colors={AppStyles.gradiant_color_1} style={{flex: 1}}>
-
-                    <View style={{width:350,height:250,position:"absolute",top:-70}}>
-                      {
-                        icon()
+                  <_AddCardResult icon={icon}message={message} />
                       }
 
                     </View>
-<View style={{marginTop:120,alignSelf:"center"}}>
-                    <Text size={9} weight={"bold"}>
-                      {
-                        message()
-                      }
-                    </Text>
-                    <View style={{}}  />
-                    <Text size={6} weight={"regular"} style={[style.bigText, { marginBottom: 10 }]}>
-                      {Util.Functions.DateTimeFormat(new Date(), true)}
-
-                    </Text>
-</View>
-                    </GradientContainer>}
-                </Card>
               </View>
           }
         </Animated.View>

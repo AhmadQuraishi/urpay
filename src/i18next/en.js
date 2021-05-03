@@ -668,7 +668,7 @@ export const en = {
     errorCodes: {
         'somethingWrong': 'Something Wrong',
         'E800238': 'You have reached to the maximum number of cards.',
-        'E000203': 'Account has available balance and block code [C] requested is not allowed for accounts with available balance"',
+        'E000203': 'Invalid OTP"',
         'E999996': 'Technical error while performing the operation, please try again later!',
         'E999997': 'Technical error while performing the operation, please try again later!',
         'E999992': 'Technical error while performing the operation, please try again later!',
@@ -812,7 +812,7 @@ export const en = {
         'E700008': 'Technical error while performing the operation, please try again later!',
         'E800019': 'Account has a balance or blocked amount',
         'E470001': 'User already added to your list of beneficiaries',
-        'E800238':'Maximum number of primary cards [5] exceeded for product [0001][Visa Platinum Prepaid MC] and customer'
+        'E800238':'Maximum number of primary cards [5] exceeded for product [0001][Visa Platinum Prepaid MC] and customer',
     },
 
 };

@@ -1139,7 +1139,7 @@ class Functions {
                     type: txnData.transactionType,
                     dateTime: txnData.timeFormat,
                 };
-                break
+                break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
                 //avatal money gram icon
                 //first name last name -- tile
@@ -1416,17 +1416,11 @@ class Functions {
                         {
                             key1: 'Method',
                             value1: txnReqType,
-                            key2: `Amount in ${txnData.originalAmount.currency}`,
-                            value2: this.MoneyFormat(txnData.originalAmount.value),
+                            key2: `Amount in ${txnData.amount.currency}`,
+                            value2: this.MoneyFormat(txnData.amount.value),
                         },
                     ],
                     bottomContainer: [
-                        {
-                            key1: i18n.t('transactions.cardEndingWith'),
-                            value1: `*${txnData.cardSuffix}`,
-                            key2: '',
-                            value2: ' ',
-                        },
                         {
                             key1: `Fees in ${txnData.feeAmount.currency}`,
                             value1: this.MoneyFormat(txnData.feeAmount.value),

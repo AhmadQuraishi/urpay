@@ -668,7 +668,7 @@ export const en = {
     errorCodes: {
         'somethingWrong': 'Something Wrong',
         'E800238': 'You have reached to the maximum number of cards.',
-        'E000203': 'Invalid OTP"',
+        'E000203': 'Invalid OTP',
         'E999996': 'Technical error while performing the operation, please try again later!',
         'E999997': 'Technical error while performing the operation, please try again later!',
         'E999992': 'Technical error while performing the operation, please try again later!',

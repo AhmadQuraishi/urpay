@@ -35,6 +35,7 @@ export const TransactionsList = (props: Props) => {
     const dispatch = useDispatch();
     const [isWalletAccountSelected, setIsWalletAccountSelected] = React.useState(true);
     const [cardId, setCardId] = React.useState(null);
+    const [cardList, setCardList] = React.useState(null);
     //used to show the loader over the page(on clear all for example)
     const [isLoaderShowing, setIsLoaderShowing] = React.useState(false);
 
@@ -45,7 +46,7 @@ export const TransactionsList = (props: Props) => {
     const viewCard =()=>{
 console.log(cardId)
         props.navigation.navigate(PrivateRoutes.CARDS.CARD_DETAILS, {
-            vPan: cardId,
+            cards: cardList,
 
         });
     }
@@ -55,7 +56,7 @@ console.log(cardId)
             <AppHeader headerText={t('transactions.transactions')} leftIcon={{icon: 'Back', action: goBack}}
                        style={{backgroundColor: AppStyles.primary_color_2}}>
             </AppHeader>
-            <_AccountsList setIsWallet={setIsWalletAccountSelected} setCardId={setCardId}/>
+            <_AccountsList setIsWallet={setIsWalletAccountSelected} setCardId={setCardId} setCardList={setCardList}/>
 
             <PageContainer withScroll={false}>
 

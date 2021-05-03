@@ -53,6 +53,7 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 props.onClose();
             }
+            console.log("====================",response.body)
             setTxnDetails({
                 vat: response.body.vatAmt.value,
                 fees: response.body.feeAmt.value,
@@ -74,8 +75,8 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
                 txnType:Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY,
             });
             if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 props.onClose();
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             }
             setTxnDetails({...txnDetails,
                 txnRefNum:response.body.txnRefNum,
@@ -85,8 +86,8 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
              setShowPasscode(true)
         } catch (e) {
             console.log(e);
-            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
             props.onClose();
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
         }
     };
 
@@ -102,15 +103,12 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                props.onClose();
             }
             else  {
                 props.onSuccess(parseFloat(Util.Functions.MoneyFormatRemove(props.amt)))
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
-            props.onClose();
-
         }
     }
 

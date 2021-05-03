@@ -95,4 +95,5 @@ export const DBErrors = {
     'E200977': {message: i18n.t('errorCodes.E200977')},
     'E200999': {message: i18n.t('errorCodes.E200999')},
     'E200978': {message: i18n.t('errorCodes.E200978')},
+    'E470001': {message: i18n.t('errorCodes.E470001')},
 };

@@ -105,6 +105,7 @@ export const en = {
             CIN_CARD_MASTER: 'CIN CARD MASTER',
             CIN_CARD_MADA: 'CIN CARD MADA',
             CIN_APPLEPAY: 'CIN APPLEPAY',
+            CIN_LOYALTY: 'CIN LOYALTY POINTS',
             COUT_SARIE: 'COUT SARIE',
             COUT_BANK: 'COUT BANK',
             COUT_SARIE_EXPRESS: 'COUT SARIE EXPRESS',
@@ -806,6 +807,7 @@ export const en = {
         'E700007': 'Technical error while performing the operation, please try again later!',
         'E700008': 'Technical error while performing the operation, please try again later!',
         'E800019': 'Account has a balance or blocked amount',
+        'E470001': 'User already added to your list of beneficiaries',
     },
 
 };

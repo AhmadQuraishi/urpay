@@ -457,55 +457,6 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
                 },
             ],
         },
-        {
-            id: API.CONSTANTS.CARDS_PRODUCTS.VISA_PREPAID_STANDARD,
-            title: 'Classic',
-            subTitle: 'SAR currency card',
-            type: this.CREDIT_CARD_TYPES.VISA,
-            features: [
-                {
-                    title: 'Cashback',
-                    subTitle: 'Earn 0.2% cash back for card purchases',
-                    valueType: 'currency',
-                    value: null,
-                    currency: '',
-                },
-                {
-                    title: 'Payment Control & Spending limits',
-                    subTitle: 'Manage and Control your expenses easily',
-                    valueType: null,
-                    value: '',
-                },
-                {
-                    title: 'Apple Payments',
-                    subTitle: 'Enjoy using your card with Apple Pay on your iPhone, Apple Watch, iPad',
-                    valueType: null,
-                    value: '',
-                },
-                {
-                    title: 'Tap to Pay',
-                    subTitle: 'One-step easy and simple way to pay',
-                    valueType: null,
-                    value: '',
-                },
-            ],
-            themes: [
-                {
-                    id: 'aa',
-                    title: 'Platinum - Royal',
-                    bg: '',
-                    bgType: 'static',
-                    type: this.CREDIT_CARD_TYPES.VISA,
-                },
-                {
-                    id: 'bb',
-                    title: 'Platinum - Royal',
-                    bg: '',
-                    bgType: 'static',
-                    type: this.CREDIT_CARD_TYPES.VISA,
-                },
-            ],
-        },
     ];
     CLAIM_REASON =
         [

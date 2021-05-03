@@ -63,11 +63,11 @@ export const TransactionDetails = (props: Props) => {
                     moneygramResponse.transactionRequestType = response.body.transactionRequestType;
                     response.body = moneygramResponse;
                 }
-                if(response.body.vpan){
+                if (response.body.vpan) {
 
 
                 }
-                setData2(response.body)
+                setData2(response.body);
                 const mapping = Util.Functions.GetTransactionDetailsData(response.body);
                 console.log('here i you maping ', mapping);
                 setData(mapping);
@@ -101,17 +101,24 @@ export const TransactionDetails = (props: Props) => {
     }, []);
 
     const share = () => {
-        Util.Functions.Share('TXN Details');
+        Util.Functions.Share(`
+        Moneygram Transfer\n${data?.bottomContainer[2].key1} ${data?.bottomContainer[2].value1}\n
+        ${data?.topContainer[1].key2}${data?.topContainer[1].value2}\n
+        Transaction Reference Number: ${data?.topContainer[1].value1}\n
+        ${data?.topContainer[2].key2} ${data?.topContainer[2].value2}\n
+        ${data?.bottomContainer[4].key1}: ${data?.bottomContainer[4].value1}\n
+        ${data?.bottomContainer[2].key3}: ${data?.bottomContainer[2].value2}\n`);
     };
     const Dispute = () => {
         props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE,
-            {   vpan:data2.vpan ,
-                tLogID:data2.transactionReferenceId,
-                amountNotEdited:data2.originalAmount.value,
-                currency:data2.originalAmount.currency,
-                currencyCode:data2.originalAmount.currency,
-                accountNumber:data2.accountNumber,
- });
+            {
+                vpan: data2.vpan,
+                tLogID: data2.transactionReferenceId,
+                amountNotEdited: data2.originalAmount.value,
+                currency: data2.originalAmount.currency,
+                currencyCode: data2.originalAmount.currency,
+                accountNumber: data2.accountNumber,
+            });
     };
     const split = () => {
         props.navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {id: data.id});
@@ -119,13 +126,6 @@ export const TransactionDetails = (props: Props) => {
 
     const mg_cancel = () => {
         props.navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_CANCEL, {id: data.id});
-    };
-    const dispute = () => {
-        // dispatch(SetComingSoon(true));
-        // return;
-
-        props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE,
-            { data: props.route.params.data, cardDetails: props.route.params.cardDetails });
     };
 
     const actionsList = () => {

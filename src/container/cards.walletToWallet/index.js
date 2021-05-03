@@ -39,6 +39,8 @@ type Props = {
     route: {
         params: {
             vpan: string,
+            from?: string,
+            to?:string,
         }
     }
 }
@@ -89,6 +91,8 @@ export const Card_WalletToWallet = (props: Props) => {
                     maskedVpan: response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan,
                 });
             });
+            //check if route.params.to is available then auto select to and make the field disabled
+            //check if route.params.from is available then auto select from drop-down and make the field disabled
             setBalances(details);
             setSelectedAccounts({from: {isWallet: true}, to: {isWallet: null}});
         } catch (e) {
@@ -103,6 +107,8 @@ export const Card_WalletToWallet = (props: Props) => {
 
     const onCardSelected = (x: OnCardSelectType) => {
         //close modal
+        setTransferAbility(true);
+
         modalRef.current.onClose();
         let result;
         if (x.type === 'from') {
@@ -110,12 +116,12 @@ export const Card_WalletToWallet = (props: Props) => {
                 to: {isWallet: null},
                 from: {isWallet: x.isMainWallet, account: x.account},
             };
-            setTransferAbility(true);
         } else {
             result = {
                 ...selectedAccounts,
                 to: {isWallet: x.isMainWallet, account: x.account},
             };
+
             setTransferAbility(true);
         }
         setSelectedAccounts(result);
@@ -126,55 +132,51 @@ export const Card_WalletToWallet = (props: Props) => {
 
             if (x.type === 'to') {
                 result = {
-                    to: {isWallet: null},
-                    from: {isWallet: x.isMainWallet, account: x.account},
-                };
-                setSelectedAccounts(result);
-                setTransferAbility(true);
-                return;
-            } else if (((selectedAccounts.from.isWallet || x.isMainWallet) || getAccountDetails(x.account, x.isMainWallet).currency !== 'SAR')) {
-                dispatch(SetToast(t('cards.messages.17'), 'danger'));
-                result = {
                     ...selectedAccounts,
                     to: {isWallet: null},
-
                 };
                 setSelectedAccounts(result);
-                setTransferAbility(true);
-                return;
-
-            }
-            const from = getAccountDetails(result.from.account, result.from.isWallet);
-
-            setFromBalance(from);
-            const to = getAccountDetails(result.to.account, result.to.isWallet);
-            if (from.currency !== 'SAR' && result.to.isWallet) {
-                dispatch(SetToast('Loading the wallet with a foreign currency is not supported', 'danger'));
-                result = {
-                    ...selectedAccounts,
-                    to: {isWallet: null},
-
-                };
-                setSelectedAccounts(result);
-
                 return;
             }
-            if (from.currency === 'SAR' || to.currency === 'SAR') {
-                setTransferAbility(true);
-                getForexRage(from.currency, to.currency);
-            } else {
-                dispatch(SetToast('One of the transfers should be SAR', 'danger'));
-                result = {
-                    ...selectedAccounts,
-                    to: {isWallet: null},
+            result = {
+                ...selectedAccounts,
+                to: {isWallet: null},
 
-                };
-                setSelectedAccounts(result);
+            };
+            setSelectedAccounts(result);
 
-                return;
-            }
-
+            return;
         }
+        const from = getAccountDetails(result.from.account, result.from.isWallet);
+
+        setFromBalance(from);
+        const to = getAccountDetails(result.to.account, result.to.isWallet);
+        if (from.currency !== 'SAR' && result.to.isWallet) {
+            dispatch(SetToast('Loading the wallet with a foreign currency is not supported', 'danger'));
+            result = {
+                ...selectedAccounts,
+                to: {isWallet: null},
+
+            };
+            setSelectedAccounts(result);
+
+            return;
+        }
+        if (from.currency === 'SAR' || to.currency === 'SAR') {
+            setTransferAbility(true);
+            getForexRage(from.currency, to.currency);
+        } else {
+            dispatch(SetToast('One of the transfers should be SAR', 'danger'));
+            result = {
+                ...selectedAccounts,
+                to: {isWallet: null},
+
+            };
+            setSelectedAccounts(result);
+
+            return;
+        }
+
     };
 
     const getForexRage = async (sourceCurrency: string, destinationCurrency: string) => {
@@ -236,7 +238,7 @@ export const Card_WalletToWallet = (props: Props) => {
         console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
         console.log(fromBalance);
         console.log('_________________________________');
-        if (value > fromBalance) {
+        if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
             setInputValue(t('cards.messages.15'));
             return;
         }
@@ -244,6 +246,13 @@ export const Card_WalletToWallet = (props: Props) => {
         setTransferAbility(false);
         setAmount(value);
     };
+    // const amountGreater = (value) => {
+    //   if (value.amount > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
+    //     setTransferAbility(false);
+    //     return t("cards.messages.15");
+    //   }
+    //
+    // };
 
     const closeConfirm = (isSuccess: boolean) => {
         if (isSuccess) {
@@ -311,7 +320,7 @@ export const Card_WalletToWallet = (props: Props) => {
                                     alignItems: 'center',
                                 }}>
                                     <Text size={5} weight={'regular'} style={[style.label]}>Amount
-                                        in {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency}</Text>
+                                        in {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}</Text>
                                     {
                                         exchangeRate.rate ?
                                             <Text size={3}>

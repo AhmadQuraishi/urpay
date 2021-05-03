@@ -124,7 +124,7 @@ export const Card_Dispute = (props: Props) => {
 
       }
     } catch (e) {
-      console.log("first catch");t
+      console.log("first catch");
       setSubmitting(false);
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
       return;

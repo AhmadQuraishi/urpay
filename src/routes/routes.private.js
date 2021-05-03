@@ -134,6 +134,7 @@ const TransactionsListRoutes = () => {
             <StackNavigation.Screen name={'transactionDetails'} component={TransactionDetails}/>
             <StackNavigation.Screen name={'mgCancel'} component={Moneygram_Cancel}/>
             <StackNavigation.Screen name={'splitBill'} component={SplitBill}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.CARD_DETAILS} component={Card_Details}/>
         </StackNavigation.Navigator>
     );
 };
@@ -206,8 +207,8 @@ const PrivateRoutes = () => ([
     },
     {
         name: 'Cards',
-        component: CardsListRoutes,
-        iconName: 'Cards',
+        component: TransactionsListRoutes,
+        iconName: 'MarketPlace',
         label: i18n.t('general.cards'),
         visible: true,
     },

@@ -1,6 +1,6 @@
 // @flow
 import * as React from "react";
-import { View } from "react-native";
+import { Platform,View } from "react-native";
 import style from "./types.style";
 import i18n from "../../i18next/i18n";
 import Card from "../../components/Card";
@@ -46,9 +46,11 @@ export const TopupOptions_Types = (props: Props) => {
           {t("topUp.bankTransfer")}
         </Text>
       </Card>
-      <Card onPress={()=>validationAmount(onPress.bind(this, topupOptionsList.APPLE_PAY))} style={style.typeContainer}>
+      {
+                Platform.OS === 'ios' &&
+                <Card onPress={()=>validationAmount(onPress.bind(this, topupOptionsList.APPLE_PAY))} style={style.typeContainer}>
         <Icon name={"ApplePay"} width={45} height={45} fill={AppStyles.base_color_1} />
-      </Card>
+      </Card>}
       <Card onPress={() => validationAmount(onPress.bind(this, topupOptionsList.CARDS))} style={style.typeContainer}>
         <Icon name={"Visa"} width={30} height={30} fill={AppStyles.base_color_1} />
         <Icon name={"Mastercard"} width={30} height={30} fill={AppStyles.base_color_1} />

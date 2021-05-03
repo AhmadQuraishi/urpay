@@ -48,15 +48,15 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
     }, [dynamicFields]);
 
     const labels = (label) => {
-        switch (label){
+        switch (label) {
             case 'Bank Name':
-                return t('beneficiaries.bankName')
+                return t('beneficiaries.bankName');
             case 'Bank Account Number':
-                return t('beneficiaries.bankAccNum')
+                return t('beneficiaries.bankAccNum');
             case 'Purpose of Transaction':
-                return t('beneficiaries.PurposeOfTrans')
+                return t('beneficiaries.PurposeOfTrans');
         }
-    }
+    };
 
     const getDynamicFields = async () => {
         try {
@@ -86,8 +86,8 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                     validation: field.validationRegEx,
                     placeholder: field.exampleFormat,
                     lov: field.enumerated === true ? field.enumeratedValues.enumeratedValueInfo.map(val => ({
-                        label:labels(val.label),
-                        value:field.xmlTag === 'BANKNAME' ? `${val.value}-${val.label}` : val.value,
+                        label: labels(val.label),
+                        value: field.xmlTag === 'BANKNAME' ? `${val.value}-${val.label}` : val.value,
                     })) : null,
 
                 });
@@ -137,14 +137,13 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
                 if (!value) {
                     error = 'Please enter';
                 } else {
-                    const reg = new RegExp('^[a-zA-Z_ ]+$');
+                    const reg = new RegExp('^[0-9a-zA-Z_ ]{0,50}$');
                     if (reg.test(value) === false) {
                         error = 'Please enter a valid value';
                     }
                 }
 
         }
-        console.log('REUR: ', error);
         return error;
     };
 
@@ -156,7 +155,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         <View>
             <Field name={`_nickname`} label={t('beneficiaries.nickname')} keyboardType={'default'}
                    component={InputField} placeholder={t('beneficiaries.pleaseEnter')}
-                   validate={validateStaticFields.bind(this, 'mandatory')}
+                   validate={validateStaticFields.bind(this, 'english')}
                    maxLength={15} style={style.fieldStyle}/>
             <Field name={`_firstName`} label={t('beneficiaries.firstName')} keyboardType={'default'}
                    component={InputField} placeholder={t('beneficiaries.pleaseEnterEng')}

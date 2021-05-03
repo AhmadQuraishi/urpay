@@ -11,15 +11,53 @@ import InputField from '../../components/inputFields/TextInputField';
 import Button from '../../components/Button';
 import {Button_Icon} from '../../components/Button.Icon';
 import {Util} from '../../util';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {useSelector} from 'react-redux';
+import {ProfilePicture} from '../../components/ProfilePicture';
+import {useTranslation} from 'react-i18next';
 
 type Props = {
     animationVar: any,
 };
 export const DashboardHeader = (props: Props): * => {
+    const reduxState: ReducerTypes = useSelector(state => state);
+    const {t, i18n} = useTranslation();
     const screenWidth = React.useRef(Util.Functions.GetDeviceDimensions().width).current;
     const onChange = (value) => {
         console.log('CHANGE', value);
     };
+
+    const getProfileImg = () => {
+        if (reduxState.UserDetails.profilePic) {
+            return Util.Functions.GetProfileImageURI(reduxState.UserDetails.profilePic, 'small');
+        } else {
+            return null;
+        }
+    };
+
+    const getProfileName = () => {
+        if (reduxState.UserDetails.consumerFirstName && reduxState.UserDetails.consumerFirstName?.en) {
+            if (reduxState.UserDetails.consumerName && reduxState?.UserDetails?.consumerFirstName[i18n.language]) {
+                return `${t('general.hala')} ${reduxState?.UserDetails?.consumerFirstName[i18n.language]}`;
+            } else {
+                return `${t('general.hala')} ${reduxState?.UserDetails?.consumerFirstName?.en}`;
+            }
+        } else {
+            return t('general.helloThere');
+        }
+    };
+
+    const onTopSectionIconClicked = (action: string) => {
+        switch (action) {
+            case 'profile':
+                navigation.push('Profile');
+                break;
+            case 'notifications':
+                navigation.push('Notification');
+                break;
+        }
+    };
+
     return (
         <GradientContainer colors={AppStyles.gradiant_color_1}
                            style={style.mainContainer}>
@@ -40,10 +78,16 @@ export const DashboardHeader = (props: Props): * => {
             }]}>
                 <Icon name={'DashboardProfileHeader'} width={130} height={100} style={{bottom: -12}}
                       fill={AppStyles.body_bg_color_4}/>
-                <CircleIconView type={'img'}
-                                icon={{name: 'https://images.pexels.com/photos/220453/pexels-photo-220453.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500'}}
-                                size={55} style={{position: 'absolute', left: 17, bottom: 5}} label={'khaled Jabari'}
-                                bg={'red'}/>
+
+                <ProfilePicture showName={false} imgBgColor={'transparent'}
+                                mainContainerStyle={{position: 'absolute', left: 17, bottom: 5}}
+                                onClick={onTopSectionIconClicked.bind(this, 'profile')}
+                                profileNameTextStyle={{fontSize: Util.Functions.FontSize(7)}} imgSize={55}
+                                profileNamePosition={'right'} img={getProfileImg()}/>
+                {/*<CircleIconView type={'img'}*/}
+                {/*                icon={{name: getProfileImg()}}*/}
+                {/*                size={55} style={{position: 'absolute', left: 17, bottom: 5}} label={'khaled Jabari'}*/}
+                {/*                bg={'red'}/>*/}
             </Animated.View>
             <Animated.View style={[style.textMovedPart, {
                 opacity: props.animationVar.interpolate({
@@ -60,8 +104,8 @@ export const DashboardHeader = (props: Props): * => {
                 }],
             }]}>
                 <Text weight={'bold'} size={8} style={{color: AppStyles.base_color_10, marginBottom: 5}}>
-                    Good morning, khaled!</Text>
-                <Text weight={'light'} size={4} style={{color: AppStyles.base_color_10}}>34C Monstly sun</Text>
+                  {getProfileName()}</Text>
+                <Text weight={'light'} size={4} style={{color: AppStyles.base_color_10}}>34C Mostly sunny</Text>
             </Animated.View>
             <View style={{
                 flexDirection: 'row',

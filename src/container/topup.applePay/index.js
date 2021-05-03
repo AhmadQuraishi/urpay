@@ -31,13 +31,13 @@ export const Topup_ApplePay = (props: Props): * => {
 
     const validateTxn = async () => {
         try {
-            const validateResponse = await validateApplePayTxn(topupOptionsContextState.amt.current);
+            const validateResponse = await validateApplePayTxn(topupOptionsContextState.amt);
             const paymentRequest = await Util.Functions.SetApplePayPaymentDetails({
                 id: 'apple_pay_payment',
                 totalAmt: validateResponse.total,
                 totalLabel: 'Total',
                 itemsList: [
-                    {label: t('topUp.applePayProductLabel'), value: topupOptionsContextState.amt.current},
+                    {label: t('topUp.applePayProductLabel'), value: topupOptionsContextState.amt},
                     {label: t('topUp.fees'), value: validateResponse.fees},
                     {label: t('topUp.vat'), value: validateResponse.vat},
                 ],

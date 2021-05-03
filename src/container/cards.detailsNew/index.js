@@ -85,12 +85,14 @@ export const Card_Details = (props: Props) => {
     const goBack = () => {
         props.navigation.goBack();
     };
+    const addNewCard = () => {
 
-
+    };
 
     return (
         <View style={{ flex: 1, backgroundColor: AppStyles.body_bg_color_4 }}>
             <AppHeader headerText={t("cards.cards")} leftIcon={{ icon: "Back", action: goBack }}
+                       rightIcon={{ icon: "Plus", action: addNewCard }}
                        style={{ backgroundColor: AppStyles.primary_color_2 }} />
                        <ScrollView>
             {cardsDetails?<View style={{borderTopWidth: 1, borderTopColor: AppStyles.base_color_7, padding: 15}}>

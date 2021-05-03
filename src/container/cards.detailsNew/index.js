@@ -85,6 +85,7 @@ export const Card_Details = (props: Props) => {
     const goBack = () => {
         props.navigation.goBack();
     };
+
     const addNewCard = () => {
 
     };

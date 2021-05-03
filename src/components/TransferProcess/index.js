@@ -524,7 +524,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 setTxnDetails({
                     txnAmt: response.body.feeInfo.validReceiveAmount ? response.body.feeInfo.validReceiveAmount : response.body.feeInfo.receiveAmounts.totalReceiveAmount,
                     txnCurrency: response.body.feeInfo.validReceiveCurrency ? response.body.feeInfo.validReceiveCurrency : response.body.feeInfo.receiveAmounts.payoutCurrency,
-                    vatAmt: response.body.feeInfo.sendAmounts.totalSendTaxes,
+                    vatAmt: response.body.feeInfo.totalVatAmount,
                     feeAmt: response.body.feeInfo.sendAmounts.totalSendFees,
                     total: response.body.feeInfo.sendAmounts.totalAmountToCollect,
                     discount: response.body.feeInfo.sendAmounts.totalDiscountAmount,

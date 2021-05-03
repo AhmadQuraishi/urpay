@@ -40,8 +40,11 @@ export const Card_Details = (props: Props) => {
     const [statusCode, setStatusCode] = React.useState(Util.Constants.CARDS_STATUS.find(o => o.label === "Temporary Block"));
     const dispatch = useDispatch();
     const { navigate } = props.navigation;
+    const [locked, setLocked] = React.useState();
+    const [disabled, setDisabled] = React.useState();
 
     React.useEffect(() => {
+
         getCardDetails()
 
     }, []);
@@ -56,14 +59,23 @@ export const Card_Details = (props: Props) => {
                 cardId: props.route.params.vPan,
                 customerCode: reduxState.UserDetails.consumerId,
             });
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-            } else {
+            if (response.withError !== true) {
                 setCardsDetails(response.body);
 
                 // let renewDate = await dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate)
-
+                if (response.body.cardDetailsList[0].cardDetails.cardStatus === '51'){
+                    setLocked('Unlock Card');
+                    setDisabled(false);
+                } else if (response.body.cardDetailsList[0].cardDetails.cardStatus === '00') {
+                    setLocked('Lock Card');
+                    setDisabled(false);
+                } else {
+                    setLocked('lock Card');
+                    setDisabled(true);
+                }
                 dispatch(SetIsTabsShowing(false));
+            } else {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -90,7 +102,10 @@ export const Card_Details = (props: Props) => {
 
                 <Cards_Actions vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
                                cardDetails={cardsDetails}
-                               navigation={props.navigation}/>
+                               navigation={props.navigation}
+                               locked={locked}
+                               disabled={disabled}
+                />
             </View>:<ActivityIndicator/>}
                        </ScrollView>
         </View>

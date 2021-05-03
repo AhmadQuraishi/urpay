@@ -24,22 +24,10 @@ type Props = {
 export const Cards_Actions = (props: Props) => {
     const { t } = useTranslation();
     const { height, width } = Util.Functions.GetDeviceDimensions();
-    const [locked, setDisabled] = React.useState();
-    const [disabled, setLocked] = React.useState();
+
     const dispatch = useDispatch();
 
     React.useEffect(() => {
-
-            if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === '50') {
-                setLocked('Unlock Card');
-                setDisabled(false);
-            } else if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === '00' || props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === '51') {
-                setLocked('lock Card');
-                setDisabled(false);
-            } else {
-                setLocked('lock Card');
-                setDisabled(true);
-            }
 
         },[]);
 
@@ -100,23 +88,24 @@ export const Cards_Actions = (props: Props) => {
         {label:"Change PIN",action:changePin},{label:"Limits",action:limits},
         {label:"Cards Benefits",action:cardBenefits},{label:"Lost Card Procedure",action:lostCard},
         {label:"Wallet to Wallet",action:walletToWallet},
-        {label:locked,action:lockCard},
+        {label:props.locked,action:lockCard},
         {label:"Cancel Card",action:cancelCard},
     ]
     return (
         <View style={{marginHorizontal:5,margin:5,padding:5,}}>
             {action.map((att)=>{
 
-               return <TouchableOpacity  onPress={att.action}  ><Card  style={{marginBottom:10,paddingVertical:20,paddingHorizontal:10,
-                   flexDirection:"row",
-                    justifyContent:"space-between",alignItems:"center",}}>
-                    <View>
-                        <Text size={6} type={'label'} style={{color:AppStyles.supporting_color_4}}>{att.label}</Text>
-                    </View>
-
-                    <Icon name={'RightArrow'} width={20} height={20}
+               return <TouchableOpacity  onPress={att.action} disabled={props.disabled}>
+                           <Card style={{marginBottom:10,paddingVertical:20,paddingHorizontal:10,
+                                 flexDirection:"row",
+                                 justifyContent:"space-between",alignItems:"center",}}>
+                                     <View>
+                                          <Text size={6} type={'label'} style={{color:AppStyles.supporting_color_4}}>{att.label}</Text>
+                                     </View>
+                                        <Icon name={'RightArrow'} width={20} height={20}
                           fill={AppStyles.primary_color_3}/>
-                </Card></TouchableOpacity>
+                         </Card>
+                     </TouchableOpacity>
 
             })}
         </View>

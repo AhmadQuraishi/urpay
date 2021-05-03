@@ -148,8 +148,7 @@ export const _CardSelectionInput = (props: Props): * => {
               <Icon name={"Mastercard"} width={30} height={30} style={style.icon} />
               <Icon name={"MADA"} width={30} height={30} fill={"#000"} />
             </View>
-            <Button_Icon icon={"Cancel"} color={AppStyles.primary_color_3} size={15}
-                         onPress={TopupCardsContextState.close} />
+
           </View>
           <TouchableOpacity style={style.cardSelectionField} onPress={toggleOpen}>
             <Text size={4} weight={"bold"} color={AppStyles.base_color_1}>

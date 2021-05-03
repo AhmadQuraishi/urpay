@@ -57,7 +57,7 @@ export const _AddCardConfirmation = (props: Props): * => {
                 isTotal: true,
             },
         ]}
-                                     onCancel={onCancel}>
+                                     >
 
 
 

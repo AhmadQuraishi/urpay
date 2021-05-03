@@ -6,7 +6,6 @@ import Text from '../Text';
 import {AppStyles} from '../../App.style';
 import {Amount} from '../Amount';
 import {Util} from '../../util';
-import { Button_Icon } from "../Button.Icon";
 import FormBody from "../FormBody";
 
 type Props = {

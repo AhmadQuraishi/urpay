@@ -43,7 +43,7 @@ export const _AddNewCard = (props: Props): * => {
   },[])
   const onCancel = () => {
     console.log('CANCEL');
-    topup_CardsContextState.cardManage.setCardPage(null);
+    topupCards_ContextState.cardManage.setCardPage(null);
   };
   /**
    * format expiry date

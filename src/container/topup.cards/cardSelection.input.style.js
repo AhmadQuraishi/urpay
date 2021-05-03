@@ -28,7 +28,11 @@ const style = StyleSheet.create({
     },
     submitButton:{
         marginTop:10
-    }
+    },
+    iconContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+    },
 
 });
 

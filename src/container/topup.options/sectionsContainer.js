@@ -74,7 +74,7 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
   };
   return (
     <View>
-      <TopupOptions_CardHeader />
+      <TopupOptions_CardHeader  close={props.close}/>
       <Animated.View style={[style.animationContainer, {
         width: Util.Functions.GetDeviceDimensions().width * 5,
         transform: [{

@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
+import { DeviceEventEmitter, View } from "react-native";
 import style from './cardSelection.savedCard.conform.style';
 import {Topup_CardsContext} from './index';
 import type {Topup_CardsContextType} from './index.type';

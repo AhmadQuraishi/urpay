@@ -8,9 +8,13 @@ import {GradientContainer} from '../../components/GradientContainer';
 import Text from '../../components/Text';
 import { Button_Icon } from "../../components/Button.Icon";
 import Card from "../../components/Card";
+import type { TopupOptionsContextType } from "./index.type";
+import { TopupOptionsContext } from "./index";
 
 type Props = {};
 export const TopupOptions_CardHeader = (props: Props): * => {
+  const TopupOptionsContextState: TopupOptionsContextType = React.useContext<TopupOptionsContextType>(TopupOptionsContext);
+
     return (
         <View style={style.mainContainer}>
             <View style={style.topIconContainer}>
@@ -22,10 +26,10 @@ export const TopupOptions_CardHeader = (props: Props): * => {
             <Text size={8} weight={'bold'} color={AppStyles.base_color_1} style={style.title}>
                 Add Money
             </Text>
-          {props.leftButton==='close'&&<Button_Icon icon={"Cancel"} color={AppStyles.primary_color_3} size={15}
+          {TopupOptionsContextState.leftButton==='close'&&<Button_Icon icon={"Cancel"} color={AppStyles.primary_color_3} size={15}
                        style={{position:"absolute",left:20,top:20}}
-                       onPress={()=>{DeviceEventEmitter.emit('eventKey')}} />}
-          {props.leftButton==='back'&&<Button_Icon icon={"Back"} color={AppStyles.primary_color_3} size={15}
+                       onPress={props.close} />}
+          {TopupOptionsContextState.leftButton==='back'&&<Button_Icon icon={"Back"} color={AppStyles.primary_color_3} size={15}
                                    style={{position:"absolute",left:20,top:20}}
                                    onPress={()=>{DeviceEventEmitter.emit('eventKey')}} />}
         </View>

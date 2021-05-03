@@ -55,6 +55,7 @@ export const _CardSelection = (props: Props): * => {
       console.log("here is the change", TopupCardsContextState?.cardManage?.cardPage);
       switch (TopupCardsContextState?.cardManage?.cardPage) {
         case "addNewCard":
+          topupOptionsContextState.setLeftButton('back')
           Animated.timing(animationRef, {
             toValue: 1,
             duration: 250,
@@ -62,6 +63,7 @@ export const _CardSelection = (props: Props): * => {
           }).start();
           break;
         case "addNewCardConfirm":
+          topupOptionsContextState.setLeftButton('back')
           Animated.timing(animationRef, {
             toValue: 2,
             duration: 250,
@@ -87,6 +89,7 @@ export const _CardSelection = (props: Props): * => {
           break;
         default:
           topupOptionsContextState.setLeftButton('close')
+
           console.log("REACHED");
           Animated.timing(animationRef, {
             toValue: 0,
@@ -293,6 +296,8 @@ export const _CardSelection = (props: Props): * => {
     };
     const icon = () => {
       return (<Icon name={"Animation_Payment_Success"} />);
+
+
     };
     const message = () => {
 
@@ -315,14 +320,14 @@ export const _CardSelection = (props: Props): * => {
           {
             screenWidth === null ? null :
               <View style={{ width: props.widthRef, flexDirection: "row" }}>
-<View style={{}}>
 
-                  <_CardSelectionInput validateTxn={validateTxn} cardInfo={cardInfo} />
 
-</View>
+                <_CardSelectionInput validateTxn={validateTxn} cardInfo={cardInfo} />
+
+
                 <View style={{ width: props.widthRef }}>
                   {
-                    ( TopupCardsContextState?.cardManage?.cardPage === "addNewCard" || TopupCardsContextState?.cardManage?.cardPage === "addNewCardConfirm")&&
+                    (TopupCardsContextState?.cardManage?.cardPage === "addNewCard" || TopupCardsContextState?.cardManage?.cardPage === "addNewCardConfirm") &&
                     <_AddNewCard validateTxn={validateTxn} cardInfo={cardInfo} />
                   }
 
@@ -334,7 +339,7 @@ export const _CardSelection = (props: Props): * => {
                     TopupCardsContextState?.cardManage?.cardPage === "addNewCardConfirm" &&
 
 
-                      <_SaveCardConfirmation cardInfo={cardInfo} submitPayment={submitPayment} />
+                    <_SaveCardConfirmation cardInfo={cardInfo} submitPayment={submitPayment} />
                   }
                 </View>
 
@@ -342,7 +347,7 @@ export const _CardSelection = (props: Props): * => {
                   {TopupCardsContextState?.cardManage?.cardPage === "savedCardConfirm" &&
 
 
-                    <_AddCardConfirmation submitPayment={submitPayment} />
+                  <_AddCardConfirmation submitPayment={submitPayment} />
                   }
                 </View>
 
@@ -350,9 +355,8 @@ export const _CardSelection = (props: Props): * => {
                 <View style={{ padding: 0, overflow: "hidden" }}>
                   {TopupCardsContextState?.cardManage?.cardPage === "addNewCardResult" &&
                   <_AddCardResult icon={icon}message={message} />
-                      }
-
-                    </View>
+                  }
+                </View>
               </View>
           }
         </Animated.View>

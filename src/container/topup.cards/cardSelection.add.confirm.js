@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
+import {View,DeviceEventEmitter} from 'react-native';
 import style from './cardSelection.add.confirm.style';
 import {Topup_CardsContext} from './index';
 import type {Topup_CardsContextType} from './index.type';
@@ -13,6 +13,7 @@ import { ConfirmSlider } from "../../components/ConfirmSlider";
 import { Button_Icon } from "../../components/Button.Icon";
 import { Util } from "../../util";
 import Button from "../../components/Button";
+import Card from "../../components/Card";
 
 type Props = {};
 export const _AddCardConfirmation = (props: Props): * => {
@@ -20,11 +21,18 @@ export const _AddCardConfirmation = (props: Props): * => {
     const topup_CardsContextState: Topup_CardsContextType = React.useContext(Topup_CardsContext);
   const onCancel = () => {
     console.log('CANCEL');
-    topupCards_ContextState.cardManage.setCardPage(null);
+    topup_CardsContextState.cardManage.setCardPage(null);
   };
 
-
+  React.useEffect(()=>{
+    const eventListener = DeviceEventEmitter.addListener('eventKey',onCancel);
+    return(()=>{
+      eventListener.remove()
+    })
+  },[])
     return (
+      <>
+      <Card>
         <TxnConfirmationCalculations childrenPosition={'after'} data={[
             {
                 label: 'Amount',
@@ -49,10 +57,13 @@ export const _AddCardConfirmation = (props: Props): * => {
             },
         ]}
                                      onCancel={onCancel}>
-          {Util.Functions.IsIOS()===false?<Button label={'Next'} action={props.submitPayment} type={'primary'} style={style.submitButton}/>
-            :
-            <ConfirmSlider onConfirm={props.submitPayment} isDisabled={false} placeholder={'Slide to Pay'} />
-          }
+
+
+
         </TxnConfirmationCalculations>
+      </Card>
+        <ConfirmSlider onConfirm={props.submitPayment} isModel={true} isDisabled={false} placeholder={'Slide to Pay'} />
+
+      </>
     );
 };

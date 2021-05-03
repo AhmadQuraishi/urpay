@@ -44,7 +44,7 @@ type InputFieldProps = {
 const InputField = (props: InputFieldProps): * => {
     const [isFocused, handleFocus] = useState(false);
     const currentInputValue = React.useRef('');
-    const [password, setPassword] = useState(true);
+    const [password, setPassword] = useState(false);
     const [icon, setIcon] = useState(null);
 
 

@@ -398,18 +398,16 @@ export const Cards = (props: Props) => {
                                                         zIndex: 1,
                                                     }} key={index}>
                                                         <TouchableOpacity
-                                                            onPress={() => cardDetailPage(index, vPanCard,priority)}
+                                                            onPress={() => cardDetailPage(index, data[0].cardDetails.responseCardIdentifier.vPan,
+                                                                        data[0].accountDetailsList[0].accountDetails.priority)}
                                                             disabled={disabled}>
-
-
                                                             <Cards_CreditCard2 type={'VISA'}
                                                                                cardNum={cardInfo.cardDetails.responseCardIdentifier.vPan}
                                                                                userName={cardInfo.cardDetails.embossingName}
                                                                                maskPan={cardInfo.cardDetails.responseCardIdentifier.maskedPan}
                                                                                style={style.cards} key={index}
                                                                                cardDetails={cardDetailsProp}
-                                                                               onDetailsPress={navigateToDetails}
-                                                            />
+                                                                               onDetailsPress={navigateToDetails}/>
 
                                                             {cardDetails ? null :
                                                                 <Cards_Pockets cardInfo={cardInfo}

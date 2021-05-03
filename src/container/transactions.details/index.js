@@ -127,13 +127,6 @@ export const TransactionDetails = (props: Props) => {
     const mg_cancel = () => {
         props.navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_CANCEL, {id: data.id});
     };
-    const dispute = () => {
-        // dispatch(SetComingSoon(true));
-        // return;
-
-        props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE,
-            {data: props.route.params.data, cardDetails: props.route.params.cardDetails});
-    };
 
     const actionsList = () => {
         if (data === null) {

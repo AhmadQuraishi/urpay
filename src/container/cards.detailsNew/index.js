@@ -40,10 +40,15 @@ export const Card_Details = (props: Props) => {
     const [statusCode, setStatusCode] = React.useState(Util.Constants.CARDS_STATUS.find(o => o.label === "Temporary Block"));
     const dispatch = useDispatch();
     const { navigate } = props.navigation;
+    const [locked, setLocked] = React.useState();
+    const [disabled, setDisabled] = React.useState();
 
     React.useEffect(() => {
+
         getCardDetails()
+
     }, []);
+
 
 
     const getCardDetails = async () => {
@@ -54,14 +59,23 @@ export const Card_Details = (props: Props) => {
                 cardId: props.route.params.vPan,
                 customerCode: reduxState.UserDetails.consumerId,
             });
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-            } else {
+            if (response.withError !== true) {
                 setCardsDetails(response.body);
 
                 // let renewDate = await dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate)
-
+                if (response.body.cardDetailsList[0].cardDetails.cardStatus === '51'){
+                    setLocked('Unlock Card');
+                    setDisabled(false);
+                } else if (response.body.cardDetailsList[0].cardDetails.cardStatus === '00') {
+                    setLocked('Lock Card');
+                    setDisabled(false);
+                } else {
+                    setLocked('lock Card');
+                    setDisabled(true);
+                }
                 dispatch(SetIsTabsShowing(false));
+            } else {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
@@ -71,21 +85,29 @@ export const Card_Details = (props: Props) => {
     const goBack = () => {
         props.navigation.goBack();
     };
+    const addNewCard = () => {
 
-
+    };
 
     return (
         <View style={{ flex: 1, backgroundColor: AppStyles.body_bg_color_4 }}>
-            <AppHeader headerText={t("cards.card")} leftIcon={{ icon: "Back", action: goBack }}
+            <AppHeader headerText={t("cards.cards")} leftIcon={{ icon: "Back", action: goBack }}
+                       rightIcon={{ icon: "Plus", action: addNewCard }}
                        style={{ backgroundColor: AppStyles.primary_color_2 }} />
                        <ScrollView>
             {cardsDetails?<View style={{borderTopWidth: 1, borderTopColor: AppStyles.base_color_7, padding: 15}}>
 
                 <Cards_Management accountNumber={cardsDetails.accountDetailsList[0].accountDetails.accountNumber}
                                   vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
-                                  priority={props.route.params.priority}/>
+                                  priority={props.route.params.priority}
+               />
 
-                <Cards_Actions vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan} navigation={props.navigation}/>
+                <Cards_Actions vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
+                               cardDetails={cardsDetails}
+                               navigation={props.navigation}
+                               locked={locked}
+                               disabled={disabled}
+                />
             </View>:<ActivityIndicator/>}
                        </ScrollView>
         </View>

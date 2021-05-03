@@ -101,6 +101,7 @@ class CardsMapping {
                                     userData3: x.AccountDetails.UserData3,
                                     userData: x.AccountDetails.UserData,
                                     userData5: x.AccountDetails.UserData5,
+                                    priority: x.AccountDetails.Priority,
                                 },
                         })),
                     cardDetailsList: body.CardDetailsList?.map(elm => ({
@@ -1482,6 +1483,7 @@ class CardsMapping {
                 value: req.targetAmount.value,
             },
             transactionRequestType: req.transactionRequestType,
+            AccountNumber: req.accountNumber,
         });
     }
 
@@ -1527,6 +1529,7 @@ class CardsMapping {
                 value: req.targetAmount.value,
             },
             transactionRequestType: req.transactionRequestType,
+            AccountNumber: req.accountNumber,
         });
 
 
@@ -1577,6 +1580,7 @@ class CardsMapping {
                 value: req.sourceAmount.value,
             },
             transactionRequestType: req.transactionRequestType,
+            AccountNumber: req.accountNumber,
         });
     }
 
@@ -1627,6 +1631,7 @@ class CardsMapping {
                 value: req.targetAmount.value,
             },
             transactionRequestType: req.transactionRequestType,
+            AccountNumber: req.accountNumber,
 
             // UserId: req.userId,
             // SourceCardVPAN: req.sourceVpan,
@@ -1675,7 +1680,7 @@ class CardsMapping {
             },
             TransferAmount: req.amount,
             Description: req.description,
-            ItemSource: "CORTEX",
+            ItemSource: 'CORTEX',
             ItemReferenceCode: new Date().getTime(),
         });
     }

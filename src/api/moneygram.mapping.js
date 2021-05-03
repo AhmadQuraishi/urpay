@@ -215,6 +215,7 @@ class MoneyGramMapping {
                 executeBody: body,
                 token: httpHeader.moneygramSignature,
                 feeInfo: {
+                    totalVatAmount: body.feeInfo?.totalVatAmount,
                     exchangeRateApplied: body.feeInfo?.exchangeRateApplied,
                     estimatedReceiveAmount: body.feeInfo?.estimatedReceiveAmount,
                     estimatedReceiveCurrency: body.feeInfo?.estimatedReceiveCurrency,

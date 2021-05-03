@@ -40,6 +40,8 @@ export interface FunctionsInterface {
 
     DecryptCardInformation(encryptedInfo: string, key: string): string;
 
+    AESEncryption(text: string, key: string): string;
+
     RSAEncryption(text: string, action: 'cardsEncryption'): Promise<string>;
 
     GetHijriYearFromGregorian(gregorianDate: number | string): number;
@@ -70,7 +72,7 @@ export interface FunctionsInterface {
 
     MoneyFormatRemove(amount: string): string;
 
-    GetLanguageDirection(lang: string): "rtl" | "ltr";
+    GetLanguageDirection(lang: string): 'rtl' | 'ltr';
 
     ChangeLanguage(lang: string): void;
 
@@ -84,7 +86,7 @@ export interface FunctionsInterface {
 
     GetCharsFromString(string: string): string;
 
-    GetTransactionListData(txnData: any): { id: string, title: string, subTitle: string, logoType: "text" | "icon" | "img", icon: { icon: string, bg: string, color: string }, amount: string, currency: string, type: string, dateTime: string };
+    GetTransactionListData(txnData: any): { id: string, title: string, subTitle: string, logoType: 'text' | 'icon' | 'img', icon: { icon: string, bg: string, color: string }, amount: string, currency: string, type: string, dateTime: string };
 
     GetTransactionDetailsData(txnData: any): {
         topContainer: { key1: string, value1: string, key2: string, value2: string }[],
@@ -92,7 +94,7 @@ export interface FunctionsInterface {
         transactionType: string,
     };
 
-    getAllowedCountries(val:object): any,
+    getAllowedCountries(val: object): any,
 
     CheckContactsPermission(askForPermission: boolean): Promise<boolean>;
 
@@ -104,7 +106,7 @@ export interface FunctionsInterface {
 
     ShakeAnimation(animationVar: any): void,
 
-    GetProfileImageURI(imgName: string, size: "small" | "medium"): string
+    GetProfileImageURI(imgName: string, size: 'small' | 'medium'): string
 
     GetNameBgColor(name: string): string,
 
@@ -132,7 +134,7 @@ export interface FunctionsInterface {
 
     PasscodeValidation(passcode: string): boolean
 
-    GetCurrencyFlag(currency:string):string
+    GetCurrencyFlag(currency: string): string
 }
 
 export type WalletTypes = 'C' | 'M';
@@ -169,7 +171,7 @@ export type APIResponseHeaderType = {
     principleType?: string,
     cardsToken?: string,
     cardEncryption?: string,
-    moneygramSignature?:string,
+    moneygramSignature?: string,
 }
 
 export type APIResponseType = {
@@ -226,10 +228,11 @@ export type CreditCardDetailsType = {
     saveCard?: string,//boolean but will be as string
     nickname?: string,
     isFav: string,//boolean but will be as string
-    savedCardInfo?:{
-        maskedCardNumber:string,
-        cardAlias:string,
-        cardId:string,
-        cvv2:string},
-    isSavedCard?:boolean,
+    savedCardInfo?: {
+        maskedCardNumber: string,
+        cardAlias: string,
+        cardId: string,
+        cvv2: string
+    },
+    isSavedCard?: boolean,
 }

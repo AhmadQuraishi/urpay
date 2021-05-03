@@ -243,6 +243,12 @@ class Functions {
         return decrypt.toString(CryptoJS.enc.Utf8);
     }
 
+    AESEncryption(text: string, key: string): string {
+        const utf8Key = CryptoJS.enc.Utf8.parse(key);
+        const encrypt = CryptoJS.AES.encrypt(text, utf8Key);
+        return encrypt.toString(CryptoJS.enc.Utf8);
+    }
+
     RSAEncryption(text: string, action: 'cardsEncryption'): * {
         return new Promise(async (resolve, reject) => {
             try {
@@ -382,7 +388,7 @@ class Functions {
 
         const isVisa = visaReg.test(cardNumber);
         const isMaster = masterReg.test(cardNumber);
-        console.log("here is the new card number",cardNumber);
+        console.log('here is the new card number', cardNumber);
         const isMada = Constants.MADA_BIN.indexOf(cardNumber?.substring(0, 6)) > -1;
 
         //we have to check mada first because MADA is subset of VISA & MASTER
@@ -1031,7 +1037,6 @@ class Functions {
         };
         let title;
         switch (txnData.transactionRequestType) {
-
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET:
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY:
@@ -1140,9 +1145,9 @@ class Functions {
                     dateTime: txnData.timeFormat,
                 };
                 break;
-                case Util.Constants.TRANSACTION_REQUEST_TYPES.DEFAULT_CARD_ISSUANCE:
-                case Util.Constants.TRANSACTION_REQUEST_TYPES.PLATINUM_CARD_ISSUANCE:
-                case Util.Constants.TRANSACTION_REQUEST_TYPES.CLASSIC_CARD_ISSUANCE:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.DEFAULT_CARD_ISSUANCE:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.PLATINUM_CARD_ISSUANCE:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CLASSIC_CARD_ISSUANCE:
                 icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
                 showData = {
                     id: txnData.transactionReferenceId,
@@ -1153,7 +1158,7 @@ class Functions {
                     logoType: 'icon',
                     icon: icon,
                     type: txnData.transactionType,
-                    dateTime:txnData.timeFormat,
+                    dateTime: txnData.timeFormat,
                 };
                 break;
 
@@ -1176,16 +1181,17 @@ class Functions {
         return showData;
     }
 
-     getAllowedCountries(val){
-        if (val.AllAllowed === true){
+    getAllowedCountries(val) {
+        if (val.AllAllowed === true) {
             let i;
-            let array = []
+            let array = [];
             for (i = 0; i < Util.Constants.COUNTRIES.length; i++) {
-                array.push(Util.Constants.COUNTRIES[i].code)
+                array.push(Util.Constants.COUNTRIES[i].code);
             }
-            return array
+            return array;
+        } else {
+            return val.AllowedList;
         }
-        else return val.AllowedList
     }
 
 
@@ -1411,7 +1417,7 @@ class Functions {
                         },
                         {
                             key1: 'Delivery Option',
-                            value1: txnData.moneygramTransactionInfo.deliveryOption,
+                            value1: i18n.t(`beneficiaries.${txnData.moneygramTransactionInfo.deliveryOption}`),
                             key2: 'Receive Country',
                             value2: txnData.moneygramTransactionInfo.receiverCountry,
                         },
@@ -1519,14 +1525,14 @@ class Functions {
                         {
                             key1: receiverSenderBottomContainerLabel,
                             value1: txnData.counterpartMobileNumber,
-                            key2:'Original Transaction Reference Number',
-                            value2:txnData.parentTransactionReferenceNumber,
+                            key2: 'Original Transaction Reference Number',
+                            value2: txnData.parentTransactionReferenceNumber,
                         },
                         {
                             key1: `Fees`,
-                            value1:'FREE',
+                            value1: 'FREE',
                             key2: `Vat`,
-                            value2:'FREE',
+                            value2: 'FREE',
                         },
                     ],
                     actionsList: [Constants.ACTIONS_LIST.SHARE],
@@ -1627,7 +1633,7 @@ class Functions {
                 receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
                 finalData = {
                     id: txnData.transactionReferenceId,
-                    vpan:txnData.vpan,
+                    vpan: txnData.vpan,
                     topContainer: [
                         {key1: 'Type', value1: i18n.t('transactions.issueCard'), key2: 'Category', value2: txnType},
                         {
@@ -1846,16 +1852,18 @@ class Functions {
         return unsubscribe;
     }
 
-     figmaWidth(width,totalWidth=375){
-         const {width: SCREEN_WIDTH, height: SCREEN_HEIGHT} = Dimensions.get('window');
-
-         return (width/totalWidth)*SCREEN_WIDTH
-     }
-    figmaHeight(height,totalHeight=812){
+    figmaWidth(width, totalWidth = 375) {
         const {width: SCREEN_WIDTH, height: SCREEN_HEIGHT} = Dimensions.get('window');
 
-        return (height/totalHeight)*SCREEN_HEIGHT
+        return (width / totalWidth) * SCREEN_WIDTH;
     }
+
+    figmaHeight(height, totalHeight = 812) {
+        const {width: SCREEN_WIDTH, height: SCREEN_HEIGHT} = Dimensions.get('window');
+
+        return (height / totalHeight) * SCREEN_HEIGHT;
+    }
+
     /**
      * used to navigate to specific page when user click on the push notification
      * @param pushPayload

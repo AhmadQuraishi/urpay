@@ -18,7 +18,6 @@ type Props = {
 };
 
 export const Card_Header = (props: Props) => {
-console.log("here is your left Icon",props.leftIcon)
 const [left,setLeft]=React.useState(null)
 
 

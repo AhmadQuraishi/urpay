@@ -636,6 +636,7 @@ export const en = {
         countries: 'Countries',
         paymentControl: 'Payment Control',
         cardStatus: 'Card Status',
+        security:'Card Security',
         messages: {
             1: 'Please enter the code sent to mobile number',
             2: 'Please set your 4 digit pin code',
@@ -657,7 +658,9 @@ export const en = {
                 ' \n' +
                 '- Resolution period (60-day maximum)\n' +
                 '- Wrong dispute fee (SAR 50)',
-            17:'One of the Currencies should be SAR'
+            17:'One of the Currencies should be SAR',
+            18:'In case of lack of available funds, a top up will automatically occur from the source account to complete the payment',
+            19:'Helps you manage expenses by deciding where, when and how money is used'
 
         },
     },
@@ -748,6 +751,7 @@ export const en = {
         'E430093': 'you have reached to the maximum allowed number of devices, please delink one of your devices in order to be able to link a new device',
         'E440001': 'The entered nickname already exists, please try to enter a new one.',
         'E430096': 'The entered date does not match, please enter a valid date',
+        "E430106":"You have reached to the maximum number of  cards.",
         'E460061':'Saved Card Already Exists',
         //==============================
         'E200888': 'Technical error while performing the operation, please try again later!',

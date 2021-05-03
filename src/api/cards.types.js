@@ -1032,7 +1032,8 @@ export type ValidateCardLoadReqType = {
         currency: string,
         value: number
     },
-    transactionRequestType: string
+    transactionRequestType: string,
+    accountNumber: string,
 
 }
 export type ValidateCardLoadResType = {
@@ -1061,7 +1062,8 @@ export type ExecuteCardLoadReqType = {
         currency: string,
         value: number,
     },
-    transactionRequestType: string
+    transactionRequestType: string,
+    accountNumber:string,
 
 
 }
@@ -1076,7 +1078,8 @@ export type ValidateCardUnLoadReqType = {
         currency: string,
         value: number
     },
-    transactionRequestType: string
+    transactionRequestType: string,
+    accountNumber:string,
     // vpan: string,
     // customerCode: string,
     // transactionAmount: number,
@@ -1115,7 +1118,8 @@ export type ExecuteCardUnLoadReqType = {
         currency: string,
         value: number,
     },
-    transactionRequestType: string
+    transactionRequestType: string,
+    accountNumber:string,
     // userId: string,
     // sourceVpan: string,
     // targetWallet: string,

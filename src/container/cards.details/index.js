@@ -43,7 +43,7 @@ export const Cards_Details = (props: Props) => {
         if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === '51') {
             setLockUCard('unlockCard');
             setDisabled(false);
-        } else if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === '00') {
+        } else if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === '00'||props.cardDetails.cardDetailsList[0].cardDetails.cardStatus ==='50') {
             setLockUCard('lockCard');
             setDisabled(false);
         } else {

@@ -44,6 +44,10 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     };
 
 
+    EVENTS_LIST = {
+        TOPUP_OPTIONS: 'TOPUP_OPTIONS',
+    };
+
     POI_TYPES = {
         NATION_ID: 'NAT',
         IQAMA: 'IQA',
@@ -87,7 +91,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         CHARGE_BACK: 'CHARGE_BACK',
         CHARGE_BACK_REVERSAL: 'CHARGE_BACK_REVERSAL',
         REPRESENTEMENT: 'REPRESENTEMENT',
-       // CARD_UNLOAD: 'CARD_UNLOAD',
+        CARD_UNLOAD: 'CARD_UNLOAD',
         CARD_LOAD: 'CARD_LOAD',
         CARD_LOADING: 'CARD_LOADING',
         CARD_FEES: 'CARD_FEES',
@@ -375,9 +379,9 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.ENTREPRENEUR'), value: 'ENTREPRENEUR'},
     ];
     MONEY_GRAM_DELIVRY_OPTIONS = {
-        WILL_CALL :i18n.t('beneficiaries.WILL_CALL'),
-        BANK_DEPOSIT:i18n.t('beneficiaries.BANK_DEPOSIT')
-    }
+        WILL_CALL: i18n.t('beneficiaries.WILL_CALL'),
+        BANK_DEPOSIT: i18n.t('beneficiaries.BANK_DEPOSIT'),
+    };
 
 
     //________________________________________ Cards ______________________________
@@ -453,59 +457,11 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
                 },
             ],
         },
-        {
-            id: API.CONSTANTS.CARDS_PRODUCTS.VISA_PREPAID_STANDARD,
-            title: 'Classic',
-            subTitle: 'SAR currency card',
-            type: this.CREDIT_CARD_TYPES.VISA,
-            features: [
-                {
-                    title: 'Cashback',
-                    subTitle: 'Earn 0.2% cash back for card purchases',
-                    valueType: 'currency',
-                    value: null,
-                    currency: '',
-                },
-                {
-                    title: 'Payment Control & Spending limits',
-                    subTitle: 'Manage and Control your expenses easily',
-                    valueType: null,
-                    value: '',
-                },
-                {
-                    title: 'Apple Payments',
-                    subTitle: 'Enjoy using your card with Apple Pay on your iPhone, Apple Watch, iPad',
-                    valueType: null,
-                    value: '',
-                },
-                {
-                    title: 'Tap to Pay',
-                    subTitle: 'One-step easy and simple way to pay',
-                    valueType: null,
-                    value: '',
-                },
-            ],
-            themes: [
-                {
-                    id: 'aa',
-                    title: 'Platinum - Royal',
-                    bg: '',
-                    bgType: 'static',
-                    type: this.CREDIT_CARD_TYPES.VISA,
-                },
-                {
-                    id: 'bb',
-                    title: 'Platinum - Royal',
-                    bg: '',
-                    bgType: 'static',
-                    type: this.CREDIT_CARD_TYPES.VISA,
-                },
-            ],
-        },
     ];
     CLAIM_REASON =
         [
-            {value: '30', label: 'SERVICES NOT PROVIDED OR GOODS NOT RECEIVED'},
+            {value: '0', label: 'Other'},
+           // {value: '30', label: 'SERVICES NOT PROVIDED OR GOODS NOT RECEIVED'},
             // {value: '32', label: 'FRAUD TRAN BEFORE VALID DATE (UK) D'},
             // {value: '41', label: ' CANCELLED RECURRING TXN'},
             // {value: '53', label: 'NOT AS DESCRIBED OR DEFECTIVE GOODS'},
@@ -522,18 +478,17 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
             // {value: '77', label: 'NON-MATCHING ACCOUNT NUMBER'},
             // {value: '78', label: 'SERVICE CODE VIOLATION'},
             // {value: '80', label: 'INCORRECT TXN AMOUNT OR PAN '},
-            {value: '81', label: 'FRAUD - CARD PRESENT ENVIRONMENT'},
-            {value: '82', label: 'DUPLICATE PROCESSING '},
-            {value: '83', label: 'FRAUD - CARD ABSENT ENVIRONMENT'},
-            {value: '0', label: 'Other'},
+            {value: '81', label: 'I did not do it “Fraud”'},
+           {value: '82', label: 'Duplicate transaction '},
+           {value: '83', label: 'I did not do it “Fraud”'},
             // {value: '85', label: 'CREDIT NOT PROCESSED'},
             // {value: '86', label: 'PAID BY OTHER MEANS'},
             // {value: '90', label: 'NON-RECEIPT OF CASH OR LOAD TXN VALUE AT ATM OR LOAD DEVICE '},
             // {value: '93', label: 'RISK IDENTIFICATION SERVICE'},
             // {value: '28', label: 'CARDHOLDER REQUESTS SIGNED COPY'},
             // {value: '29', label: 'VEHICLE LEASING TRANSACTION (COPY)'},
-            // {value: '96', label: 'TXN EXCEEDS LIMITED AMOUNT '},
-            // {value: '30', label: 'CARDHOLDER/DISPUTE (COPY)'},
+            // {value: '96', label: 'TXN EXCEEDS LIMITED AMOUNT In case the claim type is a retreival request'},
+             {value: '30', label: 'Non-receipt of Cash from ATM'},
             // {value: '32', label: 'CARDHOLDER DOES NOT RECOGNIZE TRANSACTION'},
             // {value: '33', label: 'FRAUD ANALYSIS REQUEST '},
             // {value: '34', label: 'LEGAL PROCESS REQUEST'},

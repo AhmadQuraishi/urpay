@@ -95,8 +95,8 @@ export const Section_Container = (props: Section_ContainerProps) => {
                     <Text weight={'bold'} numberOfLines={1} size={4} style={style.name}>{props.title}</Text>
                     <Text weight={'regular'} numberOfLines={1} size={2} style={style.status}>{props.status}</Text>
                     <View style={style.amountSection}>
-                        <Text weight={'bold'} size={6} style={style.amount}>{props.amount}</Text>
-                        <Text weight={'regular'} size={2} style={style.currency}> {props.currency}</Text>
+                        <Text weight={'bold'} size={4} style={style.amount}>{props.amount}</Text>
+                        <Text weight={'regular'} size={1.5} style={style.currency}> {props.currency}</Text>
                     </View>
                 </View>
             </Card>
@@ -110,6 +110,7 @@ export const Section_Container = (props: Section_ContainerProps) => {
                             isOpen === true &&
                             <Animated.View style={[style.modalContainer, {
                                 top: position.current.y,
+                                overflow: 'hidden',
                                 transform: [
                                     {
                                         scale: openCloseAnimationRef.interpolate({

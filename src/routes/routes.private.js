@@ -58,12 +58,15 @@ import {Card_AutoFund} from '../container/cards.autoFund';
 import {Card_Dispute_List} from '../container/cards.disputeList';
 import {Cards_Transactions} from '../container/cards.transactions';
 import {Cards_Transaction_Details} from '../container/cards.transaction.details';
-import {MangeCards} from"../container/profile.mangeCards"
+import {MangeCards} from '../container/profile.mangeCards';
 import Topup_LoyeltyCards from '../container/toup.loyalty';
 //Card_Dispute
 import {Card_Dispute} from '../container/cards.dispute';
+import {Card_Details} from '../container/cards.detailsNew';
 import {Moneygram_Cancel} from '../container/transactions.mgCancel';
-import {Mange_Card_Details} from "../container/profile.mangeCards.editCard"
+import {Mange_Card_Details} from '../container/profile.mangeCards.editCard';
+import {Card_Security} from '../container/cards.security';
+import {TopupOptions} from '../container/topup.options';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();
@@ -95,8 +98,8 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'ProfileLimits'} component={Profile_Limits}/>
             <StackNavigation.Screen name={'ProfileManageDevices'} component={Profile_ManageDevices}/>
             <StackNavigation.Screen name={'ProfileManageCards'} component={MangeCards}/>
-          <StackNavigation.Screen name={'ProfileManageCardsAddCard'} component={Mange_Card_Details}/>
-          <StackNavigation.Screen name={'requestMoneyDetails'} component={Requests_RequestDetails}/>
+            <StackNavigation.Screen name={'ProfileManageCardsAddCard'} component={Mange_Card_Details}/>
+            <StackNavigation.Screen name={'requestMoneyDetails'} component={Requests_RequestDetails}/>
             <StackNavigation.Screen name={'Registration_AbsherVerification_OTP'}
                                     component={Registration_AbsherVerification_OTP}/>
             <StackNavigation.Screen name={'mgCancel'} component={Moneygram_Cancel}/>
@@ -165,6 +168,9 @@ const CardsListRoutes = () => {
             <StackNavigation.Screen name={PRV_Routes.CARDS.PAYMENT_CONTROL} component={Card_PaymentControl}/>
             <StackNavigation.Screen name={PRV_Routes.CARDS.RESTRICTION_PERIOD} component={Card_RestrictionPeriod}/>
             <StackNavigation.Screen name={PRV_Routes.CARDS.SPENDING_LIMIT_FORM} component={Card_SpendingLimitForm}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.CARD_DETAILS} component={Card_Details}/>
+
+            <StackNavigation.Screen name={PRV_Routes.CARDS.CARD_SECURITY} component={Card_Security}/>
             <StackNavigation.Screen name={PRV_Routes.CARDS.WALLET_TO_WALLET_TRANFER} component={Card_WalletToWallet}/>
         </StackNavigation.Navigator>
     );
@@ -278,18 +284,21 @@ const PrivateNavigation = (props: { type: 'tab' | 'drawer' | 'stack' }) => {
     const {type} = props;
     if (type === 'tab') {
         return (
-            <Tabs.Navigator tabBar={props => <TabNavigationContent {...props}/>}>
+            <View style={{flex: 1}}>
+                <Tabs.Navigator tabBar={props => <TabNavigationContent {...props}/>}>
 
-                {
-                    PrivateRoutes().map((route, index) => {
-                        return (
-                            <Tabs.Screen key={route.name} name={route.name}
-                                         options={{tabBarIcon: route.iconName, tabBarLabel: route.label}}
-                                         component={route.component}/>
-                        );
-                    })
-                }
-            </Tabs.Navigator>
+                    {
+                        PrivateRoutes().map((route, index) => {
+                            return (
+                                <Tabs.Screen key={route.name} name={route.name}
+                                             options={{tabBarIcon: route.iconName, tabBarLabel: route.label}}
+                                             component={route.component}/>
+                            );
+                        })
+                    }
+                </Tabs.Navigator>
+                <TopupOptions/>
+            </View>
         );
     } else {
         return (

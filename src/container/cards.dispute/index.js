@@ -65,13 +65,13 @@ export const Card_Dispute = (props: Props) => {
 
   const onSubmit = async (values: { reasonForDispute: string, disputeDescription: string }) => {
     setSubmitting(true);
-    let claimType;
-    if (values.reasonForDispute === "28" || "29" || "30" || "32" || "33" || "34") {
-      claimType = "15";
-
-    } else {
-      claimType = "14";
-    }
+    let  claimType = "14"
+    // if (values.reasonForDispute === "28" || "29" || "30" || "32" || "33" || "34") {
+    //   claimType = "15";
+    //
+    // } else {
+    //   claimType = "14";
+    // }
     try {
       console.log("props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan");
       console.log(props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);

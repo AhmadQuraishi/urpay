@@ -30,8 +30,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
     const transferProcessContext: TransferProcessContextTypes = React.useContext(TransferProcessContext);
 
     const {t} = useTranslation();
-    const {width} = Util.Functions.GetDeviceDimensions();
-
+    const {width, height} = Util.Functions.GetDeviceDimensions();
     const onClose = () => {
         props.forwardRef.current.onClose();
     };
@@ -73,11 +72,16 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                 return t('transfer.from');
         }
     }, [props.transferType]);
-
+    const modalHeightGenerator = React.useCallback(() => {
+        if (height < 600) {
+            return 560;
+        }
+        return 680;
+    }, []);
     return (
         <SliderModal ref={props.forwardRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
-                     heightSizes={[680]} selectedHeightIndex={1} isModal={false}>
-            <View style={{width: width, height: 680}}>
+                     heightSizes={[height - AppStyles.header_height]} selectedHeightIndex={1} isModal={false}>
+            <View style={{width: width, height: height-AppStyles.header_height}}>
                 <View style={[style.row, style.padding, {borderBottomWidth: 0}]}>
                     <View style={style.header}>
                         <Text size={8} weight={'regular'} style={style.headerColor}>
@@ -85,7 +89,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                         </Text>
                         <View style={{marginHorizontal: 10}}>
                             {
-                                props.transferType === 'internationalBenef'|| props.transferType ==='betweenCards' ?
+                                props.transferType === 'internationalBenef' || props.transferType === 'betweenCards' ?
                                     <View style={{flexDirection: 'row', alignItems: 'center'}}>
                                         {
                                             transferProcessContext.txnDetails?.estimatedAmount === true &&
@@ -149,11 +153,11 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                     {
                                         transferProcessContext.txnDetails?.moneyGramBodyDetails?.feeInfo?.receiveAmounts?.totalReceiveTaxes > 0 &&
                                         <>
-                                            <Text size={4} weight={'bold'} style={{textAlign: 'center', marginTop:10}}>
+                                            <Text size={4} weight={'bold'} style={{textAlign: 'center', marginTop: 10}}>
                                                 Tax deducted from recipient
                                             </Text>
                                             <Text size={4} weight={'regular'} style={{textAlign: 'center'}}>
-                                              {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.receiveAmounts.totalReceiveTaxes} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.receiveAmounts.payoutCurrency}
+                                                {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.receiveAmounts.totalReceiveTaxes} {transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.receiveAmounts.payoutCurrency}
                                             </Text>
                                         </>
                                     }
@@ -161,7 +165,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                     {
                                         transferProcessContext.txnDetails.moneyGramBodyDetails.feeInfo.receiveAmounts.totalReceiveFees > 0 &&
                                         <>
-                                            <Text size={4} weight={'bold'} style={{textAlign: 'center', marginTop:10}}>
+                                            <Text size={4} weight={'bold'} style={{textAlign: 'center', marginTop: 10}}>
                                                 Fees deducted from recipient
                                             </Text>
                                             <Text size={4} weight={'regular'} style={{textAlign: 'center'}}>
@@ -195,7 +199,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                 1SAR
                                                 = {props.sendTo.exchangeAmount} {props.sendTo.to.currency}
                                             </Text>
-                                            :<>
+                                            : <>
                                                 <Text size={4} weight={'regular'}
                                                       style={{textAlign: 'center'}}>
                                                     {/*Please note due to regulations the recipient will receive*/}
@@ -208,17 +212,15 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                     {/*1SAR*/}
                                                     {/*= {props.sendTo.exchangeAmount} {props.sendTo.to.currency}*/}
                                                 </Text>
-                                            <Text size={4} weight={'regular'}
-                                                  style={{textAlign: 'center'}}>
+                                                <Text size={4} weight={'regular'}
+                                                      style={{textAlign: 'center'}}>
 
-                                                1 {props.sendTo.from.currency}
-                                                = {props.sendTo.exchangeRate} {props.sendTo.to.currency}
-                                            </Text>
+                                                    1 {props.sendTo.from.currency}
+                                                    = {props.sendTo.exchangeRate} {props.sendTo.to.currency}
+                                                </Text>
                                             </>
 
                                     }
-
-
 
 
                                 </View>
@@ -423,7 +425,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                         </View>
                                     </View>
                                     <View style={{width: '90%', alignSelf: 'center'}}>
-                                        <ConfirmSlider placeholder={'Testing'} onConfirm={props.onConfirm}
+                                        <ConfirmSlider onConfirm={props.onConfirm}
                                                        isDisabled={props.isConfirmDisabled === true}/>
                                     </View>
                                 </>

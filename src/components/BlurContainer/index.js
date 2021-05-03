@@ -7,6 +7,7 @@ type Props = {
     style: any,
     type: 'light' | 'dark',
     blurAmount: number,
+
 };
 export const BlurContainer = (props: Props) => {
     if(Platform.OS ==="androidd"){

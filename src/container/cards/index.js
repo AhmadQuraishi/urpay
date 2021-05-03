@@ -28,25 +28,25 @@ import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {AppStyles} from '../../App.style';
 import {Cards_BalanceCards} from '../../components/Cards.BalanceCards';
 import {SliderModal_Expandable} from '../../components/SliderModal.Expandable';
-import { bindActionCreators } from "redux";
-import { SetLoginStatus } from "../../redux/redux.actions/setLoginStatus";
-import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
-import { TapAndPay } from "./tapAndPay";
-import { LastTransactionList } from "../cards.transactionList";
-import { Cards_Info } from "../cards.info";
-import { Cards_Pockets } from "../cards.pockets";
-import { PrivateRoutes } from "../../routes/RoutesList";
-import SetComingSoon from "../../redux/redux.actions/setShowComingSoon";
-import { Cards_BalanceCardsSelection } from "../../components/Cards.BalanceCardsSelection";
-import { Cards_Empty } from "../cards.emptyCards";
-import { retrySymbolicateLogNow } from "react-native/Libraries/LogBox/Data/LogBoxData";
+import {bindActionCreators} from 'redux';
+import {SetLoginStatus} from '../../redux/redux.actions/setLoginStatus';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
+import {TapAndPay} from './tapAndPay';
+import {LastTransactionList} from '../cards.transactionList';
+import {Cards_Info} from '../cards.info';
+import {Cards_Pockets} from '../cards.pockets';
+import {PrivateRoutes} from '../../routes/RoutesList';
+import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
+import {Cards_BalanceCardsSelection} from '../../components/Cards.BalanceCardsSelection';
+import {Cards_Empty} from '../cards.emptyCards';
+import {retrySymbolicateLogNow} from 'react-native/Libraries/LogBox/Data/LogBoxData';
 
 type Props = {};
 
 export const CardDetailsContext = React.createContext(null);
 export const Cards = (props: Props) => {
-    const { t } = useTranslation();
-    const { height, width } = Dimensions.get("window");
+    const {t} = useTranslation();
+    const {height, width} = Dimensions.get('window');
     const [disabled, setDisabled] = React.useState(false);
     const [animationListTransform, setAnimationListTransform] = React.useState([]);
     const [animationListOpacity, setAnimationListOpacity] = React.useState([]);
@@ -65,8 +65,8 @@ export const Cards = (props: Props) => {
     const disableTxnModalSlider = React.useRef(false);
     const [top, setTop] = React.useState(0);
     const [left, setLeft] = React.useState({
-        icon: "", action: () => {
-        }, label: t("general.urPayCards"),
+        icon: '', action: () => {
+        }, label: t('general.urPayCards'),
     });
     const [topCards, setTopCards] = React.useState(0);
     const [topDetails, setTopDetails] = React.useState(-40);
@@ -104,10 +104,10 @@ export const Cards = (props: Props) => {
         let yyyy = date.getFullYear().toString();
 
         if (mm < 10) {
-            mm = "0" + mm;
+            mm = '0' + mm;
         }
 
-        value = mm + "/" + yyyy.substring(2, 4);
+        value = mm + '/' + yyyy.substring(2, 4);
         return value;
 
     };
@@ -115,20 +115,28 @@ export const Cards = (props: Props) => {
     const callAPI = async (pageNumber = 0) => {
         try {
             const response = await API.API_Calls.Cards.getCardsListInquiry(
-              { consumerId: reduxState.UserDetails.consumerId },
+                {consumerId: reduxState.UserDetails.consumerId},
             );
 
             if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+                if (['E430063', 'E800422'].indexOf(response?.errorCode) > -1) {
+                    if (data === null) {
+                        setData([]);
+                    }
+                }else{
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                }
             } else {
                 let newData;
-                API.setHeaderData({ cardsToken: response.body.cardsListToken });
+                API.setHeaderData({cardsToken: response.body.cardsListToken});
                 if (response.body?.cardDetailsList) {
                     newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
                     if(response.body.cardDetailsList.length === 0){
                         setTop(200)
                     }
                     setData(newData);
+                } else {
+                    setData([]);
                 }
 
                 startAnimation(newData.length);
@@ -142,7 +150,7 @@ export const Cards = (props: Props) => {
             //     setLength(80);
             // }
         } catch (e) {
-            if (e?.errorCode === 'E430063') {
+            if (['E430063', 'E800422'].indexOf(e?.errorCode) > -1) {
                 if (data === null) {
                     setData([]);
                 }
@@ -151,7 +159,6 @@ export const Cards = (props: Props) => {
             }
         }
     };
-
     const getCardDetails = async (cardVpan) => {
         setvPan(cardVpan);
 
@@ -164,9 +171,7 @@ export const Cards = (props: Props) => {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             } else {
                 setCardDetails(response.body);
-                console.log("__________expiryDate____________");
-                console.log(dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate));
-                console.log("__________expiryDate____________");
+
                 // let renewDate = await dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate)
                 setCardDetailsProp({
                     earned: response.body.accountDetailsList[0].accountDetails.availableBalance,
@@ -300,7 +305,7 @@ export const Cards = (props: Props) => {
     };
 
     const navigateToDetails = () => {
-        console.log("Navigated");
+        console.log('Navigated');
         setShowCardDetails(true);
     };
 
@@ -319,13 +324,16 @@ export const Cards = (props: Props) => {
             setShowCardDetails(false);
         }
     };
-    const cardProduct = (cardProductCode) => {
+    const cardDetailPage = (index,vPan,priority) => {
+        console.log("____________VPAN____________")
+        console.log("____________VPAN____________")
+        console.log("____________VPAN____________")
+        console.log(vPan)
+        props.navigation.push(PrivateRoutes.CARDS.CARD_DETAILS, {
+            vPan: vPan,
+            priority:priority
+        });
 
-        const label = Util.Constants.PRODUCTS[cardProductCode];
-        return (<View><Text style={{
-            fontSize: 18,
-            fontWeight: '600', color: 'white', alignSelf: 'center', marginBottom: 20,
-        }}>{label}</Text></View>);
     };
     return (
         <>
@@ -347,14 +355,14 @@ export const Cards = (props: Props) => {
                         cardDetails && cardDetails.accountDetailsList.length > 1 ? <>
 
                             <Cards_BalanceCardsSelection
-                              cardsList={cardDetails.accountDetailsList.map(card => ({
-                                    amt: card.accountDetails.availableBalance,
-                                    currency: card.accountDetails.currency.alphaCode,
-                                    actionText: "Transfer",
-                                    label: "Available Limit",
-                                    action: transferAction.bind(this, vPan),
-                                }),
-                              )} /></> : null
+                                cardsList={cardDetails.accountDetailsList.map(card => ({
+                                        amt: card.accountDetails.availableBalance,
+                                        currency: card.accountDetails.currency.alphaCode,
+                                        actionText: 'Transfer',
+                                        label: 'Available Limit',
+                                        action: transferAction.bind(this, vPan),
+                                    }),
+                                )}/></> : null
                     }
                     {
                         cardDetails?.accountDetailsList?.length === 1 &&
@@ -379,10 +387,10 @@ export const Cards = (props: Props) => {
                                             const maskedPan = cardInfo.cardDetails.responseCardIdentifier.maskedPan;
 
 
-                                        return (
+                                            return (
                                                 <>
 
-                                                <Animated.View style={{
+                                                    <Animated.View style={{
                                                         opacity: animationListOpacity[index],
                                                         transform: card.getTranslateTransform(),
                                                         top: topCards,
@@ -390,7 +398,7 @@ export const Cards = (props: Props) => {
                                                         zIndex: 1,
                                                     }} key={index}>
                                                         <TouchableOpacity
-                                                            onPress={() => moveCard(index, vPanCard, priority)}
+                                                            onPress={() => cardDetailPage(index, vPanCard,priority)}
                                                             disabled={disabled}>
 
 
@@ -414,22 +422,25 @@ export const Cards = (props: Props) => {
 
                                                 </>
                                             );
-                                      },
+                                        },
                                     )
                                 }
                                 {
                                     cardDetails ? null :
-                                      <View style={[style.addButton, { top: top, paddingBottom: 20 }]}>
-                                          <AddCardButton top={top} title={"Add New Card"} onPress={addNewCard} />
-                                      </View>
+                                        <View style={[style.addButton, {top: top, paddingBottom: 20}]}>
+                                            <AddCardButton top={top} title={'Add New Card'} onPress={addNewCard}/>
+                                        </View>
                                 }
 
-                            </> : <><Cards_Empty /></>)
+                            </> : <><Cards_Empty/><View style={[style.addButton, {top: top, paddingBottom: 20}]}>
+                                <AddCardButton top={top} title={'Add New Card'} onPress={addNewCard}/>
+                            </View></>)
                     }
                     {
                         cardDetails ?
                             <Cards_Details navigation={props.navigation} vPan={vPan} cardDetails={cardDetails}
-                                           top={topDetails} priority={priority} setPriority={setPriority} cardType={cardDetails.cardDetailsList[0].cardProduct.productCode}/> : null
+                                           top={topDetails} priority={priority} setPriority={setPriority}
+                                           cardType={cardDetails.cardDetailsList[0].cardProduct.productCode}/> : null
                     }
                 </CardDetailsContext.Provider>
 

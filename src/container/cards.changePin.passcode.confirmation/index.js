@@ -34,7 +34,6 @@ export const Change_PinCode_Passcode_Confirm = (props: Props) => {
                 // setSubmitting(false);
                 return;
             }
-
             try {
 
                 const randomKey = Util.Functions.GenerateRandomKey(16);
@@ -65,8 +64,6 @@ export const Change_PinCode_Passcode_Confirm = (props: Props) => {
                 setSubmitting(false);
                 return;
             }
-            // ________________________
-
         });
     }, []);
 

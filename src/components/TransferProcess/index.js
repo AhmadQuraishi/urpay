@@ -35,6 +35,7 @@ export type TransferProcessType =
     | 'betweenCards'
 
 export type CardDetailsStateType = {
+    id: string,//this will contain the account number
     cardProduct: string,
     cardType: string,
     applicationAddress: { city: string, addressRole: string } | {},
@@ -592,6 +593,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         currency: props.sendTo.to.currency,
                         value: parseFloat(props.sendTo.amt),
                     },
+                    accountNumber: props.sendTo.id,
                     transactionRequestType: 'CARD_LOADING',
                 });
             } else if (props.sendTo.to.isWallet === true) {
@@ -608,6 +610,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         currency: props.sendTo.to.currency,
                         value: parseFloat(props.sendTo.amt),
                     },
+                    accountNumber: props.sendTo.id,
                     transactionRequestType: 'CARD_UNLOADING',
                 });
             } else {
@@ -802,6 +805,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                                 currency: props.sendTo.to.currency,
                                 value: parseFloat(props.sendTo.amt),
                             },
+                            accountNumber: props.sendTo.id,
                             transactionRequestType: 'CARD_LOADING',
                             // walletNum: reduxState.UserDetails.wallets[0].id,
                             // transactionCurrency: props.sendTo.to.currency,
@@ -833,6 +837,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                                 currency: props.sendTo.to.currency,
                                 value: parseFloat(props.sendTo.amt),
                             },
+                            accountNumber: props.sendTo.id,
                             transactionRequestType: 'CARD_UNLOAD',
 
                         });

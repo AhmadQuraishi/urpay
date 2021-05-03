@@ -76,6 +76,7 @@ export const CreateBeneficiary_OTP = (props: Props): * => {
                 setSubmitting(false);
                 return;
             }
+            API.setHeaderData({otpToken: response.body.otpToken});
         } catch (e) {
             console.log(e);
             if (e.errorCode === 'E430057') {

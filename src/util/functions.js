@@ -1417,7 +1417,7 @@ class Functions {
                         },
                         {
                             key1: 'Delivery Option',
-                            value1: txnData.moneygramTransactionInfo.deliveryOption,
+                            value1: i18n.t(`beneficiaries.${txnData.moneygramTransactionInfo.deliveryOption}`),
                             key2: 'Receive Country',
                             value2: txnData.moneygramTransactionInfo.receiverCountry,
                         },

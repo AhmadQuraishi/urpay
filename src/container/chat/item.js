@@ -17,7 +17,10 @@ import firebase from "firebase";
 import type { ReducerTypes } from "../../redux/redux.reducers";
 import { useDispatch, useSelector } from "react-redux";
 import style from "../requests.bulkRequest/style";
-import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
+import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
+import PageContainer from "../../components/PageContainer";
+import { AppHeader } from "../../components/AppHeader";
+
 type Props = {
   selectedContact: string,
 }
@@ -28,14 +31,15 @@ export const Chat_Item = (props: Props) => {
   const [textMessage, setTextMessage] = React.useState("");
   //need to include messageList state as array such as
   const [messageList, setMessageList] = React.useState([]);
-  const [otherChat, setOtherChat]= React.useState("")
-  const [readStatus, setReadStatus] = React.useState("")
+  const [otherChat, setOtherChat] = React.useState("");
+  const [readStatus, setReadStatus] = React.useState("");
   const dispatch = useDispatch();
-  const flatList=React.useRef()
+  const flatList = React.useRef();
   // setOtherChat()
-  const phone = props.selectedContact["phone"];
-  console.log("this is props", props.selectedContact);
-  console.log("this is props", props.selectedContact["phone"]);
+  const phone = props.route.params.selectedContact["mobile"];
+  const name = props.route.params.selectedContact["name"]
+  console.log("this is props", phone);
+  // console.log("this is props", props.selectedContact["phone"]);
   // if (props.selectedContact =="") {
   //   setOtherChat("00");
   //
@@ -56,6 +60,9 @@ export const Chat_Item = (props: Props) => {
       dispatch(SetIsTabsShowing(true));
     });
   }, []);
+  const goBack = React.useCallback(() => {
+    props.navigation.goBack();
+  }, []);
   let { height, width } = Dimensions.get("window");
   React.useEffect(() => {
 
@@ -64,14 +71,14 @@ export const Chat_Item = (props: Props) => {
     const dbValue = firebase.database()
       .ref("messages")
       .child(mobileNumber) //this is the current user phone
-      .child(phone)
-      // .limitToLast(20)
+      .child(phone);
+    // .limitToLast(20)
     dbValue.on("value", function(snapshot) {
-      console.log(snapshot)
+      console.log(snapshot);
       snapshot.forEach(function(child) {
         // console.log("this is the child ref",child.ref)
         child.ref.update({
-          readStatus: true
+          readStatus: true,
         });
       });
     });
@@ -85,20 +92,17 @@ export const Chat_Item = (props: Props) => {
     //     });
     //   });
     // });
-      //this is the person you chat with
+    //this is the person you chat with
     dbValue.on("child_added", value => { //this is when we add messages
-        //this need to be change to the useState hooks
-        // messageList.current = value.val();
+      //this need to be change to the useState hooks
+      // messageList.current = value.val();
 
-        setMessageList(messageList =>[...messageList, value.val()]);
-        // flatList.current.scrollToEnd()
-      });
-
-
+      setMessageList(messageList => [...messageList, value.val()]);
+      // flatList.current.scrollToEnd()
+    });
 
 
-  }, [
-]);
+  }, []);
   //
   // const handleChange = ()=>{
   //   props.onChange(readStatus)
@@ -184,8 +188,11 @@ export const Chat_Item = (props: Props) => {
     );
   };
 
-console.log("list message", messageList)
+  console.log("list message", messageList);
   return (
+    <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
+      <AppHeader headerText={name} leftIcon={{ icon: "Back", action: goBack }} />
+
     <KeyboardAvoidingView
       behavior="height"
       style={{
@@ -198,11 +205,6 @@ console.log("list message", messageList)
       <SafeAreaView>
         <FlatList
           ref={flatList}
-
-          // style={{ padding: 10, height: height * 0.8 }}
-          // getItemLayout={(messageList, index) => (
-          //   {length: 5, offset: 5 * index, index}
-          // )}
           data={messageList}
           // inverted
           renderItem={(renderRow)}
@@ -244,6 +246,7 @@ console.log("list message", messageList)
         </View>
       </SafeAreaView>
     </KeyboardAvoidingView>
+    </PageContainer>
   );
 };
 

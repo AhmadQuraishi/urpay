@@ -10,6 +10,7 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import type {BeneficiaryDataTobeSharedType} from '../sendMoney.beneficiaries.create/local.otherBanks';
 import {Loader} from '../../components/Loader';
+import {useTranslation} from 'react-i18next';
 
 type Props = {
     route: {
@@ -21,6 +22,7 @@ type Props = {
     }
 };
 export const CreateBeneficiary_OTP = (props: Props): * => {
+    const {t} = useTranslation();
     const [submitting, setSubmitting] = React.useState(false);
     const [forceResend, setForceResend] = React.useState(false);
     const reduxState: ReducerTypes = useSelector(state => state);

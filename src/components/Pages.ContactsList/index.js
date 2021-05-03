@@ -291,12 +291,12 @@ class Pages_ContactsList extends React.Component<Props, State> {
         }
     };
 
-    renderItem = ({item}) => {
+    renderItem = ({item, index}) => {
         const {t} = this.props;
         if (item.type === API.CONSTANTS.BENEFICIARIES_TYPE.LOCAL) {
             return (
                 <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                    <SendMoney_Item id={item.id} name={item.fullName} countryCode={item.countryCode}
+                    <SendMoney_Item id={item.id} index={index} name={item.fullName} countryCode={item.countryCode}
                                     secondRow={item.bankName} type={'beneficiaries'}
                                     isUrPay={false} refreshBeneficiaries={this.getBeneficiariesList}/>
                 </TouchableOpacity>
@@ -304,7 +304,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         } else if (item.type === API.CONSTANTS.BENEFICIARIES_TYPE.INTERNATIONAL) {
             return (
                 <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                    <SendMoney_Item id={item.id} name={item.fullName} countryCode={item.countryCode}
+                    <SendMoney_Item id={item.id} index={index} name={item.fullName} countryCode={item.countryCode}
                                     secondRow={Util.Constants.MONEY_GRAM_DELIVRY_OPTIONS[item.deliveryOption]} type={'internationalBenef'}
                                     isUrPay={false} refreshBeneficiaries={this.getBeneficiariesList}/>
                 </TouchableOpacity>
@@ -312,7 +312,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         } else {
             return (
                 <TouchableOpacity onPress={this.onContactClick.bind(this, item)}>
-                    <SendMoney_Item id={item.mobile} name={item.fullName} secondRow={item.mobile} type={'mobile'}
+                    <SendMoney_Item id={item.mobile} index={index} name={item.fullName} secondRow={item.mobile} type={'mobile'}
                                     img={item.img}
                                     isUrPay={item.isURPay}/>
                 </TouchableOpacity>
@@ -327,7 +327,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
     render() {
         const {t, type} = this.props;
         return (
-            <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
+            <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_4}>
                 <AppHeader
                     headerText={type === 'sendMoney' ? t('sendMoney.sendMoney') : t('sendMoney.requestMoney')}
                     statusBarColor={AppStyles.primary_color_2}
@@ -399,6 +399,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
                         <FlatList
                             data={this.state.filteredContacts || this.state.contacts_beneficiaries_list}
                             renderItem={this.renderItem}
+                            showsVerticalScrollIndicator={false}
                             keyExtractor={item => item.id}
                         />
                     </SafeAreaView>

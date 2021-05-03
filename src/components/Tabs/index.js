@@ -14,8 +14,7 @@ type Props = {
     onPress: (index: number)=>void,
     style?: any,
 };
-export const Tabs = (props: Props) => {
-
+export const Tabs = (props: Props): * => {
     if (props.type === 0) {
         return (
             <View style={[style.mainContainer, props.style]}>

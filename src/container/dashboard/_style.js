@@ -42,7 +42,6 @@ const _style = StyleSheet.create({
     headers: {
         flexDirection: 'row',
         justifyContent: 'space-between',
-        paddingHorizontal: AppStyles.page_padding,
     },
 
     marketPlaceContainer: {

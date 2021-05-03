@@ -48,7 +48,7 @@ export const Topup_CardManagementAddCard = (props: Props) => {
                         <FormBody handleKeyboard={false}>
                             <Cards_CreditCard type={'VISA'}/>
                             <View style={{marginTop: 15, paddingBottom: 30}}>
-                                <Field name={'cardHolderName'} component={InputField} label={'Cardholder Name'}
+                                <Field name={'cardHolderName'} component={InputField} styleType={3} label={'Cardholder Name'}
                                        placeholder={'Please Enter'} style={{marginBottom: 10}}/>
                                 <Field name={'cardNumber'} component={InputField} label={'Cardholder Number'}
                                        placeholder={'XXXX XXXX XXXX XXXX'} style={{marginBottom: 10}}

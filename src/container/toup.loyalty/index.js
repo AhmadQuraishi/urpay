@@ -1,19 +1,22 @@
 // @flow
 import * as React from 'react';
-import {ScrollView, View,FlatList} from 'react-native';
-import API from '../../api';
+import {Animated, Easing, FlatList, ScrollView, View} from 'react-native';
 import {Util} from '../../util';
 import {Topup_Loyalty_Confirm} from './confirm';
 import Amount_Card from '../../components/Cards.AmountCard';
-import {AppHeader} from '../../components/AppHeader';
 import Text from '../../components/Text';
 import style from './style';
 import {useTranslation} from 'react-i18next';
 import {AppStyles} from '../../App.style';
-import {useEffect} from 'react';
+import Card from '../../components/Card';
+import {Topup_OTP} from './otp';
+import {_Result} from './result';
+import type {OnValidationFinishedType} from './confirm';
+import type {OnInitiateFinishedType} from './index.type';
 
 
 type Props = {
+    navigation: *,
     route: {
         params: {
             topUpOptionId: string
@@ -21,63 +24,141 @@ type Props = {
     }
 };
 
-const Topup_LoyeltyCards = (props) => {
+export const TopupLoyalityContext: * = React.createContext({});
+const Topup_LoyeltyCards = (props: Props): * => {
     const {t} = useTranslation();
-    const [enteredAmt,setEnteredAmt] =React.useState(null);
-    const [showLoyaltyConfirm,setshowLoyaltyConfirm] =React.useState(false)
+    const [pageName, setPgName] = React.useState(null);
+    const [enteredAmt, setEnteredAmt] = React.useState(0);
+    const [validationResult, setValidationResult] = React.useState(null);
+    const [initiateResult, setInitiateResult] = React.useState(null);
+    const [screenSize, setScreenSize] = React.useState({width: 0, height: 0});
+    const animationRef = React.useRef(new Animated.Value(0)).current;
+
+    React.useEffect(() => {
+        switch (pageName) {
+            case 'confirm':
+                Animated.timing(animationRef, {
+                    toValue: 1,
+                    duration: 250,
+                    easing: Easing.back(),
+                    useNativeDriver: true,
+                }).start();
+                break;
+            case 'otp':
+                Animated.timing(animationRef, {
+                    toValue: 2,
+                    duration: 250,
+                    easing: Easing.back(),
+                    useNativeDriver: true,
+                }).start();
+                break;
+            case 'result':
+                Animated.timing(animationRef, {
+                    toValue: 3,
+                    duration: 250,
+                    easing: Easing.back(),
+                    useNativeDriver: true,
+                }).start();
+                break;
+            default:
+                Animated.timing(animationRef, {
+                    toValue: 0,
+                    duration: 250,
+                    useNativeDriver: true,
+                }).start();
+        }
+    }, [pageName]);
+
+    React.useEffect(() => {
+        //update page number when the amount selected
+        if (enteredAmt) {
+            setPageName('confirm');
+        }
+    }, [enteredAmt]);
 
 
-    const setAmountAction = async (value) => {
-        setEnteredAmt(value)
-        setshowLoyaltyConfirm(true)
-            }
-
-
-    const closePaymentProcess = () => {
-        setshowLoyaltyConfirm(false);
+    const onLayout = ({nativeEvent}) => {
+        setScreenSize({width: nativeEvent.layout.width, height: nativeEvent.layout.height});
     };
 
-
-    const onSuccess = (amount: string) => {
-        setshowLoyaltyConfirm(false);
-        props.navigation.navigate('TopupSuccess', {amt: Util.Functions.MoneyFormat(amount)});
+    const onInitiate = (initiate: OnInitiateFinishedType) => {
+        setInitiateResult(initiate);
     };
 
-    const onClose = () => {
-        props.navigation.goBack();
+    const setPageName = (pageName: string) => {
+        setPgName(pageName);
     };
 
-    const renderItem = ({ item, index }) => (
+    const onValidation = (data: OnValidationFinishedType) => {
+        setValidationResult(data);
+    };
+
+    const renderItem = ({item, index}) => (
         <View style={style.singleCardView} key={index}>
-            <Amount_Card topContent={item.amount} bottomContent={item.currency} onPress={()=>setAmountAction(item.amount)}/>
+            <Amount_Card topContent={item.amount} bottomContent={item.currency}
+                         onPress={() => setEnteredAmt(item.amount)}/>
         </View>
-    )
+    );
 
-    const amounts=[{amount:'50',currency:'SAR'},{amount:'150',currency:'SAR'},{amount:'500',currency:'SAR'}]
+    const amounts = [
+        {amount: '50', currency: 'SAR'},
+        {amount: '150', currency: 'SAR'},
+        {amount: '500', currency: 'SAR'},
+    ];
 
-        return (
-          <View style={{flex: 1,backgroundColor: AppStyles.body_bg_color_4}}>
-                    <AppHeader headerText={t('topUp.addMoney')} leftIcon={{icon:'Back', action: onClose}}/>
-                    <ScrollView contentContainerStyle={{padding:AppStyles.page_padding}}>
-                      <Text size={5} weight={'light'} style={style.topText}>{t('topUp.messages.6')}</Text>
-                  <FlatList
-                      data={amounts}
-                      horizontal={false}
-                      numColumns={3}
-                      renderItem={renderItem}
-                      keyExtractor={(item) => item.amount}
-                  />
+
+    return (
+        <TopupLoyalityContext.Provider
+            value={{
+                selectedAmt: enteredAmt,
+                pageName: pageName,
+                validationResult: validationResult,
+                initiateResult: initiateResult,
+            }}>
+            <Animated.View onLayout={onLayout}
+                           style={{
+                               flexDirection: 'row',
+                               transform: [{
+                                   translateX: animationRef.interpolate({
+                                       inputRange: [0, 1, 2, 3],
+                                       outputRange: [0, -screenSize.width, -screenSize.width * 2, -screenSize.width * 3],
+                                   }),
+                               }],
+                           }}>
+                <View style={{width: screenSize.width}}>
+                    <ScrollView style={{width: screenSize.width}}
+                                contentContainerStyle={{padding: AppStyles.page_padding, width: screenSize.width}}>
+                        <Text size={5} weight={'light'} style={style.topText}>
+                            {t('topUp.messages.6')}
+                        </Text>
+                        <FlatList
+                            data={amounts}
+                            horizontal={false}
+                            numColumns={3}
+                            renderItem={renderItem}
+                            keyExtractor={(item) => item.amount}
+                        />
                     </ScrollView>
+                </View>
+
+                <View style={{width: screenSize.width}}>
                     {
-                        showLoyaltyConfirm === true &&
-                        <Topup_Loyalty_Confirm amt={enteredAmt} onSuccess={onSuccess} onClose={closePaymentProcess}/>
+                        pageName === 'confirm' &&
+                        <Topup_Loyalty_Confirm onValidateFinish={onValidation} onInitiate={onInitiate}
+                                               setPageName={setPageName}/>
                     }
                 </View>
-        );
+                <View style={{width: screenSize.width}}>
+                    {pageName === 'otp' && <Topup_OTP height={screenSize.height} setPageName={setPageName}/>}
+                </View>
+                <View style={{width: screenSize.width}}>
+                    {pageName === 'result' && <_Result setPageName={setPageName}/>}
+                </View>
+            </Animated.View>
+        </TopupLoyalityContext.Provider>
+    );
 
-}
-
-
+};
 
 
 export default Topup_LoyeltyCards;

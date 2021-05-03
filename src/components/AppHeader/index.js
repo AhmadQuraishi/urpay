@@ -7,22 +7,34 @@ import Icon from '../Icons';
 import Text from '../Text';
 import {AppStyles} from '../../App.style';
 import {Util} from '../../util';
+import {GradientContainer} from '../GradientContainer';
 
 type Props = {
     height?: number,
+    withGradiant: boolean,
     statusBarColor?: string | 'transparent',
     headerText?: string,
     leftIcon?: { icon: string, action: ()=>void, fill?: string },
     rightIcon?: Array<{ icon: string, action: ()=>void, fill?: string, type?: 'text' }>,
     animateValue?: any,//used to hide the right icons on scroll,
+    bg?: string,
     style?: any,
     children?: any,
 };
 
+const ChildrenContainer = (props: { withGradiant: boolean, style: * }) => {
+    if (props.withGradiant === false) {
+        return (<View style={props.style}>{props.children}</View>);
+    } else {
+        return (
+            <GradientContainer colors={AppStyles.gradiant_color_1} style={props.style}>
+                {props.children}
+            </GradientContainer>);
+    }
+};
 
 export const AppHeader = (props: Props): any => {
     //if we passed a child for the component
-
 
     const renderDefaultHeader = (withChild: boolean) => {
         const mainStyles = [style.mainContainerNoChildren];
@@ -82,22 +94,25 @@ export const AppHeader = (props: Props): any => {
     };
     if (props.children) {
         return (
-            <View style={[{flexDirection: 'column'}, props.style]}>
-                <StatusBar barStyle={'light-content'}
-                           backgroundColor={`rgba(${Util.Functions.HexToRgb(AppStyles.body_bg_color_2)},0.8)`}/>
-                {
-                    typeof props.headerText !== 'undefined' &&
-                    renderDefaultHeader(true)
-                }
-                {/*check if we have title with the children*/}
-                <View
-                    style={[style.mainContainerWithChildren, {
-                        minHeight: typeof props.headerText === 'undefined' ? AppStyles.header_height : 0,
-                        marginTop: typeof props.headerText === 'undefined' ? 0 : 5,
-                    }]}>
-                    {props.children}
+            <ChildrenContainer withGradiant={props.withGradiant} style={props.style}>
+                <View style={[{flexDirection: 'column'}]}>
+                    <StatusBar barStyle={'light-content'}
+                               backgroundColor={`rgba(${Util.Functions.HexToRgb(AppStyles.body_bg_color_2)},0.8)`}/>
+
+                    {
+                        typeof props.headerText !== 'undefined' &&
+                        renderDefaultHeader(true)
+                    }
+                    {/*check if we have title with the children*/}
+                    <View
+                        style={[style.mainContainerWithChildren, {
+                            minHeight: typeof props.headerText === 'undefined' ? AppStyles.header_height : 0,
+                            marginTop: typeof props.headerText === 'undefined' ? 0 : 5,
+                        }]}>
+                        {props.children}
+                    </View>
                 </View>
-            </View>
+            </ChildrenContainer>
         );
     } else {
         return (

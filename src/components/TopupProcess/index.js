@@ -49,7 +49,7 @@ export const TopupProcess = (props: Props) => {
   const validateTxn = async (cardType: CreditCardDetailsType) => {
     try {
 
-      const amount = parseFloat(props.amt.replace(/,/g, ""));
+      const amount = parseFloat(props.amt.replace(/,/g, ''));
       const response = await API.API_Calls.Payments.validateCardTopUp({
         amt: amount,
         cardNetwork: cardType,
@@ -57,21 +57,21 @@ export const TopupProcess = (props: Props) => {
         walletNum: reduxState.UserDetails.wallets[0].id,
       });
       if (response.withError === true) {
-        dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
+        dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
       } else {
 
         const fees = parseFloat(response.body[0].feeAmt.value);
 
         const vat = parseFloat(response.body[0].vatAmt.value);
 
-        Util.Functions.LayoutAnimation("easeInEaseOut");
+        Util.Functions.LayoutAnimation('easeInEaseOut');
 
         const total = fees + vat + amount;
-        console.log("here is the total", total);
-        setValidateData(prev => ({ fee: fees, vat: vat, total: total }));
+        console.log('here is the total', total);
+        setValidateData(prev => ({fee: fees, vat: vat, total: total}));
       }
     } catch (e) {
-      dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
+      dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
     }
   };
 

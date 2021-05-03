@@ -18,7 +18,7 @@ const style = StyleSheet.create({
         justifyContent: 'center'
     },
     activeTab: {
-        backgroundColor: AppStyles.primary_color_2
+        backgroundColor: AppStyles.primary_color_3
     },
     itemText: {
         color: AppStyles.base_color_2
@@ -53,7 +53,7 @@ const style = StyleSheet.create({
         overflow: 'hidden',
     },
     activeTabMultipleOption: {
-        backgroundColor: AppStyles.primary_color_2
+        backgroundColor: AppStyles.primary_color_3
     },
     activeItemTextMultipleOption: {
         color: AppStyles.base_color_10

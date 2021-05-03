@@ -206,8 +206,8 @@ const PrivateRoutes = () => ([
     },
     {
         name: 'Cards',
-        component: CardsListRoutes,
-        iconName: 'Cards',
+        component: TransactionsListRoutes,
+        iconName: 'MarketPlace',
         label: i18n.t('general.cards'),
         visible: true,
     },

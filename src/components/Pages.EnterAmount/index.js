@@ -203,6 +203,12 @@ const Pages_EnterAmt = (props: Props) => {
         setIsTermsOpen(!isTermsOpen);
     };
 
+    const mandatoryValidation = (value) => {
+        if (!value || !value?.trim()) {
+            return 'This field is mandatory';
+        }
+
+    };
 
     const onSubmit = (values) => {
         if (amountToSend.current <= 0) {
@@ -349,6 +355,7 @@ const Pages_EnterAmt = (props: Props) => {
                                         props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM &&
                                         <Field name={'purposeOfTransfer'} label={t('general.purposeOfTransfer')}
                                                placeholder={t('general.pleaseEnter')}
+                                               validate={mandatoryValidation}
                                                component={SelectInput} style={{marginVertical: 10}}
                                                options={Util.Constants.MONEY_GRAM_PURPOSE_OF_TRANSFER}/>
                                     }
@@ -356,6 +363,7 @@ const Pages_EnterAmt = (props: Props) => {
                                         props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM &&
                                         <Field name={'senderIntendedUse'} label={t('moneyGram.reason')}
                                                placeholder={t('general.pleaseEnter')}
+                                               validate={mandatoryValidation}
                                                component={SelectInput} style={{marginVertical: 10}}
                                                options={Util.Constants.MONEY_GRAM_INTENDED_USE}/>
                                     }
@@ -368,12 +376,14 @@ const Pages_EnterAmt = (props: Props) => {
                                             Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE,
                                             Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST,
                                         ].indexOf(props.txnType) > -1 &&
-                                        <Field name={'description'} label={t('moneyGram.note')} placeholder={t('moneyGram.optional')}
+                                        <Field name={'description'} label={t('moneyGram.note')}
+                                               placeholder={t('moneyGram.optional')}
                                                component={InputField}/>
                                     }
                                     {
                                         props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM &&
-                                        <Field name={'promoCode'} label={t('moneyGram.promoCode')} placeholder={t('moneyGram.optional')}
+                                        <Field name={'promoCode'} label={t('moneyGram.promoCode')}
+                                               placeholder={t('moneyGram.optional')}
                                                component={InputField}/>
                                     }
                                     {
@@ -381,7 +391,8 @@ const Pages_EnterAmt = (props: Props) => {
                                         <View style={{flexDirection: 'row', alignItems: 'center', marginTop: 20}}>
                                             <Field name={'termsAndConditions'} component={Switcher}/>
                                             <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                                                <Text size={4} weight={'light'} style={{marginLeft: 10}}>{t('moneyGram.agree')}</Text>
+                                                <Text size={4} weight={'light'}
+                                                      style={{marginLeft: 10}}>{t('moneyGram.agree')}</Text>
                                                 <TouchableOpacity style={{marginLeft: 2}}
                                                                   onPress={toggleTermsAndConditions}>
                                                     <Text size={4} weight={'bold'}

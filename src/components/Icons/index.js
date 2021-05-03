@@ -466,7 +466,7 @@ function Icon(props: Props): any {
                             style={style}/>);
         case 'Animation_Splashscreen':
             return (
-                <LottieView source={require('../../assets/icons/URPay_Splash.json')} autoPlay
+                <LottieView source={require('../../assets/icons/URPay_Splash2.json')} autoPlay
                             loop={false}
                             style={style}/>);
         case 'Animation_Rajhi_Search':

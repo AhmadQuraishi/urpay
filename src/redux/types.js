@@ -47,7 +47,7 @@ export type UserDetailsType = {
     consumerStatus?: string,
     poiNumber: string,
     mobile?: string,
-    wallets?: { id: string, type: WalletTypes, tier: string, walletNum: string }[],
+    wallets: { id: string, type: WalletTypes, tier: string, walletNum: string }[],
     kycStatus?: string,
     kycDate?: string,
     IdValidationStatus?: string,

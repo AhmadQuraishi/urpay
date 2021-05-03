@@ -1,41 +1,41 @@
 // @flow
 import * as React from 'react';
-import {TouchableOpacity, View} from 'react-native';
 import API from '../../api';
 import {AppStyles} from '../../App.style';
-import {SliderModal} from '../../components/SliderModal';
 import {useTranslation} from 'react-i18next';
-import style from './style';
-import Text from '../../components/Text';
-import {Button_Icon} from '../../components/Button.Icon';
-import Icon from '../../components/Icons';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
-import {Amount} from '../../components/Amount';
 import {Util} from '../../util';
 import {ConfirmSlider} from '../../components/ConfirmSlider';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useDispatch, useSelector} from 'react-redux';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {Topup_OTP} from './otp';
+import {TopupLoyalityContext} from './index';
+import type {OnInitiateFinishedType, OnValidationFinishedType, TopupLoyalityContextType} from './index.type';
+import {TxnConfirmationCalculations} from '../../components/TxnConfirmationCalculations';
+import Card from '../../components/Card';
 
 type Props = {
-    amt: string,
-    onClose: ()=>void,
-    onSuccess:(string)=>void,
+    setPageName: (pageName: string | null)=>void,
+    onValidateFinish: (data: OnValidationFinishedType)=>void,
+    onInitiate: (data: OnInitiateFinishedType)=>void,
 };
 export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
+    const topupLoyalityContextState: TopupLoyalityContextType = React.useContext<TopupLoyalityContextType>(TopupLoyalityContext);
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
     const {t} = useTranslation();
     const modalRef = React.useRef();
     const {width, height} = Util.Functions.GetDeviceDimensions();
-    const [txnDetails, setTxnDetails] = React.useState<{ vat: string, fees: string, total: string,otpToken:string,mobile:string,txnRefNum:string }>(null);
+    const [txnDetails, setTxnDetails] = React.useState<{ vat: string, fees: string, total: string, otpToken: string, mobile: string, txnRefNum: string }>(null);
     const [showPasscode, setShowPasscode] = React.useState(false);
 
 
     React.useEffect(() => {
-        validateTxn();
-    }, []);
+        if (topupLoyalityContextState.pageName === 'confirm') {
+            validateTxn();
+        }
+    }, [topupLoyalityContextState.pageName]);
 
     const closePasscode = React.useCallback((closeUsingRef: boolean) => {
         setShowPasscode(false);
@@ -44,172 +44,111 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
     const validateTxn = async () => {
         try {
             const response = await API.API_Calls.Payments.loyaltyPointTopupValidate({
-                amount: parseFloat(Util.Functions.MoneyFormatRemove(props.amt)),
+                amount: parseFloat(Util.Functions.MoneyFormatRemove(topupLoyalityContextState.selectedAmt)),
                 currency: 'SAR',
                 txnType: Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY,
-                walletNum:reduxState.UserDetails.wallets[0].id,
+                walletNum: reduxState.UserDetails.wallets[0].id,
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                props.onClose();
+                topupLoyalityContextState.setPageName(null);
+                topupLoyalityContextState.setPageName(null);
             }
-            console.log("====================",response.body)
-            setTxnDetails({
-                vat: response.body.vatAmt.value,
+            props.onValidateFinish({
                 fees: response.body.feeAmt.value,
-                total: parseFloat(props.amt) + parseFloat(response.body.vatAmt.value) + parseFloat(response.body.feeAmt.value),
+                vat: response.body.vatAmt.value,
+                total: parseFloat(topupLoyalityContextState.selectedAmt) + parseFloat(response.body.vatAmt.value) + parseFloat(response.body.feeAmt.value),
             });
         } catch (e) {
             console.log(e);
-            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
-            props.onClose();
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger', false));
+            topupLoyalityContextState.setPageName(null);
         }
     };
 
-    const InitiatOTP = async () => {
+    const initiatOTP = async () => {
         try {
             const response = await API.API_Calls.Payments.loyaltyPointTopupInitiat({
-                walletNum:reduxState.UserDetails.wallets[0].id,
-                amount: parseFloat(Util.Functions.MoneyFormatRemove(props.amt)),
+                walletNum: reduxState.UserDetails.wallets[0].id,
+                amount: parseFloat(Util.Functions.MoneyFormatRemove(topupLoyalityContextState.selectedAmt)),
                 currency: 'SAR',
-                txnType:Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY,
+                txnType: Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY,
             });
             if (response.withError === true) {
-                props.onClose();
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                topupLoyalityContextState.setPageName(null);
             }
-            setTxnDetails({...txnDetails,
-                txnRefNum:response.body.txnRefNum,
-                mobile:response.body.mobileNumber,
-                otpToken:response.body.otpToken,
+
+            props.onInitiate({
+                ref: response.body.txnRefNum,
+                mobile: response.body.mobileNumber,
+                otpToken: response.body.otpToken,
             });
-             setShowPasscode(true)
+            props.setPageName('otp');
         } catch (e) {
             console.log(e);
-            props.onClose();
             dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+            props.setPageName(null);
         }
     };
 
     const onSubmit = async (otp) => {
         try {
             const response = await API.API_Calls.Payments.loyaltyPointTopupConfirm({
-                walletNum:reduxState.UserDetails.wallets[0].id,
-                amount: parseFloat(Util.Functions.MoneyFormatRemove(props.amt)),
+                walletNum: reduxState.UserDetails.wallets[0].id,
+                amount: parseFloat(Util.Functions.MoneyFormatRemove(topupLoyalityContextState.selectedAmt)),
                 currency: 'SAR',
-                otpToken:txnDetails.otpToken,
-                otpValue:otp,
+                otpToken: txnDetails.otpToken,
+                otpValue: otp,
                 txnRefNumb: txnDetails.txnRefNum,
             });
             if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-            }
-            else  {
-                props.onSuccess(parseFloat(Util.Functions.MoneyFormatRemove(props.amt)))
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger', false));
+                topupLoyalityContextState.setPageName(null);
+            } else {
+                topupLoyalityContextState.setPageName('otp');
+                // props.onSuccess(parseFloat(Util.Functions.MoneyFormatRemove(topupLoyalityContextState.selectedAmt)));
             }
         } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger', false));
+            topupLoyalityContextState.setPageName(null);
+
         }
+    };
+
+
+    if (topupLoyalityContextState.selectedAmt === null || topupLoyalityContextState.validationResult === null) {
+        return (<ActivityIndicator color={AppStyles.primary_color_3} size={'small'}/>);
     }
-
-
     return (
         <>
-        <SliderModal ref={modalRef} onClose={props.close} bgColor={AppStyles.base_color_10}
-                     isModal={false}
-                     heightSizes={[600, height]} selectedHeightIndex={1}>
-
-            <View style={style.padding}>
-                <View style={style.row}>
-                    <Text size={8} weight={'regular'}
-                          style={{color: AppStyles.primary_color_1}}>{t('topUp.topupPayment')}</Text>
-                    <Button_Icon icon={'Cancel'} color={AppStyles.base_color_3} size={15} onPress={props.onClose}
-                                 style={style.closeIconContainer}/>
-                </View>
-                <View style={style.row}>
-                    <View>
-                        <Text size={2} weight={'light'} style={{color: AppStyles.base_color_5, marginBottom: 5}}>
-                            {t('topUp.method')}
-                        </Text>
-                        <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_1}}>
-                            Loyalty Points
-                        </Text>
-                    </View>
-                </View>
-                <View style={[style.row, {borderBottomWidth: 0}]}>
-                    <View>
-                        <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_1, marginBottom: 5}}>
-                            {t('topUp.availableIn')}
-                        </Text>
-                    </View>
-                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                        <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
-                            {t('topUp.instant')}
-                        </Text>
-                    </View>
-                </View>
-            </View>
-            <View style={[style.footerSection, style.padding]}>
-                <View style={{flexDirection: 'column'}}>
-                    {
-                        txnDetails === null ?
-                            <ActivityIndicator/>
-                            :
-                            <>
-                                <View style={style.row}>
-                                    <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
-                                        {t('transfer.transferAmt')}
-                                    </Text>
-                                    <Amount currencyStyle={style.rowSubHeaderColor}
-                                            amount={Util.Functions.MoneyFormat(parseFloat(props.amt.replace(/,/g, '')))}
-                                            amountStyle={style.rowHeaderColor}
-                                            amountSize={4} currencySize={1}/>
-                                </View>
-                                <View style={style.row}>
-                                    <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
-                                        {t('transfer.fee')}
-                                    </Text>
-                                    <Amount currencyStyle={style.rowSubHeaderColor}
-                                            amount={Util.Functions.MoneyFormat(txnDetails.fees)}
-                                            amountStyle={style.rowHeaderColor}
-                                            amountSize={4} currencySize={1}/>
-                                </View>
-                                <View style={style.row}>
-                                    <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
-                                        {t('transfer.vat')}
-                                    </Text>
-                                    <Amount currencyStyle={style.rowSubHeaderColor}
-                                            amount={Util.Functions.MoneyFormat(txnDetails.vat)}
-                                            amountStyle={style.rowHeaderColor}
-                                            amountSize={4} currencySize={1}/>
-                                </View>
-                            </>
-                    }
-
-                    <View>
-                        <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_1, marginBottom: 5}}/>
-                    </View>
-                    <View style={{flexDirection: 'column', alignItems: 'flex-end'}}>
-                        <Text size={5} weight={'regular'} style={{color: AppStyles.base_color_5, marginBottom: 5}}>
-                            {t('topUp.amount')}
-                        </Text>
-                        <Amount amount={txnDetails ? Util.Functions.MoneyFormat(txnDetails.total) : 0}
-                                currency={t('general.sar')}
-                                amountStyle={style.amount}
-                                currencyStyle={style.currency}/>
-                    </View>
-                </View>
-                <View style={{width: '90%', alignSelf: 'center'}}>
-                    <ConfirmSlider placeholder={'Testing'} onConfirm={InitiatOTP}
-                                   isDisabled={props.isConfirmDisabled === true}/>
-                </View>
-            </View>
-
-        </SliderModal>
-    {
-        showPasscode === true &&
-        <Topup_OTP close={closePasscode} onSubmit={onSubmit}/>
-    }
-    </>
+            <Card>
+                <TxnConfirmationCalculations
+                    data={[
+                        {
+                            label: t('transfer.transferAmt'),
+                            value: topupLoyalityContextState.selectedAmt,
+                            type: 'amount',
+                        },
+                        {
+                            label: t('transfer.fee'),
+                            value: topupLoyalityContextState.validationResult.fees,
+                            type: 'amount',
+                        },
+                        {
+                            label: t('transfer.vat'),
+                            value: topupLoyalityContextState.validationResult.vat,
+                            type: 'amount',
+                        },
+                        {
+                            label: 'Total',
+                            value: topupLoyalityContextState.validationResult.total,
+                            type: 'amount',
+                            isTotal: true,
+                        },
+                    ]}/>
+            </Card>
+            <ConfirmSlider onConfirm={initiatOTP}/>
+        </>
     );
 };

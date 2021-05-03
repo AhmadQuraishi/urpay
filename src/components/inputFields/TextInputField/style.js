@@ -16,6 +16,13 @@ const style = StyleSheet.create({
         zIndex: 100,
         color: AppStyles.base_color_3
     },
+    iconContainer:{
+
+        position: 'absolute',
+        right:0,
+        marginRight: 10,
+        zIndex:2,
+    }
 })
 
 export default style

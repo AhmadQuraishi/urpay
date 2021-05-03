@@ -5,7 +5,7 @@ import KeyboardAvoidingView from '../KeyboardAvoidingView';
 import {AppStyles} from '../../App.style';
 
 
-const FormBody = (props: { children: *, handleKeyboard: boolean, backgroundColor: string, containerStyle: * }): * => {
+const FormBody = (props: { children: *, handleKeyboard: boolean, backgroundColor: string, containerStyle: *,}): * => {
 
     if (props.handleKeyboard === true) {
         return (

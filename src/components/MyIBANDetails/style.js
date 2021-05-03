@@ -1,5 +1,5 @@
 import {StyleSheet} from 'react-native';
-import {AppStyles} from "../../App.style";
+import {AppStyles} from '../../App.style';
 
 const style = StyleSheet.create({
     mainContainer: {
@@ -11,7 +11,13 @@ const style = StyleSheet.create({
         paddingRight: AppStyles.page_padding,
     },
     logoContainer: {
-        marginLeft: 'auto'
+        alignSelf: 'center',
+    },
+    closeIcon: {
+        position: 'absolute',
+        right: 15,
+        top:20,
+        zIndex:5
     },
     keyValueContainer: {
         flexDirection: 'row',
@@ -19,11 +25,11 @@ const style = StyleSheet.create({
         alignItems: 'center',
         borderBottomColor: AppStyles.base_color_8,
         borderBottomWidth: 1,
-        paddingBottom: 5,
-        marginBottom: 10
+        paddingBottom: 15,
+        marginBottom: 10,
     },
     keyValueLeft: {
-        flexDirection: 'column'
+        flexDirection: 'column',
     },
     shareContainer: {
         position: 'absolute',
@@ -37,7 +43,7 @@ const style = StyleSheet.create({
         alignSelf: 'center',
         shadowColor: AppStyles.base_color_8,
         shadowOpacity: 0.5,
-    }
+    },
 });
 
-export default style
+export default style;

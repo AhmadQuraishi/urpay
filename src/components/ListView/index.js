@@ -10,9 +10,9 @@ type Props = {
     isSectionList?: boolean,
     onRefresh: ()=>Promise<any>,
     onLoadMore: ()=>Promise<any>,
-    renderComponent: (x: { item: any })=>React.Node
+    renderComponent: (x: { item: any })=>React.Node,
 };
-export const ListView = (props: Props) => {
+export const ListView = (props: Props): * => {
     const [isRefreshing, setIsRefreshing] = React.useState(false);
     const [isLoadingMore, setIsLoadingMore] = React.useState(false);
     const isLoadingMoreRef = React.useRef(false);
@@ -71,7 +71,7 @@ export const ListView = (props: Props) => {
                 showsVerticalScrollIndicator={false}
                 sections={props.data}
                 renderSectionHeader={sectionHeader}
-                contentContainerStyle={{paddingBottom:100}}
+                contentContainerStyle={{paddingBottom: 100}}
                 stickySectionHeadersEnabled={false}
                 renderItem={props.renderComponent}
                 onEndReached={onLoadMore}

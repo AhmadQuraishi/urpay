@@ -231,7 +231,7 @@ export const Login_WithCamera = (props: Props): * => {
                     </AppHeader>
                     <ProfilePicture mainContainerStyle={style.profileImgContainer} profileName={userDisplayName}
                                     img={getProfileImg(profileImg)}/>
-                    <Button type={'quaternary'} label={t('authentication.login')} disabled={submitting}
+                    <Button type={'primary'} label={t('authentication.login')} disabled={submitting}
                             loading={submitting} action={onLogin}
                             style={style.loginButt}/>
                 </>

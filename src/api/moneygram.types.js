@@ -160,6 +160,7 @@ export type ValidateMoneyGramTransferResType = {
     executeBody: any,
     token: string,
     feeInfo: {
+        totalVatAmount: string,
         exchangeRateApplied: number,
         estimatedReceiveAmount?: number,
         estimatedReceiveCurrency?: string,

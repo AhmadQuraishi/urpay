@@ -74,7 +74,7 @@ export const Cards_Add_SelectTheme = (props: Props) => {
                         city: address.address.city.value,
                         addressRole: addressRole,
                     } : {},
-                    embossingName: reduxState.UserDetails.consumerName.en,
+                   // embossingName: reduxState.UserDetails.consumerName.en,
                     userId: reduxState.UserDetails.consumerId || '',
                     walletNumber: reduxState.UserDetails.wallets[0].id,
                 });

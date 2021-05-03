@@ -6,17 +6,19 @@ import style from './style';
 import Text from '../Text';
 import {AppStyles} from '../../App.style';
 import {useTranslation} from 'react-i18next';
+import Icon from '../Icons';
 
 
 type Props = {
     placeholder: string,
     dragBgColor: string,
-    bgColor: stting,
+    bgColor: string,
     isDisabled: boolean,
-    onConfirm: ()=>Promise<>,//reject the promise to return the slider to original position
+    sliderBg?: string,
+    onConfirm: ()=>Promise<any>,//reject the promise to return the slider to original position
 };
 
-export const ConfirmSlider = (props: Props) => {
+export const ConfirmSlider = (props: Props): * => {
     const {t} = useTranslation();
     const [compWidth, setCompWidth] = React.useState(0);
     const buttonWidth = React.useRef(80).current;
@@ -80,28 +82,38 @@ export const ConfirmSlider = (props: Props) => {
         <View onLayout={onLayoutReady}
               style={{width: '100%', alignItems: 'flex-end', opacity: props.isDisabled === true ? 0.5 : 1}}>
             <Animated.View style={[style.mainContainer, {
-                backgroundColor: props.bgColor,
                 width: _xTranslateAnimation.interpolate({
                     inputRange: [-compWidth, 0, compWidth],
                     outputRange: [0, compWidth, 0],
                     extrapolate: 'clamp',
                 }),
             }]}>
-                <Text size={4} weight={'light'} numberOfLines={1} ellipsizeMode={'head'}
-                      style={{color: AppStyles.base_color_4, position: 'absolute', right: 20}}>
-                    {t('topUp.swipeToConfirm')}
-                </Text>
+                <View style={{width: '100%', alignItems: 'center', justifyContent: 'center', position: 'absolute'}}>
+                    <Text size={4} weight={'bold'} numberOfLines={1} ellipsizeMode={'head'}
+                          style={{
+                              color: AppStyles.primary_color_3,
+                              position: 'absolute',
+                              paddingHorizontal: 10,
+                              backgroundColor: props.sliderBg,
+                              zIndex: 10,
+                          }}>
+                        {
+                            props.placeholder ||
+                            t('topUp.swipeToConfirm')
+                        }
+                    </Text>
+                    <View style={{width: '100%', height: 4, borderRadius: 4, backgroundColor: AppStyles.base_color_6}}/>
+                </View>
                 <PanGestureHandler onGestureEvent={props.isDisabled === true ? undefined : onMove()}
                                    onHandlerStateChange={props.isDisabled === true ? undefined : onStateChange}>
                     <Animated.View style={{
-                        width: buttonWidth,
+                        width: 60,
+                        backgroundColor: props.sliderBg,
                         height: '100%',
-                        backgroundColor: props.dragBgColor,
-                        borderRadius: 50,
                         justifyContent: 'center',
                         alignItems: 'center',
                     }}>
-                        <Text size={10} style={{color: '#fff'}} weight={'bold'}>||</Text>
+                        <Icon name={'SliderIcon'} width={60} height={60}/>
                     </Animated.View>
                 </PanGestureHandler>
             </Animated.View>
@@ -112,4 +124,5 @@ export const ConfirmSlider = (props: Props) => {
 ConfirmSlider.defaultProps = {
     dragBgColor: AppStyles.primary_color_2,
     bgColor: AppStyles.base_color_10,
+    sliderBg: AppStyles.body_bg_color_4,
 };

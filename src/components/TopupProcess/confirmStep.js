@@ -188,7 +188,7 @@ const cvvSetter=(value)=>{
                     </View>
                 </View>
                 <View style={{width: '90%', alignSelf: 'center'}}>
-                    <ConfirmSlider placeholder={'Testing'} onConfirm={props.onConfirm}
+                    <ConfirmSlider onConfirm={props.onConfirm}
                                    isDisabled={props.isConfirmDisabled||(props.selectedCardDetails.isSavedCard&&cvv.length<3) === true}/>
                 </View>
             </View>

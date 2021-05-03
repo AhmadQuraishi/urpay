@@ -44,6 +44,10 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     };
 
 
+    EVENTS_LIST = {
+        TOPUP_OPTIONS: 'TOPUP_OPTIONS',
+    };
+
     POI_TYPES = {
         NATION_ID: 'NAT',
         IQAMA: 'IQA',
@@ -375,9 +379,9 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
         {label: i18n.t('moneyGram.OCCUPATION_OPTIONS.ENTREPRENEUR'), value: 'ENTREPRENEUR'},
     ];
     MONEY_GRAM_DELIVRY_OPTIONS = {
-        WILL_CALL :i18n.t('beneficiaries.WILL_CALL'),
-        BANK_DEPOSIT:i18n.t('beneficiaries.BANK_DEPOSIT')
-    }
+        WILL_CALL: i18n.t('beneficiaries.WILL_CALL'),
+        BANK_DEPOSIT: i18n.t('beneficiaries.BANK_DEPOSIT'),
+    };
 
 
     //________________________________________ Cards ______________________________
@@ -408,55 +412,6 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
             id: API.CONSTANTS.CARDS_PRODUCTS.VISA_PLATINUM_MULTI_CURRENCY,
             title: 'Platinum',
             subTitle: 'Multi Currency Card',
-            type: this.CREDIT_CARD_TYPES.VISA,
-            features: [
-                {
-                    title: 'Cashback',
-                    subTitle: 'Earn 0.2% cash back for card purchases',
-                    valueType: 'currency',
-                    value: null,
-                    currency: '',
-                },
-                {
-                    title: 'Payment Control & Spending limits',
-                    subTitle: 'Manage and Control your expenses easily',
-                    valueType: null,
-                    value: '',
-                },
-                {
-                    title: 'Apple Payments',
-                    subTitle: 'Enjoy using your card with Apple Pay on your iPhone, Apple Watch, iPad',
-                    valueType: null,
-                    value: '',
-                },
-                {
-                    title: 'Tap to Pay',
-                    subTitle: 'One-step easy and simple way to pay',
-                    valueType: null,
-                    value: '',
-                },
-            ],
-            themes: [
-                {
-                    id: 'aa',
-                    title: 'Platinum - Royal',
-                    bg: '',
-                    bgType: 'static',
-                    type: this.CREDIT_CARD_TYPES.VISA,
-                },
-                {
-                    id: 'bb',
-                    title: 'Platinum - Royal',
-                    bg: '',
-                    bgType: 'static',
-                    type: this.CREDIT_CARD_TYPES.VISA,
-                },
-            ],
-        },
-        {
-            id: API.CONSTANTS.CARDS_PRODUCTS.VISA_PREPAID_STANDARD,
-            title: 'Classic',
-            subTitle: 'SAR currency card',
             type: this.CREDIT_CARD_TYPES.VISA,
             features: [
                 {

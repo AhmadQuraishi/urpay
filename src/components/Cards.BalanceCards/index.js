@@ -16,6 +16,7 @@ export type BalanceCardType = {
     label: string,
     action: ()=>void,
     actionText: string,
+    style?: any,
     solidBackGround:boolean
 };
 export const Cards_BalanceCards = (props: BalanceCardType) => {
@@ -26,7 +27,7 @@ export const Cards_BalanceCards = (props: BalanceCardType) => {
         return (moneyFormatted.split('.'));
     };
     return (
-        <View style={style.mainContainer}>
+        <View style={[style.mainContainer, props.style]}>
             <BlurContainer blurAmount={5} style={[style.innerContainer,{backgroundColor: props.solidBackGround&&!Util.Functions.IsIOS()?`rgba(0, 0, 0, 0.9)`:`rgba(0, 0, 0, 0.4)`}]}/>
             <View style={style.column}>
                 <View style={style.amountContainer}>

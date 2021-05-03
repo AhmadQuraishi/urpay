@@ -3,7 +3,7 @@ import * as React from 'react';
 import {View} from 'react-native';
 import {QuickTransfers} from '../../components/QuickTransfers';
 import {AppStyles} from '../../App.style';
-import {Dashboard_Headers} from './headers';
+import {Dashboard_Headers} from './headerText';
 import {useNavigation} from '@react-navigation/core';
 import {useDispatch, useSelector} from 'react-redux';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';

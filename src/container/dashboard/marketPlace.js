@@ -2,7 +2,7 @@
 import * as React from 'react';
 import {View, ScrollView} from 'react-native';
 import style from './_style';
-import {Dashboard_Headers} from './headers';
+import {Dashboard_Headers} from './headerText';
 import Icon from '../../components/Icons';
 import Text from '../../components/Text';
 import {AppStyles} from '../../App.style';

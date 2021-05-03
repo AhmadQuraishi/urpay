@@ -173,7 +173,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 setSendToDetails({
                     value1: 'New Card Issuance',
                     value2: _.find(Util.Constants.CARDS_PRODUCTS_LIST, {id: props.sendTo.cardProduct}).title,
-                    value3: props.sendTo.embossingName,
+                    //  value3: props.sendTo.embossingName,
                     value4: props.sendTo.applicationAddress.city || '---',
                 });
             } else {
@@ -494,43 +494,48 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
         } else if (props.transferType === 'internationalBenef') {
-            const response = await API.API_Calls.MoneyGram.validateMoneyGramTransfer({
-                sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
-                sourceConsumerId: reduxState.UserDetails.consumerId,
-                deliveryOption: props.sendTo.deliveryOption,
-                sendAmount: parseFloat(amount),
-                sendCurrency: 'SAR',
-                promoCode: enterAmtScreenDetails.current.promoCode,
-                senderIntendedUseOfMGIServices: enterAmtScreenDetails.current.senderIntendedUse,
-                transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
-                receiveCountry: props.sendTo.countryCode,
-                receiveCurrency: props.sendTo.currency,
-                receiverFirstName: props.sendTo.firstName,
-                receiverLastName: props.sendTo.lastName,
-                receiverPhoneCountryCode: '966',
-                purposeOfTransaction: enterAmtScreenDetails.current.purposeOfTransfer,
-                accountNumber: props.sendTo.iban,
-                receiveAgentID: props.sendTo.agentId,
-                receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
-            });
+            try {
+                const response = await API.API_Calls.MoneyGram.validateMoneyGramTransfer({
+                    sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
+                    sourceConsumerId: reduxState.UserDetails.consumerId,
+                    deliveryOption: props.sendTo.deliveryOption,
+                    sendAmount: parseFloat(amount),
+                    sendCurrency: 'SAR',
+                    promoCode: enterAmtScreenDetails.current.promoCode,
+                    senderIntendedUseOfMGIServices: enterAmtScreenDetails.current.senderIntendedUse,
+                    transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
+                    receiveCountry: props.sendTo.countryCode,
+                    receiveCurrency: props.sendTo.currency,
+                    receiverFirstName: props.sendTo.firstName,
+                    receiverLastName: props.sendTo.lastName,
+                    receiverPhoneCountryCode: '966',
+                    purposeOfTransaction: enterAmtScreenDetails.current.purposeOfTransfer,
+                    accountNumber: props.sendTo.iban,
+                    receiveAgentID: props.sendTo.agentId,
+                    receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
+                });
 
 
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                return;
+                if (response.withError === true) {
+                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                    return;
+                }
+                API.setHeaderData({moneygramSignature: response.body.token});
+                setTxnDetails({
+                    txnAmt: response.body.feeInfo.validReceiveAmount ? response.body.feeInfo.validReceiveAmount : response.body.feeInfo.receiveAmounts.totalReceiveAmount,
+                    txnCurrency: response.body.feeInfo.validReceiveCurrency ? response.body.feeInfo.validReceiveCurrency : response.body.feeInfo.receiveAmounts.payoutCurrency,
+                    vatAmt: response.body.feeInfo.totalVatAmount,
+                    feeAmt: response.body.feeInfo.sendAmounts.totalSendFees,
+                    total: response.body.feeInfo.sendAmounts.totalAmountToCollect,
+                    discount: response.body.feeInfo.sendAmounts.totalDiscountAmount,
+                    sendAmt: response.body.feeInfo.sendAmounts.sendAmount,
+                    moneyGramBodyDetails: response.body.executeBody,
+                    estimatedAmount: response.body.feeInfo.estimatedReceiveAmount !== undefined,
+                });
+            } catch (e) {
+                confirmModalRef.current.onClose();
+                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
-            API.setHeaderData({moneygramSignature: response.body.token});
-            setTxnDetails({
-                txnAmt: response.body.feeInfo.validReceiveAmount ? response.body.feeInfo.validReceiveAmount : response.body.feeInfo.receiveAmounts.totalReceiveAmount,
-                txnCurrency: response.body.feeInfo.validReceiveCurrency ? response.body.feeInfo.validReceiveCurrency : response.body.feeInfo.receiveAmounts.payoutCurrency,
-                vatAmt: response.body.feeInfo.sendAmounts.totalSendTaxes,
-                feeAmt: response.body.feeInfo.sendAmounts.totalSendFees,
-                total: response.body.feeInfo.sendAmounts.totalAmountToCollect,
-                discount: response.body.feeInfo.sendAmounts.totalDiscountAmount,
-                sendAmt: response.body.feeInfo.sendAmounts.sendAmount,
-                moneyGramBodyDetails: response.body.executeBody,
-                estimatedAmount: response.body.feeInfo.estimatedReceiveAmount !== undefined,
-            });
 
         } else if (props.transferType === 'splitBill') {
             //todo check with BE - do nothing for now

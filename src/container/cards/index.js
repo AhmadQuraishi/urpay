@@ -131,6 +131,9 @@ export const Cards = (props: Props) => {
                 API.setHeaderData({cardsToken: response.body.cardsListToken});
                 if (response.body?.cardDetailsList) {
                     newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.cardDetailsList);
+                    if(response.body.cardDetailsList.length === 0){
+                        setTop(200)
+                    }
                     setData(newData);
                 } else {
                     setData([]);
@@ -321,13 +324,16 @@ export const Cards = (props: Props) => {
             setShowCardDetails(false);
         }
     };
-    const cardProduct = (cardProductCode) => {
+    const cardDetailPage = (index,vPan,priority) => {
+        console.log("____________VPAN____________")
+        console.log("____________VPAN____________")
+        console.log("____________VPAN____________")
+        console.log(vPan)
+        props.navigation.push(PrivateRoutes.CARDS.CARD_DETAILS, {
+            vPan: vPan,
+            priority:priority
+        });
 
-        const label = Util.Constants.PRODUCTS[cardProductCode];
-        return (<View><Text style={{
-            fontSize: 18,
-            fontWeight: '600', color: 'white', alignSelf: 'center', marginBottom: 20,
-        }}>{label}</Text></View>);
     };
     return (
         <>
@@ -392,7 +398,7 @@ export const Cards = (props: Props) => {
                                                         zIndex: 1,
                                                     }} key={index}>
                                                         <TouchableOpacity
-                                                            onPress={() => moveCard(index, vPanCard, priority)}
+                                                            onPress={() => cardDetailPage(index, vPanCard,priority)}
                                                             disabled={disabled}>
 
 

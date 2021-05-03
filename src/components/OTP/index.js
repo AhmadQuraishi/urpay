@@ -95,7 +95,8 @@ class OTP extends React.Component<OTPComponentType, State> {
 
                     {
                         this.state.showOTPFields &&
-                        <OTPInputField autoFocus={this.props.autoFocus} setForceResend={this.props.setForceResend} forceResend={this.props.forceResend}
+                        <OTPInputField autoFocus={this.props.autoFocus} setForceResend={this.props.setForceResend}
+                                       forceResend={this.props.forceResend}
                                        onSubmit={this.props.onSubmit} count={4} resendAction={this.props.resendAction}
                                        ref={this.otpFieldsRef}/>
                     }
@@ -103,49 +104,53 @@ class OTP extends React.Component<OTPComponentType, State> {
             );
         }
         return (
-            <GradientContainer colors={AppStyles.gradiant_color_1} style={{flex: 1, padding: 0}}>
+            <PageContainer withPadding={false}>
+                <AppHeader withGradiant={false} style={{backgroundColor: 'transparent', zIndex: 10}}
+                           leftIcon={{icon: 'Back', action: this.close}}/>
+                <GradientContainer colors={AppStyles.gradiant_color_1}
+                                   style={style.bodyContainer}>
+                    <PageContainer bgColor={'transparent'} withPadding={true} style={{paddingTop: 80, marginTop: -60}}>
 
-                <TouchableOpacity style={{zIndex: 10, marginTop: 30, marginLeft: 15}} onPress={this.close}>
-                    <Icon name={'Back'} width={30} height={30}
-                          fill={'white'}
-                    />
-                </TouchableOpacity>
+                        <Icon name={'Verification'} width={40} height={60}
+                              style={{alignSelf: 'center', marginBottom: 40}}
+                              fill={'blue'}/>
+                        <Icon name={'FillBackGround'} width={this._screenWidth} height={this._screenHeight}
+                              style={{position: 'absolute', left: 0, bottom: 0}}
+                              fill={AppStyles.base_color_10}/>
+                        <View style={{
+                            zIndex: 30,
+                            alignSelf: 'center', width: '100%', borderRadius: 15,
+                            paddingHorizontal: 15, backgroundColor: AppStyles.base_color_10,
+                            shadowColor: AppStyles.base_color_1,
+                            shadowOffset: {width: 0, height: 1},
+                            shadowOpacity: 0.5,
+                            shadowRadius: 5,
+                            elevation: 2,
+                        }}>
+                            <View style={style.textContainer}>
+                                <Text size={12} weight={'regular'} style={style.header}>{this.props.title}</Text>
+                                <Text size={5} weight={'regular'}
+                                      style={[style.message]}>
+                                    {
+                                        this.props.message
+                                    }
+                                </Text>
+                            </View>
 
-                <PageContainer bgColor={'transparent'} withPadding={true} style={{paddingTop: 80, marginTop: -60}}>
-
-                    <Icon name={'Verification'} width={40} height={60}
-                          style={{alignSelf: 'center', marginBottom: 40}}
-                          fill={'blue'}/>
-                    <Icon name={'FillBackGround'} width={this._screenWidth} height={this._screenHeight}
-                          style={{position: 'absolute', left: 0, bottom: 0}}
-                          fill={AppStyles.base_color_10}/>
-                    <View style={{
-                        alignSelf: 'center', width: '100%', borderRadius: 15,
-                        paddingHorizontal: 15, backgroundColor: AppStyles.base_color_10,
-                        shadowColor: AppStyles.base_color_1,
-                        shadowOffset: {width: 0, height: 1},
-                        shadowOpacity: 0.5,
-                        shadowRadius: 5,
-                        elevation: 2,
-                    }}>
-                        <View style={style.textContainer}>
-                            <Text size={12} weight={'regular'} style={style.header}>{this.props.title}</Text>
-                            <Text size={5} weight={'regular'}
-                                  style={[style.message]}>
-                                {
-                                    this.props.message
-                                }
-                            </Text>
+                            {
+                                this.state.showOTPFields &&
+                                <OTPInputField setForceResend={this.props.setForceResend}
+                                               autoFocus={true}
+                                               forceResend={this.props.forceResend}
+                                               onSubmit={this.props.onSubmit} count={4}
+                                               resendAction={this.props.resendAction}
+                                               ref={this.otpFieldsRef}/>
+                            }
                         </View>
-
-                        {this.state.showOTPFields &&
-                        <OTPInputField setForceResend={this.props.setForceResend} forceResend={this.props.forceResend}
-                                       onSubmit={this.props.onSubmit} count={4} resendAction={this.props.resendAction}
-                                       ref={this.otpFieldsRef}/>}
-                    </View>
-                </PageContainer>
-                <Loader visible={this.props.submitting}/>
-            </GradientContainer>
+                    </PageContainer>
+                    <Loader visible={this.props.submitting}/>
+                </GradientContainer>
+            </PageContainer>
         );
     };
 };

@@ -15,16 +15,25 @@ import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useSelector} from 'react-redux';
 import {ProfilePicture} from '../../components/ProfilePicture';
 import {useTranslation} from 'react-i18next';
+import {useNavigation} from '@react-navigation/core';
+import {PrivateRoutes} from '../../routes/RoutesList';
 
 type Props = {
     animationVar: any,
 };
 export const DashboardHeader = (props: Props): * => {
+    const navigation = useNavigation();
     const reduxState: ReducerTypes = useSelector(state => state);
     const {t, i18n} = useTranslation();
     const screenWidth = React.useRef(Util.Functions.GetDeviceDimensions().width).current;
+
+
     const onChange = (value) => {
         console.log('CHANGE', value);
+    };
+
+    const navigateToNotifications = () => {
+        navigation.push(PrivateRoutes.DASHBOARD.NOTIFICATIONS);
     };
 
     const getProfileImg = () => {
@@ -63,6 +72,7 @@ export const DashboardHeader = (props: Props): * => {
                            style={style.mainContainer}>
             <StatusBar barStyle={'light-content'}/>
             <Animated.View style={[style.profileMovedPart, {
+                zIndex: 5,
                 opacity: props.animationVar.interpolate({
                     inputRange: [0, 60],
                     outputRange: [1, 1],
@@ -84,10 +94,6 @@ export const DashboardHeader = (props: Props): * => {
                                 onClick={onTopSectionIconClicked.bind(this, 'profile')}
                                 profileNameTextStyle={{fontSize: Util.Functions.FontSize(7)}} imgSize={55}
                                 profileNamePosition={'right'} img={getProfileImg()}/>
-                {/*<CircleIconView type={'img'}*/}
-                {/*                icon={{name: getProfileImg()}}*/}
-                {/*                size={55} style={{position: 'absolute', left: 17, bottom: 5}} label={'khaled Jabari'}*/}
-                {/*                bg={'red'}/>*/}
             </Animated.View>
             <Animated.View style={[style.textMovedPart, {
                 opacity: props.animationVar.interpolate({
@@ -104,7 +110,7 @@ export const DashboardHeader = (props: Props): * => {
                 }],
             }]}>
                 <Text weight={'bold'} size={8} style={{color: AppStyles.base_color_10, marginBottom: 5}}>
-                  {getProfileName()}</Text>
+                    {getProfileName()}</Text>
                 <Text weight={'light'} size={4} style={{color: AppStyles.base_color_10}}>34C Mostly sunny</Text>
             </Animated.View>
             <View style={{
@@ -115,28 +121,46 @@ export const DashboardHeader = (props: Props): * => {
                 paddingHorizontal: 10,
                 marginTop: (AppStyles.dashboard_header_height / 2) - 20,
             }}>
-                <Button_Icon icon={'Notification2'} color={AppStyles.primary_color_2} size={30} onPress={onChange}
-                             style={{
-                                 height: 50,
-                                 width: 50,
-                                 alignItems: 'center',
-                                 justifyContent: 'center',
-                                 backgroundColor: '#fff',
-                                 borderRadius: AppStyles.card_border_radius,
-                                 marginRight: 10,
-                                 opacity: props.animationVar.interpolate({
-                                     inputRange: [0, 100],
-                                     outputRange: [0, 1],
-                                     extrapolateLeft: 'clamp',
-                                 }),
-                                 transform: [{
-                                     translateX: props.animationVar.interpolate({
-                                         inputRange: [0, 100],
-                                         outputRange: [-100, 0],
-                                         extrapolate: 'clamp',
-                                     }),
-                                 }],
-                             }}/>
+                <Animated.View style={{
+                    opacity: props.animationVar.interpolate({
+                        inputRange: [0, 100],
+                        outputRange: [0, 1],
+                        extrapolateLeft: 'clamp',
+                    }),
+                    transform: [{
+                        translateX: props.animationVar.interpolate({
+                            inputRange: [0, 100],
+                            outputRange: [-100, 0],
+                            extrapolate: 'clamp',
+                        }),
+                    }],
+                }}>
+                    <Button_Icon icon={'Notification2'} color={AppStyles.primary_color_2} size={30}
+                                 onPress={navigateToNotifications}
+                                 style={{
+                                     height: 50,
+                                     width: 50,
+                                     alignItems: 'center',
+                                     justifyContent: 'center',
+                                     backgroundColor: '#fff',
+                                     borderRadius: AppStyles.card_border_radius,
+                                     marginRight: 10,
+                                 }}/>
+                    {
+                        reduxState.NotificationsCounter > 0 &&
+                        <View style={{
+                            position: 'absolute',
+                            right: 18,
+                            top: 8,
+                            backgroundColor: AppStyles.primary_color_3,
+                            alignItems: 'center',
+                            justifyContent: 'center',
+                            width: 10,
+                            height: 10,
+                            borderRadius: 5,
+                        }}/>
+                    }
+                </Animated.View>
                 <InputField validationMessage={''} placeholder={'Search'} onChange={onChange} style={{
                     flex: 1,
                     opacity: props.animationVar.interpolate({

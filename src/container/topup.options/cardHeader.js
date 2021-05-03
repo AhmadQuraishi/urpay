@@ -1,19 +1,21 @@
 // @flow
 import * as React from 'react';
-import {View,DeviceEventEmitter} from 'react-native';
+import {View, DeviceEventEmitter} from 'react-native';
 import style from './cardHeader.style';
 import Icon from '../../components/Icons';
 import {AppStyles} from '../../App.style';
 import {GradientContainer} from '../../components/GradientContainer';
 import Text from '../../components/Text';
-import { Button_Icon } from "../../components/Button.Icon";
-import Card from "../../components/Card";
-import type { TopupOptionsContextType } from "./index.type";
-import { TopupOptionsContext } from "./index";
+import {Button_Icon} from '../../components/Button.Icon';
+import Card from '../../components/Card';
+import type {TopupOptionsContextType} from './index.type';
+import {TopupOptionsContext} from './index';
 
-type Props = {};
+type Props = {
+    close: ()=>void,
+};
 export const TopupOptions_CardHeader = (props: Props): * => {
-  const TopupOptionsContextState: TopupOptionsContextType = React.useContext<TopupOptionsContextType>(TopupOptionsContext);
+    const TopupOptionsContextState: TopupOptionsContextType = React.useContext<TopupOptionsContextType>(TopupOptionsContext);
 
     return (
         <View style={style.mainContainer}>
@@ -26,12 +28,24 @@ export const TopupOptions_CardHeader = (props: Props): * => {
             <Text size={8} weight={'bold'} color={AppStyles.base_color_1} style={style.title}>
                 Add Money
             </Text>
-          {TopupOptionsContextState.leftButton==='close'&&<Button_Icon icon={"Cancel"} color={AppStyles.primary_color_3} size={15}
-                       style={{position:"absolute",left:20,top:20}}
-                       onPress={()=>{DeviceEventEmitter.emit('closeTopUp')}} />}
-          {TopupOptionsContextState.leftButton==='back'&&<Button_Icon icon={"Back"} color={AppStyles.primary_color_3} size={15}
-                                   style={{position:"absolute",left:20,top:20}}
-                                   onPress={()=>{DeviceEventEmitter.emit('eventKey')}} />}
+            {
+                TopupOptionsContextState.leftButton === 'close' &&
+                <Button_Icon icon={'Cancel'} color={AppStyles.primary_color_3} size={15}
+                             style={{position: 'absolute', left: 20, top: 20}}
+                             onPress={() => {
+                                 TopupOptionsContextState.topupOptions.selectedTopupOption === null ?
+                                     props.close() :
+                                     DeviceEventEmitter.emit('closeTopUp');
+                             }}/>
+            }
+            {
+                TopupOptionsContextState.leftButton === 'back' &&
+                <Button_Icon icon={'Back'} color={AppStyles.primary_color_3} size={15}
+                             style={{position: 'absolute', left: 20, top: 20}}
+                             onPress={() => {
+                                 DeviceEventEmitter.emit('eventKey');
+                             }}/>
+            }
         </View>
     );
 };

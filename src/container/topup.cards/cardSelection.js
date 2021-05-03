@@ -1,6 +1,6 @@
 // @flow
 import * as React from "react";
-import { TouchableOpacity, View, Animated, ScrollView } from "react-native";
+import { TouchableOpacity, View, Animated, ScrollView, DeviceEventEmitter } from "react-native";
 import style from "./cardSelection.style";
 import Icon from "../../components/Icons";
 import { Button_Icon } from "../../components/Button.Icon";
@@ -51,8 +51,14 @@ export const _CardSelection = (props: Props): * => {
     const dispatch = useDispatch();
     const { t } = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
+    React.useEffect(()=>{
+      const eventListener = DeviceEventEmitter.addListener('closeTopUp',TopupCardsContextState.close);
+      return(()=>{
+        eventListener.remove()
+      })
+    },[])
     React.useEffect(() => {
-      console.log("here is the change", TopupCardsContextState?.cardManage?.cardPage);
+
       switch (TopupCardsContextState?.cardManage?.cardPage) {
         case "addNewCard":
           topupOptionsContextState.setLeftButton('back')
@@ -118,7 +124,7 @@ export const _CardSelection = (props: Props): * => {
         if (response.withError === true) {
           setSubmitting(false);
           console.log(API.getErrorMessage(e));
-          dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
+          dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger",false));
         } else {
           setSubmitting(false);
           const fees = parseFloat(response.body[0].feeAmt.value);
@@ -132,7 +138,7 @@ export const _CardSelection = (props: Props): * => {
       } catch (e) {
         setSubmitting(false);
         console.log(e);
-        dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
+        dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger",false));
       }
     };
     const onSubmit = (values) => {
@@ -204,7 +210,7 @@ export const _CardSelection = (props: Props): * => {
         var initiateResponse = await API.API_Calls.Payments.initiateCardTopUp(request);
         setSubmitting(false);
         if (initiateResponse.withError === true) {
-          dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), "danger"));
+          dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), "danger",false));
 
           return Promise.reject();
         } else {
@@ -227,7 +233,7 @@ export const _CardSelection = (props: Props): * => {
         }
       } catch (e) {
         setSubmitting(false);
-        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger",false));
 
         return Promise.reject();
       }
@@ -251,7 +257,7 @@ export const _CardSelection = (props: Props): * => {
         });
         setSubmitting(false);
         if (confirmResponse.withError === true || confirmResponse.body.status !== "SUCCESS") {
-          dispatch(SetToast(API.getErrorMessage(confirmResponse.errorCode), "danger"));
+          dispatch(SetToast(API.getErrorMessage(confirmResponse.errorCode), "danger",false));
           TopupCardsContextState.cardManage.setCardPage("addNewCardResult");
           return;
         } else {
@@ -263,7 +269,7 @@ export const _CardSelection = (props: Props): * => {
         }
       } catch (e) {
         setSubmitting(false);
-        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger"));
+        dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger",false));
         TopupCardsContextState.cardManage.setCardPage("addNewCardResult");
 
       }
@@ -271,7 +277,7 @@ export const _CardSelection = (props: Props): * => {
 
     const closeMicroSite = (isForcedClose: boolean, withError: boolean, paymentId) => {
       if (isForcedClose) {
-        dispatch(SetToast(t("topUp.messages.2"), "warning"));
+        dispatch(SetToast(t("topUp.messages.2"), "warning",false));
         setMicroSiteURL(null);
         setSubmitting(false);
         return;

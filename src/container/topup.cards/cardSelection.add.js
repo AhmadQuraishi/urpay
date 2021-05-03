@@ -36,13 +36,20 @@ export const _AddNewCard = (props: Props): * => {
   const [saveCard, setSaveCard] = React.useState(false);
   const refsList = { cardName: React.useRef(), expiry: React.useRef(), cvv: React.useRef(), cardAlies: React.useRef() };
   React.useEffect(()=>{
-    const eventListener = DeviceEventEmitter.addListener('eventKey',console.log("hiiddsonodsn"));
-    return(eventListener.remove())
+    const eventListener = DeviceEventEmitter.addListener('eventKey',onCancel);
+    return(()=>{
+      eventListener.remove()
+    })
   },[])
+  const onCancel = () => {
+    console.log('CANCEL');
+    topup_CardsContextState.cardManage.setCardPage(null);
+  };
   /**
    * format expiry date
    * @type {function(*): (*|string)}
    */
+
   const expiryDateFormatter = React.useCallback((value, prevValue) => {
     //validate date format
     const checkNumber = new RegExp("^[0-9]*\/*[0-9]{0,2}$", "g");
@@ -61,10 +68,6 @@ export const _AddNewCard = (props: Props): * => {
   }, []);
 
 
-  const onCancel = () => {
-    console.log("CANCEL");
-    topupCards_ContextState.cardManage.setCardPage(null);
-  };
 
   const createSavedCard = async (values) => {
     try {
@@ -82,13 +85,13 @@ export const _AddNewCard = (props: Props): * => {
         expiryYear: "20" + date[1],
       });
       if (response.withError === true) {
-        return dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+        return dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger",false));
       }
-      dispatch(SetToast("card has been saved seccssfully", "success"));
+      dispatch(SetToast("card has been saved seccssfully", "success",false));
       return onClose();
 
     } catch (e) {
-      return dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
+      return dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger",false));
     }
 
 

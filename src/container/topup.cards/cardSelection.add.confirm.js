@@ -19,10 +19,7 @@ type Props = {};
 export const _AddCardConfirmation = (props: Props): * => {
     const topupOptionContextState: TopupOptionsContextType = React.useContext(TopupOptionsContext);
     const topup_CardsContextState: Topup_CardsContextType = React.useContext(Topup_CardsContext);
-  const onCancel = () => {
-    console.log('CANCEL');
-    topup_CardsContextState.cardManage.setCardPage(null);
-  };
+
 
   React.useEffect(()=>{
     const eventListener = DeviceEventEmitter.addListener('eventKey',onCancel);
@@ -30,6 +27,10 @@ export const _AddCardConfirmation = (props: Props): * => {
       eventListener.remove()
     })
   },[])
+  const onCancel = () => {
+    console.log('CANCEL');
+    topup_CardsContextState.cardManage.setCardPage(null);
+  };
     return (
       <>
       <Card>

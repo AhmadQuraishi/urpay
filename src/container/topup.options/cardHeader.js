@@ -28,7 +28,7 @@ export const TopupOptions_CardHeader = (props: Props): * => {
             </Text>
           {TopupOptionsContextState.leftButton==='close'&&<Button_Icon icon={"Cancel"} color={AppStyles.primary_color_3} size={15}
                        style={{position:"absolute",left:20,top:20}}
-                       onPress={props.close} />}
+                       onPress={()=>{DeviceEventEmitter.emit('closeTopUp')}} />}
           {TopupOptionsContextState.leftButton==='back'&&<Button_Icon icon={"Back"} color={AppStyles.primary_color_3} size={15}
                                    style={{position:"absolute",left:20,top:20}}
                                    onPress={()=>{DeviceEventEmitter.emit('eventKey')}} />}

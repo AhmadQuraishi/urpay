@@ -258,7 +258,7 @@ export const _CardSelection = (props: Props): * => {
         setSubmitting(false);
         if (confirmResponse.withError === true || confirmResponse.body.status !== "SUCCESS") {
           dispatch(SetToast(API.getErrorMessage(confirmResponse.errorCode), "danger",false));
-          TopupCardsContextState.cardManage.setCardPage("addNewCardResult");
+
           return;
         } else {
           //redirect to the success page
@@ -270,7 +270,7 @@ export const _CardSelection = (props: Props): * => {
       } catch (e) {
         setSubmitting(false);
         dispatch(SetToast(API.getErrorMessage(e.errorCode, e), "danger",false));
-        TopupCardsContextState.cardManage.setCardPage("addNewCardResult");
+
 
       }
     }, [initiateResponseRef.current]);

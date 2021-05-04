@@ -44,8 +44,8 @@ export const Dashboard_Accounts = (props: Props) => {
             <Card_Main_Container style={{width: '100%', height: '100%'}}
                                  leftTitleBottom={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
                                  leftTitleBottomExt={'SAR'}
-                                 leftTitleTop={reduxState.UserDetails.showingFirstNameBasedOnLang}
-                                 rightTitleTop={reduxState.UserDetails.virtualIBAN.substring(10)}/>
+                                 leftTitleTop={'Main Account'}
+                                 rightTitleTop={''}/>
         );
     };
 

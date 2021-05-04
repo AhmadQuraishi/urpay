@@ -62,7 +62,7 @@ export const _AccountsList = (props: Props): * => {
                 API.setHeaderData({cardsToken: response.body.cardsListToken});
                 const accountSummary = [];
                 //set first card as selected card to get transactions list
-                props.setCardId(response.body.cardDetailsList[1].cardDetails.responseCardIdentifier.vPan);
+                props.setCardId(response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
                 props.setCardList(response.body.cardDetailsList);
                 for (let x = 0; x < response.body.accountDetailsList.length; x++) {
                     const details = response.body.accountDetailsList[x].accountDetails;
@@ -84,7 +84,6 @@ export const _AccountsList = (props: Props): * => {
 
         const _cardContent = ({index}): * => {
             //this is for main account
-            console.log('---", >', index);
             if (index === 0) {
                 return (
                     <View style={style.cardContent}>

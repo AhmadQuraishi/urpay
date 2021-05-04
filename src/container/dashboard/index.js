@@ -95,7 +95,6 @@ export const Dashboard = (props: Props): any => {
                 <Dashboard_Banner/>
                 <Dashboard_Accounts topupRef={topupRef}/>
                 <Dashboard_Summary/>
-                <TopupOptions ref={topupRef}/>
                 {/*<Dashboard_QuickTransfers/>*/}
                 {/*<Dashboard_MarketPlace/>*/}
                 {/*<Dashboard_Promotions/>*/}

@@ -36,6 +36,7 @@ export const _AccountsList = (props: Props): * => {
 
 
         const _addMoneyAction = (isWalletAccount: boolean) => {
+            console.log('XXXX: ',isWalletAccount);
             if (isWalletAccount === true) {
                 DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS);
             } else {
@@ -83,6 +84,7 @@ export const _AccountsList = (props: Props): * => {
 
         const _cardContent = ({index}): * => {
             //this is for main account
+            console.log('---", >', index);
             if (index === 0) {
                 return (
                     <View style={style.cardContent}>

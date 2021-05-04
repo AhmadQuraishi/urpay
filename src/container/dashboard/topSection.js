@@ -27,8 +27,6 @@ export const Dashboard_TopSection = (props: Props): * => {
   const dispatch = useDispatch();
   const reduxState: ReducerTypes = useSelector(state => state);
   const [notificationsCount, setNotificationsCount] = React.useState(null);
-
-  // UNSAFE_componentWillMount() {
     // Initialize Firebase
   React.useEffect(()=>{
 
@@ -51,34 +49,6 @@ export const Dashboard_TopSection = (props: Props): * => {
 
 
   },[]);
-    // const config = {
-    //   apiKey: "AIzaSyBa4DlyvSx1yxyebmWvzbvC7s3UqmrqIOA",
-    //   authDomain: "cloud-messaging-86581.firebaseapp.com",
-    //   databaseURL: "https://cloud-messaging-86581-default-rtdb.firebaseio.com/",
-    //   projectId: "cloud-messaging-86581",
-    //   storageBucket: "cloud-messaging-86581.appspot.com",
-    //   messagingSenderId: "594438218163",
-    //   appId: ":594438218163:android:c28cb4e1960892a73a6bc6",
-    //   // measurementId: MEASUMENT_ID,
-    // };
-    // firebase.initializeApp(config);
-  // }
-  // React.useEffect(()=>{
-    // Initialize Firebase
-    // const config = {
-    //   apiKey: "AIzaSyBa4DlyvSx1yxyebmWvzbvC7s3UqmrqIOA",
-    //   authDomain: "cloud-messaging-86581.firebaseapp.com",
-    //   databaseURL: "https://cloud-messaging-86581-default-rtdb.firebaseio.com/",
-    //   projectId: "cloud-messaging-86581",
-    //   storageBucket: "cloud-messaging-86581.appspot.com",
-    //   messagingSenderId: "594438218163",
-    //   appId: ":594438218163:android:c28cb4e1960892a73a6bc6",
-    //   // measurementId: MEASUMENT_ID,
-    // };
-    // firebase.initializeApp(config);
-  //
-  // })
-
   React.useEffect(() => {
     // getNotificationCounter();
   }, []);

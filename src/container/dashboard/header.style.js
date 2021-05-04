@@ -7,6 +7,7 @@ const style = StyleSheet.create({
         height: AppStyles.dashboard_header_height,
         alignItems: 'center',
         justifyContent: 'center',
+        overflow: 'hidden',
     },
     profileMovedPart: {
         position: 'absolute',

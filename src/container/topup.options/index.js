@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View, Modal, Animated, TouchableOpacity, StatusBar} from 'react-native';
+import {View, Modal, Animated, TouchableOpacity, StatusBar, DeviceEventEmitter} from 'react-native';
 import style from './style';
 import {TopupOptions_AmountSection} from './amtSection';
 import {BlurContainer} from '../../components/BlurContainer';
@@ -20,6 +20,15 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
     const [enteredAmt, setEnteredAmt] = React.useState(0);
     const paddingHorizontal = React.useRef(10).current;
     const [leftButton, setLeftButton] = React.useState('close');
+
+    React.useEffect(() => {
+        const event = DeviceEventEmitter.addListener(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS, () => {
+            open();
+        });
+        return (() => {
+            event.remove();
+        });
+    }, []);
 
 
     const open = () => {

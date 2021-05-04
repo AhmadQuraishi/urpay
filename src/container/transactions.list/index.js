@@ -24,9 +24,9 @@ import {_AccountsList} from './accountsList';
 import {_WalletTransactions} from './walletTransactions';
 import PageContainer from '../../components/PageContainer';
 import {_AccountTransactions} from './accountTransactions';
-import Card from "../../components/Card";
-import Icon from "../../components/Icons";
-import {PrivateRoutes} from "../../routes/RoutesList";
+import Card from '../../components/Card';
+import Icon from '../../components/Icons';
+import {PrivateRoutes} from '../../routes/RoutesList';
 
 type Props = {};
 export const TransactionsList = (props: Props) => {
@@ -43,13 +43,13 @@ export const TransactionsList = (props: Props) => {
     const goBack = React.useCallback(() => {
         props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
     }, []);
-    const viewCard =()=>{
-console.log(cardId)
+    const viewCard = () => {
+        console.log(cardId);
         props.navigation.navigate(PrivateRoutes.CARDS.CARD_DETAILS, {
             cards: cardList,
 
         });
-    }
+    };
 
     return (
         <View style={{backgroundColor: AppStyles.body_bg_color_4, flex: 1}}>
@@ -60,15 +60,17 @@ console.log(cardId)
 
             <PageContainer withScroll={false}>
 
-                    <Card onPress={viewCard} style={{marginBottom:10,paddingVertical:20,paddingHorizontal:10,
-                        flexDirection:"row",
-                        justifyContent:"space-between",alignItems:"center",}}>
-                        <View>
-                            <Text size={6} type={'label'} style={{color:AppStyles.supporting_color_4}}>View Cards</Text>
-                        </View>
-                        <Icon name={'RightArrow'} width={20} height={20}
-                              fill={AppStyles.primary_color_3}/>
-                    </Card>
+                <Card onPress={viewCard} style={{
+                    marginBottom: 10, paddingVertical: 20, paddingHorizontal: 10,
+                    flexDirection: 'row',
+                    justifyContent: 'space-between', alignItems: 'center',
+                }}>
+                    <View>
+                        <Text size={6} type={'label'} style={{color: AppStyles.supporting_color_4}}>View Cards</Text>
+                    </View>
+                    <Icon name={'RightArrow'} width={20} height={20}
+                          fill={AppStyles.primary_color_3}/>
+                </Card>
 
                 {
                     isWalletAccountSelected === true ?

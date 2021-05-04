@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
+import {DeviceEventEmitter, View} from 'react-native';
 import style from './accounts.style';
 import {CardsSlider} from '../../components/Cards.Slider';
 import {Card_Main_Container} from '../../components/Card.Main.Container';
@@ -19,7 +19,7 @@ export const Dashboard_Accounts = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
 
     const addMoney = () => {
-        props.topupRef.current.open();
+        DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS);
     };
 
     const sendMoney = () => {
@@ -44,8 +44,8 @@ export const Dashboard_Accounts = (props: Props) => {
             <Card_Main_Container style={{width: '100%', height: '100%'}}
                                  leftTitleBottom={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
                                  leftTitleBottomExt={'SAR'}
-                                 leftTitleTop={reduxState.UserDetails.showingFirstNameBasedOnLang}
-                                 rightTitleTop={reduxState.UserDetails.virtualIBAN.substring(10)}/>
+                                 leftTitleTop={'Main Account'}
+                                 rightTitleTop={''}/>
         );
     };
 

@@ -58,10 +58,11 @@ export const _AccountsList = (props: Props): * => {
                     return;
                 }
 
+                API.setHeaderData({cardsToken: response.body.cardsListToken});
                 const accountSummary = [];
                 //set first card as selected card to get transactions list
                 props.setCardId(response.body.cardDetailsList[1].cardDetails.responseCardIdentifier.vPan);
-                props.setCardList(response.body.cardDetailsList)
+                props.setCardList(response.body.cardDetailsList);
                 for (let x = 0; x < response.body.accountDetailsList.length; x++) {
                     const details = response.body.accountDetailsList[x].accountDetails;
                     accountSummary.push({

@@ -218,7 +218,7 @@ export const _CardSelection = (props: Props): * => {
 
             //props.onSuccess(validateData.total);
           } else if (initiateResponse.body.require3DSecurity === false && (initiateResponse.body.status == !Util.Constants.PAYMENT_STATUSES.SUCCESS || initiateResponse.body.status == !"3DS_REDIRECT")) {
-            dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), "danger"));
+            dispatch(SetToast(API.getErrorMessage(initiateResponse.errorCode), "danger", false));
           } else if (initiateResponse.body.require3DSecurity === true) {
 
             //return reject just to return the slider to original place

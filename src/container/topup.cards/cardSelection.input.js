@@ -58,7 +58,7 @@ export const _CardSelectionInput = (props: Props): * => {
       if (response.withError === true) {
         setLoading(false);
 
-        return dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
+        return dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger", false));
       }
       if (response.body.length === 0) {
         setCardsList([]);
@@ -100,7 +100,7 @@ export const _CardSelectionInput = (props: Props): * => {
 
     } catch (e) {
       console.log(e);
-      return dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger"));
+      return dispatch(SetToast(API.getErrorMessage(e.errorCode), "danger", false));
 
     }
   };

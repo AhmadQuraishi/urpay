@@ -58,14 +58,22 @@ export const Banner = (props: BannerType): * => {
                                 {
                                     item.bgType === 'color' && <GradientContainer colors={item.bg} style={style.bgImg}/>
                                 }
-                                <View style={{marginTop: 'auto', alignItems: 'center', padding: 10}}>
-                                    <Text size={12} weight={'regular'} style={{textAlign:'center'}} color={AppStyles.base_color_8}>
+                                <View style={{
+                                    marginTop: 'auto',
+                                    alignItems: 'center',
+                                    paddingVertical: 10,
+                                    flexWrap: 'wrap',
+                                    paddingHorizontal: 40,
+                                }}>
+                                    <Text size={12} weight={'regular'} style={{textAlign: 'center', marginBottom: 10}}
+                                          color={AppStyles.base_color_8}>
                                         {item.text1}
                                     </Text>
-                                    <Text size={18} weight={'bold'} style={{textAlign:'center'}} color={AppStyles.base_color_10}>
+                                    <Text size={10} weight={'bold'} style={{textAlign: 'center'}}
+                                          color={AppStyles.base_color_10}>
                                         {item.text2}
                                     </Text>
-                                    <Button label={'Help me save money'} style={{width: '70%', marginTop: 10}}
+                                    <Button label={'Help me save money'} style={{marginTop: 10}}
                                             action={() => {
                                             }}/>
                                 </View>

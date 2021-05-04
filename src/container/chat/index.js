@@ -137,8 +137,6 @@ export const Chat = (props: Props) => {
               .orderByChild("readStatus").equalTo(false)
               .limitToLast(20)
               .on("value", function(snapshot) {
-                console.log("inside func+++++", snapshot.numChildren());
-                console.log("inside func+++++", snapshot);
                 numberOfUnread = snapshot.numChildren();
               });
             await previousChat.child(yourMobileNumber)

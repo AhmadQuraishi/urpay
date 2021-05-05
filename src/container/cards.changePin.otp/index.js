@@ -92,12 +92,42 @@ export const Change_PinCode_OTP = (props: Props) => {
                 setSubmitting(false);
                 return;
             } else {
-                //set OTP in reducer
-                console.log(props.route.params);
+                // //set OTP in reducer
+                // console.log(props.route.params);
+                //
+                // dispatch(SetVPanAction(props.route.params.vPan));
+                // setSubmitting(false);
+                // props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
+                try {
+                    const randomKey = Util.Functions.GenerateRandomKey(16);
+                    const encryptedData = await Util.Functions.RSAEncryption(randomKey.base64Key, 'cardsEncryption');
+                    const encryptedNewPin = Util.Functions.AESEncryption(reduxState.CardsFlow.newPinCode, randomKey.base64Key);
+                    const encryptedOldPin = Util.Functions.AESEncryption(reduxState.CardsFlow.oldPinCode, randomKey);
+                    API.setHeaderData({cardEncryption: encryptedData});
 
-                dispatch(SetVPanAction(props.route.params.vPan));
-                setSubmitting(false);
-                props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_NEW_PASSCODE);
+                    const response = await API.API_Calls.Cards.cardPinManage({
+                        vPan: reduxState.CardsFlow.vPan,
+                        //  oldPin: encryptedOldPin,
+                        newPin: encryptedNewPin,
+                        customerCode: reduxState.UserDetails.consumerId,
+                    });
+                    if (response.withError === true) {
+                        // console.log('_____________________________');
+                        // console.log('ERROR IN THE API CALL');
+                        // console.log('_____________________________');
+                        // console.log(response);
+                        // props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
+                        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                    } else {
+
+                        props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
+                    }
+                } catch (e) {
+                    dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+                    reject();
+                    setSubmitting(false);
+                    return;
+                }
             }
         } catch (e) {
             if (e.errorCode === 'E430057') {

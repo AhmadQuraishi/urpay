@@ -103,7 +103,6 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'Registration_AbsherVerification_OTP'}
                                     component={Registration_AbsherVerification_OTP}/>
             <StackNavigation.Screen name={'mgCancel'} component={Moneygram_Cancel}/>
-
         </StackNavigation.Navigator>
     );
 };
@@ -134,7 +133,23 @@ const TransactionsListRoutes = () => {
             <StackNavigation.Screen name={'transactionDetails'} component={TransactionDetails}/>
             <StackNavigation.Screen name={'mgCancel'} component={Moneygram_Cancel}/>
             <StackNavigation.Screen name={'splitBill'} component={SplitBill}/>
-            <StackNavigation.Screen name={PRV_Routes.CARDS.CARD_DETAILS} component={Card_Details}/>
+            <StackNavigation.Screen name={'card_details'} component={Card_Details}/>
+            <StackNavigation.Screen name={'walletTowalletTransfer'} component={Card_WalletToWallet}/>
+            <StackNavigation.Screen name={'card_security'} component={Card_Security}/>
+            <StackNavigation.Screen name={'change_pin_otp'} component={Change_PinCode_OTP}/>
+            <StackNavigation.Screen name={'change_pin_old_passcode'}
+                                    component={Change_PinCode_OLD_Passcode}/>
+            <StackNavigation.Screen name={'change_pin_new_passcode'}
+                                    component={Change_PinCode_NEW_Passcode}/>
+            <StackNavigation.Screen name={'change_pin_ConfirmPasscode'}
+                                    component={Change_PinCode_Passcode_Confirm}/>
+            <StackNavigation.Screen name={'change_pin_success'}
+                                    component={Change_PinCode_Passcode_Success}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD} component={Card_Cancel}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD_PASSCODE} component={Cancel_Card_Passcode}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.UNLOCK_CARD} component={Unlock_Card}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD} component={Lock_Card}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD_PASSCODE} component={Lock_Card_Passcode}/>
         </StackNavigation.Navigator>
     );
 };

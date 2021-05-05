@@ -29,8 +29,6 @@ import {ActivityIndicator} from "../../components/ActivityIndicator";
 type Props = {
     vPan:string,
 
-
-
 };
 
 export const Card_Details = (props: Props) => {

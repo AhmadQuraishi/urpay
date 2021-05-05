@@ -231,7 +231,7 @@ export const Card_WalletToWallet = (props: Props) => {
     };
 
     const onInputChange = (value) => {
-        setTransferAbility(true);
+       // setTransferAbility(true);
         setInputValue(null);
         console.log('BEF: ', value);
         console.log('_________________________________');
@@ -243,8 +243,11 @@ export const Card_WalletToWallet = (props: Props) => {
             return;
         }
         console.log('VALUE: ', value);
-        setTransferAbility(false);
+       // setTransferAbility(false);
         setAmount(value);
+        if(selectedAccounts.from.account && selectedAccounts.to.account ){
+            setTransferAbility(true);
+        }
     };
     // const amountGreater = (value) => {
     //   if (value.amount > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {

@@ -46,23 +46,30 @@ export const Cards_Actions = (props: Props) => {
         return;
     }
     const changePin=()=>{
-        props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN_OTP,{
-            vPan: props.vPan,
-        });
+        // props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN_OTP,{
+        //     vPan: props.vPan,
+        // });
+        props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_NEW_PASSCODE);
+
     }
+
     const cardBenefits=()=>{
         dispatch(SetComingSoon(true));
         return;
     }
-    const lostCard=()=>{
 
+    const lostCard=()=>{
+        dispatch(SetComingSoon(true));
+        return;
     }
+
     const cancelCard=()=>{
         props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
             vPan: props.vPan,
             cardDetails: props.cardDetails,
         });
     }
+
     const walletToWallet=()=>{
         props.navigation.push(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
             vpan:  props.vPan,

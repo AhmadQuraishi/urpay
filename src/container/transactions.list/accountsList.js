@@ -58,6 +58,7 @@ export const _AccountsList = (props: Props): * => {
                     navigation.goBack();
                     return;
                 }
+                console.log(response.body.cardDetailsList[0])
 
                 API.setHeaderData({cardsToken: response.body.cardsListToken});
                 const accountSummary = [];

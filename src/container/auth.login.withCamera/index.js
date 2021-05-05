@@ -237,12 +237,12 @@ export const Login_WithCamera = (props: Props): * => {
                 </>
             </Pages_ScanQR>
             <Loader visible={submitting}/>
-            <Modal visible={isPasscodeVisible} animationType={'slide'}>
+            {isPasscodeVisible&&<View style={{position:'absolute',zIndex:10,height:"100%",width:"100%"}}>
                 <CustomToast>
                     <Login_WithCamera_Passcode close={closePasscodeModal}
                                                isScanningQRCode={scannedQRCodeDetails.current !== null}/>
                 </CustomToast>
-            </Modal>
+            </View>}
             {showQR && <QRModal close={showQRToggle}/>}
             <MoreOptions show={showMoreOptions} close={onMenuToggle}/>
             {

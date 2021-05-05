@@ -154,7 +154,7 @@ export const _CardSelectionInput = (props: Props): * => {
             <Text size={4} weight={"bold"} color={AppStyles.base_color_1}>
               {
                 cardsList === null ? <ActivityIndicator color={AppStyles.primary_color_3} size={"small"} /> :
-                  cardsList.length === 0 ? "Please select" : selectedCard.maskedCardNumber
+                  selectedCard === null ? "Please select card" : selectedCard.maskedCardNumber
               }
             </Text>
             <Icon name={"DownArrow"} width={20} height={20} fill={AppStyles.primary_color_3} />

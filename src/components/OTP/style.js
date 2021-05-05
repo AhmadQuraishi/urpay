@@ -38,8 +38,10 @@ const style = StyleSheet.create({
         alignItems: 'center',
         alignSelf: 'center',
         width: '80%',
+
     },
     inputField: {
+
         width: '100%',
         alignSelf: 'center',
         opacity: 0,

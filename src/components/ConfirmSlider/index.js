@@ -82,7 +82,7 @@ export const ConfirmSlider = (props: Props): * => {
 if(Util.Functions.IsIOS()===false) {
     return (
       <View style={{paddingVertical:5}}>
-          <Button  isDisabled={props.isDisabled} label={'placeholder'} action={props.onConfirm} type={'primary'} style={style.submitButton} />
+          <Button  isDisabled={props.isDisabled} label={  props.placeholder || t('general.confirm')} action={props.onConfirm} type={'primary'} style={style.submitButton} />
       </View>
 )}
 

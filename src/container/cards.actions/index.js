@@ -59,7 +59,8 @@ export const Cards_Actions = (props: Props) => {
     }
 
     const lostCard=()=>{
-
+        dispatch(SetComingSoon(true));
+        return;
     }
 
     const cancelCard=()=>{

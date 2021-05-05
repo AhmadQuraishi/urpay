@@ -145,6 +145,11 @@ const TransactionsListRoutes = () => {
                                     component={Change_PinCode_Passcode_Confirm}/>
             <StackNavigation.Screen name={'change_pin_success'}
                                     component={Change_PinCode_Passcode_Success}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD} component={Card_Cancel}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.CANCEL_CARD_PASSCODE} component={Cancel_Card_Passcode}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.UNLOCK_CARD} component={Unlock_Card}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD} component={Lock_Card}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD_PASSCODE} component={Lock_Card_Passcode}/>
         </StackNavigation.Navigator>
     );
 };

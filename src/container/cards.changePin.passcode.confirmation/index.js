@@ -26,7 +26,7 @@ export const Change_PinCode_Passcode_Confirm = (props: Props) => {
 
 
     const onSubmit = React.useCallback(async (passcode) => {
-
+console.log("REACHED IN THE PASSCODE SUBMITTING")
         return new Promise(async (resolve, reject) => {
             if (passcode !== reduxState.CardsFlow.newPinCode) {
                 reject();
@@ -34,37 +34,36 @@ export const Change_PinCode_Passcode_Confirm = (props: Props) => {
                 // setSubmitting(false);
                 return;
             }
-            try {
-
-                const randomKey = Util.Functions.GenerateRandomKey(16);
-                const encryptedData = await Util.Functions.RSAEncryption(randomKey.base64Key, 'cardsEncryption');
-                const encryptedNewPin = Util.Functions.AESEncryption(reduxState.CardsFlow.newPinCode, randomKey);
-                const encryptedOldPin = Util.Functions.AESEncryption(reduxState.CardsFlow.oldPinCode, randomKey);
-                API.setHeaderData({cardEncryption: encryptedData});
-
-                const response = await API.API_Calls.Cards.cardPinManage({
-                    vPan: reduxState.CardsFlow.vPan,
-                    oldPin: encryptedOldPin,
-                    newPin: encryptedNewPin,
-                    customerCode: reduxState.UserDetails.consumerId,
-                });
-                if (response.withError === true) {
-                    // console.log('_____________________________');
-                    // console.log('ERROR IN THE API CALL');
-                    // console.log('_____________________________');
-                    // console.log(response);
-                    // props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
-                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                } else {
-
+            // try {
+            //     const randomKey = Util.Functions.GenerateRandomKey(16);
+            //     const encryptedData = await Util.Functions.RSAEncryption(randomKey.base64Key, 'cardsEncryption');
+            //     const encryptedNewPin = Util.Functions.AESEncryption(reduxState.CardsFlow.newPinCode, randomKey.base64Key);
+            //    const encryptedOldPin = Util.Functions.AESEncryption(reduxState.CardsFlow.oldPinCode, randomKey);
+            //     API.setHeaderData({cardEncryption: encryptedData});
+            //
+            //     const response = await API.API_Calls.Cards.cardPinManage({
+            //         vPan: reduxState.CardsFlow.vPan,
+            //       //  oldPin: encryptedOldPin,
+            //         newPin: encryptedNewPin,
+            //         customerCode: reduxState.UserDetails.consumerId,
+            //     });
+            //     if (response.withError === true) {
+            //         // console.log('_____________________________');
+            //         // console.log('ERROR IN THE API CALL');
+            //         // console.log('_____________________________');
+            //         // console.log(response);
+            //         // props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
+            //         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+            //     } else {
+            //
                     props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_OTP);
-                }
-            } catch (e) {
-                dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-                reject();
-                setSubmitting(false);
-                return;
-            }
+            //     }
+            // } catch (e) {
+            //     dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+            //     reject();
+            //     setSubmitting(false);
+            //     return;
+            // }
         });
     }, []);
 

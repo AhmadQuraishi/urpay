@@ -945,6 +945,8 @@ class Functions {
                 return 'Apple Pay';
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR:
                 return i18n.t('general.transactionRequestType.PAY_DYNAMIC_QR');
+            case Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY:
+                return i18n.t('general.transactionRequestType.CIN_LOYALTY');
             case Constants.TRANSACTION_REQUEST_TYPES.PAY_STATIC_QR:
                 return i18n.t('general.transactionRequestType.PAY_STATIC_QR');
             case Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
@@ -1109,12 +1111,26 @@ class Functions {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
                 } else if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY) {
                     icon = {icon: 'ApplePay', bg: AppStyles.base_color_10, color: 'black'};
-                } else {
+                }else {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_1, color: AppStyles.primary_color_2};
                 }
                 showData = {
                     id: txnData.transactionReferenceId,
                     title: `${this.GetTxnType(txnData.transactionRequestType)} (*${txnData.cardSuffix})`,
+                    subTitle: 'Add Money - Credit Card',
+                    amount: Util.Functions.MoneyFormat(txnData.amount.value),
+                    currency: txnData.amount.currency,
+                    logoType: 'icon',
+                    icon: icon,
+                    type: txnData.transactionType,
+                    dateTime: txnData.timeFormat,
+                };
+                break;
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY:
+               icon = {icon: 'Loyalty', bg: AppStyles.base_color_10, color:  AppStyles.primary_color_2};
+                showData = {
+                    id: txnData.transactionReferenceId,
+                    title: `${this.GetTxnType(txnData.transactionRequestType)}`,
                     subTitle: 'Add Money - Credit Card',
                     amount: Util.Functions.MoneyFormat(txnData.amount.value),
                     currency: txnData.amount.currency,
@@ -1381,7 +1397,40 @@ class Functions {
                     actionsList: [Constants.ACTIONS_LIST.SHARE],
                 };
                 break;
-
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY:
+                dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
+                txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
+                txnType = i18n.t(`transactions.${txnData.transactionType}`);
+                receiverSenderLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                receiverSenderBottomContainerLabel = txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT ? i18n.t('transactions.sender') : i18n.t('transactions.receiver');
+                finalData = {
+                    id: txnData.transactionReferenceId,
+                    topContainer: [
+                        {key1: 'Type', value1: i18n.t('transactions.addMoney'), key2: 'Category', value2: txnType},
+                        {
+                            key1: 'Reference Number',
+                            value1: txnData.transactionReferenceId,
+                            key2: 'Date',
+                            value2: dateTimeFormat,
+                        },
+                        {
+                            key1: 'Method',
+                            value1: txnReqType,
+                            key2: `Amount in ${txnData.amount.currency}`,
+                            value2: this.MoneyFormat(txnData.amount.value),
+                        },
+                    ],
+                    bottomContainer: [
+                        {
+                            key1: `Fees in ${txnData.feeAmount.currency}`,
+                            value1: this.MoneyFormat(txnData.feeAmount.value),
+                            key2: `Vat in ${txnData.feeAmount.currency}`,
+                            value2: this.MoneyFormat(txnData.vatAmount.value),
+                        },
+                    ],
+                    actionsList: [Constants.ACTIONS_LIST.SHARE],
+                };
+                break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
                 dateTimeFormat = moment(txnData.moneygramTransactionInfo.transactionDateAndTime).format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.walletTransactionInfo.transactionRequestType}`);

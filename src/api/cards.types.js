@@ -851,14 +851,12 @@ export type  CardRiskPreferencesManageReqType = {
 export type CardRiskPreferencesManageResType = {}
 
 export type CardAuthParamUpdateReqType ={
-    CardIdentifier: {
-        Vpan: string,
-        SequenceNumbe?:number,
-        ExpiryDate?:string
-    },
-    AuthParamPosition:number,
-    AuthParamValue:string,
-    Description?: string
+   Vpan: string,
+   SequenceNumber?:number,
+   ExpiryDate?:string,
+   AuthParamPosition:1|3,
+   AuthParamValue:"0"|"1",
+   Description?: string
 }
 
 export type CardAuthParamUpdateResType ={}

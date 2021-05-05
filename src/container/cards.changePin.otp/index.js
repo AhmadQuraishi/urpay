@@ -97,7 +97,7 @@ export const Change_PinCode_OTP = (props: Props) => {
 
                 dispatch(SetVPanAction(props.route.params.vPan));
                 setSubmitting(false);
-                props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_NEW_PASSCODE);
+                props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
             }
         } catch (e) {
             if (e.errorCode === 'E430057') {

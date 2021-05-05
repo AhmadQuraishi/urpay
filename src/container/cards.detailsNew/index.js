@@ -29,8 +29,6 @@ import {ActivityIndicator} from "../../components/ActivityIndicator";
 type Props = {
     vPan:string,
 
-
-
 };
 
 export const Card_Details = (props: Props) => {
@@ -56,7 +54,7 @@ export const Card_Details = (props: Props) => {
 
         try {
             const response = await API.API_Calls.Cards.getCardsDetails({
-                cardId: props.route.params.cards[0].cardDetails.responseCardIdentifier.vPan,
+                cardId: props.route.params.cards[1].cardDetails.responseCardIdentifier.vPan,
                 customerCode: reduxState.UserDetails.consumerId,
             });
             if (response.withError !== true) {

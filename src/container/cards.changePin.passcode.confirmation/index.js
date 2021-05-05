@@ -49,14 +49,15 @@ export const Change_PinCode_Passcode_Confirm = (props: Props) => {
                     customerCode: reduxState.UserDetails.consumerId,
                 });
                 if (response.withError === true) {
-                    console.log('_____________________________');
-                    console.log('ERROR IN THE API CALL');
-                    console.log('_____________________________');
-                    console.log(response);
+                    // console.log('_____________________________');
+                    // console.log('ERROR IN THE API CALL');
+                    // console.log('_____________________________');
+                    // console.log(response);
                     // props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 } else {
-                    props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
+
+                    props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_OTP);
                 }
             } catch (e) {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));

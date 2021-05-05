@@ -38,7 +38,7 @@ const Topup_LoyeltyCards = (props: Props): * => {
   const animationRef = React.useRef(new Animated.Value(0)).current;
   const backPage = React.useRef("");
   React.useEffect(()=>{
-    const eventListener = DeviceEventEmitter.addListener('closeTopUp',TopupCardsContextState.close);
+    const eventListener = DeviceEventEmitter.addListener('closeTopUp',props.onClose);
     return(()=>{
       eventListener.remove()
     })

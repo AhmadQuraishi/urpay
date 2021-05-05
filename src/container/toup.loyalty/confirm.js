@@ -14,7 +14,7 @@ import {TopupLoyalityContext} from './index';
 import type {OnInitiateFinishedType, OnValidationFinishedType, TopupLoyalityContextType} from './index.type';
 import {TxnConfirmationCalculations} from '../../components/TxnConfirmationCalculations';
 import Card from '../../components/Card';
-import {View} from 'react-native'
+import { DeviceEventEmitter, View } from "react-native";
 
 type Props = {
     setPageName: (pageName: string | null)=>void,
@@ -31,7 +31,12 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
     const [txnDetails, setTxnDetails] = React.useState<{ vat: string, fees: string, total: string, otpToken: string, mobile: string, txnRefNum: string }>(null);
     const [showPasscode, setShowPasscode] = React.useState(false);
 
-
+    React.useEffect(() => {
+        const eventListener = DeviceEventEmitter.addListener("eventKey", props.onCancel);
+        return (() => {
+            eventListener.remove();
+        });
+    }, []);
     React.useEffect(() => {
         if (topupLoyalityContextState.pageName === 'confirm') {
             validateTxn();

@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {KeyboardAvoidingView, Platform, ScrollView, TextInput, View} from 'react-native';
+import { DeviceEventEmitter, KeyboardAvoidingView, Platform, ScrollView, TextInput, View } from "react-native";
 import {AppStyles} from '../../App.style';
 import Passcode from '../../components/Passcode';
 import {SliderModal} from '../../components/SliderModal';
@@ -30,7 +30,12 @@ export const Topup_OTP = (props: Props): * => {
     const passCodeModalRef = React.useRef();
     const {height} = Util.Functions.GetDeviceDimensions();
     const dispatch = useDispatch();
-
+    React.useEffect(() => {
+        const eventListener = DeviceEventEmitter.addListener("eventKey", props.onCancel);
+        return (() => {
+            eventListener.remove();
+        });
+    }, []);
 
     const onClose = React.useCallback(() => {
         props.setPageName(null);

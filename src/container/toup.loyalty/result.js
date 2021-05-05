@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
+import { DeviceEventEmitter, View } from "react-native";
 import style from './result.style';
 import Card from '../../components/Card';
 import {AppStyles} from '../../App.style';
@@ -15,6 +15,12 @@ type Props = {
 };
 export const _Result = (props: Props): * => {
     const topupLoyalityContextState: TopupLoyalityContextType = React.useContext<TopupLoyalityContextType>(TopupLoyalityContext);
+  React.useEffect(() => {
+    const eventListener = DeviceEventEmitter.addListener("eventKey", props.onCancel);
+    return (() => {
+      eventListener.remove();
+    });
+  }, [])
     return (
         <TxnResult>
             <Text size={8} weight={'bold'} style={{textAlign: 'center'}} color={AppStyles.base_color_10}>

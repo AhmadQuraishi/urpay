@@ -103,13 +103,13 @@ class Passcode extends React.Component<Props, State> {
                   shadowOpacity: 0.5,
                   shadowRadius: 5,
                   elevation: 2,
+                  paddingBottom:40
                 }}>
 
 
 
 
-                        <ProfilePicture mainContainerStyle={style.profileImgContainer} profileName={""}
-                                        img={this.getProfileImg("profileImg")}/>
+
                     <View style={style.textContainer}>
                         <Text size={12} weight={'regular'} style={style.header}>{this.props.title}</Text>
                         <Text size={5} weight={'regular'} type={'normal'} style={[style.message]}>

@@ -230,6 +230,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         }
 
         return new Promise((resolve) => {
+            resolve();
+            console.log("here we are");
             enterAmtScreenDetails.current = extraDetails;
             const amount = Util.Functions.MoneyFormatRemove(formattedAmt);
             setEnteredAmount(amount);
@@ -518,7 +520,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     return;
                 }
-                console.log('-------> RESP: ', response);
                 API.setHeaderData({moneygramSignature: response.body.token});
                 setTxnDetails({
                     txnAmt: response.body.feeInfo.validReceiveAmount ? response.body.feeInfo.validReceiveAmount : response.body.feeInfo.receiveAmounts.totalReceiveAmount,

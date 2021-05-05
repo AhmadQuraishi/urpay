@@ -77,7 +77,7 @@ class FormsValidations {
       }
       return true;
     }).required(i18n.t("general.messages.1")),
-    cvv: Yup.string().min(3, i18n.t("general.messages.18")).max(4, i18n.t("general.messages.18")).required(i18n.t("general.messages.1")),
+    cvv: Yup.string().min(3, i18n.t("general.messages.18")).max(3, i18n.t("general.messages.18")).required(i18n.t("general.messages.1")),
   });
 
   localURPay: any = Yup.object().shape({

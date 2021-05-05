@@ -99,7 +99,7 @@ export const ur = {
             18: 'Enter correct CVV',
             19: 'For a richer and more secure experience we have enabled notifications on this device',
             20: 'For a richer and more secure experience please enable the notifications on this device',
-            21: 'Card number must be at least 13 digits',
+            21: 'Card number must be at least 16 digits',
             23: 'Limit characters {{limit}}',
         },
     },

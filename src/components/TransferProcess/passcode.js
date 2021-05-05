@@ -23,7 +23,7 @@ export const TransferProcess_Passcode = (props: Props) => {
     }, []);
     return (
         <SliderModal ref={passCodeModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
-                     heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
+                     heightSizes={[height]} selectedHeightIndex={1} isModal={false} >
             <Passcode submitting={false} close={onClose} message={'Enter Your Code'}
                       onSubmit={props.onSubmit}
                       title={'Please Enter'}/>

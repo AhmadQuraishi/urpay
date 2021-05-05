@@ -13,7 +13,9 @@ import { Topup_OTP } from "./otp";
 import { _Result } from "./result";
 import type { OnValidationFinishedType } from "./confirm";
 import type { OnInitiateFinishedType } from "./index.type";
-
+import type { TopupOptionsContextType } from "../topup.options/index.type";
+import { TopupOptionsContext } from "../topup.options";
+import {Options} from "./options"
 
 type Props = {
   navigation: *,
@@ -26,6 +28,7 @@ type Props = {
 
 export const TopupLoyalityContext: * = React.createContext({});
 const Topup_LoyeltyCards = (props: Props): * => {
+  const topupOptionsContextState: TopupOptionsContextType = React.useContext(TopupOptionsContext);
   const { t } = useTranslation();
   const [pageName, setPgName] = React.useState(null);
   const [enteredAmt, setEnteredAmt] = React.useState(0);
@@ -34,18 +37,18 @@ const Topup_LoyeltyCards = (props: Props): * => {
   const [screenSize, setScreenSize] = React.useState({ width: 0, height: 0 });
   const animationRef = React.useRef(new Animated.Value(0)).current;
   const backPage = React.useRef("");
-  React.useEffect(() => {
-    const eventListener = DeviceEventEmitter.addListener("eventKey", onCancel);
-    return (() => {
-      eventListener.remove();
-    });
-  }, []);
+  React.useEffect(()=>{
+    const eventListener = DeviceEventEmitter.addListener('closeTopUp',TopupCardsContextState.close);
+    return(()=>{
+      eventListener.remove()
+    })
+  },[])
 
 
   React.useEffect(() => {
     switch (pageName) {
       case "confirm":
-
+        topupOptionsContextState.setLeftButton('back')
         Animated.timing(animationRef, {
           toValue: 1,
           duration: 250,
@@ -54,7 +57,7 @@ const Topup_LoyeltyCards = (props: Props): * => {
         }).start();
         break;
       case "otp":
-
+        topupOptionsContextState.setLeftButton('back')
         Animated.timing(animationRef, {
           toValue: 2,
           duration: 250,
@@ -63,6 +66,7 @@ const Topup_LoyeltyCards = (props: Props): * => {
         }).start();
         break;
       case "result":
+        topupOptionsContextState.setLeftButton('close')
         Animated.timing(animationRef, {
           toValue: 3,
           duration: 250,
@@ -71,7 +75,7 @@ const Topup_LoyeltyCards = (props: Props): * => {
         }).start();
         break;
       default:
-
+        topupOptionsContextState.setLeftButton('close')
         Animated.timing(animationRef, {
           toValue: 0,
           duration: 250,
@@ -121,12 +125,7 @@ const Topup_LoyeltyCards = (props: Props): * => {
     setValidationResult(data);
   };
 
-  const renderItem = ({ item, index }) => (
-    <View style={style.singleCardView} key={index}>
-      <Amount_Card topContent={item.amount} bottomContent={item.currency}
-                   onPress={() => setEnteredAmt(item.amount)} />
-    </View>
-  );
+
 
   const amounts = [
     { amount: "50", currency: "SAR" },
@@ -157,33 +156,20 @@ const Topup_LoyeltyCards = (props: Props): * => {
               }],
             }}>
 
-            <ScrollView style={{ width: screenSize.width }}
-                        contentContainerStyle={{ padding: 0, width: screenSize.width }}>
-              <Text size={5} weight={"light"} style={style.topText}>
-                {t("topUp.messages.6")}
-              </Text>
-              <FlatList
-                data={amounts}
-                horizontal={false}
-                numColumns={3}
-                renderItem={renderItem}
-                keyExtractor={(item) => item.amount}
-              />
-            </ScrollView>
-
+         <Options amounts={amounts}screenSize={screenSize} onCancel={onCancel} setEnteredAmt={setEnteredAmt}/>
 
             <View style={{ width: screenSize.width, overflow: "hidden" }}>
               {
                 pageName === "confirm" &&
                 <Topup_Loyalty_Confirm onValidateFinish={onValidation} onInitiate={onInitiate}
-                                       setPageName={setPageName} />
+                                       setPageName={setPageName} onCancel={onCancel} />
               }
             </View>
             <View style={{ width: screenSize.width }}>
-              {pageName === "otp" && <Topup_OTP height={screenSize.height} setPageName={setPageName} />}
+              {pageName === "otp" && <Topup_OTP height={screenSize.height} setPageName={setPageName} onCancel={onCancel} />}
             </View>
             <View style={{ width: screenSize.width }}>
-              {pageName === "result" && <_Result setPageName={setPageName} />}
+              {pageName === "result" && <_Result setPageName={setPageName} onCancel={onCancel} />}
             </View>
           </Animated.View>
         </View>

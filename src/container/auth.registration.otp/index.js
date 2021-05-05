@@ -41,7 +41,7 @@ export const Registration_OTP = (props: Props) => {
                     } else {
                         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     }
-                    ;
+
                     setSubmitting(false);
                     resolve();
                 } else {

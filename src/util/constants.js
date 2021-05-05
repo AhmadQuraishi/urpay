@@ -46,6 +46,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
 
     EVENTS_LIST = {
         TOPUP_OPTIONS: 'TOPUP_OPTIONS',
+        ADD_NEW_CURRENCY: 'ADD-NEW-CURRENCY',
     };
 
     POI_TYPES = {
@@ -461,7 +462,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     CLAIM_REASON =
         [
             {value: '0', label: 'Other'},
-           // {value: '30', label: 'SERVICES NOT PROVIDED OR GOODS NOT RECEIVED'},
+            // {value: '30', label: 'SERVICES NOT PROVIDED OR GOODS NOT RECEIVED'},
             // {value: '32', label: 'FRAUD TRAN BEFORE VALID DATE (UK) D'},
             // {value: '41', label: ' CANCELLED RECURRING TXN'},
             // {value: '53', label: 'NOT AS DESCRIBED OR DEFECTIVE GOODS'},
@@ -479,8 +480,8 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
             // {value: '78', label: 'SERVICE CODE VIOLATION'},
             // {value: '80', label: 'INCORRECT TXN AMOUNT OR PAN '},
             {value: '81', label: 'I did not do it “Fraud”'},
-           {value: '82', label: 'Duplicate transaction '},
-           {value: '83', label: 'I did not do it “Fraud”'},
+            {value: '82', label: 'Duplicate transaction '},
+            {value: '83', label: 'I did not do it “Fraud”'},
             // {value: '85', label: 'CREDIT NOT PROCESSED'},
             // {value: '86', label: 'PAID BY OTHER MEANS'},
             // {value: '90', label: 'NON-RECEIPT OF CASH OR LOAD TXN VALUE AT ATM OR LOAD DEVICE '},
@@ -488,7 +489,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
             // {value: '28', label: 'CARDHOLDER REQUESTS SIGNED COPY'},
             // {value: '29', label: 'VEHICLE LEASING TRANSACTION (COPY)'},
             // {value: '96', label: 'TXN EXCEEDS LIMITED AMOUNT In case the claim type is a retreival request'},
-             {value: '30', label: 'Non-receipt of Cash from ATM'},
+            {value: '30', label: 'Non-receipt of Cash from ATM'},
             // {value: '32', label: 'CARDHOLDER DOES NOT RECOGNIZE TRANSACTION'},
             // {value: '33', label: 'FRAUD ANALYSIS REQUEST '},
             // {value: '34', label: 'LEGAL PROCESS REQUEST'},

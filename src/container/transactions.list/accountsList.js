@@ -16,6 +16,11 @@ import {PrivateRoutes} from '../../routes/RoutesList';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {AppStyles} from '../../App.style';
 import Icon from '../../components/Icons';
+import Text from '../../components/Text';
+import {SliderModalNew} from '../../components/SliderModal.New';
+import Card from '../../components/Card';
+import {SelectInput} from '../../components/inputFields/SelectInput';
+import {AccountsListAddNew} from './accountsList.addNew';
 
 
 type AccountsListType = { label: string, accountNum: string, showingAccount: string, balance: number, currency: string };
@@ -37,6 +42,7 @@ export const _AccountsList = (props: Props): * => {
 
     const addNewCurrency = () => {
         console.log('Add new currency');
+        DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.ADD_NEW_CURRENCY);
     };
 
     const _addMoneyAction = (isWalletAccount: boolean) => {
@@ -182,19 +188,25 @@ export const _AccountsList = (props: Props): * => {
         ...accountsList === null ? [] : accountsList.map(x => _cardContent),
     ];
 
+    const onCancel = () => {
+
+    };
+
 
     return (
-        <View>
-            {
-                accountsList === null ?
-                    <View style={{paddingVertical: 50}}>
-                        <ActivityIndicator color={AppStyles.primary_color_3} size={'large'}/>
-                    </View> :
-                    <CardsSlider style={{marginTop: 20}} cardHeight={120} initialCardSelectionIndex={0}
-                                 cardsList={cardsList} onCardChange={_onAccountChange}
-                                 contentList={contentList}/>
-            }
-        </View>
+        <>
+            <View>
+                {
+                    accountsList === null ?
+                        <View style={{paddingVertical: 50}}>
+                            <ActivityIndicator color={AppStyles.primary_color_3} size={'large'}/>
+                        </View> :
+                        <CardsSlider style={{marginTop: 20}} cardHeight={120} initialCardSelectionIndex={0}
+                                     cardsList={cardsList} onCardChange={_onAccountChange}
+                                     contentList={contentList}/>
+                }
+            </View>
+            <AccountsListAddNew/>
+        </>
     );
 };
-;

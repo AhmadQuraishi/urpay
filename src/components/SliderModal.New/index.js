@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Modal, TouchableOpacity, View} from 'react-native';
+import {DeviceEventEmitter, Modal, TouchableOpacity, View} from 'react-native';
 import CustomToast from '../customToast';
 import {BlurContainer} from '../BlurContainer';
 import style from '../../container/topup.options/style';
@@ -9,10 +9,16 @@ import {_CardHeader} from './cardHeader';
 import {Util} from '../../util';
 
 type Props = {
-    isOpen: boolean,
+    header: string,
 };
 export const SliderModalNew = (props: Props) => {
     const [isOpen, setIsOpen] = React.useState(false);
+
+    React.useEffect(() => {
+        DeviceEventEmitter.addListener(Util.Constants.EVENTS_LIST.ADD_NEW_CURRENCY, () => {
+            open();
+        });
+    }, []);
 
     const open = () => {
         setIsOpen(true);
@@ -33,9 +39,9 @@ export const SliderModalNew = (props: Props) => {
                                           onPress={close}/>
                         <View style={[style.mainContainer]}>
                             <View>
-                                <_CardHeader close={close}/>
+                                <_CardHeader close={close} header={props.header}/>
                                 {
-                                    props.isOpen === true ? props.children : null
+                                    isOpen === true ? props.children : null
                                 }
                             </View>
                         </View>

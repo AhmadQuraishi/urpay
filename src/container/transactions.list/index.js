@@ -27,6 +27,7 @@ import {_AccountTransactions} from './accountTransactions';
 import Card from '../../components/Card';
 import Icon from '../../components/Icons';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import {SliderModalNew} from '../../components/SliderModal.New';
 
 type Props = {};
 export const TransactionsList = (props: Props) => {
@@ -45,18 +46,15 @@ export const TransactionsList = (props: Props) => {
     }, []);
 
     const viewCard = () => {
-        console.log(cardId);
         props.navigation.navigate(PrivateRoutes.CARDS.CARD_DETAILS, {
             cards: cardList,
-
         });
     };
 
     return (
         <View style={{backgroundColor: AppStyles.body_bg_color_4, flex: 1}}>
             <AppHeader headerText={t('transactions.transactions')} leftIcon={{icon: 'Back', action: goBack}}
-                       style={{backgroundColor: AppStyles.primary_color_2}}>
-            </AppHeader>
+                       style={{backgroundColor: AppStyles.primary_color_2}}/>
             <_AccountsList setIsWallet={setIsWalletAccountSelected} setCardId={setCardId} setCardList={setCardList}/>
 
             <PageContainer withScroll={false}>
@@ -71,7 +69,6 @@ export const TransactionsList = (props: Props) => {
                     <Icon name={'RightArrow'} width={20} height={20}
                           fill={AppStyles.primary_color_3}/>
                 </Card>
-
                 {
                     isWalletAccountSelected === true ?
                         <_WalletTransactions/>
@@ -79,7 +76,6 @@ export const TransactionsList = (props: Props) => {
                 }
             </PageContainer>
             <Loader visible={isLoaderShowing}/>
-
         </View>
     );
 };

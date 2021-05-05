@@ -1,6 +1,7 @@
 // @flow
 import * as React from 'react';
 import {View} from 'react-native';
+import API from '../../api';
 import style from './accountList.addNew.style';
 import Card from '../../components/Card';
 import {SliderModalNew} from '../../components/SliderModal.New';
@@ -13,6 +14,10 @@ import {ConfirmSlider} from '../../components/ConfirmSlider';
 type Props = {};
 export const AccountsListAddNew = (props: Props) => {
     const [selectedCurrency, setSelectedCurrency] = React.useState(null);
+
+    React.useEffect(() => {
+        // API.API_Calls.Cards.getCardAllowedCurrency({vpan:})
+    }, []);
 
     const optionsList = [
         {label: 'SAR', value: 'sar'},

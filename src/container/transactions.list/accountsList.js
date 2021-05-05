@@ -34,6 +34,7 @@ export const _AccountsList = (props: Props): * => {
     const [topupOptionsOpen, setTopupOptionsOpen] = React.useState(false);
     const dispatch = useDispatch();
     const [accountsList, setAccountsList] = React.useState<AccountsListType[]>(null);
+    const vpan = React.useRef();
 
 
     React.useEffect(() => {
@@ -41,7 +42,6 @@ export const _AccountsList = (props: Props): * => {
     }, []);
 
     const addNewCurrency = () => {
-        console.log('Add new currency');
         DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.ADD_NEW_CURRENCY);
     };
 
@@ -75,6 +75,7 @@ export const _AccountsList = (props: Props): * => {
             const accountSummary = [];
             //set first card as selected card to get transactions list
             props.setCardId(response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
+            vpan.current = response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan;
             props.setCardList(response.body.cardDetailsList);
             for (let x = 0; x < response.body.accountDetailsList.length; x++) {
                 const details = response.body.accountDetailsList[x].accountDetails;

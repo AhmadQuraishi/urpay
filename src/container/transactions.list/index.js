@@ -43,6 +43,7 @@ export const TransactionsList = (props: Props) => {
     const goBack = React.useCallback(() => {
         props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
     }, []);
+
     const viewCard = () => {
         console.log(cardId);
         props.navigation.navigate(PrivateRoutes.CARDS.CARD_DETAILS, {
@@ -59,7 +60,6 @@ export const TransactionsList = (props: Props) => {
             <_AccountsList setIsWallet={setIsWalletAccountSelected} setCardId={setCardId} setCardList={setCardList}/>
 
             <PageContainer withScroll={false}>
-
                 <Card onPress={viewCard} style={{
                     marginBottom: 10, paddingVertical: 20, paddingHorizontal: 10,
                     flexDirection: 'row',

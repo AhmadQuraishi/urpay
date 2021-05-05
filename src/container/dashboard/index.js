@@ -99,9 +99,9 @@ export const Dashboard = (props: Props): any => {
                 {/*<Dashboard_QuickTransfers/>*/}
                 {/*<Dashboard_MarketPlace/>*/}
                 {/*<Dashboard_Promotions/>*/}
-                <CardNew onPress={()=>{}} cardNum={"8765234509874321"}
-                         expireyDate={"Tue May 04 2021 14:47:02 GMT+0300 (+03)"}
-                         cardHolderName={"Modhi Aldughaiyem"} securityCode={"343"}/>
+                {/*<CardNew onPress={()=>{}} cardNum={"8765234509874321"}*/}
+                {/*         expireyDate={"Tue May 04 2021 14:47:02 GMT+0300 (+03)"}*/}
+                {/*         cardHolderName={"Modhi Aldughaiyem"} securityCode={"343"}/>*/}
             </ScrollView>
             {/*<Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
         </>

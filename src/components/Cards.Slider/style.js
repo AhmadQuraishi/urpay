@@ -5,7 +5,9 @@ const style = StyleSheet.create({
     mainContainer: {
         zIndex: 10,
     },
-    itemContainer: {},
+    itemContainer: {
+        justifyContent: 'center',
+    },
 });
 
 export default style;

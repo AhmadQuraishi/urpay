@@ -39,6 +39,7 @@ export const Login_ChangeMobile_AbsherVerification_OTP = (props: Props): * => {
             } else {
                 if (response.body.status === API.CONSTANTS.CONFIRM_ABSHER_RES_STATUS.SUCCESS) {
                     setSubmitting(false);
+                    console.log('----> ROUTE PARAMS', props.route.params);
                     props.route.params.onClose(true);
                 } else {
                     setSubmitting(false);

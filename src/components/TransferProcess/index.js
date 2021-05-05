@@ -225,12 +225,11 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         if (Util.Functions.MoneyFormatRemove(formattedAmt) > reduxState.UserDetails.availableBalance) {
             return (dispatch(SetToast('you entered more money then the available ', 'danger')));
         }
-        console.log('RESULLLL: ', extraDetails);
         if (props.amount > reduxState.UserDetails.availableBalance) {
             return (dispatch(SetToast('you entered more mony then the available ', 'danger')));
         }
+
         return new Promise((resolve) => {
-            resolve();
             enterAmtScreenDetails.current = extraDetails;
             const amount = Util.Functions.MoneyFormatRemove(formattedAmt);
             setEnteredAmount(amount);
@@ -333,7 +332,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
      * @returns {Promise<void>}
      */
     const validateTxn = async (amount: number | string) => {
-
         const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
 
         Util.Functions.LayoutAnimation();
@@ -516,10 +514,11 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 });
 
 
-                if (response.withError === true) {
+                if (response?.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     return;
                 }
+                console.log('-------> RESP: ', response);
                 API.setHeaderData({moneygramSignature: response.body.token});
                 setTxnDetails({
                     txnAmt: response.body.feeInfo.validReceiveAmount ? response.body.feeInfo.validReceiveAmount : response.body.feeInfo.receiveAmounts.totalReceiveAmount,

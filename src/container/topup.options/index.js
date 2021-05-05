@@ -51,9 +51,7 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
 
     return (
         <Modal visible={isOpen} transparent={true} animationType={'slide'}>
-            <StatusBar hidden/>
             <CustomToast isParent={false}>
-
                 <BlurContainer blurAmount={1} type={'dark'}
                                style={{width: '100%', height: '100%', position: 'absolute'}}>
                     <View style={{width: '100%', height: '100%', justifyContent: 'flex-end'}}>
@@ -72,12 +70,10 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
                                 {
                                     isOpen && <ToupOptions_SectionsContainer close={close}/>
                                 }
-
                             </View>
                         </TopupOptionsContext.Provider>
                     </View>
                 </BlurContainer>
-
             </CustomToast>
         </Modal>
     );

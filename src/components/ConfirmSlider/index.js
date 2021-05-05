@@ -18,7 +18,6 @@ type Props = {
     bgColor: string,
     isDisabled: boolean,
     sliderBg?: string,
-    inModel?:boolean,
     onConfirm: ()=>Promise<any>,//reject the promise to return the slider to original position
 };
 
@@ -80,7 +79,7 @@ export const ConfirmSlider = (props: Props): * => {
             _xTranslateAnimation.setValue(0);
         }
     };
-if(props.isModel&&Util.Functions.IsIOS()===false) {
+if(Util.Functions.IsIOS()===false) {
     return (
       <View style={{paddingVertical:5}}>
           <Button  isDisabled={props.isDisabled} label={'placeholder'} action={props.onConfirm} type={'primary'} style={style.submitButton} />

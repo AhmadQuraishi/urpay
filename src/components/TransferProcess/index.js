@@ -231,9 +231,15 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         }
         return new Promise((resolve) => {
             resolve();
+            console.log("here we are");
+
             enterAmtScreenDetails.current = extraDetails;
             const amount = Util.Functions.MoneyFormatRemove(formattedAmt);
-            setEnteredAmount(amount);
+            console.log("here the value ",amount);
+
+                setEnteredAmount(amount);
+
+
             validateTxn(amount);
             resolve();
         });

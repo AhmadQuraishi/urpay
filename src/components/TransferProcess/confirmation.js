@@ -78,10 +78,11 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
         }
         return 680;
     }, []);
+
     return (
         <SliderModal ref={props.forwardRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
-                     heightSizes={[height - AppStyles.header_height]} selectedHeightIndex={1} isModal={false}>
-            <View style={{width: width, height: height-AppStyles.header_height}}>
+                     heightSizes={[680]} selectedHeightIndex={1} isModal={false}>
+            <View style={{width: width, height: 680}}>
                 <View style={[style.row, style.padding, {borderBottomWidth: 0}]}>
                     <View style={style.header}>
                         <Text size={8} weight={'regular'} style={style.headerColor}>

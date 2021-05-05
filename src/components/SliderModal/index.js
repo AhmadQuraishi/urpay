@@ -124,7 +124,7 @@ export const SliderModal: any = React.forwardRef((props: Props, ref: any): any =
     } else {
         return (
             <View style={style.mainContainerNoModule}>
-                <BlurContainer type={'light'} blurAmount={5} style={{height: '100%', width: '100%'}}>
+                <BlurContainer type={'light'} blurAmount={1} style={{height: '100%', width: '100%'}}>
                     {
                         renderContent()
                     }

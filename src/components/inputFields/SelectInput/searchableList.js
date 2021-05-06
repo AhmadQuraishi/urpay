@@ -37,14 +37,14 @@ export const SelectInput_Searchable = (props: Props) => {
     }, [props.list]);
 
     const onSearch = (value) => {
-        if (!value) {
+        if (!value || !props.list.length) {
             setFilteredList(props.list);
             return;
         }
 
         const result = _.filter(props.list, (listItem) => {
             const filterReg = new RegExp(`${value.replace(/[^a-zA-Z0-9 ]/g, '').toLowerCase()}`);
-            return (filterReg.test(listItem.label.toLowerCase()));
+            return (filterReg.test(listItem.label?.toLowerCase()));
         });
 
         setFilteredList(result);

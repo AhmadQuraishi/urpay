@@ -31,7 +31,7 @@ export const Card_PaymentControl = (props: Props) => {
     const [showCounrtySelection, setShowCounrtySelection] = React.useState(false);
     const [loading,setLoading] = React.useState(false);
     const countriesModalRef = React.useRef();
-    const [formState, setFormState] = React.useState<{ DateTimeFrom:string,DateTimeTo:string,allowedCountries: string[],transactions:{atm:boolean, eComm:boolean}}>({allowedCountries:[],transactions:{atm:true,eComm:true}})
+    const [formState, setFormState] = React.useState<{ atm:boolean, eComm:boolean}>({atm:true,eComm:true})
     const isFirstTime = React.useRef(false);
 
 
@@ -44,10 +44,11 @@ export const Card_PaymentControl = (props: Props) => {
         if (isFirstTime.current){
             onSubmit();
         }
-    }, [formState]);
+    }, []);
 
     const toggleCounrtySelection = () => {
-        setShowCounrtySelection(!showCounrtySelection);
+        dispatch(SetComingSoon(true));
+        //setShowCounrtySelection(!showCounrtySelection);
     };
 
     const switcherAction = (type, value) => {
@@ -55,10 +56,12 @@ export const Card_PaymentControl = (props: Props) => {
         let formStateCopy;
         switch (type) {
             case 'atm':
-                formStateCopy = {...formState,transactions:{...formState.transactions,atm:value}};
+                formStateCopy = {...formState,atm:value};
+                onSubmit({position:3,value:value})
                 break;
             case 'ecomm':
-                formStateCopy = {...formState,transactions:{...formState.transactions,eComm:value}};
+                formStateCopy = {...formState,eComm:value};
+                onSubmit({position:1,value:value})
                 break;
             case 'countries':
                 formStateCopy = {...formState,allowedCountries:value};
@@ -69,12 +72,12 @@ export const Card_PaymentControl = (props: Props) => {
 
     const switchlist = [
         {
-            value: formState.transactions.atm,
+            value: formState.atm,
             function:switcherAction.bind( this,'atm'),
             label: 'Enable ATM cash withdrawal',
         },
         {
-            value: formState.transactions.eComm,
+            value: formState.eComm,
             function:switcherAction.bind( this,'ecomm'),
             label: 'Enable E-commerce transactions',
         },
@@ -99,15 +102,12 @@ export const Card_PaymentControl = (props: Props) => {
         props.navigation.push(PrivateRoutes.CARDS.RESTRICTION_PERIOD, {cardDetails: props.route.params.cardDetails});
     };
 
-    const onSubmit = async () => {
+    const onSubmit = async (values:{position:number,value:string}) => {
         try {
-            const response = await API.API_Calls.Cards.cardRiskPreferencesManage({
+            const response = await API.API_Calls.Cards.CardAuthParamUpdate({
                 Vpan: props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
-                CustomerCode: reduxState.UserDetails.consumerId,
-                CountryRestrictions:formState.allowedCountries,
-                TransactionTypeRestrictions:setTransactionPrefrence(),
-                DateTimeFrom:formState.DateTimeFrom,
-                DateTimeTo:formState.DateTimeTo,
+                AuthParamPosition:values.position,
+                AuthParamValue:values.value===true?"0":"1",
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -137,7 +137,7 @@ export const Card_PaymentControl = (props: Props) => {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 return;
             } else {
-                setFormState(response.body);
+                setFormState({atm:response.body.transactions.atm,eComm:response.body.transactions.eComm});
             }
         } catch (e) {
             dispatch(SetToast(API.getErrorMessage(e.errorCode,e), 'warning'));
@@ -231,26 +231,27 @@ export const Card_PaymentControl = (props: Props) => {
                         padding: 10,
                     }}>
                     <Text size={6}>International card usage</Text>
-                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                        <Text size={4}
-                        style={{color: AppStyles.base_color_4}}>{formState.allowedCountries[0]==='All'?'All':`${formState.allowedCountries.length} Countries`}</Text>
-                        <Icon name={'Next'} width={15} height={15} fill={AppStyles.base_color_4}/>
-                    </View>
+                    {/*<View style={{flexDirection: 'row', alignItems: 'center'}}>*/}
+                    {/*    <Text size={4}*/}
+                    {/*    style={{color: AppStyles.base_color_4}}>{formState.allowedCountries[0]==='All'?'All':`${formState.allowedCountries.length} Countries`}</Text>*/}
+                    {/*   */}
+                    {/*    <Icon name={'Next'} width={15} height={15} fill={AppStyles.base_color_4}/>*/}
+                    {/*</View>*/}
                 </TouchableOpacity>
-                <TouchableOpacity style={{
-                    flexDirection: 'row',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    marginBottom: 10,
-                    padding: 10,
-                }}
-                                  onPress={restrictionPeriod}
-                >
-                    <Text size={6}>Restriction Period</Text>
-                    <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                        <Icon name={'Next'} width={15} height={15} fill={AppStyles.base_color_4}/>
-                    </View>
-                </TouchableOpacity>
+                {/*<TouchableOpacity style={{*/}
+                {/*    flexDirection: 'row',*/}
+                {/*    justifyContent: 'space-between',*/}
+                {/*    alignItems: 'center',*/}
+                {/*    marginBottom: 10,*/}
+                {/*    padding: 10,*/}
+                {/*}}*/}
+                {/*                  onPress={restrictionPeriod}*/}
+                {/*>*/}
+                {/*    <Text size={6}>Restriction Period</Text>*/}
+                {/*    <View style={{flexDirection: 'row', alignItems: 'center'}}>*/}
+                {/*        <Icon name={'Next'} width={15} height={15} fill={AppStyles.base_color_4}/>*/}
+                {/*    </View>*/}
+                {/*</TouchableOpacity>*/}
             </View>
                        </ScrollView>
 

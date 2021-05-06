@@ -7,11 +7,19 @@ const style = StyleSheet.create({
     },
 
     mainContainer: {
-        flexDirection: 'column',
-        borderBottomColor: AppStyles.base_color_8,
-        borderBottomWidth: 1,
-        paddingBottom: 10,
-        marginBottom: 20,
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        backgroundColor:'#fff',
+        paddingHorizontal: 10,
+        paddingVertical: 15,
+        marginBottom:20,
+        marginHorizontal:5,
+        borderRadius:AppStyles.card_border_radius,
+        shadowOffset: {width: 0, height: 3},
+        shadowRadius:3,
+        shadowOpacity: 1,
+        shadowColor:`rgba(193, 193, 193, 0.25)`,
+        elevation: 5,
     },
 
     item: {

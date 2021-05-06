@@ -36,7 +36,7 @@ export const PrivateRoutes = {
         CHANGE_PIN_OTP: 'change_pin_otp',
         CHANGE_PIN_NEW_PASSCODE: 'change_pin_new_passcode',
         CHANGE_PIN_OLD_PASSCODE: 'change_pin_old_passcode',
-        CHANGE_PIN_PASSCODE_CONFIRM: 'Registration_ConfirmPasscode',
+        CHANGE_PIN_PASSCODE_CONFIRM: 'change_pin_ConfirmPasscode',
         CHANGE_PIN_PASSCODE_SUCCESS: 'change_pin_success',
         CANCEL_CARD: 'cancel_card',
         CANCEL_CARD_PASSCODE: 'cancel_card_passcode',
@@ -52,6 +52,8 @@ export const PrivateRoutes = {
         CARD_AUTOFUND: 'card_auto_fund',
         TRANSACTIONS: 'transaction_cards',
         TRANSACTION_DETAILS: 'transaction_Details',
+        CARD_DETAILS:'card_details',
+        CARD_SECURITY:'card_security'
 
     },
     REQUEST_MONEY: {

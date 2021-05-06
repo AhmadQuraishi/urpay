@@ -29,18 +29,15 @@ export const SharedStyles: any = StyleSheet.create({
         paddingLeft: 30,
     },
     InputField: {
-        shadowOffset: {width: 0, height: 0},
-        shadowRadius: 5,
         opacity: 1,
-        elevation: Util.Functions.IsIOS() ? 1 : 0,
         paddingLeft: 5,
         paddingRight: 5,
         height: inputFieldHeight,
         fontSize: inputFieldHeight / 3.3,
-        borderRadius: 4,
+        borderRadius: AppStyles.card_border_radius,
         paddingHorizontal: 15,
-        borderColor: AppStyles.base_color_8,
         textAlign: I18nManager.isRTL ? 'right' : 'left',
+        ...AppStyles.shadow(),
     },
     selectInputField: {
         fontSize: inputFieldHeight / 3.3,
@@ -72,7 +69,7 @@ export const GetMainFieldType = (styleType: number): any => {
                 color: AppStyles.base_color_3,
                 backgroundColor: AppStyles.base_color_10,
                 shadowColor: AppStyles.supporting_color_1,
-                borderWidth: 1,
+                borderWidth: 0,
                 justifyContent: 'center',
             });
         default:

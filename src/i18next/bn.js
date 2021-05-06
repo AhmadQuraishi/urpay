@@ -101,7 +101,7 @@ export const bn = {
             18: 'সঠিক সিভিভি প্রবেশ করান',
             19: 'আরও সমৃদ্ধ এবং আরও সুরক্ষিত অভিজ্ঞতার জন্য আমরা এই ডিভাইসে বিজ্ঞপ্তিগুলি সক্ষম করেছি',
             20: 'আরও সমৃদ্ধ এবং আরও সুরক্ষিত অভিজ্ঞতার জন্য দয়া করে এই ডিভাইসে বিজ্ঞপ্তিগুলি সক্ষম করুন',
-            21: 'কার্ড নম্বর অবশ্যই কমপক্ষে 13 ডিজিটের হতে হবে',
+            21: 'কার্ড নম্বর অবশ্যই কমপক্ষে 16 ডিজিটের হতে হবে',
             23: 'Limit characters {{limit}}',
         },
     },
@@ -503,6 +503,7 @@ export const bn = {
         'E430102': 'You exceed number of wrong attempts',
         'E430096':'The entered date does not match, please enter a valid date',
         "E430106":"You have reached to the maximum number of  cards.",
+        'E460061':'Saved Card Already Exists',
         //==============================
         'E200888': 'Technical error while performing the operation, please try again later!',
         'E200989': 'Technical error while performing the operation, please try again later!',

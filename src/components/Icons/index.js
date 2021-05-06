@@ -117,12 +117,26 @@ import SADAD from '../../assets/icons/brands_logo_sadad.svg';
 import STC from '../../assets/icons/stc.svg';
 import Info from '../../assets/icons/infoIcon.svg';
 import LockCard from '../../assets/icons/74-lock-card-01.svg';
+import ShowPassword from '../../assets/icons/3-show-01.svg';
+import HidePassword from '../../assets/icons/2-hide-01.svg';
 import ChangePin from '../../assets/icons/75-changePin-01.svg';
 import CancelCard from '../../assets/icons/76-CancelCard-01.svg';
 import Moneygram from '../../assets/icons/moneygram.svg';
 import SendMessage from '../../assets/icons/round-send.svg';
+import ArrowUpWithLine from '../../assets/icons/arrowUpWithLine.svg';
+import ArrowDownWithLine from '../../assets/icons/arrowDownWithLine.svg';
+import FillBackGround from '../../assets/icons/regestrationFill.svg';
+import Expand from '../../assets/icons/expand.svg';
+import TopupCurve from '../../assets/icons/topupCurve.svg';
+import RajhiLogo from '../../assets/icons/RajhiLogo.svg';
+import Cashback from '../../assets/icons/Cashback.svg';
+import Voucher from '../../assets/icons/Voucher.svg';
+import SliderIcon from '../../assets/icons/SliderIcon.svg';
+import SuccessCheck from '../../assets/icons/SuccessCheck.svg';
 
-
+//new design
+import DashboardProfileHeader from '../../assets/icons/dashboard_profile_header.svg';
+import Verification from '../../assets/icons/urPayVerification.svg';
 import {Util} from '../../util';
 import i18n from '../../i18next/i18n';
 
@@ -130,7 +144,6 @@ import Delete from '../../assets/icons/delete.svg';
 import Android from '../../assets/icons/android.svg';
 import SarieLogo from '../../assets/icons/SARIE-logoicon.svg';
 import IOS from '../../assets/icons/apple.svg';
-
 
 
 type Props = {
@@ -145,6 +158,10 @@ type Props = {
 function Icon(props: Props): any {
     const {width, height, fill, style, isYouth} = props;
     switch (props.name) {
+        case 'HidePassword':
+            return <HidePassword width={width} height={height} fill={fill} style={style}/>;
+        case 'ShowPassword':
+            return <ShowPassword width={width} height={height} fill={fill} style={style}/>;
         case 'LockCard':
             return <LockCard width={width} height={height} fill={fill}/>;
         case 'ChangePin':
@@ -383,6 +400,42 @@ function Icon(props: Props): any {
         case 'Moneygram':
             return <Moneygram {...props} width={width} height={height} fill={fill}
                               style={[style]}/>;
+        case 'DashboardProfileHeader':
+            return <DashboardProfileHeader {...props} width={width} height={height} fill={fill}
+                                           style={[style]}/>;
+        case 'ArrowUpWithLine':
+            return <ArrowUpWithLine {...props} width={width} height={height} fill={fill}
+                                    style={[style]}/>;
+        case 'ArrowDownWithLine':
+            return <ArrowDownWithLine {...props} width={width} height={height} fill={fill}
+                                      style={[style]}/>;
+        case 'FillBackGround':
+            return <FillBackGround {...props} width={width} height={height} fill={fill}
+                                   style={[style]}/>;
+        case 'Expand':
+            return <Expand {...props} width={width} height={height} fill={fill}
+                           style={[style]}/>;
+        case 'TopupCurve':
+            return <TopupCurve {...props} width={width} height={height} fill={fill}
+                               style={[style]}/>;
+        case 'RajhiLogo':
+            return <RajhiLogo {...props} width={width} height={height} fill={fill}
+                              style={[style]}/>;
+        case 'Cashback':
+            return <Cashback {...props} width={width} height={height} fill={fill}
+                             style={[style]}/>;
+        case 'Voucher':
+            return <Voucher {...props} width={width} height={height} fill={fill}
+                            style={[style]}/>;
+        case 'SliderIcon':
+            return <SliderIcon {...props} width={width} height={height} fill={fill}
+                               style={[style]}/>;
+        case'Verification':
+            return <Verification {...props} width={width} height={height} fill={fill}
+                                 style={[style]}/>;
+        case'SuccessCheck':
+            return <SuccessCheck {...props} width={width} height={height} fill={fill}
+                                 style={[style]}/>;
         case 'SendMessage':
             return <SendMessage {...props} width={width} height={height} fill={fill}
                                            style={[style]}/>
@@ -418,7 +471,7 @@ function Icon(props: Props): any {
                             style={style}/>);
         case 'Animation_Splashscreen':
             return (
-                <LottieView source={require('../../assets/icons/URPay_Splash.json')} autoPlay
+                <LottieView source={require('../../assets/icons/URPay_Splash2.json')} autoPlay
                             loop={false}
                             style={style}/>);
         case 'Animation_Rajhi_Search':
@@ -449,12 +502,12 @@ function Icon(props: Props): any {
                             style={style}/>
             );
 
-        case "Empty_Saved_Cards":
-            return(
-            <LottieView source={require("../../assets/icons/saved-credit-card")} speed={1}
-                        autoPlay
-                        loop={true}
-                        style={style}/>)
+        case 'Empty_Saved_Cards':
+            return (
+                <LottieView source={require('../../assets/icons/saved-credit-card')} speed={1}
+                            autoPlay
+                            loop={true}
+                            style={style}/>);
 
 
         default:

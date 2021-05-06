@@ -38,7 +38,7 @@ import type {
     ExecuteCardUnLoadReqType,
     CardExchangeCurrencyReqType,
     CardIssuanceValidateReqType,
-    CardAuthParamUpdateReqType,
+    CardAuthParamUpdateReqType, AddCardAccountCurrencyReqType, GetCardAllowedCurrencyReqType,
 } from './cards.types';
 import moment from 'moment';
 import {object} from 'yup';
@@ -101,6 +101,7 @@ class CardsMapping {
                                     userData3: x.AccountDetails.UserData3,
                                     userData: x.AccountDetails.UserData,
                                     userData5: x.AccountDetails.UserData5,
+                                    priority: x.AccountDetails.Priority,
                                 },
                         })),
                     cardDetailsList: body.CardDetailsList?.map(elm => ({
@@ -1043,9 +1044,9 @@ class CardsMapping {
     CardAuthParamUpdateReq(req: CardAuthParamUpdateReqType): any {
         return ({
             CardIdentifier: {
-                Vpan: req.CardIdentifier.Vpan,
-                SequenceNumbe: 0,
-                ExpiryDate: req.CardIdentifier.ExpiryDate,
+                Vpan: req.Vpan,
+                SequenceNumber: 0,
+                ExpiryDate: req.ExpiryDate,
             },
             AuthParamPosition: req.AuthParamPosition,
             AuthParamValue: req.AuthParamValue,
@@ -1527,6 +1528,7 @@ class CardsMapping {
                 value: req.targetAmount.value,
             },
             transactionRequestType: req.transactionRequestType,
+            AccountNumber: req.accountNumber,
         });
 
 
@@ -1577,6 +1579,7 @@ class CardsMapping {
                 value: req.sourceAmount.value,
             },
             transactionRequestType: req.transactionRequestType,
+            AccountNumber: req.accountNumber,
         });
     }
 
@@ -1627,6 +1630,7 @@ class CardsMapping {
                 value: req.targetAmount.value,
             },
             transactionRequestType: req.transactionRequestType,
+            AccountNumber: req.accountNumber,
 
             // UserId: req.userId,
             // SourceCardVPAN: req.sourceVpan,
@@ -1675,7 +1679,7 @@ class CardsMapping {
             },
             TransferAmount: req.amount,
             Description: req.description,
-            ItemSource: "CORTEX",
+            ItemSource: 'CORTEX',
             ItemReferenceCode: new Date().getTime(),
         });
     }
@@ -1696,6 +1700,64 @@ class CardsMapping {
             body: body,
         });
     }
+
+    addCardAccountCurrencyReq(req: AddCardAccountCurrencyReqType) {
+        return ({
+            Vpan: req.vpan,
+            AddedCurrency: req.addedCurrency,
+            WalletNumber: req.walletNumber,
+            WalletCurrency: req.walletCurrency,
+        });
+    };
+
+    addCardAccountCurrencyRes(res) {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: body,
+        });
+    };
+
+    getCardAllowedCurrencyReqType(req: GetCardAllowedCurrencyReqType) {
+        return ({
+            Vpan: req.vpan,
+        });
+    };
+
+    getCardAllowedCurrencyResType(res) {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: {
+                currenciesList: body.currencyAndFeesDetailsList.map(currency => {
+                    return ({
+                        code: currency.Currency?.AlphaCode,
+                        feeAmount: currency.FeeAmount?.Amount,
+                        feeCurrency: currency.FeeAmount?.Currency?.AlphaCode,
+                    });
+
+                }),
+            },
+        });
+    };
 
 }
 

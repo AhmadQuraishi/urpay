@@ -101,7 +101,7 @@ export const tl = {
             18: 'Enter correct CVV',
             19: 'For a richer and more secure experience we have enabled notifications on this device',
             20: 'For a richer and more secure experience please enable the notifications on this device',
-            21: 'Card number must be at least 13 digits',
+            21: 'Card number must be at least 16 digits',
             23: 'Limit characters {{limit}}',
         },
     },
@@ -503,6 +503,7 @@ export const tl = {
         'E430102': 'You exceed number of wrong attempts',
         'E430096':'The entered date does not match, please enter a valid date',
         "E430106":'You have reached to the maximum number of  cards.',
+        'E460061':'Saved Card Already Exists',
         //==============================
         'E200888': 'Technical error while performing the operation, please try again later!',
         'E200989': 'Technical error while performing the operation, please try again later!',

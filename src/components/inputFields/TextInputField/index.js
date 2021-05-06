@@ -1,11 +1,12 @@
 // @flow
 import React, {useState} from 'react';
-import {Platform, StyleSheet, TextInput, View} from 'react-native';
+import {Platform, StyleSheet, Animated, TextInput, View, TouchableOpacity} from 'react-native';
 import style from './style';
 import Text from '../../Text';
 import {AppStyles} from '../../../App.style';
 import {Util} from '../../../util';
 import {FieldLabelStyle, GetMainFieldType, SharedStyles, StyleFieldBasedOnProps} from '../_sharedStyle';
+import Icon from '../../Icons';
 
 type InputFieldProps = {
     forwardRef?: any,//this will be used to get the ref from parent
@@ -18,6 +19,7 @@ type InputFieldProps = {
     styleType: 1 | 2 | 3 | 4,
     multiline?: boolean,
     numberOfLines?: number,
+    cursorColor?:string,
     /*it will return if the field is valid and the formatted string,
     in case of invalid(false) we don't have to update currentInputValue
     */
@@ -39,10 +41,31 @@ type InputFieldProps = {
     inputFieldStyle?: any,
 };
 
-const InputField = (props: InputFieldProps) => {
-
+const InputField = (props: InputFieldProps): * => {
     const [isFocused, handleFocus] = useState(false);
     const currentInputValue = React.useRef('');
+    const [password, setPassword] = useState(false);
+    const [icon, setIcon] = useState(null);
+
+
+    React.useEffect(() => {
+        if (props.type === 'password') {
+            setPassword(true);
+            setIcon('ShowPassword');
+
+        }
+    }, []);
+
+    const actionPass = () => {
+        setPassword(!password);
+        if (icon === 'ShowPassword') {
+            setIcon('HidePassword');
+        } else {
+            setIcon('ShowPassword');
+        }
+
+    };
+
 
     const onBlur = React.useCallback((e) => {
         if (props.form) {
@@ -120,9 +143,11 @@ const InputField = (props: InputFieldProps) => {
             props.onSubmitEditing();
         }
     };
+    /* Fill 1 */
+
 
     return (
-        <View style={[props.style]}>
+        <Animated.View style={[props.style]}>
             {
                 props.label &&
                 <Text size={5} weight={'regular'} style={[SharedStyles.label, getLabelStyleFromType()]}>
@@ -144,13 +169,18 @@ const InputField = (props: InputFieldProps) => {
                     blurOnSubmit={props.blurOnSubmit}
                     multiline={props.multiline}
                     numberOfLines={props.numberOfLines}
-                    secureTextEntry={props.type === 'password'}
+                    secureTextEntry={props.type.password === true}
                     defaultValue={props.initialValue}
                     editable={!isFieldDisabled()}
                     keyboardType={props.keyboardType}
                     maxLength={props.maxLength}
+                    selectionColor={props.cursorColor || AppStyles.primary_color_3}
                     returnKeyType={props.returnKeyType}/>
+                {props.type === 'password' ? <TouchableOpacity onPress={actionPass} style={style.iconContainer}>
+                    <Icon name={`${icon}`} height={20} width={20} fill={AppStyles.primary_color_3}/>
+                </TouchableOpacity> : null}
             </View>
+
             {
                 props.form && props.form.errors && props.form.errors[props.field.name] && (props.form.touched[props.field.name] === true || props.form.submitCount > 0) ?
                     <Text size={3} weight={'light'} style={[SharedStyles.errorMessage]}>
@@ -163,7 +193,7 @@ const InputField = (props: InputFieldProps) => {
                     : null
             }
 
-        </View>
+        </Animated.View>
     );
 };
 

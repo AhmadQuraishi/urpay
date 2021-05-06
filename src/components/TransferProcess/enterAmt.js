@@ -58,7 +58,7 @@ export const TransferProcess_EnterAmt = (props: Props) => {
 
     return (
         <SliderModal ref={topUpModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
-                     heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
+                     heightSizes={[height]} selectedHeightIndex={1} isModal={false} >
 
             <Pages_EnterAmt headerTitle={props.headerTitle} txnType={getTxnType()}
                             message={TransferProcess.notURPayCustomer ? t('transfer.messages.2') : null}

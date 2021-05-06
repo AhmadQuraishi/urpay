@@ -17,7 +17,6 @@ const style = StyleSheet.create({
 
     },
     passcode: {
-        backgroundColor: "#fff",
         width: 10,
         height: 10,
         borderRadius: 10 / 2,

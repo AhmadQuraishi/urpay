@@ -116,7 +116,14 @@ export const Cards_Transaction_Details = (props) => {
   const dispute = () => {
     // dispatch(SetComingSoon(true));
     // return;
-
+    // props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE,
+    //     {Vpan:props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
+    //       amountNotEdited: props.route.params.data.amountNotEdited,
+    //       currency: props.route.params.data.currencyCode,
+    //       currencyCode:props.route.params.data.currency,
+    //       accountNumber:props.route.params.data.accountNumber,
+    //       tLogID: props.route.params.data.tLogID,
+    //       data: props.route.params.data, cardDetails: props.route.params.cardDetails });
     props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE,
       {  cardDetails: props.route.params.cardDetails
       ,vpan: props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,

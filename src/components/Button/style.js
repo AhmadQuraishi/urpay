@@ -5,16 +5,27 @@ import {Util} from "../../util";
 const btHeight = 50;
 const style = StyleSheet.create({
     mainContainer: {
-        width: '100%',
+        width:  '100%',
         alignItems: 'center',
         justifyContent: 'center',
         height: btHeight,
-        borderRadius: btHeight / 2
+        borderRadius: 10
+    },
+    mainContent:{
+       flex:1,
+
+        flexDirection:"row",
+        alignItems:"center",
+       justifyContent:"space-around",
+       // alignItems: "stretch",
+        width: '100%',
+
+
     },
     primaryContainer: {
-        borderColor: AppStyles.primary_color_2,
+        borderColor: AppStyles.primary_color_3,
         borderWidth: 0,
-        backgroundColor: AppStyles.primary_color_2,
+        backgroundColor: AppStyles.primary_color_3,
         shadowColor: AppStyles.base_color_6,
         shadowOffset: {width: 2, height: 2},
         shadowOpacity: 0.3,

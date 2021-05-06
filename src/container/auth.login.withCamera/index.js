@@ -224,25 +224,25 @@ export const Login_WithCamera = (props: Props): * => {
             <Pages_ScanQR style={{flex: 1, zIndex: 1}} showQRCode={showQRToggle} scannedQRCode={QRCodeScanned}
                           enableQRScanning={enableQRScanning}>
                 <>
-                    <AppHeader style={{position: 'absolute', top: 0, left: 0, zIndex: 100}}>
+                    <AppHeader style={{position: 'absolute', top: 0, left: 0, zIndex: 100}} withGradiant={false}>
                         <TouchableOpacity style={style.sideNavIconContainer} onPress={onMenuToggle}>
                             <Icon name={'side-menu'} width={30} height={30} fill={'#fff'}/>
                         </TouchableOpacity>
                     </AppHeader>
                     <ProfilePicture mainContainerStyle={style.profileImgContainer} profileName={userDisplayName}
                                     img={getProfileImg(profileImg)}/>
-                    <Button type={'quaternary'} label={t('authentication.login')} disabled={submitting}
+                    <Button type={'primary'} label={t('authentication.login')} disabled={submitting}
                             loading={submitting} action={onLogin}
                             style={style.loginButt}/>
                 </>
             </Pages_ScanQR>
             <Loader visible={submitting}/>
-            <Modal visible={isPasscodeVisible} animationType={'slide'}>
+            {isPasscodeVisible&&<View style={{position:'absolute',zIndex:10,height:"100%",width:"100%"}}>
                 <CustomToast>
                     <Login_WithCamera_Passcode close={closePasscodeModal}
                                                isScanningQRCode={scannedQRCodeDetails.current !== null}/>
                 </CustomToast>
-            </Modal>
+            </View>}
             {showQR && <QRModal close={showQRToggle}/>}
             <MoreOptions show={showMoreOptions} close={onMenuToggle}/>
             {

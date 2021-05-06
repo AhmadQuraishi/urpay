@@ -1,30 +1,41 @@
 // @flow
 import * as React from 'react';
-import {View, ScrollView, RefreshControl} from 'react-native';
+import {Animated, RefreshControl, ScrollView, View} from 'react-native';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useDispatch, useSelector} from 'react-redux';
-import {Dashboard_TopSection} from './topSection';
-import {Dashboard_QuickTransfers} from './quickTransfers';
-import {Dashboard_MarketPlace} from './marketPlace';
-import {Promotions} from '../../components/Promotions';
-import {Dashboard_Promotions} from './promotions';
-import {Dashboard_TransactionsList} from './transactionList';
 import {Dashboard_Tier} from './tier';
 import {Util} from '../../util';
 import {AppStyles} from '../../App.style';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import {Dashboard_NotificationPermission} from './notificationPermission';
+import {DashboardHeader} from './header';
+import Text from '../../components/Text';
+import {Dashboard_Accounts} from './accounts';
+import {Dashboard_Banner} from './banner';
+import {Dashboard_Summary} from './summary';
+import {TopupOptions} from '../topup.options';
+import CardNew from "../../components/CardNew";
 
 type Props = {};
+
+const Contents = (props) => {
+    return <View style={{width: '100%', height: 200}}>
+        <Text>{props.counter}</Text>
+    </View>;
+};
 export const Dashboard = (props: Props): any => {
     const currentOffset = React.useRef(0);
+    const bannerSize = React.useRef(Util.Functions.GetDeviceDimensions().width - 50).current;
+    const yAnimatedValue = React.useRef(new Animated.Value(0)).current;
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
     const [refreshing, setRefreshing] = React.useState(false);
     const disableTxnModalSlider = React.useRef(false);
+    const topupRef = React.useRef();
     //used to show and hide txn list
     const modalRef = React.useRef();
     // const dispatch =
+
 
     React.useEffect(() => {
         const unsubscribe = props.navigation.addListener('focus', () => {
@@ -49,25 +60,22 @@ export const Dashboard = (props: Props): any => {
      * scroll
      * @param isEmpty
      */
-    const transactionsListStatus = (isEmpty: booelan) => {
+    const transactionsListStatus = (isEmpty: boolean) => {
         if (isEmpty === false) {
             disableTxnModalSlider.current = true;
         }
     };
 
-    const handleScroll = ({nativeEvent}) => {
-        const {layoutMeasurement, contentOffset, contentSize} = nativeEvent;
-        // const scrollPosition = contentOffset.y;
-        // const reachedToTheEnd = layoutMeasurement.height + contentOffset.y >= contentSize.height - 0;
-    };
 
     return (
         <>
-            <ScrollView horizontal={false} pagingEnabled={false} bounces={true} scrollEventThrottle={16}
-                        onScroll={handleScroll}
-                        refreshControl={<RefreshControl style={{backgroundColor: AppStyles.body_bg_color_1}}
-                                                        tintColor={Util.Functions.IsIOS() ? '#fff' : AppStyles.primary_color_2}
-                                                        colors={[Util.Functions.IsIOS() ? '#fff' : AppStyles.primary_color_2]}
+            <DashboardHeader animationVar={yAnimatedValue}/>
+            <ScrollView horizontal={false} scrollEnabled={true} pagingEnabled={false} bounces={true}
+                        scrollEventThrottle={16}
+                        onScroll={Animated.event([{nativeEvent: {contentOffset: {y: yAnimatedValue}}}])}
+                        refreshControl={<RefreshControl style={{backgroundColor: AppStyles.body_bg_color_4}}
+                                                        tintColor={AppStyles.primary_color_2}
+                                                        colors={[AppStyles.primary_color_2]}
                                                         refreshing={refreshing}
                                                         onRefresh={onRefresh}/>}
                         showsVerticalScrollIndicator={false}
@@ -75,7 +83,7 @@ export const Dashboard = (props: Props): any => {
                             paddingBottom: 200 + AppStyles.tabs_height,
                             backgroundColor: AppStyles.body_bg_color_4,
                         }}>
-                <Dashboard_TopSection/>
+                {/*<Dashboard_TopSection/>*/}
                 {
                     reduxState.UserDetails.isNotificationAlertShowing &&
                     <Dashboard_NotificationPermission/>
@@ -84,11 +92,18 @@ export const Dashboard = (props: Props): any => {
                     reduxState.UserDetails.wallets[0].tier !== Util.Constants.TIERS_LIST.C &&
                     <Dashboard_Tier/>
                 }
-                <Dashboard_QuickTransfers/>
-                <Dashboard_MarketPlace/>
-                <Dashboard_Promotions/>
+                <View style={{marginTop: 40}}/>
+                <Dashboard_Banner/>
+                <Dashboard_Accounts topupRef={topupRef}/>
+                <Dashboard_Summary/>
+                {/*<Dashboard_QuickTransfers/>*/}
+                {/*<Dashboard_MarketPlace/>*/}
+                {/*<Dashboard_Promotions/>*/}
+                {/*<CardNew onPress={()=>{}} cardNum={"8765234509874321"}*/}
+                {/*         expireyDate={"Tue May 04 2021 14:47:02 GMT+0300 (+03)"}*/}
+                {/*         cardHolderName={"Modhi Aldughaiyem"} securityCode={"343"}/>*/}
             </ScrollView>
-            <Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>
+            {/*<Dashboard_TransactionsList modalRef={modalRef} txnListStatus={transactionsListStatus}/>*/}
         </>
     );
 };

@@ -39,6 +39,7 @@ export const Cards_Details = (props: Props) => {
 
 
     React.useEffect(() => {
+
         if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === '51') {
             setLockUCard('unlockCard');
             setDisabled(false);
@@ -262,7 +263,7 @@ export const Cards_Details = (props: Props) => {
                         {
                             elm.elements.map(elements => (
                                 <View style={style.functionsLine}>
-                                    <TouchableOpacity disabled={disabled}
+                                    <TouchableOpacity
                                                       onPress={elements.action} style={style.cardFunctionList}>
                                         <View>
                                             <Text style={{

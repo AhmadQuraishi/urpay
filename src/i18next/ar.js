@@ -105,7 +105,7 @@ export const ar = {
             18: 'أدخل السيرة الذاتية الصحيحة',
             19: 'For a richer and more secure experience we have enabled notifications on this device',
             20: 'For a richer and more secure experience please enable the notifications on this device',
-            21: 'Card number must be at least 13 digits',
+            21: 'Card number must be at least 16 digits',
             22: 'Device has been removed',
             23: 'Limit characters {{limit}}',
         },
@@ -602,6 +602,7 @@ export const ar = {
         'E440001': 'الاسم المستعار الذي تم إدخاله موجود بالفعل ، يرجى محاولة إدخال اسم مستعار جديد',
         'E430096':'التاريخ الذي تم إدخاله غير متطابق، يرجى ادخال تاريخ صحيح',
         "E430106":'لقد وصلت للحد الاقصى للبطاقات',
+        'E460061':'البطاقة موجودة بالفعل',
         //==============================
         'E200888': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',
         'E200989': 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',

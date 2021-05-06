@@ -3,7 +3,7 @@ import * as React from 'react';
 import {ScrollView, View, TouchableOpacity} from 'react-native';
 import API from '../../api';
 import {SliderModal_Expandable} from '../../components/SliderModal.Expandable';
-import {Dashboard_Headers} from './headers';
+import {Dashboard_Headers} from './headerText';
 import {ListView_FlatListItemTransactional} from '../../components/listView.FlatListItemTransactional';
 import {AppStyles} from '../../App.style';
 import {useDispatch, useSelector} from 'react-redux';

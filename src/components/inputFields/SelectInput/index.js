@@ -19,6 +19,7 @@ import {AppStyles} from '../../../App.style';
 import Icon from '../../Icons';
 import {SelectInput_Searchable} from './searchableList';
 import {Util} from '../../../util';
+import {ActivityIndicator} from '../../ActivityIndicator';
 
 
 type Props = {
@@ -29,6 +30,7 @@ type Props = {
     field?: any,
     placeholder?: string,
     options: Array<{ label: string, value: string }>,
+    isLoading?: boolean,
     styleType: number,
     style?: any,
     inputFieldStyle?: any,
@@ -40,7 +42,7 @@ type Props = {
     onCancel: ()=>void,
 };
 
-export const SelectInput = (props: Props) => {
+export const SelectInput = (props: Props): * => {
     const [showPicker, setShowPicker] = React.useState(false);
     const [iosValue, setIOSValue] = React.useState(props.form?.values[props.field.name]);
     const {t} = useTranslation();
@@ -198,10 +200,15 @@ export const SelectInput = (props: Props) => {
                         justifyContent: 'space-between',
                         alignItems: 'center',
                     }, props.inputFieldStyle]}>
-                        <Text
-                            style={[SharedStyles.selectInputField, props.inputFieldFontStyle]}>
-                            {props.field ? getSelectedValue(props.field.value) : getSelectedValue(props.selectedValue)}
-                        </Text>
+                        {
+                            props.isLoading === true ?
+                                <ActivityIndicator color={AppStyles.primary_color_3} size={'small'}/>
+                                :
+                                <Text
+                                    style={[SharedStyles.selectInputField, props.inputFieldFontStyle]}>
+                                    {props.field ? getSelectedValue(props.field.value) : getSelectedValue(props.selectedValue)}
+                                </Text>
+                        }
                         <Icon name={'DownArrow'} width={10} height={10} fill={AppStyles.base_color_1}
                               style={{marginRight: 5}}/>
                     </View>

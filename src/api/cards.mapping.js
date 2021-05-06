@@ -1704,9 +1704,9 @@ class CardsMapping {
     addCardAccountCurrencyReq(req: AddCardAccountCurrencyReqType) {
         return ({
             Vpan: req.vpan,
-            addedCurrency: req.addedCurrency,
-            walletNumber: req.walletNumber,
-            walletCurrency: req.walletCurrency,
+            AddedCurrency: req.addedCurrency,
+            WalletNumber: req.walletNumber,
+            WalletCurrency: req.walletCurrency,
         });
     };
 
@@ -1750,7 +1750,7 @@ class CardsMapping {
                 currenciesList: body.currencyAndFeesDetailsList.map(currency => {
                     return ({
                         code: currency.Currency?.AlphaCode,
-                        feeAmount: currency.FeeAmount?.amount,
+                        feeAmount: currency.FeeAmount?.Amount,
                         feeCurrency: currency.FeeAmount?.Currency?.AlphaCode,
                     });
 

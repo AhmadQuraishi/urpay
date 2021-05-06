@@ -147,7 +147,7 @@ export const _AccountsList = (props: Props): * => {
     };
 
     const _onAccountChange = (index: number) => {
-        if (index === 0) {
+        if (index === 1 || index === 0) {
             props.setIsWallet(true);
         } else {
             props.setIsWallet(false);
@@ -171,6 +171,7 @@ export const _AccountsList = (props: Props): * => {
         );
     };
 
+
     const cardsList = [
         {
             id: 'add',
@@ -189,11 +190,6 @@ export const _AccountsList = (props: Props): * => {
         ...accountsList === null ? [] : accountsList.map(x => _cardContent),
     ];
 
-    const onCancel = () => {
-
-    };
-
-
     return (
         <>
             <View>
@@ -207,7 +203,7 @@ export const _AccountsList = (props: Props): * => {
                                      contentList={contentList}/>
                 }
             </View>
-            <AccountsListAddNew vpan={vpan.current}/>
+            <AccountsListAddNew vpan={vpan.current} refreshList={_getAccountsList}/>
         </>
     );
 };

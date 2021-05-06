@@ -10,27 +10,19 @@ import {Util} from '../../util';
 
 type Props = {
     header: string,
+    isOpen: boolean,
+    close: ()=>void,
 };
 export const SliderModalNew = (props: Props) => {
-    const [isOpen, setIsOpen] = React.useState(false);
 
-    React.useEffect(() => {
-        DeviceEventEmitter.addListener(Util.Constants.EVENTS_LIST.ADD_NEW_CURRENCY, () => {
-            open();
-        });
-    }, []);
-
-    const open = () => {
-        setIsOpen(true);
-    };
     const close = () => {
         Util.Functions.LayoutAnimation('easeInEaseOut');
-        setIsOpen(false);
+        props.close();
     };
 
 
     return (
-        <Modal visible={isOpen} transparent={true} animationType={'slide'}>
+        <Modal visible={props.isOpen} transparent={true} animationType={'slide'}>
             <CustomToast isParent={false}>
                 <BlurContainer blurAmount={1} type={'dark'}
                                style={{width: '100%', height: '100%', position: 'absolute'}}>
@@ -41,7 +33,7 @@ export const SliderModalNew = (props: Props) => {
                             <View>
                                 <_CardHeader close={close} header={props.header}/>
                                 {
-                                    isOpen === true ? props.children : null
+                                    props.isOpen === true ? props.children : null
                                 }
                             </View>
                         </View>
@@ -51,3 +43,4 @@ export const SliderModalNew = (props: Props) => {
         </Modal>
     );
 };
+

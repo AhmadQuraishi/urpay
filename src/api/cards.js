@@ -449,7 +449,7 @@ class Cards extends CardsMapping {
     }
 
     async addCardAccountCurrency(req: AddCardAccountCurrencyReqType): any {
-        const FUNCTION_URL = `v1/accounts/currencies`;
+        const FUNCTION_URL = `v1/cards/accounts/currencies`;
 
         const requestData = this.addCardAccountCurrencyReq(req);
         const msgRqHdr: APIHeaderType = {};
@@ -466,9 +466,9 @@ class Cards extends CardsMapping {
     }
 
     async getCardAllowedCurrency(req: AddCardAccountCurrencyReqType): any {
-        const FUNCTION_URL = `v1/accounts/currencies`;
+        const FUNCTION_URL = `v1/cards/accounts/currencies`;
 
-        const requestData = this.addCardAccountCurrencyReq(req);
+        const requestData = this.getCardAllowedCurrencyReqType(req);
         const msgRqHdr: APIHeaderType = {};
 
         try {
@@ -476,7 +476,7 @@ class Cards extends CardsMapping {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
-            return Promise.resolve(this.addCardAccountCurrencyRes(response));
+            return Promise.resolve(this.getCardAllowedCurrencyResType(response));
         } catch (e) {
             return Promise.reject(e);
         }

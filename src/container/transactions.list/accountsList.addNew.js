@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
+import {DeviceEventEmitter, View} from 'react-native';
 import API from '../../api';
 import style from './accountList.addNew.style';
 import Card from '../../components/Card';
@@ -10,14 +10,56 @@ import Text from '../../components/Text';
 import {AppStyles} from '../../App.style';
 import {Amount} from '../../components/Amount';
 import {ConfirmSlider} from '../../components/ConfirmSlider';
+import {Util} from '../../util';
+import {useDispatch, useSelector} from 'react-redux';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {SetToast} from '../../redux/redux.actions/setToast';
 
-type Props = {};
+type Props = {
+    vpan: string,
+};
 export const AccountsListAddNew = (props: Props) => {
+    const reduxState: ReducerTypes = useSelector(state => state);
+    const dispatch = useDispatch();
     const [selectedCurrency, setSelectedCurrency] = React.useState(null);
+    const [isModalOpen, setIsModalOpen] = React.useState(false);
+    const [currenciesList, setCurrenciesList] = React.useState(null);
 
     React.useEffect(() => {
-        // API.API_Calls.Cards.getCardAllowedCurrency({vpan:})
+        //handle add account click
+        const event = DeviceEventEmitter.addListener(Util.Constants.EVENTS_LIST.ADD_NEW_CURRENCY, () => {
+            setIsModalOpen(true);
+        });
+        return (() => {
+            event.remove();
+        });
     }, []);
+
+    React.useEffect(() => {
+        if (isModalOpen === true) {
+            getCurrenciesList();
+        }
+    }, [isModalOpen]);
+
+    const getCurrenciesList = async () => {
+        try {
+            const response = await API.API_Calls.Cards.getCardAllowedCurrency({vpan: props.vpan});
+            if (response.withError === true) {
+                dispatch(SetToast('Not able to get currencies list', 'danger'));
+                //close modal if we are not able to get the list
+                setIsModalOpen(false);
+                return;
+            }
+            const currencies = response.body.currenciesList.map(x => ({
+                label: x.code.toUpperCase(),
+                value: x.code,
+
+            }));
+            setCurrenciesList(currencies);
+        } catch (e) {
+            console.log(e);
+        }
+    };
 
     const optionsList = [
         {label: 'SAR', value: 'sar'},
@@ -26,7 +68,7 @@ export const AccountsListAddNew = (props: Props) => {
     ];
 
     const onCancel = () => {
-        console.log('----> Cancel');
+        setIsModalOpen(false);
     };
 
     const onValueChanged = (value) => {
@@ -38,12 +80,12 @@ export const AccountsListAddNew = (props: Props) => {
     };
 
     return (
-        <SliderModalNew header={'Add New Currency'}>
+        <SliderModalNew isOpen={isModalOpen} close={onCancel} header={'Add New Currency'}>
             <View style={style.mainContainer}>
                 <Card style={{marginBottom: 10, paddingVertical: 20}}>
-                    <SelectInput selectedValue={selectedCurrency} onCancel={onCancel}
-                                 label={'Select new account currency'}
-                                 options={optionsList} onValueChange={onValueChanged} name={'newCurrency'}/>
+                    <SelectInput selectedValue={selectedCurrency}
+                                 label={'Select new account currency'} isLoading={currenciesList === null}
+                                 options={currenciesList} onValueChange={onValueChanged} name={'newCurrency'}/>
                     <View style={{
                         flexDirection: 'row',
                         alignItems: 'center',

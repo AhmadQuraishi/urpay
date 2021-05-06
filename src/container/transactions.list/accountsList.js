@@ -31,7 +31,6 @@ type Props = {
 export const _AccountsList = (props: Props): * => {
     const navigation = useNavigation();
     const reduxState: ReducerTypes = useSelector(state => state);
-    const [topupOptionsOpen, setTopupOptionsOpen] = React.useState(false);
     const dispatch = useDispatch();
     const [accountsList, setAccountsList] = React.useState<AccountsListType[]>(null);
     const vpan = React.useRef();
@@ -97,7 +96,7 @@ export const _AccountsList = (props: Props): * => {
 
     const _cardContent = ({index}): * => {
         //this is for main account
-        if (index === 0) {
+        if (index === 0 || index === 1) {
             return (
                 <View style={style.cardContent}>
                     <View style={style.cardContentContainer}>
@@ -186,6 +185,7 @@ export const _AccountsList = (props: Props): * => {
 
     const contentList = [
         _cardContent,
+        _cardContent,
         ...accountsList === null ? [] : accountsList.map(x => _cardContent),
     ];
 
@@ -207,7 +207,7 @@ export const _AccountsList = (props: Props): * => {
                                      contentList={contentList}/>
                 }
             </View>
-            <AccountsListAddNew/>
+            <AccountsListAddNew vpan={vpan.current}/>
         </>
     );
 };

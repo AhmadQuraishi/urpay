@@ -14,6 +14,8 @@ import PageContainer from "../../components/PageContainer";
 import { AppHeader } from "../../components/AppHeader";
 import { useTranslation } from "react-i18next";
 import firebase from "firebase";
+import moment from "moment";
+import * as _ from "lodash";
 import Pages_ContactsList from "../../components/Pages.ContactsList";
 import Icon from "../../components/Icons";
 import { PrivateRoutes } from "../../routes/RoutesList";
@@ -38,13 +40,14 @@ export const Chat = (props: Props) => {
   const [allUsers, setAllUsers] = React.useState([]);
   const [readStatus, setReadStatus] = React.useState(true);
   // const [lastMessage, setLastMessage] = React.useState(null)
+  const  usersList = [];
 
 
   // const [counter, setCounter] = React.useState(null);
   console.log("this is contact list", selectedContact);
 
   React.useEffect(() => {
-    allUserList()
+    allUserList();
     // let numberX;
     // /* this should return the list of the contact that the user previously had a chat with
     // *  */
@@ -113,81 +116,159 @@ export const Chat = (props: Props) => {
     // setUsers(usersList);
 
   }, [selectedContact]);
-
-  const allUserList = async () =>{
+  const convertTime = time => {
+    const momentDate = moment(time);
+    return moment(momentDate).calendar(null, {
+      lastDay: "[Yesterday]",
+      sameDay: "h:mm a",
+      nextDay: "[Tomorrow]",
+      lastWeek: "[last] dddd",
+      nextWeek: "dddd",
+      sameElse: "DD-MM-YYYY",
+    });
+    // let d = new Date(time);
+    // let c = new Date();
+    // // let result="";
+    // // the day and month
+    //
+    // //
+    // // let result = (d.getHours() < 10 ? "0" : "") + d.getHours() + ":";
+    // // if(d.getHours()<13){
+    // //  let result = (d.getHours() < 10 ? "0" : "") + d.getHours() + ":";
+    // // // }
+    // //
+    // // result += (d.getMinutes() < 10 ? "0" : "") + d.getMinutes();
+    // // if (c.getDay() !== d.getDay()) {
+    // //   result = d.getDay() + "/" + d.getMonth() + " " + result;
+    // // }
+    // let result = moment(time).format("h:mm")
+  };
+  const allUserList = async () => {
     return new Promise(async (resolve, reject) => {
       try {
         let numberX;
         /* this should return the list of the contact that the user previously had a chat with
         *  */
         const yourMobileNumber = reduxState.UserDetails.mobile;
-        let usersList = [];
+
         const allList = [];
-        let numberOfUnread;
-        let lastMessage;
-        let messageTime;
-        for (let i = 0; i < reduxState.ContactsList.length; i++) {
-          if (reduxState.ContactsList[i].isURPay) {
-            let phoneNumber = reduxState.ContactsList[i].mobile;
-            let fullName = reduxState.ContactsList[i].fullName;
-            const previousChat = firebase.database()
-              .ref("messages");
-            await previousChat.child(yourMobileNumber)
-              .child(reduxState.ContactsList[i].mobile)
-              .orderByChild("readStatus").equalTo(false)
-              .limitToLast(20)
-              .on("value", function(snapshot) {
-                console.log("inside func+++++", snapshot.numChildren());
-                console.log("inside func+++++", snapshot);
-                numberOfUnread = snapshot.numChildren();
-              });
-            await previousChat.child(yourMobileNumber)
-              .child(reduxState.ContactsList[i].mobile)
-              .limitToLast(1)
-              .on("value", function(snapshot) {
-                snapshot.forEach(element => {
-                  // setLastMessage(element.val().message) ;
-                  lastMessage = element.val().message
-                  // messageTime = element.val().time;
-                  console.log("message---------------", element.val());
-                  // console.log("this is userslist----------", usersList);
-                });
-              });
-            console.log("last message", lastMessage);
-            if (lastMessage !== "") {
-              usersList.push({
-                name: fullName,
-                mobile: phoneNumber,
-                readStatus: readStatus,
-                counter: numberOfUnread,
-                lastMessage: lastMessage,
-              });
+        let numberOfUnread = 0;
+        let lastMessage = "";
+        let lastMessageTime = null;
+        const previousChat = firebase.database()
+          .ref("messages");
+        previousChat.child(yourMobileNumber).once("value", async function(snapshot) {
+          // console.log("-----all children", snapshot);
+          let userObject = {};
+          let unread = 0;
+          //todo optimization
+          snapshot.forEach( element => {
+            // console.log("=====one element", element.key);
+            const newUser = _.find(reduxState.ContactsList, function(o) {
+
+              // console.log(o.mobile);
+              return o.mobile === element.key;
+            });
+            console.log("===== newUser", newUser);
+            if (newUser == undefined) {
+
+              userObject.name = element.key
 
             }
-            // setLastMessage(null);
-            lastMessage = "";
-          }
-        }
-        console.log("j--------->", usersList);
+            else{
+              userObject.name= newUser.fullName
+            }
+            userObject.mobile = element.key;
+            // console.log("====== unread",element.ref.equalTo(false))
+
+            // element.val().equalTo(false)
+            element.forEach(innerElement => {
+              console.log("_____inner", innerElement.val()["readStatus"]);
+              if (innerElement.val()["readStatus"] === false) {
+
+                unread++;
+
+              }
+
+            });
+
+            userObject.counter = unread;
+            getLastMessage(element.ref,userObject);
+
+
+
+
+
+
+          });
+          console.log("list++++++++", usersList);
+        });
+        // for (let i = 0; i < reduxState.ContactsList.length; i++) {
+        //   if (reduxState.ContactsList[i].isURPay) {
+        //     let phoneNumber = reduxState.ContactsList[i].mobile;
+        //     let fullName = reduxState.ContactsList[i].fullName;
+        //
+        //     await previousChat.child(yourMobileNumber)
+        //       // .child(reduxState.ContactsList[i].mobile)
+        //       .orderByChild("readStatus").equalTo(false)
+        //       .limitToLast(20)
+        //       .once("value", function(snapshot) {
+        //         console.log("inside func+++++", snapshot.numChildren());
+        //         console.log("inside func+++++", snapshot);
+        //         numberOfUnread = snapshot.numChildren();
+        //       });
+        //     await previousChat.child(yourMobileNumber)
+        //       .child(reduxState.ContactsList[i].mobile)
+        //       .limitToLast(1)
+        //       .once("value", function(snapshot) {
+        //         snapshot.forEach(element => {
+        //           // setLastMessage(element.val().message) ;
+        //           lastMessage = element.val().message;
+        //           lastMessageTime = convertTime(element.val().time);
+        //           console.log("-------time", lastMessageTime);
+        //
+        //         });
+        //       });
+        //     if (lastMessage !== "") {
+        //       usersList.push({
+        //         name: fullName,
+        //         mobile: phoneNumber,
+        //         // readStatus: readStatus,
+        //         counter: numberOfUnread,
+        //         lastMessage: lastMessage,
+        //         lastMessageTime: lastMessageTime,
+        //       });
+        //       console.log("------> user list", usersList);
+        //
+        //     }
+        //     lastMessage = "";
+        //   }
+        // }
         setUsers(usersList);
         resolve();
-      } catch (e){
+      } catch (e) {
         console.log(e);
         resolve();
       }
-    })
+    });
   };
-  // const addLastMessage =(snapshot)=>{
-  //   snapshot.forEach(element => {
-  //     // setLastMessage(element.val().message) ;
-  //     lastMessage = element.val().message
-  //     // messageTime = element.val().time;
-  //     console.log("message---------------", element.val());
-  //     // console.log("this is userslist----------", usersList);
-  //   });
-  //
-  // }
-  // const assign
+
+
+  const getLastMessage=async(ref:string,userObject:Object)=>{
+
+      try {
+    const lastMS = await ref.limitToLast(1).get();
+        userObject.lastMessage = lastMS.val()[Object.keys(lastMS.val())[0]].message;
+        userObject.lastMessageTime= convertTime(lastMS.val()[Object.keys(lastMS.val())[0]].time);
+    console.log("++++++", lastMS.val()[Object.keys(lastMS.val())[0]].message)
+        console.log(userObject)
+        usersList.push(userObject)
+
+  }
+  catch (e) {
+
+    console.log(e);
+  }}
   const addNewContactToggle = () => {
     setIsContactsOpen(!isContactsOpen);
   };
@@ -196,11 +277,9 @@ export const Chat = (props: Props) => {
   }, []);
 
   const onNamePress = (item) => {
-    console.log("inside name press -----", item);
     props.navigation.navigate("Chat_Item", { selectedContact: item });
   };
   const closeContactPage = (contacts) => {
-    console.log("----Contacts: ", contacts);
     if (contacts) {
       props.navigation.navigate("Chat_Item", { selectedContact: contacts });
     }
@@ -208,7 +287,6 @@ export const Chat = (props: Props) => {
   };
 
   const renderRow = ({ item }) => {
-    console.log("this is the last massage", item);
     return (
       <View>
         <TouchableOpacity
@@ -225,6 +303,11 @@ export const Chat = (props: Props) => {
           <View>
             <Text>
               {item.lastMessage}
+            </Text>
+          </View>
+          <View>
+            <Text>
+              {item.lastMessageTime}
             </Text>
           </View>
         </TouchableOpacity>

@@ -31,6 +31,7 @@ export const Chat_Item = (props: Props) => {
   const [textMessage, setTextMessage] = React.useState("");
   //need to include messageList state as array such as
   const [messageList, setMessageList] = React.useState([]);
+
   // const [otherChat, setOtherChat] = React.useState("");
   // const [readStatus, setReadStatus] = React.useState("");
   const dispatch = useDispatch();
@@ -61,7 +62,9 @@ export const Chat_Item = (props: Props) => {
     });
   }, []);
   const goBack = React.useCallback(() => {
-    props.navigation.goBack();
+    return(props.navigation.reset({index: 0, routes: [{name: 'Chat'}]}))
+
+
   }, []);
   let { height, width } = Dimensions.get("window");
   React.useEffect(() => {

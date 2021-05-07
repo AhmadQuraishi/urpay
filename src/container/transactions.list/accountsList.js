@@ -34,6 +34,7 @@ export const _AccountsList = (props: Props): * => {
     const dispatch = useDispatch();
     const [accountsList, setAccountsList] = React.useState<AccountsListType[]>(null);
     const vpan = React.useRef();
+    const selectedCardIndex = React.useRef(null);
 
 
     React.useEffect(() => {
@@ -94,6 +95,26 @@ export const _AccountsList = (props: Props): * => {
         }
     };
 
+
+    const _removeAccount = async () => {
+        const accountNumber = accountsList[selectedCardIndex.current].accountNum;
+        try {
+            const response = await API.API_Calls.Cards.removeCardAccountCurrency({
+                accountNumber: accountNumber,
+                vpan: vpan.current,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast('Not able to remove the account', 'danger'));
+                return;
+            }
+            dispatch(SetToast('Account has been removed successfully', 'danger'));
+            _getAccountsList();
+        } catch (e) {
+            console.log(e);
+            dispatch(SetToast('Not able to remove the account', 'danger'));
+        }
+    };
+
     const _cardContent = ({index}): * => {
         //this is for main account
         if (index === 0 || index === 1) {
@@ -141,12 +162,24 @@ export const _AccountsList = (props: Props): * => {
             <Card_Main_Container style={{width: '100%', height: '100%'}}
                                  leftTitleBottom={Util.Functions.MoneyFormat(account.balance)}
                                  leftTitleBottomExt={account.currency}
-                                 leftTitleTop={account.label}
+                                 leftTitleTop={account.label} iconAction={_moreMenuAction}
                                  rightTitleTop={account.showingAccount}/>
         );
     };
 
+
+    const _moreMenuAction = (actionType: 'remove') => {
+        if (actionType === 'remove') {
+            Util.Functions.Alert('Remove', 'Are you sure you want to delete this account?', 'aa', 'Yes', 'Cancel', (id, isSuccess) => {
+                if (isSuccess === true) {
+                    _removeAccount();
+                }
+            });
+        }
+    };
+
     const _onAccountChange = (index: number) => {
+        selectedCardIndex.current = index;
         if (index === 1 || index === 0) {
             props.setIsWallet(true);
         } else {

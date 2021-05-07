@@ -38,7 +38,10 @@ import type {
     ExecuteCardUnLoadReqType,
     CardExchangeCurrencyReqType,
     CardIssuanceValidateReqType,
-    CardAuthParamUpdateReqType, AddCardAccountCurrencyReqType, GetCardAllowedCurrencyReqType,
+    CardAuthParamUpdateReqType,
+    AddCardAccountCurrencyReqType,
+    GetCardAllowedCurrencyReqType,
+    RemoveCardAccountCurrencyReqType,
 } from './cards.types';
 import moment from 'moment';
 import {object} from 'yup';
@@ -1756,6 +1759,30 @@ class CardsMapping {
 
                 }),
             },
+        });
+    };
+
+    removeCardAccountCurrencyReq(req: RemoveCardAccountCurrencyReqType) {
+        return ({
+            Vpan: req.vpan,
+            AccountNumber: req.accountNumber,
+        });
+    };
+
+    removeCardAccountCurrencyRes(res) {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: {},
         });
     };
 

@@ -21,7 +21,7 @@ import type {
     ExecuteCardUnLoadReqType,
     CardExchangeCurrencyReqType,
     CardIssuanceValidateReqType,
-    CardAuthParamUpdateReqType, AddCardAccountCurrencyReqType,
+    CardAuthParamUpdateReqType, AddCardAccountCurrencyReqType, RemoveCardAccountCurrencyReqType,
 } from './cards.types';
 import type {APIConstantsInterface} from './_constants.types';
 import type {MoneyRequestCreateReqType} from './moneyRequest.types';
@@ -477,6 +477,23 @@ class Cards extends CardsMapping {
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
             }, {}, msgRqHdr, requestData);
             return Promise.resolve(this.getCardAllowedCurrencyResType(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async removeCardAccountCurrency(req: RemoveCardAccountCurrencyReqType): any {
+        const FUNCTION_URL = `v1/cards/accounts/currencies`;
+
+        const requestData = this.removeCardAccountCurrencyReq(req);
+        const msgRqHdr: APIHeaderType = {};
+
+        try {
+            const response = await this.CallAPI('delete', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
+            }, {}, msgRqHdr, requestData);
+            return Promise.resolve(this.removeCardAccountCurrencyRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

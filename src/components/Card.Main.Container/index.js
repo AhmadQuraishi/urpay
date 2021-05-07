@@ -26,7 +26,7 @@ export const Card_Main_Container = (props: Props) => {
     const [left, setLeft] = React.useState(null);
 
     const remove = () => {
-        console.log('REMOVE');
+        props.iconAction('remove');
     };
 
     return (

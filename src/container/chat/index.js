@@ -25,6 +25,7 @@ type Props = {
   navigation: any,
 };
 export const Chat = (props: Props) => {
+  const {navigation} = props;
   const { t } = useTranslation();
   const [person, setPerson] = React.useState({ name: "", phone: "" });
   const [textMessage, setTextMessage] = React.useState(null);
@@ -157,7 +158,7 @@ export const Chat = (props: Props) => {
         let lastMessageTime = null;
         const previousChat = firebase.database()
           .ref("messages");
-        previousChat.child(yourMobileNumber).once("value", async function(snapshot) {
+        previousChat.child(yourMobileNumber).on("value", async function(snapshot) {
           // console.log("-----all children", snapshot);
           let userObject = {};
           let unread = 0;
@@ -169,13 +170,14 @@ export const Chat = (props: Props) => {
               // console.log(o.mobile);
               return o.mobile === element.key;
             });
-            console.log("===== newUser", newUser);
+            console.log("===== newUser", element.key, newUser.fullName);
             if (newUser == undefined) {
 
               userObject.name = element.key
 
             }
             else{
+              console.log("inside else");
               userObject.name= newUser.fullName
             }
             userObject.mobile = element.key;
@@ -261,7 +263,7 @@ export const Chat = (props: Props) => {
         userObject.lastMessage = lastMS.val()[Object.keys(lastMS.val())[0]].message;
         userObject.lastMessageTime= convertTime(lastMS.val()[Object.keys(lastMS.val())[0]].time);
     console.log("++++++", lastMS.val()[Object.keys(lastMS.val())[0]].message)
-        console.log(userObject)
+        console.log("0000000000",userObject)
         usersList.push(userObject)
 
   }

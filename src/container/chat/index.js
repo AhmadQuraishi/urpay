@@ -25,7 +25,7 @@ type Props = {
   navigation: any,
 };
 export const Chat = (props: Props) => {
-  const {navigation} = props;
+  const { navigation } = props;
   const { t } = useTranslation();
   const [person, setPerson] = React.useState({ name: "", phone: "" });
   const [textMessage, setTextMessage] = React.useState(null);
@@ -41,7 +41,7 @@ export const Chat = (props: Props) => {
   const [allUsers, setAllUsers] = React.useState([]);
   const [readStatus, setReadStatus] = React.useState(true);
   // const [lastMessage, setLastMessage] = React.useState(null)
-  const  usersList = [];
+  const usersList = [];
 
 
   // const [counter, setCounter] = React.useState(null);
@@ -160,31 +160,32 @@ export const Chat = (props: Props) => {
           .ref("messages");
         previousChat.child(yourMobileNumber).on("value", async function(snapshot) {
           // console.log("-----all children", snapshot);
-          let userObject = {};
-          let unread = 0;
+          // let userObject = {};
+
           //todo optimization
-          snapshot.forEach( element => {
+          snapshot.forEach(element => {
+            let userObject = {};
             // console.log("=====one element", element.key);
             const newUser = _.find(reduxState.ContactsList, function(o) {
 
               // console.log(o.mobile);
               return o.mobile === element.key;
             });
-            console.log("===== newUser", element.key, newUser.fullName);
             if (newUser == undefined) {
 
-              userObject.name = element.key
+              userObject.name = element.key;
 
-            }
-            else{
+            } else {
               console.log("inside else");
-              userObject.name= newUser.fullName
+              userObject.name = newUser.fullName;
             }
             userObject.mobile = element.key;
             // console.log("====== unread",element.ref.equalTo(false))
 
             // element.val().equalTo(false)
+            let unread = 0;
             element.forEach(innerElement => {
+
               console.log("_____inner", innerElement.val()["readStatus"]);
               if (innerElement.val()["readStatus"] === false) {
 
@@ -195,11 +196,8 @@ export const Chat = (props: Props) => {
             });
 
             userObject.counter = unread;
-            getLastMessage(element.ref,userObject);
-
-
-
-
+            console.log("before get last", userObject);
+            getLastMessage(element.ref, userObject);
 
 
           });
@@ -256,21 +254,21 @@ export const Chat = (props: Props) => {
   };
 
 
-  const getLastMessage=async(ref:string,userObject:Object)=>{
+  const getLastMessage = async (ref: string, userObject: Object) => {
 
-      try {
-    const lastMS = await ref.limitToLast(1).get();
-        userObject.lastMessage = lastMS.val()[Object.keys(lastMS.val())[0]].message;
-        userObject.lastMessageTime= convertTime(lastMS.val()[Object.keys(lastMS.val())[0]].time);
-    console.log("++++++", lastMS.val()[Object.keys(lastMS.val())[0]].message)
-        console.log("0000000000",userObject)
-        usersList.push(userObject)
+    try {
+      const lastMS = await ref.limitToLast(1).get();
+      userObject.lastMessage = lastMS.val()[Object.keys(lastMS.val())[0]].message;
+      userObject.lastMessageTime = convertTime(lastMS.val()[Object.keys(lastMS.val())[0]].time);
+      console.log("++++++", lastMS.val()[Object.keys(lastMS.val())[0]].message);
+      console.log("0000000000", userObject);
+      usersList.push(userObject);
 
-  }
-  catch (e) {
+    } catch (e) {
 
-    console.log(e);
-  }}
+      console.log(e);
+    }
+  };
   const addNewContactToggle = () => {
     setIsContactsOpen(!isContactsOpen);
   };

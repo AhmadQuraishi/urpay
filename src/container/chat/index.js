@@ -24,7 +24,7 @@ import { PrivateRoutes } from "../../routes/RoutesList";
 type Props = {
   navigation: any,
 };
-export const Chat = (props: Props) => {
+export const Chat = (props) => {
   const { navigation } = props;
   const { t } = useTranslation();
   const [person, setPerson] = React.useState({ name: "", phone: "" });
@@ -40,7 +40,7 @@ export const Chat = (props: Props) => {
   const [otherPersonName, setOtherPersonName] = React.useState("");
   const [allUsers, setAllUsers] = React.useState([]);
   const [readStatus, setReadStatus] = React.useState(true);
-  // const [lastMessage, setLastMessage] = React.useState(null)
+  const [loading, setLoading] = React.useState(false);
   const usersList = [];
 
 
@@ -49,6 +49,9 @@ export const Chat = (props: Props) => {
 
   React.useEffect(() => {
     allUserList();
+    setTimeout(() => setUsers(usersList), 2000);
+      // setUsers(usersList);
+
     // let numberX;
     // /* this should return the list of the contact that the user previously had a chat with
     // *  */
@@ -117,6 +120,7 @@ export const Chat = (props: Props) => {
     // setUsers(usersList);
 
   }, [selectedContact]);
+
   const convertTime = time => {
     const momentDate = moment(time);
     return moment(momentDate).calendar(null, {
@@ -244,7 +248,9 @@ export const Chat = (props: Props) => {
         //     lastMessage = "";
         //   }
         // }
-        setUsers(usersList);
+        // setTimeout(() => setUsers(usersList),  10000);
+
+
         resolve();
       } catch (e) {
         console.log(e);
@@ -272,6 +278,9 @@ export const Chat = (props: Props) => {
   const addNewContactToggle = () => {
     setIsContactsOpen(!isContactsOpen);
   };
+  // const goBack = React.useCallback(() => {
+  //   props.navigation.goBack();
+  // }, []);
   const goBack = React.useCallback(() => {
     props.navigation.goBack();
   }, []);
@@ -285,7 +294,6 @@ export const Chat = (props: Props) => {
     }
     contactsListRef.current.onClose();
   };
-
   const renderRow = ({ item }) => {
     return (
       <View>

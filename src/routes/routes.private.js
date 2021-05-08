@@ -103,6 +103,7 @@ const DashboardRoutes = () => {
             <StackNavigation.Screen name={'Registration_AbsherVerification_OTP'}
                                     component={Registration_AbsherVerification_OTP}/>
             <StackNavigation.Screen name={'mgCancel'} component={Moneygram_Cancel}/>
+            <StackNavigation.Screen name={'mgAmend'} component={Moneygram_Amend}/>
         </StackNavigation.Navigator>
     );
 };

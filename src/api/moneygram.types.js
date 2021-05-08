@@ -114,6 +114,7 @@ export type GetMoneyGramLookupResType =
     }
 
 export type  ValidateMoneyGramTransferReqType = {
+    beneficiaryId: string,
     sourceConsumerId?: string,
     sourceWalletNumber?: string,
     deliveryOption?: string,

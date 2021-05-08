@@ -1110,7 +1110,7 @@ class Functions {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
                 } else if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY) {
                     icon = {icon: 'ApplePay', bg: AppStyles.base_color_10, color: 'black'};
-                }else {
+                } else {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_1, color: AppStyles.primary_color_2};
                 }
                 showData = {
@@ -1126,7 +1126,7 @@ class Functions {
                 };
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY:
-               icon = {icon: 'Loyalty', bg: AppStyles.base_color_10, color:  AppStyles.primary_color_2};
+                icon = {icon: 'Loyalty', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
                 showData = {
                     id: txnData.transactionReferenceId,
                     title: `${this.GetTxnType(txnData.transactionRequestType)}`,
@@ -1434,6 +1434,7 @@ class Functions {
                 dateTimeFormat = moment(txnData.moneygramTransactionInfo.transactionDateAndTime).format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.walletTransactionInfo.transactionRequestType}`);
                 const allowedToCancel = ['PRCSS', 'AVAIL', 'AFR'].indexOf(txnData.moneygramTransactionInfo.transactionStatus) > -1;
+                const allowedToAmend = ['PRCSS', 'AVAIL', 'AFR'].indexOf(txnData.moneygramTransactionInfo.transactionStatus) > -1;
                 finalData = {
                     id: txnData.walletTransactionInfo.transactionReferenceNumber,
                     topContainer: [
@@ -1504,7 +1505,11 @@ class Functions {
                             value2: txnData.moneygramTransactionInfo.receiveAmountInfo.totalReceiveTaxes,
                         },
                     ],
-                    actionsList: [Constants.ACTIONS_LIST.SHARE, ...allowedToCancel === true ? [Constants.ACTIONS_LIST.MONEYGRAM_CANCEL] : []],
+                    actionsList: [
+                        Constants.ACTIONS_LIST.SHARE,
+                        ...allowedToCancel === true ? [Constants.ACTIONS_LIST.MONEYGRAM_CANCEL] : [],
+                        ...allowedToAmend === true ? [Constants.ACTIONS_LIST.MONEYGRAM_AMEND] : [],
+                    ],
                 };
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_SARIE:

@@ -173,7 +173,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 setSendToDetails({
                     value1: 'New Card Issuance',
                     value2: _.find(Util.Constants.CARDS_PRODUCTS_LIST, {id: props.sendTo.cardProduct}).title,
-                  //  value3: props.sendTo.embossingName,
+                    //  value3: props.sendTo.embossingName,
                     value4: props.sendTo.applicationAddress.city || '---',
                 });
             } else {
@@ -231,7 +231,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
 
         return new Promise((resolve) => {
             resolve();
-            console.log("here we are");
+            console.log('here we are');
             enterAmtScreenDetails.current = extraDetails;
             const amount = Util.Functions.MoneyFormatRemove(formattedAmt);
             setEnteredAmount(amount);
@@ -496,6 +496,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         } else if (props.transferType === 'internationalBenef') {
             try {
                 const response = await API.API_Calls.MoneyGram.validateMoneyGramTransfer({
+                    beneficiaryId: props.sendTo.id,
                     sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
                     sourceConsumerId: reduxState.UserDetails.consumerId,
                     deliveryOption: props.sendTo.deliveryOption,

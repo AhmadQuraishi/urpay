@@ -29,28 +29,11 @@ export const Chat_Item = (props: Props) => {
   const reduxState: ReducerTypes = useSelector(state => state);
   const mobileNumber = reduxState.UserDetails.mobile;
   const [textMessage, setTextMessage] = React.useState("");
-  //need to include messageList state as array such as
   const [messageList, setMessageList] = React.useState([]);
-
-  // const [otherChat, setOtherChat] = React.useState("");
-  // const [readStatus, setReadStatus] = React.useState("");
   const dispatch = useDispatch();
   const flatList = React.useRef();
-  // setOtherChat()
   const phone = props.route.params.selectedContact["mobile"];
   const name = props.route.params.selectedContact["name"]
-  console.log("this is props", phone);
-  // console.log("this is props", props.selectedContact["phone"]);
-  // if (props.selectedContact =="") {
-  //   setOtherChat("00");
-  //
-  // }
-  // else {
-  //   setOtherChat(props.selectedContact);
-  //
-  // }
-  // const messageList = React.useRef([]);
-
   // set the current user ref the another user that we want to message through a way
   // we can use ref(user phone number) for each user that start a conversation such as
   // firebase.database().ref(mobileNumber).child(anotherUserMobileNumber).on(set the value of the message)
@@ -68,34 +51,17 @@ export const Chat_Item = (props: Props) => {
   }, []);
   let { height, width } = Dimensions.get("window");
   React.useEffect(() => {
-
-    // console.log("phone number", mobileNumber);
-    // console.log("another user number", props.selectedContact);
     const dbValue = firebase.database()
       .ref("messages")
       .child(mobileNumber) //this is the current user phone
       .child(phone);
-    // .limitToLast(20)
     dbValue.on("value", function(snapshot) {
-      console.log(snapshot);
       snapshot.forEach(function(child) {
-        // console.log("this is the child ref",child.ref)
         child.ref.update({
           readStatus: true,
         });
       });
     });
-
-    // dbValue.once("value", function(snapshot) {
-    //   console.log(snapshot)
-    //   snapshot.forEach(function(child) {
-    //     console.log("this is the child ref",child.ref)
-    //     child.ref.update({
-    //       readStatus: true
-    //     });
-    //   });
-    // });
-    //this is the person you chat with
     dbValue.on("child_added", value => { //this is when we add messages
       //this need to be change to the useState hooks
       // messageList.current = value.val();
@@ -106,10 +72,6 @@ export const Chat_Item = (props: Props) => {
 
 
   }, []);
-  //
-  // const handleChange = ()=>{
-  //   props.onChange(readStatus)
-  // }
   // sending message to the other user including saving it to the database
   const sendMessage = async () => {
     //get the path to the message key to be able to update it in list of messages
@@ -156,9 +118,6 @@ export const Chat_Item = (props: Props) => {
   const convertTime = time => {
     let d = new Date(time);
     let c = new Date();
-    // the day and month
-
-    //
     let result = (d.getHours() < 10 ? "0" : "") + d.getHours() + ":";
     result += (d.getMinutes() < 10 ? "0" : "") + d.getMinutes();
     if (c.getDay() !== d.getDay()) {
@@ -242,9 +201,6 @@ export const Chat_Item = (props: Props) => {
             <Button_Icon style={style.addIcon} icon={"SendMessage"}
                          color={AppStyles.base_color_10} size={15}
                          onPress={sendMessage} />
-            {/*<Button_Icon style={{ padding: 5 }} icon={"Chat"} size={25}*/}
-            {/*             color={AppStyles.base_color_10}*/}
-            {/*             onPress={""} />*/}
           </TouchableOpacity>
         </View>
       </SafeAreaView>

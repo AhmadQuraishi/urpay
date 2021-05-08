@@ -137,7 +137,7 @@ export const DashboardHeader = (props: Props): * => {
           {getProfileName()}</Text>
         <Text weight={"light"} size={4} style={{ color: AppStyles.base_color_10 }}>34C Mostly sunny</Text>
         <View>
-          <Button_Icon style={{ padding: 5 }} icon={"Chat"} size={25}
+          <Button_Icon style={{ padding: 5 }} icon={"Chat"} size={35}
                        color={AppStyles.base_color_10}
                        onPress={onTopSectionIconClicked.bind(this, "chat")} />
         </View>

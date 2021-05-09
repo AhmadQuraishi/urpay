@@ -74,11 +74,13 @@ export const Card_WalletToWallet = (props: Props) => {
                     from: {isWallet: true, account:reduxState.UserDetails.wallets[0].id},
                 };
                 setSelectedAccounts(result)
+                getForexRage(props.route.params.currency,"SAR");
             }else{
                 const result = {
                     from: {isWallet: false,account:props.route.params.accountNumber},
                     to: {isWallet: true, account:reduxState.UserDetails.wallets[0].id},
                 };
+                getForexRage("SAR",props.route.params.currency);
                 setSelectedAccounts(result)
             }
         }, []);

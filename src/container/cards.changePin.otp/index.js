@@ -98,6 +98,7 @@ export const Change_PinCode_OTP = (props: Props) => {
                 // dispatch(SetVPanAction(props.route.params.vPan));
                 // setSubmitting(false);
                 // props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
+                API.setHeaderData({otpToken:response.body.otpToken});
                 try {
                     const randomKey = Util.Functions.GenerateRandomKey(16);
                     console.log("HERE IN NO 111111")
@@ -107,8 +108,9 @@ export const Change_PinCode_OTP = (props: Props) => {
                     console.log("HERE IN NO 3333")
                     console.log(encryptedNewPin)
                    // const encryptedOldPin = Util.Functions.AESEncryption(reduxState.CardsFlow.oldPinCode, randomKey);
-                    console.log("HERE IN NO 44444")
+                   //  console.log("HERE IN NO 44444",response)
                     API.setHeaderData({cardEncryption: encryptedData});
+                    console.log("HERE IN NO VPAN",reduxState.CardsFlow.vPan)
                     const response = await API.API_Calls.Cards.cardPinManage({
                         vPan: reduxState.CardsFlow.vPan,
                         //  oldPin: encryptedOldPin,

@@ -159,6 +159,7 @@ export const Login_Passcode = (props: Props) => {
                     passcode: passcode,
                     lang: i18n.language,
                 });
+                console.log('RESPPPPP', response);
                 dispatch(SetLoginProcessDataAction({
                     deviceId: registerDeviceResponse.body.deviceToken,
                     passcode: passcode,

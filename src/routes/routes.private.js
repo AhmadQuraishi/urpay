@@ -67,6 +67,7 @@ import {Moneygram_Cancel} from '../container/transactions.mgCancel';
 import {Mange_Card_Details} from '../container/profile.mangeCards.editCard';
 import {Card_Security} from '../container/cards.security';
 import {TopupOptions} from '../container/topup.options';
+import {Moneygram_Amend} from '../container/transactions.mgAmend';
 
 const Tabs = createBottomTabNavigator();
 const StackNavigation = createStackNavigator();

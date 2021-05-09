@@ -65,7 +65,6 @@ export const Chat_Item = (props: Props) => {
     dbValue.on("child_added", value => { //this is when we add messages
       //this need to be change to the useState hooks
       // messageList.current = value.val();
-
       setMessageList(messageList => [...messageList, value.val()]);
       // flatList.current.scrollToEnd()
     });

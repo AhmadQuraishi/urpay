@@ -94,7 +94,10 @@ export const DashboardHeader = (props: Props): * => {
   return (
     <GradientContainer colors={AppStyles.gradiant_color_1}
                        style={style.mainContainer}>
+
+
       <StatusBar barStyle={"light-content"} />
+
       <Animated.View style={[style.profileMovedPart, {
         zIndex: 5,
         opacity: props.animationVar.interpolate({
@@ -110,8 +113,10 @@ export const DashboardHeader = (props: Props): * => {
           }),
         }],
       }]}>
+
         <Icon name={"DashboardProfileHeader"} width={130} height={100} style={{ bottom: -12 }}
               fill={AppStyles.body_bg_color_4} />
+
 
         <ProfilePicture showName={false} imgBgColor={"transparent"}
                         mainContainerStyle={{ position: "absolute", left: 17, bottom: 5 }}
@@ -119,6 +124,16 @@ export const DashboardHeader = (props: Props): * => {
                         profileNameTextStyle={{ fontSize: Util.Functions.FontSize(7) }} imgSize={55}
                         profileNamePosition={"right"} img={getProfileImg()} />
       </Animated.View>
+      <View style={{marginLeft:'auto',
+        marginTop: 50,}}>
+        <Button_Icon style={{
+          padding: 5,
+          textAlign: 'right',
+        }}
+                     icon={"Chat"} size={35}
+                     color={AppStyles.base_color_10}
+                     onPress={onTopSectionIconClicked.bind(this, "chat")} />
+      </View>
       <Animated.View style={[style.textMovedPart, {
         opacity: props.animationVar.interpolate({
           inputRange: [0, 50],
@@ -136,12 +151,9 @@ export const DashboardHeader = (props: Props): * => {
         <Text weight={"bold"} size={8} style={{ color: AppStyles.base_color_10, marginBottom: 5 }}>
           {getProfileName()}</Text>
         <Text weight={"light"} size={4} style={{ color: AppStyles.base_color_10 }}>34C Mostly sunny</Text>
-        <View>
-          <Button_Icon style={{ padding: 5 }} icon={"Chat"} size={35}
-                       color={AppStyles.base_color_10}
-                       onPress={onTopSectionIconClicked.bind(this, "chat")} />
-        </View>
+
       </Animated.View>
+
       <View style={{
         flexDirection: "row",
         justifyContent: "space-between",
@@ -175,6 +187,7 @@ export const DashboardHeader = (props: Props): * => {
                          borderRadius: AppStyles.card_border_radius,
                          marginRight: 10,
                        }} />
+
           {
             reduxState.NotificationsCounter > 0 &&
             <View style={{
@@ -206,6 +219,7 @@ export const DashboardHeader = (props: Props): * => {
           }],
         }} />
       </View>
+
     </GradientContainer>
   );
 };

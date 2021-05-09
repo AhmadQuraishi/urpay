@@ -67,11 +67,8 @@ export const Chat = (props) => {
               return o.mobile === element.key;
             });
             if (newUser == undefined) {
-
               userObject.name = element.key;
-
             } else {
-              console.log("inside else");
               userObject.name = newUser.fullName;
             }
             userObject.mobile = element.key;
@@ -109,7 +106,7 @@ export const Chat = (props) => {
     setIsContactsOpen(!isContactsOpen);
   };
   const goBack = React.useCallback(() => {
-    props.navigation.goBack();
+    props.navigation.reset({index: 0, routes: [{name: PrivateRoutes.DASHBOARD.DASHBOARD}]});
   }, []);
 
   const onNamePress = (item) => {

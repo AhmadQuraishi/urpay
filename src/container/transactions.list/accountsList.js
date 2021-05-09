@@ -69,7 +69,6 @@ export const _AccountsList = (props: Props): * => {
                 navigation.goBack();
                 return;
             }
-            console.log(response.body.cardDetailsList[0]);
 
             API.setHeaderData({cardsToken: response.body.cardsListToken});
             const accountSummary = [];
@@ -152,7 +151,7 @@ export const _AccountsList = (props: Props): * => {
                                  leftTitleBottom={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
                                  leftTitleBottomExt={'SAR'}
                                  leftTitleTop={`Main Account`}
-                                 rightTitleTop={`*${reduxState.UserDetails.virtualIBAN.substring(reduxState.UserDetails.virtualIBAN.length - 8)}`}/>
+                                 rightTitleTop={` `}/>
         );
     };
 

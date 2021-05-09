@@ -1,16 +1,16 @@
 // @flow
 import * as React from 'react';
 import {View, Dimensions} from 'react-native';
-import {Modalize} from "react-native-modalize";
+import {Modalize} from 'react-native-modalize';
 import style from './style';
-import {AppHeader} from "../../components/AppHeader";
-import {Cards_CreditCard} from "../../components/Cards.CreditCard";
-import PageContainer from "../../components/PageContainer";
-import Icon from "../../components/Icons";
-import {Button_IconButton} from "../../components/Button.IconButton";
-import {Topup_CardManagementAddCard} from "./addCard";
-import {AppStyles} from "../../App.style";
-import {Cards_MultipleCreditCardsSelection} from "../../components/Cards.MultipleCrediCardSelection";
+import {AppHeader} from '../../components/AppHeader';
+import {Cards_CreditCard} from '../../components/Cards.CreditCard';
+import PageContainer from '../../components/PageContainer';
+import Icon from '../../components/Icons';
+import {Button_IconButton} from '../../components/Button.IconButton';
+import {Topup_CardManagementAddCard} from './addCard';
+import {AppStyles} from '../../App.style';
+import {Cards_MultipleCreditCardsSelection} from '../../components/Cards.MultipleCrediCardSelection';
 
 
 type Props = {};

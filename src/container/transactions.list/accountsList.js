@@ -50,6 +50,44 @@ export const _AccountsList = (props: Props): * => {
 
             }
         };
+    const load = (index:number) => {
+
+            if(accountsList){
+                navigation.navigate(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
+                    type:'load',
+                    accountNumber:accountsList[index-1].accountNum,
+                    currency:accountsList[index-1].currency ,
+                    //currencyCode:accountsList[index] ,
+                    balance:accountsList[index-1].balance,
+                    isWallet:false,
+                });}
+        };
+
+    const unload = (index:number) => {
+        //----
+            if(accountsList){
+        console.log(accountsList[index-1])
+        console.log("____________????______")
+// const data={
+//     accountNumber:accountsList[index].accountNum,
+//     currency:accountsList[index].currency ,
+//     //currencyCode:accountsList[index] ,
+//     balance:accountsList[index].balance,
+//     isWallet:false,
+// };
+
+        navigation.navigate(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
+                type:'unload',
+                    accountNumber:accountsList[index-1].accountNum,
+                    currency:accountsList[index-1].currency ,
+                    //currencyCode:accountsList[index] ,
+                    balance:accountsList[index-1].balance,
+                    isWallet:false,
+
+            });
+            }
+
+    };
         const _getAccountsList = async () => {
             try {
                 const response = await API.API_Calls.Cards.getCardsListInquiry({consumerId: reduxState.UserDetails.consumerId});
@@ -71,6 +109,7 @@ export const _AccountsList = (props: Props): * => {
                         label: `${details.currency.alphaCode} Account`,
                         balance: details.availableBalance,
                         currency: details.currency.alphaCode,
+                        currencyCode:details.currency.currCode,
                         accountNum: details.accountNumber,
                         showingAccount: `*${details.accountNumber.substr(details.accountNumber.length - 8)}`,
                     });
@@ -103,9 +142,9 @@ export const _AccountsList = (props: Props): * => {
                 return (
                     <View style={style.cardContent}>
                         <View style={style.cardContentContainer}>
-                            <Button label={'Add Money'} icon={'ArrowDownWithLine'} action={_addMoneyAction} type={'primary'}
+                            <Button label={'Add Money'} icon={'ArrowDownWithLine'} action={load.bind(this, index)} type={'primary'}
                                     style={{width: '49%'}}/>
-                            <Button label={'Send Money'} icon={'ArrowUpWithLine'} action={_sendMoneyAction} type={'primary'}
+                            <Button label={'Send Money'} icon={'ArrowUpWithLine'} action={unload.bind(this, index)} type={'primary'}
                                     style={{width: '49%'}}/>
                         </View>
                     </View>

@@ -64,7 +64,20 @@ export const Card_WalletToWallet = (props: Props) => {
 
 
         React.useEffect(() => {
-            getCardDetails();
+           // getCardDetails();
+            if(props.route.params.type==='load'){
+              const result = {
+                    to: {isWallet: false,account:props.route.params.accountNumber},
+                    from: {isWallet: true, account:reduxState.UserDetails.wallets.id},
+                };
+                setSelectedAccounts(result)
+            }else{
+                const result = {
+                    from: {isWallet: false,account:props.route.params.accountNumber},
+                    to: {isWallet: true, account:reduxState.UserDetails.wallets.id},
+                };
+                setSelectedAccounts(result)
+            }
         }, []);
 
         const getCardDetails = async () => {
@@ -263,6 +276,7 @@ export const Card_WalletToWallet = (props: Props) => {
 
         const onSubmit = () => {
             setSubmittedValue({
+                id: balances[0].id,
                 type: 'load',
                 amt: amount,
                 exchangeAmount: amount * exchangeRate.rate,
@@ -307,6 +321,9 @@ export const Card_WalletToWallet = (props: Props) => {
                                                                      balance={getAccountDetails(selectedAccounts.to?.account, selectedAccounts.to?.isWallet).balance}
                                                                      currency={getAccountDetails(selectedAccounts.to?.account, selectedAccounts.to?.isWallet).currency}
                                                                      countryCode={getAccountDetails(selectedAccounts.to?.account, selectedAccounts.to?.isWallet).flag}/>
+
+
+
 
                                 <View style={{marginTop: 10}}>
                                     <View style={{

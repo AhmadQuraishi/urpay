@@ -626,6 +626,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     amount: props.sendTo.amt,
                     toCurrency: props.sendTo.to.currency,
                     fromCurrency: props.sendTo.from.currency,
+                    accountNumber: props.sendTo.id,
                     consumerId: reduxState.UserDetails.consumerId,
                 });
             }

@@ -129,7 +129,12 @@ export const TransactionDetails = (props: Props) => {
     };
 
     const mg_amend = () => {
-        props.navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_CANCEL, {id: data.id});
+        props.navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_CANCEL, {
+            id: data.id,
+            beneficiaryId: data2.walletTransactionInfo.beneficiaryId,
+            firstName: data2.moneygramTransactionInfo.receiverFirstName,
+            lastName: data2.moneygramTransactionInfo.receiverLastName,
+        });
     };
 
     const actionsList = () => {
@@ -160,7 +165,7 @@ export const TransactionDetails = (props: Props) => {
                     return ({
                         label: 'Amend',
                         icon: 'SplitBill',
-                        action: mg_cancel,
+                        action: mg_amend,
                     });
                 case Util.Constants.ACTIONS_LIST.DISPUTE:
                     return ({

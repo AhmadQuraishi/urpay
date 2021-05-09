@@ -3,7 +3,11 @@ import type {APIConstantsInterface} from './_constants.types';
 import type {
     GetMoneyGramBeneficiaryDynamicFieldsReqType,
     ValidateMoneyGramTransferReqType,
-    GetMoneyGramLookupReqType, ExecuteMoneygramReqType, GetMoneyGramDetailsReqType, CancelMoneygramReqType,
+    GetMoneyGramLookupReqType,
+    ExecuteMoneygramReqType,
+    GetMoneyGramDetailsReqType,
+    CancelMoneygramReqType,
+    AmendMoneygramReqType,
 } from './moneygram.types';
 import type {APIHeaderType} from '../util/types';
 import MoneyGramMapping from './moneygram.mapping';
@@ -107,6 +111,22 @@ class Moneygram extends MoneyGramMapping {
                 type: this.CONSTANTS.API_URL_TYPES.WALLET,
             }, requestData, msgRqHdr);
             return Promise.resolve(this.cancelMoneygramRes(response));
+        } catch (e) {
+            return Promise.reject(e);
+        }
+    }
+
+    async amendMoneygram(req: AmendMoneygramReqType): any {
+        const FUNCTION_URL = `v1/transfers/moneygram/amend`;
+
+        const requestData = this.amendMoneygramReq(req);
+        const msgRqHdr: APIHeaderType = {};
+        try {
+            const response = await this.CallAPI('post', {
+                url: FUNCTION_URL,
+                type: this.CONSTANTS.API_URL_TYPES.WALLET,
+            }, requestData, msgRqHdr);
+            return Promise.resolve(this.amendMoneygramRes(response));
         } catch (e) {
             return Promise.reject(e);
         }

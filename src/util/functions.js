@@ -128,9 +128,13 @@ class Functions {
      * @constructor
      */
     async IsDeviceSupportBio(): boolean {
-        const result = await Keychain.getSupportedBiometryType();
-        const supportedList = [Keychain.BIOMETRY_TYPE.FINGERPRINT, Keychain.BIOMETRY_TYPE.TOUCH_ID, Keychain.BIOMETRY_TYPE.FACE_ID];
-        return supportedList.indexOf(result) > -1;
+        try {
+            const result = await Keychain.getSupportedBiometryType();
+            const supportedList = [Keychain.BIOMETRY_TYPE.FINGERPRINT, Keychain.BIOMETRY_TYPE.TOUCH_ID, Keychain.BIOMETRY_TYPE.FACE_ID];
+            return supportedList.indexOf(result) > -1;
+        } catch (e) {
+            return false;
+        }
     }
 
     /**

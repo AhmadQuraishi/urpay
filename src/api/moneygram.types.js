@@ -15,6 +15,8 @@ export interface MoneyGramsInterface {
     getMoneygramDetails(req: GetMoneyGramDetailsReqType): Promise<{ body: GetMoneyGramDetailsResTypes } & APIResponseType>
 
     canelMoneygram(req: CancelMoneygramReqType): Promise<{ body: CancelMoneygramResType } & APIResponseType>
+
+    amendMoneygram(req: AmendMoneygramReqType): Promise<{ body: AmendMoneygramResType } & APIResponseType>
 }
 
 
@@ -207,6 +209,18 @@ export type CancelMoneygramReqType = {
     reason: string,
 }
 export type CancelMoneygramResType = {}
+
+export type AmendMoneygramReqType = {
+    walletNum: string,
+    txnRef: string,
+    beneficiaryId: string,
+    firstName: string,
+    middleName: string,
+    lastName: string,
+    lastName2: string,
+
+}
+export type AmendMoneygramResType = {}
 
 /**
  * type: transactionRequestType

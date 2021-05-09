@@ -21,13 +21,14 @@ import {SelectInput} from '../../components/inputFields/SelectInput';
 
 type Props = {
     route: {
-        params: { id: string }
+        params: { id: string, beneficiaryId: string, firstName: string, lastName: string }
     }
 };
 export const Moneygram_Amend = (props: Props) => {
     const {t} = useTranslation();
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
+
 
     const goBack = () => {
         props.navigation.goBack();
@@ -36,10 +37,14 @@ export const Moneygram_Amend = (props: Props) => {
     const onSubmit = (values) => {
         return new Promise(async (resolve, reject) => {
             try {
-                const response = await API.API_Calls.MoneyGram.canelMoneygram({
+                const response = await API.API_Calls.MoneyGram.amendMoneygram({
                     walletNum: reduxState.UserDetails.wallets[0].id,
                     txnRef: props.route.params.id,
-                    reason: values.reason,
+                    beneficiaryId: props.route.params.beneficiaryId,
+                    firstName: values.firstName,
+                    middleName: values.middleName,
+                    lastName: values.lastName,
+                    lastName2: values.secondLastName,
                 });
                 if (response.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -59,7 +64,8 @@ export const Moneygram_Amend = (props: Props) => {
     return (
         <PageContainer withPadding={false} withScroll={false}>
             <AppHeader headerText={'Amend'} leftIcon={{icon: 'Back', action: goBack}}/>
-            <Form initialValues={{reason: ''}} onSubmit={onSubmit}>
+            <Form initialValues={{firstName: props.route.params.firstName, lastName: props.route.params.lastName}}
+                  onSubmit={onSubmit}>
                 {
                     ({handleSubmit, isSubmitting, resetForm}) => (
                         <FormBody backgroundColor={AppStyles.base_color_10} handleKeyboard={true}>

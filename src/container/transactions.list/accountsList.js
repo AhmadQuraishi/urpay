@@ -198,7 +198,7 @@ export const _AccountsList = (props: Props): * => {
             }
 
     const _removeAccount = async () => {
-        const accountNumber = accountsList[selectedCardIndex.current].accountNum;
+        const accountNumber = accountsList[selectedCardIndex.current - 2].accountNum;
         try {
             const response = await API.API_Calls.Cards.removeCardAccountCurrency({
                 accountNumber: accountNumber,
@@ -208,7 +208,7 @@ export const _AccountsList = (props: Props): * => {
                 dispatch(SetToast('Not able to remove the account', 'danger'));
                 return;
             }
-            dispatch(SetToast('Account has been removed successfully', 'danger'));
+            dispatch(SetToast('Account has been removed successfully', 'success'));
             _getAccountsList();
         } catch (e) {
             console.log(e);

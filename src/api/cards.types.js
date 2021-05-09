@@ -1054,7 +1054,8 @@ export type ValidateCardLoadResType = {
     sourceAmount: {
         currency: string,
         value: number
-    }
+    },
+    AccountNumber:number
 }
 
 export type ExecuteCardLoadReqType = {

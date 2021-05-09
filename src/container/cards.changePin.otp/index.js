@@ -100,11 +100,15 @@ export const Change_PinCode_OTP = (props: Props) => {
                 // props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
                 try {
                     const randomKey = Util.Functions.GenerateRandomKey(16);
+                    console.log("HERE IN NO 111111")
                     const encryptedData = await Util.Functions.RSAEncryption(randomKey.base64Key, 'cardsEncryption');
+                    console.log("HERE IN NO 222222",reduxState.CardsFlow.newPinCode)
                     const encryptedNewPin = Util.Functions.AESEncryption(reduxState.CardsFlow.newPinCode, randomKey.base64Key);
-                    const encryptedOldPin = Util.Functions.AESEncryption(reduxState.CardsFlow.oldPinCode, randomKey);
+                    console.log("HERE IN NO 3333")
+                    console.log(encryptedNewPin)
+                   // const encryptedOldPin = Util.Functions.AESEncryption(reduxState.CardsFlow.oldPinCode, randomKey);
+                    console.log("HERE IN NO 44444")
                     API.setHeaderData({cardEncryption: encryptedData});
-
                     const response = await API.API_Calls.Cards.cardPinManage({
                         vPan: reduxState.CardsFlow.vPan,
                         //  oldPin: encryptedOldPin,
@@ -119,7 +123,6 @@ export const Change_PinCode_OTP = (props: Props) => {
                         // props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
                         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     } else {
-
                         props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
                     }
                 } catch (e) {

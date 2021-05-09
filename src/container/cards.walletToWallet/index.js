@@ -65,16 +65,19 @@ export const Card_WalletToWallet = (props: Props) => {
 
         React.useEffect(() => {
            // getCardDetails();
+            console.log("reduxState.UserDetails.wallets.id")
+            console.log(reduxState.UserDetails.wallets[0].id)
+            console.log(props.route.params.currencyCode)
             if(props.route.params.type==='load'){
               const result = {
                     to: {isWallet: false,account:props.route.params.accountNumber},
-                    from: {isWallet: true, account:reduxState.UserDetails.wallets.id},
+                    from: {isWallet: true, account:reduxState.UserDetails.wallets[0].id},
                 };
                 setSelectedAccounts(result)
             }else{
                 const result = {
                     from: {isWallet: false,account:props.route.params.accountNumber},
-                    to: {isWallet: true, account:reduxState.UserDetails.wallets.id},
+                    to: {isWallet: true, account:reduxState.UserDetails.wallets[0].id},
                 };
                 setSelectedAccounts(result)
             }
@@ -221,22 +224,24 @@ export const Card_WalletToWallet = (props: Props) => {
         };
 
         const getAccountDetails = (account: string, isWallet: boolean): { currency: string, currencyCode: string, flag: string, balance: string } => {
-            if (!balances) {
-                return ({});
-            }
+            // if (!balances) {
+            //     return ({});
+            // }
             if (isWallet === true) {
                 return ({currency: 'SAR', flag: 'SA', balance: reduxState.UserDetails.availableBalance});
-            } else if (account && isWallet === false) {
-                const accountDetails = _.find(balances, {id: account});
+            } else{
+            //     if (account && isWallet === false) {
+              //  const accountDetails = _.find(balances, {id: account});
                 return ({
-                    currency: accountDetails.currency,
-                    currencyCode: accountDetails.currencyCode,
-                    flag: Util.Functions.GetCurrencyFlag(accountDetails.currency),
-                    balance: accountDetails.balance,
+                    currency: props.route.params.currency,
+                    currencyCode: props.route.params.currencyCode,
+                    flag: Util.Functions.GetCurrencyFlag(props.route.params.currency),
+                    balance: props.route.params.balance,
                 });
-            } else {
-                return ({});
             }
+            // else {
+            //     return ({});
+            // }
         };
 
         const onInputChange = (value) => {
@@ -275,14 +280,25 @@ export const Card_WalletToWallet = (props: Props) => {
         };
 
         const onSubmit = () => {
+            const load = props.route.params.type
+          let acountNum;
+            if(load==='load'){
+                acountNum=props.route.params.accountNumber
+
+            }else{
+                acountNum= reduxState.UserDetails.wallets[0].id
+            }
+            console.log("___________VVV")
+            console.log(acountNum)
+            console.log("___________VVV")
             setSubmittedValue({
-                id: balances[0].id,
-                type: 'load',
+                id:acountNum,
+                type: load,
                 amt: amount,
                 exchangeAmount: amount * exchangeRate.rate,
                 exchangeRate: exchangeRate.rate,
                 vpan: props.route.params.vpan,
-                maskedVpan: balances[0].maskedVpan,
+                maskedVpan:props.route.params.accountNumber,
                 from: {
                     currency: getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency,
                     currencyCode: getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currencyCode,
@@ -307,14 +323,14 @@ export const Card_WalletToWallet = (props: Props) => {
                         selectedAccounts === null ? <ActivityIndicator size={'small'}/>
                             :
                             <PageContainer withScroll={true} withPadding={true} style={{paddingTop: 20}}>
-                                <Cards_WalletToWallet_SelectionField onClick={selectedFieldAction.bind(this, 'from')}
+                                <Cards_WalletToWallet_SelectionField onClick={()=>{}}
                                                                      label={'From'}
                                                                      maskedVpan={balances ? balances[0].maskedVpan : ''}
                                                                      isWallet={selectedAccounts.from.isWallet}
                                                                      balance={getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance}
                                                                      currency={getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency}
                                                                      countryCode={getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).flag}/>
-                                <Cards_WalletToWallet_SelectionField onClick={selectedFieldAction.bind(this, 'to')}
+                                <Cards_WalletToWallet_SelectionField onClick={()=>{}}
                                                                      label={'To'}
                                                                      maskedVpan={balances ? balances[0].maskedVpan : ''}
                                                                      isWallet={selectedAccounts.to?.isWallet}

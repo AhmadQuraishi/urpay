@@ -616,7 +616,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         currency: props.sendTo.to.currency,
                         value: parseFloat(props.sendTo.amt),
                     },
-                    accountNumber: props.sendTo.id,
+                    AccountNumber: props.sendTo.id,
                     transactionRequestType: 'CARD_UNLOADING',
                 });
             } else {
@@ -627,6 +627,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     amount: props.sendTo.amt,
                     toCurrency: props.sendTo.to.currency,
                     fromCurrency: props.sendTo.from.currency,
+                    accountNumber: props.sendTo.id,
                     consumerId: reduxState.UserDetails.consumerId,
                 });
             }

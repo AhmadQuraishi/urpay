@@ -1486,6 +1486,7 @@ class CardsMapping {
                 value: req.targetAmount.value,
             },
             transactionRequestType: req.transactionRequestType,
+            AccountNumber: req.accountNumber,
         });
     }
 

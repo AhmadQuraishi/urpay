@@ -6,8 +6,6 @@ import { useSelector } from "react-redux";
 import { Pages_URPayContacts } from "../../components/Pages.URPayContacts";
 import { SliderModal } from "../../components/SliderModal";
 import { Util } from "../../util";
-import style from "../requests.bulkRequest/style";
-import { Button_Icon } from "../../components/Button.Icon";
 import { AppStyles } from "../../App.style";
 import { Chat_Item } from "./item";
 import PageContainer from "../../components/PageContainer";
@@ -16,8 +14,6 @@ import { useTranslation } from "react-i18next";
 import firebase from "firebase";
 import moment from "moment";
 import * as _ from "lodash";
-import Pages_ContactsList from "../../components/Pages.ContactsList";
-import Icon from "../../components/Icons";
 import { PrivateRoutes } from "../../routes/RoutesList";
 
 
@@ -35,8 +31,9 @@ export const Chat = (props) => {
   const usersList = [];
   React.useEffect(() => {
     allUserList();
-    setTimeout(() => setUsers(usersList), 5000);
-
+      setTimeout(() => {
+        setUsers(usersList);
+      }, 5000);
   }, [selectedContact]);
 
   const convertTime = time => {
@@ -53,7 +50,6 @@ export const Chat = (props) => {
   const allUserList = async () => {
     return new Promise(async (resolve, reject) => {
       try {
-        let numberX;
         /* this should return the list of the contact that the user previously had a chat with
         *  */
         const yourMobileNumber = reduxState.UserDetails.mobile;

@@ -30,10 +30,15 @@ export const Chat_Item = (props: Props) => {
   const mobileNumber = reduxState.UserDetails.mobile;
   const [textMessage, setTextMessage] = React.useState("");
   const [messageList, setMessageList] = React.useState([]);
+  const [isFetching, setIsFetching]= React.useState(false);
   const dispatch = useDispatch();
   const flatList = React.useRef();
   const phone = props.route.params.selectedContact["mobile"];
-  const name = props.route.params.selectedContact["name"]
+  const name = props.route.params.selectedContact["name"];
+  const dbValue = firebase.database()
+    .ref("messages")
+    .child(mobileNumber) //this is the current user phone
+    .child(phone);
   // set the current user ref the another user that we want to message through a way
   // we can use ref(user phone number) for each user that start a conversation such as
   // firebase.database().ref(mobileNumber).child(anotherUserMobileNumber).on(set the value of the message)
@@ -45,16 +50,13 @@ export const Chat_Item = (props: Props) => {
     });
   }, []);
   const goBack = React.useCallback(() => {
-    return(props.navigation.reset({index: 0, routes: [{name: 'Chat'}]}))
+    return (props.navigation.reset({ index: 0, routes: [{ name: "Chat" }] }));
 
 
   }, []);
   let { height, width } = Dimensions.get("window");
   React.useEffect(() => {
-    const dbValue = firebase.database()
-      .ref("messages")
-      .child(mobileNumber) //this is the current user phone
-      .child(phone);
+
     dbValue.on("value", function(snapshot) {
       snapshot.forEach(function(child) {
         child.ref.update({
@@ -68,9 +70,18 @@ export const Chat_Item = (props: Props) => {
       setMessageList(messageList => [...messageList, value.val()]);
       // flatList.current.scrollToEnd()
     });
-
-
   }, []);
+  const onRefresh= ()=>{
+    dbValue.on("child_added", value => { //this is when we add messages
+      //this need to be change to the useState hooks
+      // messageList.current = value.val();
+      setMessageList(messageList => [...messageList, value.val()]);
+      setIsFetching(false);
+
+      // flatList.current.scrollToEnd()
+    });
+
+  }
   // sending message to the other user including saving it to the database
   const sendMessage = async () => {
     //get the path to the message key to be able to update it in list of messages
@@ -124,6 +135,7 @@ export const Chat_Item = (props: Props) => {
     }
     return result;
   };
+
   const renderRow = ({ item }) => {
     return (
 
@@ -154,56 +166,57 @@ export const Chat_Item = (props: Props) => {
     <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
       <AppHeader headerText={name} leftIcon={{ icon: "Back", action: goBack }} />
 
-    <KeyboardAvoidingView
-      behavior="height"
-      style={{
-        flex: 1,
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "#F5FCFF",
-      }}
-    >
-      <SafeAreaView>
-        <FlatList
-          ref={flatList}
-          data={messageList}
-          // inverted
-          renderItem={(renderRow)}
-          keyExtractor={(item, index) => index.toString()}
-        />
-
-        <View
-          style={{
-            flexDirection: "row",
-            alignItems: "center",
-            marginHorizontal: 5,
-            // marginVertical:-20,
-          }}>
-
-          <TextInput
-            style={{
-              padding: 10,
-              borderWidth: 2,
-              borderColor: "#cccc",
-              width: "80%",
-              marginBottom: 7,
-              borderRadius: 5,
-              color: "#000000",
-            }}
-            value={textMessage}
-            placeholder="Write a message"
-            onChangeText={textMessage => setTextMessage(textMessage)}
+      <KeyboardAvoidingView
+        behavior="height"
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          backgroundColor: "#F5FCFF",
+        }}
+      >
+        <SafeAreaView>
+          <FlatList
+            ref={flatList}
+            data={messageList}
+            renderItem={(renderRow)}
+            keyExtractor={(item, index) => index.toString()}
+            // onRefresh={onRefresh}
+            // refreshing={isFetching}
           />
-          <TouchableOpacity
-            onPress={"sendMessage"}
-            style={{ paddingBottom: 10, marginLeft: 5 }}>
-            <Button_Icon style={style.addIcon} icon={"SendMessage"}
-                         color={AppStyles.base_color_10} size={15}
-                         onPress={sendMessage} />
-          </TouchableOpacity>
-        </View>
-      </SafeAreaView>
-    </KeyboardAvoidingView>
+
+          <View
+            style={{
+              flexDirection: "row",
+              alignItems: "center",
+              marginHorizontal: 5,
+              // marginVertical:-20,
+            }}>
+
+            <TextInput
+              style={{
+                padding: 10,
+                borderWidth: 2,
+                borderColor: "#cccc",
+                width: "80%",
+                marginBottom: 7,
+                borderRadius: 5,
+                color: "#000000",
+              }}
+              value={textMessage}
+              placeholder="Write a message"
+              onChangeText={textMessage => setTextMessage(textMessage)}
+            />
+            <TouchableOpacity
+              onPress={"sendMessage"}
+              style={{ paddingBottom: 10, marginLeft: 5 }}>
+              <Button_Icon style={style.addIcon} icon={"SendMessage"}
+                           color={AppStyles.base_color_10} size={15}
+                           onPress={sendMessage} />
+            </TouchableOpacity>
+          </View>
+        </SafeAreaView>
+      </KeyboardAvoidingView>
     </PageContainer>
   );
 };

@@ -1,6 +1,6 @@
 //@flow
 import * as React from "react";
-import { View, TouchableOpacity, Text, FlatList, SafeAreaView } from "react-native";
+import { View, TouchableOpacity, Text, FlatList, SafeAreaView, Image } from "react-native";
 import type { ReducerTypes } from "../../redux/redux.reducers";
 import { useSelector } from "react-redux";
 import { Pages_URPayContacts } from "../../components/Pages.URPayContacts";
@@ -14,7 +14,12 @@ import { useTranslation } from "react-i18next";
 import firebase from "firebase";
 import moment from "moment";
 import * as _ from "lodash";
+import Card from "../../components/Card"
+import Pages_ContactsList from "../../components/Pages.ContactsList";
+import Icon from "../../components/Icons";
 import { PrivateRoutes } from "../../routes/RoutesList";
+import { ActivityIndicator } from "../../components/ActivityIndicator";
+import { ProfilePicture } from "../../components/ProfilePicture";
 
 
 type Props = {
@@ -28,8 +33,15 @@ export const Chat = (props) => {
   const contactsListRef = React.useRef();
   const [isContactsOpen, setIsContactsOpen] = React.useState(false);
   const [users, setUsers] = React.useState([]);
+  const [loading,setLoading]=React.useState(true)
   const usersList = [];
+React.useEffect(()=>{
+  console.log("here is loading",loading);
+})
+
   React.useEffect(() => {
+
+
     allUserList();
       setTimeout(() => {
         setUsers(usersList);
@@ -48,6 +60,7 @@ export const Chat = (props) => {
     });
   };
   const allUserList = async () => {
+    setLoading(false)
     return new Promise(async (resolve, reject) => {
       try {
         /* this should return the list of the contact that the user previously had a chat with
@@ -64,10 +77,13 @@ export const Chat = (props) => {
             });
             if (newUser == undefined) {
               userObject.name = element.key;
+              userObject.img=null
             } else {
               userObject.name = newUser.fullName;
+              userObject.img=newUser.img
             }
             userObject.mobile = element.key;
+
             let unread = 0;
             element.forEach(innerElement => {
               if (innerElement.val()["readStatus"] === false) {
@@ -78,9 +94,11 @@ export const Chat = (props) => {
             getLastMessage(element.ref, userObject);
           });
         });
+        setLoading(false)
         resolve();
       } catch (e) {
         console.log(e);
+        setLoading(false)
         resolve();
       }
     });
@@ -115,33 +133,66 @@ export const Chat = (props) => {
     contactsListRef.current.onClose();
   };
   const renderRow = ({ item }) => {
+    console.log("heris the itm",item.img)
     return (
-      <View>
+      <Card style={{marginBottom:10}}>
         <TouchableOpacity
           onPress={onNamePress.bind(this, item)}
-          style={{ padding: 10, borderBottomColor: "#cccccc", borderBottomWidth: 1 }}>
+          style={{}}>
+          <View style={{flexDirection:'row',alignItems:'center',justifyContent:"space-between"}}>
+
+          <View style={{flexDirection:'row',alignItems:'center'}}>
+            {
+              item.img ?
+                <Image
+                  source={{uri: item.img}}
+                  style={[{
+                    backgroundColor: 'white',
+                    width: 60,
+                    height: 60,
+                    borderRadius:60/ 2,
+                    marginRight:10
+                  }]}/>
+                :
+                <View style={[{
+                  backgroundColor: AppStyles.base_color_8,
+                  width: 40,
+                  height: 40,
+                  borderRadius: 60/ 2,
+                  marginRight:10,
+                  borderWidth:1,
+                  borderColor:AppStyles.primary_color_1,
+                }]}>
+                  <Icon name={'Profile'} fill={AppStyles.primary_color_1}/>
+                </View>
+            }
+            <View>
           <Text style={{ fontSize: 20 }}>
             {item.name}
           </Text>
-          <View>
-            <Text>
-              {item.counter}
-            </Text>
-          </View>
-          <View>
             <Text>
               {item.lastMessage}
             </Text>
           </View>
-          <View>
+          </View>
+          <View style={{alignItems:'flex-end',height:'100%'}}>
             <Text>
               {item.lastMessageTime}
             </Text>
+
+          {item.counter===0?<View></View>
+            :<View style={{backgroundColor:AppStyles.primary_color_3,height:20,width:20,borderRadius:20/2,justifyContent:"center",alignItems:'center',marginTop:5}}>
+              <Text style={{color:AppStyles.base_color_10}}>
+                {item.counter}
+              </Text>
+            </View>}
+          </View>
           </View>
         </TouchableOpacity>
-      </View>
+      </Card>
     );
   };
+
   return (
     <>
       {
@@ -150,18 +201,23 @@ export const Chat = (props) => {
           <AppHeader headerText={"Chat"} leftIcon={{ icon: "Back", action: goBack }}
                      rightIcon={[{ icon: "Plus", action: addNewContactToggle }]} />
           <View>
+            {loading?<View><Text>
+              heelo
+              </Text></View>:
             <FlatList
+            contentContainerStyle={{paddingTop:15,paddingHorizontal:15}}
               data={users}
+
               renderItem={renderRow}
               keyExtractor={item => item.name}
-            />
+            />}
           </View>
         </PageContainer>
       }
       {isContactsOpen === true &&
       <SliderModal ref={contactsListRef} onClose={addNewContactToggle} isModal={true}
                    closeOnClickOutside={false}
-                   heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>
+                   heightSizes={[Util.Functions.GetDeviceDimensions().height-2*AppStyles.page_padding]} selectedHeightIndex={1}>
         <Pages_URPayContacts txnType={"chat"} selectedContactsList={[]}
                              close={closeContactPage} />
       </SliderModal>

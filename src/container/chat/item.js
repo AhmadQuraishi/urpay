@@ -177,7 +177,7 @@ export const Chat_Item = (props: Props) => {
       >
         <SafeAreaView>
           <FlatList
-            ref={flatList}
+            contentContainerStyle={{paddingTop:15}}ref={flatList}
             data={messageList}
             renderItem={(renderRow)}
             keyExtractor={(item, index) => index.toString()}

@@ -152,6 +152,7 @@ class MoneyGramMapping {
 
     validateMoneyGramTransferReq(req: ValidateMoneyGramTransferReqType): any {
         return ({
+            beneficiaryId: req.beneficiaryId,
             sourceConsumerId: req.sourceConsumerId,
             sourceWalletNumber: req.sourceWalletNumber,
             deliveryOption: req.deliveryOption,

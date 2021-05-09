@@ -32,6 +32,14 @@ const style = StyleSheet.create({
         alignItems: 'center',
         backgroundColor:AppStyles.base_color_10
     },
+    bodyContainer: {
+        flex: 1,
+        padding: 0,
+        position: 'absolute',
+        height: '100%',
+        width: '100%',
+        paddingTop: AppStyles.header_height,
+    },
 });
 
 export default style

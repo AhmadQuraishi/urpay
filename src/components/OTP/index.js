@@ -126,6 +126,7 @@ class OTP extends React.Component<OTPComponentType, State> {
                             shadowOpacity: 0.5,
                             shadowRadius: 5,
                             elevation: 2,
+                            paddingBottom:40
                         }}>
                             <View style={style.textContainer}>
                                 <Text size={12} weight={'regular'} style={style.header}>{this.props.title}</Text>

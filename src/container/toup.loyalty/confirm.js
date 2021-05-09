@@ -14,7 +14,7 @@ import {TopupLoyalityContext} from './index';
 import type {OnInitiateFinishedType, OnValidationFinishedType, TopupLoyalityContextType} from './index.type';
 import {TxnConfirmationCalculations} from '../../components/TxnConfirmationCalculations';
 import Card from '../../components/Card';
-import {View} from 'react-native'
+import {DeviceEventEmitter, View} from 'react-native';
 
 type Props = {
     setPageName: (pageName: string | null)=>void,
@@ -31,7 +31,12 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
     const [txnDetails, setTxnDetails] = React.useState<{ vat: string, fees: string, total: string, otpToken: string, mobile: string, txnRefNum: string }>(null);
     const [showPasscode, setShowPasscode] = React.useState(false);
 
-
+    React.useEffect(() => {
+        const eventListener = DeviceEventEmitter.addListener('eventKey', props.onCancel);
+        return (() => {
+            eventListener.remove();
+        });
+    }, []);
     React.useEffect(() => {
         if (topupLoyalityContextState.pageName === 'confirm') {
             validateTxn();
@@ -51,7 +56,7 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
                 walletNum: reduxState.UserDetails.wallets[0].id,
             });
             if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger', false));
                 topupLoyalityContextState.setPageName(null);
                 topupLoyalityContextState.setPageName(null);
             }
@@ -76,7 +81,7 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
                 txnType: Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY,
             });
             if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger', false));
                 topupLoyalityContextState.setPageName(null);
             }
 
@@ -88,7 +93,7 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
             props.setPageName('otp');
         } catch (e) {
             console.log(e);
-            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger', false));
             props.setPageName(null);
         }
     };
@@ -122,7 +127,7 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
         return (<ActivityIndicator color={AppStyles.primary_color_3} size={'small'}/>);
     }
     return (
-        <View style={{width:"100%"}}>
+        <View style={{width: '100%'}}>
             <Card>
                 <TxnConfirmationCalculations
                     data={[
@@ -150,7 +155,7 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
                     ]}/>
             </Card>
 
-            <ConfirmSlider isModel={true}   placeHolder={'conform'}onConfirm={initiatOTP}/>
+            <ConfirmSlider isModel={true} placeHolder={'conform'} onConfirm={initiatOTP}/>
 
         </View>
     );

@@ -124,6 +124,7 @@ export const Login_Passcode = (props: Props) => {
     }, []);
 
     const onSubmit = React.useCallback(async (passcode) => {
+        console.log('-----> ONSUBMIT');
         return new Promise(async (resolve, reject) => {
             setSubmitting(true);
             try {
@@ -177,11 +178,6 @@ export const Login_Passcode = (props: Props) => {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
                 setSubmitting(false);
             }
-
-            if (reduxState.LoginProcessStatues.isChangeMobile === true) {
-                changeMobile();
-            }
-
 
         });
     }, []);

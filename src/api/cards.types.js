@@ -33,7 +33,7 @@ export interface CardsInterface {
 
     cardRiskPreferencesManage(req: CardRiskPreferencesManageReqType): Promise<{ body: CardRiskPreferencesManageReqType } & APIResponseType>,
 
-    CardAuthParamUpdate(req:CardAuthParamUpdateReqType): Promis<{ body:CardAuthParamUpdateResType} & APIResponseType>,
+    CardAuthParamUpdate(req: CardAuthParamUpdateReqType): Promis<{ body: CardAuthParamUpdateResType } & APIResponseType>,
 
     creditCardTransactionsInquiry(req: CreditCardTransactionsInquiryReqType): Promise<{ body: CreditCardTransactionsInquiryResType } & APIResponseType>,
 
@@ -50,6 +50,12 @@ export interface CardsInterface {
     executeCardUnLoad(req: ExecuteCardUnLoadReqType): Promise<{ body: ExecuteCardUnLoadResType } & APIResponseType>,
 
     cardExchangeCurrency(req: CardExchangeCurrencyReqType): Promise<{ body: CardExchangeCurrencyResType } & APIResponseType>,
+
+    addCardAccountCurrency(req: AddCardAccountCurrencyReqType): Promise<{ body: AddCardAccountCurrencyResType } & APIResponseType>,
+
+    getCardAllowedCurrency(req: GetCardAllowedCurrencyReqType): Promise<{ body: GetCardAllowedCurrencyResType } & APIResponseType>,
+
+    removeCardAccountCurrency(req: RemoveCardAccountCurrencyReqType): Promise<{ body: RemoveCardAccountCurrencyResType } & APIResponseType>,
 }
 
 export type GetCardsDetailsReqType = {
@@ -668,11 +674,11 @@ export type CardIssuanceResType = {
 }
 
 export type CardIssuanceValidateReqType = {
-    cardProduct: '0001'|'0002',
+    cardProduct: '0001' | '0002',
     cardType: string,
     consumerId: string,
     embossingName: string,
-    txnRequestType:'PLATINUM_CARD_ISSUANCE'|'CLASSIC_CARD_ISSUANCE',
+    txnRequestType: 'PLATINUM_CARD_ISSUANCE' | 'CLASSIC_CARD_ISSUANCE',
     walletNumber: string,
 }
 export type CardIssuanceValidateResType = {
@@ -850,18 +856,16 @@ export type  CardRiskPreferencesManageReqType = {
 
 export type CardRiskPreferencesManageResType = {}
 
-export type CardAuthParamUpdateReqType ={
-    CardIdentifier: {
-        Vpan: string,
-        SequenceNumbe?:number,
-        ExpiryDate?:string
-    },
-    AuthParamPosition:number,
-    AuthParamValue:string,
+export type CardAuthParamUpdateReqType = {
+    Vpan: string,
+    SequenceNumber?: number,
+    ExpiryDate?: string,
+    AuthParamPosition: 1 | 3,
+    AuthParamValue: '0' | '1',
     Description?: string
 }
 
-export type CardAuthParamUpdateResType ={}
+export type CardAuthParamUpdateResType = {}
 
 export type CreditCardTransactionsInquiryReqType = {
     cardId: string,
@@ -1046,7 +1050,7 @@ export type ValidateCardLoadResType = {
         currency: string,
         value: number
     },
-    exchangeRate:number,
+    exchangeRate: number,
     sourceAmount: {
         currency: string,
         value: number
@@ -1063,7 +1067,7 @@ export type ExecuteCardLoadReqType = {
         value: number,
     },
     transactionRequestType: string,
-    accountNumber:string,
+    accountNumber: string,
 
 
 }
@@ -1079,7 +1083,7 @@ export type ValidateCardUnLoadReqType = {
         value: number
     },
     transactionRequestType: string,
-    accountNumber:string,
+    accountNumber: string,
     // vpan: string,
     // customerCode: string,
     // transactionAmount: number,
@@ -1119,7 +1123,7 @@ export type ExecuteCardUnLoadReqType = {
         value: number,
     },
     transactionRequestType: string,
-    accountNumber:string,
+    accountNumber: string,
     // userId: string,
     // sourceVpan: string,
     // targetWallet: string,
@@ -1142,7 +1146,29 @@ export type CardExchangeCurrencyReqType = {
     amount: string,
     description: string,
     ItemSource: string,
-    ItemReferenceCode:string,
+    ItemReferenceCode: string,
 }
 export type CardExchangeCurrencyResType = {}
+
+
+export type AddCardAccountCurrencyReqType = {
+    vpan: string,
+    addedCurrency: string,
+    walletNumber: string,
+    walletCurrency: string,
+};
+export type AddCardAccountCurrencyResType = {};
+
+export type GetCardAllowedCurrencyReqType = {
+    vpan: string,
+};
+export type GetCardAllowedCurrencyResType = {
+    currenciesList: { code: string, feeAmount: number, feeCurrency: number } []
+};
+
+export type RemoveCardAccountCurrencyReqType = {
+    vpan: string,
+    accountNumber: string,
+};
+export type RemoveCardAccountCurrencyResType = {};
 

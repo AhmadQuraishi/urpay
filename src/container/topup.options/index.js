@@ -12,6 +12,7 @@ import {Util} from '../../util';
 import Toast from '../../redux/redux.reducers/toasts';
 import CustomToast from '../../components/customToast';
 
+
 type Props = {};
 export const TopupOptionsContext: TopupOptionsContextType = React.createContext(null);
 export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
@@ -51,10 +52,9 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
 
     return (
         <Modal visible={isOpen} transparent={true} animationType={'slide'}>
-            <StatusBar hidden/>
             <CustomToast isParent={false}>
-
                 <BlurContainer blurAmount={1} type={'dark'}
+                               withBlure={true}
                                style={{width: '100%', height: '100%', position: 'absolute'}}>
                     <View style={{width: '100%', height: '100%', justifyContent: 'flex-end'}}>
                         <TouchableOpacity style={{width: '100%', height: '100%', position: 'absolute', top: 0, left: 0}}
@@ -72,12 +72,10 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
                                 {
                                     isOpen && <ToupOptions_SectionsContainer close={close}/>
                                 }
-
                             </View>
                         </TopupOptionsContext.Provider>
                     </View>
                 </BlurContainer>
-
             </CustomToast>
         </Modal>
     );

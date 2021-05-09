@@ -173,7 +173,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 setSendToDetails({
                     value1: 'New Card Issuance',
                     value2: _.find(Util.Constants.CARDS_PRODUCTS_LIST, {id: props.sendTo.cardProduct}).title,
-                  //  value3: props.sendTo.embossingName,
+                    //  value3: props.sendTo.embossingName,
                     value4: props.sendTo.applicationAddress.city || '---',
                 });
             } else {
@@ -225,12 +225,13 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         if (Util.Functions.MoneyFormatRemove(formattedAmt) > reduxState.UserDetails.availableBalance) {
             return (dispatch(SetToast('you entered more money then the available ', 'danger')));
         }
-        console.log('RESULLLL: ', extraDetails);
         if (props.amount > reduxState.UserDetails.availableBalance) {
             return (dispatch(SetToast('you entered more mony then the available ', 'danger')));
         }
+
         return new Promise((resolve) => {
             resolve();
+            console.log('here we are');
             enterAmtScreenDetails.current = extraDetails;
             const amount = Util.Functions.MoneyFormatRemove(formattedAmt);
             setEnteredAmount(amount);
@@ -333,7 +334,6 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
      * @returns {Promise<void>}
      */
     const validateTxn = async (amount: number | string) => {
-
         const consumerId = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.CONSUMER_ID);
 
         Util.Functions.LayoutAnimation();
@@ -496,6 +496,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         } else if (props.transferType === 'internationalBenef') {
             try {
                 const response = await API.API_Calls.MoneyGram.validateMoneyGramTransfer({
+                    beneficiaryId: props.sendTo.id,
                     sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
                     sourceConsumerId: reduxState.UserDetails.consumerId,
                     deliveryOption: props.sendTo.deliveryOption,
@@ -516,7 +517,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 });
 
 
-                if (response.withError === true) {
+                if (response?.withError === true) {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     return;
                 }

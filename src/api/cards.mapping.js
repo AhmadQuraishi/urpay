@@ -264,10 +264,10 @@ class CardsMapping {
                             },
                         )).map((details) => ({
                             accountDetails: {
-                                availableBalance: details.AccountDetails.AvailableBalance,
+                                availableBalance: details?.AccountDetails.AvailableBalance,
                                 currency: {
-                                    currCode: details.AccountDetails.Currency.CurrCode,
-                                    alphaCode: details.AccountDetails.Currency.AlphaCode,
+                                    currCode: details?.AccountDetails.Currency.CurrCode,
+                                    alphaCode: details?.AccountDetails.Currency.AlphaCode,
                                 },
                                 priority: x.LinkedAccountsList[0].Priority,
 

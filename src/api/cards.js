@@ -492,7 +492,7 @@ class Cards extends CardsMapping {
             const response = await this.CallAPI('delete', {
                 url: FUNCTION_URL,
                 type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
-            }, {}, msgRqHdr, requestData);
+            }, requestData, msgRqHdr);
             return Promise.resolve(this.removeCardAccountCurrencyRes(response));
         } catch (e) {
             return Promise.reject(e);

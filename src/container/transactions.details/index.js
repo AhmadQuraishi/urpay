@@ -129,7 +129,7 @@ export const TransactionDetails = (props: Props) => {
     };
 
     const mg_amend = () => {
-        props.navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_CANCEL, {
+        props.navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_AMEND, {
             id: data.id,
             beneficiaryId: data2.walletTransactionInfo.beneficiaryId,
             firstName: data2.moneygramTransactionInfo.receiverFirstName,

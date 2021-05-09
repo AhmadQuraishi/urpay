@@ -15,6 +15,12 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {AppStyles} from '../../App.style';
+import Icon from '../../components/Icons';
+import Text from '../../components/Text';
+import {SliderModalNew} from '../../components/SliderModal.New';
+import Card from '../../components/Card';
+import {SelectInput} from '../../components/inputFields/SelectInput';
+import {AccountsListAddNew} from './accountsList.addNew';
 
 
 type AccountsListType = { label: string, accountNum: string, showingAccount: string, balance: number, currency: string };
@@ -26,30 +32,34 @@ export const _AccountsList = (props: Props): * => {
         const navigation = useNavigation();
         const reduxState: ReducerTypes = useSelector(state => state);
         const [vPan, setVPan] = React.useState(false);
-        const dispatch = useDispatch();
-        const [accountsList, setAccountsList] = React.useState<AccountsListType[]>(null);
+    const dispatch = useDispatch();
+    const [accountsList, setAccountsList] = React.useState<AccountsListType[]>(null);
+    const vpan = React.useRef();
+    const selectedCardIndex = React.useRef(null);
 
 
-        React.useEffect(() => {
-            _getAccountsList();
-        }, []);
+    React.useEffect(() => {
+        _getAccountsList();
+    }, []);
 
+    const addNewCurrency = () => {
+        DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.ADD_NEW_CURRENCY);
+    };
 
-        const _addMoneyAction = (isWalletAccount: boolean) => {
-            console.log('XXXX: ', isWalletAccount);
-            if (isWalletAccount === true) {
-                DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS);
-            } else {
+    const _addMoneyAction = (isWalletAccount: boolean) => {
+        if (isWalletAccount === true) {
+            DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS);
+        } else {
 
-            }
-        };
-        const _sendMoneyAction = (isWalletAccount: boolean) => {
-            if (isWalletAccount === true) {
-                navigation.navigate(PrivateRoutes.DASHBOARD.SEND_MONEY);
-            } else {
+        }
+    };
+    const _sendMoneyAction = (isWalletAccount: boolean) => {
+        if (isWalletAccount === true) {
+            navigation.navigate(PrivateRoutes.DASHBOARD.SEND_MONEY);
+        } else {
 
-            }
-        };
+        }
+    };
         const load = (index: number) => {
             console.log(accountsList[index-1])
             if (accountsList) {
@@ -66,29 +76,30 @@ export const _AccountsList = (props: Props): * => {
             }
         };
 
-        const unload = (index: number) => {
-            //----
+    const unload = (index: number) => {
+        //----
 
-            if (accountsList) {
-                console.log(index)
-                console.log(accountsList[index-1])
-                console.log("____________????______")
+        if (accountsList) {
+            console.log(index)
+            console.log(accountsList[index-1])
+            console.log("____________????______")
 
-                navigation.navigate(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
-                    type: 'unload',
-                    vpan:vPan,
-                   accountNumber: accountsList[index - 1].accountNum,
-                    currency: accountsList[index - 1].currency,
-                   currencyCode:accountsList[index- 1].currencyCode ,
-                    balance: accountsList[index - 1].balance,
+            navigation.navigate(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
+                type: 'unload',
+                vpan:vPan,
+                accountNumber: accountsList[index - 1].accountNum,
+                currency: accountsList[index - 1].currency,
+                currencyCode:accountsList[index- 1].currencyCode ,
+                balance: accountsList[index - 1].balance,
 
-                    showingAccount:accountsList[index - 1].showingAccount,
+                showingAccount:accountsList[index - 1].showingAccount,
 
 
-                });
-            }
+            });
+        }
 
-        };
+    };
+
         const _getAccountsList = async () => {
             try {
                 const response = await API.API_Calls.Cards.getCardsListInquiry({consumerId: reduxState.UserDetails.consumerId});
@@ -97,63 +108,33 @@ export const _AccountsList = (props: Props): * => {
                     navigation.goBack();
                     return;
                 }
-                console.log(response.body.cardDetailsList[0])
+            console.log(response.body.cardDetailsList[0]);
 
-                API.setHeaderData({cardsToken: response.body.cardsListToken});
-                const accountSummary = [];
-                //set first card as selected card to get transactions list
-                props.setCardId(response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
+            API.setHeaderData({cardsToken: response.body.cardsListToken});
+            const accountSummary = [];
+            //set first card as selected card to get transactions list
+            props.setCardId(response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
                 props.setCardList(response.body.cardDetailsList);
                 setVPan(response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan)
-                for (let x = 0; x < response.body.accountDetailsList.length; x++) {
-                    const details = response.body.accountDetailsList[x].accountDetails;
-                    accountSummary.push({
-                        label: `${details.currency.alphaCode} Account`,
-                        balance: details.availableBalance,
-                        currency: details.currency.alphaCode,
+            for (let x = 0; x < response.body.accountDetailsList.length; x++) {
+                const details = response.body.accountDetailsList[x].accountDetails;
+                accountSummary.push({
+                    label: `${details.currency.alphaCode} Account`,
+                    balance: details.availableBalance,
+                    currency: details.currency.alphaCode,
                         currencyCode: details.currency.currCode,
-                        accountNum: details.accountNumber,
-                        showingAccount: `*${details.accountNumber.substr(details.accountNumber.length - 8)}`,
-                    });
-                }
-                Util.Functions.LayoutAnimation('easeInEaseOut');
-                setAccountsList(accountSummary);
-            } catch (e) {
-                console.log(e);
-                navigation.goBack();
+                    accountNum: details.accountNumber,
+                    showingAccount: `*${details.accountNumber.substr(details.accountNumber.length - 8)}`,
+                });
             }
-        };
+            Util.Functions.LayoutAnimation('easeInEaseOut');
+            setAccountsList(accountSummary);
+        } catch (e) {
+            console.log(e);
+            navigation.goBack();
+        }
+    };
 
-        // const _cardContent = ({index}): * => {
-        //     //this is for main account
-        //     if (index === 0) {
-        //         return (
-        //             <View style={style.cardContent}>
-        //                 <View style={style.cardContentContainer}>
-        //                     <Button label={'Add Money'} icon={'ArrowDownWithLine'}
-        //                             action={_addMoneyAction.bind(this, true)} type={'primary'}
-        //                             style={{width: '49%'}}/>
-        //                     <Button label={'Send Money'} icon={'ArrowUpWithLine'}
-        //                             action={_sendMoneyAction.bind(this, true)}
-        //                             type={'primary'}
-        //                             style={{width: '49%'}}/>
-        //                 </View>
-        //             </View>
-        //         );
-        //     } else {
-        //         return (
-        //             <View style={style.cardContent}>
-        //                 <View style={style.cardContentContainer}>
-        //                     <Button label={'Add Money'} icon={'ArrowDownWithLine'} action={load.bind(this, index)}
-        //                             type={'primary'}
-        //                             style={{width: '49%'}}/>
-        //                     <Button label={'Send Money'} icon={'ArrowUpWithLine'} action={unload.bind(this, index)}
-        //                             type={'primary'}
-        //                             style={{width: '49%'}}/>
-        //                 </View>
-        //             </View>
-        //         );
-        //     }}
 
             const _removeAccount = async () => {
                 const accountNumber = accountsList[selectedCardIndex.current - 2].accountNum;
@@ -213,7 +194,7 @@ export const _AccountsList = (props: Props): * => {
                                          leftTitleBottom={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
                                          leftTitleBottomExt={'SAR'}
                                          leftTitleTop={`Main Account`}
-                                         rightTitleTop={`*${reduxState.UserDetails.virtualIBAN.substring(reduxState.UserDetails.virtualIBAN.length - 8)}`}/>
+                                 rightTitleTop={` `}/>
                 );
             };
 

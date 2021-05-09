@@ -249,7 +249,7 @@ class Functions {
 
     AESEncryption(text: string, key: string): string {
         const encrypt = CryptoJS.AES.encrypt(text, key);
-        return encrypt.toString(CryptoJS.enc.Utf8);
+        return encrypt.toString();
     }
 
     RSAEncryption(text: string, action: 'cardsEncryption'): * {

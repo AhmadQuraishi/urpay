@@ -166,6 +166,7 @@ export const Chat_Item = (props: Props) => {
     >
       <SafeAreaView>
         <FlatList
+          contentContainerStyle={{paddingTop:15}}
           ref={flatList}
           data={messageList}
           // inverted

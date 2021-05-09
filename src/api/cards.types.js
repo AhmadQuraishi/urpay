@@ -1084,7 +1084,7 @@ export type ValidateCardUnLoadReqType = {
         value: number
     },
     transactionRequestType: string,
-    accountNumber: string,
+    AccountNumber: string,
     // vpan: string,
     // customerCode: string,
     // transactionAmount: number,

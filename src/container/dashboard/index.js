@@ -15,7 +15,7 @@ import {Dashboard_Banner} from './banner';
 import {Dashboard_Summary} from './summary';
 import {TopupOptions} from '../topup.options';
 import CardNew from "../../components/CardNew";
-import firebase from "firebase";
+// import firebase from "firebase";
 
 type Props = {};
 
@@ -40,22 +40,22 @@ export const Dashboard = (props: Props): any => {
     // Initialize Firebase
     React.useEffect(()=>{
 
-        const config = {
-            apiKey: "AIzaSyBa4DlyvSx1yxyebmWvzbvC7s3UqmrqIOA",
-            authDomain: "cloud-messaging-86581.firebaseapp.com",
-            databaseURL: "https://cloud-messaging-86581-default-rtdb.firebaseio.com/",
-            projectId: "cloud-messaging-86581",
-            storageBucket: "cloud-messaging-86581.appspot.com",
-            messagingSenderId: "594438218163",
-            appId: ":594438218163:android:c28cb4e1960892a73a6bc6",
-            // measurementId: MEASUMENT_ID,
-        };
-        // firebase.initializeApp(config);
-        if (!firebase.apps.length) {
-            firebase.initializeApp(config);
-        }else {
-            firebase.app(); // if already initialized, use that one
-        }
+        // const config = {
+        //     apiKey: "AIzaSyBa4DlyvSx1yxyebmWvzbvC7s3UqmrqIOA",
+        //     authDomain: "cloud-messaging-86581.firebaseapp.com",
+        //     databaseURL: "https://cloud-messaging-86581-default-rtdb.firebaseio.com/",
+        //     projectId: "cloud-messaging-86581",
+        //     storageBucket: "cloud-messaging-86581.appspot.com",
+        //     messagingSenderId: "594438218163",
+        //     appId: ":594438218163:android:c28cb4e1960892a73a6bc6",
+        //     // measurementId: MEASUMENT_ID,
+        // };
+        // // firebase.initializeApp(config);
+        // if (!firebase.apps.length) {
+        //     firebase.initializeApp(config);
+        // }else {
+        //     firebase.app(); // if already initialized, use that one
+        // }
 
 
     },[]);

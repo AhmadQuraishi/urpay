@@ -11,7 +11,7 @@ import { Chat_Item } from "./item";
 import PageContainer from "../../components/PageContainer";
 import { AppHeader } from "../../components/AppHeader";
 import { useTranslation } from "react-i18next";
-import firebase from "firebase";
+// import firebase from "firebase";
 import moment from "moment";
 import * as _ from "lodash";
 import Card from "../../components/Card";

@@ -13,7 +13,7 @@ import {
 } from "react-native";
 import { AppStyles } from "../../App.style";
 import { Button_Icon } from "../../components/Button.Icon";
-import firebase from "firebase";
+// import firebase from "firebase";
 import type { ReducerTypes } from "../../redux/redux.reducers";
 import { useDispatch, useSelector } from "react-redux";
 import style from "../requests.bulkRequest/style";

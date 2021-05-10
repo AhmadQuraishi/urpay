@@ -17,7 +17,7 @@ import { ProfilePicture } from "../../components/ProfilePicture";
 import { useTranslation } from "react-i18next";
 import { useNavigation } from "@react-navigation/core";
 import { PrivateRoutes } from "../../routes/RoutesList";
-import firebase from "firebase";
+// import firebase from "firebase";
 
 type Props = {
   animationVar: any,

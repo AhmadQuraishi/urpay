@@ -93,7 +93,8 @@ export const Pages_URPayContacts = (props: Props) => {
           <URPayContacts_Item id={item.mobile} name={item.fullName} isSelected={isSelectedMobile}
                               secondRow={item.mobile} img={item.img}
                               rightIcons={[{ icon: "", action: () => null }]}
-                              onClick={onNamePress.bind(this, item)} /> :
+                              onClick={onNamePress.bind(this, item)}
+          type={"chat"}/> :
           <URPayContacts_Item id={item.mobile} name={item.fullName} isSelected={isSelectedMobile}
                               secondRow={item.mobile} img={item.img}
                               rightIcons={[{ icon: "", action: () => null }]} onClick={onUserSelect} />}

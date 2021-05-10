@@ -6,8 +6,6 @@ import { useSelector } from "react-redux";
 import { Pages_URPayContacts } from "../../components/Pages.URPayContacts";
 import { SliderModal } from "../../components/SliderModal";
 import { Util } from "../../util";
-import style from "../requests.bulkRequest/style";
-import { Button_Icon } from "../../components/Button.Icon";
 import { AppStyles } from "../../App.style";
 import { Chat_Item } from "./item";
 import PageContainer from "../../components/PageContainer";
@@ -16,7 +14,7 @@ import { useTranslation } from "react-i18next";
 import firebase from "firebase";
 import moment from "moment";
 import * as _ from "lodash";
-import Card from "../../components/Card"
+import Card from "../../components/Card";
 import Pages_ContactsList from "../../components/Pages.ContactsList";
 import Icon from "../../components/Icons";
 import { PrivateRoutes } from "../../routes/RoutesList";
@@ -35,18 +33,19 @@ export const Chat = (props) => {
   const contactsListRef = React.useRef();
   const [isContactsOpen, setIsContactsOpen] = React.useState(false);
   const [users, setUsers] = React.useState([]);
-  const [loading,setLoading]=React.useState(true)
+  const [loading, setLoading] = React.useState(true);
   const usersList = [];
-React.useEffect(()=>{
-  console.log("here is loading",loading);
-})
+  const previousChat = firebase.database()
+    .ref("messages");
+  React.useEffect(() => {
+    console.log("here is loading", loading);
+  });
 
   React.useEffect(() => {
-
-
     allUserList();
-    setTimeout(() => setUsers(usersList), 5000);
-
+    setTimeout(() => {
+      setUsers(usersList);
+    }, 5000);
   }, [selectedContact]);
 
   const convertTime = time => {
@@ -64,12 +63,10 @@ React.useEffect(()=>{
 
     return new Promise(async (resolve, reject) => {
       try {
-        let numberX;
         /* this should return the list of the contact that the user previously had a chat with
         *  */
         const yourMobileNumber = reduxState.UserDetails.mobile;
-        const previousChat = firebase.database()
-          .ref("messages");
+
         previousChat.child(yourMobileNumber).on("value", async function(snapshot) {
           //todo optimization
           snapshot.forEach(element => {
@@ -78,13 +75,11 @@ React.useEffect(()=>{
               return o.mobile === element.key;
             });
             if (newUser == undefined) {
-
               userObject.name = element.key;
-              userObject.img=null
+              userObject.img = null;
             } else {
-
               userObject.name = newUser.fullName;
-              userObject.img=newUser.img
+              userObject.img = newUser.img;
             }
             userObject.mobile = element.key;
 
@@ -98,7 +93,7 @@ React.useEffect(()=>{
             getLastMessage(element.ref, userObject);
           });
         });
-        setLoading(false)
+        setLoading(false);
         resolve();
       } catch (e) {
         setLoading(false)
@@ -125,7 +120,7 @@ React.useEffect(()=>{
     setIsContactsOpen(!isContactsOpen);
   };
   const goBack = React.useCallback(() => {
-    props.navigation.goBack();
+    props.navigation.reset({ index: 0, routes: [{ name: PrivateRoutes.DASHBOARD.DASHBOARD }] });
   }, []);
 
   const onNamePress = (item) => {
@@ -138,60 +133,68 @@ React.useEffect(()=>{
     contactsListRef.current.onClose();
   };
   const renderRow = ({ item }) => {
-    console.log("heris the itm",item.img)
+    console.log("heris the itm", item.img);
     return (
-      <Card style={{marginBottom:10}}>
+      <Card style={{ marginBottom: 10 }}>
         <TouchableOpacity
           onPress={onNamePress.bind(this, item)}
           style={{}}>
-          <View style={{flexDirection:'row',alignItems:'center',justifyContent:"space-between"}}>
+          <View style={{ flexDirection: "row", alignItems: "center", justifyContent: "space-between" }}>
 
-          <View style={{flexDirection:'row',alignItems:'center'}}>
-            {
-              item.img ?
-                <Image
-                  source={{uri: item.img}}
-                  style={[{
-                    backgroundColor: 'white',
-                    width: 60,
-                    height: 60,
-                    borderRadius:60/ 2,
-                    marginRight:10
-                  }]}/>
-                :
-                <View style={[{
-                  backgroundColor: AppStyles.base_color_9,
-                  width: 40,
-                  height: 40,
-                  borderRadius: 60/ 2,
-                  marginRight:10,
-                  borderWidth:1,
-                  borderColor:AppStyles.primary_color_1,
-                }]}>
-                  <Icon name={'Profile'} fill={AppStyles.primary_color_1} style={{marginTop:2}}/>
-                </View>
-            }
-            <View>
-          <Text style={{ fontSize: 20 }}>
-            {item.name}
-          </Text>
-            <Text>
-              {item.lastMessage}
-            </Text>
-          </View>
-          </View>
-          <View style={{alignItems:'flex-end',height:'100%'}}>
-            <Text>
-              {item.lastMessageTime}
-            </Text>
-
-          {item.counter===0?<View></View>
-            :<View style={{backgroundColor:AppStyles.primary_color_3,height:20,width:20,borderRadius:20/2,justifyContent:"center",alignItems:'center',marginTop:5}}>
-              <Text style={{color:AppStyles.base_color_10}}>
-                {item.counter}
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              {
+                item.img ?
+                  <Image
+                    source={{ uri: item.img }}
+                    style={[{
+                      backgroundColor: "white",
+                      width: 60,
+                      height: 60,
+                      borderRadius: 60 / 2,
+                      marginRight: 10,
+                    }]} />
+                  :
+                  <View style={[{
+                    backgroundColor: AppStyles.base_color_9,
+                    width: 40,
+                    height: 40,
+                    borderRadius: 60 / 2,
+                    marginRight: 10,
+                    borderWidth: 1,
+                    borderColor: AppStyles.primary_color_1,
+                  }]}>
+                    <Icon name={"Profile"} fill={AppStyles.primary_color_1} style={{marginTop:2}}/>
+                  </View>
+              }
+              <View>
+                <Text style={{ fontSize: 20 }}>
+                  {item.name}
+                </Text>
+                <Text>
+                  {item.lastMessage}
+                </Text>
+              </View>
+            </View>
+            <View style={{ alignItems: "flex-end", height: "100%" }}>
+              <Text>
+                {item.lastMessageTime}
               </Text>
-            </View>}
-          </View>
+
+              {item.counter === 0 ? <View></View>
+                : <View style={{
+                  backgroundColor: AppStyles.primary_color_3,
+                  height: 20,
+                  width: 20,
+                  borderRadius: 20 / 2,
+                  justifyContent: "center",
+                  alignItems: "center",
+                  marginTop: 5,
+                }}>
+                  <Text style={{ color: AppStyles.base_color_10 }}>
+                    {item.counter}
+                  </Text>
+                </View>}
+            </View>
           </View>
         </TouchableOpacity>
       </Card>
@@ -225,7 +228,8 @@ React.useEffect(()=>{
       {isContactsOpen === true &&
       <SliderModal ref={contactsListRef} onClose={addNewContactToggle} isModal={true}
                    closeOnClickOutside={false}
-                   heightSizes={[Util.Functions.GetDeviceDimensions().height-2*AppStyles.page_padding]} selectedHeightIndex={1}>
+                   heightSizes={[Util.Functions.GetDeviceDimensions().height - 2 * AppStyles.page_padding]}
+                   selectedHeightIndex={1}>
         <Pages_URPayContacts txnType={"chat"} selectedContactsList={[]}
                              close={closeContactPage} />
       </SliderModal>

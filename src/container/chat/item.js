@@ -39,7 +39,7 @@ export const Chat_Item = (props: Props) => {
   const flatList = React.useRef();
   const phone = props.route.params.selectedContact["mobile"];
   const name = props.route.params.selectedContact["name"];
-  const reference = database().ref('messages').child(mobileNumber) //this is the current user phone
+  const reference = database().ref("messages").child(mobileNumber) //this is the current user phone
     .child(phone);
   // set the current user ref the another user that we want to message through a way
   // we can use ref(user phone number) for each user that start a conversation such as
@@ -69,7 +69,7 @@ export const Chat_Item = (props: Props) => {
       //this need to be change to the useState hooks
       // messageList.current = value.val();
       setMessageList(messageList => [...messageList, value.val()]);
-      if(flatList!=null){
+      if (flatList !== null) {
         flatList.current.scrollToEnd();
       }
 
@@ -226,7 +226,7 @@ export const Chat_Item = (props: Props) => {
       >
         <SafeAreaView>
           <FlatList
-            contentContainerStyle={{paddingTop:30,paddingHorizontal:30,paddingBottom:70,}}
+            contentContainerStyle={{ paddingTop: 30, paddingHorizontal: 30, paddingBottom: 70 }}
             data={messageList}
             renderItem={(renderRow)}
             keyExtractor={(item, index) => index.toString()}
@@ -238,11 +238,11 @@ export const Chat_Item = (props: Props) => {
           <View
             style={{
 
-            backgroundColor:'transparent',flexDirection: "row",
+              backgroundColor: "transparent", flexDirection: "row",
               alignItems: "center",
-              justifyContent:'center',
-            marginHorizontal: 5,
-            bottom:80
+              justifyContent: "center",
+              marginHorizontal: 5,
+              bottom: 80,
               // marginVertical:-20,
             }}>
 
@@ -269,7 +269,7 @@ export const Chat_Item = (props: Props) => {
                 backgroundColor: AppStyles.primary_color_3,
                 height: 45,
                 width: 45,
-                borderRadius: 45/2,
+                borderRadius: 45 / 2,
                 alignItems: "center",
                 justifyContent: "center",
               }} icon={"SendMessage"}

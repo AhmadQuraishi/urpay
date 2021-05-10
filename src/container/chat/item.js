@@ -203,7 +203,8 @@ export const Chat_Item = (props: Props) => {
       <AppHeader headerText={name} leftIcon={{ icon: "Back", action: goBack }} />
 
       <KeyboardAvoidingView
-        behavior="height"
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={-50}
         style={{
           width:'100%',
           justifyContent: "center",
@@ -213,7 +214,7 @@ export const Chat_Item = (props: Props) => {
       >
         <SafeAreaView>
           <FlatList
-            contentContainerStyle={{paddingTop:30,paddingHorizontal:30,paddingBottom:120,}}ref={flatList}
+            contentContainerStyle={{paddingTop:30,paddingHorizontal:30,paddingBottom:70,}}
             data={messageList}
             renderItem={(renderRow)}
             keyExtractor={(item, index) => index.toString()}
@@ -224,12 +225,12 @@ export const Chat_Item = (props: Props) => {
 
           <View
             style={{
-              position:'absolute',
+
             backgroundColor:'transparent',flexDirection: "row",
               alignItems: "center",
               justifyContent:'center',
             marginHorizontal: 5,
-            bottom:70
+            bottom:80
               // marginVertical:-20,
             }}>
 

@@ -97,13 +97,13 @@ export const Chat_Item = (props: Props) => {
       let updatesAnotherUser = {};
       let messageAnotherUser = {
         message: textMessage,
-        time: firebase.database.ServerValue.TIMESTAMP,
+        time: database.ServerValue.TIMESTAMP,
         from: mobileNumber,
         readStatus: false,
       };
       let yourMessage = {
         message: textMessage,
-        time: firebase.database.ServerValue.TIMESTAMP,
+        time: database.ServerValue.TIMESTAMP,
         from: mobileNumber,
         readStatus: true,
 

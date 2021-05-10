@@ -124,16 +124,16 @@ export const DashboardHeader = (props: Props): * => {
                         profileNameTextStyle={{ fontSize: Util.Functions.FontSize(7) }} imgSize={55}
                         profileNamePosition={"right"} img={getProfileImg()} />
       </Animated.View>
-      <View style={{marginLeft:'auto',
-        marginTop: 50,}}>
-        <Button_Icon style={{
-          padding: 5,
-          textAlign: 'right',
-        }}
-                     icon={"Chat"} size={35}
-                     color={AppStyles.base_color_10}
-                     onPress={onTopSectionIconClicked.bind(this, "chat")} />
-      </View>
+      {/*<View style={{marginLeft:'auto',*/}
+      {/*  marginTop: 50,}}>*/}
+      {/*  <Button_Icon style={{*/}
+      {/*    padding: 5,*/}
+      {/*    textAlign: 'right',*/}
+      {/*  }}*/}
+      {/*               icon={"Chat"} size={35}*/}
+      {/*               color={AppStyles.base_color_10}*/}
+      {/*               onPress={onTopSectionIconClicked.bind(this, "chat")} />*/}
+      {/*</View>*/}
       <Animated.View style={[style.textMovedPart, {
         opacity: props.animationVar.interpolate({
           inputRange: [0, 50],

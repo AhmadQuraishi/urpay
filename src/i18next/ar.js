@@ -62,6 +62,7 @@ export const ar = {
         benefits: 'Benefits',
         cashWithdrawal: 'السحب النقدي',
         scanCard:'Scan Your Card',
+        chat:'Chat',
         transactionRequestType: {
           PAY: " مدفوعات المحفظة",
           PAY_WALLET: " مدفوعات المحفظة",

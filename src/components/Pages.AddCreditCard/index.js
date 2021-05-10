@@ -1,76 +1,96 @@
 // @flow
-import * as React from 'react';
-import {TouchableOpacity, View} from 'react-native';
-import Text from '../Text';
-import Icon from '../Icons';
-import {AppStyles} from '../../App.style';
-import {Form} from '../Form';
-import FormBody from '../FormBody';
-import {Cards_CreditCard} from '../Cards.CreditCard';
-import {Field} from 'formik';
-import InputField from '../inputFields/TextInputField';
-import Switcher from '../inputFields/Switcher';
-import Button from '../Button';
-import {Util} from '../../util';
-import type {CreditCardDetailsType} from '../../util/types';
-import {useDispatch} from 'react-redux';
-import {SetToast} from '../../redux/redux.actions/setToast';
-import {useTranslation} from 'react-i18next';
-import {Button_Icon} from '../Button.Icon';
-import PageContainer from '../PageContainer';
-import {AppHeader} from '../AppHeader';
-import style from '../../container/profile/style';
+import * as React from "react";
+import { TouchableOpacity, View, Modal } from "react-native";
+import Text from "../Text";
+import Icon from "../Icons";
+import { AppStyles } from "../../App.style";
+import { Form } from "../Form";
+import FormBody from "../FormBody";
+import { Cards_CreditCard } from "../Cards.CreditCard";
+import { Field } from "formik";
+import InputField from "../inputFields/TextInputField";
+import Switcher from "../inputFields/Switcher";
+import Button from "../Button";
+import { Util } from "../../util";
+import type { CreditCardDetailsType } from "../../util/types";
+import { useDispatch } from "react-redux";
+import { SetToast } from "../../redux/redux.actions/setToast";
+import { useTranslation } from "react-i18next";
+import { Button_Icon } from "../Button.Icon";
+import PageContainer from "../PageContainer";
+import { AppHeader } from "../AppHeader";
+import style from "../QRModal/style";
+import { Pages_ScanQR } from "../Pages.scanQR";
+// import style from '../../container/profile/style';
 
 
 type Props = {
-    close: ()=>void,
-    onSubmit: (values: CreditCardDetailsType)=>void,
+  close: ()=>void,
+  onSubmit: (values: CreditCardDetailsType)=>void,
 };
+
 export const Pages_AddCreditCard = (props: Props) => {
-    const dispatch = useDispatch();
-    const {t} = useTranslation();
-    const [saveCard, setSaveCard] = React.useState(false);
-    const refsList = {cardName: React.useRef(), expiry: React.useRef(), cvv: React.useRef(), cardAlies: React.useRef()};
-    const [cardDetails, setCardDetails] = React.useState({num: '', name: ''});
+  const dispatch = useDispatch();
+  const { t } = useTranslation();
+  const [saveCard, setSaveCard] = React.useState(false);
+    const refsList = { cardName: React.useRef(), expiry: React.useRef(), cvv: React.useRef(), cardAlies: React.useRef() };
+  const [isCameraOpen, setIsCameraOpen] = React.useState(false);
+  const [cardDetails, setCardDetails] = React.useState({ num: "", name: "" });
+  const [previousCardInfo, setPreviousCardInfo] = React.useState(null);
 
-    /**
-     * format expiry date
-     * @type {function(*): (*|string)}
-     */
-    const expiryDateFormatter = React.useCallback((value, prevValue) => {
-        //validate date format
-        const checkNumber = new RegExp('^[0-9]*\/*[0-9]{0,2}$', 'g');
-        const isValidNumber = checkNumber.test(value.trim());
-        if (isValidNumber === false) {
-            return false;
-        }
-        const isRemoving = prevValue.length > value.length;
+  const onCardNumberRead= (setFieldValue,cardNumber)=>{
+    console.log("this is add card page",cardNumber)
+    console.log("this is a previous Number")
+    setPreviousCardInfo(cardNumber)
 
-        if (value.length === 2 && !isRemoving) {
-            return `${value}/`;
-        } else if (value.length === 2 && isRemoving) {
-            return `${value.substring(0, 1)}`;
-        }
-        return value;
-    }, []);
+    if(previousCardInfo === cardNumber) {
+      console.log("inside in")
+      setFieldValue('cardNumber', cardNumber);
+      setIsCameraOpen(!isCameraOpen);
+    }
+  }
+  /**
+   * format expiry date
+   * @type {function(*): (*|string)}
+   */
+  const expiryDateFormatter = React.useCallback((value, prevValue) => {
+    //validate date format
+    const checkNumber = new RegExp("^[0-9]*\/*[0-9]{0,2}$", "g");
+    const isValidNumber = checkNumber.test(value.trim());
+    if (isValidNumber === false) {
+      return false;
+    }
+    const isRemoving = prevValue.length > value.length;
+
+    if (value.length === 2 && !isRemoving) {
+      return `${value}/`;
+    } else if (value.length === 2 && isRemoving) {
+      return `${value.substring(0, 1)}`;
+    }
+    return value;
+  }, []);
+
+  const cameraToggle = () => {
+    setIsCameraOpen(!isCameraOpen);
+  };
 
 
-    const onSubmit = (values) => {
-        console.log('here are values', values);
-        const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
-        if (cardType === false) {
-            dispatch(SetToast(t('topUp.messages.5'), 'warning', false));
-            return Promise.resolve();
-        } else {
-            console.log('here ');
+  const onSubmit = (values) => {
+    console.log('here are values', values);const cardType = Util.Functions.GetCreditCardType(values.cardNumber);
+    if (cardType === false) {
+      dispatch(SetToast(t("topUp.messages.5"), "warning", false));
+      return Promise.resolve();
+    } else {
+      console.log('here ');
             props.onSubmit({...values, saveCard: saveCard});
-            return Promise.resolve();
-        }
-    };
+      return Promise.resolve();
+    }
+  };
 
-    return (
-        <PageContainer withPadding={false}>
-            <AppHeader headerText={t('topUp.addNewCard')} rightIcon={[{icon: 'Cancel', action: props.close}]}/>
+  return (
+
+      <PageContainer withPadding={false}>
+        <AppHeader headerText={t("topUp.addNewCard")} rightIcon={[{ icon: "Cancel", action: props.close }]} />
 
             <Form initialValues={{
                 cardHolderName: '',
@@ -159,6 +179,12 @@ export const Pages_AddCreditCard = (props: Props) => {
                                             style={{marginTop: 30, marginBottom: 30}}/>
                                     <View style={{flex: 1}}/>
                                 </View>
+                                <Modal visible={isCameraOpen}>
+                                    <Pages_ScanQR showQRCode={false} scanningType={"card"} scannedCardInfo={onCardNumberRead.bind(this,setFieldValue)} >
+                                        <AppHeader leftIcon={{ icon: "Cancel", action: cameraToggle }}
+                                                   style={{ position: "absolute", top: 0, backgroundColor: "transparent" }} />
+                                    </Pages_ScanQR>
+                                </Modal>
 
 
                             </FormBody>

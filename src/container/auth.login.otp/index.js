@@ -24,7 +24,8 @@ export const Login_OTP = (props: Props): any => {
     const [forceResend, setForceResend] = React.useState(false);
 
     const [submitting, setSubmitting] = React.useState(false);
-
+  const customerMobile = reduxState.LoginProcessStatues.mobile;
+  const lastFourDigit = customerMobile.substr(customerMobile.length - 4);
 
     const onSubmit = React.useCallback((OTP: string) => {
         return new Promise(async (resolve, reject) => {
@@ -132,15 +133,14 @@ export const Login_OTP = (props: Props): any => {
         }
     };
 
-    const goBack = () => {
-        props.navigation.goBack();
-    };
-
-    return (
-        <View style={{flex: 1}}>
-            <OTP setForceResend={setForceResend} forceResend={forceResend} navigation={props.navigation}
-                 title={t('authentication.verificationCode')}
-                 message={t('authentication.messages.3')} close={goBack} onSubmit={onSubmit}
+  const goBack = () => {
+    props.navigation.goBack();
+  };
+  return (
+    <View style={{ flex: 1 }}>
+      <OTP setForceResend={setForceResend} forceResend={forceResend} navigation={props.navigation}
+           title={t('authentication.verificationCode')}
+                 message={t('authentication.messages.3') + " 05XXXX" +lastFourDigit} close={goBack} onSubmit={onSubmit}
                  route={props.route} resendAction={resendAction}/>
             <Loader visible={submitting}/>
         </View>

@@ -17,6 +17,7 @@ import { ProfilePicture } from "../ProfilePicture";
 export type Props = {
     title: string,
     message: string,
+    forgotPasswordLabel: string,
     submitting: boolean,
     onSubmit: (code: string)=>void,
     close: ()=>void,

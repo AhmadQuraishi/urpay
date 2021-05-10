@@ -69,7 +69,10 @@ export const Chat_Item = (props: Props) => {
       //this need to be change to the useState hooks
       // messageList.current = value.val();
       setMessageList(messageList => [...messageList, value.val()]);
-      flatList.current.scrollToEnd();
+      if(flatList!=null){
+        flatList.current.scrollToEnd();
+      }
+
     });
   }, []);
   const onRefresh = () => {

@@ -198,7 +198,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     //to be shown
                     setSendToDetails({
                         value1: `${props.sendTo.firstName} ${props.sendTo.lastName}`,
-                        value2: props.sendTo.deliveryOption,
+                        value2: t(`beneficiaries.${props.sendTo.deliveryOption}`),
                         value3: props.sendTo.deliveryOption === 'BANK_DEPOSIT' ? 'Account Number' : undefined,
                         value4: props.sendTo.iban,
                     });

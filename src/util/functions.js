@@ -1963,13 +1963,17 @@ class Functions {
     }
 
     LayoutAnimation(animationType: 'easeInEaseOut' | 'spring') {
-        switch (animationType) {
-            case 'easeInEaseOut':
-                LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-                break;
-            case 'spring':
-                LayoutAnimation.configureNext(LayoutAnimation.Presets.spring);
-                break;
+        try {
+            switch (animationType) {
+                case 'easeInEaseOut':
+                    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+                    break;
+                case 'spring':
+                    LayoutAnimation.configureNext(LayoutAnimation.Presets.spring);
+                    break;
+            }
+        }catch (e) {
+            console.log(e);
         }
     }
 

@@ -157,6 +157,7 @@ export const Login_WithCamera_Passcode = (props: Props) => {
                   title={t("authentication.passcode")}
                   forgotPasswordVisable={true}
                   forgotPasswordAction={onForgotPassword}
+                  forgotPasswordLabel={t("authentication.forgotPassword")}
         />
       </CustomToast>
     </View>

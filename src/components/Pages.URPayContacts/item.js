@@ -16,6 +16,7 @@ type Props = {
     secondRow: string,
     img?: string,
     onClick: (id: string)=>void,
+  type?: string,
 };
 export const URPayContacts_Item = (props: Props) => {
     return (
@@ -36,10 +37,12 @@ export const URPayContacts_Item = (props: Props) => {
                         : null
                 }
             </View>
+          { props.type !="chat" &&
             <View style={style.item_leftIconsContainer}>
-                <CheckBox isActive={props.isSelected} size={25} id={props.id}
-                          onClick={props.onClick.bind(this, props.id)}/>
+              <CheckBox isActive={props.isSelected} size={25} id={props.id}
+                        onClick={props.onClick.bind(this, props.id)} />
             </View>
+          }
         </TouchableOpacity>
     );
 };

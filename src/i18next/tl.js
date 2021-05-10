@@ -57,6 +57,8 @@ export const tl = {
         perMonth: 'Month',
         split: 'Split',
         skip: 'Skip',
+        cashWithdrawal: 'Cash Withdrawal',
+        scanCard:'Scan Your Card',
         transactionRequestType: {
             PAY: 'PAY WALLET',
             PAY_WALLET: 'PAY WALLET',
@@ -305,7 +307,7 @@ export const tl = {
         resend: 'Resend',
         enableBio: 'Enable Biometric', lightBenefit:"Light Benefit",
         fullBenefit: "Full Benefit",
-
+        forgotPassword:'Did you forget your password?',
         messages: {
             1: 'You don\'t have an account?',
             2: 'User is not registered',

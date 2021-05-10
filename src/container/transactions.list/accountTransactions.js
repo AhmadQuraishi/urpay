@@ -121,7 +121,7 @@ export const _AccountTransactions = (props: Props) => {
         });
     };
 
-    const itemRender = React.useCallback((x) => {
+    const itemRender = (x) => {
         const showData = {
             ItemId: x.item.CreditTransactionDetails.ItemId,
             logoType: 'text',
@@ -168,8 +168,9 @@ export const _AccountTransactions = (props: Props) => {
                                                     },
                                                 }}/>
         );
-    }, []);
+    };
 
+    console.log('DATAAAAAA: \n', data);
     return (
         <View>
             {/*<Card style={style.mainContainer}>*/}
@@ -188,7 +189,7 @@ export const _AccountTransactions = (props: Props) => {
             {
                 /*show the list*/
                 data === null ? <ActivityIndicator/> :
-                    <ListView data={data} isSectionList={true} onLoadMore={onLoadMore}
+                    <ListView data={data} isSectionList={false} onLoadMore={onLoadMore}
                               renderComponent={itemRender}
                               onRefresh={onRefresh}/>
             }

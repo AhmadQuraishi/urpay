@@ -57,6 +57,8 @@ export const hi = {
         perMonth: 'Month',
         split: 'Split',
         skip: 'Skip',
+        cashWithdrawal: 'Cash Withdrawal',
+        scanCard:'Scan Your Card',
         transactionRequestType: {
             PAY: 'भुगतान वॉलेट ',
             PAY_WALLET: 'भुगतान वॉलेट ',
@@ -305,6 +307,7 @@ export const hi = {
         enableBio: 'Enable Biometric',
         lightBenefit:"Light Benefit",
         fullBenefit: "Full Benefit",
+        forgotPassword:'Did you forget your password?',
         messages: {
             1: 'आपका कोई खाता नहीं है?',
             2: 'उपयोगकर्ता पंजीकृत नहीं है',

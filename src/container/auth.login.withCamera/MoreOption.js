@@ -18,6 +18,7 @@ import {AppStyles} from '../../App.style';
 import {getBuildNumber, getUniqueId, getVersion} from 'react-native-device-info';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {SetToast} from '../../redux/redux.actions/setToast';
+import { Pages_LanguagesList } from "../../components/Pages.LanguagesList";
 
 
 type Props = {
@@ -25,10 +26,11 @@ type Props = {
     close: ()=>void,
 };
 export const MoreOptions = (props: Props): any => {
-    const {t} = useTranslation();
-    const reduxState: ReducerTypes = useSelector(state => state);
-    const dispatch = useDispatch();
-    const navigation = useNavigation();
+    const [showLanguageSelection, setShowLanguageSelection] = React.useState(false);
+  const { t } = useTranslation();
+  const reduxState: ReducerTypes = useSelector(state => state);
+  const dispatch = useDispatch();
+  const navigation = useNavigation();
 
 
     const logout = async () => {
@@ -71,6 +73,9 @@ export const MoreOptions = (props: Props): any => {
     const changeLanguage = async (lang) => {
         Util.Functions.ChangeLanguage(lang);
     };
+  const toggleLanguageSelection = () => {
+    setShowLanguageSelection(!showLanguageSelection);
+  };
 
     const options = React.useRef([
         {
@@ -92,22 +97,22 @@ export const MoreOptions = (props: Props): any => {
             <PageContainer withPadding={false}>
                 <AppHeader leftIcon={{icon: 'Cancel', action: props.close}} headerText={t('loginWithCamera.more')}/>
                 <PageContainer withPadding={true} withScroll={true}>
-                    {
-                        options.map((option, index) => {
-                            return (
-                                <Navigation_MoreNav_Item key={index} name={index.toString()} index={index}
-                                                         onPress={option.onPress}
-                                                         isFocused={false} iconName={option.icon}
-                                                         label={option.label}/>
-                            );
-                        })
-                    }
+                  <Navigation_MoreNav_Item index={-1} onPress={toggleLanguageSelection}
+                                           label={t('general.changeLanguage')}
+                                           route={{}} isFocused={false} iconName={'Language'}/>
+                  <Navigation_MoreNav_Item index={-1} onPress={logout}
+                                           label={t('loginWithCamera.forgetMe')}
+                                           route={{}} isFocused={false} iconName={'Logout'}/>
                 </PageContainer>
                 <View style={[style.versionContainer]}>
                     <Text size={3}
                           style={{color: AppStyles.base_color_3}}>{t('general.version')} {getVersion()} ({t('general.build')} {getBuildNumber()})</Text>
                 </View>
             </PageContainer>
+          {
+            showLanguageSelection === true &&
+            <Pages_LanguagesList close={toggleLanguageSelection}/>
+          }
         </Modal>
     );
 };

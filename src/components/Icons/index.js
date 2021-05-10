@@ -122,6 +122,7 @@ import HidePassword from '../../assets/icons/2-hide-01.svg';
 import ChangePin from '../../assets/icons/75-changePin-01.svg';
 import CancelCard from '../../assets/icons/76-CancelCard-01.svg';
 import Moneygram from '../../assets/icons/moneygram.svg';
+import SendMessage from '../../assets/icons/round-send.svg';
 import ArrowUpWithLine from '../../assets/icons/arrowUpWithLine.svg';
 import ArrowDownWithLine from '../../assets/icons/arrowDownWithLine.svg';
 import FillBackGround from '../../assets/icons/regestrationFill.svg';
@@ -435,6 +436,10 @@ function Icon(props: Props): any {
         case'SuccessCheck':
             return <SuccessCheck {...props} width={width} height={height} fill={fill}
                                  style={[style]}/>;
+        case 'SendMessage':
+            return <SendMessage {...props} width={width} height={height} fill={fill}
+                                           style={[style]}/>
+
         //=================================== LOTTIE ========================
         case 'Animation_Profile':
             return (

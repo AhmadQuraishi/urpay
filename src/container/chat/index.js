@@ -11,7 +11,6 @@ import { Chat_Item } from "./item";
 import PageContainer from "../../components/PageContainer";
 import { AppHeader } from "../../components/AppHeader";
 import { useTranslation } from "react-i18next";
-import firebase from "firebase";
 import moment from "moment";
 import * as _ from "lodash";
 import Card from "../../components/Card";
@@ -20,6 +19,8 @@ import Icon from "../../components/Icons";
 import { PrivateRoutes } from "../../routes/RoutesList";
 import { ActivityIndicator } from "../../components/ActivityIndicator";
 import { ProfilePicture } from "../../components/ProfilePicture";
+import database from '@react-native-firebase/database';
+
 
 
 type Props = {
@@ -35,12 +36,10 @@ export const Chat = (props) => {
   const [users, setUsers] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
   const usersList = [];
-  const previousChat = firebase.database()
-    .ref("messages");
+  const reference = database().ref('messages');
   React.useEffect(() => {
     console.log("here is loading", loading);
   });
-
   React.useEffect(() => {
     allUserList();
     setTimeout(() => {
@@ -67,7 +66,7 @@ export const Chat = (props) => {
         *  */
         const yourMobileNumber = reduxState.UserDetails.mobile;
 
-        previousChat.child(yourMobileNumber).on("value", async function(snapshot) {
+        reference.child(yourMobileNumber).on("value", async function(snapshot) {
           //todo optimization
           snapshot.forEach(element => {
             let userObject = {};
@@ -90,7 +89,8 @@ export const Chat = (props) => {
               }
             });
             userObject.counter = unread;
-            getLastMessage(element.ref, userObject);
+            console.log("ref +++++++", element.ref.limitToLast(1).once('value'))
+            getLastMessage(element, userObject);
           });
         });
         setLoading(false);
@@ -105,10 +105,9 @@ export const Chat = (props) => {
   };
 
 
-  const getLastMessage = async (ref: string, userObject: Object) => {
-
+  const getLastMessage = async (ref: Object, userObject: Object) => {
     try {
-      const lastMS = await ref.limitToLast(1).get();
+      const lastMS = await ref.ref.limitToLast(1).once('value');
       userObject.lastMessage = lastMS.val()[Object.keys(lastMS.val())[0]].message;
       userObject.lastMessageTime = convertTime(lastMS.val()[Object.keys(lastMS.val())[0]].time);
       usersList.push(userObject);

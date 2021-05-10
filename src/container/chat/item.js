@@ -13,17 +13,18 @@ import {
 } from "react-native";
 import { AppStyles } from "../../App.style";
 import { Button_Icon } from "../../components/Button.Icon";
-import firebase from "firebase";
 import type { ReducerTypes } from "../../redux/redux.reducers";
 import { useDispatch, useSelector } from "react-redux";
 import style from "../requests.bulkRequest/style";
 import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
 import PageContainer from "../../components/PageContainer";
 import { AppHeader } from "../../components/AppHeader";
-import Card from "../../components/Card"
+import Card from "../../components/Card";
 import Icon from "../../components/Icons";
 import moment from "moment";
 import { Util } from "../../util";
+import database from "@react-native-firebase/database";
+
 type Props = {
   selectedContact: string,
 }
@@ -33,14 +34,12 @@ export const Chat_Item = (props: Props) => {
   const mobileNumber = reduxState.UserDetails.mobile;
   const [textMessage, setTextMessage] = React.useState("");
   const [messageList, setMessageList] = React.useState([]);
-  const [isFetching, setIsFetching]= React.useState(false);
+  const [isFetching, setIsFetching] = React.useState(false);
   const dispatch = useDispatch();
   const flatList = React.useRef();
   const phone = props.route.params.selectedContact["mobile"];
   const name = props.route.params.selectedContact["name"];
-  const dbValue = firebase.database()
-    .ref("messages")
-    .child(mobileNumber) //this is the current user phone
+  const reference = database().ref('messages').child(mobileNumber) //this is the current user phone
     .child(phone);
   // set the current user ref the another user that we want to message through a way
   // we can use ref(user phone number) for each user that start a conversation such as
@@ -59,23 +58,22 @@ export const Chat_Item = (props: Props) => {
   }, []);
   let { height, width } = Dimensions.get("window");
   React.useEffect(() => {
-
-    dbValue.on("value", function(snapshot) {
+    reference.on("value", function(snapshot) {
       snapshot.forEach(function(child) {
         child.ref.update({
           readStatus: true,
         });
       });
     });
-    dbValue.on("child_added", value => { //this is when we add messages
+    reference.on("child_added", value => { //this is when we add messages
       //this need to be change to the useState hooks
       // messageList.current = value.val();
       setMessageList(messageList => [...messageList, value.val()]);
-      flatList.current.scrollToEnd()
+      flatList.current.scrollToEnd();
     });
   }, []);
-  const onRefresh= ()=>{
-    dbValue.on("child_added", value => { //this is when we add messages
+  const onRefresh = () => {
+    reference.on("child_added", value => { //this is when we add messages
       //this need to be change to the useState hooks
       // messageList.current = value.val();
       setMessageList(messageList => [...messageList, value.val()]);
@@ -84,13 +82,13 @@ export const Chat_Item = (props: Props) => {
       // flatList.current.scrollToEnd()
     });
 
-  }
+  };
   // sending message to the other user including saving it to the database
   const sendMessage = async () => {
     //get the path to the message key to be able to update it in list of messages
     // for the sender and for the receiver.
     if (textMessage.length > 0) {
-      let messageID = firebase.database()
+      let messageID = database()
         .ref("messages")
         .child(mobileNumber) //this is the current user phone
         .child(phone) //this is the person you chat with
@@ -116,10 +114,10 @@ export const Chat_Item = (props: Props) => {
       updatesAnotherUser[
       "messages/" + phone + "/" + mobileNumber + "/" + messageID
         ] = messageAnotherUser;
-      firebase.database()
+      database()
         .ref()
         .update(updates);
-      firebase.database()
+      database()
         .ref()
         .update(updatesAnotherUser);
       setTextMessage("");
@@ -146,49 +144,60 @@ export const Chat_Item = (props: Props) => {
       <Card
         style={{
           flexDirection: "row",
-          width:Util.Functions.GetDeviceDimensions().width-3*AppStyles.page_padding,
-          justifyContent:'space-between',
+          width: Util.Functions.GetDeviceDimensions().width - 3 * AppStyles.page_padding,
+          justifyContent: "space-between",
           alignSelf: "center",
-          backgroundColor: item.from === mobileNumber ?  '#fff': "#006fa3",
+          backgroundColor: item.from === mobileNumber ? "#fff" : "#006fa3",
           borderRadius: 15,
-          borderTopLeftRadius:item.from === mobileNumber ?15:0,
-          borderTopRightRadius:item.from === mobileNumber ?0:15,
+          borderTopLeftRadius: item.from === mobileNumber ? 15 : 0,
+          borderTopRightRadius: item.from === mobileNumber ? 0 : 15,
           marginBottom: 30,
-          elevation:3,
-          paddingTop:15,
+          elevation: 3,
+          paddingTop: 15,
         }}>
 
-        <Text style={{ color:item.from === mobileNumber ?  AppStyles.base_color_4:AppStyles.base_color_10, padding: 7, fontSize: 16 }}>
+        <Text style={{
+          color: item.from === mobileNumber ? AppStyles.base_color_4 : AppStyles.base_color_10,
+          padding: 7,
+          fontSize: 16,
+        }}>
           {item.message}
         </Text>
-        <View style={{position:'absolute',top:10,left:10}}  >
-          {item.from === mobileNumber ?null:
+        <View style={{ position: "absolute", top: 10, left: 10 }}>
+          {item.from === mobileNumber ? null :
             props.selectedContact?.img ?
               <Image
-                source={{uri: props.selectedContact.img}}
+                source={{ uri: props.selectedContact.img }}
                 style={[{
-                  backgroundColor: 'white',
+                  backgroundColor: "white",
                   width: 35,
                   height: 35,
-                  borderRadius:35/ 2,
-                }]}/>
+                  borderRadius: 35 / 2,
+                }]} />
               :
               <View style={[{
-                marginTop:-27,
+                marginTop: -27,
                 backgroundColor: AppStyles.base_color_9,
                 width: 35,
                 height: 35,
-                borderRadius: 35/ 2,
-                marginRight:10,
-                borderWidth:1,
-                borderColor:AppStyles.primary_color_1,
+                borderRadius: 35 / 2,
+                marginRight: 10,
+                borderWidth: 1,
+                borderColor: AppStyles.primary_color_1,
               }]}>
-                <Icon name={'Profile'} fill={AppStyles.primary_color_1} style={{marginTop:2}}/>
+                <Icon name={"Profile"} fill={AppStyles.primary_color_1} style={{ marginTop: 2 }} />
               </View>
           }
 
         </View>
-        <Text style={{ color: item.from === mobileNumber ?  AppStyles.base_color_4:AppStyles.base_color_10, padding: 3, fontSize: 12,position:'absolute',right:5,bottom:5 }}>
+        <Text style={{
+          color: item.from === mobileNumber ? AppStyles.base_color_4 : AppStyles.base_color_10,
+          padding: 3,
+          fontSize: 12,
+          position: "absolute",
+          right: 5,
+          bottom: 5,
+        }}>
           {convertTime(item.time)}
         </Text>
       </Card>
@@ -205,7 +214,7 @@ export const Chat_Item = (props: Props) => {
       <KeyboardAvoidingView
         behavior="height"
         style={{
-          width:'100%',
+          width: "100%",
           justifyContent: "center",
           alignItems: "center",
           backgroundColor: "#F5FCFF",
@@ -213,7 +222,7 @@ export const Chat_Item = (props: Props) => {
       >
         <SafeAreaView>
           <FlatList
-            contentContainerStyle={{paddingTop:30,paddingHorizontal:30,paddingBottom:50,}}ref={flatList}
+            contentContainerStyle={{ paddingTop: 30, paddingHorizontal: 30, paddingBottom: 50 }} ref={flatList}
             data={messageList}
             renderItem={(renderRow)}
             keyExtractor={(item, index) => index.toString()}
@@ -224,12 +233,12 @@ export const Chat_Item = (props: Props) => {
 
           <View
             style={{
-              position:'absolute',
-            backgroundColor:'transparent',flexDirection: "row",
+              position: "absolute",
+              backgroundColor: "transparent", flexDirection: "row",
               alignItems: "center",
-              justifyContent:'center',
-            marginHorizontal: 5,
-            bottom:10
+              justifyContent: "center",
+              marginHorizontal: 5,
+              bottom: 10,
               // marginVertical:-20,
             }}>
 
@@ -242,7 +251,7 @@ export const Chat_Item = (props: Props) => {
                 marginBottom: 7,
                 borderRadius: 10,
                 color: "#000000",
-              backgroundColor:'#fff',
+                backgroundColor: "#fff",
 
               }}
               value={textMessage}
@@ -252,7 +261,14 @@ export const Chat_Item = (props: Props) => {
             <TouchableOpacity
               onPress={"sendMessage"}
               style={{ paddingBottom: 10, marginLeft: 5 }}>
-              <Button_Icon style={{backgroundColor:AppStyles.primary_color_3,height:50,width:50,borderRadius:25,alignItems:'center',justifyContent:'center'}} icon={"SendMessage"}
+              <Button_Icon style={{
+                backgroundColor: AppStyles.primary_color_3,
+                height: 50,
+                width: 50,
+                borderRadius: 25,
+                alignItems: "center",
+                justifyContent: "center",
+              }} icon={"SendMessage"}
                            color={AppStyles.base_color_10} size={40}
                            onPress={sendMessage} />
             </TouchableOpacity>

@@ -1219,7 +1219,7 @@ class Functions {
     }
 
 
-    GetTransactionDetailsData(txnData: any) {
+    GetTransactionDetailsData(txnData: any): * {
         let finalData: {
             id: string,
             topContainer: { key1: string, value1: string, key2: string, value2: string }[],
@@ -1443,7 +1443,8 @@ class Functions {
                 dateTimeFormat = moment(txnData.moneygramTransactionInfo.transactionDateAndTime).format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.walletTransactionInfo.transactionRequestType}`);
                 const allowedToCancel = ['PRCSS', 'AVAIL', 'AFR'].indexOf(txnData.moneygramTransactionInfo.transactionStatus) > -1;
-                const allowedToAmend = ['PRCSS', 'AVAIL', 'AFR'].indexOf(txnData.moneygramTransactionInfo.transactionStatus) > -1;
+                const allowedToAmend = ['PRCSS', 'AVAIL', 'AFR'].indexOf(txnData.moneygramTransactionInfo.transactionStatus) > -1
+                    && ['WILL_CALL'].indexOf(txnData.moneygramTransactionInfo.deliveryOption) > -1;
                 finalData = {
                     id: txnData.walletTransactionInfo.transactionReferenceNumber,
                     topContainer: [

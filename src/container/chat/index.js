@@ -60,7 +60,7 @@ export const Chat = (props) => {
     });
   };
   const allUserList = async () => {
-    setLoading(false);
+
     return new Promise(async (resolve, reject) => {
       try {
         /* this should return the list of the contact that the user previously had a chat with
@@ -96,8 +96,9 @@ export const Chat = (props) => {
         setLoading(false);
         resolve();
       } catch (e) {
+        setLoading(false)
         console.log(e);
-        setLoading(false);
+
         resolve();
       }
     });
@@ -154,7 +155,7 @@ export const Chat = (props) => {
                     }]} />
                   :
                   <View style={[{
-                    backgroundColor: AppStyles.base_color_8,
+                    backgroundColor: AppStyles.base_color_9,
                     width: 40,
                     height: 40,
                     borderRadius: 60 / 2,
@@ -162,7 +163,7 @@ export const Chat = (props) => {
                     borderWidth: 1,
                     borderColor: AppStyles.primary_color_1,
                   }]}>
-                    <Icon name={"Profile"} fill={AppStyles.primary_color_1} />
+                    <Icon name={"Profile"} fill={AppStyles.primary_color_1} style={{marginTop:2}}/>
                   </View>
               }
               <View>
@@ -208,15 +209,19 @@ export const Chat = (props) => {
           <AppHeader headerText={"Chat"} leftIcon={{ icon: "Back", action: goBack }}
                      rightIcon={[{ icon: "Plus", action: addNewContactToggle }]} />
           <View>
-            {
-              loading == true ?
-                <ActivityIndicator color={AppStyles.primary_color_3} size={"large"} /> :
-                <FlatList
-                  contentContainerStyle={{ paddingTop: 15, paddingHorizontal: 15 }}
-                  data={users}
-                  renderItem={renderRow}
-                  keyExtractor={item => item.name}
-                />}
+            {loading?<View style={{height:'100%',alignItems:"center",justifyContents:'center',selfAlign:'canter'}}>
+            <ActivityIndicator coloe={AppStyles.primary_color_1}/>
+                <Text>
+              Please Wait
+              </Text>
+            </View>:
+            <FlatList
+            contentContainerStyle={{paddingTop:15,paddingHorizontal:15}}
+              data={users}
+
+              renderItem={renderRow}
+              keyExtractor={item => item.name}
+            />}
           </View>
         </PageContainer>
       }

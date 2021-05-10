@@ -71,7 +71,7 @@ export const Chat_Item = (props: Props) => {
       //this need to be change to the useState hooks
       // messageList.current = value.val();
       setMessageList(messageList => [...messageList, value.val()]);
-      // flatList.current.scrollToEnd()
+      flatList.current.scrollToEnd()
     });
   }, []);
   const onRefresh= ()=>{
@@ -217,6 +217,7 @@ export const Chat_Item = (props: Props) => {
             data={messageList}
             renderItem={(renderRow)}
             keyExtractor={(item, index) => index.toString()}
+            ref={flatList}
             // onRefresh={onRefresh}
             // refreshing={isFetching}
           />

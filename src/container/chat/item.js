@@ -212,7 +212,8 @@ export const Chat_Item = (props: Props) => {
       <AppHeader headerText={name} leftIcon={{ icon: "Back", action: goBack }} />
 
       <KeyboardAvoidingView
-        behavior="height"
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={-50}
         style={{
           width: "100%",
           justifyContent: "center",
@@ -222,7 +223,7 @@ export const Chat_Item = (props: Props) => {
       >
         <SafeAreaView>
           <FlatList
-            contentContainerStyle={{ paddingTop: 30, paddingHorizontal: 30, paddingBottom: 50 }} ref={flatList}
+            contentContainerStyle={{paddingTop:30,paddingHorizontal:30,paddingBottom:70,}}
             data={messageList}
             renderItem={(renderRow)}
             keyExtractor={(item, index) => index.toString()}
@@ -233,12 +234,12 @@ export const Chat_Item = (props: Props) => {
 
           <View
             style={{
-              position: "absolute",
-              backgroundColor: "transparent", flexDirection: "row",
+
+            backgroundColor:'transparent',flexDirection: "row",
               alignItems: "center",
-              justifyContent: "center",
-              marginHorizontal: 5,
-              bottom: 10,
+              justifyContent:'center',
+            marginHorizontal: 5,
+            bottom:80
               // marginVertical:-20,
             }}>
 
@@ -263,13 +264,13 @@ export const Chat_Item = (props: Props) => {
               style={{ paddingBottom: 10, marginLeft: 5 }}>
               <Button_Icon style={{
                 backgroundColor: AppStyles.primary_color_3,
-                height: 50,
-                width: 50,
-                borderRadius: 25,
+                height: 45,
+                width: 45,
+                borderRadius: 45/2,
                 alignItems: "center",
                 justifyContent: "center",
               }} icon={"SendMessage"}
-                           color={AppStyles.base_color_10} size={40}
+                           color={AppStyles.base_color_10} size={30}
                            onPress={sendMessage} />
             </TouchableOpacity>
           </View>

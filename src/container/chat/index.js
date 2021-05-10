@@ -35,13 +35,13 @@ export const Chat = (props) => {
   const [users, setUsers] = React.useState([]);
   const [loading, setLoading] = React.useState(true);
   const usersList = [];
+  const previousChat = firebase.database()
+    .ref("messages");
   React.useEffect(() => {
     console.log("here is loading", loading);
   });
 
   React.useEffect(() => {
-
-
     allUserList();
     setTimeout(() => {
       setUsers(usersList);
@@ -66,8 +66,7 @@ export const Chat = (props) => {
         /* this should return the list of the contact that the user previously had a chat with
         *  */
         const yourMobileNumber = reduxState.UserDetails.mobile;
-        const previousChat = firebase.database()
-          .ref("messages");
+
         previousChat.child(yourMobileNumber).on("value", async function(snapshot) {
           //todo optimization
           snapshot.forEach(element => {

@@ -47,7 +47,6 @@ React.useEffect(()=>{
     allUserList();
     setTimeout(() => setUsers(usersList), 5000);
 
-
   }, [selectedContact]);
 
   const convertTime = time => {
@@ -62,7 +61,7 @@ React.useEffect(()=>{
     });
   };
   const allUserList = async () => {
-    setLoading(false)
+
     return new Promise(async (resolve, reject) => {
       try {
         let numberX;
@@ -102,8 +101,9 @@ React.useEffect(()=>{
         setLoading(false)
         resolve();
       } catch (e) {
-        console.log(e);
         setLoading(false)
+        console.log(e);
+
         resolve();
       }
     });
@@ -160,7 +160,7 @@ React.useEffect(()=>{
                   }]}/>
                 :
                 <View style={[{
-                  backgroundColor: AppStyles.base_color_8,
+                  backgroundColor: AppStyles.base_color_9,
                   width: 40,
                   height: 40,
                   borderRadius: 60/ 2,
@@ -168,7 +168,7 @@ React.useEffect(()=>{
                   borderWidth:1,
                   borderColor:AppStyles.primary_color_1,
                 }]}>
-                  <Icon name={'Profile'} fill={AppStyles.primary_color_1}/>
+                  <Icon name={'Profile'} fill={AppStyles.primary_color_1} style={{marginTop:2}}/>
                 </View>
             }
             <View>
@@ -206,9 +206,12 @@ React.useEffect(()=>{
           <AppHeader headerText={"Chat"} leftIcon={{ icon: "Back", action: goBack }}
                      rightIcon={[{ icon: "Plus", action: addNewContactToggle }]} />
           <View>
-            {loading?<View><Text>
-              heelo
-              </Text></View>:
+            {loading?<View style={{height:'100%',alignItems:"center",justifyContents:'center',selfAlign:'canter'}}>
+            <ActivityIndicator coloe={AppStyles.primary_color_1}/>
+                <Text>
+              Please Wait
+              </Text>
+            </View>:
             <FlatList
             contentContainerStyle={{paddingTop:15,paddingHorizontal:15}}
               data={users}

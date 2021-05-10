@@ -20,7 +20,10 @@ import style from "../requests.bulkRequest/style";
 import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
 import PageContainer from "../../components/PageContainer";
 import { AppHeader } from "../../components/AppHeader";
-
+import Card from "../../components/Card"
+import Icon from "../../components/Icons";
+import moment from "moment";
+import { Util } from "../../util";
 type Props = {
   selectedContact: string,
 }
@@ -116,49 +119,83 @@ export const Chat_Item = (props: Props) => {
 
   };
   const convertTime = time => {
-    let d = new Date(time);
-    let c = new Date();
-    let result = (d.getHours() < 10 ? "0" : "") + d.getHours() + ":";
-    result += (d.getMinutes() < 10 ? "0" : "") + d.getMinutes();
-    if (c.getDay() !== d.getDay()) {
-      result = d.getDay() + "/" + d.getMonth() + " " + result;
-    }
-    return result;
+    const momentDate = moment(time);
+    return moment(momentDate).calendar(null, {
+      lastDay: "[Yesterday]",
+      sameDay: "h:mm a",
+      nextDay: "[Tomorrow]",
+      lastWeek: "[last] dddd",
+      nextWeek: "dddd",
+      sameElse: "DD-MM-YYYY",
+    });
   };
   const renderRow = ({ item }) => {
     return (
 
-      <View
+      <Card
         style={{
           flexDirection: "row",
-          width: "80%",
-          alignSelf: item.from === mobileNumber ? "flex-end" : "flex-start",
-          backgroundColor: item.from === mobileNumber ? "#002c8c" : "#006fa3",
-          borderRadius: 10,
-          marginBottom: 10,
+          width:Util.Functions.GetDeviceDimensions().width-3*AppStyles.page_padding,
+          justifyContent:'space-between',
+          alignSelf: "center",
+          backgroundColor: item.from === mobileNumber ?  '#fff': "#006fa3",
+          borderRadius: 15,
+          borderTopLeftRadius:item.from === mobileNumber ?15:0,
+          borderTopRightRadius:item.from === mobileNumber ?0:15,
+          marginBottom: 30,
+          elevation:3,
+          paddingTop:15,
         }}>
 
-        <Text style={{ color: "#fff", padding: 7, fontSize: 16 }}>
+        <Text style={{ color:item.from === mobileNumber ?  AppStyles.base_color_4:AppStyles.base_color_10, padding: 7, fontSize: 16 }}>
           {item.message}
         </Text>
-        <Text style={{ color: "#eee", padding: 3, fontSize: 12 }}>
+        <View style={{position:'absolute',top:10,left:10}}  >
+          {item.from === mobileNumber ?null:
+            props.selectedContact?.img ?
+              <Image
+                source={{uri: props.selectedContact.img}}
+                style={[{
+                  backgroundColor: 'white',
+                  width: 35,
+                  height: 35,
+                  borderRadius:35/ 2,
+                }]}/>
+              :
+              <View style={[{
+                marginTop:-27,
+                backgroundColor: AppStyles.base_color_9,
+                width: 35,
+                height: 35,
+                borderRadius: 35/ 2,
+                marginRight:10,
+                borderWidth:1,
+                borderColor:AppStyles.primary_color_1,
+              }]}>
+                <Icon name={'Profile'} fill={AppStyles.primary_color_1} style={{marginTop:2}}/>
+              </View>
+          }
+
+        </View>
+        <Text style={{ color: item.from === mobileNumber ?  AppStyles.base_color_4:AppStyles.base_color_10, padding: 3, fontSize: 12,position:'absolute',right:5,bottom:5 }}>
           {convertTime(item.time)}
         </Text>
-      </View>
+      </Card>
 
 
     );
   };
 
-  console.log("list message", messageList);
   return (
-    <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_5}>
+
+    <PageContainer withPadding={false} bgColor={"transparent"}>
       <AppHeader headerText={name} leftIcon={{ icon: "Back", action: goBack }} />
 
     <KeyboardAvoidingView
       behavior="height"
       style={{
-        flex: 1,
+
+        width:'100%',
         justifyContent: "center",
         alignItems: "center",
         backgroundColor: "#F5FCFF",
@@ -166,7 +203,7 @@ export const Chat_Item = (props: Props) => {
     >
       <SafeAreaView>
         <FlatList
-          contentContainerStyle={{paddingTop:15}}
+          contentContainerStyle={{paddingTop:30,paddingHorizontal:30,paddingBottom:50,}}
           ref={flatList}
           data={messageList}
           // inverted
@@ -176,9 +213,13 @@ export const Chat_Item = (props: Props) => {
 
         <View
           style={{
+            position:'absolute',
+            backgroundColor:'transparent',
             flexDirection: "row",
             alignItems: "center",
+            justifyContent:'center',
             marginHorizontal: 5,
+            bottom:10
             // marginVertical:-20,
           }}>
 
@@ -189,8 +230,10 @@ export const Chat_Item = (props: Props) => {
               borderColor: "#cccc",
               width: "80%",
               marginBottom: 7,
-              borderRadius: 5,
+              borderRadius: 10,
               color: "#000000",
+              backgroundColor:'#fff',
+
             }}
             value={textMessage}
             placeholder="Write a message"
@@ -199,8 +242,8 @@ export const Chat_Item = (props: Props) => {
           <TouchableOpacity
             onPress={"sendMessage"}
             style={{ paddingBottom: 10, marginLeft: 5 }}>
-            <Button_Icon style={style.addIcon} icon={"SendMessage"}
-                         color={AppStyles.base_color_10} size={15}
+            <Button_Icon style={{backgroundColor:AppStyles.primary_color_3,height:50,width:50,borderRadius:25,alignItems:'center',justifyContent:'center'}} icon={"SendMessage"}
+                         color={AppStyles.base_color_10} size={40}
                          onPress={sendMessage} />
           </TouchableOpacity>
         </View>

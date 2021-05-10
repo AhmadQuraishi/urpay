@@ -203,7 +203,7 @@ export const Chat_Item = (props: Props) => {
     >
       <SafeAreaView>
         <FlatList
-          contentContainerStyle={{paddingTop:30,paddingHorizontal:30,paddingBottom:50,}}
+          contentContainerStyle={{paddingTop:30,paddingHorizontal:30,paddingBottom:120,}}
           ref={flatList}
           data={messageList}
           // inverted
@@ -219,7 +219,7 @@ export const Chat_Item = (props: Props) => {
             alignItems: "center",
             justifyContent:'center',
             marginHorizontal: 5,
-            bottom:10
+            bottom:70
             // marginVertical:-20,
           }}>
 
@@ -242,8 +242,8 @@ export const Chat_Item = (props: Props) => {
           <TouchableOpacity
             onPress={"sendMessage"}
             style={{ paddingBottom: 10, marginLeft: 5 }}>
-            <Button_Icon style={{backgroundColor:AppStyles.primary_color_3,height:50,width:50,borderRadius:25,alignItems:'center',justifyContent:'center'}} icon={"SendMessage"}
-                         color={AppStyles.base_color_10} size={40}
+            <Button_Icon style={{backgroundColor:AppStyles.primary_color_3,height:45,width:45,borderRadius:45/2,alignItems:'center',justifyContent:'center'}} icon={"SendMessage"}
+                         color={AppStyles.base_color_10} size={30}
                          onPress={sendMessage} />
           </TouchableOpacity>
         </View>

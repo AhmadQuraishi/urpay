@@ -248,7 +248,12 @@ class Functions {
     }
 
     AESEncryption(text: string, key: string): string {
-        const encrypt = CryptoJS.AES.encrypt(text, key);
+        const utf8Key = CryptoJS.enc.Utf8.parse(key);
+        const encrypt = CryptoJS.AES.encrypt(text, utf8Key, {
+            iv: CryptoJS.enc.Hex.parse('0000000000000000'),
+            mode: CryptoJS.mode.CBC,
+            padding: CryptoJS.pad.Pkcs7,
+        });
         return encrypt.toString();
     }
 

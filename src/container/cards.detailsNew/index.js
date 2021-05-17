@@ -59,6 +59,9 @@ export const Card_Details = (props: Props) => {
             });
             if (response.withError !== true) {
                 setCardsDetails(response.body);
+                console.log("_______________________________")
+                console.log("whats in card details list?",response.body.cardDetailsList)
+                console.log("_______________________________")
 
                 // let renewDate = await dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate)
                 if (response.body.cardDetailsList[0].cardDetails.cardStatus === '51'){

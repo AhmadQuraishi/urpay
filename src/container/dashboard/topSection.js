@@ -18,7 +18,7 @@ import SetComingSoon from "../../redux/redux.actions/setShowComingSoon";
 import { PrivateRoutes } from "../../routes/RoutesList";
 import Text from "../../components/Text";
 import { SetIsTabsShowing } from "../../redux/redux.actions/setIsMenuShow";
-import firebase from 'firebase';
+// import firebase from 'firebase';
 
 type Props = {};
 export const Dashboard_TopSection = (props: Props): * => {

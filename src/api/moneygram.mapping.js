@@ -1,6 +1,7 @@
 import _ from 'lodash';
 import type {APIResponseStructureType, APIResponseType} from '../util/types';
 import type {
+    AmendMoneygramReqType,
     CancelMoneygramReqType,
     GetMoneyGramBeneficiaryDynamicFieldsReqType,
     GetMoneyGramBeneficiaryDynamicFieldsResType, GetMoneyGramDetailsReqType,
@@ -152,6 +153,7 @@ class MoneyGramMapping {
 
     validateMoneyGramTransferReq(req: ValidateMoneyGramTransferReqType): any {
         return ({
+            beneficiaryId: req.beneficiaryId,
             sourceConsumerId: req.sourceConsumerId,
             sourceWalletNumber: req.sourceWalletNumber,
             deliveryOption: req.deliveryOption,
@@ -302,6 +304,38 @@ class MoneyGramMapping {
     }
 
     cancelMoneygramRes(res) {
+        const body = res.body;
+        const header = res.header;
+        const validate = this.validate(header);
+        if (validate !== null) {
+            return ({
+                withError: true,
+                errorCode: validate,
+                body: null,
+            });
+        }
+        return ({
+            withError: false,
+            body: body,
+
+        });
+    }
+
+    amendMoneygramReq(req: AmendMoneygramReqType) {
+        return ({
+            sourceWalletNumber: req.walletNum,
+            transactionReferenceNumber: req.txnRef,
+            receiverInfo: {
+                beneficiaryId: req.beneficiaryId,
+                firstName: req.firstName,
+                middleName: req.middleName,
+                lastName: req.lastName,
+                lastName2: req.lastName2,
+            },
+        });
+    }
+
+    amendMoneygramRes(res) {
         const body = res.body;
         const header = res.header;
         const validate = this.validate(header);

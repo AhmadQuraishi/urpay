@@ -173,7 +173,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 setSendToDetails({
                     value1: 'New Card Issuance',
                     value2: _.find(Util.Constants.CARDS_PRODUCTS_LIST, {id: props.sendTo.cardProduct}).title,
-                  //  value3: props.sendTo.embossingName,
+                    //  value3: props.sendTo.embossingName,
                     value4: props.sendTo.applicationAddress.city || '---',
                 });
             } else {
@@ -198,7 +198,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     //to be shown
                     setSendToDetails({
                         value1: `${props.sendTo.firstName} ${props.sendTo.lastName}`,
-                        value2: props.sendTo.deliveryOption,
+                        value2: t(`beneficiaries.${props.sendTo.deliveryOption}`),
                         value3: props.sendTo.deliveryOption === 'BANK_DEPOSIT' ? 'Account Number' : undefined,
                         value4: props.sendTo.iban,
                     });
@@ -231,7 +231,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
 
         return new Promise((resolve) => {
             resolve();
-            console.log("here we are");
+            console.log('here we are');
             enterAmtScreenDetails.current = extraDetails;
             const amount = Util.Functions.MoneyFormatRemove(formattedAmt);
             setEnteredAmount(amount);
@@ -496,6 +496,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         } else if (props.transferType === 'internationalBenef') {
             try {
                 const response = await API.API_Calls.MoneyGram.validateMoneyGramTransfer({
+                    beneficiaryId: props.sendTo.id,
                     sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
                     sourceConsumerId: reduxState.UserDetails.consumerId,
                     deliveryOption: props.sendTo.deliveryOption,
@@ -615,7 +616,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                         currency: props.sendTo.to.currency,
                         value: parseFloat(props.sendTo.amt),
                     },
-                    accountNumber: props.sendTo.id,
+                    AccountNumber: props.sendTo.id,
                     transactionRequestType: 'CARD_UNLOADING',
                 });
             } else {
@@ -626,6 +627,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     amount: props.sendTo.amt,
                     toCurrency: props.sendTo.to.currency,
                     fromCurrency: props.sendTo.from.currency,
+                    accountNumber: props.sendTo.id,
                     consumerId: reduxState.UserDetails.consumerId,
                 });
             }

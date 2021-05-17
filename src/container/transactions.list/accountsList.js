@@ -31,9 +31,11 @@ type Props = {
 export const _AccountsList = (props: Props): * => {
     const navigation = useNavigation();
     const reduxState: ReducerTypes = useSelector(state => state);
+    const [vPan, setVPan] = React.useState(false);
     const dispatch = useDispatch();
     const [accountsList, setAccountsList] = React.useState<AccountsListType[]>(null);
     const vpan = React.useRef();
+    const selectedCardIndex = React.useRef(null);
 
 
     React.useEffect(() => {
@@ -51,13 +53,51 @@ export const _AccountsList = (props: Props): * => {
 
         }
     };
-
     const _sendMoneyAction = (isWalletAccount: boolean) => {
         if (isWalletAccount === true) {
             navigation.navigate(PrivateRoutes.DASHBOARD.SEND_MONEY);
         } else {
 
         }
+    };
+    const load = (index: number) => {
+        console.log(accountsList[index - 1]);
+        if (accountsList) {
+            navigation.navigate(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
+                type: 'load',
+                vpan: vPan,
+                accountNumber: accountsList[index - 1].accountNum,
+                currency: accountsList[index - 1].currency,
+                currencyCode: accountsList[index - 1].currencyCode,
+                balance: accountsList[index - 1].balance,
+                showingAccount: accountsList[index - 1].showingAccount,
+
+            });
+        }
+    };
+
+    const unload = (index: number) => {
+        //----
+
+        if (accountsList) {
+            console.log(index);
+            console.log(accountsList[index - 1]);
+            console.log('____________????______');
+
+            navigation.navigate(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
+                type: 'unload',
+                vpan: vPan,
+                accountNumber: accountsList[index - 1].accountNum,
+                currency: accountsList[index - 1].currency,
+                currencyCode: accountsList[index - 1].currencyCode,
+                balance: accountsList[index - 1].balance,
+
+                showingAccount: accountsList[index - 1].showingAccount,
+
+
+            });
+        }
+
     };
 
     const _getAccountsList = async () => {
@@ -76,12 +116,14 @@ export const _AccountsList = (props: Props): * => {
             props.setCardId(response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
             vpan.current = response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan;
             props.setCardList(response.body.cardDetailsList);
+            setVPan(response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
             for (let x = 0; x < response.body.accountDetailsList.length; x++) {
                 const details = response.body.accountDetailsList[x].accountDetails;
                 accountSummary.push({
                     label: `${details.currency.alphaCode} Account`,
                     balance: details.availableBalance,
                     currency: details.currency.alphaCode,
+                    currencyCode: details.currency.currCode,
                     accountNum: details.accountNumber,
                     showingAccount: `*${details.accountNumber.substr(details.accountNumber.length - 8)}`,
                 });
@@ -91,6 +133,26 @@ export const _AccountsList = (props: Props): * => {
         } catch (e) {
             console.log(e);
             navigation.goBack();
+        }
+    };
+
+
+    const _removeAccount = async () => {
+        const accountNumber = accountsList[selectedCardIndex.current - 2].accountNum;
+        try {
+            const response = await API.API_Calls.Cards.removeCardAccountCurrency({
+                accountNumber: accountNumber,
+                vpan: vpan.current,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast('Not able to remove the account', 'danger'));
+                return;
+            }
+            dispatch(SetToast('Account has been removed successfully', 'success'));
+            _getAccountsList();
+        } catch (e) {
+            console.log(e);
+            dispatch(SetToast('Not able to remove the account', 'danger'));
         }
     };
 
@@ -114,9 +176,11 @@ export const _AccountsList = (props: Props): * => {
             return (
                 <View style={style.cardContent}>
                     <View style={style.cardContentContainer}>
-                        <Button label={'Add Money'} icon={'ArrowDownWithLine'} action={_addMoneyAction} type={'primary'}
+                        <Button label={'Add Money'} icon={'ArrowDownWithLine'} action={load.bind(this, index)}
+                                type={'primary'}
                                 style={{width: '49%'}}/>
-                        <Button label={'Send Money'} icon={'ArrowUpWithLine'} action={_sendMoneyAction} type={'primary'}
+                        <Button label={'Send Money'} icon={'ArrowUpWithLine'} action={unload.bind(this, index)}
+                                type={'primary'}
                                 style={{width: '49%'}}/>
                     </View>
                 </View>
@@ -131,7 +195,7 @@ export const _AccountsList = (props: Props): * => {
                                  leftTitleBottom={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
                                  leftTitleBottomExt={'SAR'}
                                  leftTitleTop={`Main Account`}
-                                 rightTitleTop={`*${reduxState.UserDetails.virtualIBAN.substring(reduxState.UserDetails.virtualIBAN.length - 8)}`}/>
+                                 rightTitleTop={` `}/>
         );
     };
 
@@ -141,12 +205,24 @@ export const _AccountsList = (props: Props): * => {
             <Card_Main_Container style={{width: '100%', height: '100%'}}
                                  leftTitleBottom={Util.Functions.MoneyFormat(account.balance)}
                                  leftTitleBottomExt={account.currency}
-                                 leftTitleTop={account.label}
+                                 leftTitleTop={account.label} iconAction={_moreMenuAction}
                                  rightTitleTop={account.showingAccount}/>
         );
     };
 
+
+    const _moreMenuAction = (actionType: 'remove') => {
+        if (actionType === 'remove') {
+            Util.Functions.Alert('Remove', 'Are you sure you want to delete this account?', 'aa', 'Yes', 'Cancel', (id, isSuccess) => {
+                if (isSuccess === true) {
+                    _removeAccount();
+                }
+            });
+        }
+    };
+
     const _onAccountChange = (index: number) => {
+        selectedCardIndex.current = index;
         if (index === 1 || index === 0) {
             props.setIsWallet(true);
         } else {
@@ -192,18 +268,19 @@ export const _AccountsList = (props: Props): * => {
 
     return (
         <>
-            <View>
-                {
-                    accountsList === null ?
-                        <View style={{paddingVertical: 50}}>
-                            <ActivityIndicator color={AppStyles.primary_color_3} size={'large'}/>
-                        </View> :
+        <View>
+            {
+                accountsList === null ?
+                    <View style={{paddingVertical: 50}}>
+                        <ActivityIndicator color={AppStyles.primary_color_3} size={'large'}/>
+                    </View> :
                         <CardsSlider style={{marginTop: 20}} cardHeight={120} initialCardSelectionIndex={0}
-                                     cardsList={cardsList} onCardChange={_onAccountChange}
-                                     contentList={contentList}/>
-                }
-            </View>
+                                 cardsList={cardsList} onCardChange={_onAccountChange}
+                                 contentList={contentList}/>
+            }
+        </View>
             <AccountsListAddNew vpan={vpan.current} refreshList={_getAccountsList}/>
         </>
     );
+
 };

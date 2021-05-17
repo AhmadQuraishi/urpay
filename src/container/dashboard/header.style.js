@@ -1,10 +1,11 @@
 import {StyleSheet} from 'react-native';
 import {AppStyles} from '../../App.style';
+import {Util} from '../../util';
 
 const style = StyleSheet.create({
     mainContainer: {
         width: '100%',
-        height: AppStyles.dashboard_header_height,
+        height: Util.Functions.IsIOS() === true ? AppStyles.dashboard_header_height : AppStyles.dashboard_header_height + 20,
         alignItems: 'center',
         justifyContent: 'center',
         overflow: 'hidden',

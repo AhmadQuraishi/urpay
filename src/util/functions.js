@@ -128,9 +128,13 @@ class Functions {
      * @constructor
      */
     async IsDeviceSupportBio(): boolean {
-        const result = await Keychain.getSupportedBiometryType();
-        const supportedList = [Keychain.BIOMETRY_TYPE.FINGERPRINT, Keychain.BIOMETRY_TYPE.TOUCH_ID, Keychain.BIOMETRY_TYPE.FACE_ID];
-        return supportedList.indexOf(result) > -1;
+        try {
+            const result = await Keychain.getSupportedBiometryType();
+            const supportedList = [Keychain.BIOMETRY_TYPE.FINGERPRINT, Keychain.BIOMETRY_TYPE.TOUCH_ID, Keychain.BIOMETRY_TYPE.FACE_ID];
+            return supportedList.indexOf(result) > -1;
+        } catch (e) {
+            return false;
+        }
     }
 
     /**
@@ -244,8 +248,13 @@ class Functions {
     }
 
     AESEncryption(text: string, key: string): string {
-        const encrypt = CryptoJS.AES.encrypt(text, key);
-        return encrypt.toString(CryptoJS.enc.Utf8);
+        const utf8Key = CryptoJS.enc.Utf8.parse(key);
+        const encrypt = CryptoJS.AES.encrypt(text, utf8Key, {
+            iv: CryptoJS.enc.Hex.parse('0000000000000000'),
+            mode: CryptoJS.mode.CBC,
+            padding: CryptoJS.pad.Pkcs7,
+        });
+        return encrypt.toString();
     }
 
     RSAEncryption(text: string, action: 'cardsEncryption'): * {
@@ -1110,7 +1119,7 @@ class Functions {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
                 } else if (txnData.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_APPLEPAY) {
                     icon = {icon: 'ApplePay', bg: AppStyles.base_color_10, color: 'black'};
-                }else {
+                } else {
                     icon = {icon: 'Visa', bg: AppStyles.base_color_1, color: AppStyles.primary_color_2};
                 }
                 showData = {
@@ -1126,7 +1135,7 @@ class Functions {
                 };
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY:
-               icon = {icon: 'Loyalty', bg: AppStyles.base_color_10, color:  AppStyles.primary_color_2};
+                icon = {icon: 'Loyalty', bg: AppStyles.base_color_10, color: AppStyles.primary_color_2};
                 showData = {
                     id: txnData.transactionReferenceId,
                     title: `${this.GetTxnType(txnData.transactionRequestType)}`,
@@ -1210,7 +1219,7 @@ class Functions {
     }
 
 
-    GetTransactionDetailsData(txnData: any) {
+    GetTransactionDetailsData(txnData: any): * {
         let finalData: {
             id: string,
             topContainer: { key1: string, value1: string, key2: string, value2: string }[],
@@ -1434,6 +1443,8 @@ class Functions {
                 dateTimeFormat = moment(txnData.moneygramTransactionInfo.transactionDateAndTime).format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.walletTransactionInfo.transactionRequestType}`);
                 const allowedToCancel = ['PRCSS', 'AVAIL', 'AFR'].indexOf(txnData.moneygramTransactionInfo.transactionStatus) > -1;
+                const allowedToAmend = ['PRCSS', 'AVAIL', 'AFR'].indexOf(txnData.moneygramTransactionInfo.transactionStatus) > -1
+                    && ['WILL_CALL'].indexOf(txnData.moneygramTransactionInfo.deliveryOption) > -1;
                 finalData = {
                     id: txnData.walletTransactionInfo.transactionReferenceNumber,
                     topContainer: [
@@ -1504,7 +1515,11 @@ class Functions {
                             value2: txnData.moneygramTransactionInfo.receiveAmountInfo.totalReceiveTaxes,
                         },
                     ],
-                    actionsList: [Constants.ACTIONS_LIST.SHARE, ...allowedToCancel === true ? [Constants.ACTIONS_LIST.MONEYGRAM_CANCEL] : []],
+                    actionsList: [
+                        Constants.ACTIONS_LIST.SHARE,
+                        ...allowedToCancel === true ? [Constants.ACTIONS_LIST.MONEYGRAM_CANCEL] : [],
+                        ...allowedToAmend === true ? [Constants.ACTIONS_LIST.MONEYGRAM_AMEND] : [],
+                    ],
                 };
                 break;
             case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_SARIE:
@@ -1948,13 +1963,17 @@ class Functions {
     }
 
     LayoutAnimation(animationType: 'easeInEaseOut' | 'spring') {
-        switch (animationType) {
-            case 'easeInEaseOut':
-                LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-                break;
-            case 'spring':
-                LayoutAnimation.configureNext(LayoutAnimation.Presets.spring);
-                break;
+        try {
+            switch (animationType) {
+                case 'easeInEaseOut':
+                    LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+                    break;
+                case 'spring':
+                    LayoutAnimation.configureNext(LayoutAnimation.Presets.spring);
+                    break;
+            }
+        }catch (e) {
+            console.log(e);
         }
     }
 

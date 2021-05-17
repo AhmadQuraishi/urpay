@@ -54,6 +54,8 @@ export interface CardsInterface {
     addCardAccountCurrency(req: AddCardAccountCurrencyReqType): Promise<{ body: AddCardAccountCurrencyResType } & APIResponseType>,
 
     getCardAllowedCurrency(req: GetCardAllowedCurrencyReqType): Promise<{ body: GetCardAllowedCurrencyResType } & APIResponseType>,
+
+    removeCardAccountCurrency(req: RemoveCardAccountCurrencyReqType): Promise<{ body: RemoveCardAccountCurrencyResType } & APIResponseType>,
 }
 
 export type GetCardsDetailsReqType = {
@@ -1052,7 +1054,8 @@ export type ValidateCardLoadResType = {
     sourceAmount: {
         currency: string,
         value: number
-    }
+    },
+    AccountNumber:number
 }
 
 export type ExecuteCardLoadReqType = {
@@ -1164,6 +1167,9 @@ export type GetCardAllowedCurrencyResType = {
     currenciesList: { code: string, feeAmount: number, feeCurrency: number } []
 };
 
-export type removeCardAccountCurrencyReqType = {};
-export type removeCardAccountCurrencyResType = {};
+export type RemoveCardAccountCurrencyReqType = {
+    vpan: string,
+    accountNumber: string,
+};
+export type RemoveCardAccountCurrencyResType = {};
 

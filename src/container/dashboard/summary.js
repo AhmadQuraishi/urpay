@@ -14,11 +14,14 @@ import {useDispatch, useSelector} from 'react-redux';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {ListView_FlatListItemTransactional} from '../../components/listView.FlatListItemTransactional';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
+import {useNavigation} from '@react-navigation/core';
+import {PrivateRoutes} from '../../routes/RoutesList';
 
 type Props = {};
 export const Dashboard_Summary = (props: Props): * => {
     const dispatch = useDispatch();
     const reduxState: ReducerTypes = useSelector(state => state);
+    const navigation = useNavigation();
     const [activeTabIndex, setActiveTabIndex] = React.useState(0);
     const [data, setData] = React.useState(null);
 
@@ -28,7 +31,7 @@ export const Dashboard_Summary = (props: Props): * => {
                 getTransactionsList();
                 break;
             case 1:
-
+                getRequestsList();
                 break;
             case 2:
                 break;
@@ -36,8 +39,15 @@ export const Dashboard_Summary = (props: Props): * => {
     }, [activeTabIndex]);
 
     const expand = React.useCallback(() => {
-        console.log('---->');
-    }, []);
+        switch (activeTabIndex) {
+            case 0:
+                navigation.push(PrivateRoutes.DASHBOARD.TRANSACTIONS_LIST);
+                break;
+            case 1:
+                navigation.navigate(PrivateRoutes.REQUEST_MONEY.LIST);
+                break;
+        }
+    }, [activeTabIndex]);
 
     const onTabChange = (index: number) => {
         setActiveTabIndex(index);
@@ -46,12 +56,12 @@ export const Dashboard_Summary = (props: Props): * => {
 
     const getRequestsList = async () => {
         try {
+            setData(null);
             const response = await API.API_Calls.MoneyRequest.moneyRequestListInquiry({
                 limit: 3,
                 offset: 0,
-                onlyPending: searchValues.current.onlyPending,
-                requestUserRole: '',
-
+                onlyPending: true,
+                requestUserRole: API.CONSTANTS.REQUEST_MONEY_LIST_USER_ROLE.RECEIVER,
             });
             if (response.withError === true) {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -62,7 +72,7 @@ export const Dashboard_Summary = (props: Props): * => {
                 //     pageNumber: pageDetails.current.pageNumber + 1,
                 //     numberOfRecords: response.body.transactionsCount,
                 // };
-                const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.moneyRequests);
+                const newData = Util.Functions.SortSectionListOnTitle([], response.body.moneyRequests);
                 setData(newData);
             }
         } catch (e) {
@@ -76,6 +86,7 @@ export const Dashboard_Summary = (props: Props): * => {
 
     const getTransactionsList = async () => {
         try {
+            setData(null);
             const data = [];
             const response = await API.API_Calls.Transfers.transactionHistory({
                 offset: 0,
@@ -121,7 +132,7 @@ export const Dashboard_Summary = (props: Props): * => {
     return (
         <View style={{paddingHorizontal: AppStyles.page_padding}}>
             <Card style={style.mainContainer}>
-                <Dashboard_HeaderText title={'Notifications'} seeAllAction={expand}/>
+                <Dashboard_HeaderText title={'Summary'} seeAllAction={expand}/>
                 <Tabs onPress={onTabChange} activeTab={activeTabIndex} items={['Transactions', 'Requests', 'Messages']}
                       type={1}
                       color={AppStyles.primary_color_3} style={style.tabsStyle}/>
@@ -130,7 +141,9 @@ export const Dashboard_Summary = (props: Props): * => {
             <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
                 {
                     data === null ?
-                        <ActivityIndicator size={'small'} color={AppStyles.primary_color_3}/>
+                        <View style={{flex: 1}}>
+                            <ActivityIndicator size={'small'} color={AppStyles.primary_color_3}/>
+                        </View>
                         :
                         data.map((x, index) => (
                             <RenderItem key={index} index={index} item={x}/>

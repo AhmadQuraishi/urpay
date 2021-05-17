@@ -75,8 +75,8 @@ export const Cards_Actions = (props: Props) => {
             vpan:  props.vPan,
            // getCardDetails: getCardDetails,
         });
-
     }
+
     const lockCard=()=>{
         if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === '51') {
             props.navigation.push(PrivateRoutes.CARDS.UNLOCK_CARD, {
@@ -94,10 +94,11 @@ export const Cards_Actions = (props: Props) => {
     const action = [{label:"Reorder Card ",action:reorderCard},{label:"Card Security",action:cardSecurity},
         {label:"Change PIN",action:changePin},{label:"Limits",action:limits},
         {label:"Cards Benefits",action:cardBenefits},{label:"Lost Card Procedure",action:lostCard},
-        {label:"Wallet to Wallet",action:walletToWallet},
+        // {label:"Wallet to Wallet",action:walletToWallet},
         {label:props.locked,action:lockCard},
         {label:"Cancel Card",action:cancelCard},
     ]
+
     return (
         <View style={{marginHorizontal:5,margin:5,padding:5,}}>
             {action.map((att)=>{

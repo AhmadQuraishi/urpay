@@ -61,16 +61,17 @@ export const _AccountsList = (props: Props): * => {
         }
     };
     const load = (index: number) => {
-        console.log(accountsList[index - 1]);
+        console.log("accountsList[0].accountNum");
+        console.log(accountsList);
         if (accountsList) {
             navigation.navigate(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
                 type: 'load',
                 vpan: vPan,
-                accountNumber: accountsList[index - 1].accountNum,
-                currency: accountsList[index - 1].currency,
-                currencyCode: accountsList[index - 1].currencyCode,
-                balance: accountsList[index - 1].balance,
-                showingAccount: accountsList[index - 1].showingAccount,
+                accountNumber: accountsList[index - 2].accountNum,
+                currency: accountsList[index - 2].currency,
+                currencyCode: accountsList[index - 2].currencyCode,
+                balance: accountsList[index - 2].balance,
+                showingAccount: accountsList[index - 2].showingAccount,
 
             });
         }
@@ -81,18 +82,18 @@ export const _AccountsList = (props: Props): * => {
 
         if (accountsList) {
             console.log(index);
-            console.log(accountsList[index - 1]);
+            console.log(accountsList[index - 2]);
             console.log('____________????______');
 
             navigation.navigate(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
                 type: 'unload',
                 vpan: vPan,
-                accountNumber: accountsList[index - 1].accountNum,
-                currency: accountsList[index - 1].currency,
-                currencyCode: accountsList[index - 1].currencyCode,
-                balance: accountsList[index - 1].balance,
+                accountNumber: accountsList[index - 2].accountNum,
+                currency: accountsList[index - 2].currency,
+                currencyCode: accountsList[index - 2].currencyCode,
+                balance: accountsList[index - 2].balance,
 
-                showingAccount: accountsList[index - 1].showingAccount,
+                showingAccount: accountsList[index - 2].showingAccount,
 
 
             });

@@ -367,9 +367,10 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                 {t('transfer.transferAmt')}
                                             </Text>
                                             {
-                                                props.transferType === 'internationalBenef'||'betweenCards'?
+                                                props.transferType === 'internationalBenef'?
                                                     <Amount currencyStyle={style.rowSubHeaderColor}
                                                             amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.sendAmt)}
+                                                            //currency={transferProcessContext.txnDetails?.txnCurrency}
                                                             amountStyle={style.rowHeaderColor}
                                                             amountSize={4} currencySize={1}/>
                                                     :

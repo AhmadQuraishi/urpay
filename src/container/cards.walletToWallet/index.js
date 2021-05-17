@@ -66,19 +66,19 @@ export const Card_WalletToWallet = (props: Props) => {
         React.useEffect(() => {
            // getCardDetails();
             console.log("reduxState.UserDetails.wallets.id")
-            console.log(reduxState.UserDetails.wallets[0].id)
+            console.log(reduxState.UserDetails)
             console.log(props.route.params.currencyCode)
             if(props.route.params.type==='load'){
               const result = {
                     to: {isWallet: false,account:props.route.params.accountNumber},
-                    from: {isWallet: true, account:reduxState.UserDetails.wallets[0].id},
+                    from: {isWallet: true, account:reduxState.UserDetails.wallets[0].walletNum},
                 };
                 setSelectedAccounts(result)
                 getForexRage(props.route.params.currency,"SAR");
             }else{
                 const result = {
                     from: {isWallet: false,account:props.route.params.accountNumber},
-                    to: {isWallet: true, account:reduxState.UserDetails.wallets[0].id},
+                    to: {isWallet: true, account:reduxState.UserDetails.wallets[0].walletNum},
                 };
                 getForexRage("SAR",props.route.params.currency);
                 setSelectedAccounts(result)
@@ -282,20 +282,11 @@ export const Card_WalletToWallet = (props: Props) => {
         };
 
         const onSubmit = () => {
-            const load = props.route.params.type
-          let acountNum;
-            if(load==='load'){
-                acountNum=props.route.params.accountNumber
+            // const load = props.route.params.type
 
-            }else{
-                acountNum= reduxState.UserDetails.wallets[0].id
-            }
-            console.log("___________VVV")
-            console.log(acountNum)
-            console.log("___________VVV")
             setSubmittedValue({
-                id:acountNum,
-                type: load,
+                id:props.route.params.accountNumber,
+                type: props.route.params.type,
                 amt: amount,
                 exchangeAmount: amount * exchangeRate.rate,
                 exchangeRate: exchangeRate.rate,

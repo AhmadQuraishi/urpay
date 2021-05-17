@@ -1405,7 +1405,7 @@ class Functions {
                     actionsList: [Constants.ACTIONS_LIST.SHARE],
                 };
                 break;
-            case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY:
+                case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);

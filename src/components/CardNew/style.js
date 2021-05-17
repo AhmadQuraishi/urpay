@@ -5,15 +5,20 @@ import {AppStyles} from "../../App.style";
 const leftMargin = 20;
 const style = StyleSheet.create({
     touchable:{
-       // height:"60%",
-        width:"50%",
+        height:"42%",
+        width:"80%",
+        borderTopRightRadius:10,
+        borderTopLeftRadius:10,
+        borderBottomRightRadius:10,
+        borderBottomLeftRadius:90,
+
       //  borderRadius:20,
         backgroundColor:AppStyles.supporting_color_2,
     },
 card:{
   //flex:1,
-   //  height:"65%",
-   //  width:"50%",
+   // height:"65%",
+     width:"100%",
    // backgroundColor:AppStyles.supporting_color_2,
    // borderRadius:20,
    // padding:10,
@@ -44,7 +49,7 @@ card:{
        // marginBottom: 2,
         lineHeight: 25,
         justifyContent:"flex-end",
-
+        transform: [{ rotate: '-90deg'}]
 
     },
     expires:{
@@ -79,11 +84,12 @@ card:{
     cardHolderName:{
         justifyContent:"flex-end",
         alignItems:"flex-start",
-    marginBottom:10,
-borderBottomWidth:1,
+        marginBottom:10,
+        borderBottomWidth:1,
         color:AppStyles.base_color_10,
         borderColor:AppStyles.base_color_10,
         width:"80%",
+        transform: [{ rotate: '90deg'}]
        // paddingBottom: 5,
     },
     cardHolderSig:{

@@ -133,7 +133,9 @@ import Cashback from '../../assets/icons/Cashback.svg';
 import Voucher from '../../assets/icons/Voucher.svg';
 import SliderIcon from '../../assets/icons/SliderIcon.svg';
 import SuccessCheck from '../../assets/icons/SuccessCheck.svg';
-
+import Line from '../../assets/icons/2-lines.svg';
+import GrayBar from '../../assets/icons/4-greybar.svg';
+import Contactless from '../../assets/icons/3-icon-w.svg';
 //new design
 import DashboardProfileHeader from '../../assets/icons/dashboard_profile_header.svg';
 import Verification from '../../assets/icons/urPayVerification.svg';
@@ -158,6 +160,12 @@ type Props = {
 function Icon(props: Props): any {
     const {width, height, fill, style, isYouth} = props;
     switch (props.name) {
+        case 'Contactless':
+            return <Contactless width={width} height={height} fill={fill} style={style}/>;
+        case 'GrayBar':
+            return <GrayBar width={width} height={height} fill={fill} style={style}/>;
+        case 'Line':
+            return <Line width={width} height={height} fill={fill} style={style}/>;
         case 'HidePassword':
             return <HidePassword width={width} height={height} fill={fill} style={style}/>;
         case 'ShowPassword':

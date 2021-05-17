@@ -24,6 +24,7 @@ import {Cards_Management} from "../cards.management";
 import {Cards_Actions} from "../cards.actions";
 import {SetIsTabsShowing} from "../../redux/redux.actions/setIsMenuShow";
 import {ActivityIndicator} from "../../components/ActivityIndicator";
+import {SetVPanAction} from "../../redux/redux.actions/setCardsFlow";
 
 
 type Props = {
@@ -62,7 +63,7 @@ export const Card_Details = (props: Props) => {
                 console.log("_______________________________")
                 console.log("whats in card details list?",response.body.cardDetailsList)
                 console.log("_______________________________")
-
+                dispatch(SetVPanAction(response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan));
                 // let renewDate = await dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate)
                 if (response.body.cardDetailsList[0].cardDetails.cardStatus === '51'){
                     setLocked('Unlock Card');

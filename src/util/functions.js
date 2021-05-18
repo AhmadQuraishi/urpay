@@ -248,8 +248,8 @@ class Functions {
     }
 
     AESEncryption(text: string, key: string): string {
-        const utf8Key = CryptoJS.enc.Utf8.parse(key);
-        const encrypt = CryptoJS.AES.encrypt(text, utf8Key, {
+        const base64key = CryptoJS.enc.Base64.parse(key);
+        const encrypt = CryptoJS.AES.encrypt(text, base64key, {
             iv: CryptoJS.enc.Hex.parse('0000000000000000'),
             mode: CryptoJS.mode.CBC,
             padding: CryptoJS.pad.Pkcs7,
@@ -1405,7 +1405,7 @@ class Functions {
                     actionsList: [Constants.ACTIONS_LIST.SHARE],
                 };
                 break;
-                case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY:
+            case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY:
                 dateTimeFormat = txnData.transactionDateAndTime.format(`${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`);
                 txnReqType = i18n.t(`general.transactionRequestType.${txnData.transactionRequestType}`);
                 txnType = i18n.t(`transactions.${txnData.transactionType}`);
@@ -1972,7 +1972,7 @@ class Functions {
                     LayoutAnimation.configureNext(LayoutAnimation.Presets.spring);
                     break;
             }
-        }catch (e) {
+        } catch (e) {
             console.log(e);
         }
     }

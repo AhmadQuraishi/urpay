@@ -38,7 +38,7 @@ export const Dashboard_NotificationPermission = (props: Props) => {
             duration: 250,
             useNativeDriver: true,
         }).start(() => {
-            LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+            Util.Functions.LayoutAnimation('easeInEaseOut');
             dispatch(SetUserDetails({isNotificationAlertShowing: false}));
         });
     };

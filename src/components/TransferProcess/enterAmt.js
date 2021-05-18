@@ -41,7 +41,7 @@ export const TransferProcess_EnterAmt = (props: Props) => {
             case 'toMobile':
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MOBILE;
             case 'toMerchant':
-                return Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_DYNAMIC_QR;
+                return Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR;
             case 'toWallet':
                 return Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_WALLET;
             case 'requestMoney':

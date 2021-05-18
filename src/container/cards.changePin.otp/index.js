@@ -101,7 +101,7 @@ export const Change_PinCode_OTP = (props: Props) => {
                 API.setHeaderData({otpToken:response.body.otpToken});
                 try {
                     const randomKey = Util.Functions.GenerateRandomKey(16);
-                    console.log("HERE IN NO 111111")
+                    console.log("HERE IN NO 111111", randomKey)
                     const encryptedData = await Util.Functions.RSAEncryption(randomKey.base64Key, 'cardsEncryption');
                     console.log("HERE IN NO 222222",reduxState.CardsFlow.newPinCode)
                     const encryptedNewPin = Util.Functions.AESEncryption(reduxState.CardsFlow.newPinCode, randomKey.base64Key);
@@ -142,7 +142,6 @@ export const Change_PinCode_OTP = (props: Props) => {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
             setSubmitting(false);
-            return;
         }
 
         // try {

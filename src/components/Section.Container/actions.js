@@ -10,7 +10,7 @@ import Card from '../Card';
 import Icon from '../Icons';
 import {AppStyles} from '../../App.style';
 
-type Props = Section_ContainerProps & {};
+type Props = Section_ContainerProps & { close: ()=>void };
 export const Actions = (props: Props): * => {
 
     return (
@@ -45,7 +45,11 @@ export const Actions = (props: Props): * => {
                 {
                     props.actions?.map((action, index) => {
                         return (
-                            <Card key={index} onPress={action.action}
+                            <Card key={index} onPress={() => {
+                                action.action();
+                                props.close();
+                            }
+                            }
                                   style={[{
                                       alignItems: 'center',
                                       width: undefined,

@@ -119,7 +119,7 @@ export const Section_Container = (props: Section_ContainerProps): * => {
                                     },
                                 ],
                             }]}>
-                                <Actions {...props}/>
+                                <Actions {...props} close={onModalClose}/>
                             </Animated.View>
                         }
                     </View>

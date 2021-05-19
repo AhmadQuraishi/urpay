@@ -281,8 +281,11 @@ export const Card_WalletToWallet = (props: Props) => {
         const closeConfirm = (isSuccess: boolean) => {
             if (isSuccess) {
                 setSubmittedValue(null);
+                console.log("HERE IM TRYING TO REFRESH THE PAGE")
                 // props.route.params.getCardDetails(props.route.params.vpan)
                 props.navigation.navigate('TransactionList');
+
+                console.log("HERE IM TRYING TO REFRESH THE PAGE AGAIN")
                 return;
             }
             setSubmittedValue(null);

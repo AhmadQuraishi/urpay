@@ -24,7 +24,7 @@ export const Change_PinCode_Passcode_Success = (props: Props) => {
   const closePage = () => {
     console.log("props.route.params.cardDetails")
     console.log(props.route.params.cardDetails)
-    props.navigation.navigate(PrivateRoutes.CARDS.CARD_DETAILS, {
+    props.navigation.navigate(PrivateRoutes.CARDS.CARD_DETAILS,{
       cards: props.route.params.cardDetails,
     });
   };

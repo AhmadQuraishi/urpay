@@ -613,7 +613,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                     sourceCardVPAN: props.sendTo.vpan,
                     targetWallet: reduxState.UserDetails.wallets[0].id,
                     sourceAmount: {
-                        currency: props.sendTo.to.currency,
+                        currency: props.sendTo.from.currency,
                         value: parseFloat(props.sendTo.amt),
                     },
                     AccountNumber: props.sendTo.id,
@@ -635,10 +635,12 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 return;
             }
+            if (props.sendTo.to.isWallet === true){
 
+            }
             setTxnDetails({
-                txnAmt: props.sendTo.amt,
-                txnCurrency: props.sendTo.to.currency,
+                txnAmt: response.body.sourceAmount?response.body.sourceAmount.value:response.body.targetAmount.value,
+                txnCurrency: response.body.sourceAmount?response.body.sourceAmount.currency:response.body.targetAmount.currency,
                 vatAmt: response.body.vatAmount.value,
                 feeAmt: response.body.feeAmount.value,
                 total: response.body.sourceAmount ? (response.body.sourceAmount.value + response.body.feeAmount.value + response.body.vatAmount.value) : (response.body.targetAmount.value + response.body.feeAmount.value + response.body.vatAmount.value),
@@ -841,8 +843,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                                 value: parseFloat(props.sendTo.amt),
                             },
                             targetAmount: {
-                                currency: props.sendTo.to.currency,
-                                value: parseFloat(props.sendTo.amt),
+                                currency: txnDetails.txnCurrency,
+                                value: parseFloat(txnDetails.txnAmt),
                             },
                             accountNumber: props.sendTo.id,
                             transactionRequestType: 'CARD_UNLOAD',

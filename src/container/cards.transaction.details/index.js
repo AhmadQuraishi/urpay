@@ -96,7 +96,7 @@ export const Cards_Transaction_Details = (props) => {
                     key2: 'Card number',
                     value2: dat.cardNum.replace('_', '***').substring(6),
                 }],
-            bottomContainer: [{}],
+            bottomContainer: [{key1: ' ', value1: ' ', key2: ' ', value2: ' '}],
             actionsList: actionList,
         };
         setData(finalData);

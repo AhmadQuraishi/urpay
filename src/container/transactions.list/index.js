@@ -28,6 +28,7 @@ import Card from '../../components/Card';
 import Icon from '../../components/Icons';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import {SliderModalNew} from '../../components/SliderModal.New';
+import {Cards_Info} from "../cards.info";
 
 type Props = {};
 export const TransactionsList = (props: Props) => {
@@ -37,6 +38,10 @@ export const TransactionsList = (props: Props) => {
     const [isWalletAccountSelected, setIsWalletAccountSelected] = React.useState(true);
     const [cardId, setCardId] = React.useState(null);
     const [cardList, setCardList] = React.useState(null);
+    const modalRef2 = React.useRef();
+    const modalRef3 = React.useRef();
+    const [showCardDetails, setShowCardDetails] = React.useState(false);
+
     //used to show the loader over the page(on clear all for example)
     const [isLoaderShowing, setIsLoaderShowing] = React.useState(false);
 
@@ -49,6 +54,18 @@ export const TransactionsList = (props: Props) => {
         props.navigation.navigate(PrivateRoutes.CARDS.CARD_DETAILS, {
             cards: cardList,
         });
+    };
+    const closeInfo = () => {
+        if (showCardDetails) {
+            setShowCardDetails(false);
+        }
+    };
+    const navigateToDetails = () => {
+        console.log(cardList[0].cardDetails.embossingName)
+        setShowCardDetails(true);
+    };
+    const closeCardDetails = () => {
+        setShowCardDetails(false);
     };
 
     return (
@@ -69,12 +86,20 @@ export const TransactionsList = (props: Props) => {
                     <Icon name={'RightArrow'} width={20} height={20}
                           fill={AppStyles.primary_color_3}/>
                 </Card>
+
                 {
                     isWalletAccountSelected === true ?
                         <_WalletTransactions/>
                         : <_AccountTransactions cardId={cardId}/>
                 }
             </PageContainer>
+            {showCardDetails && cardList[0].cardDetails? <Cards_Info close={closeCardDetails} cardInfo={{
+                cardName: cardList[0].cardDetails.embossingName,
+                cardNumber: cardList[0].cardDetails.responseCardIdentifier.vPan,
+                expirationDate: cardList[0].cardDetails.expiryDate,
+
+            }
+            } modalRef={modalRef3} modalRef2={modalRef2} onStateChange={closeInfo}/>:null}
             <Loader visible={isLoaderShowing}/>
         </View>
     );

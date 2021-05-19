@@ -12,6 +12,7 @@ import Icon from "../../components/Icons";
 import {PrivateRoutes} from "../../routes/RoutesList";
 import {useDispatch, useSelector} from 'react-redux';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
+import {Cards_Info} from "../cards.info";
 
 
 type Props = {
@@ -24,10 +25,14 @@ type Props = {
 export const Cards_Actions = (props: Props) => {
     const { t } = useTranslation();
     const { height, width } = Util.Functions.GetDeviceDimensions();
-
+    const modalRef2 = React.useRef();
+    const modalRef3 = React.useRef();
+    const [showCardDetails, setShowCardDetails] = React.useState(false);
     const dispatch = useDispatch();
 
     React.useEffect(() => {
+        console.log("props.cardDetails")
+        console.log(props.cardDetails.cardDetailsList[0].cardDetails)
 
         },[]);
 
@@ -76,7 +81,13 @@ export const Cards_Actions = (props: Props) => {
            // getCardDetails: getCardDetails,
         });
     }
+const viewInfo=()=>{
+    setShowCardDetails(true);
+}
 
+    const closeCardDetails = () => {
+        setShowCardDetails(!showCardDetails);
+    };
     const lockCard=()=>{
         if (props.cardDetails.cardDetailsList[0].cardDetails.cardStatus === '51') {
             props.navigation.push(PrivateRoutes.CARDS.UNLOCK_CARD, {
@@ -96,15 +107,16 @@ export const Cards_Actions = (props: Props) => {
         {label:"Cards Benefits",action:cardBenefits},{label:"Lost Card Procedure",action:lostCard},
         // {label:"Wallet to Wallet",action:walletToWallet},
         {label:props.locked,action:lockCard},
+        {label:"View INFO",action:viewInfo},
         {label:"Cancel Card",action:cancelCard},
     ]
 
-    return (
+    return (<>
         <View style={{marginHorizontal:5,margin:5,padding:5,}}>
             {action.map((att)=>{
 
                return <TouchableOpacity  onPress={att.action} disabled={props.disabled}>
-                           <Card style={{marginBottom:10,paddingVertical:20,paddingHorizontal:10,
+                           <Card style={{marginBottom:10,paddingVertical:20,paddingHorizontal:20,
                                  flexDirection:"row",
                                  justifyContent:"space-between",alignItems:"center",}}>
                                      <View>
@@ -116,6 +128,20 @@ export const Cards_Actions = (props: Props) => {
                      </TouchableOpacity>
 
             })}
+            {/*{showCardDetails && props.cardDetails.cardDetailsList[0].cardDetails? <Cards_Info close={closeCardDetails} cardInfo={{*/}
+            {/*    cardName: props.cardDetails.cardDetailsList[0].cardDetails.embossingName,*/}
+            {/*    cardNumber: props.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,*/}
+            {/*    expirationDate: props.cardDetails.cardDetailsList[0].cardDetails.expiryDate,*/}
+
+            {/*}*/}
+            {/*} modalRef={modalRef3} modalRef2={modalRef2} onStateChange={closeCardDetails}/>:null}*/}
         </View>
+            {showCardDetails && props.cardDetails.cardDetailsList[0].cardDetails? <Cards_Info close={closeCardDetails} cardInfo={{
+                cardName: props.cardDetails.cardDetailsList[0].cardDetails.embossingName,
+                cardNumber: props.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
+                expirationDate: props.cardDetails.cardDetailsList[0].cardDetails.expiryDate,
+            }
+            } modalRef={modalRef3} modalRef2={modalRef2} onStateChange={closeCardDetails}/>:null}
+        </>
     );
 };

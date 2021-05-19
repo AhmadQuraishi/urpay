@@ -50,14 +50,12 @@ export const Card_WalletToWallet = (props: Props) => {
         const [selectedAccounts, setSelectedAccounts] = React.useState<SelectedAccountType>(null);
         const [inputValue, setInputValue] = React.useState(null);
         const [fromBalance, setFromBalance] = React.useState();
-
         const [exchangeRate, setExchangeRate] = React.useState<{ isLoading: boolean, rate: number }>({
             isLoading: false,
             rate: 0,
         });
         const [submittedValue, setSubmittedValue] = React.useState<CardTransferSubmittedValue>(null);
         const [amount, setAmount] = React.useState(0);
-
         const [transferAbility, setTransferAbility] = React.useState(true);
         const modalRef = React.useRef();
         const {t} = useTranslation();
@@ -74,13 +72,15 @@ export const Card_WalletToWallet = (props: Props) => {
                     from: {isWallet: true, account:reduxState.UserDetails.wallets[0].walletNum},
                 };
                 setSelectedAccounts(result)
-                getForexRage(props.route.params.currency,"SAR");
+               getForexRage(props.route.params.currency,"SAR");
+
             }else{
                 const result = {
                     from: {isWallet: false,account:props.route.params.accountNumber},
                     to: {isWallet: true, account:reduxState.UserDetails.wallets[0].walletNum},
                 };
                 getForexRage("SAR",props.route.params.currency);
+
                 setSelectedAccounts(result)
             }
         }, []);
@@ -163,7 +163,7 @@ export const Card_WalletToWallet = (props: Props) => {
             }
             const from = getAccountDetails(result.from.account, result.from.isWallet);
 
-            setFromBalance(from);
+        //    setFromBalance(from);
             const to = getAccountDetails(result.to.account, result.to.isWallet);
             if (from.currency !== "SAR" && result.to.isWallet) {
                 dispatch(SetToast("Loading the wallet with a foreign currency is not supported", "danger"));
@@ -206,6 +206,9 @@ export const Card_WalletToWallet = (props: Props) => {
                     return;
                 }
                 setExchangeRate({isLoading: false, rate: response.body.destinationAmount});
+                //setFromBalance(response.body.destinationAmount)
+                setFromBalance(response.body.destinationAmount)
+              return response.body.destinationAmount;
             } catch (e) {
                 setExchangeRate({isLoading: false});
                 dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
@@ -245,22 +248,27 @@ export const Card_WalletToWallet = (props: Props) => {
             //     return ({});
             // }
         };
+ const getRate=async()=>{
 
-        const onInputChange = (value) => {
+
+    }
+        const  onInputChange = async(value) => {
             setTransferAbility(true);
-            setInputValue(null);
-            console.log("BEF: ", value);
-            console.log("_________________________________");
-            console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
-            console.log(fromBalance);
-            console.log("_________________________________");
-            if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
-                setInputValue(t("cards.messages.15"));
-                return;
-            }
-            console.log("VALUE: ", value);
-            setTransferAbility(false);
-            setAmount(value);
+            //setInputValue(null);
+
+            await console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
+            console.log("_________________________________",exchangeRate);
+            console.log(exchangeRate.rate);
+
+                if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
+                    setInputValue(t("cards.messages.15"));
+                    return;
+                }
+                console.log("VALUE: ", value);
+                setTransferAbility(false);
+                setAmount(value);
+
+
         };
         // const amountGreater = (value) => {
         //   if (value.amount > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
@@ -278,17 +286,24 @@ export const Card_WalletToWallet = (props: Props) => {
                 return;
             }
             setSubmittedValue(null);
-
         };
 
         const onSubmit = () => {
             // const load = props.route.params.type
+            let cur;
+            if(props.route.params.type ==="load"){
+                cur= getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency;
 
+            }else{
+                cur= getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency;
+
+            }
             setSubmittedValue({
                 id:props.route.params.accountNumber,
                 type: props.route.params.type,
                 amt: amount,
                 exchangeAmount: amount * exchangeRate.rate,
+                cur:cur,
                 exchangeRate: exchangeRate.rate,
                 vpan: props.route.params.vpan,
                 maskedVpan:props.route.params.accountNumber,
@@ -360,17 +375,17 @@ export const Card_WalletToWallet = (props: Props) => {
                             </PageContainer>
                     }
                 </PageContainer>
-                {
-                    selectedField !== null &&
-                    <SliderModal ref={modalRef} onClose={closeWalletSelection.bind(this, true)} isModal={false}
-                                 heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>
-                        <Cards_WalletToWallet_Select close={closeWalletSelection.bind(this, false)}
-                                                     selectedAccounts={selectedAccounts}
-                                                     onSelect={onCardSelected}
-                                                     cardsList={balances}
-                                                     type={selectedField}/>
-                    </SliderModal>
-                }
+                {/*{*/}
+                {/*    selectedField !== null &&*/}
+                {/*    <SliderModal ref={modalRef} onClose={closeWalletSelection.bind(this, true)} isModal={false}*/}
+                {/*                 heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>*/}
+                {/*        <Cards_WalletToWallet_Select close={closeWalletSelection.bind(this, false)}*/}
+                {/*                                     selectedAccounts={selectedAccounts}*/}
+                {/*                                     onSelect={()=>{}}*/}
+                {/*                                     cardsList={balances}*/}
+                {/*                                     type={selectedField}/>*/}
+                {/*    </SliderModal>*/}
+                {/*}*/}
                 {
                     submittedValue !== null &&
                     <TransferProcess transferType={'betweenCards'} sendTo={submittedValue} amount={submittedValue.amt}

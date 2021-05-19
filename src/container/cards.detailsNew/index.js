@@ -98,7 +98,7 @@ export const Card_Details = (props: Props) => {
                        // rightIcon={{ icon: "Plus", action: addNewCard }}
                        style={{ backgroundColor: AppStyles.primary_color_2 }} />
                        <ScrollView>
-            {cardsDetails?<View style={{borderTopWidth: 1, borderTopColor: AppStyles.base_color_7, padding: 15}}>
+            {cardsDetails?<View style={{borderTopWidth: 1, borderTopColor: AppStyles.base_color_7, }}>
 
                 <Cards_Management accountNumber={cardsDetails.accountDetailsList[0].accountDetails.accountNumber}
                                   vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}

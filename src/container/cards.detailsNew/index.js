@@ -103,6 +103,7 @@ export const Card_Details = (props: Props) => {
                 <Cards_Management accountNumber={cardsDetails.accountDetailsList[0].accountDetails.accountNumber}
                                   vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
                                   priority={props.route.params.priority}
+
                />
 
                 <Cards_Actions vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}

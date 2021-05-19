@@ -54,8 +54,9 @@ export const Cards_Actions = (props: Props) => {
         // props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN_OTP,{
         //     vPan: props.vPan,
         // });
-        props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_NEW_PASSCODE);
-
+        props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_NEW_PASSCODE,{
+            cardDetails: props.cardDetails,
+        });
     }
 
     const cardBenefits=()=>{

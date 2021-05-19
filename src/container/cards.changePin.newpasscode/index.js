@@ -31,7 +31,9 @@ export const Change_PinCode_NEW_Passcode = (props: Props) => {
         }
         dispatch(SetNewPinAction(passcode));
 
-        props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_CONFIRM);
+        props.navigation.push(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_CONFIRM,{
+          cardDetails: props.route.params.cardDetails,
+        });
       } catch (e) {
         console.log(e);
         reject();

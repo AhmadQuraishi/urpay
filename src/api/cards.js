@@ -258,8 +258,8 @@ class Cards extends CardsMapping {
     }
 
     async cardFailoverManage(req: CardFailoverManageReqType): any {
+        console.log("_____CARD SAVE")
         const FUNCTION_URL = `v1/cards/failover/manage`;
-
         const requestData = this.cardFailoverManageReq(req);
         const msgRqHdr: APIHeaderType = {};
 

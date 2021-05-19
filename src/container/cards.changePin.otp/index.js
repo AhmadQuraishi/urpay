@@ -125,7 +125,10 @@ export const Change_PinCode_OTP = (props: Props) => {
                         // props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
                         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                     } else {
-                        props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS);
+                        setSubmitting(false);
+                        props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_PASSCODE_SUCCESS,{
+                            cardDetails: props.route.params.cardDetails,
+                        });
                     }
                 } catch (e) {
                     dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));

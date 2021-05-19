@@ -44,6 +44,7 @@ export const Dashboard_Camera = (props: Props): * => {
         setShowQR(false);
         setEnableQRScanning(false);
         const result = Util.Functions.GetDataFromQR(code);
+        console.log('RESU: ', result);
         if (result) {
             setTxnDetails(result);
         } else {

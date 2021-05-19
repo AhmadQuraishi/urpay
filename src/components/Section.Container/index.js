@@ -37,7 +37,7 @@ export type Section_ContainerProps = {
     }
 };
 
-export const Section_Container = (props: Section_ContainerProps) => {
+export const Section_Container = (props: Section_ContainerProps): * => {
     const [isOpen, setIsOpen] = React.useState(false);
     const openCloseAnimationRef = React.useRef(new Animated.Value(0)).current;
     const itemRef = React.useRef();
@@ -46,7 +46,6 @@ export const Section_Container = (props: Section_ContainerProps) => {
 
 
     const onItemOpen = () => {
-        console.log('OPEN: ', itemRef);
         itemRef.current.measure((x, y, width, height, pageX, pageY) => {
             console.log(x, y, width, height, pageX, pageY);
             position.current = {x: pageX, y: pageY};
@@ -120,7 +119,7 @@ export const Section_Container = (props: Section_ContainerProps) => {
                                     },
                                 ],
                             }]}>
-                                <Actions {...props}/>
+                                <Actions {...props} close={onModalClose}/>
                             </Animated.View>
                         }
                     </View>

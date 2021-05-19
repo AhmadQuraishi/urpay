@@ -10,8 +10,8 @@ import Card from '../Card';
 import Icon from '../Icons';
 import {AppStyles} from '../../App.style';
 
-type Props = Section_ContainerProps & {};
-export const Actions = (props: Props) => {
+type Props = Section_ContainerProps & { close: ()=>void };
+export const Actions = (props: Props): * => {
 
     return (
         <View style={{flexDirection: 'column'}}>
@@ -34,7 +34,7 @@ export const Actions = (props: Props) => {
                 </View>
                 <View style={{flexDirection: 'row'}}>
                     <Text weight={'bold'} size={4} style={style.amount}>
-                        {Util.Functions.MoneyFormat(props.amount)}
+                        {props.amount}
                     </Text>
                     <Text weight={'regular'} size={2} style={style.currency}>
                         {props.currency}
@@ -45,12 +45,18 @@ export const Actions = (props: Props) => {
                 {
                     props.actions?.map((action, index) => {
                         return (
-                            <Card key={index} onPress={action.action}
+                            <Card key={index} onPress={() => {
+                                action.action();
+                                props.close();
+                            }
+                            }
                                   style={[{
+                                      alignItems: 'center',
                                       width: undefined,
                                       padding: 20,
                                   }, [0, props.actions.length - 1].indexOf(index) > -1 ? style.actionContainer : null]}>
                                 <Icon name={action.icon} width={20} height={20} fill={AppStyles.primary_color_3}/>
+                                <Text size={3} style={{marginTop: 5}}>{action.label}</Text>
                             </Card>
                         );
                     })

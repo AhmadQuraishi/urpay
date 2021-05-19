@@ -16,7 +16,7 @@ type Props = {};
 export const Dashboard_NotificationPermission = (props: Props) => {
     const dispatch = useDispatch();
     const {t} = useTranslation();
-    const animationRef = React.useRef(new Animated.Value(1)).current;
+    const animationRef = React.useRef<any>(new Animated.Value(1)).current;
     const {width} = React.useRef(Util.Functions.GetDeviceDimensions()).current;
 
     const enable = async () => {

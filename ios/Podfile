@@ -11,7 +11,7 @@ target 'DWP' do
   pod 'RNSVG', :path => '../node_modules/react-native-svg'
 
   pod 'BVLinearGradient', :path => '../node_modules/react-native-linear-gradient'
-  
+
   pod 'react-native-camera', :path => '../node_modules/react-native-camera'
 
   pod 'RNPermissions', :path => '../node_modules/react-native-permissions'
@@ -36,7 +36,7 @@ target 'DWP' do
   #
   # Note that if you have use_frameworks! enabled, Flipper will not work and
   # you should disable these next few lines.
-  use_flipper!
+  use_flipper!({ 'Flipper-Folly' => '2.3.0' })
   post_install do |installer|
     flipper_post_install(installer)
   end

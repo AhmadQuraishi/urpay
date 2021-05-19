@@ -90,7 +90,7 @@ export const TransactionsList = (props: Props) => {
                 {
                     isWalletAccountSelected === true ?
                         <_WalletTransactions/>
-                        : <_AccountTransactions cardId={cardId}/>
+                        : <_AccountTransactions cardId={cardId} cardDetails={cardList}/>
                 }
             </PageContainer>
             {showCardDetails && cardList[0].cardDetails? <Cards_Info close={closeCardDetails} cardInfo={{

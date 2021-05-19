@@ -155,6 +155,8 @@ const TransactionsListRoutes = () => {
             <StackNavigation.Screen name={PRV_Routes.CARDS.UNLOCK_CARD} component={Unlock_Card}/>
             <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD} component={Lock_Card}/>
             <StackNavigation.Screen name={PRV_Routes.CARDS.LOCK_CARD_PASSCODE} component={Lock_Card_Passcode}/>
+            <StackNavigation.Screen name={PRV_Routes.CARDS.TRANSACTION_DETAILS} component={Cards_Transaction_Details} />
+
         </StackNavigation.Navigator>
     );
 };

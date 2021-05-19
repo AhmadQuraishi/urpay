@@ -282,7 +282,7 @@ export const Card_WalletToWallet = (props: Props) => {
             if (isSuccess) {
                 setSubmittedValue(null);
                 // props.route.params.getCardDetails(props.route.params.vpan)
-                props.navigation.goBack();
+                props.navigation.navigate('TransactionList');
                 return;
             }
             setSubmittedValue(null);

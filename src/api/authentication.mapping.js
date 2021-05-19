@@ -49,9 +49,10 @@ class AuthenticationMapping {
         this.validate = validateFun;
     }
 
-    loginMappingReq(req: LoginReqType): any {
+    async loginMappingReq(req: LoginReqType): any {
+        const passcode = await Util.Functions.RSAEncryption(req.passCode);
         return ({
-            passCode: req.passCode,
+            passCode: passcode,
         });
     }
 
@@ -135,14 +136,15 @@ class AuthenticationMapping {
     }
 
 
-    consumerOnBoardingReq(req: ConsumerOnBoardingReqType) {
+    async consumerOnBoardingReq(req: ConsumerOnBoardingReqType) {
+        const passcode = await Util.Functions.RSAEncryption(req.passCode);
         return ({
             poi: {
                 poiNumber: req.poiNum,
                 poiType: Util.Functions.GetIDType(req.poiNum),
             },
             mobileNumber: req.mobileNumber,
-            passCode: req.passCode,
+            passCode: passcode,
             otpReference: req.OTPRefrence,
         });
     }
@@ -487,14 +489,15 @@ class AuthenticationMapping {
     }
 
 
-    consumerRegisterDeviceReq(req: ConsumerRegisterDeviceReqType): any {
+    async consumerRegisterDeviceReq(req: ConsumerRegisterDeviceReqType): any {
+        const passcode = await Util.Functions.RSAEncryption(req.passcode);
         return ({
             poi: {
                 poiNumber: Util.Functions.GetValue(req.poiNum),
                 poiType: req.poiNum ? Util.Functions.GetIDType(req.poiNum) : '',
             },
             mobileNumber: Util.Functions.GetValue(req.mobile),
-            passCode: req.passcode,
+            passCode: passcode,
         });
     }
 
@@ -633,11 +636,13 @@ class AuthenticationMapping {
 
     }
 
-    changeConsumerPasscodeReq(req: ChangeConsumerPasscodeReqType) {
+    async changeConsumerPasscodeReq(req: ChangeConsumerPasscodeReqType) {
+        const currentPass = Util.Functions.RSAEncryption(req.currentPasscode);
+        const newPass = Util.Functions.RSAEncryption(req?.newPasscode);
         return ({
             action: req.action,
-            currentPasscode: req.currentPasscode,
-            newPasscode: req?.newPasscode,
+            currentPasscode: currentPass,
+            newPasscode: newPass,
             userName: req.userName,
 
         });
@@ -896,11 +901,11 @@ class AuthenticationMapping {
         });
     }
 
-    consumerPrivilegeReq(req: ConsumerPrivilegeReqType) {
+    async consumerPrivilegeReq(req: ConsumerPrivilegeReqType) {
+        const password = Util.Functions.RSAEncryption(req.password);
         return ({
-
             userName: req.userName,
-            password: req.password,
+            password: password,
 
 
         });

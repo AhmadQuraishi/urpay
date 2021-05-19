@@ -41,7 +41,7 @@ class API extends _APIErrorCodes {
             'X-Session-Id': this.headerData.sessionId,
             'X-Device-Token': data.deviceToken || this.headerData.deviceToken,
             'X-Device-Id': getUniqueId(),
-            'X-Device-Name': deviceName?.replace(/[^a-zA-Z ]/g, '') || "Device Name",//take it from global. set in App.js
+            'X-Device-Name': deviceName?.replace(/[^a-zA-Z ]/g, '') || 'Device Name',//take it from global. set in App.js
             'X-Session-Language': data.lang || this.headerData.lang || 'EN',
             'X-Device-Platform': Platform.OS === 'ios' ? 'IOS' : 'Android',
             'X-App-Version': getVersion(),
@@ -115,6 +115,7 @@ class API extends _APIErrorCodes {
     async callAPI(type: 'post' | 'put' | 'get' | 'delete', apiURL: { url: string, type: string }, body: any = {}, header: APIHeaderType = {}, params: any = {}, config: any = {}) {
         let request;
 
+
         const URL = (() => {
             if (!apiURL.type) {
                 return {base: this.CONSTANTS.API_URLS.WALLET_CORE_API, path: apiURL};
@@ -144,6 +145,14 @@ class API extends _APIErrorCodes {
                     return this.CONSTANTS.API_URLS.WALLET_CORE_API;
             }
         })();
+
+        //check if any of the mapping functions are async function
+        if (typeof params?.then === 'function') {
+            params = await params;
+        }
+        if (typeof body?.then === 'function') {
+            body = await body;
+        }
 
         switch (type) {
             case 'post':

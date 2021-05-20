@@ -90,7 +90,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                         </Text>
                         <View style={{marginHorizontal: 10}}>
                             {
-                                props.transferType === 'internationalBenef' || props.transferType === 'betweenCards' ?
+                                props.transferType === 'internationalBenef'  ?
                                     <View style={{flexDirection: 'row', alignItems: 'center'}}>
                                         {
                                             transferProcessContext.txnDetails?.estimatedAmount === true &&
@@ -103,11 +103,15 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                             amountStyle={[style.headerColor, style.headerAmtStyle]}
                                             currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
                                     </View>
-                                    :
-                                    <Amount
+                                    : (props.transferType === 'betweenCards'?
+                                <Amount
+                                        amount={Util.Functions.MoneyFormat(props.sendTo.amt)}
+                                        currency={props.sendTo.to.currency}
+                                        amountStyle={[style.headerColor, style.headerAmtStyle]}
+                                        currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>: <Amount
                                         amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.total)}
                                         amountStyle={[style.headerColor, style.headerAmtStyle]}
-                                        currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
+                                        currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>)
                             }
                         </View>
                         <Text size={8} weight={'regular'} style={style.headerColor}>

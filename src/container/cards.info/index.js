@@ -129,17 +129,18 @@ export const Cards_Info = (props: Props) => {
 
     if (passed) {
         return (
-            <SliderModal_Expandable ref={props.modalRef} showingHeight={160} totalHeight={400} blurBG={10}
-                                    bgColor={'#333333'}
-                                    bgOpacity={1} onStateChange={props.onStateChange}>
+            <SliderModal selectedHeightIndex={1} isModal={false}
+                         bgColor={'#000'}
+                         heightSizes={[Util.Functions.GetDeviceDimensions().height * 0.5]}>
                 <View style={{
                     flexDirection: 'row',
                     paddingHorizontal: 30,
+                    paddingVertical:30,
                     justifyContent: 'space-between',
                     alignItems: 'center',
-                }}>
+                }}><TouchableOpacity onPress={props.onStateChange}>
                     <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_4}
-                          onPress={props.onStateChange}/>
+                    /></TouchableOpacity>
                     <Text size={5}
                           style={{
                               alignSelf: 'center',
@@ -189,10 +190,11 @@ export const Cards_Info = (props: Props) => {
                 {/*          padding: 10,*/}
                 {/*  borderWidth: 1,*/}
                 {/*  borderColor: AppStyles.base_color_4}}/>*/}
-            </SliderModal_Expandable>);
+            </SliderModal>
+        );
     } else {
         return (
-            <><SliderModal closeOnClickOutside={true} showClose={false} ref={detailsRef} heightSizes={[heighted]}
+            <><SliderModal closeOnClickOutside={false} showClose={true} ref={detailsRef} heightSizes={[heighted]}
                            blurBG={0}
                            bgColor={'#333333'} selectedHeightIndex={1} isModal={true}
                            closeIconColor={'white'}

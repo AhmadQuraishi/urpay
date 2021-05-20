@@ -22,7 +22,11 @@ export const Change_PinCode_Passcode_Success = (props: Props) => {
   // const amount = props.route.params.amt;
 
   const closePage = () => {
-    props.navigation.navigate(PRV_Routes.CARDS.CARDS_LIST);
+    console.log("props.route.params.cardDetails")
+    console.log(props.route.params.cardDetails)
+    props.navigation.navigate(PrivateRoutes.CARDS.CARD_DETAILS,{
+      cards: props.route.params.cardDetails,
+    });
   };
 
   const sendMoney = () => {

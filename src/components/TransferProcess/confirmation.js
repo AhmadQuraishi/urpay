@@ -373,12 +373,17 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                             //currency={transferProcessContext.txnDetails?.txnCurrency}
                                                             amountStyle={style.rowHeaderColor}
                                                             amountSize={4} currencySize={1}/>
-                                                    :
+                                                    :(props.transferType === 'betweenCards'?
+                                                    <Amount currencyStyle={style.rowSubHeaderColor}
+                                                                                                         currency={props.sendTo?.cur}
+                                                                                                         amount={props.sendTo?Util.Functions.MoneyFormat(props.sendTo?.exchangeAmount):null}
+                                                                                                         amountStyle={style.rowHeaderColor}
+                                                                                                         amountSize={4} currencySize={1}/>:
                                                     <Amount currencyStyle={style.rowSubHeaderColor}
                                                             currency={transferProcessContext.txnDetails?.txnCurrency}
                                                             amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.txnAmt)}
                                                             amountStyle={style.rowHeaderColor}
-                                                            amountSize={4} currencySize={1}/>
+                                                            amountSize={4} currencySize={1}/>)
                                             }
                                         </View>
                                     }
@@ -402,7 +407,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                     </View>
                                     {
                                         props.transferType === 'internationalBenef' && transferProcessContext.txnDetails.discount > 0 &&
-                                        < View style={style.row}>
+                                        <View style={style.row}>
                                             <Text size={2} weight={'light'} style={[style.rowSubHeaderColor]}>
                                                 Discount
                                             </Text>

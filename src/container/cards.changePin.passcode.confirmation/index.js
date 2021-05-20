@@ -56,7 +56,9 @@ console.log("REACHED IN THE PASSCODE SUBMITTING")
             //         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
             //     } else {
             //
-                    props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_OTP);
+                    props.navigation.navigate(PrivateRoutes.CARDS.CHANGE_PIN_OTP,{
+                        cardDetails: props.route.params.cardDetails,
+                    });
             //     }
             // } catch (e) {
             //     dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));

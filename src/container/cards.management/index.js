@@ -39,7 +39,8 @@ export const Cards_Management = (props: Props) => {
         } else l = -1;
         setSwitchAuto(!switchAuto);
         try {
-
+            console.log("API BEGINING OF CALL");
+            console.log("WHATS THIS API ",API.API_Calls.Cards);
             const response = await API.API_Calls.Cards.cardFailoverManage({
                 Vpan: props.vPan,
                 CustomerCode: reduxState.UserDetails.consumerId,
@@ -53,6 +54,7 @@ export const Cards_Management = (props: Props) => {
                     },
                 ],
             });
+            console.log("API AFTER THE CALL");
             if (response.withError === true) {
                 // console.log("API FAIL OVER DIDNT WORK");
                 setSwitchAuto(!switchAuto);

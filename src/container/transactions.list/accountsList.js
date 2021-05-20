@@ -92,7 +92,6 @@ export const _AccountsList = (props: Props): * => {
                 currency: accountsList[index - 2].currency,
                 currencyCode: accountsList[index - 2].currencyCode,
                 balance: accountsList[index - 2].balance,
-
                 showingAccount: accountsList[index - 2].showingAccount,
 
 

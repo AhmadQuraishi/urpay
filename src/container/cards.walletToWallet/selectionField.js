@@ -20,7 +20,7 @@ type Props = {
 };
 export const Cards_WalletToWallet_SelectionField = (props: Props) => {
     return (
-        <TouchableOpacity onPress={props.onClick} style={{flexDirection: 'column'}}>
+        <View style={{flexDirection: 'column'}}>
             <Text size={5} weight={'regular'} style={[style.label]}>
                 {props.label}
             </Text>
@@ -54,6 +54,6 @@ export const Cards_WalletToWallet_SelectionField = (props: Props) => {
                         </>
                 }
             </View>
-        </TouchableOpacity>
+        </View>
     );
 };

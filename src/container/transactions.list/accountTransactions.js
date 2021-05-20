@@ -115,8 +115,8 @@ export const _AccountTransactions = (props: Props) => {
         //  props.modalRef.current.returnToInitial();
         navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS, {
             txnId: showData.itemId,
-            cardDetails: props.route.params.cardDetails,
-            cardId: props.route.params.cardId,
+            cardDetails: props.cardDetails,
+            cardId: props.cardId,
             data: showData,
         });
     };

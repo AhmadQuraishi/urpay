@@ -10,6 +10,8 @@ import Card from "../../components/Card";
 import { AppStyles } from "../../App.style";
 import API from "../../api";
 import {SetToast} from "../../redux/redux.actions/setToast";
+import {useDispatch, useSelector} from "react-redux";
+import type {ReducerTypes} from "../../redux/redux.reducers";
 
 
 type Props = {
@@ -23,12 +25,15 @@ export const Cards_Management = (props: Props) => {
     const { height, width } = Util.Functions.GetDeviceDimensions();
     const [switchAuto, setSwitchAuto] = React.useState();
     const [switchControl, setSwitchControl] = React.useState();
+    const dispatch = useDispatch();
+    const reduxState: ReducerTypes = useSelector(state => state);
 
     React.useEffect(() => {
         if (props.priority === 1) {
             setSwitchAuto(true)
         } else
         setSwitchAuto(false);
+       // changeAuto()
     }, []);
 
 
@@ -40,7 +45,7 @@ export const Cards_Management = (props: Props) => {
         setSwitchAuto(!switchAuto);
         try {
             console.log("API BEGINING OF CALL");
-            console.log("WHATS THIS API ",API.API_Calls.Cards);
+
             const response = await API.API_Calls.Cards.cardFailoverManage({
                 Vpan: props.vPan,
                 CustomerCode: reduxState.UserDetails.consumerId,

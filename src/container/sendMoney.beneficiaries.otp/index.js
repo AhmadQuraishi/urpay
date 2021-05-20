@@ -28,6 +28,7 @@ export const CreateBeneficiary_OTP = (props: Props): * => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const dispatch = useDispatch();
     const otpRef = React.useRef(props.route.params.otpRef);
+    const otpSendCounter = React.useRef(1);
 
     React.useEffect(() => {
     }, []);
@@ -74,7 +75,7 @@ export const CreateBeneficiary_OTP = (props: Props): * => {
                     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 }
                 setSubmitting(false);
-                return;
+                return Promise.reject();
             }
             API.setHeaderData({otpToken: response.body.otpToken});
         } catch (e) {
@@ -86,7 +87,7 @@ export const CreateBeneficiary_OTP = (props: Props): * => {
                 dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
             }
             setSubmitting(false);
-            return;
+            return Promise.reject();
         }
 
         try {

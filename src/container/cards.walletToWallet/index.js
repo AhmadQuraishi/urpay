@@ -254,6 +254,14 @@ export const Card_WalletToWallet = (props: Props) => {
     }
         const  onInputChange = async(value) => {
             setTransferAbility(true);
+            console.log(value);
+            console.log("value");
+
+            if(!value){
+                setInputValue("Please Enter Amount");
+            }else{
+                setInputValue(null);
+            }
             //setInputValue(null);
 
             await console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
@@ -303,6 +311,7 @@ export const Card_WalletToWallet = (props: Props) => {
             }
             setSubmittedValue({
                 id:props.route.params.accountNumber,
+               // action:props.type,
                 type: props.route.params.type,
                 amt: amount,
                 exchangeAmount: amount * exchangeRate.rate,
@@ -359,7 +368,7 @@ export const Card_WalletToWallet = (props: Props) => {
                                         alignItems: 'center',
                                     }}>
                                         <Text size={5} weight={"regular"} style={[style.label]}>Amount
-                                            in {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}</Text>
+                                            in {props.route.params.type ==='load'?getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency:getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency}</Text>
                                         {
                                             exchangeRate.rate ?
                                                 <Text size={3}>
@@ -368,7 +377,7 @@ export const Card_WalletToWallet = (props: Props) => {
                                                 : null
                                         }
                                     </View>
-                                    <InputField validationMessage={!amount ? "Please enter" : inputValue}
+                                    <InputField validationMessage={inputValue}
                                                 keyboardType={"numeric"}
                                                 placeholder={"0.00"}
                                                 onChange={onInputChange}/>

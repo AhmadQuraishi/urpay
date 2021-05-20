@@ -72,7 +72,7 @@ export const Card_WalletToWallet = (props: Props) => {
                     from: {isWallet: true, account:reduxState.UserDetails.wallets[0].walletNum},
                 };
                 setSelectedAccounts(result)
-               getForexRage(props.route.params.currency,"SAR");
+                getForexRage("SAR",props.route.params.currency);
 
             }else{
                 const result = {
@@ -370,7 +370,7 @@ export const Card_WalletToWallet = (props: Props) => {
                                         {
                                             exchangeRate.rate ?
                                                 <Text size={3}>
-                                                    1 {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency} = {exchangeRate.rate} {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}
+                                                   1 SAR = {props.route.params.type === 'load'?<>{exchangeRate.rate} {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}</>:<>{exchangeRate.rate} {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency}</>}
                                                 </Text>
                                                 : null
                                         }

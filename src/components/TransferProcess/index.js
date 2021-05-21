@@ -635,7 +635,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
                 return;
             }
-            if (props.sendTo.to.isWallet === true){
+            if (props.sendTo.to.isWallet === true) {
 
             }
             console.log("response.body_____")
@@ -643,8 +643,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             setTxnDetails({
                 toSendAmount:props.sendTo.amt,
                 toSendCurrency:props.sendTo.type==='load'?props.sendTo.to.currency:props.sendTo.from.currency,
-                txnAmt: response.body.sourceAmount?response.body.sourceAmount.value:response.body.targetAmount.value,
-                txnCurrency: response.body.sourceAmount?response.body.sourceAmount.currency:response.body.targetAmount.currency,
+                txnAmt: response.body.sourceAmount ? response.body.sourceAmount.value : response.body.targetAmount.value,
+                txnCurrency: response.body.sourceAmount ? response.body.sourceAmount.currency : response.body.targetAmount.currency,
                 vatAmt: response.body.vatAmount.value,
                 vatAmtc: response.body.vatAmount.currency,
                 feeAmt: response.body.feeAmount.value,

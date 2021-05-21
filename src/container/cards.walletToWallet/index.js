@@ -72,7 +72,7 @@ export const Card_WalletToWallet = (props: Props) => {
                     from: {isWallet: true, account:reduxState.UserDetails.wallets[0].walletNum},
                 };
                 setSelectedAccounts(result)
-               getForexRage(props.route.params.currency,"SAR");
+                getForexRage("SAR",props.route.params.currency);
 
             }else{
                 const result = {
@@ -195,7 +195,7 @@ export const Card_WalletToWallet = (props: Props) => {
 
         const getForexRage = async (sourceCurrency: string, destinationCurrency: string) => {
             try {
-                setExchangeRate({isLoading: true});
+               setExchangeRate({isLoading: true});
                 const response = await API.API_Calls.Cards.forexRate({
                     sourceAmount: 1,
                     sourceCurrency: sourceCurrency,
@@ -206,7 +206,6 @@ export const Card_WalletToWallet = (props: Props) => {
                     return;
                 }
                 setExchangeRate({isLoading: false, rate: response.body.destinationAmount});
-                //setFromBalance(response.body.destinationAmount)
                 setFromBalance(response.body.destinationAmount)
               return response.body.destinationAmount;
             } catch (e) {
@@ -254,13 +253,20 @@ export const Card_WalletToWallet = (props: Props) => {
     }
         const  onInputChange = async(value) => {
             setTransferAbility(true);
+            if(!value){
+                setInputValue("Please Enter Amount");
+            }else{
+                setInputValue(null);
+            }
             //setInputValue(null);
-
             await console.log(getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance);
             console.log("_________________________________",exchangeRate);
-            console.log(exchangeRate.rate);
 
-                if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance) {
+
+                if (value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance/exchangeRate.rate && selectedAccounts.from.isWallet ){
+                    setInputValue(t("cards.messages.15"));
+                    return;
+                }else if(value > getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).balance){
                     setInputValue(t("cards.messages.15"));
                     return;
                 }
@@ -303,6 +309,7 @@ export const Card_WalletToWallet = (props: Props) => {
             }
             setSubmittedValue({
                 id:props.route.params.accountNumber,
+               // action:props.type,
                 type: props.route.params.type,
                 amt: amount,
                 exchangeAmount: amount * exchangeRate.rate,
@@ -359,19 +366,27 @@ export const Card_WalletToWallet = (props: Props) => {
                                         alignItems: 'center',
                                     }}>
                                         <Text size={5} weight={"regular"} style={[style.label]}>Amount
-                                            in {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}</Text>
+                                            in {props.route.params.type ==='load'?getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency:getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency}</Text>
                                         {
                                             exchangeRate.rate ?
                                                 <Text size={3}>
-                                                    1 {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency} = {exchangeRate.rate} {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}
+                                                   1 SAR = {props.route.params.type === 'load'?<>{exchangeRate.rate} {getAccountDetails(selectedAccounts.to.account, selectedAccounts.to.isWallet).currency}</>:<>{exchangeRate.rate} {getAccountDetails(selectedAccounts.from.account, selectedAccounts.from.isWallet).currency}</>}
                                                 </Text>
                                                 : null
                                         }
                                     </View>
-                                    <InputField validationMessage={!amount ? "Please enter" : inputValue}
-                                                keyboardType={"numeric"}
-                                                placeholder={"0.00"}
-                                                onChange={onInputChange}/>
+                                    {
+                                        exchangeRate.rate ?
+                                            <InputField validationMessage={inputValue}
+                                                        keyboardType={"numeric"}
+                                                        placeholder={"0.00"}
+                                                        onChange={onInputChange}/>
+                                            : null
+                                    }
+                                    {/*<InputField validationMessage={inputValue}*/}
+                                    {/*            keyboardType={"numeric"}*/}
+                                    {/*            placeholder={"0.00"}*/}
+                                    {/*            onChange={onInputChange}/>*/}
                                 </View>
                                 <Button label={"Transfer"} disabled={transferAbility} action={onSubmit}
                                         style={{marginTop: 30}}/>

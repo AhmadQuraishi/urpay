@@ -638,12 +638,18 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             if (props.sendTo.to.isWallet === true){
 
             }
+            console.log("response.body_____")
+            console.log(response.body)
             setTxnDetails({
+                toSendAmount:props.sendTo.amt,
+                toSendCurrency:props.sendTo.type==='load'?props.sendTo.to.currency:props.sendTo.from.currency,
                 txnAmt: response.body.sourceAmount?response.body.sourceAmount.value:response.body.targetAmount.value,
                 txnCurrency: response.body.sourceAmount?response.body.sourceAmount.currency:response.body.targetAmount.currency,
                 vatAmt: response.body.vatAmount.value,
+                vatAmtc: response.body.vatAmount.currency,
                 feeAmt: response.body.feeAmount.value,
-                total: response.body.sourceAmount ? (response.body.sourceAmount.value + response.body.feeAmount.value + response.body.vatAmount.value) : (response.body.targetAmount.value + response.body.feeAmount.value + response.body.vatAmount.value),
+                feeAmtc: response.body.feeAmount.currency,
+                total: props.sendTo.type==='load'? (response.body.sourceAmount.value + response.body.feeAmount.value + response.body.vatAmount.value) : (parseFloat(props.sendTo.amt)+ response.body.feeAmount.value + response.body.vatAmount.value),
                 sendAmt: props.sendTo.exchangeAmount,
             });
             console.log('__________________setTxnDetails_________________');
@@ -811,8 +817,8 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                             targetCardVPAN: props.sendTo.vpan,
                             sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
                             targetAmount: {
-                                currency: props.sendTo.to.currency,
-                                value: parseFloat(props.sendTo.amt),
+                                currency: txnDetails.txnCurrency,
+                                value: parseFloat(txnDetails.txnAmt),
                             },
                             accountNumber: props.sendTo.id,
                             transactionRequestType: 'CARD_LOADING',

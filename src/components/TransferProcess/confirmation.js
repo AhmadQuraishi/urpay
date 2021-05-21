@@ -28,9 +28,14 @@ type Props = {
 export const TransferProcess_Confirmation = (props: Props & TransferProcessPropsType): any => {
     const reduxState: ReducerTypes = useSelector(state => state);
     const transferProcessContext: TransferProcessContextTypes = React.useContext(TransferProcessContext);
+    const [enteredAmount, setEnteredAmount] = React.useState();
+    const [enteredAmountcurr, setEnteredAmountcurr] = React.useState();
 
     const {t} = useTranslation();
     const {width, height} = Util.Functions.GetDeviceDimensions();
+
+
+
     const onClose = () => {
         props.forwardRef.current.onClose();
     };
@@ -90,7 +95,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                         </Text>
                         <View style={{marginHorizontal: 10}}>
                             {
-                                props.transferType === 'internationalBenef' || props.transferType === 'betweenCards' ?
+                                props.transferType === 'internationalBenef' ?
                                     <View style={{flexDirection: 'row', alignItems: 'center'}}>
                                         {
                                             transferProcessContext.txnDetails?.estimatedAmount === true &&
@@ -103,11 +108,19 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                             amountStyle={[style.headerColor, style.headerAmtStyle]}
                                             currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
                                     </View>
-                                    :
-                                    <Amount
+                                    : (props.transferType ==='betweenCards'?
+                                (props.sendTo.type ==='load'?<Amount
+                                        amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.toSendAmount)}
+                                        currency={transferProcessContext.txnDetails?.toSendCurrency}
+                                        amountStyle={[style.headerColor, style.headerAmtStyle]}
+                                        currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>:<Amount
+                                        amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.txnAmt)}
+                                        currency={transferProcessContext.txnDetails?.txnCurrency}
+                                        amountStyle={[style.headerColor, style.headerAmtStyle]}
+                                        currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>):<Amount
                                         amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails?.total)}
                                         amountStyle={[style.headerColor, style.headerAmtStyle]}
-                                        currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>
+                                        currencyStyle={[style.headerColor, style.headerCurrencyStyle]}/>)
                             }
                         </View>
                         <Text size={8} weight={'regular'} style={style.headerColor}>
@@ -216,8 +229,8 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                 <Text size={4} weight={'regular'}
                                                       style={{textAlign: 'center'}}>
 
-                                                    1 {props.sendTo.from.currency}
-                                                    = {props.sendTo.exchangeRate} {props.sendTo.to.currency}
+                                                    1 SAR
+                                                    = {props.sendTo.exchangeRate} {props.sendTo.type==='load'?props.sendTo.to.currency:props.sendTo.from.currency}
                                                 </Text>
                                             </>
 
@@ -370,18 +383,22 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                 props.transferType === 'internationalBenef'?
                                                     <Amount currencyStyle={style.rowSubHeaderColor}
                                                             amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.sendAmt)}
-                                                            //currency={transferProcessContext.txnDetails?.txnCurrency}
+                                                            currency={transferProcessContext.txnDetails?.txnCurrency}
                                                             amountStyle={style.rowHeaderColor}
                                                             amountSize={4} currencySize={1}/>
-                                                    :(props.transferType === 'betweenCards'?
-                                                    <Amount currencyStyle={style.rowSubHeaderColor}
-                                                                                                         currency={props.sendTo?.cur}
-                                                                                                         amount={props.sendTo?Util.Functions.MoneyFormat(props.sendTo?.exchangeAmount):null}
-                                                                                                         amountStyle={style.rowHeaderColor}
-                                                                                                         amountSize={4} currencySize={1}/>:
+                                                    :(props.transferType === 'betweenCards'?(props.sendTo.type ==='load'?<Amount currencyStyle={style.rowSubHeaderColor}
+                                                                                                                                 currency={transferProcessContext.txnDetails?.txnCurrency}
+                                                                                                                                 amount={transferProcessContext.txnDetails?Util.Functions.MoneyFormat(transferProcessContext.txnDetails.txnAmt):null}
+                                                                                                                                 amountStyle={style.rowHeaderColor}
+                                                                                                                                 amountSize={4} currencySize={1}/>:<Amount currencyStyle={style.rowSubHeaderColor}
+                                                                                                                                  currency={transferProcessContext.txnDetails?.toSendCurrency}
+                                                                                                                                  amount={transferProcessContext.txnDetails?Util.Functions.MoneyFormat(transferProcessContext.txnDetails.toSendAmount):null}
+                                                                                                                                  amountStyle={style.rowHeaderColor}
+                                                                                                                                  amountSize={4} currencySize={1}/>)
+                                                   :
                                                     <Amount currencyStyle={style.rowSubHeaderColor}
                                                             currency={transferProcessContext.txnDetails?.txnCurrency}
-                                                            amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.txnAmt)}
+                                                            amount={transferProcessContext.txnDetails?Util.Functions.MoneyFormat(transferProcessContext.txnDetails.txnAmt):null}
                                                             amountStyle={style.rowHeaderColor}
                                                             amountSize={4} currencySize={1}/>)
                                             }
@@ -392,6 +409,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                             {t('transfer.fee')}
                                         </Text>
                                         <Amount currencyStyle={style.rowSubHeaderColor}
+                                                currency={transferProcessContext.txnDetails?.feeAmtc}
                                                 amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.feeAmt)}
                                                 amountStyle={style.rowHeaderColor}
                                                 amountSize={4} currencySize={1}/>
@@ -401,6 +419,7 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                             {t('transfer.vat')}
                                         </Text>
                                         <Amount currencyStyle={style.rowSubHeaderColor}
+                                                currency={transferProcessContext.txnDetails?.vatAmtc}
                                                 amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.vatAmt)}
                                                 amountStyle={style.rowHeaderColor}
                                                 amountSize={4} currencySize={1}/>
@@ -424,9 +443,10 @@ export const TransferProcess_Confirmation = (props: Props & TransferProcessProps
                                                   style={{color: AppStyles.base_color_5, marginBottom: 5}}>
                                                 {t('transfer.totalAmt')}
                                             </Text>
+
                                             <Amount
                                                 amount={Util.Functions.MoneyFormat(transferProcessContext.txnDetails.total)}
-                                                currency={t('general.sar')}
+                                                currency={transferProcessContext.txnDetails?.feeAmtc}
                                                 amountStyle={style.amount}
                                                 currencyStyle={style.currency}/>
                                         </View>

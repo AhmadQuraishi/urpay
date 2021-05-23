@@ -41,6 +41,9 @@ workflows:
       - name: chmod permissions
         script: |
           cd android && chmod +x ./gradlew
+      - name: Fix android build issues
+        script: |
+          cd android && npx jetify
       - name: Build Android release
         script: |
           # Set environment variable so it can be used to increment build number in android/app/build.gradle

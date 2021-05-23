@@ -37,6 +37,10 @@ workflows:
           keyAlias=$CM_KEY_ALIAS_USERNAME
           storeFile=/tmp/keystore.keystore
           EOF
+
+      - name: chmod permissions
+        script: |
+          cd android && chmod +x ./gradlew
       - name: Build Android release
         script: |
           # Set environment variable so it can be used to increment build number in android/app/build.gradle

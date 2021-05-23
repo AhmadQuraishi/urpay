@@ -11,7 +11,7 @@ workflows:
         CM_KEYSTORE_PASSWORD: Encrypted(Z0FBQUFBQmdxa3hTVE1UaU1NYjdySWtvTVd0TVVyb3FsdS1jdXF2X0pJcElBTXQzODlNcXItVWpRUXBkX3NqbjV5ZGlSUE5TT1ZFSWtpRjFOUXh6SXpNdFk3NXk1bnBzbVE9PQ==) # <-- Put your encrypted keystore password here
         CM_KEY_ALIAS_PASSWORD: Encrypted(Z0FBQUFBQmdxa3hTVE1UaU1NYjdySWtvTVd0TVVyb3FsdS1jdXF2X0pJcElBTXQzODlNcXItVWpRUXBkX3NqbjV5ZGlSUE5TT1ZFSWtpRjFOUXh6SXpNdFk3NXk1bnBzbVE9PQ==) # <-- Put your encrypted keystore alias password here
         CM_KEY_ALIAS_USERNAME: Encrypted(Z0FBQUFBQmdxa3MtbFV5R3FsTkpwQXNyQTM2ZU5VNWxNVUwzcmJEMTBwY1UzbG9wcVNLTWJBTnRjbWJXUEx2UGxSbDVoTFF2RFhKc3d6cUJKNlBycnIzREwycXY2aUdxWVE9PQ==) # <-- Put your encrypted keystore alias username here
-      node: latest
+      node: 12.19.0
     triggering:
       events:
         - push

@@ -92,7 +92,7 @@ export const SendMoney = (props: Props) => {
                 sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
                 sourceConsumerId: reduxState.UserDetails.consumerId,
                 deliveryOption: response.body.deliveryOption,
-                sendAmount: parseFloat('1000'),
+                sendAmount: parseFloat('1'),
                 sendCurrency: 'SAR',
                 senderIntendedUseOfMGIServices: Util.Constants.MONEY_GRAM_INTENDED_USE[0].value,
                 transactionRequestType: Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,

@@ -52,6 +52,8 @@ export const Pages_SuccessPage = (props: Props): any => {
                 return (`${props.message}\n ${props.id} ${t('successPage.wasSuccessful2')}`);
             case 'changePin':
                 return (`${props.message}`);
+            case 'betweenCards':
+                return (`${props.message}`);
             case 'issueNewCard':
                 return (`${props.message}`);
             default:

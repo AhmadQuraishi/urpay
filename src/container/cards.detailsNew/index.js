@@ -25,6 +25,7 @@ import {Cards_Actions} from "../cards.actions";
 import {SetIsTabsShowing} from "../../redux/redux.actions/setIsMenuShow";
 import {ActivityIndicator} from "../../components/ActivityIndicator";
 import {SetVPanAction} from "../../redux/redux.actions/setCardsFlow";
+import CardNew from "../../components/CardNew";
 
 
 type Props = {
@@ -41,6 +42,7 @@ export const Card_Details = (props: Props) => {
     const { navigate } = props.navigation;
     const [locked, setLocked] = React.useState();
     const [disabled, setDisabled] = React.useState();
+    const [priority, setPriority] = React.useState(null);
 
     React.useEffect(() => {
 
@@ -60,9 +62,8 @@ export const Card_Details = (props: Props) => {
             });
             if (response.withError !== true) {
                 setCardsDetails(response.body);
-                console.log("_______________________________")
-                console.log("whats in card details list?",response.body.cardDetailsList)
-                console.log("_______________________________")
+                setPriority(response.body.cardDetailsList[0].LinkedAccountsList[0].Priority)
+
                 dispatch(SetVPanAction(response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan));
                 // let renewDate = await dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate)
                 if (response.body.cardDetailsList[0].cardDetails.cardStatus === '51'){
@@ -99,12 +100,16 @@ export const Card_Details = (props: Props) => {
                        style={{ backgroundColor: AppStyles.primary_color_2 }} />
                        <ScrollView>
             {cardsDetails?<View style={{borderTopWidth: 1, borderTopColor: AppStyles.base_color_7, }}>
+                {/*<CardNew onPress={()=>{}} cardNum={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan}*/}
+                {/*     expireyDate={cardsDetails.cardDetailsList[0].cardDetails.expiryDate}*/}
+                {/*         cardHolderName={cardsDetails.cardDetailsList[0].cardDetails.embossingName}*/}
+                {/*         securityCode={"ee"} />*/}
+                {priority?<Cards_Management accountNumber={cardsDetails.accountDetailsList[0].accountDetails.accountNumber}
+                                   vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
+                                   priority={priority}
+                                   setPriority={setPriority}/>:null}
 
-                <Cards_Management accountNumber={cardsDetails.accountDetailsList[0].accountDetails.accountNumber}
-                                  vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
-                                  priority={props.route.params.priority}
 
-               />
 
                 <Cards_Actions vPan={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan}
                                cardDetails={cardsDetails}

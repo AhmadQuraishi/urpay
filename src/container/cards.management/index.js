@@ -29,6 +29,8 @@ export const Cards_Management = (props: Props) => {
     const reduxState: ReducerTypes = useSelector(state => state);
 
     React.useEffect(() => {
+        console.log("props.priority_______________")
+        console.log(props.priority)
         if (props.priority === 1) {
             setSwitchAuto(true)
         } else
@@ -63,9 +65,11 @@ export const Cards_Management = (props: Props) => {
             if (response.withError === true) {
                 // console.log("API FAIL OVER DIDNT WORK");
                 setSwitchAuto(!switchAuto);
-                // props.route.params.setPriority(l);
+
+                props.setPriority(l);
                 dispatch(SetToast(API.getErrorMessage(response.errorCode), "danger"));
             } else {
+                props.setPriority(l);
                 dispatch(SetToast("Auto funding has been changed successfully", "success"));
                 // props.route.params.setPriority(l);
                 console.log("API FAIL OVER WORKED");

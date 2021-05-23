@@ -174,6 +174,12 @@ class CardsMapping {
 
 
                         },
+                        LinkedAccountsList:elm.LinkedAccountsList?.map( xyz =>(
+                            {
+                                Priority:xyz.Priority
+                            }
+                        ))
+
                     })),
                 },
             }

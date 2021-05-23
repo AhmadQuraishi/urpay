@@ -101,6 +101,7 @@ export const TransferProcess_SuccessPage = (props: Props) => {
         <SliderModal ref={passCodeModalRef} onClose={props.close} bgColor={AppStyles.body_bg_color_5}
                      heightSizes={[height]} selectedHeightIndex={1} isModal={false}>
             <Pages_SuccessPage amt={Util.Functions.MoneyFormat(TransferProcess.txnDetails.total)} id={props.txnId}
+
                                closeAction={props.close} type={getTxnType()} tabsActions={actionsList()}
                                actionButton={[
                                    {

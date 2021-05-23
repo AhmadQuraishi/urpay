@@ -38,6 +38,7 @@ export const TransactionsList = (props: Props) => {
     const [isWalletAccountSelected, setIsWalletAccountSelected] = React.useState(true);
     const [cardId, setCardId] = React.useState(null);
     const [cardList, setCardList] = React.useState(null);
+    const [priority, setPriority] = React.useState(null);
     const modalRef2 = React.useRef();
     const modalRef3 = React.useRef();
     const [showCardDetails, setShowCardDetails] = React.useState(false);
@@ -51,8 +52,12 @@ export const TransactionsList = (props: Props) => {
     }, []);
 
     const viewCard = () => {
+        console.log("_____________cardList___________")
+        console.log(cardList)
+        // console.log(cardList[0].accountDetails.priority)
         props.navigation.navigate(PrivateRoutes.CARDS.CARD_DETAILS, {
             cards: cardList,
+            priority:priority,
         });
     };
     const closeInfo = () => {
@@ -72,7 +77,8 @@ export const TransactionsList = (props: Props) => {
         <View style={{backgroundColor: AppStyles.body_bg_color_4, flex: 1}}>
             <AppHeader headerText={t('transactions.transactions')} leftIcon={{icon: 'Back', action: goBack}}
                        style={{backgroundColor: AppStyles.primary_color_2}}/>
-            <_AccountsList setIsWallet={setIsWalletAccountSelected} setCardId={setCardId} setCardList={setCardList}/>
+            <_AccountsList setIsWallet={setIsWalletAccountSelected} setCardId={setCardId} setCardList={setCardList}
+                           setPriority={setPriority}/>
 
             <PageContainer withScroll={false}>
                 <Card onPress={viewCard} style={{

@@ -21,6 +21,7 @@ import {SliderModalNew} from '../../components/SliderModal.New';
 import Card from '../../components/Card';
 import {SelectInput} from '../../components/inputFields/SelectInput';
 import {AccountsListAddNew} from './accountsList.addNew';
+import {SetIsTabsShowing} from "../../redux/redux.actions/setIsMenuShow";
 
 
 type AccountsListType = { label: string, accountNum: string, showingAccount: string, balance: number, currency: string };
@@ -39,13 +40,14 @@ export const _AccountsList = (props: Props): * => {
 
 
     React.useEffect(() => {
+
         _getAccountsList();
+
     }, []);
 
     const addNewCurrency = () => {
         DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.ADD_NEW_CURRENCY);
     };
-
     const _addMoneyAction = (isWalletAccount: boolean) => {
         if (isWalletAccount === true) {
             DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS);
@@ -61,8 +63,7 @@ export const _AccountsList = (props: Props): * => {
         }
     };
     const load = (index: number) => {
-        console.log("accountsList[0].accountNum");
-        console.log(accountsList);
+
         if (accountsList) {
             navigation.navigate(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
                 type: 'load',
@@ -117,6 +118,7 @@ export const _AccountsList = (props: Props): * => {
             vpan.current = response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan;
             props.setCardList(response.body.cardDetailsList);
             setVPan(response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
+            getCardDetails(response.body.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan);
             for (let x = 0; x < response.body.accountDetailsList.length; x++) {
                 const details = response.body.accountDetailsList[x].accountDetails;
                 accountSummary.push({
@@ -136,6 +138,27 @@ export const _AccountsList = (props: Props): * => {
         }
     };
 
+
+    const getCardDetails = async (vPan) => {
+        console.log("vpan")
+        console.log(vPan)
+        try {
+            const response = await API.API_Calls.Cards.getCardsDetails({
+                cardId: vPan,
+                customerCode: reduxState.UserDetails.consumerId,
+            });
+            if (response.withError === true) {
+                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+            } else {
+                props.setPriority(response.body.cardDetailsList[0].LinkedAccountsList[0].Priority);
+                // console.log(response.body.cardDetailsList[0])
+                // let renewDate = await dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate)
+                //  dispatch(SetIsTabsShowing(false));
+            }
+        } catch (e) {
+            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+        }
+    };
 
     const _removeAccount = async () => {
         const accountNumber = accountsList[selectedCardIndex.current - 2].accountNum;
@@ -268,17 +291,17 @@ export const _AccountsList = (props: Props): * => {
 
     return (
         <>
-        <View>
-            {
-                accountsList === null ?
-                    <View style={{paddingVertical: 50}}>
-                        <ActivityIndicator color={AppStyles.primary_color_3} size={'large'}/>
-                    </View> :
+            <View>
+                {
+                    accountsList === null ?
+                        <View style={{paddingVertical: 50}}>
+                            <ActivityIndicator color={AppStyles.primary_color_3} size={'large'}/>
+                        </View> :
                         <CardsSlider style={{marginTop: 20}} cardHeight={120} initialCardSelectionIndex={0}
-                                 cardsList={cardsList} onCardChange={_onAccountChange}
-                                 contentList={contentList}/>
-            }
-        </View>
+                                     cardsList={cardsList} onCardChange={_onAccountChange}
+                                     contentList={contentList}/>
+                }
+            </View>
             <AccountsListAddNew vpan={vpan.current} refreshList={_getAccountsList}/>
         </>
     );

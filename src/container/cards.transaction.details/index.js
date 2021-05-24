@@ -30,7 +30,7 @@ export const Cards_Transaction_Details = (props) => {
     const [txnData, setTxnData] = React.useState(null);
 
     React.useEffect(() => {
-
+console.log("Here we are in the cards transactions")
         callAPI();
 
     }, []);

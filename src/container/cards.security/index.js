@@ -22,256 +22,274 @@ import {Pages_CountriesList} from '../../components/Page.CountriesList';
 import {SliderModal} from '../../components/SliderModal';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
-import Card from "../../components/Card";
-
+import Card from '../../components/Card';
 
 export const Card_Security = (props: Props) => {
-    const reduxState: ReducerTypes = useSelector(state => state);
-    const {t} = useTranslation();
-    const dispatch = useDispatch();
-    const [showCounrtySelection, setShowCounrtySelection] = React.useState(false);
-    const [loading,setLoading] = React.useState(false);
-    const countriesModalRef = React.useRef();
-    const [formState, setFormState] = React.useState<{ atm:boolean, eComm:boolean}>({atm:true,eComm:true})
-    const isFirstTime = React.useRef(false);
+  const reduxState: ReducerTypes = useSelector((state) => state);
+  const {t} = useTranslation();
+  const dispatch = useDispatch();
+  const [showCounrtySelection, setShowCounrtySelection] = React.useState(false);
+  const [loading, setLoading] = React.useState(false);
+  const countriesModalRef = React.useRef();
+  const [formState, setFormState] = React.useState<{
+    atm: boolean,
+    eComm: boolean,
+  }>({atm: true, eComm: true});
+  const isFirstTime = React.useRef(false);
 
+  React.useEffect(() => {
+    //   callAPI();
+  }, []);
 
-    React.useEffect(() => {
-        callAPI();
-    },[]);
+  React.useEffect(() => {
+    if (isFirstTime.current) {
+      onSubmit();
+    }
+  }, []);
 
+  const toggleCounrtySelection = () => {
+    dispatch(SetComingSoon(true));
+    //setShowCounrtySelection(!showCounrtySelection);
+  };
 
-    React.useEffect(() => {
-        if (isFirstTime.current){
-            onSubmit();
-        }
-    }, []);
+  const switcherAction = (type, value) => {
+    isFirstTime.current = true;
+    let formStateCopy;
+    switch (type) {
+      case 'atm':
+        formStateCopy = {...formState, atm: value};
+        onSubmit({position: 3, value: value});
+        break;
+      case 'ecomm':
+        formStateCopy = {...formState, eComm: value};
+        onSubmit({position: 1, value: value});
+        break;
+      case 'countries':
+        formStateCopy = {...formState, allowedCountries: value};
+        break;
+    }
+    setFormState(formStateCopy);
+  };
 
-    const toggleCounrtySelection = () => {
-        dispatch(SetComingSoon(true));
-        //setShowCounrtySelection(!showCounrtySelection);
-    };
+  const switchlist = [
+    {
+      value: formState.atm,
+      function: switcherAction.bind(this, 'atm'),
+      label: 'ATM Withdraw',
+      desc: 'Withdraw cash from card accounts',
+    },
+    // {
+    //     value:formState.eComm,
+    //     function:switcherAction.bind( this,'ecomm'),
+    //     label: 'Contactless Payment',
+    //     desc:'Make payments without PIN',
+    // },
+    {
+      value: formState.eComm,
+      function: switcherAction.bind(this, 'ecomm'),
+      label: 'Online Transactions',
+      desc: 'Allow payments for online transactions',
+    },
+    // {
+    //     value: formState.eComm,
+    //     function:switcherAction.bind( this,'ecomm'),
+    //     label: 'Swipe Payments',
+    //     desc:'Add more protection to my card',
+    // },
+  ];
 
-    const switcherAction = (type, value) => {
-        isFirstTime.current = true;
-        let formStateCopy;
-        switch (type) {
-            case 'atm':
-                formStateCopy = {...formState,atm:value};
-                onSubmit({position:3,value:value})
-                break;
-            case 'ecomm':
-                formStateCopy = {...formState,eComm:value};
-                onSubmit({position:1,value:value})
-                break;
-            case 'countries':
-                formStateCopy = {...formState,allowedCountries:value};
-                break;
-        };
-        setFormState(formStateCopy);
-    };
+  const setTransactionPrefrence = () => {
+    let array = [];
+    if (formState.transactions.atm === true) {
+      array.push('1');
+    }
+    if (formState.transactions.eComm === true) {
+      array.push('3');
+    }
+    return array;
+  };
 
-    const switchlist =[
-       {
-            value: formState.atm,
-            function:switcherAction.bind( this,'atm'),
-            label: 'ATM Withdraw',
-           desc:'Withdraw cash from card accounts',
-        },
-        // {
-        //     value:formState.eComm,
-        //     function:switcherAction.bind( this,'ecomm'),
-        //     label: 'Contactless Payment',
-        //     desc:'Make payments without PIN',
-        // },
-        {
-            value: formState.eComm,
-            function:switcherAction.bind( this,'ecomm'),
-            label: 'Online Transactions',
-            desc:'Allow payments for online transactions',
-        },
-        // {
-        //     value: formState.eComm,
-        //     function:switcherAction.bind( this,'ecomm'),
-        //     label: 'Swipe Payments',
-        //     desc:'Add more protection to my card',
-        // },
+  const spendingLimit = () => {
+    dispatch(SetComingSoon(true));
+  };
 
-    ];
+  const restrictionPeriod = () => {
+    props.navigation.push(PrivateRoutes.CARDS.RESTRICTION_PERIOD, {
+      cardDetails: props.route.params.cardDetails,
+    });
+  };
 
-    const setTransactionPrefrence = () => {
-        let array = [];
-        if (formState.transactions.atm === true) {
-            array.push('1');
-        }
-        if (formState.transactions.eComm === true) {
-            array.push('3');
-        }
-        return array;
-    };
+  const onSubmit = async (values: {position: number, value: string}) => {
+    try {
+      const response = await API.API_Calls.Cards.CardAuthParamUpdate({
+        Vpan: props.route.params.vPan,
+        AuthParamPosition: values.position,
+        AuthParamValue: values.value === true ? '0' : '1',
+      });
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+        return;
+      } else {
+        console.log(response.body);
+      }
+    } catch (e) {
+      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+      return;
+    }
+  };
 
-    const spendingLimit = () => {
-        dispatch(SetComingSoon(true));
-    };
+  const closeCountriesPage = (countries) => {
+    if (countries) {
+      switcherAction('countries', countries);
+    }
+    countriesModalRef.current.onClose();
+  };
 
-    const restrictionPeriod = () => {
-        props.navigation.push(PrivateRoutes.CARDS.RESTRICTION_PERIOD, {cardDetails: props.route.params.cardDetails});
-    };
+  const callAPI = async () => {
+    try {
+      const response = await API.API_Calls.Cards.cardRiskPreferencesInquiry({
+        cardId: props.route.params.vPan,
+      });
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+        return;
+      } else {
+        setFormState({
+          atm: response.body.transactions.atm,
+          eComm: response.body.transactions.eComm,
+        });
+      }
+    } catch (e) {
+      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
+      return;
+    }
+  };
 
-    const onSubmit = async (values:{position:number,value:string}) => {
-        try {
-            const response = await API.API_Calls.Cards.CardAuthParamUpdate({
-                Vpan: props.route.params.vPan,
-                AuthParamPosition:values.position,
-                AuthParamValue:values.value===true?"0":"1",
-            });
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                return;
-            } else {
-                console.log(response.body);
-            }
-        } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-            return;
-        }
-    };
+  const goBack = () => {
+    props.navigation.goBack();
+  };
 
-    const closeCountriesPage = (countries) => {
-        if (countries) {
-            switcherAction('countries',countries)
-        }
-        countriesModalRef.current.onClose();
-    };
+  return (
+    <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
+      {formState === null ? (
+        <ActivityIndicator />
+      ) : (
+        <>
+          <AppHeader
+            headerText={t('cards.paymentControl')}
+            leftIcon={{icon: 'Back', action: goBack}}
+            style={{backgroundColor: AppStyles.primary_color_2}}
+          />
+          <ScrollView>
+            <View style={{}}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  marginBottom: 10,
+                  padding: 10,
+                }}
+                onPress={spendingLimit}>
+                <Text size={8} weight={'normal'}>
+                  Card Security
+                </Text>
+              </View>
+              <Card style={{marginBottom: 10, padding: 10}}>
+                {/*<TouchableOpacity style={{*/}
+                {/*    flexDirection: 'row',*/}
+                {/*    justifyContent: 'space-between',*/}
+                {/*    alignItems: 'center',*/}
+                {/*    // marginBottom: 20,*/}
+                {/*    padding: 10,*/}
+                {/*}}>*/}
+                {/*    <View>*/}
+                {/*    <Text size={6} type={'label'} style={{paddingBottom:10,}}>Location Based Security </Text>*/}
+                {/*    <Text size={2} type={'label'} style={{color:AppStyles.base_color_4,}}>Add more protection to my card</Text>*/}
+                {/*</View>*/}
+                {/*    <Icon name={'RightArrow'} width={20} height={20}*/}
+                {/*          fill={AppStyles.primary_color_3}/>*/}
 
-    const callAPI = async () => {
-        try {
-            const response = await API.API_Calls.Cards.cardRiskPreferencesInquiry({
-                cardId: props.route.params.vPan,
-            });
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                return;
-            } else {
-                setFormState({atm:response.body.transactions.atm,eComm:response.body.transactions.eComm});
-            }
-        } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode,e), 'warning'));
-            return;
-        }
-    };
+                {/*</TouchableOpacity>*/}
+                {switchlist.map((item) => {
+                  return (
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        justifyContent: 'space-between',
+                        alignItems: 'center',
+                        // marginBottom: 20,
+                        padding: 10,
+                      }}>
+                      <View style={{width: '80%'}}>
+                        <Text
+                          size={6}
+                          type={'label'}
+                          style={{paddingBottom: 10}}>
+                          {item.label}
+                        </Text>
+                        <Text
+                          size={2}
+                          type={'label'}
+                          style={{color: AppStyles.base_color_4}}>
+                          {item.desc}
+                        </Text>
+                      </View>
 
+                      <Switcher
+                        value={item.value}
+                        upperFunction={item.function}
+                      />
+                    </View>
+                  );
+                })}
+              </Card>
+              {/*<TouchableOpacity*/}
+              {/*    onPress={toggleCounrtySelection}*/}
+              {/*    style={{*/}
+              {/*        flexDirection: 'row',*/}
+              {/*        justifyContent: 'space-between',*/}
+              {/*        alignItems: 'center',*/}
+              {/*        marginBottom: 10,*/}
+              {/*        padding: 10,*/}
+              {/*    }}>*/}
+              {/*    <Text size={6}>International card usage</Text>*/}
 
+              {/*</TouchableOpacity>*/}
+              {/*{/<TouchableOpacity style={{/}*/}
+              {/*/!*    flexDirection: 'row',*!/*/}
+              {/*/!*    justifyContent: 'space-between',*!/*/}
+              {/*/!*    alignItems: 'center',*!/*/}
+              {/*/!*    marginBottom: 10,*!/*/}
+              {/*/!*    padding: 10,*!/*/}
+              {/*{/}}/}*/}
+              {/*/!*                  onPress={restrictionPeriod}*!/*/}
+              {/*{/>/}*/}
+              {/*/!*    <Text size={6}>Restriction Period</Text>*!/*/}
+              {/*/!*    <View style={{flexDirection: 'row', alignItems: 'center'}}>*!/*/}
+              {/*/!*        <Icon name={'Next'} width={15} height={15} fill={AppStyles.base_color_4}/>*!/*/}
+              {/*/!*    </View>*!/*/}
+              {/*{/</TouchableOpacity>/}*/}
+            </View>
+          </ScrollView>
 
-    const goBack = () => {
-        props.navigation.goBack();
-    };
-
-
-    return (
-        <View style={{flex:1,backgroundColor:AppStyles.body_bg_color_4}}>
-            { formState === null ?
-                <ActivityIndicator></ActivityIndicator>
-                :
-                <>
-                    <AppHeader headerText={t('cards.paymentControl')} leftIcon={{icon: 'Back', action: goBack}}
-                               style={{backgroundColor: AppStyles.primary_color_2}}/>
-                    <ScrollView>
-
-                        <View style={{}}>
-
-                            <View style={{
-                                flexDirection: 'row',
-                                justifyContent: 'center',
-                                alignItems: 'center',
-                                marginBottom: 10,
-                                padding: 10,
-                            }}
-                                              onPress={spendingLimit}
-                            >
-                                <Text size={8} weight={'normal'}>Card Security</Text>
-                            </View>
-                            <Card  style={{marginBottom:10,padding:10}}>
-                                {/*<TouchableOpacity style={{*/}
-                                {/*    flexDirection: 'row',*/}
-                                {/*    justifyContent: 'space-between',*/}
-                                {/*    alignItems: 'center',*/}
-                                {/*    // marginBottom: 20,*/}
-                                {/*    padding: 10,*/}
-                                {/*}}>*/}
-                                {/*    <View>*/}
-                                {/*    <Text size={6} type={'label'} style={{paddingBottom:10,}}>Location Based Security </Text>*/}
-                                {/*    <Text size={2} type={'label'} style={{color:AppStyles.base_color_4,}}>Add more protection to my card</Text>*/}
-                                {/*</View>*/}
-                                {/*    <Icon name={'RightArrow'} width={20} height={20}*/}
-                                {/*          fill={AppStyles.primary_color_3}/>*/}
-
-
-
-                                {/*</TouchableOpacity>*/}
-                            {switchlist.map(item => {
-                                return (
-
-                                        <View style={{
-                                            flexDirection: 'row',
-                                            justifyContent: 'space-between',
-                                            alignItems: 'center',
-                                            // marginBottom: 20,
-                                            padding: 10,
-                                        }}><View style={{width:"80%"}}>
-                                            <Text size={6} type={'label'} style={{paddingBottom:10,}}>{item.label}</Text>
-                                            <Text size={2} type={'label'} style={{color:AppStyles.base_color_4,}}>{item.desc}</Text>
-                                        </View>
-
-                                            <Switcher value={item.value}
-                                                      upperFunction={item.function}/>
-                                        </View>
-
-                                );
-                            })
-                            }
-                            </Card>
-                            {/*<TouchableOpacity*/}
-                            {/*    onPress={toggleCounrtySelection}*/}
-                            {/*    style={{*/}
-                            {/*        flexDirection: 'row',*/}
-                            {/*        justifyContent: 'space-between',*/}
-                            {/*        alignItems: 'center',*/}
-                            {/*        marginBottom: 10,*/}
-                            {/*        padding: 10,*/}
-                            {/*    }}>*/}
-                            {/*    <Text size={6}>International card usage</Text>*/}
-
-                            {/*</TouchableOpacity>*/}
-                            {/*{/<TouchableOpacity style={{/}*/}
-                            {/*/!*    flexDirection: 'row',*!/*/}
-                            {/*/!*    justifyContent: 'space-between',*!/*/}
-                            {/*/!*    alignItems: 'center',*!/*/}
-                            {/*/!*    marginBottom: 10,*!/*/}
-                            {/*/!*    padding: 10,*!/*/}
-                            {/*{/}}/}*/}
-                            {/*/!*                  onPress={restrictionPeriod}*!/*/}
-                            {/*{/>/}*/}
-                            {/*/!*    <Text size={6}>Restriction Period</Text>*!/*/}
-                            {/*/!*    <View style={{flexDirection: 'row', alignItems: 'center'}}>*!/*/}
-                            {/*/!*        <Icon name={'Next'} width={15} height={15} fill={AppStyles.base_color_4}/>*!/*/}
-                            {/*/!*    </View>*!/*/}
-                            {/*{/</TouchableOpacity>/}*/}
-                        </View>
-                    </ScrollView>
-
-                    {
-                        showCounrtySelection === true &&
-                        <SliderModal ref={countriesModalRef} onClose={toggleCounrtySelection} isModal={true}
-                                     closeOnClickOutside={false}
-                                     heightSizes={[Util.Functions.GetDeviceDimensions().height]} selectedHeightIndex={1}>
-                            <Pages_CountriesList onSubmit={onSubmit} selectedCountriesList={formState.allowedCountries}
-                                                 close={closeCountriesPage}/>
-                        </SliderModal>
-                    }
-                </>
-            }
-        </View>
-
-    );
+          {showCounrtySelection === true && (
+            <SliderModal
+              ref={countriesModalRef}
+              onClose={toggleCounrtySelection}
+              isModal={true}
+              closeOnClickOutside={false}
+              heightSizes={[Util.Functions.GetDeviceDimensions().height]}
+              selectedHeightIndex={1}>
+              <Pages_CountriesList
+                onSubmit={onSubmit}
+                selectedCountriesList={formState.allowedCountries}
+                close={closeCountriesPage}
+              />
+            </SliderModal>
+          )}
+        </>
+      )}
+    </View>
+  );
 };

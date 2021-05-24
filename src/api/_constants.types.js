@@ -145,7 +145,7 @@ export interface APIConstantsInterface {
 
     MONEYGRAM_SENDER_USAGE: {
         BUSINESS_RELATED: string,
-        CHARITY_SUPPORT:string,
+        CHARITY_SUPPORT: string,
         FAMILY_FRIENDS_SUPPORT: string,
         THIRD_PARTY: string,
     };

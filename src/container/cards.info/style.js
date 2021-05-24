@@ -1,32 +1,32 @@
-import { StyleSheet } from "react-native";
-import { AppStyles } from "../../App.style";
+import {StyleSheet} from 'react-native';
+import {AppStyles} from '../../App.style';
 
 const style = StyleSheet.create({
   tapAndPay: {
-    marginVertical: "10%",
+    marginVertical: '10%',
     padding: 10,
     borderWidth: 1,
     borderColor: AppStyles.base_color_4,
     borderRadius: 15,
-    marginHorizontal: "10%",
+    marginHorizontal: '10%',
     height: 210,
     // alignItems:"flex-start",
-    justifyContent: "space-evenly",
+    justifyContent: 'space-evenly',
   },
   tapAndPayText: {
     // marginTop: 20,
     padding: 10,
-    textAlign: "left",
+    textAlign: 'left',
     color: AppStyles.base_color_6,
     fontSize: 14,
-    alignItems: "flex-start",
+    alignItems: 'flex-start',
   },
   apiText: {
     padding: 10,
     // paddingBottom:1,
     color: AppStyles.base_color_10,
     //textAlign: "center",
-    alignItems: "flex-start",
+    alignItems: 'flex-start',
     fontSize: 14,
   },
   columnLine: {
@@ -36,7 +36,7 @@ const style = StyleSheet.create({
   apiNumber: {
     padding: 10,
     color: AppStyles.base_color_10,
-    alignItems: "flex-start",
+    alignItems: 'flex-start',
     fontSize: 14,
     // textAlign: "left",
   },

@@ -1,10 +1,7 @@
 import {StyleSheet} from 'react-native';
-import {AppStyles} from "../../App.style";
-import {Util} from "../../util";
+import {AppStyles} from '../../App.style';
+import {Util} from '../../util';
 
+const styles = StyleSheet.create({});
 
-const styles = StyleSheet.create({
-
-})
-
-export default styles
+export default styles;

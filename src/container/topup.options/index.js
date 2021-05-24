@@ -1,6 +1,13 @@
 // @flow
 import * as React from 'react';
-import {View, Modal, Animated, TouchableOpacity, StatusBar, DeviceEventEmitter} from 'react-native';
+import {
+  View,
+  Modal,
+  Animated,
+  TouchableOpacity,
+  StatusBar,
+  DeviceEventEmitter,
+} from 'react-native';
 import style from './style';
 import {TopupOptions_AmountSection} from './amtSection';
 import {BlurContainer} from '../../components/BlurContainer';
@@ -12,71 +19,82 @@ import {Util} from '../../util';
 import Toast from '../../redux/redux.reducers/toasts';
 import CustomToast from '../../components/customToast';
 
-
 type Props = {};
-export const TopupOptionsContext: TopupOptionsContextType = React.createContext(null);
+export const TopupOptionsContext: TopupOptionsContextType = React.createContext(
+  null,
+);
 export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
-    const [isOpen, setIsOpen] = React.useState(false);
-    const [selectedTopupOption, setSelectedTopupOption] = React.useState(null);
-    const [enteredAmt, setEnteredAmt] = React.useState(0);
-    const paddingHorizontal = React.useRef(10).current;
-    const [leftButton, setLeftButton] = React.useState('close');
+  const [isOpen, setIsOpen] = React.useState(false);
+  const [selectedTopupOption, setSelectedTopupOption] = React.useState(null);
+  const [enteredAmt, setEnteredAmt] = React.useState(0);
+  const paddingHorizontal = React.useRef(10).current;
+  const [leftButton, setLeftButton] = React.useState('close');
 
-    React.useEffect(() => {
-        const event = DeviceEventEmitter.addListener(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS, () => {
-            open();
-        });
-        return (() => {
-            event.remove();
-        });
-    }, []);
-
-
-    const open = () => {
-        setIsOpen(true);
-    };
-    const close = () => {
-        //clear data before close
-        setSelectedTopupOption(null);
-        enteredAmt.current = 0;
-
-        Util.Functions.LayoutAnimation('easeInEaseOut');
-        setIsOpen(false);
-    };
-
-
-    React.useImperativeHandle(ref, () => ({
-        open: open,
-        close: close,
-    }));
-
-    return (
-        <Modal visible={isOpen} transparent={true} animationType={'slide'}>
-            <CustomToast isParent={false}>
-                <BlurContainer blurAmount={1} type={'dark'}
-                               withBlure={true}
-                               style={{width: '100%', height: '100%', position: 'absolute'}}>
-                    <View style={{width: '100%', height: '100%', justifyContent: 'flex-end'}}>
-                        <TouchableOpacity style={{width: '100%', height: '100%', position: 'absolute', top: 0, left: 0}}
-                                          onPress={close}/>
-                        <TopupOptionsContext.Provider
-                            value={{
-                                paddingHorizontal: paddingHorizontal,
-                                amt: enteredAmt,
-                                leftButton: leftButton,
-                                setLeftButton: setLeftButton,
-                                setEnteredAmt: setEnteredAmt,
-                                topupOptions: {selectedTopupOption, setSelectedTopupOption},
-                            }}>
-                            <View style={[style.mainContainer]}>
-                                {
-                                    isOpen && <ToupOptions_SectionsContainer close={close}/>
-                                }
-                            </View>
-                        </TopupOptionsContext.Provider>
-                    </View>
-                </BlurContainer>
-            </CustomToast>
-        </Modal>
+  React.useEffect(() => {
+    const event = DeviceEventEmitter.addListener(
+      Util.Constants.EVENTS_LIST.TOPUP_OPTIONS,
+      () => {
+        open();
+      },
     );
+    return () => {
+      event.remove();
+    };
+  }, []);
+
+  const open = () => {
+    setIsOpen(true);
+  };
+  const close = () => {
+    //clear data before close
+    setSelectedTopupOption(null);
+    enteredAmt.current = 0;
+
+    Util.Functions.LayoutAnimation('easeInEaseOut');
+    setIsOpen(false);
+  };
+
+  React.useImperativeHandle(ref, () => ({
+    open: open,
+    close: close,
+  }));
+
+  return (
+    <Modal visible={isOpen} transparent={true} animationType={'slide'}>
+      <CustomToast isParent={false}>
+        <BlurContainer
+          blurAmount={1}
+          type={'dark'}
+          withBlure={true}
+          style={{width: '100%', height: '100%', position: 'absolute'}}>
+          <View
+            style={{width: '100%', height: '100%', justifyContent: 'flex-end'}}>
+            <TouchableOpacity
+              style={{
+                width: '100%',
+                height: '100%',
+                position: 'absolute',
+                top: 0,
+                left: 0,
+              }}
+              onPress={close}
+            />
+            <TopupOptionsContext.Provider
+              value={{
+                paddingHorizontal: paddingHorizontal,
+                amt: enteredAmt,
+                leftButton: leftButton,
+                setLeftButton: setLeftButton,
+                setEnteredAmt: setEnteredAmt,
+                topupOptions: {selectedTopupOption, setSelectedTopupOption},
+              }}>
+              <View style={[style.mainContainer]}>
+                {isOpen && <ToupOptions_SectionsContainer close={close} />}
+              </View>
+            </TopupOptionsContext.Provider>
+          </View>
+        </BlurContainer>
+      </CustomToast>
+    </Modal>
+  );
 });

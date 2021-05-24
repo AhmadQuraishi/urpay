@@ -9,71 +9,76 @@ import {RadioButton_Item} from '../inputFields/RadioButton/item';
 import {AppStyles} from '../../App.style';
 
 type Props = {
-    lang: string,
-    isSelected: boolean,
+  lang: string,
+  isSelected: boolean,
 };
 export const Languages_Item = (props: Props) => {
-    const {t} = useTranslation();
+  const {t} = useTranslation();
 
+  const onLanguageChange = (id: string) => {
+    Util.Functions.ChangeLanguage(id);
+  };
 
-    const onLanguageChange = (id: string) => {
-        Util.Functions.ChangeLanguage(id);
+  const getLanguageFlag = () => {
+    switch (props.lang) {
+      case Util.Constants.LANGUAGES.AR:
+        return 'KSA_Flag';
+      case Util.Constants.LANGUAGES.EN:
+        return 'United_Flag';
+      case Util.Constants.LANGUAGES.UR:
+        return 'Pakistan_Flag';
+      case Util.Constants.LANGUAGES.HI:
+        return 'India_Flag';
+      case Util.Constants.LANGUAGES.BN:
+        return 'Bangladesh_Flag';
+      case Util.Constants.LANGUAGES.TL:
+        return 'Philippines_Flag';
+    }
+  };
 
-    };
-
-    const getLanguageFlag = () => {
-        switch (props.lang) {
-            case Util.Constants.LANGUAGES.AR:
-                return ('KSA_Flag');
-            case Util.Constants.LANGUAGES.EN:
-                return ('United_Flag');
-            case Util.Constants.LANGUAGES.UR:
-                return ('Pakistan_Flag');
-            case Util.Constants.LANGUAGES.HI:
-                return ('India_Flag');
-            case Util.Constants.LANGUAGES.BN:
-                return ('Bangladesh_Flag');
-            case Util.Constants.LANGUAGES.TL:
-                return ('Philippines_Flag');
-        }
-    };
-
-    const getLanguageName = () => {
-        switch (props.lang) {
-            case Util.Constants.LANGUAGES.AR:
-                return ('Arabic');
-            case Util.Constants.LANGUAGES.EN:
-                return ('English');
-            case Util.Constants.LANGUAGES.UR:
-                return ('Urdu');
-            case Util.Constants.LANGUAGES.HI:
-                return ('Hindi');
-            case Util.Constants.LANGUAGES.BN:
-                return ('Bangaly');
-            case Util.Constants.LANGUAGES.TL:
-                return ('Tagalog');
-        }
-    };
-    return (
-        <TouchableOpacity onPress={onLanguageChange.bind(this, props.lang)}
-                          style={{
-                              flexDirection: 'row',
-                              alignItems: 'center',
-                              justifyContent: 'space-between',
-                              paddingVertical: 10,
-                              borderBottomWidth: 1,
-                              borderBottomColor: AppStyles.base_color_8,
-                          }}>
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
-                <Icon name={getLanguageFlag()} width={40} height={40}/>
-                <Text size={8} weight={'regular'} style={{marginLeft: 10}}>{getLanguageName()}</Text>
-            </View>
-            <RadioButton_Item size={25} isSelected={props.isSelected} onPress={onLanguageChange} id={props.lang}/>
-        </TouchableOpacity>
-    );
+  const getLanguageName = () => {
+    switch (props.lang) {
+      case Util.Constants.LANGUAGES.AR:
+        return 'Arabic';
+      case Util.Constants.LANGUAGES.EN:
+        return 'English';
+      case Util.Constants.LANGUAGES.UR:
+        return 'Urdu';
+      case Util.Constants.LANGUAGES.HI:
+        return 'Hindi';
+      case Util.Constants.LANGUAGES.BN:
+        return 'Bangaly';
+      case Util.Constants.LANGUAGES.TL:
+        return 'Tagalog';
+    }
+  };
+  return (
+    <TouchableOpacity
+      onPress={onLanguageChange.bind(this, props.lang)}
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        paddingVertical: 10,
+        borderBottomWidth: 1,
+        borderBottomColor: AppStyles.base_color_8,
+      }}>
+      <View style={{flexDirection: 'row', alignItems: 'center'}}>
+        <Icon name={getLanguageFlag()} width={40} height={40} />
+        <Text size={8} weight={'regular'} style={{marginLeft: 10}}>
+          {getLanguageName()}
+        </Text>
+      </View>
+      <RadioButton_Item
+        size={25}
+        isSelected={props.isSelected}
+        onPress={onLanguageChange}
+        id={props.lang}
+      />
+    </TouchableOpacity>
+  );
 };
 
 Languages_Item.defaultProps = {
-    isSelected: false,
+  isSelected: false,
 };
-

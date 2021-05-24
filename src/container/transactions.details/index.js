@@ -17,177 +17,188 @@ import {PrivateRoutes} from '../../routes/RoutesList';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 type States = null | {
-    id: string,
-    topContainer: { key1: string, value1: string, key2: string, value2: string }[],
-    bottomContainer: { key1: string, value1: string, key2: string, value2: string }[],
-    actionsList: string[],
+  id: string,
+  topContainer: {key1: string, value1: string, key2: string, value2: string}[],
+  bottomContainer: {
+    key1: string,
+    value1: string,
+    key2: string,
+    value2: string,
+  }[],
+  actionsList: string[],
 };
 type Props = {
-    route: {
-        params: {
-            txnId: string,
-        }
-    }
-}
+  route: {
+    params: {
+      txnId: string,
+    },
+  },
+};
 export const TransactionDetails = (props: Props) => {
-    const reduxState: ReducerTypes = useSelector(state => state);
-    const {t} = useTranslation();
-    const dispatch = useDispatch();
-    const [data, setData] = React.useState<States>(null);
-    const [data2, setData2] = React.useState(null);
+  const reduxState: ReducerTypes = useSelector((state) => state);
+  const {t} = useTranslation();
+  const dispatch = useDispatch();
+  const [data, setData] = React.useState<States>(null);
+  const [data2, setData2] = React.useState(null);
 
-    React.useEffect(() => {
-        dispatch(SetIsTabsShowing(false));
-        const params = props.route.params;
-        getTxnDetails(params.txnId);
-        return (() => {
-            dispatch(SetIsTabsShowing(true));
-        });
-    }, []);
-
-    const getTxnDetails = async (id: string) => {
-        try {
-            const response = await API.API_Calls.Transfers.transactionDetails({
-                trxRefNum: id,
-                walletNumber: reduxState.UserDetails.wallets[0].id,
-            });
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-            } else {
-                let moneygramResponse;
-                if (response.body.transactionRequestType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM) {
-                    moneygramResponse = await getMoneyGramDetails();
-                }
-                console.log('----', moneygramResponse);
-                if (moneygramResponse) {
-                    moneygramResponse.transactionRequestType = response.body.transactionRequestType;
-                    response.body = moneygramResponse;
-                }
-                if (response.body.vpan) {
-
-
-                }
-                setData2(response.body);
-                const mapping = Util.Functions.GetTransactionDetailsData(response.body);
-                console.log('here i you maping ', mapping);
-                setData(mapping);
-            }
-        } catch (e) {
-            // setData({});
-            console.log(e);
-            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
-        }
+  React.useEffect(() => {
+    dispatch(SetIsTabsShowing(false));
+    const params = props.route.params;
+    getTxnDetails(params.txnId);
+    return () => {
+      dispatch(SetIsTabsShowing(true));
     };
+  }, []);
 
-    const getMoneyGramDetails = async () => {
-        try {
-            const response = await API.API_Calls.MoneyGram.getMoneygramDetails({
-                txnRefNum: props.route.params.txnId,
-                walletNum: reduxState.UserDetails.wallets[0].id,
-            });
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                return;
-            }
-            return response.body;
-        } catch (e) {
-            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+  const getTxnDetails = async (id: string) => {
+    try {
+      const response = await API.API_Calls.Transfers.transactionDetails({
+        trxRefNum: id,
+        walletNumber: reduxState.UserDetails.wallets[0].id,
+      });
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+      } else {
+        let moneygramResponse;
+        if (
+          response.body.transactionRequestType ===
+          Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM
+        ) {
+          moneygramResponse = await getMoneyGramDetails();
         }
+        console.log('----', moneygramResponse);
+        if (moneygramResponse) {
+          moneygramResponse.transactionRequestType =
+            response.body.transactionRequestType;
+          response.body = moneygramResponse;
+        }
+        if (response.body.vpan) {
+        }
+        setData2(response.body);
+        const mapping = Util.Functions.GetTransactionDetailsData(response.body);
+        console.log('here i you maping ', mapping);
+        setData(mapping);
+      }
+    } catch (e) {
+      // setData({});
+      console.log(e);
+      dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+    }
+  };
 
-    };
+  const getMoneyGramDetails = async () => {
+    try {
+      const response = await API.API_Calls.MoneyGram.getMoneygramDetails({
+        txnRefNum: props.route.params.txnId,
+        walletNum: reduxState.UserDetails.wallets[0].id,
+      });
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+        return;
+      }
+      return response.body;
+    } catch (e) {
+      dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+    }
+  };
 
-    const goBack = React.useCallback(() => {
-        props.navigation.goBack();
-    }, []);
+  const goBack = React.useCallback(() => {
+    props.navigation.goBack();
+  }, []);
 
-    const share = () => {
-        Util.Functions.Share(`
+  const share = () => {
+    Util.Functions.Share(`
         Moneygram Transfer\n${data?.bottomContainer[2].key1} ${data?.bottomContainer[2].value1}\n
         ${data?.topContainer[1].key2}${data?.topContainer[1].value2}\n
         Transaction Reference Number: ${data?.topContainer[1].value1}\n
         ${data?.topContainer[2].key2} ${data?.topContainer[2].value2}\n
         ${data?.bottomContainer[4].key1}: ${data?.bottomContainer[4].value1}\n
         ${data?.bottomContainer[2].key3}: ${data?.bottomContainer[2].value2}\n`);
-    };
-    const Dispute = () => {
-        props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE,
-            {
-                vpan: data2.vpan,
-                tLogID: data2.transactionReferenceId,
-                amountNotEdited: data2.originalAmount.value,
-                currency: data2.originalAmount.currency,
-                currencyCode: data2.originalAmount.currency,
-                accountNumber: data2.accountNumber,
-            });
-    };
-    const split = () => {
-        props.navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {id: data.id});
-    };
+  };
+  const Dispute = () => {
+    props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE, {
+      vpan: data2.vpan,
+      tLogID: data2.transactionReferenceId,
+      amountNotEdited: data2.originalAmount.value,
+      currency: data2.originalAmount.currency,
+      currencyCode: data2.originalAmount.currency,
+      accountNumber: data2.accountNumber,
+    });
+  };
+  const split = () => {
+    props.navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {
+      id: data.id,
+    });
+  };
 
-    const mg_cancel = () => {
-        props.navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_CANCEL, {id: data.id});
-    };
+  const mg_cancel = () => {
+    props.navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_CANCEL, {
+      id: data.id,
+    });
+  };
 
-    const mg_amend = () => {
-        props.navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_AMEND, {
-            id: data.id,
-            beneficiaryId: data2.walletTransactionInfo.beneficiaryId,
-            firstName: data2.moneygramTransactionInfo.receiverFirstName,
-            lastName: data2.moneygramTransactionInfo.receiverLastName,
-        });
-    };
+  const mg_amend = () => {
+    props.navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_AMEND, {
+      id: data.id,
+      beneficiaryId: data2.walletTransactionInfo.beneficiaryId,
+      firstName: data2.moneygramTransactionInfo.receiverFirstName,
+      lastName: data2.moneygramTransactionInfo.receiverLastName,
+    });
+  };
 
-    const actionsList = () => {
-        if (data === null) {
-            return [];
-        }
-        return data.actionsList.map(action => {
-            switch (action) {
-                case Util.Constants.ACTIONS_LIST.SHARE:
-                    return ({
-                        label: t('general.share'),
-                        icon: 'Share',
-                        action: share,
-                    });
-                case Util.Constants.ACTIONS_LIST.SPLIT:
-                    return ({
-                        label: t('general.split'),
-                        icon: 'SplitBill',
-                        action: split,
-                    });
-                case Util.Constants.ACTIONS_LIST.MONEYGRAM_CANCEL:
-                    return ({
-                        label: t('general.mg_cancel'),
-                        icon: 'SplitBill',
-                        action: mg_cancel,
-                    });
-                case Util.Constants.ACTIONS_LIST.MONEYGRAM_AMEND:
-                    return ({
-                        label: 'Amend',
-                        icon: 'SplitBill',
-                        action: mg_amend,
-                    });
-                case Util.Constants.ACTIONS_LIST.DISPUTE:
-                    return ({
-                        label: t('cards.dispute'),
-                        icon: 'SplitBill',
-                        action: dispute,
-                    });
-                default:
-                    return ({
-                        label: t('general.share'),
-                        icon: 'Share',
-                        action: share,
-                    });
+  const actionsList = () => {
+    if (data === null) {
+      return [];
+    }
+    return data.actionsList.map((action) => {
+      switch (action) {
+        case Util.Constants.ACTIONS_LIST.SHARE:
+          return {
+            label: t('general.share'),
+            icon: 'Share',
+            action: share,
+          };
+        case Util.Constants.ACTIONS_LIST.SPLIT:
+          return {
+            label: t('general.split'),
+            icon: 'SplitBill',
+            action: split,
+          };
+        case Util.Constants.ACTIONS_LIST.MONEYGRAM_CANCEL:
+          return {
+            label: t('general.mg_cancel'),
+            icon: 'SplitBill',
+            action: mg_cancel,
+          };
+        case Util.Constants.ACTIONS_LIST.MONEYGRAM_AMEND:
+          return {
+            label: 'Amend',
+            icon: 'SplitBill',
+            action: mg_amend,
+          };
+        case Util.Constants.ACTIONS_LIST.DISPUTE:
+          return {
+            label: t('cards.dispute'),
+            icon: 'SplitBill',
+            action: dispute,
+          };
+        default:
+          return {
+            label: t('general.share'),
+            icon: 'Share',
+            action: share,
+          };
+      }
+    });
+  };
 
-            }
-        });
-    };
-
-    return (
-        <Pages_TransactionalDetails pageTitle={t('transactions.txnDetails')} onGoBack={goBack}
-                                    topContainerRowsData={data?.topContainer}
-                                    actionsList={actionsList()}
-                                    bottomContainerRowsData={data?.bottomContainer}/>
-    );
+  return (
+    <Pages_TransactionalDetails
+      pageTitle={t('transactions.txnDetails')}
+      onGoBack={goBack}
+      topContainerRowsData={data?.topContainer}
+      actionsList={actionsList()}
+      bottomContainerRowsData={data?.bottomContainer}
+    />
+  );
 };

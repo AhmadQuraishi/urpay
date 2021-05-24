@@ -1,11 +1,10 @@
 import {StyleSheet} from 'react-native';
-import {AppStyles} from "../../App.style";
-
+import {AppStyles} from '../../App.style';
 
 const style = StyleSheet.create({
-    container: {
-        flex: 1,
-    }
-})
+  container: {
+    flex: 1,
+  },
+});
 
-export default style
+export default style;

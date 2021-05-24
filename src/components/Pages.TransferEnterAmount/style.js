@@ -2,37 +2,34 @@ import {StyleSheet} from 'react-native';
 import {AppStyles} from '../../App.style';
 
 export const style = StyleSheet.create({
-    container: {
-        flex: 1,
-        backgroundColor: AppStyles.body_bg_color_4,
-    },
-    textinput: {
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        zIndex: -1
-    },
-    row: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-        marginBottom: 10,
-        borderBottomWidth: 1,
-        paddingBottom: 10,
-        borderBottomColor: AppStyles.base_color_8
-    },
-    infoContainer: {
-        flex: 1,
-        padding: AppStyles.page_padding,
-        backgroundColor: AppStyles.base_color_10
-    },
+  container: {
+    flex: 1,
+    backgroundColor: AppStyles.body_bg_color_4,
+  },
+  textinput: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    zIndex: -1,
+  },
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    marginBottom: 10,
+    borderBottomWidth: 1,
+    paddingBottom: 10,
+    borderBottomColor: AppStyles.base_color_8,
+  },
+  infoContainer: {
+    flex: 1,
+    padding: AppStyles.page_padding,
+    backgroundColor: AppStyles.base_color_10,
+  },
 
-    moneyContainer: {
-        paddingTop: 30,
-        height: 150,
-
-    },
-
-
-})
+  moneyContainer: {
+    paddingTop: 30,
+    height: 150,
+  },
+});

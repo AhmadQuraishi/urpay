@@ -227,7 +227,7 @@ export const _AccountsList = (props: Props): * => {
           return '#787E8C';
         case 'USD':
           return '#56A3A6';
-        case 'EURO':
+        case 'EUR':
           return '#B65A65';
         case 'AED':
           return '#5771A3';

@@ -107,16 +107,16 @@ export const Card_Details = (props: Props) => {
         {cardsDetails ? (
           <View
             style={{borderTopWidth: 1, borderTopColor: AppStyles.base_color_7}}>
-            <Cards_Management
-              accountNumber={
-                cardsDetails.accountDetailsList[0].accountDetails.accountNumber
-              }
-              vPan={
-                cardsDetails.cardDetailsList[0].cardDetails
-                  .responseCardIdentifier.vPan
-              }
-              priority={props.route.params.priority}
-            />
+            {cardsDetails.accountDetailsList.length > 0 && (
+              <Cards_Management
+                accountNumber={[0].accountDetails.accountNumber}
+                vPan={
+                  cardsDetails.cardDetailsList[0].cardDetails
+                    .responseCardIdentifier.vPan
+                }
+                priority={props.route.params.priority}
+              />
+            )}
 
             <Cards_Actions
               vPan={

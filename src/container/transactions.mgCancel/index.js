@@ -20,72 +20,85 @@ import {PrivateRoutes} from '../../routes/RoutesList';
 import {SelectInput} from '../../components/inputFields/SelectInput';
 
 type Props = {
-    route: {
-        params: { id: string }
-    }
+  route: {
+    params: {id: string},
+  },
 };
 export const Moneygram_Cancel = (props: Props) => {
-    const {t} = useTranslation();
-    const reduxState: ReducerTypes = useSelector(state => state);
-    const dispatch = useDispatch();
+  const {t} = useTranslation();
+  const reduxState: ReducerTypes = useSelector((state) => state);
+  const dispatch = useDispatch();
 
-    const goBack = () => {
-        props.navigation.goBack();
-    };
+  const goBack = () => {
+    props.navigation.goBack();
+  };
 
-    const onSubmit = (values) => {
-        return new Promise(async (resolve, reject) => {
-            try {
-                const response = await API.API_Calls.MoneyGram.canelMoneygram({
-                    walletNum: reduxState.UserDetails.wallets[0].id,
-                    txnRef: props.route.params.id,
-                    reason: values.reason,
-                });
-                if (response.withError === true) {
-                    dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                    reject();
-                    return;
-                }
-                dispatch(SetToast('Cancel request has been sent successfully', 'success'));
-                props.navigation.reset({index: 0, routes: [{name: PrivateRoutes.DASHBOARD.TRANSACTIONS_LIST}]});
-            } catch (e) {
-                reject();
-                dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
-            }
+  const onSubmit = (values) => {
+    return new Promise(async (resolve, reject) => {
+      try {
+        const response = await API.API_Calls.MoneyGram.canelMoneygram({
+          walletNum: reduxState.UserDetails.wallets[0].id,
+          txnRef: props.route.params.id,
+          reason: values.reason,
         });
-    };
+        if (response.withError === true) {
+          dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+          reject();
+          return;
+        }
+        dispatch(
+          SetToast('Cancel request has been sent successfully', 'success'),
+        );
+        props.navigation.reset({
+          index: 0,
+          routes: [{name: PrivateRoutes.DASHBOARD.TRANSACTIONS_LIST}],
+        });
+      } catch (e) {
+        reject();
+        dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
+      }
+    });
+  };
 
-
-    return (
-        <PageContainer withPadding={false} withScroll={false}>
-            <AppHeader headerText={'Cancel Request'} leftIcon={{icon: 'Back', action: goBack}}/>
-            <Form initialValues={{reason: ''}} onSubmit={onSubmit}>
-                {
-                    ({handleSubmit, isSubmitting, resetForm}) => (
-                        <FormBody backgroundColor={AppStyles.base_color_10} handleKeyboard={true}>
-                            <View style={{backgroundColor: AppStyles.base_color_10}}>
-                                <Field name={'reason'} label={'Reason'}
-                                       component={SelectInput} style={{marginVertical: 10}}
-                                       options={Util.Constants.MONEY_GRAM_CANCEL_REASON}/>
-                                <View style={{
-                                    flexDirection: 'row',
-                                    justifyContent: 'space-around',
-                                    marginTop: 20,
-                                }}>
-                                    <Button label={'Cancel'} action={handleSubmit}
-                                            shape={'round'}
-                                            type={'primary'}
-                                            loading={isSubmitting}
-                                            style={{flex: 1, marginLeft: 5}}
-                                    />
-
-                                </View>
-                            </View>
-                            <View flex={1}/>
-                        </FormBody>
-                    )
-                }
-            </Form>
-        </PageContainer>
-    );
+  return (
+    <PageContainer withPadding={false} withScroll={false}>
+      <AppHeader
+        headerText={'Cancel Request'}
+        leftIcon={{icon: 'Back', action: goBack}}
+      />
+      <Form initialValues={{reason: ''}} onSubmit={onSubmit}>
+        {({handleSubmit, isSubmitting, resetForm}) => (
+          <FormBody
+            backgroundColor={AppStyles.base_color_10}
+            handleKeyboard={true}>
+            <View style={{backgroundColor: AppStyles.base_color_10}}>
+              <Field
+                name={'reason'}
+                label={'Reason'}
+                component={SelectInput}
+                style={{marginVertical: 10}}
+                options={Util.Constants.MONEY_GRAM_CANCEL_REASON}
+              />
+              <View
+                style={{
+                  flexDirection: 'row',
+                  justifyContent: 'space-around',
+                  marginTop: 20,
+                }}>
+                <Button
+                  label={'Cancel'}
+                  action={handleSubmit}
+                  shape={'round'}
+                  type={'primary'}
+                  loading={isSubmitting}
+                  style={{flex: 1, marginLeft: 5}}
+                />
+              </View>
+            </View>
+            <View flex={1} />
+          </FormBody>
+        )}
+      </Form>
+    </PageContainer>
+  );
 };

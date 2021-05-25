@@ -1,7 +1,5 @@
 import {StyleSheet} from 'react-native';
 
-const style = StyleSheet.create({
+const style = StyleSheet.create({});
 
-});
-
-export default style
+export default style;

@@ -1,9 +1,7 @@
 import {StyleSheet} from 'react-native';
 
 const style = StyleSheet.create({
-    mainContainer:{
-
-    }
+  mainContainer: {},
 });
 
-export default style
+export default style;

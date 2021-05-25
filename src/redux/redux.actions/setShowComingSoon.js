@@ -7,8 +7,8 @@ export const SET_COMING_SOON = 'set-coming-soon';
  *
  * @constructor
  */
-function SetComingSoon(show: boolean): { type: string, payload: any } {
-    return ({type: SET_COMING_SOON, payload: show});
+function SetComingSoon(show: boolean): {type: string, payload: any} {
+  return {type: SET_COMING_SOON, payload: show};
 }
 
 export default SetComingSoon;

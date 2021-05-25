@@ -1,69 +1,72 @@
-import type {APIResponseType} from "./_types";
-import type {getMostViewedFAQReqType,
-    getMostViewedFAQResType,
-    getCategoryReqType,
-    getCategoryResType,
-    getFAQbyCategoriesReqType,
-    getFAQbyCategoriesResType} from './helpCenter.types';
+import type {APIResponseType} from './_types';
+import type {
+  getMostViewedFAQReqType,
+  getMostViewedFAQResType,
+  getCategoryReqType,
+  getCategoryResType,
+  getFAQbyCategoriesReqType,
+  getFAQbyCategoriesResType,
+} from './helpCenter.types';
 import type {APIResponseStructureType} from '../util/types';
 
 class HelpCenterMapping {
-    validate: (req: Object)=>*;
+  validate: (req: Object) => *;
 
-    constructor(validateFun) {
-        this.validate = validateFun;
-    }
+  constructor(validateFun) {
+    this.validate = validateFun;
+  }
 
-    getMostViewedReq(req:getMostViewedFAQReqType) {
-        return req
-    }
+  getMostViewedReq(req: getMostViewedFAQReqType) {
+    return req;
+  }
 
-    getMostViewedRes(res: APIResponseStructureType): APIResponseType & { body:getMostViewedFAQResType } {
-        const body = res;
-        return (
-            {
-                withError: false,
-                body:body
-            }
-        )
-    }
+  getMostViewedRes(
+    res: APIResponseStructureType,
+  ): APIResponseType & {body: getMostViewedFAQResType} {
+    const body = res;
+    return {
+      withError: false,
+      body: body,
+    };
+  }
 
-    getCategoryReq(req:getCategoryReqType) {
-        return req
-    }
+  getCategoryReq(req: getCategoryReqType) {
+    return req;
+  }
 
-    getCategoryRes(res: APIResponseStructureType): APIResponseType & { body:getCategoryResType } {
-        const body = res;
-        return (
-            {
-                withError: false,
-                body:body
-            }
-        )
-    }
+  getCategoryRes(
+    res: APIResponseStructureType,
+  ): APIResponseType & {body: getCategoryResType} {
+    const body = res;
+    return {
+      withError: false,
+      body: body,
+    };
+  }
 
-    getFAQbyCategoriesReq(req) {}
+  getFAQbyCategoriesReq(req) {}
 
-    getFAQbyCategoriesRes(res: APIResponseStructureType): APIResponseType & { body:getFAQbyCategoriesResType } {
-        const body = res;
-        return (
-            {
-                withError: false,
-                body:body
-            }
-        )
-    }
-    getSearchReq(req) {}
-    getSearchRes(res: APIResponseStructureType): APIResponseType & { body: getSearchResType} {
-        const body = res;
-        return (
-            {
-                withError: false,
-                body:body
-            }
-        )
-    }
+  getFAQbyCategoriesRes(
+    res: APIResponseStructureType,
+  ): APIResponseType & {body: getFAQbyCategoriesResType} {
+    const body = res;
+    return {
+      withError: false,
+      body: body,
+    };
+  }
 
+  getSearchReq(req) {}
+
+  getSearchRes(
+    res: APIResponseStructureType,
+  ): APIResponseType & {body: getSearchResType} {
+    const body = res;
+    return {
+      withError: false,
+      body: body,
+    };
+  }
 }
 
-export default HelpCenterMapping
+export default HelpCenterMapping;

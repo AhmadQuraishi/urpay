@@ -2,7 +2,7 @@
  * @format
  */
 
-import {AppRegistry, AppState, Platform} from 'react-native';
+import {AppRegistry, AppState, Platform, UIManager} from 'react-native';
 import {gestureHandlerRootHOC} from 'react-native-gesture-handler';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import AsyncStorage from '@react-native-community/async-storage';
@@ -13,6 +13,12 @@ import {name as appName} from './app.json';
 
 if (Platform.OS === 'ios') {
     global.PaymentRequest = require('react-native-payments').PaymentRequest;
+}
+
+if (Platform.OS === 'android') {
+    if (UIManager.setLayoutAnimationEnabledExperimental) {
+        UIManager.setLayoutAnimationEnabledExperimental(true);
+    }
 }
 
 PushNotification.configure({

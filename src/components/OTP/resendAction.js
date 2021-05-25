@@ -8,14 +8,13 @@ import moment from 'moment';
 import Button from '../Button';
 
 type Props = {
-  action: ()=>void,
-  setForceResend: ()=>void,
-  forceResend: boolean
-
+  action: () => void,
+  setForceResend: () => void,
+  forceResend: boolean,
 };
 export const OTP_ResendAction = (props: Props) => {
-  const { t } = useTranslation();
-  const [counter, setCounter] = React.useState("");
+  const {t} = useTranslation();
+  const [counter, setCounter] = React.useState('');
   const [isEnabled, setIsEnabled] = React.useState(false);
   const intervalVar = React.useRef();
 
@@ -30,8 +29,8 @@ export const OTP_ResendAction = (props: Props) => {
     }
   }, [props.forceResend]);
   const startCounter = () => {
-    const counter = moment().add(1, "minutes");
-    setCounter("00:00");
+    const counter = moment().add(1, 'minutes');
+    setCounter('00:00');
     intervalVar.current = setInterval(() => {
       const now = moment();
       let result = counter.diff(now);
@@ -42,7 +41,7 @@ export const OTP_ResendAction = (props: Props) => {
 
       if (seconds < 0) {
         clearInterval(intervalVar.current);
-        setCounter("00:00");
+        setCounter('00:00');
         setIsEnabled(true);
       }
     }, 1000);
@@ -53,12 +52,19 @@ export const OTP_ResendAction = (props: Props) => {
     startCounter();
     props.action();
   };
-    return (
-        <View style={{alignItems: 'center', marginTop: 40}}>
-            <Text size={5} style={{color: AppStyles.base_color_10}}>Time Remaining: {counter} </Text>
+  return (
+    <View style={{alignItems: 'center', marginTop: 40}}>
+      <Text size={5} style={{color: AppStyles.base_color_1}}>
+        Time Remaining: {counter}{' '}
+      </Text>
 
-            <Button label={'Resend'} action={resetCounter} disabled={isEnabled === false} type={'quaternary'}
-                    style={{maxWidth: 200, marginTop:25}}/>
-        </View>
-    );
+      <Button
+        label={'Resend'}
+        action={resetCounter}
+        disabled={isEnabled === false}
+        type={'primary'}
+        style={{maxWidth: 200, marginTop: 25}}
+      />
+    </View>
+  );
 };

@@ -12,89 +12,105 @@ import AsyncStorage from '@react-native-community/async-storage';
 import {SliderModal} from '../SliderModal';
 import {useTranslation} from 'react-i18next';
 
-
 type Props = {
-    close: ()=>void,
-    qrString: string,
-    userName: string,
-    message: string,
+  close: () => void,
+  qrString: string,
+  userName: string,
+  message: string,
 };
 export const QRModal = (props: Props) => {
-    const {t, i18n} = useTranslation();
-    const {width, height} = Util.Functions.GetDeviceDimensions();
-    const modalHeight = height * 0.6;
-    const modalRef = React.useRef();
-    const [qrCodeComp, setQRCodeComp] = React.useState<{ qr: string, userName: string }>(null);
+  const {t, i18n} = useTranslation();
+  const {width, height} = Util.Functions.GetDeviceDimensions();
+  const modalHeight = height * 0.6;
+  const modalRef = React.useRef();
+  const [qrCodeComp, setQRCodeComp] = React.useState<{
+    qr: string,
+    userName: string,
+  }>(null);
 
-    React.useEffect(() => {
-        if (props.qrString) {
-            setQRCode(props.qrString);
-        } else {
-            getMyQRCode();
-        }
+  React.useEffect(() => {
+    if (props.qrString) {
+      setQRCode(props.qrString);
+    } else {
+      getMyQRCode();
+    }
+  }, []);
 
-    }, []);
+  const onClose = React.useCallback(() => {
+    modalRef.current.onClose();
+  }, []);
 
-    const onClose = React.useCallback(() => {
-        modalRef.current.onClose();
-    }, []);
-
-
-    const getMyQRCode = async () => {
-        const walletID = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.WALLET_ID);
-        let userName = await AsyncStorage.getItem(Util.Constants.ASYNC_STORAGE_KEYS.NAME);
-        console.log(userName);
-        userName = JSON.parse(userName);
-        userName = i18n.language === 'ar' ? userName.ar : userName.en;
-        const qr = Util.Functions.GenerateQRCodeDATA({
-            to: 'consumer',
-            storeLabel: '---------',
-            TerminalLabel: '--------',
-            tranVATamount: '0.00',
-            dynamic: false,
-            SAQRid: walletID,
-            fixedFee: 0,
-            ver: '010000',
-            InstanceID: '01',
-            dateAndTime: 'B20200122T09000120210122T090001',
-            CategoryCode: '----',
-            transAmount: 0,
-            merchantName: '------',
-            merchantCity: '-----',
-            crc: 6304,
-        });
-        setQRCodeComp({qr: qr, userName: userName});
-    };
-
-
-    return (
-        <SliderModal ref={modalRef} closeOnClickOutside={true} isModal={true} onClose={props.close}
-                     heightSizes={[modalHeight]}
-                     selectedHeightIndex={1}>
-            <View style={{height:400}}>
-                <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
-                    <Icon name={'Cancel'} width={15} height={15} fill={AppStyles.base_color_3}/>
-                </TouchableOpacity>
-                <View style={style.bodyContainer}>
-                    <ProfilePicture imgBgColor={`rgba(${Util.Functions.HexToRgb(AppStyles.base_color_1)},0.2)`}
-                                    profileName={props.userName || qrCodeComp?.userName}
-                                    profileNameTextStyle={{color: AppStyles.base_color_1}}/>
-
-                    <View style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
-                        <View style={style.logoContainer}>
-                            <Icon name={'URPay'} width={30} height={30} fill={'#fff'}/>
-                        </View>
-                        {
-                            qrCodeComp !== null &&
-                            <QRCode
-                                style={{marginTop: 20}}
-                                value={qrCodeComp.qr}
-                                size={height * 0.25}
-                            />
-                        }
-                    </View>
-                </View>
-            </View>
-        </SliderModal>
+  const getMyQRCode = async () => {
+    const walletID = await AsyncStorage.getItem(
+      Util.Constants.ASYNC_STORAGE_KEYS.WALLET_ID,
     );
+    let userName = await AsyncStorage.getItem(
+      Util.Constants.ASYNC_STORAGE_KEYS.NAME,
+    );
+    console.log(userName);
+    userName = JSON.parse(userName);
+    userName = i18n.language === 'ar' ? userName.ar : userName.en;
+    const qr = Util.Functions.GenerateQRCodeDATA({
+      to: 'consumer',
+      storeLabel: '---------',
+      TerminalLabel: '--------',
+      tranVATamount: '0.00',
+      dynamic: false,
+      SAQRid: walletID,
+      fixedFee: 0,
+      ver: '010000',
+      InstanceID: '01',
+      dateAndTime: 'B20200122T09000120210122T090001',
+      CategoryCode: '----',
+      transAmount: 0,
+      merchantName: '------',
+      merchantCity: '-----',
+      crc: 6304,
+    });
+    setQRCodeComp({qr: qr, userName: userName});
+  };
+
+  return (
+    <SliderModal
+      ref={modalRef}
+      closeOnClickOutside={true}
+      isModal={true}
+      onClose={props.close}
+      heightSizes={[modalHeight]}
+      selectedHeightIndex={1}>
+      <View style={{height: 400}}>
+        <TouchableOpacity style={style.closeIconContainer} onPress={onClose}>
+          <Icon
+            name={'Cancel'}
+            width={15}
+            height={15}
+            fill={AppStyles.base_color_3}
+          />
+        </TouchableOpacity>
+        <View style={style.bodyContainer}>
+          <ProfilePicture
+            imgBgColor={`rgba(${Util.Functions.HexToRgb(
+              AppStyles.base_color_1,
+            )},0.2)`}
+            profileName={props.userName || qrCodeComp?.userName}
+            profileNameTextStyle={{color: AppStyles.base_color_1}}
+          />
+
+          <View
+            style={{flex: 1, justifyContent: 'center', alignItems: 'center'}}>
+            <View style={style.logoContainer}>
+              <Icon name={'URPay'} width={30} height={30} fill={'#fff'} />
+            </View>
+            {qrCodeComp !== null && (
+              <QRCode
+                style={{marginTop: 20}}
+                value={qrCodeComp.qr}
+                size={height * 0.25}
+              />
+            )}
+          </View>
+        </View>
+      </View>
+    </SliderModal>
+  );
 };

@@ -1,25 +1,25 @@
 // @flow
 
-import { Util } from "../util";
+import {Util} from '../util';
 import type {
   ConfirmAbsherConsumerVerificationReqType,
   ConsumerOnBoardingReqType,
   ConsumerOnBoardingResType,
   ConsumerPreLoginReqType,
-    ConsumerPreLoginResType,
-    ConsumerRegisterDeviceReqType,
-    ConsumerRegisterDeviceResType,
+  ConsumerPreLoginResType,
+  ConsumerRegisterDeviceReqType,
+  ConsumerRegisterDeviceResType,
   ExecuteYakeenConsumerVerificationReqType,
   ExecuteYakeenConsumerVerificationResType,
   GenerateOTPReqType,
-    GenerateOTPResType,
-    InitiateAbsherConsumerVerificationReqType,
-    InitiateAbsherConsumerVerificationResType,
-    InitiateARBConsumerVerificationReqType,
+  GenerateOTPResType,
+  InitiateAbsherConsumerVerificationReqType,
+  InitiateAbsherConsumerVerificationResType,
+  InitiateARBConsumerVerificationReqType,
   InitiateARBConsumerVerificationResType,
   LoginReqType,
-    LoginResType,
-    RefreshSessionResType,
+  LoginResType,
+  RefreshSessionResType,
   ResendOTPReqType,
   ResendOTPResType,
   UpdateKYCReqType,
@@ -36,23 +36,29 @@ import type {
   ConsumerPrivilegeReqType,
   InitiateAbsherChangeMobileVerificationReqType,
   ConfirmAbsherChangeMobileVerificationReqType,
-  ExecuteARBChangeMobileVerificationReqType, ValidateMobileChangeReqType, ChangeMobileNumberReqType,
+  ExecuteARBChangeMobileVerificationReqType,
+  ValidateMobileChangeReqType,
+  ChangeMobileNumberReqType,
   ConsumerPrivilegeResType,
-} from "./authentication.types";
-import type { APIResponseHeaderType, APIResponseStructureType, APIResponseType } from "../util/types";
-import type { CreditCardTransactionsInquiryResType } from "./cards.types";
+} from './authentication.types';
+import type {
+  APIResponseHeaderType,
+  APIResponseStructureType,
+  APIResponseType,
+} from '../util/types';
+import type {CreditCardTransactionsInquiryResType} from './cards.types';
 
 class AuthenticationMapping {
-  validate: (res: APIResponseStructureType)=>*;
+  validate: (res: APIResponseStructureType) => *;
 
   constructor(validateFun: any) {
     this.validate = validateFun;
   }
 
   loginMappingReq(req: LoginReqType): any {
-    return ({
+    return {
       passCode: req.passCode,
-    });
+    };
   }
 
   loginMappingRes(res: APIResponseStructureType): any {
@@ -63,14 +69,14 @@ class AuthenticationMapping {
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return ({
+    return {
       withError: false,
       body: {
         consumerId: body.consumerId,
@@ -78,65 +84,65 @@ class AuthenticationMapping {
         consumerName: body.consumerName,
         consumerStatus: body.consumerStatus,
         mobileNumber: body.mobileNumber,
-        wallets: body.wallets.map(wallet => ({
-            id: wallet.walletNumber,
-            type: wallet.walletType,
-            tier: wallet.walletTier,
-          }),
-        ),
+        wallets: body.wallets.map((wallet) => ({
+          id: wallet.walletNumber,
+          type: wallet.walletType,
+          tier: wallet.walletTier,
+        })),
         kycStatus: body.kycStatus,
         kycDate: body.kycDate,
         idValidationStatus: body.IdValidationStatus,
         idExpiryStatus: body.IdExpiryStatus,
-        refreshSecurityToken: httpHeader.refreshSecurityToken ? httpHeader.refreshSecurityToken : "",
-        securityToken: httpHeader.securityToken ? httpHeader.securityToken : "",
+        refreshSecurityToken: httpHeader.refreshSecurityToken
+          ? httpHeader.refreshSecurityToken
+          : '',
+        securityToken: httpHeader.securityToken ? httpHeader.securityToken : '',
         principleId: httpHeader.principleId,
         principleType: httpHeader.principleType,
         sessionId: httpHeader.sessionId,
       },
-    });
-
+    };
   }
 
-
   consumerPreLoginReq(req: ConsumerPreLoginReqType): * {
-    return ({
+    return {
       poi: {
         poiNumber: req.poiNum,
         poiType: Util.Functions.GetIDType(req.poiNum),
       },
       mobileNumber: req.mobile,
-    });
+    };
   }
 
-  consumerPreLoginRes(res: APIResponseStructureType): APIResponseType & { body: ConsumerPreLoginResType } {
+  consumerPreLoginRes(
+    res: APIResponseStructureType,
+  ): APIResponseType & {body: ConsumerPreLoginResType} {
     const body = res.body;
     const header = res.header;
     console.log(body, header);
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return ({
+    return {
       withError: false,
       body: {
         isRegistered: body.isRegistered,
-                isMobileChanged: body.isMobileChanged,
-                isResetPasswordRequired: body.isResetPasswordRequired,
-                isBlocked: body.isBlocked,
+        isMobileChanged: body.isMobileChanged,
+        isResetPasswordRequired: body.isResetPasswordRequired,
+        isBlocked: body.isBlocked,
       },
-    });
+    };
   }
 
-
   consumerOnBoardingReq(req: ConsumerOnBoardingReqType) {
-    return ({
+    return {
       poi: {
         poiNumber: req.poiNum,
         poiType: Util.Functions.GetIDType(req.poiNum),
@@ -144,25 +150,27 @@ class AuthenticationMapping {
       mobileNumber: req.mobileNumber,
       passCode: req.passCode,
       otpReference: req.OTPRefrence,
-    });
+    };
   }
 
   //todo check with BE what are the expected walletTiers
-  consumerOnBoardingRes(res: APIResponseStructureType): APIResponseType & { body: ConsumerOnBoardingResType } {
+  consumerOnBoardingRes(
+    res: APIResponseStructureType,
+  ): APIResponseType & {body: ConsumerOnBoardingResType} {
     const body = res.body;
     const header = res.header;
     const httpHeader = res.http_header;
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return ({
+    return {
       withError: false,
       body: {
         consumerId: body.consumerId,
@@ -171,16 +179,20 @@ class AuthenticationMapping {
         deviceToken: httpHeader.deviceToken,
         securityToken: httpHeader.securityToken,
       },
-    });
+    };
   }
 
-  initiateAbsherConsumerVerificationReq(req: InitiateAbsherConsumerVerificationReqType) {
-    return ({
+  initiateAbsherConsumerVerificationReq(
+    req: InitiateAbsherConsumerVerificationReqType,
+  ) {
+    return {
       consumerId: req.consumerId,
-    });
+    };
   }
 
-  initiateAbsherConsumerVerificationRes(res: APIResponseStructureType): APIResponseType & { body: InitiateAbsherConsumerVerificationResType } {
+  initiateAbsherConsumerVerificationRes(
+    res: APIResponseStructureType,
+  ): APIResponseType & {body: InitiateAbsherConsumerVerificationResType} {
     const body = res.body;
     const header = res.header;
     const httpHeader = res.http_header;
@@ -188,154 +200,158 @@ class AuthenticationMapping {
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return (
-      {
-        withError: false,
-        body: {
-          otpReference: body.otpReference,
-          otpEcho: body.otpEcho,
-          otpToken: httpHeader.otpToken,
-        },
-      }
-    );
+    return {
+      withError: false,
+      body: {
+        otpReference: body.otpReference,
+        otpEcho: body.otpEcho,
+        otpToken: httpHeader.otpToken,
+      },
+    };
   }
 
-  confirmAbsherConsumerVerificationReq(req: ConfirmAbsherConsumerVerificationReqType): * {
-    return ({
+  confirmAbsherConsumerVerificationReq(
+    req: ConfirmAbsherConsumerVerificationReqType,
+  ): * {
+    return {
       consumerId: req.consumerId,
       otpReference: req.otpReference,
       otpEcho: req.otpEcho,
       otpValue: req.otpValue,
-    });
+    };
   }
 
-
-  initiateARBConsumerVerificationReq(req: InitiateARBConsumerVerificationReqType): * {
-    return ({
+  initiateARBConsumerVerificationReq(
+    req: InitiateARBConsumerVerificationReqType,
+  ): * {
+    return {
       consumerId: req.consumerId,
-    });
+    };
   }
 
-  initiateARBConsumerVerificationRes(res: APIResponseStructureType): APIResponseType & { body: InitiateARBConsumerVerificationResType } {
+  initiateARBConsumerVerificationRes(
+    res: APIResponseStructureType,
+  ): APIResponseType & {body: InitiateARBConsumerVerificationResType} {
     const body = res.body;
     const header = res.header;
 
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return (
-      {
-        withError: false,
-        body: {
-          isVerified: body.status === "001",
-        },
-      }
-    );
+    return {
+      withError: false,
+      body: {
+        isVerified: body.status === '001',
+      },
+    };
   }
 
   //todo check with BE what are the expected Statuses
-  confirmAbsherConsumerVerificationRes(res: APIResponseStructureType): APIResponseType {
+  confirmAbsherConsumerVerificationRes(
+    res: APIResponseStructureType,
+  ): APIResponseType {
     const body = res.body;
     const header = res.header;
 
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return (
-      {
-        withError: false,
-        body: body.status,
-      }
-    );
+    return {
+      withError: false,
+      body: body.status,
+    };
   }
 
-  confirmARBConsumerVerificationReq(req: ConfirmAbsherConsumerVerificationReqType): * {
-    return ({
+  confirmARBConsumerVerificationReq(
+    req: ConfirmAbsherConsumerVerificationReqType,
+  ): * {
+    return {
       consumerId: req.consumerId,
       otpReference: req.otpReference,
       otpEcho: req.otpEcho,
       otpValue: req.otpValue,
-    });
+    };
   }
 
   //todo check with BE what are the expected Statuses
-  confirmARBConsumerVerificationRes(res: APIResponseStructureType): APIResponseType {
+  confirmARBConsumerVerificationRes(
+    res: APIResponseStructureType,
+  ): APIResponseType {
     const body = res.body;
     const header = res.header;
 
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return (
-      {
-        withError: false,
-        body: body.status,
-      }
-    );
+    return {
+      withError: false,
+      body: body.status,
+    };
   }
 
-
-  executeYakeenConsumerVerificationReq(req: ExecuteYakeenConsumerVerificationReqType) {
-    return ({
+  executeYakeenConsumerVerificationReq(
+    req: ExecuteYakeenConsumerVerificationReqType,
+  ) {
+    return {
       consumerId: req.consumerId,
       dateOfBirth: req.dateOfBirth,
       idExpiryDate: req.idExpiryDate,
-    });
+    };
   }
 
   //todo what are the expected statuses - check with BE
-  executeYakeenConsumerVerificationRes(res: APIResponseStructureType): APIResponseType & { body: ExecuteYakeenConsumerVerificationResType } {
+  executeYakeenConsumerVerificationRes(
+    res: APIResponseStructureType,
+  ): APIResponseType & {body: ExecuteYakeenConsumerVerificationResType} {
     const body = res.body;
     const header = res.header;
 
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return (
-      {
-        withError: false,
-        body: body.status,
-      }
-    );
+    return {
+      withError: false,
+      body: body.status,
+    };
   }
 
   updateKYCReq(req: UpdateKYCReqType) {
-    return ({
+    return {
       additionalIncomeSource: req.additionalIncomeSource,
       basicIncomeSource: req.basicIncomeSource?.toString(),
       email: req.email,
@@ -343,45 +359,47 @@ class AuthenticationMapping {
       incomeRange: req.incomeRange?.toString(),
       jobCategory: req.jobCategory?.toString(),
       jobTitle: req.jobTitle,
-    });
+    };
   }
 
   //todo check the consumer status.
-  updateKYCRes(res: APIResponseStructureType): APIResponseType & { body: string } {
+  updateKYCRes(
+    res: APIResponseStructureType,
+  ): APIResponseType & {body: string} {
     const body = res.body;
     const header = res.header;
 
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return (
-      {
-        withError: false,
-        body: body.consumerStatus,
-      }
-    );
+    return {
+      withError: false,
+      body: body.consumerStatus,
+    };
   }
 
   generateOTPReq(req: GenerateOTPReqType) {
-    return ({
+    return {
       mobileNumber: req.mobileNumber,
       parameters: {
-        additionalProp1: "string",
-        additionalProp2: "string",
-        additionalProp3: "string",
+        additionalProp1: 'string',
+        additionalProp2: 'string',
+        additionalProp3: 'string',
       },
       purpose: req.purpose,
-    });
+    };
   }
 
-  generateOTPRes(res: APIResponseStructureType): APIResponseType & { body: GenerateOTPResType } {
+  generateOTPRes(
+    res: APIResponseStructureType,
+  ): APIResponseType & {body: GenerateOTPResType} {
     const body = res.body;
     const header = res.header;
     const httpHeader = res.http_header;
@@ -389,39 +407,38 @@ class AuthenticationMapping {
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return (
-      {
-        withError: false,
-        body: {
-          OTPReference: body.otpReference,
-          OTPToken: httpHeader.otpToken,
-        },
-      }
-    );
+    return {
+      withError: false,
+      body: {
+        OTPReference: body.otpReference,
+        OTPToken: httpHeader.otpToken,
+      },
+    };
   }
 
-
   resendOTPReq(req: ResendOTPReqType) {
-    return ({
+    return {
       mobileNumber: req.mobileNumber,
       otpReference: req.otpRef,
       parameters: {
-        additionalProp1: "string",
-        additionalProp2: "string",
-        additionalProp3: "string",
+        additionalProp1: 'string',
+        additionalProp2: 'string',
+        additionalProp3: 'string',
       },
       purpose: req.purpose,
-    });
+    };
   }
 
-  resendOTPRes(res: APIResponseStructureType): APIResponseType & { body: ResendOTPResType } {
+  resendOTPRes(
+    res: APIResponseStructureType,
+  ): APIResponseType & {body: ResendOTPResType} {
     const body = res.body;
     const header = res.header;
     const httpHeader = res.http_header;
@@ -429,39 +446,39 @@ class AuthenticationMapping {
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return (
-      {
-        withError: false,
-        body: {
-          reference: body.otpReference,
-          OTPToken: httpHeader.otpToken,
-        },
-      }
-    );
+    return {
+      withError: false,
+      body: {
+        reference: body.otpReference,
+        OTPToken: httpHeader.otpToken,
+      },
+    };
   }
 
   validateOTPReq(req: ValidateOTPReqType) {
-    return ({
+    return {
       mobileNumber: req.mobileNumber,
       otp: req.otp,
       otpReference: req.otpRef,
       parameters: {
-        additionalProp1: "string",
-        additionalProp2: "string",
-        additionalProp3: "string",
+        additionalProp1: 'string',
+        additionalProp2: 'string',
+        additionalProp3: 'string',
       },
       purpose: req.purpose,
-    });
+    };
   }
 
-  validateOTPRes(res: APIResponseStructureType): APIResponseType & { body: ValidateOTPResType } {
+  validateOTPRes(
+    res: APIResponseStructureType,
+  ): APIResponseType & {body: ValidateOTPResType} {
     const body = res.body;
     const header = res.header;
     const httpHeader = res.http_header;
@@ -469,36 +486,35 @@ class AuthenticationMapping {
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return (
-      {
-        withError: false,
-        body: {
-          otpToken: httpHeader.otpToken,
-        },
-      }
-    );
+    return {
+      withError: false,
+      body: {
+        otpToken: httpHeader.otpToken,
+      },
+    };
   }
 
-
   consumerRegisterDeviceReq(req: ConsumerRegisterDeviceReqType): any {
-    return ({
+    return {
       poi: {
         poiNumber: Util.Functions.GetValue(req.poiNum),
-        poiType: req.poiNum ? Util.Functions.GetIDType(req.poiNum) : "",
+        poiType: req.poiNum ? Util.Functions.GetIDType(req.poiNum) : '',
       },
       mobileNumber: Util.Functions.GetValue(req.mobile),
       passCode: req.passcode,
-    });
+    };
   }
 
-  consumerRegisterDeviceRes(res): { body: ConsumerRegisterDeviceResType | null } & APIResponseType {
+  consumerRegisterDeviceRes(
+    res,
+  ): {body: ConsumerRegisterDeviceResType | null} & APIResponseType {
     const body = res.body;
     const header = res.header;
     const httpHeader = res.http_header;
@@ -506,25 +522,26 @@ class AuthenticationMapping {
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return ({
+    return {
       withError: false,
       body: {
         deviceToken: httpHeader.deviceToken,
         refreshDeviceToken: httpHeader.refreshDeviceToken,
       },
-    });
-
+    };
   }
 
   //todo handle session timeout
-  refreshSessionToken(res: *): { body: RefreshSessionResType | null } & APIResponseType {
+  refreshSessionToken(
+    res: *,
+  ): {body: RefreshSessionResType | null} & APIResponseType {
     const body = res.body;
     const header = res.header;
     const httpHeader = res.http_header;
@@ -532,38 +549,35 @@ class AuthenticationMapping {
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return ({
+    return {
       withError: false,
       body: {},
-    });
-
+    };
   }
 
   passwordResetAuthorizationReq(req: PasswordResetAuthorizationReqType) {
-
-        return ({
-
+    return {
       mobileNumber: req.mobileNumber,
-
 
       poi: {
         poiNumber: req.poiNumber,
         poiType: Util.Functions.GetIDType(req.poiNumber),
       },
 
-
       validationFields: req.validationFields,
-    });
+    };
   }
 
-  passwordResetAuthorizationRes(res: *): { body: PasswordResetAuthorizationResType | null } & APIResponseType {
+  passwordResetAuthorizationRes(
+    res: *,
+  ): {body: PasswordResetAuthorizationResType | null} & APIResponseType {
     const body = res.body;
     const header = res.header;
     const httpHeader = res.http_header;
@@ -571,106 +585,96 @@ class AuthenticationMapping {
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-    return ({
+    return {
       withError: false,
       body: {
-                OTPToken: httpHeader.otpToken,
-            },
-        });
-
+        OTPToken: httpHeader.otpToken,
+      },
+    };
   }
 
-    passwordResetRulesInquiryReq(req: PasswordResetRulesInquiryReqType) {
-        if (req.isLogedIn) {
-            return ({
-                mobileNumber: req.mobileNumber,
-                'poi.number': req['poi.number'],
-                'poi.type': Util.Functions.GetIDType(req['poi.number']),
-
-            });
-        }
-        return ({
-
-            mobileNumber: req.mobileNumber,
-            'poi.number': req['poi.number'],
-            'poi.type': Util.Functions.GetIDType(req['poi.number']),
-
-
-        });
-
+  passwordResetRulesInquiryReq(req: PasswordResetRulesInquiryReqType) {
+    if (req.isLogedIn) {
+      return {
+        mobileNumber: req.mobileNumber,
+        'poi.number': req['poi.number'],
+        'poi.type': Util.Functions.GetIDType(req['poi.number']),
+      };
+    }
+    return {
+      mobileNumber: req.mobileNumber,
+      'poi.number': req['poi.number'],
+      'poi.type': Util.Functions.GetIDType(req['poi.number']),
+    };
   }
 
-
-    passwordResetRulesInquiryRes(res: *): { body: PasswordResetRulesInquiryResType | null } & APIResponseType {
-        const body = res.body;
-        const header = res.header;
-        const httpHeader = res.http_header;
+  passwordResetRulesInquiryRes(
+    res: *,
+  ): {body: PasswordResetRulesInquiryResType | null} & APIResponseType {
+    const body = res.body;
+    const header = res.header;
+    const httpHeader = res.http_header;
 
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
 
-
-        return ({
-            isAllowed: body.isAllowed,
-            isOTPRequired: body.isOTPRequired,
-            validationFields: body?.validationFields?.map(element => element),
-
-        });
-
+    return {
+      isAllowed: body.isAllowed,
+      isOTPRequired: body.isOTPRequired,
+      validationFields: body?.validationFields?.map((element) => element),
+    };
   }
 
-    changeConsumerPasscodeReq(req: ChangeConsumerPasscodeReqType) {
-        return ({
-            action: req.action,
-            currentPasscode: req.currentPasscode,
-            newPasscode: req?.newPasscode,
-            userName: req.userName,
-
-        });
-
+  changeConsumerPasscodeReq(req: ChangeConsumerPasscodeReqType) {
+    return {
+      action: req.action,
+      currentPasscode: req.currentPasscode,
+      newPasscode: req?.newPasscode,
+      userName: req.userName,
+    };
   }
 
-    changeConsumerPasscodeRes(res: *): { body: ChangeConsumerPasscodeResType | null } & APIResponseType {
-        const body = res.body;
-        const header = res.header;
-        const httpHeader = res.http_header;
+  changeConsumerPasscodeRes(
+    res: *,
+  ): {body: ChangeConsumerPasscodeResType | null} & APIResponseType {
+    const body = res.body;
+    const header = res.header;
+    const httpHeader = res.http_header;
 
     const validate = this.validate(header);
 
-        if (validate !== null) {
-            return ({
-                withError: true,
-                errorCode: validate,
-                body: null,
-            });
-        }
-        return ({
-
+    if (validate !== null) {
+      return {
+        withError: true,
+        errorCode: validate,
+        body: null,
+      };
+    }
+    return {
       withError: false,
       body: {},
-    });
-
+    };
   }
 
   getDevicesListReq(req: GetDevicesListReqType) {
-    return ({
-      "poi.number": req.poiNumber,
-      "poi.type": Util.Functions.GetIDType(req.poiNumber),
-    });
+    return {
+      'poi.number': req.poiNumber,
+      'poi.type': Util.Functions.GetIDType(req.poiNumber),
+    };
   }
 
   getDevicesListRes(res: any) {
@@ -681,34 +685,32 @@ class AuthenticationMapping {
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
-    return ({
+    return {
       withError: false,
-      body: body.userDevices.map(device => ({
+      body: body.userDevices.map((device) => ({
         id: device.id,
         deviceToken: device.deviceToken,
         lastSeenDateTime: device.lastSeenDateAndTime,
         name: device.name,
         os: device.os,
       })),
-    });
+    };
   }
 
   removeDeviceReq(req: RemoveDeviceReqType) {
-    return ({
-
+    return {
       removalType: req.removalType,
       poi: {
         poiNumber: req.poiNumber,
         poiType: Util.Functions.GetIDType(req.poiNumber),
       },
-
-    });
+    };
   }
 
   removeDeviceRes(res: any) {
@@ -719,194 +721,33 @@ class AuthenticationMapping {
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
-    return ({
+    return {
       withError: false,
       body: {
-        isSuccess: body.status === "000",
+        isSuccess: body.status === '000',
       },
-    });
+    };
   }
 
-    initiateAbsherChangeMobileVerificationReq(req: InitiateAbsherChangeMobileVerificationReqType) {
-        return ({
-            newMobileNumber: req.newMobile,
-            poi: {
-                poiNumber: req.consumerId,
-                poiType: Util.Functions.GetIDType(req.consumerId),
-            },
-
-        });
-    }
-
-    initiateAbsherChangeMobileVerificationRes(res: any) {
-        const body = res.body;
-        const header = res.header;
-        const httpHeader = res.http_header;
-
-        const validate = this.validate(header);
-
-        if (validate !== null) {
-            return ({
-                withError: true,
-                errorCode: validate,
-                body: null,
-            });
-        }
-        return ({
-            withError: false,
-            body: {
-                otpReference: body.otpReference,
-                otpToken: httpHeader.otpToken,
-                status: body.status,
-
-            },
-        });
-    }
-
-    confirmAbsherChangeMobileVerificationReq(req: ConfirmAbsherChangeMobileVerificationReqType) {
-        return ({
-            newMobileNumber: req.newMobileNumber,
-            otpReference: req.otpReference,
-            otpValue: req.otpValue,
-        });
-    }
-
-    confirmAbsherChangeMobileVerificationRes(res: any) {
-        const body = res.body;
-        const header = res.header;
-        const httpHeader = res.http_header;
-
-        const validate = this.validate(header);
-
-        if (validate !== null) {
-            return ({
-                withError: true,
-                errorCode: validate,
-                body: null,
-            });
-        }
-        return ({
-            withError: false,
-            body: {
-                status: body.status,
-
-            },
-        });
-    }
-
-    executeARBChangeMobileVerificationReq(req: ExecuteARBChangeMobileVerificationReqType) {
-        return ({
-            newMobileNumber: req.newMobileNumber,
-            poi: {
-                poiNumber: req.consumerId,
-                poiType: Util.Functions.GetIDType(req.consumerId),
-            },
-        });
-    }
-
-    executeARBChangeMobileVerificationRes(res: any) {
-        const body = res.body;
-        const header = res.header;
-        const httpHeader = res.http_header;
-
-        const validate = this.validate(header);
-
-        if (validate !== null) {
-            return ({
-                withError: true,
-                errorCode: validate,
-                body: null,
-            });
-        }
-        return ({
-            withError: false,
-            body: {
-                status: body.status,
-
-            },
-        });
-    }
-
-    validateMobileChangeReq(req: ValidateMobileChangeReqType) {
-        return ({
-            newMobileNumber: req.newMobileNumber,
-            poi: {
-                poiNumber: req.consumerId,
-                poiType: Util.Functions.GetIDType(req.consumerId),
-            },
-        });
-    }
-
-    validateMobileChangeRes(res: any) {
-        const body = res.body;
-        const header = res.header;
-        const httpHeader = res.http_header;
-
-        const validate = this.validate(header);
-
-        if (validate !== null) {
-            return ({
-                withError: true,
-                errorCode: validate,
-                body: null,
-            });
-        }
-        return ({
-            withError: false,
-            body: {
-                changeRule: body.changeRule,
-
-            },
-        });
-    }
-
-    changeMobileReq(req: ChangeMobileNumberReqType) {
-        return ({
-            newMobileNumber: req.newMobileNumber,
-            poi: {
-                poiNumber: req.consumerId,
-                poiType: Util.Functions.GetIDType(req.consumerId),
-            },
-        });
-    }
-
-    changeMobileRes(res: any) {
-        const body = res.body;
-        const header = res.header;
-        const httpHeader = res.http_header;
-
-        const validate = this.validate(header);
-
-        if (validate !== null) {
-            return ({
-                withError: true,
-                errorCode: validate,
-                body: null,
-            });
-        }
-        return ({
-            withError: false,
-            body: {},
-        });
-    }
-
-  consumerPrivilegeReq(req: ConsumerPrivilegeReqType) {
-    return ({
-
-      userName: req.userName,
-      password: req.password,
-
-
-    });
+  initiateAbsherChangeMobileVerificationReq(
+    req: InitiateAbsherChangeMobileVerificationReqType,
+  ) {
+    return {
+      newMobileNumber: req.newMobile,
+      poi: {
+        poiNumber: req.consumerId,
+        poiType: Util.Functions.GetIDType(req.consumerId),
+      },
+    };
   }
 
-  consumerPrivilegeRes(res: any): { body: ConsumerPrivilegeResType } & APIResponseType {
+  initiateAbsherChangeMobileVerificationRes(res: any) {
     const body = res.body;
     const header = res.header;
     const httpHeader = res.http_header;
@@ -914,13 +755,174 @@ class AuthenticationMapping {
     const validate = this.validate(header);
 
     if (validate !== null) {
-      return ({
+      return {
         withError: true,
         errorCode: validate,
         body: null,
-      });
+      };
     }
-    return ({
+    return {
+      withError: false,
+      body: {
+        otpReference: body.otpReference,
+        otpToken: httpHeader.otpToken,
+        status: body.status,
+      },
+    };
+  }
+
+  confirmAbsherChangeMobileVerificationReq(
+    req: ConfirmAbsherChangeMobileVerificationReqType,
+  ) {
+    return {
+      newMobileNumber: req.newMobileNumber,
+      otpReference: req.otpReference,
+      otpValue: req.otpValue,
+    };
+  }
+
+  confirmAbsherChangeMobileVerificationRes(res: any) {
+    const body = res.body;
+    const header = res.header;
+    const httpHeader = res.http_header;
+
+    const validate = this.validate(header);
+
+    if (validate !== null) {
+      return {
+        withError: true,
+        errorCode: validate,
+        body: null,
+      };
+    }
+    return {
+      withError: false,
+      body: {
+        status: body.status,
+      },
+    };
+  }
+
+  executeARBChangeMobileVerificationReq(
+    req: ExecuteARBChangeMobileVerificationReqType,
+  ) {
+    return {
+      newMobileNumber: req.newMobileNumber,
+      poi: {
+        poiNumber: req.consumerId,
+        poiType: Util.Functions.GetIDType(req.consumerId),
+      },
+    };
+  }
+
+  executeARBChangeMobileVerificationRes(res: any) {
+    const body = res.body;
+    const header = res.header;
+    const httpHeader = res.http_header;
+
+    const validate = this.validate(header);
+
+    if (validate !== null) {
+      return {
+        withError: true,
+        errorCode: validate,
+        body: null,
+      };
+    }
+    return {
+      withError: false,
+      body: {
+        status: body.status,
+      },
+    };
+  }
+
+  validateMobileChangeReq(req: ValidateMobileChangeReqType) {
+    return {
+      newMobileNumber: req.newMobileNumber,
+      poi: {
+        poiNumber: req.consumerId,
+        poiType: Util.Functions.GetIDType(req.consumerId),
+      },
+    };
+  }
+
+  validateMobileChangeRes(res: any) {
+    const body = res.body;
+    const header = res.header;
+    const httpHeader = res.http_header;
+
+    const validate = this.validate(header);
+
+    if (validate !== null) {
+      return {
+        withError: true,
+        errorCode: validate,
+        body: null,
+      };
+    }
+    return {
+      withError: false,
+      body: {
+        changeRule: body.changeRule,
+      },
+    };
+  }
+
+  changeMobileReq(req: ChangeMobileNumberReqType) {
+    return {
+      newMobileNumber: req.newMobileNumber,
+      poi: {
+        poiNumber: req.consumerId,
+        poiType: Util.Functions.GetIDType(req.consumerId),
+      },
+    };
+  }
+
+  changeMobileRes(res: any) {
+    const body = res.body;
+    const header = res.header;
+    const httpHeader = res.http_header;
+
+    const validate = this.validate(header);
+
+    if (validate !== null) {
+      return {
+        withError: true,
+        errorCode: validate,
+        body: null,
+      };
+    }
+    return {
+      withError: false,
+      body: {},
+    };
+  }
+
+  consumerPrivilegeReq(req: ConsumerPrivilegeReqType) {
+    return {
+      userName: req.userName,
+      password: req.password,
+    };
+  }
+
+  consumerPrivilegeRes(
+    res: any,
+  ): {body: ConsumerPrivilegeResType} & APIResponseType {
+    const body = res.body;
+    const header = res.header;
+    const httpHeader = res.http_header;
+
+    const validate = this.validate(header);
+
+    if (validate !== null) {
+      return {
+        withError: true,
+        errorCode: validate,
+        body: null,
+      };
+    }
+    return {
       withError: false,
       body: {
         userId: body.userId,
@@ -930,9 +932,8 @@ class AuthenticationMapping {
         email: body.email,
         partyId: body.partyId,
       },
-    });
+    };
   }
-
 }
 
 export default AuthenticationMapping;

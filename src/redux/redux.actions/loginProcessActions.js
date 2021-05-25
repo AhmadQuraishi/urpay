@@ -1,5 +1,5 @@
 // @flow
-import type {LoginProcessDataType} from "../types";
+import type {LoginProcessDataType} from '../types';
 
 export const UPDATE_LOGIN_PROCESS_DATA = 'update-login-process-data';
 export const CLEAR_LOGIN_PROCESS_DATA = 'clear-login-process-data';
@@ -12,9 +12,9 @@ export const CLEAR_LOGIN_PROCESS_DATA = 'clear-login-process-data';
  * @constructor
  */
 export const SetLoginProcessDataAction = (data: LoginProcessDataType) => {
-    return ({type: UPDATE_LOGIN_PROCESS_DATA, payload: data});
-}
+  return {type: UPDATE_LOGIN_PROCESS_DATA, payload: data};
+};
 
 export const ClearLoginProcessDataAction = () => {
-    return ({type: CLEAR_LOGIN_PROCESS_DATA, payload: null});
-}
+  return {type: CLEAR_LOGIN_PROCESS_DATA, payload: null};
+};

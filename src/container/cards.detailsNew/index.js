@@ -1,25 +1,14 @@
 // @flow
 import * as React from 'react';
-import {Animated, View, Text, ScrollView} from 'react-native';
-import Passcode from '../../components/Passcode';
-import {Loader} from '../../components/Loader';
+import {ScrollView, View} from 'react-native';
 import API from '../../api';
 import {SetToast} from '../../redux/redux.actions/setToast';
-import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
 import {Util} from '../../util';
 import {useTranslation} from 'react-i18next';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useDispatch, useSelector} from 'react-redux';
-import {PrivateRoutes, PublicRoutes} from '../../routes/RoutesList';
 import {AppStyles} from '../../App.style';
 import {AppHeader} from '../../components/AppHeader';
-import {Tabs} from '../../components/Tabs';
-import {Cards_CreditCard2} from '../../components/Cards.CreditCard2';
-import {Cards_Pockets} from '../cards.pockets';
-import style from '../cards/style';
-import {Field} from 'formik';
-import i18n from '../../i18next/i18n';
-import Button from '../../components/Button';
 import {Cards_Management} from '../cards.management';
 import {Cards_Actions} from '../cards.actions';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
@@ -109,7 +98,10 @@ export const Card_Details = (props: Props) => {
             style={{borderTopWidth: 1, borderTopColor: AppStyles.base_color_7}}>
             {cardsDetails.accountDetailsList.length > 0 && (
               <Cards_Management
-                accountNumber={[0].accountDetails.accountNumber}
+                accountNumber={
+                  cardsDetails.accountDetailsList[0].accountDetails
+                    .accountNumber
+                }
                 vPan={
                   cardsDetails.cardDetailsList[0].cardDetails
                     .responseCardIdentifier.vPan

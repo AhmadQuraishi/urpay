@@ -6,12 +6,11 @@
 	<string>development</string>
 	<key>com.apple.developer.in-app-payments</key>
 	<array>
-		<string>merchant.org.reactjs.native.RAJHI</string>
+		<string>merchant.com.alrajhi.applepay</string>
+		<string>merchant.sa.com.alrajhibank.securepayments</string>
 	</array>
 	<key>com.apple.developer.pass-type-identifiers</key>
-	<array>
-		<string>$(TeamIdentifierPrefix)*</string>
-	</array>
+	<array/>
 	<key>com.apple.developer.payment-pass-provisioning</key>
 	<true/>
 	<key>keychain-access-groups</key>

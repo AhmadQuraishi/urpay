@@ -12,48 +12,70 @@ import {PrivateRoutes} from '../../routes/RoutesList';
 import {useNavigation} from '@react-navigation/core';
 
 type Props = {
-    topupRef: *,
+  topupRef: *,
 };
 export const Dashboard_Accounts = (props: Props) => {
-    const navigation = useNavigation();
-    const reduxState: ReducerTypes = useSelector(state => state);
+  const navigation = useNavigation();
+  const reduxState: ReducerTypes = useSelector((state) => state);
 
-    const addMoney = () => {
-        DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS);
-    };
+  const addMoney = () => {
+    DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS);
+  };
 
-    const sendMoney = () => {
-        navigation.push(PrivateRoutes.DASHBOARD.SEND_MONEY);
-    };
+  const sendMoney = () => {
+    navigation.push(PrivateRoutes.DASHBOARD.SEND_MONEY);
+  };
 
-    const cardContent = (index: number): * => {
-        return (
-            <View style={style.cardContent}>
-                <View style={style.cardContentContainer}>
-                    <Button label={'Add Money'} icon={'ArrowDownWithLine'} action={addMoney} type={'primary'}
-                            style={{width: '49%'}}/>
-                    <Button label={'Send Money'} icon={'ArrowUpWithLine'} action={sendMoney} type={'primary'}
-                            style={{width: '49%'}}/>
-                </View>
-            </View>
-        );
-    };
-
-    const cardListContainer = () => {
-        return (
-            <Card_Main_Container style={{width: '100%', height: '100%'}}
-                                 leftTitleBottom={Util.Functions.MoneyFormat(reduxState.UserDetails.availableBalance)}
-                                 leftTitleBottomExt={'SAR'}
-                                 leftTitleTop={'Main Account'}
-                                 rightTitleTop={''}/>
-        );
-    };
-
+  const cardContent = (index: number): * => {
     return (
-        <View>
-            <CardsSlider style={{marginTop: 20}} cardHeight={120}
-                         cardsList={[{id: reduxState.UserDetails.wallets[0].id, component: cardListContainer}]}
-                         contentList={[cardContent, cardContent, cardContent, cardContent]}/>
+      <View style={style.cardContent}>
+        <View style={style.cardContentContainer}>
+          <Button
+            label={'Add Money'}
+            icon={'ArrowDownWithLine'}
+            action={addMoney}
+            type={'primary'}
+            style={{width: '49%'}}
+          />
+          <Button
+            label={'Send Money'}
+            icon={'ArrowUpWithLine'}
+            action={sendMoney}
+            type={'primary'}
+            style={{width: '49%'}}
+          />
         </View>
+      </View>
     );
+  };
+
+  const cardListContainer = () => {
+    return (
+      <Card_Main_Container
+        style={{width: '100%', height: '100%'}}
+        leftTitleBottom={Util.Functions.MoneyFormat(
+          reduxState.UserDetails.availableBalance,
+        )}
+        leftTitleBottomExt={'SAR'}
+        leftTitleTop={'Main Account'}
+        rightTitleTop={''}
+      />
+    );
+  };
+
+  return (
+    <View>
+      <CardsSlider
+        style={{marginTop: 20}}
+        cardHeight={120}
+        cardsList={[
+          {
+            id: reduxState.UserDetails.wallets[0].id,
+            component: cardListContainer,
+          },
+        ]}
+        contentList={[cardContent, cardContent, cardContent, cardContent]}
+      />
+    </View>
+  );
 };

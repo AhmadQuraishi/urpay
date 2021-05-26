@@ -14,43 +14,54 @@ import Button from '../../components/Button';
 import {useTranslation} from 'react-i18next';
 
 type Props = {
-    id: string,
-    type: 'Android' | 'IOS',
-    name: string,
-    dateTime: string,
-    removeAction: (id: string)=>void
+  id: string,
+  type: 'Android' | 'IOS',
+  name: string,
+  dateTime: string,
+  removeAction: (id: string) => void,
 };
 export const ManageDevices_Item = (props: Props) => {
-    const {t} = useTranslation();
+  const {t} = useTranslation();
 
-    console.log('-->', props.type);
-    const getLogo = () => {
-        if (props.type === 'IOS') {
-            return 'IOS';
-        } else {
-            return 'Android';
-        }
-    };
+  console.log('-->', props.type);
+  const getLogo = () => {
+    if (props.type === 'IOS') {
+      return 'IOS';
+    } else {
+      return 'Android';
+    }
+  };
 
-    return (
-        <View style={style.item}>
-            <CircleIconView type={'icon'} icon={{name: getLogo(), color: 'black'}}
-                            size={40}/>
-            <View style={style.item_name}>
-                <Text size={5} numberOfLines={1} weight={'regular'} style={{color: AppStyles.base_color_1}}>
-                    {props.name}
-                </Text>
-                <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
-                    {Util.Functions.DateTimeFormat(new Date(props.dateTime), true, true)}
-                </Text>
-            </View>
-            {
-                getUniqueId() !== props.id &&
-                <View style={style.item_leftIconsContainer}>
-                    <Button label={t('profile.remove')} action={props.removeAction} type={'tertiary'}
-                            style={style.actionButt} fontStyle={style.actionButtLabel}/>
-                </View>
-            }
+  return (
+    <View style={style.item}>
+      <CircleIconView
+        type={'icon'}
+        icon={{name: getLogo(), color: 'black'}}
+        size={40}
+      />
+      <View style={style.item_name}>
+        <Text
+          size={5}
+          numberOfLines={1}
+          weight={'regular'}
+          style={{color: AppStyles.base_color_1}}>
+          {props.name}
+        </Text>
+        <Text size={3} weight={'light'} style={{color: AppStyles.base_color_5}}>
+          {Util.Functions.DateTimeFormat(new Date(props.dateTime), true, true)}
+        </Text>
+      </View>
+      {getUniqueId() !== props.id && (
+        <View style={style.item_leftIconsContainer}>
+          <Button
+            label={t('profile.remove')}
+            action={props.removeAction}
+            type={'tertiary'}
+            style={style.actionButt}
+            fontStyle={style.actionButtLabel}
+          />
         </View>
-    );
+      )}
+    </View>
+  );
 };

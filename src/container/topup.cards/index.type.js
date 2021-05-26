@@ -1,6 +1,7 @@
 // @flow
 
 import ""
+
 type _cardPages = 'addNewCard' | 'addNewCardConfirm' | 'addNewCardResult';
 export type Topup_CardsContextType = {
     close: ()=>void,
@@ -15,7 +16,8 @@ export type Topup_CardsContextType = {
         },
         cardPage: _cardPages,
         setCardPage: (page: _cardPages)=>void,
-        Initiation:{InitiationData:{
+        Initiation: {
+            InitiationData: {
                 cardNetwork: string,
                 cardNum: string,
                 cardHolderName: string,
@@ -25,27 +27,29 @@ export type Topup_CardsContextType = {
                 savedCardInfo: {
                     cardId: string,
                     cvv2: string,
-                  maskedCardNumber:string
+                    maskedCardNumber: string
                 },
                 saveCardFlag?: string
             },
-        setInitiationData:({
-                txnRequestType: string,
-                amt: number,
-                currency: string,
-                cardNetwork: string,
-                cardNum: string,
-                cardHolderName: string,
-                cvv2: string,
-                expiryDate: string,
-                displayNumber: string,
-                type: string,
-                savedCardInfo: {
-                    cardId: string,
-                    cvv2: string,
-                  maskedCardNumber
-                },
-                saveCardFlag?: string})=>void}
+            setInitiationData: ({
+                                    txnRequestType: string,
+                                    amt: number,
+                                    currency: string,
+                                    cardNetwork: string,
+                                    cardNum: string,
+                                    cardHolderName: string,
+                                    cvv2: string,
+                                    expiryDate: string,
+                                    displayNumber: string,
+                                    type: string,
+                                    savedCardInfo: {
+                                        cardId: string,
+                                        cvv2: string,
+                                        maskedCardNumber
+                                    },
+                                    saveCardFlag?: string
+                                })=>void
+        }
 
 
     }

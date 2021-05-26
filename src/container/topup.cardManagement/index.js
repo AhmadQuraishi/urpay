@@ -12,39 +12,49 @@ import {Topup_CardManagementAddCard} from './addCard';
 import {AppStyles} from '../../App.style';
 import {Cards_MultipleCreditCardsSelection} from '../../components/Cards.MultipleCrediCardSelection';
 
-
 type Props = {};
 export const Topup_CardManagement = (props: Props) => {
-    const modalRef = React.useRef<Modalize>(null);
-    const deviceHeight = React.useRef(Dimensions.get('window').height).current;
+  const modalRef = React.useRef<Modalize>(null);
+  const deviceHeight = React.useRef(Dimensions.get('window').height).current;
 
-    const goBack = React.useCallback(() => {
+  const goBack = React.useCallback(() => {}, []);
 
-    }, []);
+  const addNewCardAction = React.useCallback(() => {
+    modalRef.current?.open();
+  }, []);
 
-    const addNewCardAction = React.useCallback(() => {
-        modalRef.current?.open();
-    }, []);
+  const closeAddNewCard = React.useCallback(() => {
+    modalRef.current?.close();
+  }, []);
 
-    const closeAddNewCard = React.useCallback(() => {
-        modalRef.current?.close();
-    }, []);
-
-    return (
-        <View style={style.pageContainer}>
-            <AppHeader headerText={'Cards'} leftIcon={{icon: 'back', action: goBack}}/>
-            <View style={style.topHeader}/>
-            <View style={{marginTop: -100}}>
-                <Cards_MultipleCreditCardsSelection/>
-            </View>
-            <PageContainer bgColor={AppStyles.body_bg_color_4}>
-                <Button_IconButton width={null} text={'Add New Card'} onPress={addNewCardAction}/>
-            </PageContainer>
-            <Modalize ref={modalRef} modalHeight={deviceHeight - 100}
-                      modalStyle={{flex: 1, backgroundColor: AppStyles.body_bg_color_1}} childrenStyle={{flex: 1}}
-                      scrollViewProps={{scrollEnabled: false, contentContainerStyle: {flex: 1}}}>
-                <Topup_CardManagementAddCard close={closeAddNewCard}/>
-            </Modalize>
-        </View>
-    );
+  return (
+    <View style={style.pageContainer}>
+      <AppHeader
+        headerText={'Cards'}
+        leftIcon={{icon: 'back', action: goBack}}
+      />
+      <View style={style.topHeader} />
+      <View style={{marginTop: -100}}>
+        <Cards_MultipleCreditCardsSelection />
+      </View>
+      <PageContainer bgColor={AppStyles.body_bg_color_4}>
+        <Button_IconButton
+          width={null}
+          text={'Add New Card'}
+          onPress={addNewCardAction}
+        />
+      </PageContainer>
+      <Modalize
+        ref={modalRef}
+        modalHeight={deviceHeight - 100}
+        modalStyle={{flex: 1, backgroundColor: AppStyles.body_bg_color_1}}
+        childrenStyle={{flex: 1}}
+        scrollViewProps={{
+          scrollEnabled: false,
+          contentContainerStyle: {flex: 1},
+        }}>
+        <Topup_CardManagementAddCard close={closeAddNewCard} />
+      </Modalize>
+    </View>
+  );
 };

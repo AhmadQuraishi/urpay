@@ -1,5 +1,6 @@
 // @flow
-export const SET_NOTIFICATIONS_COUNTER_ACTION = 'set-notifications-counter-action';
+export const SET_NOTIFICATIONS_COUNTER_ACTION =
+  'set-notifications-counter-action';
 
 /**
  * Set notifications counter, will be used whenever we need to update the notification counter.
@@ -7,8 +8,10 @@ export const SET_NOTIFICATIONS_COUNTER_ACTION = 'set-notifications-counter-actio
  *
  * @constructor
  */
-function SetNotificationsCounter(counter: number): { type: string, payload: any } {
-    return ({type: SET_NOTIFICATIONS_COUNTER_ACTION, payload: counter});
+function SetNotificationsCounter(
+  counter: number,
+): {type: string, payload: any} {
+  return {type: SET_NOTIFICATIONS_COUNTER_ACTION, payload: counter};
 }
 
 export default SetNotificationsCounter;

@@ -6,29 +6,31 @@ import {useNavigation} from '@react-navigation/core';
 import {PrivateRoutes} from '../../routes/RoutesList';
 
 type Props = {
-    onClose: ()=>void,
-    iban: string,
-    fullName: string,
-    relationShip: string,
-    bankCode: string,
-    bankName: string,
+  onClose: () => void,
+  iban: string,
+  fullName: string,
+  relationShip: string,
+  bankCode: string,
+  bankName: string,
 };
 export const Beneficiary_Send = (props: Props) => {
-    const navigation = useNavigation();
+  const navigation = useNavigation();
 
-    const closeTxn = () => {
-        props.onClose();
-    };
-    return (
-        <TransferProcess transferType={'toBeneficiary'}
-                         amount={null}
-                         sendTo={{
-                             iban: props.iban,
-                             fullName: props.fullName,
-                             relationShip: props.relationShip,
-                             bankCode: props.bankCode,
-                             bankName: props.bankName,
-                         }}
-                         close={closeTxn}/>
-    );
+  const closeTxn = () => {
+    props.onClose();
+  };
+  return (
+    <TransferProcess
+      transferType={'toBeneficiary'}
+      amount={null}
+      sendTo={{
+        iban: props.iban,
+        fullName: props.fullName,
+        relationShip: props.relationShip,
+        bankCode: props.bankCode,
+        bankName: props.bankName,
+      }}
+      close={closeTxn}
+    />
+  );
 };

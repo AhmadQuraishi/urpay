@@ -1,32 +1,31 @@
 // @flow
-import * as React from "react";
-import { View } from "react-native";
-import { BlurView } from "@react-native-community/blur";
-import { Platform } from "react-native";
+import * as React from 'react';
+import {View} from 'react-native';
+import {BlurView} from '@react-native-community/blur';
+import {Platform} from 'react-native';
 
 type Props = {
   style: any,
-  type: "light" | "dark",
+  type: 'light' | 'dark',
   blurAmount: number,
-  withBlure: boolean
-
+  withBlure: boolean,
 };
 export const BlurContainer = (props: Props) => {
-  if (Platform.OS === "android" && props.withBlure !== true) {
+  if (Platform.OS === 'android' && props.withBlure !== true) {
     return (
-      <View style={[props.style, { background: "transparent" }]}>
+      <View style={[props.style, {background: 'transparent'}]}>
         {props.children}
       </View>
     );
   }
 
   return (
-    <View style={{ flex: 1 }}>
+    <View style={{flex: 1}}>
       <BlurView
         style={props.style}
         blurType={props.type}
         blurAmount={props.blurAmount}
-        reducedTransparencyFallbackColor={"white"}
+        reducedTransparencyFallbackColor={'white'}
       />
       {props.children}
     </View>
@@ -34,5 +33,5 @@ export const BlurContainer = (props: Props) => {
 };
 BlurContainer.defaultProps = {
   blurAmount: 10,
-  type: "light",
+  type: 'light',
 };

@@ -31,7 +31,8 @@ import type {
   APIResponseStructureType,
   APIResponseType,
 } from '../util/types';
-import type {LOVReqType} from './general.types';
+import type {AddToApplePayReqType, LOVReqType} from './general.types';
+import type {AmendMoneygramReqType} from './moneygram.types';
 
 class GeneralMapping {
   validate: (res: APIResponseStructureType) => *;
@@ -148,6 +149,34 @@ class GeneralMapping {
         nameAr: x.nameAr,
         nameEn: x.nameEn,
       })),
+    };
+  }
+
+  addToApplePayReq(req: AddToApplePayReqType) {
+    return {
+      nonce: req.nonce,
+      nonceSignature: req.nonceSignature,
+      apexCertificates: req.apexCertificates,
+      networkName: req.networkName || 'Visa',
+      vpan: req.vpan,
+      productType: req.productType,
+    };
+  }
+
+  addToApplePayRes(res) {
+    const body = res.body;
+    const header = res.header;
+    const validate = this.validate(header);
+    if (validate !== null) {
+      return {
+        withError: true,
+        errorCode: validate,
+        body: null,
+      };
+    }
+    return {
+      withError: false,
+      body: body,
     };
   }
 }

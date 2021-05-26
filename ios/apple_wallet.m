@@ -10,5 +10,6 @@
 #import "React/RCTViewManager.h"
 
 @interface RCT_EXTERN_MODULE(AppleWallet, NSObject)
-RCT_EXTERN_METHOD(TestPrint:(NSString *) text callback:(RCTResponseSenderBlock *)successCallback)
+RCT_EXTERN_METHOD(Initiate:(NSString *)name cardSuffix:(NSString *)cardSuffix callback:(RCTResponseSenderBlock *)successCallback)
+RCT_EXTERN_METHOD(CheckAvailability:(RCTResponseSenderBlock *)successCallback)
 @end

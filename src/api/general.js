@@ -6,6 +6,7 @@ import type {APIConstantsInterface} from './_constants.types';
 import type {getMostViewedReqType} from './helpCenter.types';
 import GeneralMapping from './general.mapping';
 import type {
+  AddToApplePayReqType,
   GetBanksListReqType,
   GetPromotionsListReqType,
   LOVReqType,
@@ -23,7 +24,7 @@ class General extends GeneralMapping {
   }
 
   async consumerContactsFilter(req: ConsumerContactsFilterReqType): Promise<> {
-    const FUNCTION_URL = `v1/consumers/mobiles/filter`;
+    const FUNCTION_URL = 'v1/consumers/mobiles/filter';
     const requestData = this.consumerContactsFilterReq(req);
     const msgRqHdr: * = {};
     try {
@@ -43,7 +44,7 @@ class General extends GeneralMapping {
   }
 
   async getPromotionsList(req: GetPromotionsListReqType): any {
-    const FUNCTION_URL = `banners`;
+    const FUNCTION_URL = 'banners';
 
     const requestData = this.getPromotionsListReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -67,7 +68,7 @@ class General extends GeneralMapping {
   }
 
   async updateProfileImg(req: UpdateProfileImgReqType): any {
-    const FUNCTION_URL = `user-photos/uplodePhoto`;
+    const FUNCTION_URL = 'user-photos/uplodePhoto';
 
     const requestData = this.updateProfileImgReq(req);
     const msgRqHdr: APIHeaderType = {'Content-Type': 'multipart/form-data'};
@@ -91,7 +92,7 @@ class General extends GeneralMapping {
   }
 
   async getLOV(req: LOVReqType): any {
-    const FUNCTION_URL = `v1/lookups`;
+    const FUNCTION_URL = 'v1/lookups';
 
     const requestData = this.getLOVReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -114,7 +115,7 @@ class General extends GeneralMapping {
   }
 
   async getBanksList(req: GetBanksListReqType): any {
-    const FUNCTION_URL = `v1/banks`;
+    const FUNCTION_URL = 'v1/banks';
 
     const requestData = this.getBanksListReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -131,6 +132,28 @@ class General extends GeneralMapping {
         requestData,
       );
       return Promise.resolve(this.getBanksListRes(response));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  async addToApplePay(req: AddToApplePayReqType): any {
+    const FUNCTION_URL = 'v1/cards/apple-pay/provisioning';
+
+    const requestData = this.addToApplePayReq(req);
+    const msgRqHdr: APIHeaderType = {};
+
+    try {
+      const response = await this.CallAPI(
+        'post',
+        {
+          url: FUNCTION_URL,
+          type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+        },
+        requestData,
+        msgRqHdr,
+      );
+      return Promise.resolve(this.addToApplePayRes(response));
     } catch (e) {
       return Promise.reject(e);
     }

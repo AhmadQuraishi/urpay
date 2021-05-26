@@ -14,6 +14,7 @@ import {Cards_Actions} from '../cards.actions';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {SetVPanAction} from '../../redux/redux.actions/setCardsFlow';
+import {ButtonAddToWallet} from '../../components/Button.AddToWallet';
 
 type Props = {
   vPan: string,
@@ -47,7 +48,7 @@ export const Card_Details = (props: Props) => {
         console.log('_______________________________');
         console.log(
           'whats in card details list?',
-          response.body.cardDetailsList,
+          response.body.cardDetailsList[0].cardDetails,
         );
         console.log('_______________________________');
         dispatch(
@@ -84,6 +85,15 @@ export const Card_Details = (props: Props) => {
 
   const addNewCard = () => {};
 
+  const addToWallet = () => {
+    const cardSuffix = props.route.params.cards[0].cardDetails.responseCardIdentifier.maskedPan.substring(
+      props.route.params.cards[0].cardDetails.responseCardIdentifier.maskedPan
+        .length - 4,
+    );
+    const name = props.route.params.cards[0].cardDetails.embossingName;
+    Util.Functions.AddToAppleWallet(name, cardSuffix, (result) => {});
+  };
+
   return (
     <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
       <AppHeader
@@ -109,7 +119,10 @@ export const Card_Details = (props: Props) => {
                 priority={props.route.params.priority}
               />
             )}
-
+            <ButtonAddToWallet
+              onPress={() => {}}
+              size={Util.Functions.GetDeviceDimensions().width * 0.4}
+            />
             <Cards_Actions
               vPan={
                 cardsDetails.cardDetailsList[0].cardDetails

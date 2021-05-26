@@ -439,9 +439,9 @@ class Functions {
     lng: 'en' | 'ar' = 'en',
   ) {
     if (withTime === false) {
-      return moment(date).format(`MMM, DD YYYY`);
+      return moment(date).format('MMM, DD YYYY');
     } else {
-      return moment(date).format(`MMM DD YYYY  hh:mm:ss A`);
+      return moment(date).format('MMM DD YYYY  hh:mm:ss A');
     }
   }
 
@@ -1071,7 +1071,7 @@ class Functions {
     }
 
     if (QR.tipOrConvenienceIndecatorUser) {
-      tipOrConvenienceIndecator = `550201`;
+      tipOrConvenienceIndecator = '550201';
     }
 
     if (QR.ArName !== undefined) {
@@ -1323,7 +1323,7 @@ class Functions {
     if (obj.tampleteLanguage !== undefined) {
       obj.tampleteLanguage = getIDDATA(obj.tampleteLanguage, 'lang');
     }
-    obj['to'] = obj.PayloadFormatIndicator === '01' ? 'merchant' : 'consumer';
+    obj.to = obj.PayloadFormatIndicator === '01' ? 'merchant' : 'consumer';
 
     if (isValid) {
       return obj;
@@ -1512,38 +1512,38 @@ class Functions {
 
   GetTransactionListData(txnData: any) {
     /*
-                //first one is the default for non know types
-                ----Pay Wallet / PAY_MOBILE /SEND_MONEY
-                    counterpartPartyNameAr - title
-                    transactionRequestType - sub-title
-                    LOGO - Text / IMG when available
-                    transactionType: 'credit" amount in black 'debit' in red with minus
-                    transactionDateAndTime: for date and time
-                ----PAY_STATIC_QR / PAY_DYNAMIC_QR
-                    counterpartPartyNameAr - title
-                    transactionRequestType - sub-title
-                    LOGO - Text / IMG when available
-                    transactionType: 'credit" amount in black 'debit' in red with minus
-                    transactionDateAndTime: for date and time
-                ----CIN_CARD_VISA / CIN_CARD_MASTER / CIN_CARD_MADA /CIN_APPLEPAY
-                    transactionRequestType - Title (from our translation  + cardSuffix)
-                    "Add Money" - Static value
-                    LOGO - Visa/master/mada/apple LOGO -- from our side
-                    transactionType: 'credit" amount in black 'debit' in red with minus
-                    transactionDateAndTime: for date and time
-                ----COUT_SARIE
-                    counterpartPartyNameAr - title
-                    transactionRequestType - sub-title
-                    LOGO - TEXT
-                    transactionType: 'credit" amount in black 'debit' in red with minus
-                    transactionDateAndTime: for date and time
-                ----COUT_BANK_ACCOUNT:
-                    counterpartIBAN - title
-                    transactionRequestType - sub-title
-                    LOGO - STATIC Icon
-                    transactionType: 'credit" amount in black 'debit' in red with minus
-                    transactionDateAndTime: for date and time
-                 */
+                                        //first one is the default for non know types
+                                        ----Pay Wallet / PAY_MOBILE /SEND_MONEY
+                                            counterpartPartyNameAr - title
+                                            transactionRequestType - sub-title
+                                            LOGO - Text / IMG when available
+                                            transactionType: 'credit" amount in black 'debit' in red with minus
+                                            transactionDateAndTime: for date and time
+                                        ----PAY_STATIC_QR / PAY_DYNAMIC_QR
+                                            counterpartPartyNameAr - title
+                                            transactionRequestType - sub-title
+                                            LOGO - Text / IMG when available
+                                            transactionType: 'credit" amount in black 'debit' in red with minus
+                                            transactionDateAndTime: for date and time
+                                        ----CIN_CARD_VISA / CIN_CARD_MASTER / CIN_CARD_MADA /CIN_APPLEPAY
+                                            transactionRequestType - Title (from our translation  + cardSuffix)
+                                            "Add Money" - Static value
+                                            LOGO - Visa/master/mada/apple LOGO -- from our side
+                                            transactionType: 'credit" amount in black 'debit' in red with minus
+                                            transactionDateAndTime: for date and time
+                                        ----COUT_SARIE
+                                            counterpartPartyNameAr - title
+                                            transactionRequestType - sub-title
+                                            LOGO - TEXT
+                                            transactionType: 'credit" amount in black 'debit' in red with minus
+                                            transactionDateAndTime: for date and time
+                                        ----COUT_BANK_ACCOUNT:
+                                            counterpartIBAN - title
+                                            transactionRequestType - sub-title
+                                            LOGO - STATIC Icon
+                                            transactionType: 'credit" amount in black 'debit' in red with minus
+                                            transactionDateAndTime: for date and time
+                                         */
     let showData: {
       id: string,
       title: string,
@@ -2208,7 +2208,7 @@ class Functions {
               value2: `1 SAR = ${txnData.moneygramTransactionInfo.exchangeRateApplied}`,
             },
             {
-              key1: `Transfer Fees (SAR)`,
+              key1: 'Transfer Fees (SAR)',
               value1:
                 txnData.moneygramTransactionInfo.sendAmountInfo.totalSendFees,
               key2: 'VAT (SAR)',
@@ -2361,9 +2361,9 @@ class Functions {
               value2: txnData.parentTransactionReferenceNumber,
             },
             {
-              key1: `Fees`,
+              key1: 'Fees',
               value1: 'FREE',
-              key2: `Vat`,
+              key2: 'Vat',
               value2: 'FREE',
             },
           ],
@@ -2925,6 +2925,16 @@ class Functions {
       default:
         return 'SA';
     }
+  }
+
+  AddToAppleWallet(name, cardSuffix, callback): boolean {
+    NativeModules.AppleWallet.CheckAvailability((result: boolean) => {
+      if (result === false) {
+        callback(false);
+        return;
+      }
+      NativeModules.AppleWallet.Initiate(name, cardSuffix, callback);
+    });
   }
 }
 

@@ -20,14 +20,19 @@ class AppleWallet:NSObject, RCTBridgeModule{
     var resultCallback:RCTResponseSenderBlock?=nil;
   
   @objc
-    func TestPrint(_ text:NSString,  callback successCallback: @escaping RCTResponseSenderBlock) -> Void{
-    print(text);
-    //successCallback(["AHMEDDDDDDD"]);
+  func Initiate(_ name:NSString, cardSuffix:NSString, callback successCallback: @escaping RCTResponseSenderBlock) -> Void{
+    print(name,cardSuffix);
     resultCallback = successCallback;
-    IsPasskitAvailable();
-    InitiateRequest("khaled Jabari","2334");
-    
+    InitiateRequest(name as String,cardSuffix as String);
+
   }
+  
+  @objc
+  func CheckAvailability(_ successCallback: @escaping RCTResponseSenderBlock) -> Void{
+  successCallback([IsPasskitAvailable()])
+}
+
+  
   
   @objc
   func IsPasskitAvailable() -> Bool {
@@ -67,13 +72,7 @@ extension AppleWallet: PKAddPaymentPassViewControllerDelegate {
         generateRequestWithCertificateChain certificates: [Data],
         nonce: Data, nonceSignature: Data,
         completionHandler handler: @escaping (PKAddPaymentPassRequest) -> Void) {
-      
-        print("\n\nAdd Payment Pass View Controller ----- 1",nonce.base64EncodedString());
-        print("\n\nAdd Payment Pass View Controller ----- 2",nonceSignature.base64EncodedString());
-        print("\n\nAdd Payment Pass View Controller ----- 3",certificates[0].base64EncodedString());
-        print("\n\nAdd Payment Pass View Controller ----- 4",certificates[1].base64EncodedString());
-        
-        
+  
         var certificatesList = [String]()
         for key in certificates{
             print(key.base64EncodedString());
@@ -93,7 +92,6 @@ extension AppleWallet: PKAddPaymentPassViewControllerDelegate {
         _ controller: PKAddPaymentPassViewController,
         didFinishAdding pass: PKPaymentPass?,
         error: Error?) {
-        print("FINISHED")
         let delegate = UIApplication.shared.delegate as? AppDelegate
         delegate?.window.rootViewController?.dismiss(animated: true, completion: nil)
         // This method will be called when enroll process ends (with success / error)

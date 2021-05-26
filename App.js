@@ -118,9 +118,8 @@ class App extends React.Component<{}, StatesTypes> {
       Util.Functions.ChangeLanguage(Util.Constants.LANGUAGES.EN, false);
     }
 
-    //Native Module Test
-    NativeModules.AppleWallet.TestPrint('khaled Jabari', (result) => {
-      console.log('RESUSSUSUS: ', result);
+    Util.Functions.AddToAppleWallet('khaled jabari', '2233', (result) => {
+      console.log('RESUT: ', result);
     });
   }
 

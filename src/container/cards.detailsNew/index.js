@@ -60,7 +60,11 @@ export const Card_Details = (props: Props) => {
         setPriority(
           response.body.cardDetailsList[0].LinkedAccountsList[0].Priority,
         );
-
+        console.log('_______________CardAuth_______');
+        console.log(
+          response.body.cardDetailsList[0].cardDetails
+            .cardAuthorizationParameters,
+        );
         dispatch(
           SetVPanAction(
             response.body.cardDetailsList[0].cardDetails.responseCardIdentifier
@@ -94,7 +98,7 @@ export const Card_Details = (props: Props) => {
   };
 
   const addNewCard = () => {
-    // props.navigation.push(PrivateRoutes.CARDS.ADD_NEW);
+    props.navigation.push(PrivateRoutes.CARDS.ADD_NEW);
   };
 
   return (
@@ -102,17 +106,27 @@ export const Card_Details = (props: Props) => {
       <AppHeader
         headerText={t('cards.cards')}
         leftIcon={{icon: 'Back', action: goBack}}
-        rightIcon={{icon: 'Plus', action: addNewCard}}
+        // rightIcon={{icon: 'Plus', action: addNewCard}}
         style={{backgroundColor: AppStyles.primary_color_2}}
       />
       <ScrollView>
         {cardsDetails ? (
           <View
             style={{borderTopWidth: 1, borderTopColor: AppStyles.base_color_7}}>
-            {/*<CardNew onPress={()=>{}} cardNum={cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan}*/}
-            {/*     expireyDate={cardsDetails.cardDetailsList[0].cardDetails.expiryDate}*/}
-            {/*         cardHolderName={cardsDetails.cardDetailsList[0].cardDetails.embossingName}*/}
-            {/*         securityCode={"ee"} />*/}
+            {/*<CardNew*/}
+            {/*  onPress={() => {}}*/}
+            {/*  cardNum={*/}
+            {/*    cardsDetails.cardDetailsList[0].cardDetails*/}
+            {/*      .responseCardIdentifier.vPan*/}
+            {/*  }*/}
+            {/*  expireyDate={*/}
+            {/*    cardsDetails.cardDetailsList[0].cardDetails.expiryDate*/}
+            {/*  }*/}
+            {/*  cardHolderName={*/}
+            {/*    cardsDetails.cardDetailsList[0].cardDetails.embossingName*/}
+            {/*  }*/}
+            {/*  securityCode={'888'}*/}
+            {/*/>*/}
             {priority ? (
               <Cards_Management
                 accountNumber={
@@ -134,6 +148,22 @@ export const Card_Details = (props: Props) => {
                   .responseCardIdentifier.vPan
               }
               cardDetails={cardsDetails}
+              atm={
+                cardsDetails.cardDetailsList[0].cardDetails
+                  .cardAuthorizationParameters[0].position === '1'
+                  ? cardsDetails.cardDetailsList[0].cardDetails
+                      .cardAuthorizationParameters[0].value
+                  : cardsDetails.cardDetailsList[0].cardDetails
+                      .cardAuthorizationParameters[1].value
+              }
+              eComm={
+                cardsDetails.cardDetailsList[0].cardDetails
+                  .cardAuthorizationParameters[1].position === '3'
+                  ? cardsDetails.cardDetailsList[0].cardDetails
+                      .cardAuthorizationParameters[1].value
+                  : cardsDetails.cardDetailsList[0].cardDetails
+                      .cardAuthorizationParameters[0].value
+              }
               navigation={props.navigation}
               locked={locked}
               disabled={disabled}

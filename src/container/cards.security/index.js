@@ -38,7 +38,9 @@ export const Card_Security = (props: Props) => {
   const isFirstTime = React.useRef(false);
 
   React.useEffect(() => {
-    //   callAPI();
+    console.log(formState);
+    callAPI();
+    console.log(formState);
   }, []);
 
   React.useEffect(() => {
@@ -71,6 +73,23 @@ export const Card_Security = (props: Props) => {
     setFormState(formStateCopy);
   };
 
+  const startAction = (type, value) => {
+    isFirstTime.current = true;
+    let formStateCopy;
+    switch (type) {
+      case 'atm':
+        formStateCopy = {...formState, atm: value};
+        break;
+      case 'ecomm':
+        formStateCopy = {...formState, eComm: value};
+        break;
+      case 'countries':
+        formStateCopy = {...formState, allowedCountries: value};
+        break;
+    }
+    setFormState(formStateCopy);
+  };
+
   const switchlist = [
     {
       value: formState.atm,
@@ -86,7 +105,7 @@ export const Card_Security = (props: Props) => {
     // },
     {
       value: formState.eComm,
-      function: switcherAction.bind(this, 'ecomm'),
+      function: switcherAction.bind(this, 'eComm'),
       label: 'Online Transactions',
       desc: 'Allow payments for online transactions',
     },
@@ -145,24 +164,27 @@ export const Card_Security = (props: Props) => {
     countriesModalRef.current.onClose();
   };
 
-  const callAPI = async () => {
-    try {
-      const response = await API.API_Calls.Cards.cardRiskPreferencesInquiry({
-        cardId: props.route.params.vPan,
-      });
-      if (response.withError === true) {
-        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-        return;
-      } else {
-        setFormState({
-          atm: response.body.transactions.atm,
-          eComm: response.body.transactions.eComm,
-        });
-      }
-    } catch (e) {
-      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
-      return;
-    }
+  const callAPI = () => {
+    // try {
+    //   const response = await API.API_Calls.Cards.cardRiskPreferencesInquiry({
+    //     cardId: props.route.params.vPan,
+    //   });
+    //   if (response.withError === true) {
+    //     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+    //     return;
+    //   } else {
+    // let ss =
+
+    setFormState({
+      atm: props.route.params.atm,
+      eComm: props.route.params.eComm,
+    });
+
+    //   }
+    // } catch (e) {
+    //   dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
+    //   return;
+    // }
   };
 
   const goBack = () => {

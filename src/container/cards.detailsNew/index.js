@@ -45,6 +45,13 @@ export const Card_Details = (props: Props) => {
   const [priority, setPriority] = React.useState(null);
 
   React.useEffect(() => {
+    // cardsDetails.cardDetailsList[0].cardDetails.cardAuthorizationParameters[0]
+    //   .position;
+    console.log('props.route.params');
+    console.log(
+      props.route.params.cards[0].cardDetails.cardAuthorizationParameters,
+    );
+
     getCardDetails();
   }, []);
 
@@ -142,32 +149,39 @@ export const Card_Details = (props: Props) => {
               />
             ) : null}
 
-            <Cards_Actions
-              vPan={
-                cardsDetails.cardDetailsList[0].cardDetails
-                  .responseCardIdentifier.vPan
-              }
-              cardDetails={cardsDetails}
-              atm={
-                cardsDetails.cardDetailsList[0].cardDetails
-                  .cardAuthorizationParameters[0].position === '1'
-                  ? cardsDetails.cardDetailsList[0].cardDetails
-                      .cardAuthorizationParameters[0].value
-                  : cardsDetails.cardDetailsList[0].cardDetails
-                      .cardAuthorizationParameters[1].value
-              }
-              eComm={
-                cardsDetails.cardDetailsList[0].cardDetails
-                  .cardAuthorizationParameters[1].position === '3'
-                  ? cardsDetails.cardDetailsList[0].cardDetails
-                      .cardAuthorizationParameters[1].value
-                  : cardsDetails.cardDetailsList[0].cardDetails
-                      .cardAuthorizationParameters[0].value
-              }
-              navigation={props.navigation}
-              locked={locked}
-              disabled={disabled}
-            />
+            {cardsDetails ? (
+              <Cards_Actions
+                vPan={
+                  cardsDetails.cardDetailsList[0].cardDetails
+                    .responseCardIdentifier.vPan
+                }
+                cardDetails={cardsDetails}
+                cardAuth={
+                  props.route.params.cards[0].cardDetails
+                    .cardAuthorizationParameters
+                }
+                //     .cardAuthorizationParameter}
+                // atm={
+                //   cardsDetails.cardDetailsList[0].cardDetails
+                //     .cardAuthorizationParameters[0]?.position === '1'
+                //     ? cardsDetails.cardDetailsList[0].cardDetails
+                //         .cardAuthorizationParameters[0].value
+                //     : cardsDetails.cardDetailsList[0].cardDetails
+                //         .cardAuthorizationParameters[0].value
+                // }
+                // eComm={
+                //   cardsDetails.cardDetailsList[0].cardDetails
+                //     .cardAuthorizationParameters[1]?.position === '3'
+                //     ? cardsDetails.cardDetailsList[0].cardDetails
+                //         .cardAuthorizationParameters[1].value
+                //     : cardsDetails.cardDetailsList[0].cardDetails
+                //         .cardAuthorizationParameters[0].value
+                // }
+                navigation={props.navigation}
+                locked={locked}
+                disabled={disabled}
+              />
+            ) : null}
           </View>
         ) : (
           <ActivityIndicator />

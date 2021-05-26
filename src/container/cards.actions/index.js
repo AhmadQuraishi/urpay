@@ -26,21 +26,48 @@ export const Cards_Actions = (props: Props) => {
   const modalRef3 = React.useRef();
   const [showCardDetails, setShowCardDetails] = React.useState(false);
   const dispatch = useDispatch();
+  const [atm, setAtm] = React.useState();
+  const [eCom, setEcom] = React.useState();
 
   React.useEffect(() => {
-    console.log('props.cardDetails');
-    console.log(props.cardDetails.cardDetailsList[0].cardDetails);
+    props.cardAuth.map((elm) => {
+      switchCardAuthATMandEcom(elm);
+    });
   }, []);
 
+  const switchCardAuthATMandEcom = (cardAuth) => {
+    console.log('cardAuth_____((((______PPPPPP');
+    console.log(cardAuth.value);
+    switch (cardAuth.position) {
+      case 3:
+        if (cardAuth.value === '0') {
+          setAtm(false);
+        } else {
+          setAtm(true);
+        }
+        break;
+      case 1:
+        if (cardAuth.value === '0') {
+          setEcom(false);
+        } else {
+          setEcom(true);
+        }
+        break;
+    }
+  };
   const reorderCard = () => {
     dispatch(SetComingSoon(true));
     return;
   };
   const cardSecurity = () => {
+    console.log('BEEEEEEEEEP');
+    console.log(atm);
+    console.log(eCom);
+
     props.navigation.push(PrivateRoutes.CARDS.CARD_SECURITY, {
       vPan: props.vPan,
-      atm: props.atm,
-      eComm: props.eComm,
+      atm: atm,
+      eComm: eCom,
     });
   };
   const limits = () => {

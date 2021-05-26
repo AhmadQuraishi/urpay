@@ -256,58 +256,6 @@ const TransactionsListRoutes = () => {
         name={PRV_Routes.CARDS.ADD_NEW}
         component={Cards_AddNewCard}
       />
-      <StackNavigation.Screen
-        name={'walletTowalletTransfer'}
-        component={Card_WalletToWallet}
-      />
-      <StackNavigation.Screen
-        name={'card_security'}
-        component={Card_Security}
-      />
-      <StackNavigation.Screen
-        name={'change_pin_otp'}
-        component={Change_PinCode_OTP}
-      />
-      <StackNavigation.Screen
-        name={'change_pin_old_passcode'}
-        component={Change_PinCode_OLD_Passcode}
-      />
-      <StackNavigation.Screen
-        name={'change_pin_new_passcode'}
-        component={Change_PinCode_NEW_Passcode}
-      />
-      <StackNavigation.Screen
-        name={'change_pin_ConfirmPasscode'}
-        component={Change_PinCode_Passcode_Confirm}
-      />
-      <StackNavigation.Screen
-        name={'change_pin_success'}
-        component={Change_PinCode_Passcode_Success}
-      />
-      <StackNavigation.Screen
-        name={PRV_Routes.CARDS.CANCEL_CARD}
-        component={Card_Cancel}
-      />
-      <StackNavigation.Screen
-        name={PRV_Routes.CARDS.CANCEL_CARD_PASSCODE}
-        component={Cancel_Card_Passcode}
-      />
-      <StackNavigation.Screen
-        name={PRV_Routes.CARDS.UNLOCK_CARD}
-        component={Unlock_Card}
-      />
-      <StackNavigation.Screen
-        name={PRV_Routes.CARDS.LOCK_CARD}
-        component={Lock_Card}
-      />
-      <StackNavigation.Screen
-        name={PRV_Routes.CARDS.LOCK_CARD_PASSCODE}
-        component={Lock_Card_Passcode}
-      />
-      <StackNavigation.Screen
-        name={PRV_Routes.CARDS.TRANSACTION_DETAILS}
-        component={Cards_Transaction_Details}
-      />
     </StackNavigation.Navigator>
   );
 };

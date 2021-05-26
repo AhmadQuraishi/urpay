@@ -38,12 +38,16 @@ export const Card_Security = (props: Props) => {
   const isFirstTime = React.useRef(false);
 
   React.useEffect(() => {
-    console.log(formState);
+    console.log('props.route.params.eComm');
+    console.log(props.route.params.atm);
+    console.log(props.route.params.eComm);
+    //console.log(formState);
+    // setFormState({
+    //   atm: props.route.params.atm,
+    //   eComm: props.route.params.eComm,
+    // });
     callAPI();
-    console.log(formState);
-  }, []);
-
-  React.useEffect(() => {
+    console.log('formState');
     if (isFirstTime.current) {
       onSubmit();
     }
@@ -55,6 +59,8 @@ export const Card_Security = (props: Props) => {
   };
 
   const switcherAction = (type, value) => {
+    console.log('LKLKLKLKLKLKLK');
+    console.log(type, value);
     isFirstTime.current = true;
     let formStateCopy;
     switch (type) {
@@ -62,33 +68,33 @@ export const Card_Security = (props: Props) => {
         formStateCopy = {...formState, atm: value};
         onSubmit({position: 3, value: value});
         break;
-      case 'ecomm':
+      case 'eComm':
         formStateCopy = {...formState, eComm: value};
         onSubmit({position: 1, value: value});
         break;
-      case 'countries':
-        formStateCopy = {...formState, allowedCountries: value};
-        break;
+      // case 'countries':
+      //   formStateCopy = {...formState, allowedCountries: value};
+      //   break;
     }
     setFormState(formStateCopy);
   };
-
-  const startAction = (type, value) => {
-    isFirstTime.current = true;
-    let formStateCopy;
-    switch (type) {
-      case 'atm':
-        formStateCopy = {...formState, atm: value};
-        break;
-      case 'ecomm':
-        formStateCopy = {...formState, eComm: value};
-        break;
-      case 'countries':
-        formStateCopy = {...formState, allowedCountries: value};
-        break;
-    }
-    setFormState(formStateCopy);
-  };
+  //
+  // const startAction = (type, value) => {
+  //   isFirstTime.current = true;
+  //   let formStateCopy;
+  //   switch (type) {
+  //     case 'atm':
+  //       formStateCopy = {...formState, atm: value};
+  //       break;
+  //     case 'ecomm':
+  //       formStateCopy = {...formState, eComm: value};
+  //       break;
+  //     case 'countries':
+  //       formStateCopy = {...formState, allowedCountries: value};
+  //       break;
+  //   }
+  //   setFormState(formStateCopy);
+  // };
 
   const switchlist = [
     {
@@ -139,11 +145,13 @@ export const Card_Security = (props: Props) => {
   };
 
   const onSubmit = async (values: {position: number, value: string}) => {
+    console.log('values');
+    console.log(values);
     try {
       const response = await API.API_Calls.Cards.CardAuthParamUpdate({
         Vpan: props.route.params.vPan,
         AuthParamPosition: values.position,
-        AuthParamValue: values.value === true ? '0' : '1',
+        AuthParamValue: values.value === true ? '1' : '0',
       });
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -174,7 +182,9 @@ export const Card_Security = (props: Props) => {
     //     return;
     //   } else {
     // let ss =
-
+    console.log('props.route.params.eComm');
+    console.log(props.route.params.atm);
+    console.log(props.route.params.eComm);
     setFormState({
       atm: props.route.params.atm,
       eComm: props.route.params.eComm,
@@ -193,7 +203,7 @@ export const Card_Security = (props: Props) => {
 
   return (
     <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
-      {formState === null ? (
+      {formState.atm === null ? (
         <ActivityIndicator />
       ) : (
         <>

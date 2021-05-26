@@ -89,31 +89,33 @@ export const TransactionsList = (props: Props) => {
       />
 
       <PageContainer withScroll={false}>
-        <Card
-          onPress={viewCard}
-          style={{
-            marginBottom: 10,
-            paddingVertical: 20,
-            paddingHorizontal: 10,
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}>
-          <View>
-            <Text
-              size={6}
-              type={'label'}
-              style={{color: AppStyles.supporting_color_4}}>
-              View Cards
-            </Text>
-          </View>
-          <Icon
-            name={'RightArrow'}
-            width={20}
-            height={20}
-            fill={AppStyles.primary_color_3}
-          />
-        </Card>
+        {cardList ? (
+          <Card
+            onPress={viewCard}
+            style={{
+              marginBottom: 10,
+              paddingVertical: 20,
+              paddingHorizontal: 10,
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}>
+            <View>
+              <Text
+                size={6}
+                type={'label'}
+                style={{color: AppStyles.supporting_color_4}}>
+                View Cards
+              </Text>
+            </View>
+            <Icon
+              name={'RightArrow'}
+              width={20}
+              height={20}
+              fill={AppStyles.primary_color_3}
+            />
+          </Card>
+        ) : null}
 
         {isWalletAccountSelected === true ? (
           <_WalletTransactions />

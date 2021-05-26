@@ -1,6 +1,6 @@
 // @flow
 
-import ""
+import '';
 
 type _cardPages = 'addNewCard' | 'addNewCardConfirm' | 'addNewCardResult';
 export type Topup_CardsContextType = {

@@ -71,8 +71,8 @@ type Props = {
   //this is the exchange rate in case of some transaction types ex: moneygram
   exchangeRate: number,
   /*this will be used in case we need to show a message.
-      ex:when we try to send a money for non URPay mobile
-      * */
+    ex:when we try to send a money for non URPay mobile
+    * */
   message: string,
   action: (
     enteredAmt: string,

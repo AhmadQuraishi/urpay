@@ -473,11 +473,11 @@ class Pages_ContactsList extends React.Component<Props, State> {
             )}
           {
             /*show "not found" in case of
-                                     search result is zero
-                                    * and userDetails is null
-                                      and there is no loading.
-                                      -- Note: we are searching locally first then we did a call for the BE to check
-                                      if the user is available as URPay */
+                         search result is zero
+                        * and userDetails is null
+                          and there is no loading.
+                          -- Note: we are searching locally first then we did a call for the BE to check
+                          if the user is available as URPay */
             this.state.filteredContacts?.length === 0 &&
               this.state.URPayUserDetails === null &&
               this.state.loadingURPayDetails === false && (

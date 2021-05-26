@@ -9,6 +9,8 @@ const CardsFlow = (state = null, action) => {
     return {...(state || {}), oldPinCode: action.payload};
   } else if (action.type === SET_NEWPIN_ACTION) {
     return {...(state || {}), newPinCode: action.payload};
-  } else return state;
+  } else{
+    return state;
+  }
 };
 export default CardsFlow;

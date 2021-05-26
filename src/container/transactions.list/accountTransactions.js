@@ -3,15 +3,9 @@ import * as React from 'react';
 import {View} from 'react-native';
 import {Util} from '../../util';
 import {AppStyles} from '../../App.style';
-import style from './accountTransactions.style';
 import {ListView_FlatListItemTransactional} from '../../components/listView.FlatListItemTransactional';
-import Card from '../../components/Card';
-import Text from '../../components/Text';
-import {Button_Icon} from '../../components/Button.Icon';
-import {Tabs} from '../../components/Tabs';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {ListView} from '../../components/ListView';
-import {TransactionSearch} from './search';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import API from '../../api';
 import {SetToast} from '../../redux/redux.actions/setToast';
@@ -183,7 +177,6 @@ export const _AccountTransactions = (props: Props) => {
     );
   };
 
-  console.log('DATAAAAAA: \n', data);
   return (
     <View>
       {/*<Card style={style.mainContainer}>*/}

@@ -53,6 +53,7 @@ export const Dashboard_Accounts = (props: Props) => {
     return (
       <Card_Main_Container
         style={{width: '100%', height: '100%'}}
+        withRemove={false}
         leftTitleBottom={Util.Functions.MoneyFormat(
           reduxState.UserDetails.availableBalance,
         )}

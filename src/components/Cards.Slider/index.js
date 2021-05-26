@@ -1,12 +1,11 @@
 // @flow
 import * as React from 'react';
-import {View, ScrollView, FlatList, Animated} from 'react-native';
+import {Animated, FlatList, View} from 'react-native';
 import style from './style';
 import {Util} from '../../util';
-import Text from '../Text';
-import {AppStyles} from '../../App.style';
 import {Indicator} from './indicator';
 import {CardSliderContentContainer} from './contentContainer';
+import Carousel from 'react-native-snap-carousel';
 
 type Props = {
   cardHeight: number,
@@ -23,7 +22,6 @@ export const CardsSlider = (props: Props): * => {
   const screenWidth = React.useRef(Util.Functions.GetDeviceDimensions().width)
     .current;
   const topCardWidth = screenWidth * 0.6;
-  const flatListRef = React.useRef();
   const scrollAnimationRef = React.useRef(new Animated.Value(0)).current;
   const lastScrollOffset = React.useRef(0);
   const offsetDirection = React.useRef<'right' | 'left'>('right');
@@ -33,16 +31,6 @@ export const CardsSlider = (props: Props): * => {
       props.onCardChange(selectedIndex);
     }
   }, [selectedIndex]);
-
-  React.useEffect(() => {
-    if (flatListRef) {
-      flatListRef.current?.scrollToIndex({
-        animated: true,
-        index: 1,
-        viewPosition: 0.5,
-      });
-    }
-  }, [flatListRef]);
 
   const renderItem = ({item, index}) => {
     const itemLocation = topCardWidth * index;
@@ -55,99 +43,49 @@ export const CardsSlider = (props: Props): * => {
           {
             width: topCardWidth,
             height: props.cardHeight || 100,
-            transform: [
-              {
-                scale: scrollAnimationRef.interpolate({
-                  inputRange: [
-                    itemLocation - padding * 2,
-                    itemLocation - padding,
-                    itemLocation + padding * 2,
-                  ],
-                  outputRange: [0.8, 1, 0.8],
-                  extrapolate: 'clamp',
-                }),
-              },
-            ],
+            // transform: [
+            //   {
+            //     scale: scrollAnimationRef.interpolate({
+            //       inputRange: [
+            //         itemLocation - padding * 2,
+            //         itemLocation - padding,
+            //         itemLocation + padding * 2,
+            //       ],
+            //       outputRange: [0.8, 1, 0.8],
+            //       extrapolate: 'clamp',
+            //     }),
+            //   },
+            // ],
           },
         ]}>
         <Item id={item.id} />
       </Animated.View>
     );
   };
-  const getItemLayout = (data, index) => {
-    return {length: topCardWidth, offset: topCardWidth * index, index};
-  };
-  const setDirection = ({nativeEvent}) => {
-    if (nativeEvent.contentOffset.x > lastScrollOffset.current) {
-      offsetDirection.current = 'right';
-    } else {
-      offsetDirection.current = 'left';
-    }
-    lastScrollOffset.current = nativeEvent.contentOffset.x;
+  const selectedItem = (index: number) => {
+    setSelectedIndex(index);
+    props.onCardChange(index);
   };
 
-  const onScrollEnd = ({nativeEvent}) => {
-    const padding = (screenWidth - topCardWidth) / 2;
-    const xPosition = nativeEvent.contentOffset.x;
-    let index;
-    if (offsetDirection.current === 'left') {
-      //going left. round down
-      index = Math.floor((xPosition + padding) / topCardWidth);
-    } else {
-      index = Math.ceil((xPosition + padding) / topCardWidth);
-    }
-
-    const lastCardIndex = props.cardsList.length - 1;
-    Util.Functions.LayoutAnimation('easeInEaseOut');
-    if (index > lastCardIndex) {
-      flatListRef.current?.scrollToIndex({
-        animated: true,
-        index: lastCardIndex,
-        viewPosition: 0.5,
-      });
-      setSelectedIndex(lastCardIndex);
-    } else {
-      flatListRef.current?.scrollToIndex({
-        animated: true,
-        index: index < 0 ? 0 : index,
-        viewPosition: 0.5,
-      });
-      setSelectedIndex(index < 0 ? 0 : index);
-    }
-  };
   const RenderCardsList = () => {
-    if (props.cardsList.length === 1) {
-      return renderItem({item: props.cardsList[0], index: 0});
-    }
     return (
-      <FlatList
-        ref={flatListRef}
-        showsHorizontalScrollIndicator={false}
-        scrollEventThrottle={16}
-        onScroll={Animated.event(
-          [{nativeEvent: {contentOffset: {x: scrollAnimationRef}}}],
-          {
-            listener: setDirection,
-            useNativeDriver: false,
-          },
-        )}
-        onScrollEndDrag={onScrollEnd}
-        horizontal={true}
-        disableIntervalMomentum={false}
-        decelerationRate={'fast'}
-        contentContainerStyle={{alignItems: 'center'}}
+      <Carousel
         data={props.cardsList}
-        getItemLayout={getItemLayout}
         renderItem={renderItem}
-        keyExtractor={(item) => item.id}
+        sliderWidth={Util.Functions.GetDeviceDimensions().width}
+        itemWidth={230}
+        onSnapToItem={selectedItem}
+        loop={true}
       />
     );
   };
+
   return (
     <View style={[style.mainContainer, props.style]}>
       <View style={{zIndex: 5, alignItems: 'center'}}>{RenderCardsList()}</View>
       {props.cardsList.length > 1 && (
         <Indicator
+          activeIndex={selectedIndex}
           animationVar={scrollAnimationRef}
           length={props.cardsList.length}
           indicatorColor={'#000000'}

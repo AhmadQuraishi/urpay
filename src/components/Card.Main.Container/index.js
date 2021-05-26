@@ -18,6 +18,7 @@ type Props = {
   rightIconBottom?: string,
   iconAction: () => void,
   style?: {},
+  withRemove: boolean,
   height: number,
 };
 
@@ -58,12 +59,14 @@ export const Card_Main_Container = (props: Props) => {
             {props.leftTitleBottomExt ? props.leftTitleBottomExt : null}
           </Text>
         </View>
-        <ActionSheet
-          type={'native'}
-          actions={[{label: 'Remove', action: remove}]}
-          iconColor={AppStyles.base_color_10}
-          iconWidth={18}
-        />
+        {props.withRemove !== false && (
+          <ActionSheet
+            type={'native'}
+            actions={[{label: 'Remove', action: remove}]}
+            iconColor={AppStyles.base_color_10}
+            iconWidth={18}
+          />
+        )}
       </View>
     </View>
   );

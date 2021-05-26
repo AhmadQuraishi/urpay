@@ -104,6 +104,8 @@ export type TransferProcessContextTypes = {
     value2: string,
     value3: string,
     value4: string,
+    value5: string,
+    value6: string,
   },
   sendFromDetails: {value1: string, value2: string},
   notURPayCustomer: boolean,
@@ -251,6 +253,14 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
                 ? 'Account Number'
                 : undefined,
             value4: props.sendTo.iban,
+            value5:
+              props.sendTo.deliveryOption === 'BANK_DEPOSIT'
+                ? props.sendTo.bankName
+                : undefined,
+            value6:
+              props.sendTo.deliveryOption === 'BANK_DEPOSIT'
+                ? props.sendTo.agentId
+                : undefined,
           });
         }
       } else {

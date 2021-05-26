@@ -2490,6 +2490,12 @@ class Functions {
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_ECOM:
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_POS:
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_ATM:
+        dateTimeFormat = txnData.transactionDateAndTime.format(
+          `${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`,
+        );
+        txnReqType = i18n.t(
+          `general.transactionRequestType.${txnData.transactionRequestType}`,
+        );
         // case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYOUT:
         dateTimeFormat = txnData.transactionDateAndTime.format(
           `${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`,

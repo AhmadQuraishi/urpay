@@ -42,7 +42,6 @@ export const TransactionDetails = (props: Props) => {
   const [data2, setData2] = React.useState(null);
 
   React.useEffect(() => {
-    console.log('we are here doing some transaction');
     dispatch(SetIsTabsShowing(false));
     const params = props.route.params;
     getTxnDetails(params.txnId);
@@ -57,13 +56,10 @@ export const TransactionDetails = (props: Props) => {
         trxRefNum: id,
         walletNumber: reduxState.UserDetails.wallets[0].id,
       });
-      console.log('response_)_)_)_)_)_');
-      console.log(response);
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
       } else {
         let moneygramResponse;
-
         if (
           response.body.transactionRequestType ===
           Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM
@@ -119,7 +115,7 @@ export const TransactionDetails = (props: Props) => {
         ${data?.bottomContainer[4].key1}: ${data?.bottomContainer[4].value1}\n
         ${data?.bottomContainer[2].key3}: ${data?.bottomContainer[2].value2}\n`);
   };
-  const dispute = () => {
+  const Dispute = () => {
     props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE, {
       vpan: data2.vpan,
       tLogID: data2.transactionReferenceId,

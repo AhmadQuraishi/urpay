@@ -16,6 +16,7 @@ type Props = {
   isSectionList?: boolean,
   onRefresh: () => Promise<any>,
   onLoadMore: () => Promise<any>,
+  renderHeader: () => void,
   renderComponent: (x: {item: any}) => React.Node,
 };
 export const ListView = (props: Props): * => {
@@ -78,6 +79,7 @@ export const ListView = (props: Props): * => {
         showsVerticalScrollIndicator={false}
         sections={props.data}
         renderSectionHeader={sectionHeader}
+        ListHeaderComponent={props.renderHeader}
         contentContainerStyle={{paddingBottom: 100}}
         stickySectionHeadersEnabled={false}
         renderItem={props.renderComponent}
@@ -96,6 +98,7 @@ export const ListView = (props: Props): * => {
       <FlatList
         data={props.data}
         contentContainerStyle={{paddingBottom: 100}}
+        ListHeaderComponent={props.renderHeader}
         renderItem={props.renderComponent}
         onEndReached={onLoadMore}
         onEndReachedThreshold={0.1}

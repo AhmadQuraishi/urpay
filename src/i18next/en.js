@@ -394,7 +394,7 @@ export const en = {
     messages: {
       1: 'Your transfer in the amount',
       2: 'The recipient is not a URPay customer. The amount will be deducted from your wallet and reserved for 2 working days unless claimed by recipient.',
-      3: `The number entered doesn't belong to URPay customer. Would you like to proceed by sending a request`,
+      3: "The number entered doesn't belong to URPay customer. Would you like to proceed by sending a request",
       4: 'Your money request in the amount',
       5: 'Your card request has been submitted successfully. You are on your way to richer banking experience.',
       6: 'Your transfer with ID',

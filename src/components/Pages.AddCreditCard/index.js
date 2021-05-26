@@ -188,10 +188,10 @@ export const Pages_AddCreditCard = (props: Props) => {
                     forwardRef={refsList.cardAlias}
                     name={'cardAlias'}
                     component={InputField}
-                    label={'Nick Name'}
+                    label={'Nik Name'}
                     disabled={!saveCard}
                     blurOnSubmit={false}
-                    placeholder={'NickName'}
+                    placeholder={'NikName'}
                     style={{marginBottom: 10}}
                     maxLength={16}
                   />

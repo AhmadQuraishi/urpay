@@ -120,12 +120,12 @@ export const EnterAmount_AmountSection = (props: Props) => {
       props.txnType === Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM
     ) {
       if (fieldIndex === 1) {
-        const calculation = value / props.exchangeRate;
+        const calculation = value * props.exchangeRate;
         props.amountToSend2Ref.current = calculation;
         setInputFieldVal2(calculation);
         setAmount2(Util.Functions.MoneyFormat(calculation));
       } else {
-        const calculation = (value * props.exchangeRate).toFixed(2);
+        const calculation = (value / props.exchangeRate).toFixed(2);
         props.amountToSendRef.current = calculation;
         setInputFieldVal(calculation);
         setAmount(Util.Functions.MoneyFormat(calculation));

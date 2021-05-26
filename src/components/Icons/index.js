@@ -1,6 +1,6 @@
 // @flow
 import React from 'react';
-import {Image as ReactImg} from 'react-native';
+import {Image, Image as ReactImg} from 'react-native';
 import LottieView from 'lottie-react-native';
 import Side from '../../assets/icons/8-menuicon-01.svg';
 
@@ -146,6 +146,8 @@ import Delete from '../../assets/icons/delete.svg';
 import Android from '../../assets/icons/android.svg';
 import SarieLogo from '../../assets/icons/SARIE-logoicon.svg';
 import IOS from '../../assets/icons/apple.svg';
+import AddCurrencyCurve from '../../assets/icons/AddCurrencyCurve.png';
+import AddCurrenciesList from '../../assets/icons/AddCurrenciesList.svg';
 
 type Props = {
   name: string,
@@ -1234,6 +1236,26 @@ function Icon(props: Props): any {
     case 'SendMessage':
       return (
         <SendMessage
+          {...props}
+          width={width}
+          height={height}
+          fill={fill}
+          style={[style]}
+        />
+      );
+    case 'AddCurrencyCurve':
+      return (
+        <Image
+          source={AddCurrencyCurve}
+          {...props}
+          width={width}
+          height={height}
+          style={[style]}
+        />
+      );
+    case 'AddCurrenciesList':
+      return (
+        <AddCurrenciesList
           {...props}
           width={width}
           height={height}

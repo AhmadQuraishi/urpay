@@ -1,7 +1,7 @@
 // @flow
 import * as React from 'react';
 import {
-  AppState,
+
   DeviceEventEmitter,
   TouchableOpacity,
   View,
@@ -22,9 +22,6 @@ import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {AppStyles} from '../../App.style';
 import Icon from '../../components/Icons';
 import Text from '../../components/Text';
-import {SliderModalNew} from '../../components/SliderModal.New';
-import Card from '../../components/Card';
-import {SelectInput} from '../../components/inputFields/SelectInput';
 import {AccountsListAddNew} from './accountsList.addNew';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
@@ -74,31 +71,25 @@ export const _AccountsList = (props: Props): * => {
       navigation.navigate(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
         type: 'load',
         vpan: vPan,
-        accountNumber: accountsList[index - 2].accountNum,
-        currency: accountsList[index - 2].currency,
-        currencyCode: accountsList[index - 2].currencyCode,
-        balance: accountsList[index - 2].balance,
-        showingAccount: accountsList[index - 2].showingAccount,
+        accountNumber: accountsList[index - 1].accountNum,
+        currency: accountsList[index - 1].currency,
+        currencyCode: accountsList[index - 1].currencyCode,
+        balance: accountsList[index - 1].balance,
+        showingAccount: accountsList[index - 1].showingAccount,
       });
     }
   };
 
   const unload = (index: number) => {
-    //----
-
     if (accountsList) {
-      console.log(index);
-      console.log(accountsList[index - 2]);
-      console.log('____________????______');
-
       navigation.navigate(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
         type: 'unload',
         vpan: vPan,
-        accountNumber: accountsList[index - 2].accountNum,
-        currency: accountsList[index - 2].currency,
-        currencyCode: accountsList[index - 2].currencyCode,
-        balance: accountsList[index - 2].balance,
-        showingAccount: accountsList[index - 2].showingAccount,
+        accountNumber: accountsList[index - 1].accountNum,
+        currency: accountsList[index - 1].currency,
+        currencyCode: accountsList[index - 1].currencyCode,
+        balance: accountsList[index - 1].balance,
+        showingAccount: accountsList[index - 1].showingAccount,
       });
     }
   };
@@ -113,7 +104,6 @@ export const _AccountsList = (props: Props): * => {
         navigation.goBack();
         return;
       }
-      console.log(response.body.cardDetailsList[0]);
 
       API.setHeaderData({cardsToken: response.body.cardsListToken});
       const accountSummary = [];
@@ -179,7 +169,7 @@ export const _AccountsList = (props: Props): * => {
 
   const _removeAccount = async () => {
     const accountNumber =
-      accountsList[selectedCardIndex.current - 2].accountNum;
+      accountsList[selectedCardIndex.current].accountNum;
     try {
       const response = await API.API_Calls.Cards.removeCardAccountCurrency({
         accountNumber: accountNumber,
@@ -199,7 +189,7 @@ export const _AccountsList = (props: Props): * => {
 
   const _cardContent = ({index}): * => {
     //this is for main account
-    if (index === 0 || index === 1) {
+    if (index === 0 || index === cardsList.length - 1) {
       return (
         <View style={style.cardContent}>
           <View style={style.cardContentContainer}>
@@ -248,12 +238,13 @@ export const _AccountsList = (props: Props): * => {
     return (
       <Card_Main_Container
         style={{width: '100%', height: '100%'}}
+        withRemove={false}
         leftTitleBottom={Util.Functions.MoneyFormat(
           reduxState.UserDetails.availableBalance,
         )}
         leftTitleBottomExt={'SAR'}
-        leftTitleTop={`Main Account`}
-        rightTitleTop={` `}
+        leftTitleTop={'Main Account'}
+        rightTitleTop={' '}
       />
     );
   };
@@ -262,9 +253,28 @@ export const _AccountsList = (props: Props): * => {
     const account: AccountsListType = _.find(accountsList || [], {
       accountNum: id,
     });
+
+    const getBgColor = () => {
+      switch (account.currency) {
+        case 'SAR':
+          return '#787E8C';
+        case 'USD':
+          return '#56A3A6';
+        case 'EUR':
+          return '#B65A65';
+        case 'AED':
+          return '#5771A3';
+        case 'GBP':
+          return '#B5995B';
+      }
+    };
     return (
       <Card_Main_Container
-        style={{width: '100%', height: '100%'}}
+        style={{
+          width: '100%',
+          height: '100%',
+          backgroundColor: getBgColor(),
+        }}
         leftTitleBottom={Util.Functions.MoneyFormat(account.balance)}
         leftTitleBottomExt={account.currency}
         leftTitleTop={account.label}
@@ -293,7 +303,7 @@ export const _AccountsList = (props: Props): * => {
 
   const _onAccountChange = (index: number) => {
     selectedCardIndex.current = index;
-    if (index === 1 || index === 0) {
+    if (index === cardsList.length - 1 || index === 0) {
       props.setIsWallet(true);
     } else {
       props.setIsWallet(false);
@@ -307,27 +317,66 @@ export const _AccountsList = (props: Props): * => {
         style={[
           {
             width: '100%',
-            height: 100,
-            borderTopRightRadius: 10,
-            borderBottomRightRadius: 10,
+            height: '100%',
+            borderRadius: AppStyles.card_border_radius,
             backgroundColor: AppStyles.base_color_10,
-            alignItems: 'flex-end',
             justifyContent: 'center',
-            paddingRight: 20,
           },
           AppStyles.shadow(),
         ]}>
-        <Icon
-          name={'Plus'}
-          width={20}
-          height={20}
-          fill={AppStyles.primary_color_3}
-        />
+        <View
+          style={{
+            alignItems: 'center',
+            justifyContent: 'center',
+            flexDirection: 'row',
+            overflow: 'hidden',
+            borderTopLeft: AppStyles.card_border_radius,
+            borderTopRight: AppStyles.card_border_radius,
+            height: '100%',
+          }}>
+          <Icon
+            name={'AddCurrencyCurve'}
+            width={200}
+            height={100}
+            style={{
+              position: 'absolute',
+              top: 0,
+            }}
+          />
+          <Icon
+            name={'Plus'}
+            width={20}
+            height={20}
+            fill={AppStyles.primary_color_3}
+          />
+          <Text size={8} style={{marginLeft: 10}}>
+            Add New Currency
+          </Text>
+          <Icon
+            name={'AddCurrenciesList'}
+            width={200}
+            height={50}
+            style={{
+              position: 'absolute',
+              bottom: 0,
+            }}
+          />
+        </View>
       </TouchableOpacity>
     );
   };
 
   const cardsList = [
+    {
+      id: reduxState.UserDetails.wallets[0].id,
+      component: _walletCardContainer,
+    },
+    ...(accountsList === null
+      ? []
+      : accountsList.map((x) => ({
+          id: x.accountNum,
+          component: _cardListContainer,
+        }))),
     {
       id: 'add',
       component: _addCompo,

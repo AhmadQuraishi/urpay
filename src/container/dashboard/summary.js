@@ -195,11 +195,13 @@ export const Dashboard_Summary = (props: Props): * => {
           },
         ];
       default:
-        return {
-          label: t('general.share'),
-          icon: 'Share',
-          action: share,
-        };
+        return [
+          {
+            label: t('general.share'),
+            icon: 'Share',
+            action: share,
+          },
+        ];
     }
   };
 

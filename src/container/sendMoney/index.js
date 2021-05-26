@@ -12,9 +12,13 @@ import type {
 } from '../../api/beneficiaries.types';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {Loader} from '../../components/Loader';
+import {Util} from '../../util';
+import {useDispatch, useSelector} from 'react-redux';
 
 type Props = {};
 export const SendMoney = (props: Props) => {
+  const dispatch = useDispatch();
+  const reduxState = useSelector((state) => state);
   const [showEnterAmount, setShowEnterAmount] = React.useState(false);
   const [loading, setLoader] = React.useState(false);
   const selectedContactDetails = React.useRef<
@@ -75,15 +79,59 @@ export const SendMoney = (props: Props) => {
   const getBeneficiaryDetails = async (beneficiaryId: string) => {
     try {
       setLoader(true);
-      const response = await API.API_Calls.Beneficiaries.getBeneficiaryDetails({
+      var response = await API.API_Calls.Beneficiaries.getBeneficiaryDetails({
         beneficiaryId: beneficiaryId,
       });
+      console.log('RESPO: ', response);
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+        return;
+      }
+    } catch (e) {
+      setLoader(false);
+      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+      props.close();
+      return;
+    }
+
+    try {
+      const validateResponse = await API.API_Calls.MoneyGram.validateMoneyGramTransfer(
+        {
+          beneficiaryId: beneficiaryId,
+          sourceWalletNumber: reduxState.UserDetails.wallets[0].id,
+          sourceConsumerId: reduxState.UserDetails.consumerId,
+          deliveryOption: response.body.deliveryOption,
+          sendAmount: parseFloat('1'),
+          sendCurrency: 'SAR',
+          senderIntendedUseOfMGIServices:
+            Util.Constants.MONEY_GRAM_INTENDED_USE[0].value,
+          transactionRequestType:
+            Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM,
+          receiveCountry: response.body.countryCode,
+          receiveCurrency: response.body.currency,
+          receiverFirstName: response.body.firstName,
+          receiverLastName: response.body.lastName,
+          receiverPhoneCountryCode: '966',
+          purposeOfTransaction:
+            Util.Constants.MONEY_GRAM_PURPOSE_OF_TRANSFER[0].value,
+          accountNumber: response.body.iban,
+          receiveAgentID: response.body.agentId,
+          receiverDynamicFields: {keyValuePair: response.body.dynamicFields},
+        },
+      );
       setLoader(false);
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
         return;
       }
-      selectedContactDetails.current = {...response.body, _exchangeRate: 5};
+
+      console.log('RESU: ', validateResponse.body);
+      selectedContactDetails.current = {
+        ...response.body,
+        _exchangeRate: parseFloat(
+          validateResponse.body.feeInfo.exchangeRateApplied,
+        ),
+      };
       setShowEnterAmount(true);
     } catch (e) {
       setLoader(false);

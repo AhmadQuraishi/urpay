@@ -44,6 +44,13 @@ export const _AccountsList = (props: Props): * => {
 
   React.useEffect(() => {
     _getAccountsList();
+    const event = DeviceEventEmitter.addListener(
+      Util.Constants.EVENTS_LIST.CURRENCY_ADDED,
+      _getAccountsList,
+    );
+    return () => {
+      event.remove();
+    };
   }, []);
 
   const addNewCurrency = () => {

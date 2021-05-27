@@ -49,10 +49,8 @@ export const Card_Details = (props: Props) => {
   React.useEffect(() => {
     // cardsDetails.cardDetailsList[0].cardDetails.cardAuthorizationParameters[0]
     //   .position;
-    // console.log('props.route.params');
-    // console.log(
-    //   props.route.params.cards[0].cardDetails.cardAuthorizationParameters,
-    // );
+    console.log('props.route.params.priority');
+    console.log(props.route.params.priority);
 
     getCardDetails();
   }, []);
@@ -66,6 +64,12 @@ export const Card_Details = (props: Props) => {
       });
       if (response.withError !== true) {
         setCardsDetails(response.body);
+        console.log(
+          'response.body.cardDetailsList[0].LinkedAccountsList[0].Priority',
+        );
+        console.log(
+          response.body.cardDetailsList[0].LinkedAccountsList[0].Priority,
+        );
         setPriority(
           response.body.cardDetailsList[0].LinkedAccountsList[0].Priority,
         );
@@ -137,7 +141,7 @@ export const Card_Details = (props: Props) => {
             {/*  }*/}
             {/*  securityCode={'888'}*/}
             {/*/>*/}
-            {priority ? (
+            {priority != null ? (
               <Cards_Management
                 accountNumber={
                   cardsDetails.accountDetailsList[0].accountDetails

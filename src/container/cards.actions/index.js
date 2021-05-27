@@ -48,7 +48,7 @@ export const Cards_Actions = (props: Props) => {
     console.log('elm');
     console.log(elm);
     switch (elm.position) {
-      case '3':
+      case 3:
         console.log('in the elmpostion 3');
         if (elm.value === '0') {
           setAtm(false);
@@ -56,7 +56,7 @@ export const Cards_Actions = (props: Props) => {
           setAtm(true);
         }
         break;
-      case '1':
+      case 1:
         console.log('in the elmpostion 3');
         if (elm.value === '0') {
           setEcom(false);

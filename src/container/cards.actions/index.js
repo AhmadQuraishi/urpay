@@ -33,6 +33,8 @@ export const Cards_Actions = (props: Props) => {
 
   React.useEffect(() => {
     if (props.cardAuth) {
+      console.log('props.cardAuth____in the details page');
+      console.log(props.cardAuth);
       props.cardAuth.map((elm) => {
         switchCardAuthATMandEcom(elm);
       });
@@ -40,8 +42,6 @@ export const Cards_Actions = (props: Props) => {
   }, []);
 
   const switchCardAuthATMandEcom = (cardAuth) => {
-    console.log('cardAuth_____((((______PPPPPP');
-    console.log(cardAuth.value);
     switch (cardAuth.position) {
       case 3:
         if (cardAuth.value === '0') {
@@ -59,12 +59,14 @@ export const Cards_Actions = (props: Props) => {
         break;
     }
   };
+
   const reorderCard = () => {
     dispatch(SetComingSoon(true));
     return;
   };
   const cardSecurity = () => {
-    if (atm) {
+    console.log(atm);
+    if (atm != null) {
       props.navigation.push(PrivateRoutes.CARDS.CARD_SECURITY, {
         vPan: props.vPan,
         atm: atm,

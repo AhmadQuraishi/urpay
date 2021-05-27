@@ -158,6 +158,11 @@ export const Card_Security = (props: Props) => {
         return;
       } else {
         console.log(response.body);
+        if (values.position === 1) {
+          setFormState({...formState, atm: values.value});
+        } else {
+          setFormState({...formState, eComm: values.value});
+        }
       }
     } catch (e) {
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));

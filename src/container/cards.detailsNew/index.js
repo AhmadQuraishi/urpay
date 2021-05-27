@@ -42,6 +42,8 @@ export const Card_Details = (props: Props) => {
   const {navigate} = props.navigation;
   const [locked, setLocked] = React.useState();
   const [disabled, setDisabled] = React.useState();
+  const [atm, setAtm] = React.useState();
+  const [eCom, setECom] = React.useState();
   const [priority, setPriority] = React.useState(null);
 
   React.useEffect(() => {

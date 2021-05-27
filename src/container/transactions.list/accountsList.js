@@ -140,8 +140,6 @@ export const _AccountsList = (props: Props): * => {
   };
 
   const getCardDetails = async (vPan) => {
-    console.log('vpan');
-    console.log(vPan);
     try {
       const response = await API.API_Calls.Cards.getCardsDetails({
         cardId: vPan,
@@ -182,6 +180,7 @@ export const _AccountsList = (props: Props): * => {
     }
   };
 
+  //============= Render Content ==========
   const _cardContent = ({index}): * => {
     //this is for main account
     if (index === 0 || index === cardsList.length - 1) {

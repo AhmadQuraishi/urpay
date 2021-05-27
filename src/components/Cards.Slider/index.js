@@ -41,7 +41,7 @@ export const CardsSlider = (props: Props): * => {
         style={[
           style.itemContainer,
           {
-            width: topCardWidth,
+            width: '100%',
             height: props.cardHeight || 100,
             // transform: [
             //   {
@@ -73,7 +73,7 @@ export const CardsSlider = (props: Props): * => {
         data={props.cardsList}
         renderItem={renderItem}
         sliderWidth={Util.Functions.GetDeviceDimensions().width}
-        itemWidth={230}
+        itemWidth={Util.Functions.GetDeviceDimensions().width * 0.6}
         onSnapToItem={selectedItem}
         loop={true}
       />

@@ -63,7 +63,6 @@ export const Actions = (props: Props): * => {
               key={index}
               onPress={() => {
                 action.action();
-                props.close();
               }}
               style={[
                 {

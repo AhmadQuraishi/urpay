@@ -44,6 +44,13 @@ export const _AccountsList = (props: Props): * => {
 
   React.useEffect(() => {
     _getAccountsList();
+    const event = DeviceEventEmitter.addListener(
+      Util.Constants.EVENTS_LIST.CURRENCY_ADDED,
+      _getAccountsList,
+    );
+    return () => {
+      event.remove();
+    };
   }, []);
 
   const addNewCurrency = () => {
@@ -140,8 +147,6 @@ export const _AccountsList = (props: Props): * => {
   };
 
   const getCardDetails = async (vPan) => {
-    console.log('vpan');
-    console.log(vPan);
     try {
       const response = await API.API_Calls.Cards.getCardsDetails({
         cardId: vPan,
@@ -163,7 +168,8 @@ export const _AccountsList = (props: Props): * => {
   };
 
   const _removeAccount = async () => {
-    const accountNumber = accountsList[selectedCardIndex.current].accountNum;
+    const accountNumber =
+      accountsList[selectedCardIndex.current - 1].accountNum;
     try {
       const response = await API.API_Calls.Cards.removeCardAccountCurrency({
         accountNumber: accountNumber,
@@ -181,6 +187,7 @@ export const _AccountsList = (props: Props): * => {
     }
   };
 
+  //============= Render Content ==========
   const _cardContent = ({index}): * => {
     //this is for main account
     if (index === 0 || index === cardsList.length - 1) {
@@ -404,7 +411,7 @@ export const _AccountsList = (props: Props): * => {
           />
         )}
       </View>
-      <AccountsListAddNew vpan={vpan.current} refreshList={_getAccountsList} />
+      <AccountsListAddNew vpan={vpan.current} />
     </>
   );
 };

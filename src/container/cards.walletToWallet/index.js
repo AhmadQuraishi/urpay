@@ -20,7 +20,10 @@ import Text from '../../components/Text';
 import style from './style';
 import Button from '../../components/Button';
 import {TransferProcess} from '../../components/TransferProcess';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
+
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
+import {PrivateRoutes} from '../../routes/RoutesList';
 
 export type OnCardSelectType = {
   isMainWallet: boolean,
@@ -93,9 +96,6 @@ export const Card_WalletToWallet = (props: Props) => {
 
   React.useEffect(() => {
     // getCardDetails();
-    console.log('reduxState.UserDetails.wallets.id');
-    console.log(reduxState.UserDetails);
-    console.log(props.route.params.currencyCode);
     if (props.route.params.type === 'load') {
       const result = {
         to: {isWallet: false, account: props.route.params.accountNumber},
@@ -358,11 +358,15 @@ export const Card_WalletToWallet = (props: Props) => {
   const closeConfirm = (isSuccess: boolean) => {
     if (isSuccess) {
       setSubmittedValue(null);
-      console.log('HERE IM TRYING TO REFRESH THE PAGE');
+      // console.log('HERE IM TRYING TO REFRESH THE PAGE');
+      dispatch(SetIsTabsShowing(true));
       // props.route.params.getCardDetails(props.route.params.vpan)
-      props.navigation.navigate('TransactionList');
-
-      console.log('HERE IM TRYING TO REFRESH THE PAGE AGAIN');
+      // props.navigation.navigate('TransactionList');
+      props.navigation.reset({
+        index: 0,
+        routes: [{name: 'TransactionList'}],
+      });
+      // console.log('HERE IM TRYING TO REFRESH THE PAGE AGAIN');
       return;
     }
     setSubmittedValue(null);

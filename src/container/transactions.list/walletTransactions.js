@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
+import {DeviceEventEmitter, View} from 'react-native';
 import {AppStyles} from '../../App.style';
 import style from './walletTransactions.style';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
@@ -44,6 +44,15 @@ export const _WalletTransactions = (props: Props) => {
   React.useEffect(() => {
     const {pageNumber} = pageDetails.current;
     callAPI(pageNumber);
+
+    const event = DeviceEventEmitter.addListener(
+      Util.Constants.EVENTS_LIST.CURRENCY_ADDED,
+      callAPI,
+    );
+
+    return () => {
+      event.remove();
+    };
   }, []);
 
   const callAPI = async (pageNumber = 0) => {
@@ -209,7 +218,7 @@ export const _WalletTransactions = (props: Props) => {
   }, []);
 
   const HeaderRender = () => {
-  return (
+    return (
       <Card style={style.mainContainer}>
         <View style={style.tabTitleContainer}>
           <Text
@@ -249,7 +258,8 @@ export const _WalletTransactions = (props: Props) => {
           <ActivityIndicator />
         ) : (
           <ListView
-           renderHeader={HeaderRender} data={data}
+            renderHeader={HeaderRender}
+            data={data}
             isSectionList={true}
             onLoadMore={onLoadMore}
             renderComponent={itemRender}

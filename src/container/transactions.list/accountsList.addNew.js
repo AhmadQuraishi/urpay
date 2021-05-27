@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {DeviceEventEmitter, View} from 'react-native';
+import {DeviceEventEmitter, NativeEventEmitter, View} from 'react-native';
 import _ from 'lodash';
 import API from '../../api';
 import style from './accountList.addNew.style';
@@ -18,7 +18,6 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 
 type Props = {
   vpan: string,
-  refreshList: () => void,
 };
 export const AccountsListAddNew = (props: Props) => {
   const reduxState: ReducerTypes = useSelector((state) => state);
@@ -101,14 +100,13 @@ export const AccountsListAddNew = (props: Props) => {
 
       setIsModalOpen(false);
       dispatch(SetToast('Account has been created successfully', 'success'));
-      props.refreshList();
+      DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.CURRENCY_ADDED);
     } catch (e) {
       console.log(e);
       dispatch(SetToast('Not able to send the request', 'danger'));
     }
   };
 
-  console.log('SELECTEd: ', selectedCurrency);
   return (
     <SliderModalNew
       isOpen={isModalOpen}

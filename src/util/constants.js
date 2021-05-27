@@ -45,6 +45,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
   EVENTS_LIST = {
     TOPUP_OPTIONS: 'TOPUP_OPTIONS',
     ADD_NEW_CURRENCY: 'ADD-NEW-CURRENCY',
+    CURRENCY_ADDED: 'CURRENCY-ADDED',
   };
 
   POI_TYPES = {
@@ -57,8 +58,8 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
   //used to show the right icon
   CREDIT_CARD_TYPES = {VISA: 'VISA', MASTER: 'MASTER', MADA: 'MADA'};
 
-  DATE_FORMAT = `DD/MM/YYYY`;
-  TIME_FORMAT = `hh:mm A`;
+  DATE_FORMAT = 'DD/MM/YYYY';
+  TIME_FORMAT = 'hh:mm A';
   DATE_TIME_FORMAT = `${this.DATE_FORMAT} ${this.TIME_FORMAT}`;
 
   //used in wallet to wallet transfer call
@@ -432,9 +433,9 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
   };
 
   CARD_TYPES = {
-    '4': 'Digital',
-    '1': 'Physical',
-    '2': 'Physical',
+    4: 'Digital',
+    1: 'Physical',
+    2: 'Physical',
     // PHYSICAL_CARD: { label: "Physical Card", value: "1" | "2" },
     // DIGITAL_CARD: { label: "Digital Card", value: "4" },
   };

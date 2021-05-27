@@ -1,25 +1,13 @@
 // @flow
 import * as React from 'react';
-import {TouchableOpacity, View} from 'react-native';
-import moment from 'moment';
+import {View} from 'react-native';
 import {AppStyles} from '../../App.style';
 import {AppHeader} from '../../components/AppHeader';
-import {ActivityIndicator} from '../../components/ActivityIndicator';
-import style from './style';
 import Text from '../../components/Text';
-import {ListView} from '../../components/ListView';
 import {Loader} from '../../components/Loader';
-import {ListView_FlatListItemTransactional} from '../../components/listView.FlatListItemTransactional';
 import {useTranslation} from 'react-i18next';
 import {useDispatch, useSelector} from 'react-redux';
-import API from '../../api';
-import {SetToast} from '../../redux/redux.actions/setToast';
-import {Util} from '../../util';
 import type {ReducerTypes} from '../../redux/redux.reducers';
-import {Tabs} from '../../components/Tabs';
-import {TransactionSearch} from './search';
-import type {SearchValuesType} from './search';
-import {CardsSlider} from '../../components/Cards.Slider';
 import {_AccountsList} from './accountsList';
 import {_WalletTransactions} from './walletTransactions';
 import PageContainer from '../../components/PageContainer';
@@ -27,7 +15,6 @@ import {_AccountTransactions} from './accountTransactions';
 import Card from '../../components/Card';
 import Icon from '../../components/Icons';
 import {PrivateRoutes} from '../../routes/RoutesList';
-import {SliderModalNew} from '../../components/SliderModal.New';
 import {Cards_Info} from '../cards.info';
 
 type Props = {};
@@ -53,9 +40,6 @@ export const TransactionsList = (props: Props) => {
   }, []);
 
   const viewCard = () => {
-    console.log('_____________cardList___________');
-    console.log(cardList);
-    // console.log(cardList[0].accountDetails.priority)
     props.navigation.navigate(PrivateRoutes.CARDS.CARD_DETAILS, {
       cards: cardList,
       priority: priority,

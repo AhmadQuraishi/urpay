@@ -404,7 +404,7 @@ export const _AccountsList = (props: Props): * => {
           />
         )}
       </View>
-      <AccountsListAddNew vpan={vpan.current} refreshList={_getAccountsList} />
+      <AccountsListAddNew vpan={vpan.current} />
     </>
   );
 };

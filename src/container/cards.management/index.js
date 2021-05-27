@@ -27,11 +27,13 @@ export const Cards_Management = (props: Props) => {
   const reduxState: ReducerTypes = useSelector((state) => state);
 
   React.useEffect(() => {
-    console.log('props.priority_______________');
+    console.log('props.priority_________in the componenet______');
     console.log(props.priority);
     if (props.priority === 1) {
       setSwitchAuto(true);
-    } else setSwitchAuto(false);
+    } else {
+      setSwitchAuto(false);
+    }
     // changeAuto()
   }, []);
 
@@ -39,10 +41,12 @@ export const Cards_Management = (props: Props) => {
     let l;
     if (!switchAuto) {
       l = 1;
-    } else l = -1;
+    } else {
+      l = 0;
+    }
     setSwitchAuto(!switchAuto);
     try {
-      console.log('API BEGINING OF CALL');
+      console.log('API BEGINING OF CALL', l);
 
       const response = await API.API_Calls.Cards.cardFailoverManage({
         Vpan: props.vPan,

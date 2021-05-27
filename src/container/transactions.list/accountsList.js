@@ -1,11 +1,6 @@
 // @flow
 import * as React from 'react';
-import {
-
-  DeviceEventEmitter,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import {DeviceEventEmitter, TouchableOpacity, View} from 'react-native';
 import _ from 'lodash';
 import {useNavigation} from '@react-navigation/core';
 import API from '../../api';
@@ -168,8 +163,7 @@ export const _AccountsList = (props: Props): * => {
   };
 
   const _removeAccount = async () => {
-    const accountNumber =
-      accountsList[selectedCardIndex.current].accountNum;
+    const accountNumber = accountsList[selectedCardIndex.current].accountNum;
     try {
       const response = await API.API_Calls.Cards.removeCardAccountCurrency({
         accountNumber: accountNumber,
@@ -381,16 +375,6 @@ export const _AccountsList = (props: Props): * => {
       id: 'add',
       component: _addCompo,
     },
-    {
-      id: reduxState.UserDetails.wallets[0].id,
-      component: _walletCardContainer,
-    },
-    ...(accountsList === null
-      ? []
-      : accountsList.map((x) => ({
-          id: x.accountNum,
-          component: _cardListContainer,
-        }))),
   ];
 
   const contentList = [

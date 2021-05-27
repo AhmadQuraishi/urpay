@@ -13,6 +13,8 @@ import {PrivateRoutes} from '../../routes/RoutesList';
 import {useDispatch, useSelector} from 'react-redux';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 import {Cards_Info} from '../cards.info';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import API from '../../api';
 
 type Props = {
   vPan: string,
@@ -30,9 +32,11 @@ export const Cards_Actions = (props: Props) => {
   const [eCom, setEcom] = React.useState();
 
   React.useEffect(() => {
-    props.cardAuth.map((elm) => {
-      switchCardAuthATMandEcom(elm);
-    });
+    if (props.cardAuth) {
+      props.cardAuth.map((elm) => {
+        switchCardAuthATMandEcom(elm);
+      });
+    }
   }, []);
 
   const switchCardAuthATMandEcom = (cardAuth) => {
@@ -60,15 +64,15 @@ export const Cards_Actions = (props: Props) => {
     return;
   };
   const cardSecurity = () => {
-    console.log('BEEEEEEEEEP');
-    console.log(atm);
-    console.log(eCom);
-
-    props.navigation.push(PrivateRoutes.CARDS.CARD_SECURITY, {
-      vPan: props.vPan,
-      atm: atm,
-      eComm: eCom,
-    });
+    if (atm) {
+      props.navigation.push(PrivateRoutes.CARDS.CARD_SECURITY, {
+        vPan: props.vPan,
+        atm: atm,
+        eComm: eCom,
+      });
+    } else {
+      dispatch(SetToast('Something Went wrong', 'danger'));
+    }
   };
   const limits = () => {
     dispatch(SetComingSoon(true));

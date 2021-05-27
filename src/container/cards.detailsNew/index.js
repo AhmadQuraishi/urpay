@@ -47,10 +47,10 @@ export const Card_Details = (props: Props) => {
   React.useEffect(() => {
     // cardsDetails.cardDetailsList[0].cardDetails.cardAuthorizationParameters[0]
     //   .position;
-    console.log('props.route.params');
-    console.log(
-      props.route.params.cards[0].cardDetails.cardAuthorizationParameters,
-    );
+    // console.log('props.route.params');
+    // console.log(
+    //   props.route.params.cards[0].cardDetails.cardAuthorizationParameters,
+    // );
 
     getCardDetails();
   }, []);
@@ -67,11 +67,11 @@ export const Card_Details = (props: Props) => {
         setPriority(
           response.body.cardDetailsList[0].LinkedAccountsList[0].Priority,
         );
-        console.log('_______________CardAuth_______');
-        console.log(
-          response.body.cardDetailsList[0].cardDetails
-            .cardAuthorizationParameters,
-        );
+        // console.log('_______________CardAuth_______');
+        // console.log(
+        //   response.body.cardDetailsList[0].cardDetails
+        //     .cardAuthorizationParameters,
+        // );
         dispatch(
           SetVPanAction(
             response.body.cardDetailsList[0].cardDetails.responseCardIdentifier
@@ -91,7 +91,7 @@ export const Card_Details = (props: Props) => {
           setLocked('lock Card');
           setDisabled(true);
         }
-        dispatch(SetIsTabsShowing(false));
+        //dispatch(SetIsTabsShowing(false));
       } else {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
       }

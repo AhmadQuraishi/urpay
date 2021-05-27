@@ -56,6 +56,7 @@ export const _AccountTransactions = (props: Props) => {
         //pageDetails.current.pageNumber,
         pageNumber: pageNumber,
       });
+      console.log(response.body.CreditCardTransactionList);
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
       } else {

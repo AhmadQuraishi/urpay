@@ -91,36 +91,70 @@ export const AppHeader = (props: Props): any => {
             },
           ]}>
           <View style={style.sub_icons_container}>
-            {typeof props.rightIcon !== 'undefined'
-              ? props.rightIcon.map((icon, index) => {
-                  if (icon.type === 'text') {
-                    return (
-                      <TouchableOpacity
-                        onPress={icon.action}
-                        key={index}
-                        style={style.sub_icons_action}>
-                        <Text size={5} style={style.header_subText}>
-                          {icon.icon}
-                        </Text>
-                      </TouchableOpacity>
-                    );
-                  } else {
-                    return (
-                      <TouchableOpacity
-                        onPress={icon.action}
-                        key={index}
-                        style={style.sub_icons_action}>
-                        <Icon
-                          name={icon.icon}
-                          width={20}
-                          height={20}
-                          fill={icon.fill ? icon.fill : AppStyles.base_color_10}
-                        />
-                      </TouchableOpacity>
-                    );
-                  }
-                })
-              : null}
+            {typeof props.rightIcon !== 'undefined' && props.rightIcon.icon ? (
+              <TouchableOpacity
+                style={[{flex: 1}]}
+                hitSlop={{left: 5, top: 5, right: 5, bottom: 5}}
+                onPress={props.rightIcon.action}>
+                <Icon
+                  name={props.rightIcon.icon}
+                  width={20}
+                  height={20}
+                  fill={AppStyles.base_color_10}
+                />
+              </TouchableOpacity>
+            ) : (
+              <View style={{flex: 1}} />
+            )}
+            {/*{typeof props.rightIcon !== 'undefined'?*/}
+            {/*    (  <TouchableOpacity*/}
+            {/*    onPress={props.rightIcon.action}*/}
+            {/*    key={index}*/}
+            {/*    style={style.sub_icons_action}>*/}
+            {/*    <Text size={5} style={style.header_subText}>*/}
+            {/*        {props.rightIcon.icon}*/}
+            {/*    </Text>*/}
+            {/*</TouchableOpacity>):*/}
+            {/*    ( <TouchableOpacity*/}
+            {/*        onPress={props.rightIcon.action}*/}
+            {/*        key={index}*/}
+            {/*        style={style.sub_icons_action}>*/}
+            {/*        <Icon*/}
+            {/*            name={props.rightIcon.icon}*/}
+            {/*            width={20}*/}
+            {/*            height={20}*/}
+            {/*            fill={props.rightIcon.fill? props.rightIcon.fill : AppStyles.base_color_10}*/}
+            {/*        />*/}
+            {/*    </TouchableOpacity>)}*/}
+            {/*  ? props.rightIcon.map((icon, index) => {*/}
+            {/*      if (icon.type === 'text') {*/}
+            {/*        return (*/}
+            {/*         <TouchableOpacity*/}
+            {/*            onPress={icon.action}*/}
+            {/*            key={index}*/}
+            {/*            style={style.sub_icons_action}>*/}
+            {/*            <Text size={5} style={style.header_subText}>*/}
+            {/*              {icon.icon}*/}
+            {/*            </Text>*/}
+            {/*          </TouchableOpacity>*/}
+            {/*        );*/}
+            {/*      } else {*/}
+            {/*        return (*/}
+            {/*          // <TouchableOpacity*/}
+            {/*          //   onPress={icon.action}*/}
+            {/*          //   key={index}*/}
+            {/*          //   style={style.sub_icons_action}>*/}
+            {/*          //   <Icon*/}
+            {/*          //     name={icon.icon}*/}
+            {/*          //     width={20}*/}
+            {/*          //     height={20}*/}
+            {/*          //     fill={icon.fill ? icon.fill : AppStyles.base_color_10}*/}
+            {/*          //   />*/}
+            {/*          // </TouchableOpacity>*/}
+            {/*        );*/}
+            {/*      }*/}
+            {/*    })*/}
+            {/*  : null}*/}
           </View>
         </Animated.View>
       </View>

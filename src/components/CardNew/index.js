@@ -32,7 +32,9 @@ const CardNew = (props: Props) => {
   };
 
   return (
-    <TouchableOpacity onPress={() => {}}>
+    <TouchableOpacity
+      onPress={() => {}}
+      style={{backgroundColor: 'red', height: '42%', width: '80%'}}>
       <View style={style.touchable}>
         <ImageBackground
           source={require('../../assets/img/1-BGFull-b.svg')}
@@ -53,17 +55,40 @@ const CardNew = (props: Props) => {
               width={'15%'}
               style={{marginTop: '7%'}}
             />
-            <Icon
-              name={'Line'}
-              fill={'white'}
-              height={'25%'}
-              width={'25%'}
-              style={{marginTop: '7%', postion: 'absolute'}}
-            />
+            <View style={style.cardHolderContainer}>
+              {/*<Text size={0} weight={'bold'} style={style.cardHolderName}>*/}
+              {/*    {'Authorized Signature'}*/}
+              {/*</Text>*/}
+              <View style={style.signature} />
+              <Text size={0} weight={'normal'} style={style.cardHolderName}>
+                {props.cardHolderName}
+              </Text>
+            </View>
+            {/*<Icon*/}
+            {/*  name={'Line'}*/}
+            {/*  fill={'white'}*/}
+            {/*  height={'25%'}*/}
+            {/*  width={'25%'}*/}
+            {/*  style={{marginTop: '7%'}}*/}
+            {/*/>*/}
             <Text size={8} weight={'bold'} style={style.cardNumber}>
               {props.cardNum.split('').map((num, index) => {
                 if ((index + 1) % 4 === 0) {
-                  return <>{num + ' ' + '\n'}</>;
+                  return (
+                    <>
+                      {num + ' ' + '\n'}
+                      <Icon
+                        name={'Line'}
+                        fill={'white'}
+                        height={90}
+                        width={90}
+                        style={{
+                          transform: [{rotate: '-90deg'}],
+                          //  margin: 7,
+                        }}
+                      />
+                    </>
+                  );
                 }
                 return num;
               })}
@@ -71,41 +96,6 @@ const CardNew = (props: Props) => {
           </View>
 
           <View style={style.card}>
-            {/*<View style={style.icon}>*/}
-
-            {/*</View>*/}
-            {/*                   <View style={style.sim}>*/}
-
-            {/*                   </View>*/}
-            {/*                   <View style={style.cardHolderSig}>*/}
-            {/*                       <Text size={0} weight={"bold"} style={style.cardHolderName}>*/}
-            {/*                               {"Authorized Signature"}*/}
-            {/*                       </Text>*/}
-            {/*                       <View style={style.signature}></View>*/}
-            {/*                   </View>*/}
-            <View style={style.cardHolderName}>
-              {/*<Text size={0} weight={'bold'} style={style.cardHolderName}>*/}
-              {/*    {'Authorized Signature'}*/}
-              {/*</Text>*/}
-              {/*<View style={style.signature}></View>*/}
-              <Text size={0} weight={'normal'} style={style.cardHolderName}>
-                {props.cardHolderName}
-              </Text>
-            </View>
-            {/*<View style={style.cardNumberContainer}>*/}
-            {/*    <Text size={8} weight={'bold'} style={style.cardNumber}>*/}
-            {/*        {*/}
-            {/*            props.cardNum.split('').map((num, index) => {*/}
-            {/*                if ((index + 1) % 4 === 0) {*/}
-            {/*                    return (<>{num + ' ' + '\n'}</>)*/}
-
-            {/*                }*/}
-            {/*                return num;*/}
-            {/*            })*/}
-            {/*        }*/}
-
-            {/*    </Text>*/}
-            {/*</View>*/}
             <View style={style.data}>
               <View style={style.dateContainer}>
                 <View>

@@ -32,6 +32,10 @@ type Props = {
 export const Pages_SuccessPage = (props: Props): any => {
   const {t} = useTranslation();
 
+  React.useEffect(() => {
+    console.log('props.currency___conf__');
+    console.log(props.currency);
+  }, []);
   const icon = () => {
     switch (props.type) {
       case 'topUp':
@@ -68,6 +72,10 @@ export const Pages_SuccessPage = (props: Props): any => {
         )}`;
       case 'changePin':
         return `${props.message}`;
+      case 'betweenCards':
+        return `${props.message}\n ${props.amt} ${props.currency}  ${t(
+          'successPage.wasSuccessful',
+        )}`;
       case 'issueNewCard':
         return `${props.message}`;
       default:
@@ -101,7 +109,7 @@ export const Pages_SuccessPage = (props: Props): any => {
           size={6}
           weight={'regular'}
           style={[style.bigText, {marginBottom: 10}]}>
-          {Util.Functions.DateTimeFormat(new Date(), true)}
+          {Util.Functions.DateTimeFormat(new Date(), true)}s
         </Text>
         {props.tabsActions && props.tabsActions.length > 1 ? (
           <TabsActions actions={props.tabsActions} />

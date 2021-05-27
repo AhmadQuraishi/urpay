@@ -127,6 +127,7 @@ export const en = {
       CLASSIC_CARD_ISSUANCE: 'CLASSIC',
       CARD_LOADING: 'CARD LOADING',
       CARD_UNLOAD: 'CARD UNLOAD',
+      MERCHANT_PAYOUT: 'MERCHANT PAYOUT',
     },
     messages: {
       1: 'This field is required',
@@ -588,6 +589,7 @@ export const en = {
     addMoney: 'Add Money',
     cardEndingWith: 'Card Ending With',
     issueCard: 'Issue Card',
+    transaction: 'Transaction',
   },
   splitBill: {
     splitBill: 'Split Bill',
@@ -666,6 +668,7 @@ export const en = {
       17: 'One of the Currencies should be SAR',
       18: 'In case of lack of available funds, a top up will automatically occur from the source account to complete the payment',
       19: 'Helps you manage expenses by deciding where, when and how money is used',
+      20: 'The card PIN not match ',
     },
   },
   errorCodes: {

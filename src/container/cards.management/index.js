@@ -27,11 +27,11 @@ export const Cards_Management = (props: Props) => {
   const reduxState: ReducerTypes = useSelector((state) => state);
 
   React.useEffect(() => {
+    console.log('props.priority_______________');
+    console.log(props.priority);
     if (props.priority === 1) {
       setSwitchAuto(true);
-    } else {
-      setSwitchAuto(false);
-    }
+    } else setSwitchAuto(false);
     // changeAuto()
   }, []);
 
@@ -39,11 +39,11 @@ export const Cards_Management = (props: Props) => {
     let l;
     if (!switchAuto) {
       l = 1;
-    } else {
-      l = -1;
-    }
+    } else l = -1;
     setSwitchAuto(!switchAuto);
     try {
+      console.log('API BEGINING OF CALL');
+
       const response = await API.API_Calls.Cards.cardFailoverManage({
         Vpan: props.vPan,
         CustomerCode: reduxState.UserDetails.consumerId,
@@ -61,9 +61,11 @@ export const Cards_Management = (props: Props) => {
       if (response.withError === true) {
         // console.log("API FAIL OVER DIDNT WORK");
         setSwitchAuto(!switchAuto);
-        // props.route.params.setPriority(l);
+
+        props.setPriority(l);
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
       } else {
+        props.setPriority(l);
         dispatch(
           SetToast('Auto funding has been changed successfully', 'success'),
         );

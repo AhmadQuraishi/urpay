@@ -72,10 +72,10 @@ type TransferProcessSendToType =
 export type TransferProcessPropsType = {
   transferType: TransferProcessType,
   /*
-    terminalId in case of merchant
-    consumer wallet id in case of wallet
-    mobile number in case of toMobile
-     */
+        terminalId in case of merchant
+        consumer wallet id in case of wallet
+        mobile number in case of toMobile
+         */
   sendTo: TransferProcessSendToType,
   amount: number | null,
   close: (isFinished: boolean) => void, //used to know if the process is finished successfully
@@ -163,10 +163,12 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
   const resultTxnId = React.useRef<string>(null);
 
   React.useEffect(() => {
+    console.log('props.currency___________');
+    console.log(props.currency);
+    console.log('props.currency');
     initialCheck();
   }, []);
 
-  console.log('SEND TO _------>', props.sendTo);
   const initialCheck = async () => {
     if (props.amount !== null) {
       //amount sent from the parent - ex: Dynamic QR code
@@ -185,12 +187,12 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         //do nothing
         setSendToDetails({
           value1: 'This request is not for a specific transaction',
-          value2: ``,
+          value2: '',
         });
       } else if (props.transferType === 'betweenCards') {
         if (props.sendTo.to.isWallet) {
           setSendToDetails({
-            value1: `Account`,
+            value1: 'Account',
             value2: `${Util.Functions.MoneyFormat(
               reduxState.UserDetails.availableBalance,
             )} SAR`,
@@ -310,10 +312,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
 
   const closeConfirmModal = React.useCallback(() => {
     /*check if we got the amount from QR(dynamic QR) if yes, and the user trying to close the confirmation modal
-        we have to call parent close to enable the qr code reading again.
-        if we got amountDetails === null that means we have to open the enter amount module and then the confirmation module.
-        so if the user close the confirmation module we are still in enter amount page so we don't need to enable the qr code reading again.
-        */
+                we have to call parent close to enable the qr code reading again.
+                if we got amountDetails === null that means we have to open the enter amount module and then the confirmation module.
+                so if the user close the confirmation module we are still in enter amount page so we don't need to enable the qr code reading again.
+                */
     if (showEnterAmount === false) {
       props.close();
     } else {
@@ -1064,6 +1066,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
         <TransferProcess_SuccessPage
           txnId={resultTxnId.current}
           transferType={props.transferType}
+          currency={props.currency}
           close={props.close.bind(this, true)}
         />
       )}

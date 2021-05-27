@@ -34,8 +34,8 @@ export const TransferProcess_EnterAmt = (props: Props) => {
   }, []);
 
   /*
-    used to get txn type. used in enter amount to get txn consumed limit
-     */
+      used to get txn type. used in enter amount to get txn consumed limit
+       */
   const getTxnType = () => {
     switch (props.txnType) {
       case 'toMobile':

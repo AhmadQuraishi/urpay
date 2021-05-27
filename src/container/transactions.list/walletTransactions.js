@@ -209,7 +209,7 @@ export const _WalletTransactions = (props: Props) => {
   }, []);
 
   const HeaderRender = () => {
-    return (
+  return (
       <Card style={style.mainContainer}>
         <View style={style.tabTitleContainer}>
           <Text
@@ -249,8 +249,7 @@ export const _WalletTransactions = (props: Props) => {
           <ActivityIndicator />
         ) : (
           <ListView
-            renderHeader={HeaderRender}
-            data={data}
+           renderHeader={HeaderRender} data={data}
             isSectionList={true}
             onLoadMore={onLoadMore}
             renderComponent={itemRender}

@@ -13,6 +13,8 @@ import {PrivateRoutes} from '../../routes/RoutesList';
 import {useDispatch, useSelector} from 'react-redux';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 import {Cards_Info} from '../cards.info';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import API from '../../api';
 
 type Props = {
   vPan: string,
@@ -26,20 +28,51 @@ export const Cards_Actions = (props: Props) => {
   const modalRef3 = React.useRef();
   const [showCardDetails, setShowCardDetails] = React.useState(false);
   const dispatch = useDispatch();
+  const [atm, setAtm] = React.useState();
+  const [eCom, setEcom] = React.useState();
 
   React.useEffect(() => {
-    console.log('props.cardDetails');
-    console.log(props.cardDetails.cardDetailsList[0].cardDetails);
+    if (props.cardAuth) {
+      props.cardAuth.map((elm) => {
+        switchCardAuthATMandEcom(elm);
+      });
+    }
   }, []);
 
+  const switchCardAuthATMandEcom = (cardAuth) => {
+    console.log('cardAuth_____((((______PPPPPP');
+    console.log(cardAuth.value);
+    switch (cardAuth.position) {
+      case 3:
+        if (cardAuth.value === '0') {
+          setAtm(false);
+        } else {
+          setAtm(true);
+        }
+        break;
+      case 1:
+        if (cardAuth.value === '0') {
+          setEcom(false);
+        } else {
+          setEcom(true);
+        }
+        break;
+    }
+  };
   const reorderCard = () => {
     dispatch(SetComingSoon(true));
     return;
   };
   const cardSecurity = () => {
-    props.navigation.push(PrivateRoutes.CARDS.CARD_SECURITY, {
-      vPan: props.vPan,
-    });
+    if (atm) {
+      props.navigation.push(PrivateRoutes.CARDS.CARD_SECURITY, {
+        vPan: props.vPan,
+        atm: atm,
+        eComm: eCom,
+      });
+    } else {
+      dispatch(SetToast('Something Went wrong', 'danger'));
+    }
   };
   const limits = () => {
     dispatch(SetComingSoon(true));

@@ -252,6 +252,10 @@ const TransactionsListRoutes = () => {
         name={PRV_Routes.CARDS.TRANSACTION_DETAILS}
         component={Cards_Transaction_Details}
       />
+      <StackNavigation.Screen
+        name={PRV_Routes.CARDS.ADD_NEW}
+        component={Cards_AddNewCard}
+      />
     </StackNavigation.Navigator>
   );
 };

@@ -673,7 +673,7 @@ export const en = {
   },
   errorCodes: {
     somethingWrong: 'Something Wrong',
-    E000203: 'Invalid OTP',
+    E000203: 'Maximum balance of 2,000 USD would be exceeded',
     E999996:
       'Technical error while performing the operation, please try again later!',
     E999997:

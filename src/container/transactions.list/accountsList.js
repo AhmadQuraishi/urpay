@@ -136,7 +136,8 @@ export const _AccountsList = (props: Props): * => {
   };
 
   const _removeAccount = async () => {
-    const accountNumber = accountsList[selectedCardIndex.current].accountNum;
+    const accountNumber =
+      accountsList[selectedCardIndex.current - 1].accountNum;
     try {
       const response = await API.API_Calls.Cards.removeCardAccountCurrency({
         accountNumber: accountNumber,

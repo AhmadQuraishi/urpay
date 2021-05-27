@@ -40,28 +40,40 @@ export const Dashboard_Summary = (props: Props): * => {
     }
   }, [activeTabIndex]);
 
-  const share = () => {
-    Util.Functions.Share(`
+  const share = (index, type: string) => {
+    Util.Functions.Share(`Transaction Type: ${type}`);
+    return;
+    switch (type) {
+      case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
+        Util.Functions.Share(`
         Moneygram Transfer\n${data?.bottomContainer[2].key1} ${data?.bottomContainer[2].value1}\n
         ${data?.topContainer[1].key2}${data?.topContainer[1].value2}\n
         Transaction Reference Number: ${data?.topContainer[1].value1}\n
         ${data?.topContainer[2].key2} ${data?.topContainer[2].value2}\n
         ${data?.bottomContainer[4].key1}: ${data?.bottomContainer[4].value1}\n
         ${data?.bottomContainer[2].key3}: ${data?.bottomContainer[2].value2}\n`);
+        break;
+      default:
+        Util.Functions.Share(`Transaction Type: ${type}`);
+        break;
+    }
   };
 
-  const dispute = () => {
+  const dispute = (index: number) => {
     navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE, {
-      vpan: data2.vpan,
-      tLogID: data2.transactionReferenceId,
-      amountNotEdited: data2.originalAmount.value,
-      currency: data2.originalAmount.currency,
-      currencyCode: data2.originalAmount.currency,
-      accountNumber: data2.accountNumber,
+      vpan: data[index].vpan,
+      tLogID: data[index].transactionReferenceId,
+      amountNotEdited: data[index].originalAmount.value,
+      currency: data[index].originalAmount.currency,
+      currencyCode: data[index].originalAmount.currency,
+      accountNumber: data[index].accountNumber,
     });
   };
-  const split = () => {
-    navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {id: data.id});
+  const split = (index: number) => {
+    console.log('DATA: ', data[index]);
+    navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {
+      id: data[index].id,
+    });
   };
 
   const mg_cancel = () => {
@@ -70,16 +82,16 @@ export const Dashboard_Summary = (props: Props): * => {
     });
   };
 
-  const mg_amend = () => {
+  const mg_amend = (index) => {
     navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_AMEND, {
-      id: data.id,
-      beneficiaryId: data2.walletTransactionInfo.beneficiaryId,
-      firstName: data2.moneygramTransactionInfo.receiverFirstName,
-      lastName: data2.moneygramTransactionInfo.receiverLastName,
+      id: data[index].id,
+      beneficiaryId: data[index].walletTransactionInfo.beneficiaryId,
+      firstName: data[index].moneygramTransactionInfo.receiverFirstName,
+      lastName: data[index].moneygramTransactionInfo.receiverLastName,
     });
   };
 
-  const actionsList = (data) => {
+  const actionsList = (data, index) => {
     if (data === null) {
       return [];
     }
@@ -93,19 +105,19 @@ export const Dashboard_Summary = (props: Props): * => {
         return {
           label: t('general.share'),
           icon: 'Share',
-          action: share,
+          action: share.bind(this, index, data.transactionRequestType),
         };
       case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
         return [
           {
             label: t('general.share'),
             icon: 'Share',
-            action: share,
+            action: share.bind(this, index, data.transactionRequestType),
           },
           {
             label: t('general.split'),
             icon: 'SplitBill',
-            action: split,
+            action: split.bind(this, index),
           },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR:
@@ -113,12 +125,12 @@ export const Dashboard_Summary = (props: Props): * => {
           {
             label: t('general.share'),
             icon: 'Share',
-            action: share,
+            action: share.bind(this, index, data.transactionRequestType),
           },
           {
             label: t('general.split'),
             icon: 'SplitBill',
-            action: split,
+            action: split.bind(this, index),
           },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA:
@@ -129,7 +141,7 @@ export const Dashboard_Summary = (props: Props): * => {
           {
             label: t('general.share'),
             icon: 'Share',
-            action: share,
+            action: share.bind(this, index, data.transactionRequestType),
           },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY:
@@ -137,7 +149,7 @@ export const Dashboard_Summary = (props: Props): * => {
           {
             label: t('general.share'),
             icon: 'Share',
-            action: share,
+            action: share.bind(this, index, data.transactionRequestType),
           },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
@@ -145,17 +157,17 @@ export const Dashboard_Summary = (props: Props): * => {
           {
             label: t('general.share'),
             icon: 'Share',
-            action: share,
+            action: share.bind(this, index, data.transactionRequestType),
           },
           {
             label: t('general.mg_cancel'),
             icon: 'SplitBill',
-            action: mg_cancel,
+            action: mg_cancel.bind(this, index),
           },
           {
             label: 'Amend',
             icon: 'SplitBill',
-            action: mg_amend,
+            action: mg_amend.bind(this, index),
           },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_SARIE:
@@ -163,7 +175,7 @@ export const Dashboard_Summary = (props: Props): * => {
           {
             label: t('general.share'),
             icon: 'Share',
-            action: share,
+            action: share.bind(this, index, data.transactionRequestType),
           },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_REFUND:
@@ -171,7 +183,7 @@ export const Dashboard_Summary = (props: Props): * => {
           {
             label: t('general.share'),
             icon: 'Share',
-            action: share,
+            action: share.bind(this, index, data.transactionRequestType),
           },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.DEFAULT_CARD_ISSUANCE:
@@ -181,7 +193,7 @@ export const Dashboard_Summary = (props: Props): * => {
           {
             label: t('general.share'),
             icon: 'Share',
-            action: share,
+            action: share.bind(this, index, data.transactionRequestType),
           },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_ECOM:
@@ -191,7 +203,7 @@ export const Dashboard_Summary = (props: Props): * => {
           {
             label: t('general.share'),
             icon: 'Share',
-            action: share,
+            action: share.bind(this, index, data.transactionRequestType),
           },
         ];
       default:
@@ -199,7 +211,7 @@ export const Dashboard_Summary = (props: Props): * => {
           {
             label: t('general.share'),
             icon: 'Share',
-            action: share,
+            action: share.bind(this, index, data.transactionRequestType),
           },
         ];
     }
@@ -285,7 +297,7 @@ export const Dashboard_Summary = (props: Props): * => {
     return (
       <Section_Container
         style={{marginHorizontal: index === 1 ? 16 : 0}}
-        actions={actionsList(item)}
+        actions={actionsList(item, index)}
         title={showData.title}
         status={showData.subTitle}
         amount={showData.amount}

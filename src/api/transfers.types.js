@@ -156,6 +156,7 @@ export type TransactionHistoryReqType = {
 };
 
 export type TransactionHistoryResType = {
+  id: string,
   transactionsCount: number,
   transactions: {
     title: string,

@@ -205,9 +205,9 @@ export const Card_Security = (props: Props) => {
     // }
   };
 
-  const goBack = () => {
+  const goBack = React.useCallback(() => {
     props.navigation.goBack();
-  };
+  }, []);
 
   return (
     <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>

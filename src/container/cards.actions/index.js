@@ -32,26 +32,33 @@ export const Cards_Actions = (props: Props) => {
   const [eCom, setEcom] = React.useState();
 
   React.useEffect(() => {
+    console.log('props.cardAuth');
+    console.log(props.cardAuth);
     if (props.cardAuth) {
       console.log('props.cardAuth____in the details page');
       console.log(props.cardAuth);
       props.cardAuth.map((elm) => {
+        console.log(elm);
         switchCardAuthATMandEcom(elm);
       });
     }
   }, []);
 
-  const switchCardAuthATMandEcom = (cardAuth) => {
-    switch (cardAuth.position) {
-      case 3:
-        if (cardAuth.value === '0') {
+  const switchCardAuthATMandEcom = (elm) => {
+    console.log('elm');
+    console.log(elm);
+    switch (elm.position) {
+      case '3':
+        console.log('in the elmpostion 3');
+        if (elm.value === '0') {
           setAtm(false);
         } else {
           setAtm(true);
         }
         break;
-      case 1:
-        if (cardAuth.value === '0') {
+      case '1':
+        console.log('in the elmpostion 3');
+        if (elm.value === '0') {
           setEcom(false);
         } else {
           setEcom(true);
@@ -65,6 +72,7 @@ export const Cards_Actions = (props: Props) => {
     return;
   };
   const cardSecurity = () => {
+    console.log('atm');
     console.log(atm);
     if (atm != null) {
       props.navigation.push(PrivateRoutes.CARDS.CARD_SECURITY, {

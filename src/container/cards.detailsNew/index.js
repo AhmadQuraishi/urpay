@@ -42,7 +42,7 @@ export const Card_Details = (props: Props) => {
   const {navigate} = props.navigation;
   const [locked, setLocked] = React.useState();
   const [disabled, setDisabled] = React.useState();
-  const [atm, setAtm] = React.useState();
+  const [cardAuth, setCardAuth] = React.useState(null);
   const [eCom, setECom] = React.useState();
   const [priority, setPriority] = React.useState(null);
 
@@ -70,7 +70,8 @@ export const Card_Details = (props: Props) => {
           response.body.cardDetailsList[0].LinkedAccountsList[0].Priority,
         );
         console.log('_______________CardAuth in ca');
-        console.log(
+        console.log(response.body.cardDetailsList[0].cardDetails);
+        setCardAuth(
           response.body.cardDetailsList[0].cardDetails
             .cardAuthorizationParameters,
         );
@@ -151,17 +152,14 @@ export const Card_Details = (props: Props) => {
               />
             ) : null}
 
-            {cardsDetails ? (
+            {cardsDetails && cardAuth ? (
               <Cards_Actions
                 vPan={
                   cardsDetails.cardDetailsList[0].cardDetails
                     .responseCardIdentifier.vPan
                 }
                 cardDetails={cardsDetails}
-                cardAuth={
-                  props.route.params.cards[0].cardDetails
-                    .cardAuthorizationParameters
-                }
+                cardAuth={cardAuth}
                 //     .cardAuthorizationParameter}
                 // atm={
                 //   cardsDetails.cardDetailsList[0].cardDetails

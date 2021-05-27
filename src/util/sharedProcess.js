@@ -189,7 +189,11 @@ class SharedProcess {
       }
 
       try {
-        const FCMToken = await messaging().getToken();
+        try {
+          var FCMToken = await messaging().getToken();
+        } catch (e) {
+          console.log('Error with firebase: ', e);
+        }
         if (FCMToken) {
           try {
             await API.API_Calls.Notifications.notificationTokenManage({

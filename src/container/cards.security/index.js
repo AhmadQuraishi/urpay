@@ -158,11 +158,14 @@ export const Card_Security = (props: Props) => {
         return;
       } else {
         console.log(response.body);
-        if (values.position === 1) {
+        console.log('ATM Transaction');
+        console.log(values.position);
+        if (values.position === 3) {
           setFormState({...formState, atm: values.value});
         } else {
           setFormState({...formState, eComm: values.value});
         }
+        dispatch(SetToast('Changes Has been applied successfully', 'success'));
       }
     } catch (e) {
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));

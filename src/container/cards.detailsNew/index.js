@@ -69,11 +69,11 @@ export const Card_Details = (props: Props) => {
         setPriority(
           response.body.cardDetailsList[0].LinkedAccountsList[0].Priority,
         );
-        // console.log('_______________CardAuth_______');
-        // console.log(
-        //   response.body.cardDetailsList[0].cardDetails
-        //     .cardAuthorizationParameters,
-        // );
+        console.log('_______________CardAuth in ca');
+        console.log(
+          response.body.cardDetailsList[0].cardDetails
+            .cardAuthorizationParameters,
+        );
         dispatch(
           SetVPanAction(
             response.body.cardDetailsList[0].cardDetails.responseCardIdentifier

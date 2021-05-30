@@ -83,15 +83,27 @@ export const Card_Details = (props: Props) => {
     props.navigation.goBack();
   };
 
-  const addNewCard = () => {};
-
   const addToWallet = () => {
-    const cardSuffix = props.route.params.cards[0].cardDetails.responseCardIdentifier.maskedPan.substring(
-      props.route.params.cards[0].cardDetails.responseCardIdentifier.maskedPan
-        .length - 4,
-    );
-    const name = props.route.params.cards[0].cardDetails.embossingName;
-    Util.Functions.AddToAppleWallet(name, cardSuffix, (result) => {});
+    try {
+      const cardSuffix = props.route.params.cards[0].cardDetails.responseCardIdentifier.maskedPan.substring(
+        props.route.params.cards[0].cardDetails.responseCardIdentifier.maskedPan
+          .length - 4,
+      );
+      const name = props.route.params.cards[0].cardDetails.embossingName;
+      Util.Functions.AddToAppleWallet(name, cardSuffix, async (result) => {
+        const response = await API.API_Calls.General.addToApplePay({
+          nonce: result.nonce,
+          nonceSignature: result.nonceSignature,
+          apexCertificates: result.certificates,
+          vpan:
+            cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier
+              .vPan,
+        });
+        console.log('RESULT: ', response);
+      });
+    } catch (e) {
+      console.log(e);
+    }
   };
 
   return (
@@ -120,7 +132,7 @@ export const Card_Details = (props: Props) => {
               />
             )}
             <ButtonAddToWallet
-              onPress={() => {}}
+              onPress={addToWallet}
               size={Util.Functions.GetDeviceDimensions().width * 0.4}
             />
             <Cards_Actions

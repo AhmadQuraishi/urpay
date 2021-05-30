@@ -148,7 +148,7 @@ class General extends GeneralMapping {
         'post',
         {
           url: FUNCTION_URL,
-          type: this.CONSTANTS.API_URL_TYPES.TRANSFERS,
+          type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
         },
         requestData,
         msgRqHdr,

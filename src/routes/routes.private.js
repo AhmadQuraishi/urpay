@@ -62,6 +62,7 @@ import {Cards_Transactions} from '../container/cards.transactions';
 import {Cards_Transaction_Details} from '../container/cards.transaction.details';
 import {MangeCards} from '../container/profile.mangeCards';
 import Topup_LoyeltyCards from '../container/toup.loyalty';
+import {Cards_Benefits} from '../container/cards.benefits';
 //Card_Dispute
 import {Card_Dispute} from '../container/cards.dispute';
 import {Card_Details} from '../container/cards.detailsNew';
@@ -251,6 +252,10 @@ const TransactionsListRoutes = () => {
       <StackNavigation.Screen
         name={PRV_Routes.CARDS.TRANSACTION_DETAILS}
         component={Cards_Transaction_Details}
+      />
+      <StackNavigation.Screen
+        name={'card_benefits'}
+        component={Cards_Benefits}
       />
       <StackNavigation.Screen
         name={PRV_Routes.CARDS.ADD_NEW}

@@ -98,6 +98,7 @@ export const Cards_Actions = (props: Props) => {
   };
 
   const cardBenefits = () => {
+    // props.navigation.push(PrivateRoutes.CARDS.CARD_BENEFITS);
     dispatch(SetComingSoon(true));
     return;
   };

@@ -103,6 +103,7 @@ export const Cards_Management = (props: Props) => {
       {/*                  upperFunction={()=>{}}/>*/}
       {/*    </View>*/}
       {/*</Card>*/}
+
       <Card onPress={() => {}} style={{marginBottom: 10, padding: 10}}>
         <View
           style={{

@@ -49,11 +49,18 @@ export const Card_Details = (props: Props) => {
   React.useEffect(() => {
     // cardsDetails.cardDetailsList[0].cardDetails.cardAuthorizationParameters[0]
     //   .position;
-    console.log('props.route.params.priority');
-    console.log(props.route.params.priority);
+    const unsubscribe = props.navigation.addListener('focus', () => {
+      setCardsDetails(null);
+      setPriority(null);
+      setCardAuth(null);
+      setDisabled(null);
+      setLocked(null);
+      getCardDetails();
+    });
 
     getCardDetails();
-  }, []);
+    return unsubscribe;
+  }, [props.navigation]);
 
   const getCardDetails = async () => {
     try {
@@ -67,9 +74,7 @@ export const Card_Details = (props: Props) => {
         console.log(
           'response.body.cardDetailsList[0].LinkedAccountsList[0].Priority',
         );
-        console.log(
-          response.body.cardDetailsList[0].LinkedAccountsList[0].Priority,
-        );
+        console.log(response.body.cardDetailsList[0].LinkedAccountsList);
         setPriority(
           response.body.cardDetailsList[0].LinkedAccountsList[0].Priority,
         );
@@ -125,8 +130,7 @@ export const Card_Details = (props: Props) => {
       />
       <ScrollView>
         {cardsDetails ? (
-          <View
-            style={{borderTopWidth: 1, borderTopColor: AppStyles.base_color_7}}>
+          <>
             {/*<CardNew*/}
             {/*  onPress={() => {}}*/}
             {/*  cardNum={*/}
@@ -141,52 +145,75 @@ export const Card_Details = (props: Props) => {
             {/*  }*/}
             {/*  securityCode={'888'}*/}
             {/*/>*/}
-            {priority != null ? (
-              <Cards_Management
-                accountNumber={
-                  cardsDetails.accountDetailsList[0].accountDetails
-                    .accountNumber
-                }
-                vPan={
-                  cardsDetails.cardDetailsList[0].cardDetails
-                    .responseCardIdentifier.vPan
-                }
-                priority={priority}
-                setPriority={setPriority}
-              />
-            ) : null}
 
-            {cardsDetails && cardAuth ? (
-              <Cards_Actions
-                vPan={
-                  cardsDetails.cardDetailsList[0].cardDetails
-                    .responseCardIdentifier.vPan
-                }
-                cardDetails={cardsDetails}
-                cardAuth={cardAuth}
-                //     .cardAuthorizationParameter}
-                // atm={
-                //   cardsDetails.cardDetailsList[0].cardDetails
-                //     .cardAuthorizationParameters[0]?.position === '1'
-                //     ? cardsDetails.cardDetailsList[0].cardDetails
-                //         .cardAuthorizationParameters[0].value
-                //     : cardsDetails.cardDetailsList[0].cardDetails
-                //         .cardAuthorizationParameters[0].value
-                // }
-                // eComm={
-                //   cardsDetails.cardDetailsList[0].cardDetails
-                //     .cardAuthorizationParameters[1]?.position === '3'
-                //     ? cardsDetails.cardDetailsList[0].cardDetails
-                //         .cardAuthorizationParameters[1].value
-                //     : cardsDetails.cardDetailsList[0].cardDetails
-                //         .cardAuthorizationParameters[0].value
-                // }
-                navigation={props.navigation}
-                locked={locked}
-                disabled={disabled}
-              />
-            ) : null}
-          </View>
+            <View
+              style={{
+                borderTopWidth: 1,
+                borderTopColor: AppStyles.base_color_7,
+              }}>
+              {priority != null ? (
+                <Cards_Management
+                  accountNumber={
+                    cardsDetails.accountDetailsList[0].accountDetails
+                      .accountNumber
+                  }
+                  vPan={
+                    cardsDetails.cardDetailsList[0].cardDetails
+                      .responseCardIdentifier.vPan
+                  }
+                  priority={priority}
+                  setPriority={setPriority}
+                />
+              ) : null}
+
+              {cardsDetails && cardAuth ? (
+                <Cards_Actions
+                  vPan={
+                    cardsDetails.cardDetailsList[0].cardDetails
+                      .responseCardIdentifier.vPan
+                  }
+                  cardDetails={cardsDetails}
+                  cardAuth={cardAuth}
+                  //     .cardAuthorizationParameter}
+                  // atm={
+                  //   cardsDetails.cardDetailsList[0].cardDetails
+                  //     .cardAuthorizationParameters[0]?.position === '1'
+                  //     ? cardsDetails.cardDetailsList[0].cardDetails
+                  //         .cardAuthorizationParameters[0].value
+                  //     : cardsDetails.cardDetailsList[0].cardDetails
+                  //         .cardAuthorizationParameters[0].value
+                  // }
+                  // eComm={
+                  //   cardsDetails.cardDetailsList[0].cardDetails
+                  //     .cardAuthorizationParameters[1]?.position === '3'
+                  //     ? cardsDetails.cardDetailsList[0].cardDetails
+                  //         .cardAuthorizationParameters[1].value
+                  //     : cardsDetails.cardDetailsList[0].cardDetails
+                  //         .cardAuthorizationParameters[0].value
+                  // }
+                  navigation={props.navigation}
+                  locked={locked}
+                  disabled={disabled}
+                />
+              ) : null}
+              {/*{cardsDetails ? (*/}
+              {/*  <CardNew*/}
+              {/*    onPress={() => {}}*/}
+              {/*    cardNum={*/}
+              {/*      cardsDetails.cardDetailsList[0].cardDetails*/}
+              {/*        .responseCardIdentifier.vPan*/}
+              {/*    }*/}
+              {/*    expireyDate={*/}
+              {/*      cardsDetails.cardDetailsList[0].cardDetails.expiryDate*/}
+              {/*    }*/}
+              {/*    cardHolderName={*/}
+              {/*      cardsDetails.cardDetailsList[0].cardDetails.embossingName*/}
+              {/*    }*/}
+              {/*    securityCode={'888'}*/}
+              {/*  />*/}
+              {/*) : null}*/}
+            </View>
+          </>
         ) : (
           <ActivityIndicator />
         )}

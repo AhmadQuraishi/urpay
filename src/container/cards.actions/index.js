@@ -15,6 +15,7 @@ import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
 import {Cards_Info} from '../cards.info';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import API from '../../api';
+import {Cards_Benefit} from '../card.benefits';
 
 type Props = {
   vPan: string,
@@ -27,6 +28,7 @@ export const Cards_Actions = (props: Props) => {
   const modalRef2 = React.useRef();
   const modalRef3 = React.useRef();
   const [showCardDetails, setShowCardDetails] = React.useState(false);
+  const [benefitOpen, setBenefitOpen] = React.useState(false);
   const dispatch = useDispatch();
   const [atm, setAtm] = React.useState();
   const [eCom, setEcom] = React.useState();
@@ -99,8 +101,9 @@ export const Cards_Actions = (props: Props) => {
 
   const cardBenefits = () => {
     // props.navigation.push(PrivateRoutes.CARDS.CARD_BENEFITS);
-    dispatch(SetComingSoon(true));
-    return;
+    setBenefitOpen(true);
+    // dispatch(SetComingSoon(true));
+    // return;
   };
 
   const lostCard = () => {
@@ -196,6 +199,7 @@ export const Cards_Actions = (props: Props) => {
         {/*}*/}
         {/*} modalRef={modalRef3} modalRef2={modalRef2} onStateChange={closeCardDetails}/>:null}*/}
       </View>
+      {benefitOpen ? <Cards_Benefit close={setBenefitOpen} /> : null}
       {showCardDetails && props.cardDetails.cardDetailsList[0].cardDetails ? (
         <Cards_Info
           close={closeCardDetails}

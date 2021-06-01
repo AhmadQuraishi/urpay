@@ -439,9 +439,9 @@ class Functions {
     lng: 'en' | 'ar' = 'en',
   ) {
     if (withTime === false) {
-      return moment(date).format(`MMM, DD YYYY`);
+      return moment(date).format('MMM, DD YYYY');
     } else {
-      return moment(date).format(`MMM DD YYYY  hh:mm:ss A`);
+      return moment(date).format('MMM DD YYYY  hh:mm:ss A');
     }
   }
 
@@ -808,7 +808,7 @@ class Functions {
     let startingTime = moment();
     let endingTime = moment().add(3, 'm');
     startingTime = startingTime.format('YYYYDDMMThhmmss');
-    endingTimÏe = endingTime.format('YYYYDDMMThhmmss');
+    endingTime = endingTime.format('YYYYDDMMThhmmss');
     let dateAndTime = `B${startingTime}${endingTime}`;
     //unique id to be time by milli sec
 
@@ -904,7 +904,7 @@ class Functions {
         maxLength: 5,
         id: '57',
         mandatory: false,
-        value: QR.PercentFee,
+        value: QR.percentFee,
       }, ///if i want  to add a fee with a percentage number
       {
         name: 'countryCode',
@@ -940,17 +940,15 @@ class Functions {
         maxLength: 25,
         id: '01',
         mandatory: false,
-        value: QR.ArName,
+        value: QR.arName,
       },
       {
         name: 'ArCity',
         maxLength: 15,
         id: '02',
         mandatory: false,
-        value: QR.ArCity,
+        value: QR.arCity,
       },
-      //{name: 'crc', maxLength: 4, id: '63', mandatory: true, value:null},//idk....
-      //from here bellow are addtional data .. not sure if it works 100%
       {
         name: 'billNo',
         maxLength: 25,
@@ -1020,7 +1018,7 @@ class Functions {
         maxLength: 3,
         id: '09',
         mandatory: false,
-        value: QR.AdditionalConsumerDataReq,
+        value: QR.additionalConsumerDataReq,
       },
       {
         name: 'MerchantTaxID',
@@ -1066,16 +1064,12 @@ class Functions {
     if (QR.fixedFee !== undefined) {
       tipOrConvenienceIndecator = `550202${saqrDataObj.fixedFee}`; //optional //length = 99
     }
-    if (QR.percentageFee !== undefined) {
-      tipOrConvenienceIndecator = `550203${saqrDataObj.percentageFee}`; //optional //length = 99
+    if (QR.percentFee !== undefined) {
+      tipOrConvenienceIndecator = `550203${saqrDataObj.PercentFee}`; //optional //length = 99
     }
 
-    if (QR.tipOrConvenienceIndecatorUser) {
-      tipOrConvenienceIndecator = `550201`;
-    }
-
-    if (QR.ArName !== undefined) {
-      const tempLangLength = `${saqrDataObj.lang}${saqrDataObj.nameAr}${saqrDataObj.cityAr}`
+    if (QR.arName !== undefined) {
+      const tempLangLength = `${saqrDataObj.lang}${saqrDataObj.ArName}${saqrDataObj.ArCity}`
         .length;
       tampleteLanguage = `64${tempLangLength}${saqrDataObj.lang}${saqrDataObj.ArName}${saqrDataObj.ArCity}`;
     }
@@ -1107,8 +1101,7 @@ class Functions {
       additionalData +
       tampleteLanguage
     }6304`;
-
-    let CRC = this.CalculateCRC(getCRC);
+    let CRC = this.CalulateCRC16(getCRC).toString(16).toUpperCase();
     let final =
       saqrDataObj.PayloadFormatIndicator +
       saqrDataObj.PointofInitiationMethod +
@@ -1323,13 +1316,30 @@ class Functions {
     if (obj.tampleteLanguage !== undefined) {
       obj.tampleteLanguage = getIDDATA(obj.tampleteLanguage, 'lang');
     }
-    obj['to'] = obj.PayloadFormatIndicator === '01' ? 'merchant' : 'consumer';
+    obj.to = obj.PayloadFormatIndicator === '01' ? 'merchant' : 'consumer';
 
     if (isValid) {
       return obj;
     } else {
       return isValid;
     }
+  }
+
+  CalulateCRC16(string) {
+    let crc = 0x0000;
+    let str = string;
+    for (let pos = 0; pos < str.length; pos++) {
+      crc ^= str.charCodeAt(pos);
+      for (let i = 8; i !== 0; i--) {
+        if ((crc & 0x0001) !== 0) {
+          crc >>= 1;
+          crc ^= 0xa001;
+        } else {
+          crc >>= 1;
+        }
+      }
+    }
+    return crc;
   }
 
   SetApplePayPaymentDetails(data: {
@@ -1514,38 +1524,38 @@ class Functions {
 
   GetTransactionListData(txnData: any) {
     /*
-                //first one is the default for non know types
-                ----Pay Wallet / PAY_MOBILE /SEND_MONEY
-                    counterpartPartyNameAr - title
-                    transactionRequestType - sub-title
-                    LOGO - Text / IMG when available
-                    transactionType: 'credit" amount in black 'debit' in red with minus
-                    transactionDateAndTime: for date and time
-                ----PAY_STATIC_QR / PAY_DYNAMIC_QR
-                    counterpartPartyNameAr - title
-                    transactionRequestType - sub-title
-                    LOGO - Text / IMG when available
-                    transactionType: 'credit" amount in black 'debit' in red with minus
-                    transactionDateAndTime: for date and time
-                ----CIN_CARD_VISA / CIN_CARD_MASTER / CIN_CARD_MADA /CIN_APPLEPAY
-                    transactionRequestType - Title (from our translation  + cardSuffix)
-                    "Add Money" - Static value
-                    LOGO - Visa/master/mada/apple LOGO -- from our side
-                    transactionType: 'credit" amount in black 'debit' in red with minus
-                    transactionDateAndTime: for date and time
-                ----COUT_SARIE
-                    counterpartPartyNameAr - title
-                    transactionRequestType - sub-title
-                    LOGO - TEXT
-                    transactionType: 'credit" amount in black 'debit' in red with minus
-                    transactionDateAndTime: for date and time
-                ----COUT_BANK_ACCOUNT:
-                    counterpartIBAN - title
-                    transactionRequestType - sub-title
-                    LOGO - STATIC Icon
-                    transactionType: 'credit" amount in black 'debit' in red with minus
-                    transactionDateAndTime: for date and time
-                 */
+                                        //first one is the default for non know types
+                                        ----Pay Wallet / PAY_MOBILE /SEND_MONEY
+                                            counterpartPartyNameAr - title
+                                            transactionRequestType - sub-title
+                                            LOGO - Text / IMG when available
+                                            transactionType: 'credit" amount in black 'debit' in red with minus
+                                            transactionDateAndTime: for date and time
+                                        ----PAY_STATIC_QR / PAY_DYNAMIC_QR
+                                            counterpartPartyNameAr - title
+                                            transactionRequestType - sub-title
+                                            LOGO - Text / IMG when available
+                                            transactionType: 'credit" amount in black 'debit' in red with minus
+                                            transactionDateAndTime: for date and time
+                                        ----CIN_CARD_VISA / CIN_CARD_MASTER / CIN_CARD_MADA /CIN_APPLEPAY
+                                            transactionRequestType - Title (from our translation  + cardSuffix)
+                                            "Add Money" - Static value
+                                            LOGO - Visa/master/mada/apple LOGO -- from our side
+                                            transactionType: 'credit" amount in black 'debit' in red with minus
+                                            transactionDateAndTime: for date and time
+                                        ----COUT_SARIE
+                                            counterpartPartyNameAr - title
+                                            transactionRequestType - sub-title
+                                            LOGO - TEXT
+                                            transactionType: 'credit" amount in black 'debit' in red with minus
+                                            transactionDateAndTime: for date and time
+                                        ----COUT_BANK_ACCOUNT:
+                                            counterpartIBAN - title
+                                            transactionRequestType - sub-title
+                                            LOGO - STATIC Icon
+                                            transactionType: 'credit" amount in black 'debit' in red with minus
+                                            transactionDateAndTime: for date and time
+                                         */
     let showData: {
       id: string,
       title: string,
@@ -2210,7 +2220,7 @@ class Functions {
               value2: `1 SAR = ${txnData.moneygramTransactionInfo.exchangeRateApplied}`,
             },
             {
-              key1: `Transfer Fees (SAR)`,
+              key1: 'Transfer Fees (SAR)',
               value1:
                 txnData.moneygramTransactionInfo.sendAmountInfo.totalSendFees,
               key2: 'VAT (SAR)',
@@ -2363,9 +2373,9 @@ class Functions {
               value2: txnData.parentTransactionReferenceNumber,
             },
             {
-              key1: `Fees`,
+              key1: 'Fees',
               value1: 'FREE',
-              key2: `Vat`,
+              key2: 'Vat',
               value2: 'FREE',
             },
           ],
@@ -2432,7 +2442,7 @@ class Functions {
       case Util.Constants.TRANSACTION_REQUEST_TYPES.CARD_LOAD:
       case Util.Constants.TRANSACTION_REQUEST_TYPES.CARD_LOADING:
       case Util.Constants.TRANSACTION_REQUEST_TYPES.CARD_UNLOAD:
-        // case Util.Constants.TRANSACTION_REQUEST_TYPES.CLASSIC_CARD_ISSUANCE:
+      case Util.Constants.TRANSACTION_REQUEST_TYPES.CLASSIC_CARD_ISSUANCE:
         dateTimeFormat = txnData.transactionDateAndTime.format(
           `${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`,
         );
@@ -2990,6 +3000,16 @@ class Functions {
         return 'SA';
     }
   }
+
+  // AddToAppleWallet(name, cardSuffix, callback): boolean {
+  //   NativeModules.AppleWallet.CheckAvailability((result: boolean) => {
+  //     if (result === false) {
+  //       callback(false);
+  //       return;
+  //     }
+  //     NativeModules.AppleWallet.Initiate(name, cardSuffix, callback);
+  //   });
+  // }
 }
 
 module.exports = Functions;

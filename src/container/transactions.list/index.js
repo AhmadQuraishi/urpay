@@ -16,6 +16,7 @@ import Card from '../../components/Card';
 import Icon from '../../components/Icons';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import {Cards_Info} from '../cards.info';
+import {SetToast} from '../../redux/redux.actions/setToast';
 
 type Props = {};
 export const TransactionsList = (props: Props) => {

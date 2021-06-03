@@ -121,6 +121,7 @@ class API extends _APIErrorCodes {
   ) {
     let request;
 
+
     const URL = (() => {
       if (!apiURL.type) {
         return {base: this.CONSTANTS.API_URLS.WALLET_CORE_API, path: apiURL};
@@ -174,6 +175,14 @@ class API extends _APIErrorCodes {
           return this.CONSTANTS.API_URLS.WALLET_CORE_API;
       }
     })();
+
+        //check if any of the mapping functions are async function
+        if (typeof params?.then === 'function') {
+            params = await params;
+        }
+        if (typeof body?.then === 'function') {
+            body = await body;
+        }
 
     switch (type) {
       case 'post':

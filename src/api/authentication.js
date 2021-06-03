@@ -119,7 +119,7 @@ class Authentication extends AuthenticationMapping {
   async initiateAbsherConsumerVerification(
     req: InitiateAbsherConsumerVerificationReqType,
   ): any {
-    const FUNCTION_URL = `v1/consumers/id-verification/absher/initiate`;
+    const FUNCTION_URL = 'v1/consumers/id-verification/absher/initiate';
 
     const requestData = this.initiateAbsherConsumerVerificationReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -145,7 +145,7 @@ class Authentication extends AuthenticationMapping {
   async confirmAbsherConsumerVerification(
     req: ConfirmAbsherConsumerVerificationReqType,
   ): any {
-    const FUNCTION_URL = `v1/consumers/id-verification/absher/confirm`;
+    const FUNCTION_URL = 'v1/consumers/id-verification/absher/confirm';
 
     const requestData = this.confirmAbsherConsumerVerificationReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -171,7 +171,7 @@ class Authentication extends AuthenticationMapping {
   async initiateARBConsumerVerification(
     req: InitiateARBConsumerVerificationReqType,
   ): any {
-    const FUNCTION_URL = `v1/consumers/id-verification/arb`;
+    const FUNCTION_URL = 'v1/consumers/id-verification/arb';
 
     const requestData = this.initiateARBConsumerVerificationReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -195,7 +195,7 @@ class Authentication extends AuthenticationMapping {
   async confirmARBConsumerVerification(
     req: ConfirmARBConsumerVerificationReqType,
   ): any {
-    const FUNCTION_URL = `v1/consumers/id-verification/rajhi/confirm`;
+    const FUNCTION_URL = 'v1/consumers/id-verification/rajhi/confirm';
 
     const requestData = this.confirmARBConsumerVerificationReq(req);
     const msgRqHdr: APIHeaderType = {otpToken: req.otpReference};
@@ -219,7 +219,7 @@ class Authentication extends AuthenticationMapping {
   async executeYakeenConsumerVerification(
     req: ExecuteYakeenConsumerVerificationReqType,
   ): any {
-    const FUNCTION_URL = `v1/consumers/id-verification/yakeen`;
+    const FUNCTION_URL = 'v1/consumers/id-verification/yakeen';
 
     const requestData = this.executeYakeenConsumerVerificationReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -265,7 +265,7 @@ class Authentication extends AuthenticationMapping {
   }
 
   async generateOTP(req: GenerateOTPReqType): any {
-    const FUNCTION_URL = `v1/otp/generate`;
+    const FUNCTION_URL = 'v1/otp/generate';
 
     const requestData = this.generateOTPReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -288,7 +288,7 @@ class Authentication extends AuthenticationMapping {
   }
 
   async resendOTP(req: ResendOTPReqType): any {
-    const FUNCTION_URL = `v1/otp/resend`;
+    const FUNCTION_URL = 'v1/otp/resend';
 
     const requestData = this.resendOTPReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -310,7 +310,7 @@ class Authentication extends AuthenticationMapping {
   }
 
   async validateOTP(req: ValidateOTPReqType): any {
-    const FUNCTION_URL = `v1/otp/verify`;
+    const FUNCTION_URL = 'v1/otp/verify';
 
     const requestData = this.validateOTPReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -332,7 +332,7 @@ class Authentication extends AuthenticationMapping {
   }
 
   async consumerRegisterDevice(req: ConsumerRegisterDeviceReqType): any {
-    const FUNCTION_URL = `v1/devices/register`;
+    const FUNCTION_URL = 'v1/devices/register';
 
     const requestData = this.consumerRegisterDeviceReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -354,7 +354,7 @@ class Authentication extends AuthenticationMapping {
   }
 
   async refreshSessionToken(): any {
-    const FUNCTION_URL = `v1/tokens/refresh-session-token`;
+    const FUNCTION_URL = 'v1/tokens/refresh-session-token';
 
     const requestData = {};
     const msgRqHdr: APIHeaderType = {};
@@ -378,7 +378,7 @@ class Authentication extends AuthenticationMapping {
   async passwordResetAuthorization(
     req: PasswordResetAuthorizationReqType,
   ): any {
-    const FUNCTION_URL = `v1/consumers/password/reset/authorization`;
+    const FUNCTION_URL = 'v1/consumers/password/reset/authorization';
     let requestData = this.passwordResetAuthorizationReq(req);
     const msgRqHdr: APIHeaderType = {};
     try {
@@ -400,7 +400,7 @@ class Authentication extends AuthenticationMapping {
   }
 
   async passwordResetRulesInquiry(req: PasswordResetRulesInquiryReqType): any {
-    const FUNCTION_URL = `v1/consumers/password/reset/rules`;
+    const FUNCTION_URL = 'v1/consumers/password/reset/rules';
     let requestData = this.passwordResetRulesInquiryReq(req);
     console.log('your params', requestData);
     const msgRqHdr: APIHeaderType = {};
@@ -422,12 +422,11 @@ class Authentication extends AuthenticationMapping {
   }
 
   async changeConsumerPasscode(req: ChangeConsumerPasscodeReqType): any {
-    const FUNCTION_URL = `v1/authentication/consumers/passcode`;
+    const FUNCTION_URL = 'v1/authentication/consumers/passcode';
     let requestData = this.changeConsumerPasscodeReq(req);
-    requestData = {...requestData};
     const msgRqHdr: APIHeaderType = {};
     try {
-      console.log('almost there ', requestData);
+
       const response = await this.CallAPI(
         'put',
         {
@@ -444,7 +443,7 @@ class Authentication extends AuthenticationMapping {
   }
 
   async getDevicesList(req: GetDevicesListReqType): any {
-    const FUNCTION_URL = `v1/users/devices`;
+    const FUNCTION_URL = 'v1/users/devices';
     let requestData = this.getDevicesListReq(req);
     const msgRqHdr: APIHeaderType = {};
     try {
@@ -486,7 +485,7 @@ class Authentication extends AuthenticationMapping {
 
   async consumerPrivilege(req: ConsumerPrivilegeReqType): any {
     console.log('Inside the mapping');
-    const FUNCTION_URL = `v1/consumers/privilage-request`;
+    const FUNCTION_URL = 'v1/consumers/privilage-request';
     let requestData = this.consumerPrivilegeReq(req);
     const msgRqHdr: APIHeaderType = {};
     try {
@@ -511,7 +510,8 @@ class Authentication extends AuthenticationMapping {
   async initiateAbsherChangeMobile(
     req: InitiateAbsherChangeMobileVerificationReqType,
   ): any {
-    const FUNCTION_URL = `v1/consumers/mobile-change-verification/absher/initiate`;
+    const FUNCTION_URL =
+      'v1/consumers/mobile-change-verification/absher/initiate';
     let requestData = this.initiateAbsherChangeMobileVerificationReq(req);
     const msgRqHdr: APIHeaderType = {};
     try {
@@ -535,7 +535,8 @@ class Authentication extends AuthenticationMapping {
   async confirmAbsherChangeMobile(
     req: ConfirmAbsherChangeMobileVerificationReqType,
   ): any {
-    const FUNCTION_URL = `v1/consumers/mobile-change-verification/absher/confirm`;
+    const FUNCTION_URL =
+      'v1/consumers/mobile-change-verification/absher/confirm';
     let requestData = this.confirmAbsherChangeMobileVerificationReq(req);
     const msgRqHdr: APIHeaderType = {};
     try {
@@ -559,7 +560,7 @@ class Authentication extends AuthenticationMapping {
   async executeARBChangeMobile(
     req: ExecuteARBChangeMobileVerificationReqType,
   ): any {
-    const FUNCTION_URL = `v1/consumers/mobile-verification/arb`;
+    const FUNCTION_URL = 'v1/consumers/mobile-verification/arb';
     let requestData = this.executeARBChangeMobileVerificationReq(req);
     const msgRqHdr: APIHeaderType = {};
     try {
@@ -581,7 +582,7 @@ class Authentication extends AuthenticationMapping {
   }
 
   async validateMobileChange(req: ValidateMobileChangeReqType): any {
-    const FUNCTION_URL = `v1/consumers/mobile/change-validate`;
+    const FUNCTION_URL = 'v1/consumers/mobile/change-validate';
     let requestData = this.validateMobileChangeReq(req);
     const msgRqHdr: APIHeaderType = {};
     try {
@@ -601,7 +602,7 @@ class Authentication extends AuthenticationMapping {
   }
 
   async changeMobile(req: ChangeMobileNumberReqType): any {
-    const FUNCTION_URL = `v1/consumers/mobile`;
+    const FUNCTION_URL = 'v1/consumers/mobile';
     let requestData = this.changeMobileReq(req);
     const msgRqHdr: APIHeaderType = {};
     try {

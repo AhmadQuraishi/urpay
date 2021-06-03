@@ -55,7 +55,7 @@ class AuthenticationMapping {
     this.validate = validateFun;
   }
 
-  asyncloginMappingReq(req: LoginReqType): any {
+  async asyncloginMappingReq(req: LoginReqType): any {
     const passcode = await Util.Functions.RSAEncryption(req.passCode);
     return {
       passCode: passcode,
@@ -142,7 +142,7 @@ class AuthenticationMapping {
     };
   }
 
- async consumerOnBoardingReq(req: ConsumerOnBoardingReqType) {
+  async consumerOnBoardingReq(req: ConsumerOnBoardingReqType) {
     const passcode = await Util.Functions.RSAEncryption(req.passCode);
     return {
       poi: {

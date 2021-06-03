@@ -55,7 +55,7 @@ class AuthenticationMapping {
     this.validate = validateFun;
   }
 
-  async asyncloginMappingReq(req: LoginReqType): any {
+  async loginMappingReq(req: LoginReqType): any {
     const passcode = await Util.Functions.RSAEncryption(req.passCode);
     return {
       passCode: passcode,

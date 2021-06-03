@@ -31,6 +31,7 @@ import {CircleIconView} from '../../components/CircleIconView';
 import Text from '../../components/Text';
 import TextInputField from '../../components/inputFields/TextInputField';
 import {PrivateRoutes} from '../../routes/RoutesList';
+
 type Props = {
   selectedContact: string,
 };
@@ -46,13 +47,12 @@ export const Chat_Item = (props: Props) => {
   let {height, width} = Dimensions.get('window');
   const dispatch = useDispatch();
   const flatList = React.useRef();
+  const numberOfUnread = React.useRef(0);
   const isInitiate = React.useRef(false);
   const phone = props.route.params.selectedContact.mobile;
   const name = props.route.params.selectedContact.name;
-  const reference = database()
-    .ref('messages')
-    .child(mobileNumber) //this is the current user phone
-    .child(phone);
+  const reference = database().ref();
+
   // set the current user ref the another user that we want to message through a way
   // we can use ref(user phone number) for each user that start a conversation such as
   // firebase.database().ref(mobileNumber).child(anotherUserMobileNumber).on(set the value of the message)
@@ -66,90 +66,109 @@ export const Chat_Item = (props: Props) => {
 
   React.useEffect(() => {
     initialList();
-    reference.on('value', function (snapshot) {
-      snapshot.forEach(function (child) {
-        child.ref.update({
-          readStatus: true,
-        });
-      });
-    });
+    // to make all messages read in the beginng
+    // reference
+    //   .child('messages')
+    //   .orderByChild('chatId')
+    //   .equalTo(returnChatId(phone, mobileNumber))
+    //   .on('value', function (snapshot) {
+    //     snapshot.forEach(function (child) {
+    //       child.ref.update({
+    //         readStatus: true,
+    //       });
+    //     });
+    //   });
+    // to show messages on the fly
 
-    reference.limitToLast(1).on('child_added', (value) => {
-      //this is when we add messages
-      //this need to be change to the useState hooks
-      // messageList.current = value.val();
-      if (isInitiate.current) {
-        setMessageList((messageList) => [...messageList, value.val()]);
-      } else {
-        isInitiate.current = true;
-      }
-    });
-  }, []);
-  const initialList = async () => {
-    reference.child('messages').once().val().
-    let newList = [];
-    let list = await reference
-      .limitToLast(20)
-      .once('value')
-      .then((snapshot) => {
-        newList = snapshot.val();
+    //we have to check if we can get the last meesage only without getting the whole messages list
+    reference
+      .child('messages')
+      .orderByChild('chatId')
+      .equalTo(returnChatId(phone, mobileNumber))
+      .limitToLast(1)
+      .on('child_added', (value) => {
+        //this is when we add messages
+        //this need to be change to the useState hooks
+        // messageList.current = value.val();
+        if (isInitiate.current) {
+          setMessageList((messageList) => [...messageList, value.val()]);
+        } else {
+          isInitiate.current = true;
+        }
       });
-    console.log('here we are', Object.values(newList));
-    setLastAddedChild(Object.keys(newList)[0]);
-    setMessageList(Object.values(newList));
+  }, []);
+
+  const initialList = async () => {
+    let newList = [];
+    reference
+      .child('messages')
+      .orderByChild('chatId')
+      .equalTo(returnChatId(phone, mobileNumber))
+      .once('value')
+      .then((value) => {
+        console.log('here are values', value.val());
+        // setLastAddedChild(Object.keys(value)[0]);
+        console.log('VALUEs: ', Object.keys(value.val()));
+        setMessageList(Object.values(value.val()));
+      });
   };
   const onRefresh = async () => {
-    setRefresh(true);
-    let newList = [];
-    console.log('here is your last Child', lastAddedChild);
-    let list = await reference
-      .endBefore(lastAddedChild)
-      .once('value')
-      .then((snapshot) => {
-        newList = snapshot.val();
-      });
-    console.log('here we are', Object.values(newList));
-    // setMessageList((messages)=>([...Object.values(newList),...messages]))
-    setRefresh(false);
+    // setRefresh(true);
+    // let newList = [];
+    // console.log('here is your last Child', lastAddedChild);
+    // let list = await reference
+    //   .endBefore(lastAddedChild)
+    //   .once('value')
+    //   .then((snapshot) => {
+    //     newList = snapshot.val();
+    //   });
+    // console.log('here we are', Object.values(newList));
+    // // setMessageList((messages)=>([...Object.values(newList),...messages]))
+    // setRefresh(false);
   };
 
   const goBack = React.useCallback(() => {
     return props.navigation.reset({index: 0, routes: [{name: 'Chat'}]});
   }, []);
   // sending message to the other user including saving it to the database
+  const returnChatId = (firstId, secondId) => {
+    if (firstId < secondId) {
+      return firstId + secondId;
+    }
+    return secondId + firstId;
+  };
+
   const sendMessage = async () => {
     //get the path to the message key to be able to update it in list of messages
     // for the sender and for the receiver.
-    if (textMessage.length > 0) {
-      let messageID = database()
-        .ref('messages')
-        .child(mobileNumber) //this is the current user phone
-        .child(phone) //this is the person you chat with
-        .push().key;
-      let updates = {};
-      let updatesAnotherUser = {};
-      let messageAnotherUser = {
-        message: textMessage,
-        time: database.ServerValue.TIMESTAMP,
-        from: mobileNumber,
-        readStatus: false,
-      };
-      let yourMessage = {
-        message: textMessage,
-        time: database.ServerValue.TIMESTAMP,
-        from: mobileNumber,
-        readStatus: true,
-      };
-      updates['messages/' + mobileNumber + '/' + phone + '/' + messageID] =
-        yourMessage;
-      [
-        'messages/' + phone + '/' + mobileNumber + '/' + messageID
-      ] = messageAnotherUser;
-      database().ref().update(updates);
-      database().ref().update(updatesAnotherUser);
-      setTextMessage('');
+    if (!textMessage.length > 0) {
+      return;
     }
+    let messageID = database().ref('messages').push().key;
+    let updates = {};
+    let updatesAnotherUser = {};
+    let messageAnotherUser = {
+      chatId: returnChatId(mobileNumber, phone),
+      message: textMessage,
+      time: database.ServerValue.TIMESTAMP,
+      from: mobileNumber,
+      to: phone,
+      readStatus: false,
+    };
+    let yourMessage = {
+      lastMessage: textMessage,
+      lastMessageTimeStamp: database.ServerValue.TIMESTAMP,
+      numbersOfUnread: numberOfUnread.current + 1,
+    };
+
+    updates['users/' + mobileNumber + '/' + 'contacts' + '/' + phone] =
+      yourMessage;
+    updates['messages/' + messageID] = messageAnotherUser;
+    database().ref().update(updates);
+    setTextMessage('');
+    numberOfUnread.current = numberOfUnread.current + 1;
   };
+
   const checkTime = (firstDate, secondDate) => {
     const momentFirstDate = moment(firstDate);
     const momentSecondDate = moment(secondDate);

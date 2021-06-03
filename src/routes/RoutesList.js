@@ -54,6 +54,7 @@ export const PrivateRoutes = {
     CARD_AUTOFUND: 'card_auto_fund',
     TRANSACTIONS: 'transaction_cards',
     TRANSACTION_DETAILS: 'transaction_Details',
+    CARD_BENEFITS: 'card_benefits',
     CARD_DETAILS: 'card_details',
     CARD_SECURITY: 'card_security',
   },

@@ -20,8 +20,6 @@ import {Util} from '../../util';
 import {SliderModal} from '../SliderModal';
 import CustomToast from '../customToast';
 import {Button_Icon} from '../Button.Icon';
-import CountriesISO from 'country-iso-3-to-2';
-import Flag from 'react-native-flags';
 
 type Props = {
   forwardRef: any,
@@ -90,7 +88,6 @@ export const TransferProcess_Confirmation = (
     return 680;
   }, []);
 
-  console.log('---->X', transferProcessContext.txnDetails);
   return (
     <SliderModal
       ref={props.forwardRef}
@@ -395,22 +392,6 @@ export const TransferProcess_Confirmation = (
                     {transferProcessContext.sendToDetails?.value4}
                   </Text>
                 ) : null}
-                {transferProcessContext.sendToDetails?.value5 !== undefined ? (
-                  <Text
-                    size={2}
-                    weight={'regular'}
-                    style={[style.rowSubHeaderColor]}>
-                    {transferProcessContext.sendToDetails?.value4}
-                  </Text>
-                ) : null}
-                {transferProcessContext.sendToDetails?.value6 !== undefined ? (
-                  <Text
-                    size={2}
-                    weight={'regular'}
-                    style={[style.rowSubHeaderColor]}>
-                    {transferProcessContext.sendToDetails?.value4}
-                  </Text>
-                ) : null}
               </View>
               {props.transferType === 'toMobile' &&
                 transferProcessContext.notURPayCustomer !== true && (
@@ -419,18 +400,6 @@ export const TransferProcess_Confirmation = (
                     width={35}
                     height={35}
                     fill={AppStyles.primary_color_2}
-                  />
-                )}
-              {props.transferType === 'internationalBenef' &&
-                transferProcessContext.txnDetails && (
-                  <Flag
-                    size={24}
-                    code={CountriesISO(
-                      transferProcessContext.txnDetails.moneyGramBodyDetails
-                        .receiveCountry,
-                    )}
-                    type={'flat'}
-                    style={{marginLeft: 5}}
                   />
                 )}
             </View>

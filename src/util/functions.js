@@ -808,7 +808,7 @@ class Functions {
     let startingTime = moment();
     let endingTime = moment().add(3, 'm');
     startingTime = startingTime.format('YYYYDDMMThhmmss');
-    endingTimÏe = endingTime.format('YYYYDDMMThhmmss');
+    endingTime = endingTime.format('YYYYDDMMThhmmss');
     let dateAndTime = `B${startingTime}${endingTime}`;
     //unique id to be time by milli sec
 
@@ -904,7 +904,7 @@ class Functions {
         maxLength: 5,
         id: '57',
         mandatory: false,
-        value: QR.PercentFee,
+        value: QR.percentFee,
       }, ///if i want  to add a fee with a percentage number
       {
         name: 'countryCode',
@@ -940,17 +940,15 @@ class Functions {
         maxLength: 25,
         id: '01',
         mandatory: false,
-        value: QR.ArName,
+        value: QR.arName,
       },
       {
         name: 'ArCity',
         maxLength: 15,
         id: '02',
         mandatory: false,
-        value: QR.ArCity,
+        value: QR.arCity,
       },
-      //{name: 'crc', maxLength: 4, id: '63', mandatory: true, value:null},//idk....
-      //from here bellow are addtional data .. not sure if it works 100%
       {
         name: 'billNo',
         maxLength: 25,
@@ -1020,7 +1018,7 @@ class Functions {
         maxLength: 3,
         id: '09',
         mandatory: false,
-        value: QR.AdditionalConsumerDataReq,
+        value: QR.additionalConsumerDataReq,
       },
       {
         name: 'MerchantTaxID',
@@ -1066,16 +1064,12 @@ class Functions {
     if (QR.fixedFee !== undefined) {
       tipOrConvenienceIndecator = `550202${saqrDataObj.fixedFee}`; //optional //length = 99
     }
-    if (QR.percentageFee !== undefined) {
-      tipOrConvenienceIndecator = `550203${saqrDataObj.percentageFee}`; //optional //length = 99
+    if (QR.percentFee !== undefined) {
+      tipOrConvenienceIndecator = `550203${saqrDataObj.PercentFee}`; //optional //length = 99
     }
 
-    if (QR.tipOrConvenienceIndecatorUser) {
-      tipOrConvenienceIndecator = '550201';
-    }
-
-    if (QR.ArName !== undefined) {
-      const tempLangLength = `${saqrDataObj.lang}${saqrDataObj.nameAr}${saqrDataObj.cityAr}`
+    if (QR.arName !== undefined) {
+      const tempLangLength = `${saqrDataObj.lang}${saqrDataObj.ArName}${saqrDataObj.ArCity}`
         .length;
       tampleteLanguage = `64${tempLangLength}${saqrDataObj.lang}${saqrDataObj.ArName}${saqrDataObj.ArCity}`;
     }
@@ -1107,8 +1101,7 @@ class Functions {
       additionalData +
       tampleteLanguage
     }6304`;
-
-    let CRC = this.CalculateCRC(getCRC);
+    let CRC = this.CalulateCRC16(getCRC).toString(16).toUpperCase();
     let final =
       saqrDataObj.PayloadFormatIndicator +
       saqrDataObj.PointofInitiationMethod +
@@ -1332,6 +1325,23 @@ class Functions {
     }
   }
 
+  CalulateCRC16(string) {
+    let crc = 0x0000;
+    let str = string;
+    for (let pos = 0; pos < str.length; pos++) {
+      crc ^= str.charCodeAt(pos);
+      for (let i = 8; i !== 0; i--) {
+        if ((crc & 0x0001) !== 0) {
+          crc >>= 1;
+          crc ^= 0xa001;
+        } else {
+          crc >>= 1;
+        }
+      }
+    }
+    return crc;
+  }
+
   SetApplePayPaymentDetails(data: {
     id: string,
     totalLabel: string,
@@ -1485,6 +1495,8 @@ class Functions {
         return i18n.t('general.transactionRequestType.PLATINUM_CARD_ISSUANCE');
       case Constants.TRANSACTION_REQUEST_TYPES.CLASSIC_CARD_ISSUANCE:
         return i18n.t('general.transactionRequestType.CLASSIC_CARD_ISSUANCE');
+      case Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYOUT:
+        return i18n.t('general.transactionRequestType.MERCHANT_PAYOUT');
       default:
         return '---';
     }
@@ -2494,6 +2506,13 @@ class Functions {
         txnReqType = i18n.t(
           `general.transactionRequestType.${txnData.transactionRequestType}`,
         );
+        // case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYOUT:
+        dateTimeFormat = txnData.transactionDateAndTime.format(
+          `${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`,
+        );
+        txnReqType = i18n.t(
+          `general.transactionRequestType.${txnData.transactionRequestType}`,
+        );
         txnType = i18n.t(`transactions.${txnData.transactionType}`);
         receiverSenderLabel =
           txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT
@@ -2545,6 +2564,61 @@ class Functions {
         };
 
       default:
+        dateTimeFormat = txnData.transactionDateAndTime.format(
+          `${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`,
+        );
+        txnReqType = i18n.t(
+          `general.transactionRequestType.${txnData.transactionRequestType}`,
+        );
+        txnType = i18n.t(`transactions.${txnData.transactionType}`);
+        receiverSenderLabel =
+          txnData.transactionType === Constants.TRANSACTION_TYPES.CREDIT
+            ? i18n.t('transactions.sender')
+            : i18n.t('transactions.receiver');
+        receiverSenderBottomContainerLabel =
+          txnData.transactionType === Constants.TRANSACTION_TYPES.DEBIT
+            ? i18n.t('transactions.sender')
+            : i18n.t('transactions.receiver');
+        finalData = {
+          id: txnData.transactionReferenceId,
+          vpan: txnData.vpan,
+          topContainer: [
+            {
+              key1: 'Type',
+              value1: i18n.t('transactions.transaction'),
+              key2: 'Category',
+              value2: txnType,
+            },
+            {
+              key1: 'Reference Number',
+              value1: txnData.transactionReferenceId,
+              key2: 'Date',
+              value2: dateTimeFormat,
+            },
+            {
+              key1: 'Card type',
+              value1: txnReqType,
+              key2: `Amount in ${txnData.amount.currency}`,
+              value2: this.MoneyFormat(txnData.amount.value),
+            },
+          ],
+          bottomContainer: [
+            {
+              key1: i18n.t('transactions.cardEndingWith'),
+              value1: `*${txnData.cardSuffix}`,
+              key2: '',
+              value2: ' ',
+            },
+            {
+              key1: `Fees in ${txnData.feeAmount.currency}`,
+              value1: this.MoneyFormat(txnData.feeAmount.value),
+              key2: `Vat in ${txnData.feeAmount.currency}`,
+              value2: this.MoneyFormat(txnData.vatAmount.value),
+            },
+          ],
+          actionsList: [Constants.ACTIONS_LIST.SHARE],
+          // actionsList: [Constants.ACTIONS_LIST.SHARE,Constants.ACTIONS_LIST.DISPUTE],
+        };
     }
     return finalData;
   }

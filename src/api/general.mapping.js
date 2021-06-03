@@ -33,6 +33,7 @@ import type {
 } from '../util/types';
 import type {AddToApplePayReqType, LOVReqType} from './general.types';
 import type {AmendMoneygramReqType} from './moneygram.types';
+import Env from '../../env';
 
 class GeneralMapping {
   validate: (res: APIResponseStructureType) => *;
@@ -78,7 +79,7 @@ class GeneralMapping {
       text_1: elm.bannerText.title[0].en,
       text_1_color: elm.TitleColor,
       text_2_color: elm.bodyColor,
-      img: 'http://176.98.33.78/content' + elm.cover[0].url,
+      img: Env.strapi_url + elm.cover[0].url,
     }));
   }
 

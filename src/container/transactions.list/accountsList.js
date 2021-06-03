@@ -18,6 +18,7 @@ import {AppStyles} from '../../App.style';
 import Icon from '../../components/Icons';
 import Text from '../../components/Text';
 import {AccountsListAddNew} from './accountsList.addNew';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 type AccountsListType = {
   label: string,
@@ -43,12 +44,18 @@ export const _AccountsList = (props: Props): * => {
 
   React.useEffect(() => {
     _getAccountsList();
+    const event = DeviceEventEmitter.addListener(
+      Util.Constants.EVENTS_LIST.CURRENCY_ADDED,
+      _getAccountsList,
+    );
+    return () => {
+      event.remove();
+    };
   }, []);
 
   const addNewCurrency = () => {
     DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.ADD_NEW_CURRENCY);
   };
-
   const _addMoneyAction = (isWalletAccount: boolean) => {
     if (isWalletAccount === true) {
       DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS);
@@ -114,6 +121,10 @@ export const _AccountsList = (props: Props): * => {
         response.body.cardDetailsList[0].cardDetails.responseCardIdentifier
           .vPan,
       );
+      getCardDetails(
+        response.body.cardDetailsList[0].cardDetails.responseCardIdentifier
+          .vPan,
+      );
       for (let x = 0; x < response.body.accountDetailsList.length; x++) {
         const details = response.body.accountDetailsList[x].accountDetails;
         accountSummary.push({
@@ -135,8 +146,30 @@ export const _AccountsList = (props: Props): * => {
     }
   };
 
+  const getCardDetails = async (vPan) => {
+    try {
+      const response = await API.API_Calls.Cards.getCardsDetails({
+        cardId: vPan,
+        customerCode: reduxState.UserDetails.consumerId,
+      });
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+      } else {
+        props.setPriority(
+          response.body.cardDetailsList[0].LinkedAccountsList[0].Priority,
+        );
+        // console.log(response.body.cardDetailsList[0])
+        // let renewDate = await dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate)
+        //  dispatch(SetIsTabsShowing(false));
+      }
+    } catch (e) {
+      dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
+    }
+  };
+
   const _removeAccount = async () => {
-    const accountNumber = accountsList[selectedCardIndex.current].accountNum;
+    const accountNumber =
+      accountsList[selectedCardIndex.current - 1].accountNum;
     try {
       const response = await API.API_Calls.Cards.removeCardAccountCurrency({
         accountNumber: accountNumber,
@@ -154,6 +187,7 @@ export const _AccountsList = (props: Props): * => {
     }
   };
 
+  //============= Render Content ==========
   const _cardContent = ({index}): * => {
     //this is for main account
     if (index === 0 || index === cardsList.length - 1) {
@@ -377,7 +411,7 @@ export const _AccountsList = (props: Props): * => {
           />
         )}
       </View>
-      <AccountsListAddNew vpan={vpan.current} refreshList={_getAccountsList} />
+      <AccountsListAddNew vpan={vpan.current} />
     </>
   );
 };

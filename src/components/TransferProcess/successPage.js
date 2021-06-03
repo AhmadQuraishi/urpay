@@ -31,6 +31,8 @@ export const TransferProcess_SuccessPage = (props: Props) => {
   const {height} = Util.Functions.GetDeviceDimensions();
 
   React.useEffect(() => {
+    console.log('props.currency_____');
+    console.log(props.currency);
     getWalletDetails();
   }, []);
 
@@ -95,6 +97,7 @@ export const TransferProcess_SuccessPage = (props: Props) => {
       case 'issueNewCard':
         return 'issueNewCard';
       case 'internationalBenef':
+      case 'betweenCards':
         return props.transferType;
       default:
         return 'transfer';
@@ -112,6 +115,7 @@ export const TransferProcess_SuccessPage = (props: Props) => {
       <Pages_SuccessPage
         amt={Util.Functions.MoneyFormat(TransferProcess.txnDetails.total)}
         id={props.txnId}
+        currency={props.currency}
         closeAction={props.close}
         type={getTxnType()}
         tabsActions={actionsList()}

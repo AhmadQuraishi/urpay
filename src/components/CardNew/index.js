@@ -3,6 +3,7 @@ import {View, TouchableOpacity, ImageBackground, Image} from 'react-native';
 import Text from '../Text';
 import style from './style';
 import Icon from '../Icons';
+import Backround from '../../assets/img/1-BGFull-b.svg';
 import {AppStyles} from '../../App.style';
 
 type Props = {
@@ -32,121 +33,134 @@ const CardNew = (props: Props) => {
   };
 
   return (
-    <TouchableOpacity onPress={() => {}}>
-      <View style={style.touchable}>
-        <ImageBackground
-          source={require('../../assets/img/1-BGFull-b.svg')}
-          style={{}}
-          imageStyle={{}}>
-          <Icon
-            name={'GrayBar'}
-            fill={'white'}
-            height={'10%'}
-            width={'100%'}
-            style={{marginTop: '8%'}}
-          />
-          <View style={{alignItems: 'flex-end'}}>
-            <Icon
-              name={'Contactless'}
-              fill={'white'}
-              height={'15%'}
-              width={'15%'}
-              style={{marginTop: '7%'}}
-            />
-            <Icon
-              name={'Line'}
-              fill={'white'}
-              height={'25%'}
-              width={'25%'}
-              style={{marginTop: '7%', postion: 'absolute'}}
-            />
-            <Text size={8} weight={'bold'} style={style.cardNumber}>
-              {props.cardNum.split('').map((num, index) => {
-                if ((index + 1) % 4 === 0) {
-                  return <>{num + ' ' + '\n'}</>;
-                }
-                return num;
-              })}
-            </Text>
-          </View>
+    // <TouchableOpacity
+    //   onPress={() => {}}
+    //   style={{flex: 1, flexDirection: 'column'}}>
+    <View
+      style={{
+        flexDirection: 'column',
+        width: 600,
+        height: 375,
+        backgroundColor: 'yellow',
+        //  overflow: 'hidden',
+        // borderTopRightRadius: 10,
+        // borderTopLeftRadius: 10,
+        // borderBottomRightRadius: 10,
+        // borderBottomLeftRadius: 90,
+      }}>
+      <Backround
+        source={require('../../assets/img/1-BGFull-b.svg')}
+        resizeMode={'cover'} // or cover
+        style={{
+          //width: '100%',
+          //  height: '100%',
+          borderTopRightRadius: 10,
+          borderTopLeftRadius: 10,
+          borderBottomRightRadius: 10,
+          borderBottomLeftRadius: 90,
+          position: 'absolute',
+          // top: 0,
+          // left: 0,
+          // bottom: 0,
+          // right: 0,
+          // opacity: 0.3,
+          // justifyContent: 'center',
+        }}
+      />
+      {/*<TouchableOpacity*/}
+      {/*  onPress={() => {}}*/}
+      {/*  style={{*/}
+      {/*    flexDirection: 'column',*/}
+      {/*    width: '100%',*/}
+      {/*    height: '100%',*/}
+      {/*  }}>*/}
+      {/*<Icon name={'GrayBar'} fill={'white'} height={'100%'} width={'100%'} />*/}
+      {/*<Icon name={'GrayBar'} fill={'white'} height={'100%'} width={'100%'} />*/}
+      {/*<View style={{alignItems: 'flex-end'}}>*/}
+      {/*<Icon*/}
+      {/*  name={'Contactless'}*/}
+      {/*  fill={'white'}*/}
+      {/*  height={'15%'}*/}
+      {/*  width={'15%'}*/}
+      {/*  style={{marginTop: '7%'}}*/}
+      {/*/>*/}
+      {/*<View style={style.cardHolderContainer}>*/}
+      {/*  /!*<Text size={0} weight={'bold'} style={style.cardHolderName}>*!/*/}
+      {/*  /!*  {'Authorized Signature'}*!/*/}
+      {/*  /!*</Text>*!/*/}
+      {/*  <View style={style.signature} />*/}
+      {/*<Text size={0} weight={'normal'} style={style.cardHolderName}>*/}
+      {/*  {props.cardHolderName}*/}
+      {/*</Text>*/}
+      {/*</View>*/}
+      {/*<Icon*/}
+      {/*  name={'Line'}*/}
+      {/*  fill={'white'}*/}
+      {/*  height={'50%'}*/}
+      {/*  width={'50%'}*/}
+      {/*  style={{marginTop: '7%'}}*/}
+      {/*/>*/}
+      <Text size={8} weight={'bold'} style={style.cardNumber}>
+        {props.cardNum.split('').map((num, index) => {
+          if ((index + 1) % 4 === 0) {
+            return (
+              <>
+                {num + '\n'}
+                <Icon
+                  name={'Line'}
+                  fill={'white'}
+                  height={90}
+                  width={90}
+                  style={{
+                    transform: [{rotate: '-90deg'}],
+                    //  margin: 7,
+                  }}
+                />
+              </>
+            );
+          }
+          return num;
+        })}
+      </Text>
+      {/*</View>*/}
 
-          <View style={style.card}>
-            {/*<View style={style.icon}>*/}
+      {/*<View style={style.card}>*/}
+      {/*  <View style={style.data}>*/}
+      {/*<View style={style.dateContainer}>*/}
+      {/*<View>*/}
+      {/*  <Text size={0} weight={'light'} style={style.expires}>*/}
+      {/*    {'EXP.'}*/}
+      {/*  </Text>*/}
+      {/*  <Text size={0} weight={'light'} style={style.expires}>*/}
+      {/*    {'DATE'}*/}
+      {/*  </Text>*/}
+      {/*</View>*/}
 
-            {/*</View>*/}
-            {/*                   <View style={style.sim}>*/}
+      {/*<Text size={6} weight={'light'} style={style.data}>*/}
+      {/*  {props.expireyDate ? <>{date()}</> : null}*/}
+      {/*</Text>*/}
+      {/*</View>*/}
 
-            {/*                   </View>*/}
-            {/*                   <View style={style.cardHolderSig}>*/}
-            {/*                       <Text size={0} weight={"bold"} style={style.cardHolderName}>*/}
-            {/*                               {"Authorized Signature"}*/}
-            {/*                       </Text>*/}
-            {/*                       <View style={style.signature}></View>*/}
-            {/*                   </View>*/}
-            <View style={style.cardHolderName}>
-              {/*<Text size={0} weight={'bold'} style={style.cardHolderName}>*/}
-              {/*    {'Authorized Signature'}*/}
-              {/*</Text>*/}
-              {/*<View style={style.signature}></View>*/}
-              <Text size={0} weight={'normal'} style={style.cardHolderName}>
-                {props.cardHolderName}
-              </Text>
-            </View>
-            {/*<View style={style.cardNumberContainer}>*/}
-            {/*    <Text size={8} weight={'bold'} style={style.cardNumber}>*/}
-            {/*        {*/}
-            {/*            props.cardNum.split('').map((num, index) => {*/}
-            {/*                if ((index + 1) % 4 === 0) {*/}
-            {/*                    return (<>{num + ' ' + '\n'}</>)*/}
-
-            {/*                }*/}
-            {/*                return num;*/}
-            {/*            })*/}
-            {/*        }*/}
-
-            {/*    </Text>*/}
-            {/*</View>*/}
-            <View style={style.data}>
-              <View style={style.dateContainer}>
-                <View>
-                  <Text size={0} weight={'light'} style={style.expires}>
-                    {'EXP.'}
-                  </Text>
-                  <Text size={0} weight={'light'} style={style.expires}>
-                    {'DATE'}
-                  </Text>
-                </View>
-                {/*                       <View>*/}
-                {/*<Text weight={"light"} >   </Text>*/}
-                {/*                       </View>*/}
-                <Text size={6} weight={'light'} style={style.data}>
-                  {props.expireyDate ? <>{date()}</> : null}
-                </Text>
-              </View>
-              {/*<View>*/}
-              {/*    <Text weight={"light"} >   </Text>*/}
-              {/*</View>*/}
-              <View style={style.dateContainer}>
-                <View>
-                  <Text size={0} weight={'light'} style={style.expires}>
-                    {'SECURITY'}
-                  </Text>
-                  <Text size={0} weight={'light'} style={style.expires}>
-                    {'CODE'}
-                  </Text>
-                </View>
-                <View>
-                  <Text weight={'light'}> </Text>
-                </View>
-                <Text size={6} weight={'light'} style={style.data}>
-                  {props.securityCode}
-                </Text>
-              </View>
-            </View>
-          </View>
-        </ImageBackground>
-      </View>
-    </TouchableOpacity>
+      {/*<View style={style.dateContainer}>*/}
+      {/*<View>*/}
+      {/*  <Text size={0} weight={'light'} style={style.expires}>*/}
+      {/*    {'SECURITY'}*/}
+      {/*  </Text>*/}
+      {/*  <Text size={0} weight={'light'} style={style.expires}>*/}
+      {/*    {'CODE'}*/}
+      {/*  </Text>*/}
+      {/*</View>*/}
+      {/*<View>*/}
+      {/*  <Text weight={'light'}> </Text>*/}
+      {/*</View>*/}
+      {/*<Text size={6} weight={'light'} style={style.data}>*/}
+      {/*  {props.securityCode}*/}
+      {/*</Text>*/}
+      {/*    </View>*/}
+      {/*  </View>*/}
+      {/*</View>*/}
+      {/*</TouchableOpacity>*/}
+    </View>
   );
 };
 

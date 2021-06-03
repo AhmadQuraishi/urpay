@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
+import {DeviceEventEmitter, NativeEventEmitter, View} from 'react-native';
 import {Util} from '../../util';
 import {AppStyles} from '../../App.style';
 import {ListView_FlatListItemTransactional} from '../../components/listView.FlatListItemTransactional';
@@ -42,6 +42,14 @@ export const _AccountTransactions = (props: Props) => {
   React.useEffect(() => {
     const {pageNumber} = pageDetails.current;
     callAPI(pageNumber);
+
+    const refreshList = DeviceEventEmitter.addListener(
+      Util.Constants.EVENTS_LIST.CURRENCY_ADDED,
+      callAPI,
+    );
+    return () => {
+      refreshList.remove();
+    };
   }, []);
 
   const callAPI = async (pageNumber = 1) => {
@@ -56,6 +64,7 @@ export const _AccountTransactions = (props: Props) => {
         //pageDetails.current.pageNumber,
         pageNumber: pageNumber,
       });
+      console.log(response.body.CreditCardTransactionList);
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
       } else {

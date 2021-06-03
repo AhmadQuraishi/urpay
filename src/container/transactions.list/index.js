@@ -16,6 +16,7 @@ import Card from '../../components/Card';
 import Icon from '../../components/Icons';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import {Cards_Info} from '../cards.info';
+import {SetToast} from '../../redux/redux.actions/setToast';
 
 type Props = {};
 export const TransactionsList = (props: Props) => {
@@ -27,6 +28,7 @@ export const TransactionsList = (props: Props) => {
   );
   const [cardId, setCardId] = React.useState(null);
   const [cardList, setCardList] = React.useState(null);
+  const [priority, setPriority] = React.useState(null);
   const modalRef2 = React.useRef();
   const modalRef3 = React.useRef();
   const [showCardDetails, setShowCardDetails] = React.useState(false);
@@ -41,6 +43,7 @@ export const TransactionsList = (props: Props) => {
   const viewCard = () => {
     props.navigation.navigate(PrivateRoutes.CARDS.CARD_DETAILS, {
       cards: cardList,
+      priority: priority,
     });
   };
   const closeInfo = () => {
@@ -49,6 +52,7 @@ export const TransactionsList = (props: Props) => {
     }
   };
   const navigateToDetails = () => {
+    console.log(cardList[0].cardDetails.embossingName);
     setShowCardDetails(true);
   };
   const closeCardDetails = () => {
@@ -66,34 +70,37 @@ export const TransactionsList = (props: Props) => {
         setIsWallet={setIsWalletAccountSelected}
         setCardId={setCardId}
         setCardList={setCardList}
+        setPriority={setPriority}
       />
 
       <PageContainer withScroll={false}>
-        <Card
-          onPress={viewCard}
-          style={{
-            marginBottom: 10,
-            paddingVertical: 20,
-            paddingHorizontal: 10,
-            flexDirection: 'row',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}>
-          <View>
-            <Text
-              size={6}
-              type={'label'}
-              style={{color: AppStyles.supporting_color_4}}>
-              View Cards
-            </Text>
-          </View>
-          <Icon
-            name={'RightArrow'}
-            width={20}
-            height={20}
-            fill={AppStyles.primary_color_3}
-          />
-        </Card>
+        {cardList ? (
+          <Card
+            onPress={viewCard}
+            style={{
+              marginBottom: 10,
+              paddingVertical: 20,
+              paddingHorizontal: 10,
+              flexDirection: 'row',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+            }}>
+            <View>
+              <Text
+                size={6}
+                type={'label'}
+                style={{color: AppStyles.supporting_color_4}}>
+                View Cards
+              </Text>
+            </View>
+            <Icon
+              name={'RightArrow'}
+              width={20}
+              height={20}
+              fill={AppStyles.primary_color_3}
+            />
+          </Card>
+        ) : null}
 
         {isWalletAccountSelected === true ? (
           <_WalletTransactions />

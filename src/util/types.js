@@ -197,7 +197,6 @@ export type QRType = {
     SAQRid: string,
     ver: string,
     InstanceID: string,
-    dateAndTime: string,
     CategoryCode: string,
     transAmount?: number | string,
     fixedFee?: number | string,
@@ -207,7 +206,6 @@ export type QRType = {
     postalCode?: number | string,
     arName?: string,
     arCity?: string,
-    crc: string,
     billNo?: string,
     mobileNo?: string,
     storeLabel?: string,
@@ -215,12 +213,12 @@ export type QRType = {
     RefNo?: string,
     CustomerLabel?: string,
     TerminalLabel?: string,
-    additionalData?: { additionalConsumerDataReq?: string, billNo: string, mobileNo: string, storeLabel: string, loyeltyNo: string, CustomerLabel: string, TerminalLabel: string, purposeOfTrans: string, merchantTaxID: string, merchantChannel: string, },
     tranVATamount?: string | number,
     purposeOfTrans?: string,
-    merchantTaxID?: string,
-    merchantChannel?: string,
-}
+    MerchantTaxID: string,
+    MerchantChannel: string,
+    additionalConsumerDataReq: string,
+};
 
 export type CreditCardDetailsType = {
     cardHolderName?: string,

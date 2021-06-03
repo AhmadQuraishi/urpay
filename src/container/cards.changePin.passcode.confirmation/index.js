@@ -31,11 +31,10 @@ export const Change_PinCode_Passcode_Confirm = (props: Props) => {
   const [submitting, setSubmitting] = React.useState(false);
 
   const onSubmit = React.useCallback(async (passcode) => {
-    console.log('REACHED IN THE PASSCODE SUBMITTING');
     return new Promise(async (resolve, reject) => {
       if (passcode !== reduxState.CardsFlow.newPinCode) {
         reject();
-        dispatch(SetToast(t('authentication.messages.22'), 'warning'));
+        dispatch(SetToast(t('cards.messages.20'), 'warning'));
         // setSubmitting(false);
         return;
       }

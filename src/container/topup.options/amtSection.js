@@ -37,11 +37,9 @@ export const TopupOptions_AmountSection = (props: Props) => {
   };
 
   const getLimit = () => {
-    const groupDetails = _.find(
-      reduxState.UserDetails.tierDetails.allowedTransactionGroups,
-      {transactionGroupCode: 'TOP_UP'},
+    return Util.Functions.MoneyFormat(
+      reduxState.UserDetails.tierDetails.incomingMonthlyLimit,
     );
-    return Util.Functions.MoneyFormat(groupDetails.incomingMonthlyLimit);
   };
 
   getLimit();

@@ -335,6 +335,7 @@ class TransfersMapping {
       list = [];
     } else {
       list = body.transactions.map((item) => ({
+        id: item.transactionReferenceId,
         amount: {
           currency: item.amount.currency,
           value: item.amount.value,

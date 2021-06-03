@@ -154,7 +154,7 @@ android {
     }
 
     defaultConfig {
-        applicationId "com.dwp"
+        applicationId "com.neoleap.urpay"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode versionBuild

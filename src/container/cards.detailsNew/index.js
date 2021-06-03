@@ -174,23 +174,23 @@ export const Card_Details = (props: Props) => {
                 borderTopWidth: 1,
                 borderTopColor: AppStyles.base_color_7,
               }}>
-              {priority != null ? (
-                <Cards_Management
-                  accountNumber={
-                    cardsDetails.accountDetailsList[0].accountDetails
-                      .accountNumber
-                  }
-                  vPan={
-                    cardsDetails.cardDetailsList[0].cardDetails
-                      .responseCardIdentifier.vPan
-                  }
-                  priority={priority}
-                  setPriority={setPriority}
-                />
-              ) : null}
+              {/*{priority != null ? (*/}
+              {/*  <Cards_Management*/}
+              {/*    accountNumber={*/}
+              {/*      cardsDetails.accountDetailsList[0].accountDetails*/}
+              {/*        .accountNumber*/}
+              {/*    }*/}
+              {/*    vPan={*/}
+              {/*      cardsDetails.cardDetailsList[0].cardDetails*/}
+              {/*        .responseCardIdentifier.vPan*/}
+              {/*    }*/}
+              {/*    priority={priority}*/}
+              {/*    setPriority={setPriority}*/}
+              {/*  />*/}
+              {/*) : null}*/}
               <ButtonAddToWallet
-                  onPress={addToWallet}
-                  size={Util.Functions.GetDeviceDimensions().width * 0.4}
+                onPress={addToWallet}
+                size={Util.Functions.GetDeviceDimensions().width * 0.4}
               />
 
               {cardsDetails && cardAuth ? (

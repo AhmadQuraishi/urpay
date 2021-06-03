@@ -66,21 +66,7 @@ export const Chat_Item = (props: Props) => {
 
   React.useEffect(() => {
     initialList();
-    // to make all messages read in the beginng
-    // reference
-    //   .child('messages')
-    //   .orderByChild('chatId')
-    //   .equalTo(returnChatId(phone, mobileNumber))
-    //   .on('value', function (snapshot) {
-    //     snapshot.forEach(function (child) {
-    //       child.ref.update({
-    //         readStatus: true,
-    //       });
-    //     });
-    //   });
-    // to show messages on the fly
 
-    //we have to check if we can get the last meesage only without getting the whole messages list
     reference
       .child('messages')
       .orderByChild('chatId')
@@ -146,7 +132,6 @@ export const Chat_Item = (props: Props) => {
     }
     let messageID = database().ref('messages').push().key;
     let updates = {};
-    let updatesAnotherUser = {};
     let messageAnotherUser = {
       chatId: returnChatId(mobileNumber, phone),
       message: textMessage,
@@ -263,7 +248,6 @@ export const Chat_Item = (props: Props) => {
           <View
             style={{
               padding: 3,
-
               position: 'absolute',
               right: 5,
               bottom: 0,
@@ -368,11 +352,13 @@ export const Chat_Item = (props: Props) => {
           onRefresh={onRefresh}
           style={{width: '100%'}}
           data={messageList}
+          initialScrollIndex={messageList.length - 1}
           contentContainerStyle={{
             paddingTop: 30,
             paddingHorizontal: 10,
             paddingBottom: 10,
             width: '100%',
+            flexDirection: 'column-reverse',
           }}
           renderItem={renderRow}
           keyExtractor={(item, index) => index.toString()}

@@ -32,136 +32,194 @@ const CardNew = (props: Props) => {
     }
   };
 
-  return (
+  return ((
     // <TouchableOpacity
     //   onPress={() => {}}
     //   style={{flex: 1, flexDirection: 'column'}}>
+    //   {props.front?
     <View
       style={{
+        flex: 1,
         flexDirection: 'column',
-        width: 600,
-        height: 375,
-        backgroundColor: 'yellow',
-        //  overflow: 'hidden',
-        // borderTopRightRadius: 10,
-        // borderTopLeftRadius: 10,
-        // borderBottomRightRadius: 10,
-        // borderBottomLeftRadius: 90,
+        width: 319.2,
+        height: 200,
+        borderTopRightRadius: 10,
+        borderTopLeftRadius: 10,
+        borderBottomRightRadius: 10,
+        borderBottomLeftRadius: 90,
+        overflow: 'hidden',
+        margin: 10,
       }}>
-      <Backround
-        source={require('../../assets/img/1-BGFull-b.svg')}
-        resizeMode={'cover'} // or cover
+      <View
         style={{
-          //width: '100%',
-          //  height: '100%',
-          borderTopRightRadius: 10,
-          borderTopLeftRadius: 10,
-          borderBottomRightRadius: 10,
-          borderBottomLeftRadius: 90,
+          // flexDirection: 'column',
+
+          // backgroundColor: 'yellow',
+          //flex: 1,
+          // flexDirection: 'column',
+          //justifyContent: 'center',
+          // alignItems: 'center',
           position: 'absolute',
-          // top: 0,
-          // left: 0,
-          // bottom: 0,
-          // right: 0,
-          // opacity: 0.3,
-          // justifyContent: 'center',
-        }}
-      />
-      {/*<TouchableOpacity*/}
-      {/*  onPress={() => {}}*/}
-      {/*  style={{*/}
-      {/*    flexDirection: 'column',*/}
-      {/*    width: '100%',*/}
-      {/*    height: '100%',*/}
-      {/*  }}>*/}
-      {/*<Icon name={'GrayBar'} fill={'white'} height={'100%'} width={'100%'} />*/}
-      {/*<Icon name={'GrayBar'} fill={'white'} height={'100%'} width={'100%'} />*/}
-      {/*<View style={{alignItems: 'flex-end'}}>*/}
-      {/*<Icon*/}
-      {/*  name={'Contactless'}*/}
-      {/*  fill={'white'}*/}
-      {/*  height={'15%'}*/}
-      {/*  width={'15%'}*/}
-      {/*  style={{marginTop: '7%'}}*/}
-      {/*/>*/}
-      {/*<View style={style.cardHolderContainer}>*/}
-      {/*  /!*<Text size={0} weight={'bold'} style={style.cardHolderName}>*!/*/}
-      {/*  /!*  {'Authorized Signature'}*!/*/}
-      {/*  /!*</Text>*!/*/}
-      {/*  <View style={style.signature} />*/}
-      {/*<Text size={0} weight={'normal'} style={style.cardHolderName}>*/}
-      {/*  {props.cardHolderName}*/}
-      {/*</Text>*/}
-      {/*</View>*/}
-      {/*<Icon*/}
-      {/*  name={'Line'}*/}
-      {/*  fill={'white'}*/}
-      {/*  height={'50%'}*/}
-      {/*  width={'50%'}*/}
-      {/*  style={{marginTop: '7%'}}*/}
-      {/*/>*/}
-      <Text size={8} weight={'bold'} style={style.cardNumber}>
-        {props.cardNum.split('').map((num, index) => {
-          if ((index + 1) % 4 === 0) {
-            return (
-              <>
-                {num + '\n'}
-                <Icon
-                  name={'Line'}
-                  fill={'white'}
-                  height={90}
-                  width={90}
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+
+          //  overflow: 'hidden',
+        }}>
+        <Backround
+          source={require('../../assets/img/1-BGFull-b.svg')}
+          resizeMode={'center'} // or cover
+          height={200}
+          width={319.2}
+          style={{
+            overflow: 'hidden',
+            position: 'absolute',
+            // top: 0,
+            // left: 0,
+            // bottom: 0,
+            // right: 0,
+            // opacity: 0.3,
+            // justifyContent: 'center',
+          }}
+        />
+        {/*<TouchableOpacity*/}
+        {/*  onPress={() => {}}*/}
+        {/*  style={{*/}
+        {/*    flexDirection: 'column',*/}
+        {/*    width: '100%',*/}
+        {/*    height: '100%',*/}
+        {/*  }}>*/}
+        <Icon name={'GrayBar'} fill={'white'} height={70} width={319.2} />
+        {/*<Icon name={'GrayBar'} fill={'white'} height={'100%'} width={'100%'} />*/}
+        {/*<View style={{alignItems: 'flex-end'}}>*/}
+        <Icon
+          name={'Contactless'}
+          fill={'white'}
+          height={'10%'}
+          width={'10%'}
+          style={{marginTop: '7%', position: 'absolute', top: '20%', right: 20}}
+        />
+        {/*<View style={style.cardHolderContainer}>*/}
+        {/*<Text size={0} weight={'bold'} style={style.cardHolderName}>*/}
+        {/*  {'Authorized Signature'}*/}
+        {/*</Text>*/}
+
+        <View
+          style={{
+            //backgroundColor: 'yellow',
+            flex: 1,
+            width: 200,
+            height: 319.2,
+            marginBottom: 100,
+            alignItems: 'flex-start',
+            // position: 'absolute',
+            justifyContent: 'flex-start',
+            right: -40,
+            transform: [{rotate: '-90deg'}],
+          }}>
+          <View
+            style={{
+              backgroundColor: 'white',
+              width: 110,
+              height: 20,
+              marginBottom: 10,
+            }}
+          />
+          <Text size={0} weight={'normal'} style={style.cardHolderName}>
+            {props.cardHolderName}
+          </Text>
+          <View style={style.signature} />
+          <View style={{}} />
+
+          {props.cardNum.split('').map((num, index) => {
+            if ((index + 1) % 4 === 0) {
+              return (
+                <View
                   style={{
-                    transform: [{rotate: '-90deg'}],
-                    //  margin: 7,
-                  }}
-                />
-              </>
-            );
-          }
-          return num;
-        })}
-      </Text>
-      {/*</View>*/}
+                    //top: -2 * index,
+                    margin: 4,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}>
+                  <Text size={2} weight={'bold'} style={[style.cardNumber]}>
+                    {' '}
+                    {props.cardNum.substring(index - 3, index + 1)}
+                  </Text>
+                  {index < 15 ? (
+                    <Icon
+                      name={'Line'}
+                      fill={'white'}
+                      height={50}
+                      width={50}
+                      style={{
+                        transform: [{rotate: '-90deg'}],
+                        top: -7,
+                        // backgroundColor: 'pink',
+                        position: 'absolute',
+                      }}
+                    />
+                  ) : null}
+                </View>
+              );
+            }
+          })}
+          <View style={{flexDirection: 'row', justifyContent: 'flex-start'}}>
+            <View style={{}}>
+              <Text size={1} weight={'light'} style={style.expires}>
+                {'EXP.'}
+              </Text>
+              <Text size={1} weight={'light'} style={style.expires}>
+                {'DATE'}
+              </Text>
+            </View>
+            <Text size={0} weight={'light'} style={style.data}>
+              {props.expireyDate ? <>{date()}</> : null}
+            </Text>
+          </View>
+        </View>
+        {/*</View>*/}
 
-      {/*<View style={style.card}>*/}
-      {/*  <View style={style.data}>*/}
-      {/*<View style={style.dateContainer}>*/}
-      {/*<View>*/}
-      {/*  <Text size={0} weight={'light'} style={style.expires}>*/}
-      {/*    {'EXP.'}*/}
-      {/*  </Text>*/}
-      {/*  <Text size={0} weight={'light'} style={style.expires}>*/}
-      {/*    {'DATE'}*/}
-      {/*  </Text>*/}
-      {/*</View>*/}
+        {/*<View style={style.card}>*/}
+        {/*  <View style={style.data}>*/}
+        {/*<View style={style.dateContainer}>*/}
+        {/*<View>*/}
+        {/*  <Text size={1} weight={'light'} style={style.expires}>*/}
+        {/*    {'EXP.'}*/}
+        {/*  </Text>*/}
+        {/*  <Text size={1} weight={'light'} style={style.expires}>*/}
+        {/*    {'DATE'}*/}
+        {/*  </Text>*/}
+        {/*</View>*/}
 
-      {/*<Text size={6} weight={'light'} style={style.data}>*/}
-      {/*  {props.expireyDate ? <>{date()}</> : null}*/}
-      {/*</Text>*/}
-      {/*</View>*/}
+        {/*<Text size={6} weight={'light'} style={style.data}>*/}
+        {/*  {props.expireyDate ? <>{date()}</> : null}*/}
+        {/*</Text>*/}
+        {/*</View>*/}
 
-      {/*<View style={style.dateContainer}>*/}
-      {/*<View>*/}
-      {/*  <Text size={0} weight={'light'} style={style.expires}>*/}
-      {/*    {'SECURITY'}*/}
-      {/*  </Text>*/}
-      {/*  <Text size={0} weight={'light'} style={style.expires}>*/}
-      {/*    {'CODE'}*/}
-      {/*  </Text>*/}
-      {/*</View>*/}
-      {/*<View>*/}
-      {/*  <Text weight={'light'}> </Text>*/}
-      {/*</View>*/}
-      {/*<Text size={6} weight={'light'} style={style.data}>*/}
-      {/*  {props.securityCode}*/}
-      {/*</Text>*/}
-      {/*    </View>*/}
-      {/*  </View>*/}
-      {/*</View>*/}
-      {/*</TouchableOpacity>*/}
+        {/*<View style={style.dateContainer}>*/}
+        {/*<View>*/}
+        {/*  <Text size={0} weight={'light'} style={style.expires}>*/}
+        {/*    {'SECURITY'}*/}
+        {/*  </Text>*/}
+        {/*  <Text size={0} weight={'light'} style={style.expires}>*/}
+        {/*    {'CODE'}*/}
+        {/*  </Text>*/}
+        {/*</View>*/}
+        {/*<View>*/}
+        {/*  <Text weight={'light'}> </Text>*/}
+        {/*</View>*/}
+        {/*<Text size={6} weight={'light'} style={style.data}>*/}
+        {/*  {props.securityCode}*/}
+        {/*</Text>*/}
+        {/*    </View>*/}
+        {/*  </View>*/}
+        {/*</View>*/}
+        {/*</TouchableOpacity>*/}
+      </View>
     </View>
-  );
+  ): null);
+  // }
 };
 
 export default CardNew;

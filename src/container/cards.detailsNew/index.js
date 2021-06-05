@@ -131,20 +131,21 @@ export const Card_Details = (props: Props) => {
       <ScrollView>
         {cardsDetails ? (
           <>
-            {/*<CardNew*/}
-            {/*  onPress={() => {}}*/}
-            {/*  cardNum={*/}
-            {/*    cardsDetails.cardDetailsList[0].cardDetails*/}
-            {/*      .responseCardIdentifier.vPan*/}
-            {/*  }*/}
-            {/*  expireyDate={*/}
-            {/*    cardsDetails.cardDetailsList[0].cardDetails.expiryDate*/}
-            {/*  }*/}
-            {/*  cardHolderName={*/}
-            {/*    cardsDetails.cardDetailsList[0].cardDetails.embossingName*/}
-            {/*  }*/}
-            {/*  securityCode={'888'}*/}
-            {/*/>*/}
+            <CardNew
+              onPress={() => {}}
+              cardNum={
+                cardsDetails.cardDetailsList[0].cardDetails
+                  .responseCardIdentifier.vPan
+              }
+              expireyDate={
+                cardsDetails.cardDetailsList[0].cardDetails.expiryDate
+              }
+              cardHolderName={
+                cardsDetails.cardDetailsList[0].cardDetails.embossingName
+              }
+              securityCode={'888'}
+              front={false}
+            />
 
             <View
               style={{

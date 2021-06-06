@@ -336,7 +336,7 @@
 						TestTargetID = 13B07F861A680F5B00A75B9A;
 					};
 					13B07F861A680F5B00A75B9A = {
-						DevelopmentTeam = 2LFA4M3X63;
+						DevelopmentTeam = 8K76Q733C7;
 						LastSwiftMigration = 1120;
 						ProvisioningStyle = Manual;
 					};
@@ -795,7 +795,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 4;
-				DEVELOPMENT_TEAM = 2LFA4M3X63;
+				DEVELOPMENT_TEAM = 8K76Q733C7;
 				ENABLE_BITCODE = NO;
 				ENABLE_ON_DEMAND_RESOURCES = YES;
 				INFOPLIST_FILE = DWP/Info.plist;
@@ -806,9 +806,9 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.reactjs.native.RAJHI;
+				PRODUCT_BUNDLE_IDENTIFIER = com.neoleap.urpay;
 				PRODUCT_NAME = DWP;
-				PROVISIONING_PROFILE_SPECIFIER = AlrajhiProfile;
+				PROVISIONING_PROFILE_SPECIFIER = com.neoleap.urpay;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -825,7 +825,7 @@
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Manual;
 				CURRENT_PROJECT_VERSION = 4;
-				DEVELOPMENT_TEAM = 2LFA4M3X63;
+				DEVELOPMENT_TEAM = 8K76Q733C7;
 				ENABLE_BITCODE = NO;
 				ENABLE_ON_DEMAND_RESOURCES = YES;
 				INFOPLIST_FILE = DWP/Info.plist;
@@ -836,9 +836,9 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = org.reactjs.native.RAJHI;
+				PRODUCT_BUNDLE_IDENTIFIER = com.neoleap.urpay;
 				PRODUCT_NAME = DWP;
-				PROVISIONING_PROFILE_SPECIFIER = AlrajhiProfile;
+				PROVISIONING_PROFILE_SPECIFIER = com.neoleap.urpay;
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};

@@ -138,6 +138,7 @@ export const Card_Details = (props: Props) => {
         {cardsDetails ? (
           <>
             <CardNew
+              // front={true}
               onPress={() => {}}
               cardNum={
                 cardsDetails.cardDetailsList[0].cardDetails
@@ -150,7 +151,7 @@ export const Card_Details = (props: Props) => {
                 cardsDetails.cardDetailsList[0].cardDetails.embossingName
               }
               securityCode={'888'}
-              front={false}
+              front={true}
               style={{alignSelf: 'center'}}
             />
 

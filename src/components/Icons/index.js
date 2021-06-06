@@ -138,6 +138,8 @@ import SuccessCheck from '../../assets/icons/SuccessCheck.svg';
 import Line from '../../assets/icons/2-lines.svg';
 import GrayBar from '../../assets/icons/4-greybar.svg';
 import Contactless from '../../assets/icons/3-icon-w.svg';
+import Chip from '../../assets/icons/6-Chip-icon.svg';
+import URpay from '../../assets/icons/5-URPay.svg';
 //new design
 import DashboardProfileHeader from '../../assets/icons/dashboard_profile_header.svg';
 import Verification from '../../assets/icons/urPayVerification.svg';
@@ -174,6 +176,10 @@ function Icon(props: Props): any {
       return <Flash width={width} height={height} fill={fill} style={style} />;
     case 'Tick':
       return <Tick width={width} height={height} fill={fill} style={style} />;
+    case 'Chip':
+      return <Chip width={width} height={height} fill={fill} style={style} />;
+    case 'URpay':
+      return <URpay width={width} height={height} fill={fill} style={style} />;
     case 'Line':
       return <Line width={width} height={height} fill={fill} style={style} />;
     case 'HidePassword':

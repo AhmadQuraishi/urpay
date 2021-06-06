@@ -33,33 +33,18 @@ export const CardsSlider = (props: Props): * => {
   }, [selectedIndex]);
 
   const renderItem = ({item, index}) => {
-    const itemLocation = topCardWidth * index;
-    const padding = (screenWidth - topCardWidth) / 2;
     const Item = item.component;
     return (
-      <Animated.View
+      <View
         style={[
           style.itemContainer,
           {
             width: '100%',
             height: props.cardHeight || 100,
-            // transform: [
-            //   {
-            //     scale: scrollAnimationRef.interpolate({
-            //       inputRange: [
-            //         itemLocation - padding * 2,
-            //         itemLocation - padding,
-            //         itemLocation + padding * 2,
-            //       ],
-            //       outputRange: [0.8, 1, 0.8],
-            //       extrapolate: 'clamp',
-            //     }),
-            //   },
-            // ],
           },
         ]}>
         <Item id={item.id} />
-      </Animated.View>
+      </View>
     );
   };
   const selectedItem = (index: number) => {
@@ -83,7 +68,16 @@ export const CardsSlider = (props: Props): * => {
   return (
     <View style={[style.mainContainer, props.style]}>
       <View style={{zIndex: 5, alignItems: 'center'}}>
-        <RenderCardsList />
+        {props.cardsList && props.cardsList.length && (
+          <Carousel
+            data={props.cardsList}
+            renderItem={renderItem}
+            sliderWidth={Util.Functions.GetDeviceDimensions().width}
+            itemWidth={Util.Functions.GetDeviceDimensions().width * 0.6}
+            onSnapToItem={selectedItem}
+            loop={true}
+          />
+        )}
       </View>
       {props.cardsList.length > 1 && (
         <Indicator

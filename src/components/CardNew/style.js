@@ -30,17 +30,22 @@ const style = StyleSheet.create({
   icon: {},
   signature: {
     backgroundColor: AppStyles.base_color_10,
-    // width: '80%',
+    width: 120,
     // height: '20%',
-    marginBottom: 15,
+    //marginBottom: 15,
+    borderBottomColor: 'white',
+    borderBottomWidth: 0.2,
+    marginBottom: 10,
     //lineHeight: 4,
   },
   cardNumber: {
     color: AppStyles.base_color_10,
-    //letterSpacing: -2,
+    letterSpacing: 1,
+
     // marginBottom: -92,
-    // lineHeight: -250,
-    // justifyContent: 'flex-end',
+    //lineHeight: -250,
+
+    // justifyContent: 'center',
     // transform: [{rotate: '-90deg'}],
   },
   expires: {
@@ -54,7 +59,7 @@ const style = StyleSheet.create({
     justifyContent: 'flex-start',
     letterSpacing: 1,
     marginBottom: 2,
-    fontSize: 12,
+    // fontSize: 12,
 
     //  transform: [{rotate: '-90deg'}],
   },

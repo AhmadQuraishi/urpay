@@ -21,6 +21,8 @@ import Configuration from '../../assets/icons/9-Configurations.svg';
 import Back from '../../assets/icons/back.svg';
 import GovPayments from '../../assets/icons/17-GovtPayments-01.svg';
 import GovPayment from '../../assets/icons/17-GovtPayments-01.svg';
+import Flash from '../../assets/icons/19-fl.svg';
+import Tick from '../../assets/icons/20-tick.svg';
 
 import KSA_Flag from '../../assets/icons/saudi.svg';
 import Bangladesh_Flag from '../../assets/icons/bangladesh.svg';
@@ -168,6 +170,10 @@ function Icon(props: Props): any {
       return (
         <GrayBar width={width} height={height} fill={fill} style={style} />
       );
+    case 'Flash':
+      return <Flash width={width} height={height} fill={fill} style={style} />;
+    case 'Tick':
+      return <Tick width={width} height={height} fill={fill} style={style} />;
     case 'Line':
       return <Line width={width} height={height} fill={fill} style={style} />;
     case 'HidePassword':

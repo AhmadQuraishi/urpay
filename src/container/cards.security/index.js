@@ -144,7 +144,7 @@ export const Card_Security = (props: Props) => {
     });
   };
 
-  const onSubmit = async (values: {position: number, value: string}) => {
+  const onSubmit = async (values: {position: string, value: string}) => {
     console.log('values');
     console.log(values);
     try {

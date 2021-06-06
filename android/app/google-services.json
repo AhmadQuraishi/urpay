@@ -1,41 +1,41 @@
 {
   "project_info": {
-    "project_number": "594438218163",
-    "firebase_url": "https://cloud-messaging-86581-default-rtdb.firebaseio.com",
-    "project_id": "cloud-messaging-86581",
-    "storage_bucket": "cloud-messaging-86581.appspot.com"
+    "project_number": "1056642858877",
+    "firebase_url": "https://neoleap-urpay-default-rtdb.firebaseio.com",
+    "project_id": "neoleap-urpay",
+    "storage_bucket": "neoleap-urpay.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:594438218163:android:760f5b8062fa5d5d3a6bc6",
+        "mobilesdk_app_id": "1:1056642858877:android:d5db36bcb71f31f96d5614",
         "android_client_info": {
           "package_name": "com.neoleap.urpay"
         }
       },
       "oauth_client": [
         {
-          "client_id": "594438218163-vogbflmkeplsdt1ouotbg2m23ucdtv49.apps.googleusercontent.com",
+          "client_id": "1056642858877-ej8pqrkvlmlg98neetnuppsvpuc8kna5.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyBa4DlyvSx1yxyebmWvzbvC7s3UqmrqIOA"
+          "current_key": "AIzaSyCmiza4xdCpOJi_aOo28QH8TNbNlHnacGQ"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "594438218163-vogbflmkeplsdt1ouotbg2m23ucdtv49.apps.googleusercontent.com",
+              "client_id": "1056642858877-ej8pqrkvlmlg98neetnuppsvpuc8kna5.apps.googleusercontent.com",
               "client_type": 3
             },
             {
-              "client_id": "594438218163-c84inrrtq1722rrfsjg9f1kd3vqtv717.apps.googleusercontent.com",
+              "client_id": "1056642858877-7h70c1v5ivqktria6u4u55t70vplotsc.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.test.cloudMessage"
+                "bundle_id": "com.neoleap.urpay"
               }
             }
           ]
@@ -44,34 +44,34 @@
     },
     {
       "client_info": {
-        "mobilesdk_app_id": "1:594438218163:android:c28cb4e1960892a73a6bc6",
+        "mobilesdk_app_id": "1:1056642858877:android:205d4ea838c29d1c6d5614",
         "android_client_info": {
-          "package_name": "com.test.cloudMessage"
+          "package_name": "com.neoleap.urpaymer"
         }
       },
       "oauth_client": [
         {
-          "client_id": "594438218163-vogbflmkeplsdt1ouotbg2m23ucdtv49.apps.googleusercontent.com",
+          "client_id": "1056642858877-ej8pqrkvlmlg98neetnuppsvpuc8kna5.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyBa4DlyvSx1yxyebmWvzbvC7s3UqmrqIOA"
+          "current_key": "AIzaSyCmiza4xdCpOJi_aOo28QH8TNbNlHnacGQ"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "594438218163-vogbflmkeplsdt1ouotbg2m23ucdtv49.apps.googleusercontent.com",
+              "client_id": "1056642858877-ej8pqrkvlmlg98neetnuppsvpuc8kna5.apps.googleusercontent.com",
               "client_type": 3
             },
             {
-              "client_id": "594438218163-c84inrrtq1722rrfsjg9f1kd3vqtv717.apps.googleusercontent.com",
+              "client_id": "1056642858877-7h70c1v5ivqktria6u4u55t70vplotsc.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.test.cloudMessage"
+                "bundle_id": "com.neoleap.urpay"
               }
             }
           ]

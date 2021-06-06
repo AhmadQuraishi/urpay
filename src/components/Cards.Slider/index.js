@@ -82,7 +82,9 @@ export const CardsSlider = (props: Props): * => {
 
   return (
     <View style={[style.mainContainer, props.style]}>
-      <View style={{zIndex: 5, alignItems: 'center'}}>{RenderCardsList()}</View>
+      <View style={{zIndex: 5, alignItems: 'center'}}>
+        <RenderCardsList />
+      </View>
       {props.cardsList.length > 1 && (
         <Indicator
           activeIndex={selectedIndex}

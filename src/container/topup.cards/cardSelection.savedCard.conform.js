@@ -13,6 +13,7 @@ import {ConfirmSlider} from '../../components/ConfirmSlider';
 import {Button_Icon} from '../../components/Button.Icon';
 import {Util} from '../../util';
 import Button from '../../components/Button';
+import Card from "../../components/Card";
 
 type Props = {};
 export const _SaveCardConfirmation = (props: Props): * => {
@@ -34,6 +35,8 @@ export const _SaveCardConfirmation = (props: Props): * => {
   };
 
   return (
+      <>
+          <Card>
     <TxnConfirmationCalculations
       childrenPosition={'after'}
       data={[
@@ -78,13 +81,15 @@ export const _SaveCardConfirmation = (props: Props): * => {
         },
       ]}
       onCancel={onCancel}>
+    </TxnConfirmationCalculations>
+          </Card>
       <ConfirmSlider
         isModel={true}
         onConfirm={props.submitPayment}
         isDisabled={false}
         placeholder={'Slide to Pay'}
       />
-      }
-    </TxnConfirmationCalculations>
+
+      </>
   );
 };

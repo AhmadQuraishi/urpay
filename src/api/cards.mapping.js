@@ -117,6 +117,10 @@ class CardsMapping {
                 '_',
                 '***',
               ).substring(6),
+              MaskedPan: elm.CardDetails.ResponseCardIdentifier?.MaskedPan.replace(
+                '_',
+                '******',
+              ),
               vPan: elm.CardDetails.ResponseCardIdentifier?.VPan,
               seqno: elm.CardDetails.ResponseCardIdentifier?.Seqno,
             },

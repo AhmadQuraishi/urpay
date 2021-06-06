@@ -38,18 +38,21 @@ const CardNew = (props: Props) => {
     //   style={{flex: 1, flexDirection: 'column'}}>
     //   {props.front?
     <View
-      style={{
-        flex: 1,
-        flexDirection: 'column',
-        width: 319.2,
-        height: 200,
-        borderTopRightRadius: 10,
-        borderTopLeftRadius: 10,
-        borderBottomRightRadius: 10,
-        borderBottomLeftRadius: 90,
-        overflow: 'hidden',
-        margin: 10,
-      }}>
+      style={[
+        {
+          flex: 1,
+          flexDirection: 'column',
+          width: 319.2,
+          height: 200,
+          borderTopRightRadius: 10,
+          borderTopLeftRadius: 10,
+          borderBottomRightRadius: 10,
+          borderBottomLeftRadius: 90,
+          overflow: 'hidden',
+          margin: 10,
+        },
+        props.style,
+      ]}>
       <View
         style={{
           // flexDirection: 'column',
@@ -139,10 +142,13 @@ const CardNew = (props: Props) => {
                   style={{
                     //top: -2 * index,
                     margin: 4,
-                    alignItems: 'center',
-                    justifyContent: 'center',
+                    //  alignItems: 'center',
+                    justifyContent: 'space-between',
                   }}>
-                  <Text size={2} weight={'bold'} style={[style.cardNumber]}>
+                  <Text
+                    size={2}
+                    weight={'bold'}
+                    style={[style.cardNumber, {letterSpacing: 3}]}>
                     {' '}
                     {props.cardNum.substring(index - 3, index + 1)}
                   </Text>

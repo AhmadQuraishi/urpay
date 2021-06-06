@@ -35,22 +35,20 @@ export const Cards_Actions = (props: Props) => {
 
   React.useEffect(() => {
     console.log('props.cardAuth');
+    console.log('______________________');
     console.log(props.cardAuth);
-    if (props.cardAuth) {
-      console.log('props.cardAuth____in the details page');
-      console.log(props.cardAuth);
-      props.cardAuth.map((elm) => {
-        console.log(elm);
-        switchCardAuthATMandEcom(elm);
-      });
-    }
+
+    props.cardAuth.map((elm) => {
+      console.log(elm);
+      switchCardAuthATMandEcom(elm);
+    });
   }, []);
 
   const switchCardAuthATMandEcom = (elm) => {
-    console.log('elm');
+    console.log('elmmmmmmmm');
     console.log(elm);
     switch (elm.position) {
-      case 3:
+      case '3':
         console.log('in the elmpostion 3');
         if (elm.value === '0') {
           setAtm(false);
@@ -58,8 +56,8 @@ export const Cards_Actions = (props: Props) => {
           setAtm(true);
         }
         break;
-      case 1:
-        console.log('in the elmpostion 3');
+      case '1':
+        console.log('in the elmpostion 1');
         if (elm.value === '0') {
           setEcom(false);
         } else {

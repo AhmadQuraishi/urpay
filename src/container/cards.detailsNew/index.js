@@ -84,12 +84,18 @@ export const Card_Details = (props: Props) => {
           response.body.cardDetailsList[0].cardDetails
             .cardAuthorizationParameters,
         );
+        console.log('CARD AUTH');
+        console.log(
+          response.body.cardDetailsList[0].cardDetails
+            .cardAuthorizationParameters,
+        );
         dispatch(
           SetVPanAction(
             response.body.cardDetailsList[0].cardDetails.responseCardIdentifier
               .vPan,
           ),
         );
+
         // let renewDate = await dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate)
         if (response.body.cardDetailsList[0].cardDetails.cardStatus === '51') {
           setLocked('Unlock Card');
@@ -135,7 +141,7 @@ export const Card_Details = (props: Props) => {
               onPress={() => {}}
               cardNum={
                 cardsDetails.cardDetailsList[0].cardDetails
-                  .responseCardIdentifier.vPan
+                  .responseCardIdentifier.MaskedPan
               }
               expireyDate={
                 cardsDetails.cardDetailsList[0].cardDetails.expiryDate
@@ -145,6 +151,7 @@ export const Card_Details = (props: Props) => {
               }
               securityCode={'888'}
               front={false}
+              style={{alignSelf: 'center'}}
             />
 
             <View
@@ -152,20 +159,20 @@ export const Card_Details = (props: Props) => {
                 borderTopWidth: 1,
                 borderTopColor: AppStyles.base_color_7,
               }}>
-              {priority != null ? (
-                <Cards_Management
-                  accountNumber={
-                    cardsDetails.accountDetailsList[0].accountDetails
-                      .accountNumber
-                  }
-                  vPan={
-                    cardsDetails.cardDetailsList[0].cardDetails
-                      .responseCardIdentifier.vPan
-                  }
-                  priority={priority}
-                  setPriority={setPriority}
-                />
-              ) : null}
+              {/*{priority != null ? (*/}
+              {/*  <Cards_Management*/}
+              {/*    accountNumber={*/}
+              {/*      cardsDetails.accountDetailsList[0].accountDetails*/}
+              {/*        .accountNumber*/}
+              {/*    }*/}
+              {/*    vPan={*/}
+              {/*      cardsDetails.cardDetailsList[0].cardDetails*/}
+              {/*        .responseCardIdentifier.vPan*/}
+              {/*    }*/}
+              {/*    priority={priority}*/}
+              {/*    setPriority={setPriority}*/}
+              {/*  />*/}
+              {/*) : null}*/}
 
               {cardsDetails && cardAuth ? (
                 <Cards_Actions

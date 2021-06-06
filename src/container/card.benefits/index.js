@@ -181,7 +181,7 @@ export const Cards_Benefit = (props: Props) => {
                                   alignItems: 'center',
                                 }}>
                                 <Button_Icon
-                                  icon={'Back'}
+                                  icon={'Tick'}
                                   color={AppStyles.secondary_color_5}
                                   size={10}
                                   onPress={() => {

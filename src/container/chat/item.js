@@ -78,17 +78,23 @@ export const Chat_Item = (props: Props) => {
         // messageList.current = value.val();
         if (isInitiate.current) {
           setMessageList((messageList) => [...messageList, value.val()]);
-            setNewMessageRead(value.val())
+          setNewMessageRead(value.val());
         } else {
           isInitiate.current = true;
         }
       });
   }, []);
-    const setNewMessageRead=async(message)=>{
-        console.log("setNewMessageRead",message)
-        const reference = database().ref();
+  const setNewMessageRead = async (messagePath) => {
+    console.log('setNewMessageRead', messagePath);
+    const reference = database().ref(messagePath);
 
-    }
+    // Execute transaction
+    return reference.transaction((currentRead) => {
+      console.log('here is the current Read', currentRead);
+      if (currentRead === null) return 1;
+      return currentRead + 1;
+    });
+  };
 
   const initialList = async () => {
     let newList = [];
@@ -105,18 +111,18 @@ export const Chat_Item = (props: Props) => {
       });
   };
   const onRefresh = async () => {
-    // setRefresh(true);
-    // let newList = [];
-    // console.log('here is your last Child', lastAddedChild);
-    // let list = await reference
-    //   .endBefore(lastAddedChild)
-    //   .once('value')
-    //   .then((snapshot) => {
-    //     newList = snapshot.val();
-    //   });
-    // console.log('here we are', Object.values(newList));
-    // // setMessageList((messages)=>([...Object.values(newList),...messages]))
-    // setRefresh(false);
+    setRefresh(true);
+    let newList = [];
+    console.log('here is your last Child', lastAddedChild);
+    let list = await reference
+      .endBefore(lastAddedChild)
+      .once('value')
+      .then((snapshot) => {
+        newList = snapshot.val();
+      });
+    console.log('here we are', Object.values(newList));
+    // setMessageList((messages)=>([...Object.values(newList),...messages]))
+    setRefresh(false);
   };
 
   const goBack = React.useCallback(() => {
@@ -149,15 +155,60 @@ export const Chat_Item = (props: Props) => {
     let yourMessage = {
       lastMessage: textMessage,
       lastMessageTimeStamp: database.ServerValue.TIMESTAMP,
-      numbersOfUnread: numberOfUnread.current + 1,
     };
 
-    updates['users/' + mobileNumber + '/' + 'contacts' + '/' + phone] =
-      yourMessage;
+    updates[
+      'users/' + mobileNumber + '/' + 'contacts' + '/' + phone + '/lastMessage'
+    ] = textMessage;
+    updates[
+      'users/' +
+        mobileNumber +
+        '/' +
+        'contacts' +
+        '/' +
+        phone +
+        '/lastMessageTimeStamp'
+    ] = database.ServerValue.TIMESTAMP;
+    updates[
+      'users/' +
+        phone +
+        '/' +
+        'contacts' +
+        '/' +
+        mobileNumber +
+        '/lastMessageTimeStamp'
+    ] = database.ServerValue.TIMESTAMP;
+    updates[
+      'users/' + phone + '/' + 'contacts' + '/' + mobileNumber + '/lastMessage'
+    ] = textMessage;
+    updates[
+      'users/' + phone + '/' + 'contacts' + '/' + mobileNumber + '/sender'
+    ] = mobileNumber;
+    updates[
+      'users/' + mobileNumber + '/' + 'contacts' + '/' + phone + '/sender'
+    ] = mobileNumber;
+    updates[
+    'users/' + mobileNumber + '/' + 'contacts' + '/' + phone + '/status'
+      ] = 'sent';
+
     updates['messages/' + messageID] = messageAnotherUser;
-    database().ref().update(updates);
+    database()
+      .ref()
+      .update(updates, (error) => {
+        if (error) return;
+        setNewMessageRead(
+          `${
+            'users/' +
+            phone +
+            '/' +
+            'contacts' +
+            '/' +
+            mobileNumber +
+            '/numberOfUnread'
+          }`,
+        );
+      });
     setTextMessage('');
-    numberOfUnread.current = numberOfUnread.current + 1;
   };
 
   const checkTime = (firstDate, secondDate) => {

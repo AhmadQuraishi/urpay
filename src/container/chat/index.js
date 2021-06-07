@@ -80,18 +80,20 @@ export const Chat = (props) => {
                 return o.mobile === element;
               });
               console.log('TTTT: ', newUser);
+
               contactList.push({
                 name: newUser === undefined ? element : newUser.fullName,
                 img: newUser === undefined ? null : newUser.img,
                 mobile: element,
                 counter: newList[element].numbersOfUnread,
+                status: newList[element].status,
                 lastMessageTime: convertTime(
                   newList[element].lastMessageTimeStamp,
                 ),
                 lastMessage: newList[element].lastMessage,
               });
             }
-            console.log('hr', contactList);
+
             setUsers(contactList);
           });
         resolve();
@@ -196,6 +198,7 @@ export const Chat = (props) => {
     );
   };
   const renderRow = ({item}) => {
+    console.log('here is item', item.status);
     console.log('heris the itm', item.img);
     return (
       <Card style={{marginBottom: 10}}>
@@ -223,7 +226,21 @@ export const Chat = (props) => {
             <View size={3} style={{alignItems: 'flex-end', height: '100%'}}>
               <Text>{item.lastMessageTime}</Text>
 
-              {item.counter === 0 ? (
+              {item.status.length !== 0 ? (
+                <View
+                  style={{
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    marginTop: 5,
+                  }}>
+                  <Icon
+                    name={item.status ? 'TwoTick' : 'OneTick'}
+                    width={13}
+                    height={13}
+                    fill={AppStyles.base_color_5}
+                  />
+                </View>
+              ) : item.counter === 0 ? (
                 <View />
               ) : (
                 <View

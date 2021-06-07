@@ -48,9 +48,7 @@ export const Chat = (props) => {
   });
   React.useEffect(() => {
     allUserList();
-    setTimeout(() => {
-      setUsers(usersList);
-    }, 5000);
+
   }, [selectedContact]);
 
   const convertTime = (time) => {
@@ -70,44 +68,38 @@ export const Chat = (props) => {
         /* this should return the list of the contact that the user previously had a chat with
          *  */
         const yourMobileNumber = reduxState.UserDetails.mobile;
-
+        let listOfUsers =[]
         reference
           .child("users")
           .child(yourMobileNumber)
+            .child('contacts')
           .once("value", async function(snapshot) {
-            let userObject = {};
+              console.log("snapshot.v)
+              snapshot.forEach(element =>{
             const newUser = _.find(reduxState.ContactsList, function(o) {
               return o.mobile === element.key;
             });
-            if (newUser == undefined) {
-              userObject.name = element.key;
-              userObject.img = null;
-            } else {
-              userObject.name = newUser.fullName;
-              userObject.img = newUser.img;
-            }
-            userObject.mobile = element.key;
+              listOfUsers.push({name : newUser===undefined?element.key:newUser.fullName,
+              img :newUser===undefined?null:newUser.img,
+                mobile : element.key,
+                  lastMessage:element.lastMessage,
+                  lastMessageTime:element.lastMessageTimeStamp,
+                counter:element.numberOfUnread})
 
-            let unread = 0;
-            element.forEach((innerElement) => {
-              if (innerElement.val().readStatus === false) {
-                unread++;
-              }
-            });
-            userObject.counter = unread;
-            console.log(
-              "ref +++++++",
-              element.ref.limitToLast(1).once("value"),
-            );
-            getLastMessage(element, userObject);
+              })
+
+              console.log("here is the array",yourMobileNumber)
+              setUsers(listOfUsers)
+
+
           });
 
 
-    setLoading(false);
+
     resolve();
   }
 catch(e) {
-    setLoading(false);
+
     console.log(e);
 
     resolve();

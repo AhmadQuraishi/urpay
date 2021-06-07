@@ -11,6 +11,8 @@ export interface GeneralInterface {
     updateProfileImg(req: UpdateProfileImgReqType): Promise<{ body: UpdateProfileImgResType } & APIResponseType>
 
     getBanksList(req: GetBanksListReqType): Promise<{ body: GetBanksListResType } & APIResponseType>
+
+    addToApplePay(req: AddToApplePayReqType): Promise<{ body: AddToApplePayResType } & APIResponseType>
 }
 
 export type GetPromotionsListReqType = {}
@@ -63,4 +65,21 @@ export type ConsumerContactsFilterReqType = {
 export type ConsumerContactsFilterResType = {
     activeMobileContacts: string[]
 }
+
+export type AddToApplePayReqType = {
+    nonce: string,
+    nonceSignature: string,
+    apexCertificates: string[],
+    networkName: string,
+    vpan: string,
+    productType?: string,
+}
+
+export type AddToApplePayResType = {
+    encryptedPassData: string,
+    wrappedKey: string,
+    ephemeralPublicKey: string,
+    activationCode: string,
+}
+
 

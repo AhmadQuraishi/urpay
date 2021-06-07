@@ -3001,15 +3001,15 @@ class Functions {
     }
   }
 
-  // AddToAppleWallet(name, cardSuffix, callback): boolean {
-  //   NativeModules.AppleWallet.CheckAvailability((result: boolean) => {
-  //     if (result === false) {
-  //       callback(false);
-  //       return;
-  //     }
-  //     NativeModules.AppleWallet.Initiate(name, cardSuffix, callback);
-  //   });
-  // }
+  AddToAppleWallet(name, cardSuffix, callback): boolean {
+    NativeModules.AppleWallet.CheckAvailability((result: boolean) => {
+      if (result === false) {
+        callback(false);
+        return;
+      }
+      NativeModules.AppleWallet.Initiate(name, cardSuffix, callback);
+    });
+  }
 }
 
 module.exports = Functions;

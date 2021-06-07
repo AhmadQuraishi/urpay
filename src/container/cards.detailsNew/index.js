@@ -25,6 +25,7 @@ import {Cards_Actions} from '../cards.actions';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {SetVPanAction} from '../../redux/redux.actions/setCardsFlow';
+import {ButtonAddToWallet} from '../../components/Button.AddToWallet';
 import CardNew from '../../components/CardNew';
 
 type Props = {
@@ -84,18 +85,12 @@ export const Card_Details = (props: Props) => {
           response.body.cardDetailsList[0].cardDetails
             .cardAuthorizationParameters,
         );
-        console.log('CARD AUTH');
-        console.log(
-          response.body.cardDetailsList[0].cardDetails
-            .cardAuthorizationParameters,
-        );
         dispatch(
           SetVPanAction(
             response.body.cardDetailsList[0].cardDetails.responseCardIdentifier
               .vPan,
           ),
         );
-
         // let renewDate = await dateDetails(response.body.cardDetailsList[0].cardDetails.expiryDate)
         if (response.body.cardDetailsList[0].cardDetails.cardStatus === '51') {
           setLocked('Unlock Card');
@@ -124,6 +119,28 @@ export const Card_Details = (props: Props) => {
 
   const addNewCard = () => {
     props.navigation.push(PrivateRoutes.CARDS.ADD_NEW);
+  };
+  const addToWallet = () => {
+    try {
+      const cardSuffix = props.route.params.cards[0].cardDetails.responseCardIdentifier.maskedPan.substring(
+        props.route.params.cards[0].cardDetails.responseCardIdentifier.maskedPan
+          .length - 4,
+      );
+      const name = props.route.params.cards[0].cardDetails.embossingName;
+      Util.Functions.AddToAppleWallet(name, cardSuffix, async (result) => {
+        const response = await API.API_Calls.General.addToApplePay({
+          nonce: result.nonce,
+          nonceSignature: result.nonceSignature,
+          apexCertificates: result.certificates,
+          vpan:
+            cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier
+              .vPan,
+        });
+        console.log('RESULT: ', response);
+      });
+    } catch (e) {
+      console.log(e);
+    }
   };
 
   return (
@@ -173,6 +190,11 @@ export const Card_Details = (props: Props) => {
               {/*    setPriority={setPriority}*/}
               {/*  />*/}
               {/*) : null}*/}
+
+              <ButtonAddToWallet
+                  onPress={addToWallet}
+                  size={Util.Functions.GetDeviceDimensions().width * 0.4}
+              />
 
               {cardsDetails && cardAuth ? (
                 <Cards_Actions

@@ -135,6 +135,8 @@ export interface FunctionsInterface {
     PasscodeValidation(passcode: string): boolean
 
     GetCurrencyFlag(currency: string): string
+
+    AddToAppleWallet(name: string, cardSuffix: string, callback: (result: { nonce: string, nonceSignature: string, certificates: string[] })=>void): void,
 }
 
 export type WalletTypes = 'C' | 'M';

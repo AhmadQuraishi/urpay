@@ -7,7 +7,12 @@
 	<key>com.apple.developer.in-app-payments</key>
 	<array>
 		<string>merchant.com.neoleap.urpay</string>
+		<string>merchant.com.neoleap.urpay.securepayments</string>
 	</array>
+	<key>com.apple.developer.pass-type-identifiers</key>
+	<array/>
+	<key>com.apple.developer.payment-pass-provisioning</key>
+	<true/>
 	<key>keychain-access-groups</key>
 	<array/>
 </dict>

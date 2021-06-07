@@ -150,6 +150,7 @@ import SarieLogo from '../../assets/icons/SARIE-logoicon.svg';
 import IOS from '../../assets/icons/apple.svg';
 import AddCurrencyCurve from '../../assets/icons/AddCurrencyCurve.png';
 import AddCurrenciesList from '../../assets/icons/AddCurrenciesList.svg';
+import AddToAppleWalletEn from '../../assets/icons/Add_to_Apple_Wallet_rgb_US-UK.svg';
 
 type Props = {
   name: string,
@@ -1262,6 +1263,16 @@ function Icon(props: Props): any {
     case 'AddCurrenciesList':
       return (
         <AddCurrenciesList
+          {...props}
+          width={width}
+          height={height}
+          fill={fill}
+          style={[style]}
+        />
+      );
+    case 'AddToAppleWalletEn':
+      return (
+        <AddToAppleWalletEn
           {...props}
           width={width}
           height={height}

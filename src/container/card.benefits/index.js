@@ -116,7 +116,7 @@ export const Cards_Benefit = (props: Props) => {
                       colors={AppStyles.gradiant_color_1}
                       style={styling.topIconCircle}>
                       <Icon
-                        name={'ArrowDownWithLine'}
+                        name={'Flash'}
                         width={20}
                         height={20}
                         fill={AppStyles.base_color_10}
@@ -180,13 +180,11 @@ export const Cards_Benefit = (props: Props) => {
                                   flexDirection: 'row',
                                   alignItems: 'center',
                                 }}>
-                                <Button_Icon
-                                  icon={'Tick'}
-                                  color={AppStyles.secondary_color_5}
-                                  size={10}
-                                  onPress={() => {
-                                    DeviceEventEmitter.emit('eventKey');
-                                  }}
+                                <Icon
+                                  name={'Tick'}
+                                  width={20}
+                                  height={20}
+                                  fill={AppStyles.primary_color_2}
                                 />
                                 <Text
                                   weight={'regular'}

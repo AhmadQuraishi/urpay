@@ -20,7 +20,7 @@ const _style = StyleSheet.create({
   },
   topSectionButt: {
     height: 35,
-    borderColor: `rgba(255, 255, 255, 0.3)`,
+    borderColor: 'rgba(255, 255, 255, 0.3)',
     maxWidth: 120,
     marginRight: 5,
   },
@@ -110,6 +110,7 @@ const _style = StyleSheet.create({
     backgroundColor: AppStyles.body_bg_color_4,
     paddingVertical: 20,
     paddingHorizontal: 10,
+    marginVertical: 10,
     marginHorizontal: AppStyles.page_padding,
     borderRadius: AppStyles.card_border_radius,
     marginBottom: 20,

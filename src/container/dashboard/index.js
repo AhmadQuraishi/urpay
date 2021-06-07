@@ -96,13 +96,13 @@ export const Dashboard = (props: Props): any => {
           backgroundColor: AppStyles.body_bg_color_4,
         }}>
         {/*<Dashboard_TopSection/>*/}
-        {reduxState.UserDetails.isNotificationAlertShowing && (
-          <Dashboard_NotificationPermission />
-        )}
         {reduxState.UserDetails.wallets[0].tier !==
           Util.Constants.TIERS_LIST.C && <Dashboard_Tier />}
         <View style={{marginTop: 40}} />
         <Dashboard_Banner />
+        {reduxState.UserDetails.isNotificationAlertShowing && (
+          <Dashboard_NotificationPermission />
+        )}
         <Dashboard_Accounts topupRef={topupRef} />
         <Dashboard_Summary />
         {/*<Dashboard_QuickTransfers/>*/}

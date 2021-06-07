@@ -12,7 +12,6 @@ const style = StyleSheet.create({
     right: 10,
     top: 10,
   },
-
 });
 
 export default style;

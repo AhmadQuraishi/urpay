@@ -1,51 +1,50 @@
 // @flow
 import * as React from 'react';
-import {useDispatch, useSelector} from "react-redux";
+import {useDispatch, useSelector} from 'react-redux';
 import API from '../../api';
-import {Loader} from "../../components/Loader";
-import type {ReducerTypes} from "../../redux/redux.reducers";
-import {SetToast} from "../../redux/redux.actions/setToast";
-import {useNavigation} from "@react-navigation/core";
-import {SetLoginProcessDataAction} from "../../redux/redux.actions/loginProcessActions";
-
+import {Loader} from '../../components/Loader';
+import type {ReducerTypes} from '../../redux/redux.reducers';
+import {SetToast} from '../../redux/redux.actions/setToast';
+import {useNavigation} from '@react-navigation/core';
+import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
 
 type Props = {
-    close: ()=>void,
+  close: () => void,
 };
 export const Registration_ARBVerification = (props: Props) => {
-    const dispatch: any = useDispatch();
-    const navigation = useNavigation();
-    const reduxState: ReducerTypes = useSelector(state => state);
+  const dispatch: any = useDispatch();
+  const navigation = useNavigation();
+  const reduxState: ReducerTypes = useSelector((state) => state);
 
-    React.useEffect(() => {
-        initiateRequest();
+  React.useEffect(() => {
+    initiateRequest();
 
-        return (() => {
-            props.close();
-        })
-    }, []);
+    return () => {
+      props.close();
+    };
+  }, []);
 
-    const initiateRequest = async () => {
-        const consumerId: string = reduxState.UserDetails.consumerId;
-        try {
-            const response = await API.API_Calls.Authentication.initiateARBConsumerVerification({
-                consumerId: consumerId
-            });
-            // response.body.
-            if (response.withError === true) {
-                dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-                props.close();
-                return;
-            } else {
-                props.close(true);
-            }
-        } catch (e) {
-            props.close();
-            dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'), e);
-        }
+  const initiateRequest = async () => {
+    const consumerId: string = reduxState.UserDetails.consumerId;
+    try {
+      const response = await API.API_Calls.Authentication.initiateARBConsumerVerification(
+        {
+          consumerId: consumerId,
+        },
+      );
+      // response.body.
+      if (response.withError === true) {
+        dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
+        props.close();
+        return;
+      } else {
+        props.close(true);
+      }
+    } catch (e) {
+      props.close();
+      dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'), e);
     }
+  };
 
-    return (
-        <Loader visible={true}/>
-    );
+  return <Loader visible={true} />;
 };

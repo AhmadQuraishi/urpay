@@ -78,11 +78,17 @@ export const Chat_Item = (props: Props) => {
         // messageList.current = value.val();
         if (isInitiate.current) {
           setMessageList((messageList) => [...messageList, value.val()]);
+            setNewMessageRead(value.val())
         } else {
           isInitiate.current = true;
         }
       });
   }, []);
+    const setNewMessageRead=async(message)=>{
+        console.log("setNewMessageRead",message)
+        const reference = database().ref();
+
+    }
 
   const initialList = async () => {
     let newList = [];
@@ -352,13 +358,11 @@ export const Chat_Item = (props: Props) => {
           onRefresh={onRefresh}
           style={{width: '100%'}}
           data={messageList}
-          initialScrollIndex={messageList.length - 1}
           contentContainerStyle={{
             paddingTop: 30,
             paddingHorizontal: 10,
             paddingBottom: 10,
             width: '100%',
-            flexDirection: 'column-reverse',
           }}
           renderItem={renderRow}
           keyExtractor={(item, index) => index.toString()}

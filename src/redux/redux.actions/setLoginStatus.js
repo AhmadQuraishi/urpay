@@ -1,10 +1,10 @@
-import type {LoginStatusType} from "../types";
+import type {LoginStatusType} from '../types';
 
 export const LOGIN_STATUS = {
-    DEVICE_LOGGED_IN: "device-logged-in",//indicate that device is already registered but the user is not logged in(show the camera)
-    USER_LOGGED_IN: "user-logged-in", //indicate that user is fully logged in
-    DEVICE_NOT_REGISTERED: "device-not-registered", //indicate the user nor the device is logged in (show registration or tour)
-}
+  DEVICE_LOGGED_IN: 'device-logged-in', //indicate that device is already registered but the user is not logged in(show the camera)
+  USER_LOGGED_IN: 'user-logged-in', //indicate that user is fully logged in
+  DEVICE_NOT_REGISTERED: 'device-not-registered', //indicate the user nor the device is logged in (show registration or tour)
+};
 
 export const SET_LOGIN_STATUS_ACTION = 'set-login-status-action';
 
@@ -15,6 +15,5 @@ export const SET_LOGIN_STATUS_ACTION = 'set-login-status-action';
  * USER_LOGGED_IN = user is already logged in and authenticate - session is active
  */
 export function SetLoginStatus(status: LoginStatusType) {
-    return ({type: SET_LOGIN_STATUS_ACTION, payload: status});
+  return {type: SET_LOGIN_STATUS_ACTION, payload: status};
 }
-

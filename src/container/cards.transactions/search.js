@@ -1,42 +1,44 @@
 // @flow
-import * as React from "react";
-import { View, TouchableOpacity } from "react-native";
-import style from "./style";
-import { SliderModal } from "../../components/SliderModal";
-import { Form } from "../../components/Form";
-import FormBody from "../../components/FormBody";
-import { AppStyles } from "../../App.style";
-import Text from "../../components/Text";
-import Icon from "../../components/Icons";
-import { Field } from "formik";
-import { SelectInput } from "../../components/inputFields/SelectInput";
-import InputField from "../../components/inputFields/TextInputField";
-import { useTranslation } from "react-i18next";
-import Button from "../../components/Button";
-import { DatePicker } from "../../components/inputFields/DatePicker";
-import { Util } from "../../util";
-import { RadioButton } from "../../components/inputFields/RadioButton";
+import * as React from 'react';
+import {View, TouchableOpacity} from 'react-native';
+import style from './style';
+import {SliderModal} from '../../components/SliderModal';
+import {Form} from '../../components/Form';
+import FormBody from '../../components/FormBody';
+import {AppStyles} from '../../App.style';
+import Text from '../../components/Text';
+import Icon from '../../components/Icons';
+import {Field} from 'formik';
+import {SelectInput} from '../../components/inputFields/SelectInput';
+import InputField from '../../components/inputFields/TextInputField';
+import {useTranslation} from 'react-i18next';
+import Button from '../../components/Button';
+import {DatePicker} from '../../components/inputFields/DatePicker';
+import {Util} from '../../util';
+import {RadioButton} from '../../components/inputFields/RadioButton';
 
-
-export type SearchValuesType = { dateFrom?: string, dateTo?: string, type?: string, selectedDateType: "today" | "yesterday" | "last7Dasy" | "dateRange", sign: string, };
+export type SearchValuesType = {
+  dateFrom?: string,
+  dateTo?: string,
+  type?: string,
+  selectedDateType: 'today' | 'yesterday' | 'last7Dasy' | 'dateRange',
+  sign: string,
+};
 type Props = {
   initialValues: SearchValuesType,
-  onClose: ()=>void,
-  onSearch: ()=>void,
+  onClose: () => void,
+  onSearch: () => void,
 };
 export const TransactionSearch = (props: Props) => {
-  const { t } = useTranslation();
+  const {t} = useTranslation();
   const sliderRef = React.useRef(null);
 
-  React.useEffect(() => {
-
-  }, []);
+  React.useEffect(() => {}, []);
 
   /**
    * Get transaction type based on the sign, all/credit/debit
    */
   const getTransactionsListTypes = () => {
-
     let list;
     switch (props.initialValues.sign) {
       case Util.Constants.TRANSACTION_TYPES.CREDIT:
@@ -71,21 +73,16 @@ export const TransactionSearch = (props: Props) => {
           Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR,
           Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST,
         ];
-
     }
-    return (
-      list.map(x => ({
-          label: t(`general.transactionRequestType.${x}`),
-          value: x,
-        }),
-      )
-    );
+    return list.map((x) => ({
+      label: t(`general.transactionRequestType.${x}`),
+      value: x,
+    }));
   };
 
   const onClose = React.useCallback(() => {
     sliderRef.current.onClose();
   }, []);
-
 
   const onSubmit = React.useCallback((values, actions) => {
     actions.setSubmitting(false);
@@ -98,7 +95,6 @@ export const TransactionSearch = (props: Props) => {
     sliderRef.current.onClose();
   }, []);
 
-
   return (
     <SliderModal
       ref={sliderRef}
@@ -108,87 +104,117 @@ export const TransactionSearch = (props: Props) => {
       onClose={props.onClose}
       bgColor={AppStyles.base_color_10}>
       <View style={style.searchHeaderContainer}>
-        <Text size={7} style={{ color: AppStyles.base_color_10 }}>
+        <Text size={7} style={{color: AppStyles.base_color_10}}>
           Filter
         </Text>
-        <TouchableOpacity onPress={onClose} style={{ padding: 10 }}>
-          <Icon fill={AppStyles.base_color_10} name={"Cancel"} width={15}
-                height={15} />
+        <TouchableOpacity onPress={onClose} style={{padding: 10}}>
+          <Icon
+            fill={AppStyles.base_color_10}
+            name={'Cancel'}
+            width={15}
+            height={15}
+          />
         </TouchableOpacity>
       </View>
 
-      <Form initialValues={props.initialValues}
-            onSubmit={onSubmit}
-      >
-        {
-          ({ handleSubmit, isSubmitting, resetForm, values }) => {
-            Util.Functions.LayoutAnimation("easeInEaseOut");
-            return (
-              <FormBody backgroundColor={AppStyles.base_color_10} handleKeyboard={true}>
-                <View style={{ flex: 1, backgroundColor: AppStyles.base_color_10 }}>
-                  <Field name={"type"} component={SelectInput}
-                         keyboardType={"numeric"}
-                         label={t("transactions.transactionType")}
-                         placeholder={t("transactions.select")}
-                         options={getTransactionsListTypes()}
-                         style={{ marginBottom: 20 }} />
+      <Form initialValues={props.initialValues} onSubmit={onSubmit}>
+        {({handleSubmit, isSubmitting, resetForm, values}) => {
+          Util.Functions.LayoutAnimation('easeInEaseOut');
+          return (
+            <FormBody
+              backgroundColor={AppStyles.base_color_10}
+              handleKeyboard={true}>
+              <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
+                <Field
+                  name={'type'}
+                  component={SelectInput}
+                  keyboardType={'numeric'}
+                  label={t('transactions.transactionType')}
+                  placeholder={t('transactions.select')}
+                  options={getTransactionsListTypes()}
+                  style={{marginBottom: 20}}
+                />
 
+                <View style={{paddingLeft: 2}}>
+                  <Text
+                    size={2}
+                    style={{color: AppStyles.base_color_5, marginBottom: 10}}>
+                    {t('transactions.dateRange')}
+                  </Text>
 
-                  <View style={{ paddingLeft: 2 }}>
-                    <Text size={2} style={{ color: AppStyles.base_color_5, marginBottom: 10 }}>
-                      {t("transactions.dateRange")}
-                    </Text>
-
-                    <Field name={"selectedDateType"} component={RadioButton} size={20}
-                           options={[
-                             { label: t("transfer.today"), value: "today" },
-                             { label: t("transfer.yesterday"), value: "yesterday" },
-                             { label: t("transfer.last7Days"), value: "last7Dasy" },
-                             { label: t("transfer.dateRange"), value: "dateRange" },
-                           ]}
-                           style={{ flex: 1, marginLeft: 5 }} />
-                    {
-                      values.selectedDateType === "dateRange" &&
-                      <View style={{
-                        flexDirection: "row",
-                        alignItems: "center",
-                        justifyContent: "space-between",
+                  <Field
+                    name={'selectedDateType'}
+                    component={RadioButton}
+                    size={20}
+                    options={[
+                      {label: t('transfer.today'), value: 'today'},
+                      {label: t('transfer.yesterday'), value: 'yesterday'},
+                      {label: t('transfer.last7Days'), value: 'last7Dasy'},
+                      {label: t('transfer.dateRange'), value: 'dateRange'},
+                    ]}
+                    style={{flex: 1, marginLeft: 5}}
+                  />
+                  {values.selectedDateType === 'dateRange' && (
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
                         marginBottom: 20,
                       }}>
-                        <Field name={"dateFrom"} component={DatePicker}
-                               label={"From"} placeholder={"dd-mm-yyyy"}
-                               style={{ flex: 1, marginRight: 5 }} />
+                      <Field
+                        name={'dateFrom'}
+                        component={DatePicker}
+                        label={'From'}
+                        placeholder={'dd-mm-yyyy'}
+                        style={{flex: 1, marginRight: 5}}
+                      />
 
-                        <Field name={"dateTo"} component={DatePicker}
-                               label={"To"} placeholder={"dd-mm-yyyy"}
-                               style={{ flex: 1, marginLeft: 5 }} />
-                        <View style={{ marginTop: 20, marginLeft: 5 }}>
-                          <Icon fill={AppStyles.base_color_4} name={"Calender"} width={20}
-                                height={20}
-                                style={{ marginTop: 8 }} />
-                        </View>
+                      <Field
+                        name={'dateTo'}
+                        component={DatePicker}
+                        label={'To'}
+                        placeholder={'dd-mm-yyyy'}
+                        style={{flex: 1, marginLeft: 5}}
+                      />
+                      <View style={{marginTop: 20, marginLeft: 5}}>
+                        <Icon
+                          fill={AppStyles.base_color_4}
+                          name={'Calender'}
+                          width={20}
+                          height={20}
+                          style={{marginTop: 8}}
+                        />
                       </View>
-                    }
-                  </View>
-                  <View style={{ flexDirection: "row", justifyContent: "space-around", marginTop: 20 }}>
-                    <Button label={t("transactions.clearAll")} action={clearAll}
-                            shape={"round"}
-                            type={"tertiary"}
-                            style={{ flex: 1, marginRight: 5 }}
-                    />
-                    <Button label={t("transactions.search")} action={handleSubmit}
-                            shape={"round"}
-                            type={"primary"}
-                            loading={isSubmitting}
-                            style={{ flex: 1, marginLeft: 5 }}
-                    />
-
-                  </View>
+                    </View>
+                  )}
                 </View>
-              </FormBody>
-            );
-          }
-        }
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-around',
+                    marginTop: 20,
+                  }}>
+                  <Button
+                    label={t('transactions.clearAll')}
+                    action={clearAll}
+                    shape={'round'}
+                    type={'tertiary'}
+                    style={{flex: 1, marginRight: 5}}
+                  />
+                  <Button
+                    label={t('transactions.search')}
+                    action={handleSubmit}
+                    shape={'round'}
+                    type={'primary'}
+                    loading={isSubmitting}
+                    style={{flex: 1, marginLeft: 5}}
+                  />
+                </View>
+              </View>
+            </FormBody>
+          );
+        }}
       </Form>
     </SliderModal>
   );

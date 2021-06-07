@@ -1,11 +1,7 @@
 //@flow
-import React from "react"
-import {} from "react-native"
+import React from 'react';
+import {} from 'react-native';
 
+type Props = {};
 
-type Props ={}
-
-const AnimatedCards =(props:Props)=>{}
-
-
-
+const AnimatedCards = (props: Props) => {};

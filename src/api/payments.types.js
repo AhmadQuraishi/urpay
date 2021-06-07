@@ -41,7 +41,7 @@ export type InitiateCardTopUpReqType = {
     expiryDate: string,
     displayNumber: string,
     type: string,
-    setPrimaryFlag:boolean,
+    setPrimaryFlag: boolean,
     savedCardInfo?: {
         cardId: string,
         cvv2: string

@@ -10,31 +10,37 @@ import Icon from '../../components/Icons';
 import {AppStyles} from '../../App.style';
 
 type Props = {
-    style: any,
-    copyValue: string,
-    title: string,
-    subTitle: string,
+  style: any,
+  copyValue: string,
+  title: string,
+  subTitle: string,
 };
 export const DetailsScreen_Item = (props: Props): * => {
-    const dispatch = useDispatch();
+  const dispatch = useDispatch();
 
-    const onCopy = () => {
-        Clipboard.setString(props.copyValue);
-        dispatch(SetToast('Value has been copied successfully', 'success'));
-    };
+  const onCopy = () => {
+    Clipboard.setString(props.copyValue);
+    dispatch(SetToast('Value has been copied successfully', 'success'));
+  };
 
-    return (
-        <View style={[style.itemContainer, props.style]}>
-            <View style={{flexDirection: 'column',marginLeft:10}}>
-                <Text size={4} style={{color: AppStyles.base_color_5, marginBottom: 5}}>{props.title}</Text>
-                <Text size={5}>{props.subTitle}</Text>
-            </View>
-            {
-                props.copyValue !== undefined &&
-                <TouchableOpacity onPress={onCopy}>
-                    <Icon name={'Copy'} width={25} height={25} fill={AppStyles.primary_color_2}/>
-                </TouchableOpacity>
-            }
-        </View>
-    );
+  return (
+    <View style={[style.itemContainer, props.style]}>
+      <View style={{flexDirection: 'column', marginLeft: 10}}>
+        <Text size={4} style={{color: AppStyles.base_color_5, marginBottom: 5}}>
+          {props.title}
+        </Text>
+        <Text size={5}>{props.subTitle}</Text>
+      </View>
+      {props.copyValue !== undefined && (
+        <TouchableOpacity onPress={onCopy}>
+          <Icon
+            name={'Copy'}
+            width={25}
+            height={25}
+            fill={AppStyles.primary_color_2}
+          />
+        </TouchableOpacity>
+      )}
+    </View>
+  );
 };

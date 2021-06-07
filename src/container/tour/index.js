@@ -13,39 +13,39 @@ import {Util} from '../../util';
 
 type Props = {};
 export const Tour = (props: Props) => {
+  React.useEffect(() => {
+    AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SHOW_TOUR, 'false');
+  }, []);
 
-    React.useEffect(() => {
-        AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SHOW_TOUR, 'false');
-    }, []);
+  const getStarted = React.useCallback(() => {
+    props.navigation.push('Registration');
+  }, []);
 
-    const getStarted = React.useCallback(() => {
-        props.navigation.push('Registration');
-    }, []);
-
-    return (
-        <>
-            <Carousel
-                action={getStarted}
-                data={[{
-                    img: require('../../assets/img/0-TourA.png'),
-                    title: 'No Hassle Payment',
-                    subTitle: 'Conveniently make payment for product and services',
-                },
-                    {
-                        img: require('../../assets/img/0-TourB.png'),
-                        title: 'Send money fast',
-                        subTitle: 'Transfer money as simple as pulling up your contacts',
-                    },
-                    {
-                        img: require('../../assets/img/0-TourC.png'),
-                        title: 'Best of both worlds',
-                        subTitle: 'No compromise on your preferred payment method',
-                    },
-
-                ]}
-                indicatorColor={AppStyles.primary_color_2}/>
-        </>
-    );
+  return (
+    <>
+      <Carousel
+        action={getStarted}
+        data={[
+          {
+            img: require('../../assets/img/0-TourA.png'),
+            title: 'No Hassle Payment',
+            subTitle: 'Conveniently make payment for product and services',
+          },
+          {
+            img: require('../../assets/img/0-TourB.png'),
+            title: 'Send money fast',
+            subTitle: 'Transfer money as simple as pulling up your contacts',
+          },
+          {
+            img: require('../../assets/img/0-TourC.png'),
+            title: 'Best of both worlds',
+            subTitle: 'No compromise on your preferred payment method',
+          },
+        ]}
+        indicatorColor={AppStyles.primary_color_2}
+      />
+    </>
+  );
 };
 //0508017386
 //2120568888

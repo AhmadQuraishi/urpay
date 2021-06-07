@@ -117,10 +117,6 @@ class App extends React.Component<{}, StatesTypes> {
     if (I18nManager.isRTL && lang === Util.Constants.LANGUAGES.EN) {
       Util.Functions.ChangeLanguage(Util.Constants.LANGUAGES.EN, false);
     }
-
-    Util.Functions.AddToAppleWallet('khaled jabari', '2233', (result) => {
-      console.log('RESUT: ', result);
-    });
   }
 
   logUserOut = async () => {

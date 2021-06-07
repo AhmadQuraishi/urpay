@@ -17,62 +17,65 @@ import Card from '../../components/Card';
 
 type Props = {};
 export const _AddCardConfirmation = (props: Props): * => {
-    const topupOptionContextState: TopupOptionsContextType = React.useContext(
-        TopupOptionsContext,
-    );
-    const topup_CardsContextState: Topup_CardsContextType = React.useContext(
-        Topup_CardsContext,
-    );
+  const topupOptionContextState: TopupOptionsContextType = React.useContext(
+    TopupOptionsContext,
+  );
+  const topup_CardsContextState: Topup_CardsContextType = React.useContext(
+    Topup_CardsContext,
+  );
 
-    React.useEffect(() => {
-        const eventListener = DeviceEventEmitter.addListener('eventKey', onCancel);
-        return () => {
-            eventListener.remove();
-        };
-    }, []);
-    const onCancel = () => {
-        console.log('CANCEL');
-        topup_CardsContextState.cardManage.setCardPage(null);
+  React.useEffect(() => {
+    const eventListener = DeviceEventEmitter.addListener('eventKey', onCancel);
+    return () => {
+      eventListener.remove();
     };
-    return (
-        <>
-            <Card>
-                <TxnConfirmationCalculations
-                    childrenPosition={'after'}
-                    data={[
-                        {
-                            label: 'Amount',
-                            value: topupOptionContextState?.amt,
-                            type: 'amount',
-                        },
-                        {
-                            label: 'Fees',
-                            value:
-                            topup_CardsContextState?.cardManage.validation.validationData
-                                .fees,
-                            type: 'amount',
-                        },
-                        {
-                            label: 'Vat',
-                            value:
-                            topup_CardsContextState?.cardManage.validation.validationData
-                                .vat,
-                            type: 'amount',
-                        },
-                        {
-                            label: 'Total',
-                            value: topup_CardsContextState?.cardManage.validation.validationData.total,
-                            type: 'amount',
-                            isTotal: true,
-                        },
-                    ]}></TxnConfirmationCalculations>
-            </Card>
-            <ConfirmSlider
-                onConfirm={props.submitPayment}
-                isModel={true}
-                isDisabled={false}
-                placeholder={'Slide to Pay'}
-            />
-        </>
-    );
+  }, []);
+  const onCancel = () => {
+    console.log('CANCEL');
+    topup_CardsContextState.cardManage.setCardPage(null);
+  };
+  return (
+    <>
+      <Card>
+        <TxnConfirmationCalculations
+          childrenPosition={'after'}
+          data={[
+            {
+              label: 'Amount',
+              value: topupOptionContextState?.amt,
+              type: 'amount',
+            },
+            {
+              label: 'Fees',
+              value:
+                topup_CardsContextState?.cardManage.validation.validationData
+                  .fees,
+              type: 'amount',
+            },
+            {
+              label: 'Vat',
+              value:
+                topup_CardsContextState?.cardManage.validation.validationData
+                  .vat,
+              type: 'amount',
+            },
+            {
+              label: 'Total',
+              value:
+                topup_CardsContextState?.cardManage.validation.validationData
+                  .total,
+              type: 'amount',
+              isTotal: true,
+            },
+          ]}
+        />
+      </Card>
+      <ConfirmSlider
+        onConfirm={props.submitPayment}
+        isModel={true}
+        isDisabled={false}
+        placeholder={'Slide to Pay'}
+      />
+    </>
+  );
 };

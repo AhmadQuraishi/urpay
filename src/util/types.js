@@ -136,7 +136,7 @@ export interface FunctionsInterface {
 
     GetCurrencyFlag(currency: string): string
 
-    AddToAppleWallet(name: string, cardSuffix: string, callback: (result: { nonce: string, nonceSignature: string, certificates: string[] })=>void): void,
+    AddToAppleWallet(name: string, cardSuffix: string, withExecute: boolean, callback: (result: { nonce: string, nonceSignature: string, certificates: string[] })=>void): void,
 }
 
 export type WalletTypes = 'C' | 'M';

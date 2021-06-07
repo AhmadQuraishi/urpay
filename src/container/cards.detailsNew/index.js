@@ -127,17 +127,22 @@ export const Card_Details = (props: Props) => {
           .length - 4,
       );
       const name = props.route.params.cards[0].cardDetails.embossingName;
-      Util.Functions.AddToAppleWallet(name, cardSuffix, async (result) => {
-        const response = await API.API_Calls.General.addToApplePay({
-          nonce: result.nonce,
-          nonceSignature: result.nonceSignature,
-          apexCertificates: result.certificates,
-          vpan:
-            cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier
-              .vPan,
-        });
-        console.log('RESULT: ', response);
-      });
+      Util.Functions.AddToAppleWallet(
+        name,
+        cardSuffix,
+        true,
+        async (result) => {
+          const response = await API.API_Calls.General.addToApplePay({
+            nonce: result.nonce,
+            nonceSignature: result.nonceSignature,
+            apexCertificates: result.certificates,
+            vpan:
+              cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier
+                .vPan,
+          });
+          console.log('RESULT: ', response);
+        },
+      );
     } catch (e) {
       console.log(e);
     }
@@ -192,8 +197,8 @@ export const Card_Details = (props: Props) => {
               {/*) : null}*/}
 
               <ButtonAddToWallet
-                  onPress={addToWallet}
-                  size={Util.Functions.GetDeviceDimensions().width * 0.4}
+                onPress={addToWallet}
+                size={Util.Functions.GetDeviceDimensions().width * 0.4}
               />
 
               {cardsDetails && cardAuth ? (

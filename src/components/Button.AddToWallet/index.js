@@ -13,7 +13,7 @@ type Props = {
 export const ButtonAddToWallet = (props: Props) => {
   const [isAppleAvailable, setIsAppleAvailable] = React.useState(false);
   React.useEffect(() => {
-    Util.Functions.AddToAppleWallet('', '', (result) => {
+    Util.Functions.AddToAppleWallet('', '', false, (result) => {
       if (result === false) {
         setIsAppleAvailable(false);
       } else {

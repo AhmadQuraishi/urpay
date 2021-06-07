@@ -50,7 +50,7 @@ export const ForgotPasscode_Passcode = (props: Props) => {
         message={t('authentication.messages.4')}
         onSubmit={onSubmit}
         route={props.route}
-        title={t(' Enter New PassCode')}
+        title={t('authentication.messages.23')}
       />
     </View>
   );

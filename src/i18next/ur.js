@@ -336,6 +336,10 @@ export const ur = {
       20: 'Biometric is disabled on this device. Please enable the biometric from settings to be able to use this feature',
       21: 'The passcode should not be in sequence or consecutive',
       22: 'The passcode is not matched',
+      23: 'Enter New Passcode',
+      24: 'Did you forget your passcode?',
+      25: 'Passcode successfully updated',
+      26:'please enter the value'
     },
   },
   beneficiaries: {

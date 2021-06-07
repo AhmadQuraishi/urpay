@@ -12,6 +12,7 @@ import {GradientContainer} from '../GradientContainer';
 import Icon from '../Icons';
 import {Util} from '../../util';
 import {ProfilePicture} from '../ProfilePicture';
+import {Translation} from 'react-i18next';
 
 export type Props = {
   title: string,
@@ -23,6 +24,7 @@ export type Props = {
   forgotPasswordVisable: boolean,
   forgotPasswordAction: () => void,
   userPhoto: string,
+  t: () => void,
 };
 
 type State = {
@@ -139,15 +141,22 @@ class Passcode extends React.Component<Props, State> {
                   onSubmit={this.props.onSubmit}
                 />
               )}
-              {this.props.forgotPasswordVisable && (
-                <TouchableOpacity
-                  style={{marginTop: 20, marginBottom: 20}}
-                  onPress={this.props.forgotPasswordAction}>
-                  <Text weight={'bold'} size={5} style={style.forgot}>
-                    Did you forget your password?
-                  </Text>
-                </TouchableOpacity>
-              )}
+              <Translation>
+                {(t, {i18n}) => {
+                  if (this.props.forgotPasswordVisable !== true) {
+                    return null;
+                  }
+                  return (
+                    <TouchableOpacity
+                      style={{marginTop: 20, marginBottom: 20}}
+                      onPress={this.props.forgotPasswordAction}>
+                      <Text weight={'bold'} size={5} style={style.forgot}>
+                        {t('Did you forget your passcode?')}
+                      </Text>
+                    </TouchableOpacity>
+                  );
+                }}
+              </Translation>
             </View>
           </PageContainer>
 

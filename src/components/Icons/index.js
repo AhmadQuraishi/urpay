@@ -151,6 +151,8 @@ import IOS from '../../assets/icons/apple.svg';
 import AddCurrencyCurve from '../../assets/icons/AddCurrencyCurve.png';
 import AddCurrenciesList from '../../assets/icons/AddCurrenciesList.svg';
 import AddToAppleWalletEn from '../../assets/icons/Add_to_Apple_Wallet_rgb_US-UK.svg';
+import TwoTicks from '../../assets/icons/2tick.svg'
+import OneTick from "../../assests/icons/1ticks"
 
 type Props = {
   name: string,
@@ -1281,6 +1283,26 @@ function Icon(props: Props): any {
         />
       );
 
+    case 'OneTick':
+      return (
+        <OneTick
+          {...props}
+          width={width}
+          height={height}
+          fill={fill}
+          style={[style]}
+        />
+      );
+    case 'TwoTick':
+      return (
+        <TwoTick
+          {...props}
+          width={width}
+          height={height}
+          fill={fill}
+          style={[style]}
+        />
+      );
     //=================================== LOTTIE ========================
     case 'Animation_Profile':
       return (

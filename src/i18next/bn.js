@@ -336,6 +336,10 @@ export const bn = {
       20: 'এই ডিভাইসে বায়োমেট্রিক অক্ষম করা আছে। এই বৈশিষ্ট্যটি ব্যবহার করতে সক্ষম হতে দয়া করে সেটিংস থেকে বায়োমেট্রিক সক্ষম করুন',
       21: 'পাসকোডটি ধারাবাহিক বা পরপর হওয়া উচিত নয়',
       22: 'পাসকোড মিলছে না',
+      23: 'Enter New Passcode',
+      24: 'Did you forget your passcode?',
+      25: 'Passcode successfully updated',
+      26:'please enter the value'
     },
   },
   beneficiaries: {

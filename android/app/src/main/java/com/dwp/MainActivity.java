@@ -1,4 +1,4 @@
-package com.dwp;
+package com.neoleap.urpay;
 
 import com.facebook.react.ReactActivity;
 

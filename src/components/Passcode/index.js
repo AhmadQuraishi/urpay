@@ -11,8 +11,7 @@ import PageContainer from '../PageContainer';
 import {GradientContainer} from '../GradientContainer';
 import Icon from '../Icons';
 import {Util} from '../../util';
-import {ProfilePicture} from '../ProfilePicture';
-import { Translation } from 'react-i18next';
+import {ProfilePicture} from '../ProfilePicture';import { Translation } from 'react-i18next';
 
 export type Props = {
   title: string,

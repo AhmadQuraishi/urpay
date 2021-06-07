@@ -3,34 +3,34 @@
 <plist version="1.0">
 <dict>
 	<key>CLIENT_ID</key>
-	<string>750714076268-fg99kl0jjgaru91g58i7jkjh1mo8v1ui.apps.googleusercontent.com</string>
+	<string>1056642858877-7h70c1v5ivqktria6u4u55t70vplotsc.apps.googleusercontent.com</string>
 	<key>REVERSED_CLIENT_ID</key>
-	<string>com.googleusercontent.apps.750714076268-fg99kl0jjgaru91g58i7jkjh1mo8v1ui</string>
+	<string>com.googleusercontent.apps.1056642858877-7h70c1v5ivqktria6u4u55t70vplotsc</string>
 	<key>API_KEY</key>
-	<string>AIzaSyB62MJRpqtL1Mv0S7hVhBQJeM7CHxQivg4</string>
+	<string>AIzaSyDEVreePvvYODXxdWSBLDUHjxUWwB2hbzs</string>
 	<key>GCM_SENDER_ID</key>
-	<string>750714076268</string>
+	<string>1056642858877</string>
 	<key>PLIST_VERSION</key>
 	<string>1</string>
 	<key>BUNDLE_ID</key>
-	<string>org.reactjs.native.RAJHI</string>
+	<string>com.neoleap.urpay</string>
 	<key>PROJECT_ID</key>
-	<string>newco-wallet-dev</string>
+	<string>neoleap-urpay</string>
 	<key>STORAGE_BUCKET</key>
-	<string>newco-wallet-dev.appspot.com</string>
+	<string>neoleap-urpay.appspot.com</string>
 	<key>IS_ADS_ENABLED</key>
-	<false/>
+	<false></false>
 	<key>IS_ANALYTICS_ENABLED</key>
-	<false/>
+	<false></false>
 	<key>IS_APPINVITE_ENABLED</key>
-	<true/>
+	<true></true>
 	<key>IS_GCM_ENABLED</key>
-	<true/>
+	<true></true>
 	<key>IS_SIGNIN_ENABLED</key>
-	<true/>
+	<true></true>
 	<key>GOOGLE_APP_ID</key>
-	<string>1:750714076268:ios:27fc23636ea14b2e9aac49</string>
+	<string>1:1056642858877:ios:14b1395f202e7fe86d5614</string>
 	<key>DATABASE_URL</key>
-	<string>https://newco-wallet-dev.firebaseio.com</string>
+	<string>https://neoleap-urpay-default-rtdb.firebaseio.com</string>
 </dict>
 </plist>

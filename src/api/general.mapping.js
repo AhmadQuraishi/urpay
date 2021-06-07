@@ -2,146 +2,155 @@
 
 import {Util} from '../util';
 import type {
-    ConfirmAbsherConsumerVerificationReqType,
-    ConsumerOnBoardingReqType,
-    ConsumerOnBoardingResType,
-    ConsumerPreLoginReqType,
-    ConsumerPreLoginResType, ConsumerRegisterDeviceReqType, ConsumerRegisterDeviceResType,
-    ExecuteYakeenConsumerVerificationReqType,
-    ExecuteYakeenConsumerVerificationResType,
-    GenerateOTPReqType,
-    GenerateOTPResType, InitiateAbsherConsumerVerificationReqType,
-    InitiateAbsherConsumerVerificationResType, InitiateARBConsumerVerificationReqType,
-    InitiateARBConsumerVerificationResType,
-    LoginReqType,
-    LoginResType, RefreshSessionResType,
-    ResendOTPReqType,
-    ResendOTPResType,
-    UpdateKYCReqType,
-    ValidateOTPReqType,
-    ValidateOTPResType,
+  ConfirmAbsherConsumerVerificationReqType,
+  ConsumerOnBoardingReqType,
+  ConsumerOnBoardingResType,
+  ConsumerPreLoginReqType,
+  ConsumerPreLoginResType,
+  ConsumerRegisterDeviceReqType,
+  ConsumerRegisterDeviceResType,
+  ExecuteYakeenConsumerVerificationReqType,
+  ExecuteYakeenConsumerVerificationResType,
+  GenerateOTPReqType,
+  GenerateOTPResType,
+  InitiateAbsherConsumerVerificationReqType,
+  InitiateAbsherConsumerVerificationResType,
+  InitiateARBConsumerVerificationReqType,
+  InitiateARBConsumerVerificationResType,
+  LoginReqType,
+  LoginResType,
+  RefreshSessionResType,
+  ResendOTPReqType,
+  ResendOTPResType,
+  UpdateKYCReqType,
+  ValidateOTPReqType,
+  ValidateOTPResType,
 } from './authentication.types';
-import type {APIResponseHeaderType, APIResponseStructureType, APIResponseType} from '../util/types';
+import type {
+  APIResponseHeaderType,
+  APIResponseStructureType,
+  APIResponseType,
+} from '../util/types';
 import type {LOVReqType} from './general.types';
+import Env from '../../env';
 
 class GeneralMapping {
-    validate: (res: APIResponseStructureType)=>*;
+  validate: (res: APIResponseStructureType) => *;
 
-    constructor(validateFun: any) {
-        this.validate = validateFun;
+  constructor(validateFun: any) {
+    this.validate = validateFun;
+  }
+
+  consumerContactsFilterReq(req: ConsumerContactsFilterReqType) {
+    return {
+      mobileContacts: req.mobileContacts,
+    };
+  }
+
+  consumerContactsFilterRes(
+    res: *,
+  ): {body: ConsumerContactsFilterResType} & APIResponseType {
+    const body = res.body;
+    const header = res.header;
+    const validate = this.validate(header);
+    if (validate !== null) {
+      return {
+        withError: true,
+        errorCode: validate,
+        body: null,
+      };
     }
+    return {
+      withError: false,
+      body: {
+        activeMobileContacts: body.activeMobileContacts,
+      },
+    };
+  }
 
-    consumerContactsFilterReq(req: ConsumerContactsFilterReqType) {
-        return ({
-            mobileContacts: req.mobileContacts,
-        });
+  getPromotionsListReq(req) {
+    return req;
+  }
+
+  getPromotionsListRes(res) {
+    return res.map((elm) => ({
+      text_2: elm.bannerText.body[0].en,
+      text_1: elm.bannerText.title[0].en,
+      text_1_color: elm.TitleColor,
+      text_2_color: elm.bodyColor,
+      img: Env.strapi_url + elm.cover[0].url,
+    }));
+  }
+
+  updateProfileImgReq(req) {
+    return req;
+  }
+
+  updateProfileImgRes(res) {
+    return res;
+  }
+
+  getLOVReq(req: LOVReqType) {
+    return {
+      lookupAttribute01: req.att1,
+      lookupAttribute02: req.att2,
+      lookupAttribute03: req.att3,
+      lookupAttribute04: req.att4,
+      lookupItemCode: req.itemCode,
+      lookupType: req.type,
+    };
+  }
+
+  getLOVRes(res) {
+    const header = res.header;
+    const body = res.body;
+    const validate = this.validate(header);
+    if (validate !== null) {
+      return {
+        withError: true,
+        errorCode: validate,
+        body: null,
+      };
     }
+    return {
+      withError: false,
+      body: body.map((x) => ({
+        att1: x.att1,
+        att2: x.att2,
+        att3: x.att3,
+        att4: x.att4,
+        code: x.code,
+        nameEn: x.nameEn,
+        nameAr: x.nameAr,
+      })),
+    };
+  }
 
-    consumerContactsFilterRes(res: *): { body: ConsumerContactsFilterResType } & APIResponseType {
-        const body = res.body;
-        const header = res.header;
-        const validate = this.validate(header);
-        if (validate !== null) {
-            return ({
-                withError: true,
-                errorCode: validate,
-                body: null,
-            });
-        }
-        return ({
-            withError: false,
-            body: {
-                activeMobileContacts: body.activeMobileContacts,
-            },
-        });
+  getBanksListReq(req) {
+    return req;
+  }
+
+  getBanksListRes(res) {
+    const header = res.header;
+    const body = res.body;
+    const validate = this.validate(header);
+    if (validate !== null) {
+      return {
+        withError: true,
+        errorCode: validate,
+        body: null,
+      };
     }
-
-    getPromotionsListReq(req) {
-        return req;
-    }
-
-    getPromotionsListRes(res) {
-        return res.map(elm => ({
-            text_2: elm.bannerText.body[0].en,
-            text_1: elm.bannerText.title[0].en,
-            text_1_color: elm.TitleColor,
-            text_2_color: elm.bodyColor,
-            img: 'http://176.98.33.78/content' + elm.cover[0].url,
-        }));
-    }
-
-    updateProfileImgReq(req) {
-        return req;
-    }
-
-    updateProfileImgRes(res) {
-        return res;
-    }
-
-    getLOVReq(req: LOVReqType) {
-        return ({
-            lookupAttribute01: req.att1,
-            lookupAttribute02: req.att2,
-            lookupAttribute03: req.att3,
-            lookupAttribute04: req.att4,
-            lookupItemCode: req.itemCode,
-            lookupType: req.type,
-        });
-    }
-
-    getLOVRes(res) {
-        const header = res.header;
-        const body = res.body;
-        const validate = this.validate(header);
-        if (validate !== null) {
-            return ({
-                withError: true,
-                errorCode: validate,
-                body: null,
-            });
-        }
-        return ({
-            withError: false,
-            body: body.map(x => ({
-                att1: x.att1,
-                att2: x.att2,
-                att3: x.att3,
-                att4: x.att4,
-                code: x.code,
-                nameEn: x.nameEn,
-                nameAr: x.nameAr,
-            })),
-        });
-
-    }
-
-    getBanksListReq(req) {
-        return req;
-    }
-
-    getBanksListRes(res) {
-        const header = res.header;
-        const body = res.body;
-        const validate = this.validate(header);
-        if (validate !== null) {
-            return ({
-                withError: true,
-                errorCode: validate,
-                body: null,
-            });
-        }
-        return ({
-                withError: false,
-                body: body.banks.map(x => ({
-                        code: x.code,
-                        id: x.id,
-                        nameAr: x.nameAr,
-                        nameEn: x.nameEn,
-                    }),
-                ),
-            }
-        );
-    }
+    return {
+      withError: false,
+      body: body.banks.map((x) => ({
+        code: x.code,
+        id: x.id,
+        nameAr: x.nameAr,
+        nameEn: x.nameEn,
+      })),
+    };
+  }
 }
 
 export default GeneralMapping;

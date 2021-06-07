@@ -1,0 +1,74 @@
+workflows:
+  react-native-android:
+    name: React Native Android
+    max_build_duration: 120
+    instance_type: mac_mini
+    environment:
+      vars:
+        #GCLOUD_SERVICE_ACCOUNT_CREDENTIALS: Encrypted(...) # <-- Put encrypted CONTENTS of your Gloud crendentials file here
+        PACKAGE_NAME: "com.dwp" # <-- Put your package name here e.g. com.domain.myapp
+        CM_KEYSTORE: Encrypted(Z0FBQUFBQmdxa3lWZkdvQ21UblZralBnRzlMT00tUDhXb2FLa244SkRmYXA1cDZVcE1WM1VUNHZOUVgwUWN3QzhjRHNTVFJIUXNmVUNKdG1mZlJENjJpWjJkb0xxajBvU3BqZFo0MTlCdnJIWXZpdktNaDNLcXFmV1pIN09hRGdnN1BXbFFlcmxyY0tGQWdpZzB1dkhSc2R3eng5YUppc2hDUnZvTGltZmNtNUQ2Ym1XOWhXT2FoQU1ibTZxZFExOXVuQWxsS0JBcGx5dUx1QTlGQV9NeXlhUW8tdE1BU0hWNXpIVnd3cWkwUUhjUXY4djRpR0hhUXBjc3FtSlRTMXk5cTRLMFNMMno4S3VVVXJFVG9rRDcyUlItUDdLZ3Y5cmYtQ3VMYU5JUWxKQnlYaWpEQS10NlZOSVg1T2M0NmtmX1dBaFBGRlUzT2Vlb2F6eXp2cEltVWwwMHhLZW9ubUhOT19Oc3c2ZkNXVlhXZ0hYMXZHQzRMdGJsRTh5ZUZQMmViaFdnam9WcGEyV2V4WFVWa3pDWnFqUm9PR0JBUkJQcWJYdkpYVVZSc0RFY1ZJb09ZMEtZeFlhVUpqal9nLWc5OWR3YzN2WGttanB4V2Nkb0c4bml3ejdiY3VrQ2dNaVA1b1g0Z09WMWhQT3VfeGl3TUwxWkx6N0paRlZkSkxYQ3RmWjNMUkhPN1N6cF9zSTg1RkhCc0JGaTZFdUljUG51dFlGMk5NLS01ZUpXb3VxczlJejRDNFBzak9zaWRlX2NRUDFZV3dNZWpDbHpqNFNycVVwLUw3enQ3X3Y5ZDFrLXVIRnE4d2U2anF3bTc1X1hBR05xSEJ6dk5CbVdZTVZVMVFzN3BueDAzd3JEVGhEeVltbmFhTGtGeGhwREdzbjcwZzk2Y3p2WjBkSVd4bEtNODdEU1pKWnhGdW9YbmlJbVB4a3JoNEwxVTh6a21FeTRIVjB2VWtGU0VGbFZHdW9zM2FHYXhvQjVzajBiZ25RanRuREpHd0RqbkNMeXJobE1sZXZSakxHWC1HNFRWa1Jra0FpN2Zkby1EQ010MkxaTmM1dU5MT0VvR0NBTkVJSU4ySG1nTnltQlQ0aWtJekVhT25zWHNZLTRvcXRvUFY0Vy1Pa3RMeU9NXzk2d3lRaVRyX1NPN0FucFBnMXlVR25KVTVsNHBCLW90SEN2bWtKTlZ4MzZtSDNTVWFwd2x5emhnVGNkcU93ZUhIU0hZcVRWNlNscXpVMFZBOFBZSl9xVXRWZDlwS09PMFN6Y3FBb2c5Qk41RzdpaVVlZThaclc5QUloanNRaUdEN2tLWnY5UnNhMTU4RDhFcldtOFJIcVY0bUhPLUdCM3FaQk9pZGNXTTJIYUtkOGZlMXIzaWZxVG4ybWJ1VWhvVUkwT1ROYUhRbXF2NjZZbW5hTnkzWm1tbTV2bEdxSUxCZjBMV0JRRmplUTcwWE0zMzJzWlhyNm9meG9hVDN6V3ZPM1dkVlVfWEtKeFM0bmZiNG9wdjZWRjV4VjZoaEJhQ0ItRFVUMkFtdTF4UGlweDZFUVF0STFRbDcxZV90UnZNc0x5eE9CeE9CZXViMFl3Z2lDdGRFVV9tanVIbGx2MlJ6SldjTlI2d2RlUGlQYU92TTdUanV6UUtRQk9oaVYwTlpKckt6ZWNreDlHQ1pscldnM2xkLS0xR3BlaHhnNHZUaWRmbm5xVUZ6ejBTOEg2M0pyTzZ2cGdaT2JlRTg3ZTYxS1A2YWlzVWRaUFRBMFNCMTQzSGhsRnU1dmpjOHlGel9tYzNqUXZfd0ZRTkRmUWV6UzRuWGlNZkp1TGtlRWdJTW9nc3VwZFNxSUw2djhNY21OTFc3MVg2aDRFSkRJWmRENUZ0VGRiOXNvVmJKWG5JNHQ0NUJheV94ZVEwd0laeHRsNlZid0YxQ3VxTGk2MGd3T1VSWXczYzdTRjRPQmhDSDJjUVhGU1NQQ2ZrdjlENjhBazZPRVFrZDRkdjhQTlNNakt3eVFDSV9DeFZKWFlCYjRSaElweXFaU0RUR2YybW5oV1lXZ25vSi05Y2pqczdWWWIxQ1hndTRpcXI3QnJYeER4YUQ1LTB1VHA3M28xM0p4T1M2VkRlaTRPbnFFRHdfc0Q5bTVTdzdDeHBDbHhvUHg2dXB5c2pZLUxrMGUtVzNTblJNVEJ3d1lOM1BEUHVLMVJJMkxRVHJWRlB5RGpNXzdCaTliVW52TUpJQmZ2bjByVUtQa040SHJXUi1lcEppTzRmTGwzbU1UbndId25YTk1aNzlxdHhRY09fdEVWdnpITEo5UmttMHJkSXBoRFZ0RFRXaURpazhvQ1UxMDVkYW1tU2owT3FxQ1Y1WHI4emFvb3kyMHBxN3BQZWNxU0VvaXdOWmYzZjlxRlc1bl9uQmhaVEE3VHlDaHJacjMzbWttYXYzZjFUN3JNZk9uSmlXTTJkWXhOQjlwYmN4czl5c2dxM3FydUpLamt1aDFFd3o1RUtIWkcyRW9tZWVZU0g4R1JyS3Q1TFVLN3Q0V1VTVy1BdzV3UHliNmJTZ21CNnphSXN6czc5SDc3MXJoQmdMTlpEQ21iUG03b2tTbWZTZmtJZUk0SFh6NFJPZ2FjMmp2ZC1PbzZVWDBoUnlaYldSQl81MW1XSXkxV2c5ejRfSGpVZXpnLTB1ZzZhNk1PNnpONGozejB2c3VmVGY5MGtxbFpNMU1ObFNjcmJvNVRhZkFKcC1hbnhZWFUxSktkVEV0bEcxYUNaRll1dVhXZDZhMEtTSVdXV3pjZEszMW9Wd2dlcTlBajQydGZyVEpXNXhzVTVSNk9uUFdaa3c3cnNNU29LTm1WeVAwZWFxVTZmWDJ1czBWTU96UXd3NDE4YmtscTgyNk5aYjFZUmZWSFctSm9jZEx6WlVOelZsZUFaNHF5R0E3M0loUFNGMnlGZ1ZEMlFMUEMzWlN6RFRrYTRxWU9yTWVBUkpTNDVKTl9vUmRPbnhqYU5FcjRUWDdubnowVlA0MXhiNDBPYWRCYWpjd0ZxV1pWa2hwUzhuOGFaV2tidWk0VjBMS3ZpYWR5bGZEQ25LQ3hnSU0xM1FfbHg0THJOekU2ajJYajZVakJGZzZJLWN0MWt4TG44MFhKOTk1VWxad1ZrVWN4RkhZdnJibTNTbHpFajRheHpqeTFjWXNSSW0xTUxrNzhhcVAyel9ZcC1tS1Nybk50WF9LRHZUbHZxaWY2ZEVCSzVDZ2JzdVpaaHpNMXJCa3FpZDZPVm01ZERvcmRmd2EweUtaWlFSS2NFRU0tQmk5cENqMmpVVzlyaXhhd3Q4RERiLWhLR0ZfeDByVFBNeGpEay1INVRENy1adHViTW92aHZYSWFfLVh4V3lDdXpJM1FRaWFWNWdqQnI2bUxOeHl5ZDBPVHVsSktxWG9tbW9Ja1VlVlh4YnpDSUdjc0hLbUo5cHlxbWt2dHI3VXRzQ0VWRWhBMDM2LWlWV3Z0WDZ2TWk4SHh0YlZBV1M0dU1nWlNSdWtNdW5TMGFJYU5fS2R0d2hYdkE0VE44NzUyeGNEQ2MyU2RTVlhyT1pXbUs1QlRHLUh5SklUYTJFQjFtTWZYMm9RQUpNZ2JsR0NfOGo4RzhkLVVHdksySUxscG1XNGdVdXpDeXBKaGJ6OVB0NXl1WXA1QTl6Q3VpLWN4THpkcjB5TE5QZlNDTThBbG5QMGRPUElSajdmSWszUzVHT2dUZHlYUTdoUmpMaXRLZ1lRYS04OVJ5TExtWmt4dnVyVDBhLVJIVEhpRGdIdGVzVVBfaHFodWVSaW5kamFSNnpoSkl6dmZMWGhiODJkXzFBa1VmME1HUXlqTHUtSnB6UHY3NjZOVkhfNGNiSEx2VmRvMkNnT0ozekJrQWZmNGVFQUd2RTVweVhXQWRpR3hLU01xTXlfazBJUjhRbU13aWpjejhmTmQyNFg1WEhjeDk5cWhJNU1icXN5cXFpdmZoZktzS0xJMThLYjNYZmIxQjAzOW1RdFZYQTdKOUtuaGxJRl9sdHlQcVNDa0laajBGeV9mQUJJdVdXeXRIWWxTakc3UGdlWUcxM3h3eFdzeDJOU0VLVWhDSmJjNWRMdWNmdzJqQTQ1WFJidUlJeUNiM3c1SUwySk8yMFNtcmMxb0tjUHdwNzRuTGVrOTQ5LVBQUVVCN2E3TGdfSTROU09GRWR4dDZja21HeHRxWU41WlZYQkRsWllGbGhJT0l4UmtiOW1ISFlKNzF1XzFTV0NlT2hBQVBESllEWlp2QzdnaThMT2YxcTRPNFJmQl9aZGdFXzFwT2xMbmVZMG1kblhCbnRyQkFlMDBWRkpjY2REVGdxbTFaZzJjbHRPUU1GYUI5LUl0Q0tlVVYtcWFCQVJKTFlpaVBONnVxSzd3YkdhclFLU0Y0b3pkSDI4eVRIQzNWZHNfbFB1LWxIU3p5YmtYR2FnTFVXdDdTdzNCdnpIYmdtV2JhMWh4SjZ4TXg3RGdhMlJ1QmxRcjJFSVVrd1dHV1ZXUkRsUjNXTXhZbGhidFZWMXVZSE9RcHVuZno2R3AtQThBUThfMUJvRVEyME9QQ2ZrUEV1MFVQTUFjNFNScFFKTDM4QUh1cDhtdkdnSWQtaEd6MFRPSnJ3dnBwSTd6RmhRU1VqNlBNWUttY0tTT3hJTTVzMUpHWEVPSF9YYVlWZk1uN0ZWZUxsY0FCRUNrc2ZaWHBwYkVHakRScUgtX3lxV2FjbU1idFJDeWlNNG1lN1BiRzY0anc0Zm9panh3NlEwc2lmSGJkUUwtOGtTczh6a3pQMmZEYnBtLU1oZmZNZXVlNlA4QVlIa0R2b29CM2cybF9seFJjUVNIeGVTZTdKa3g2NVByYndSc29kZXBIQXB1WWRSUEFka0hJS0JpZDlfR3R2TmdKWVQ2aExIM1AwMnFpV29uM3A3Y2JpMkVLUVl2SFlKTEtFd2dkUXItZmVDRDBlQmhIS0xZSlhlYVNhaHlEb3VDb1JFQnNSX3FfLVBNTXQ0LXlhd1VFcHBnNDZUd3g5TGFLa0taUzUyc05NVU9ENktEdWtHeGFINnduN3BJbkh4WGlSN3QxcWhWc19JakUwWmxVdWg2b3ZFYVFGWjlfTHpOUlF5V3F5Z0lHQ0xiZURMaU9KWkNrVXBZZnJsdFN0aHJiZUtnYmJGZXlYeUx4R2JWQkRmN0U1R2x5NVdKa3BPT2c2a09RMEY1UjRxaHY0QTVzVTlYNm1zNlJ6dnpBSnlYTEdMZ2VfR3U1QVAwUU5Qa3JmaUdWT1ctN1VJMWUzSUtoT3VacU5yRGsxZ0Y1eTBhdTFzcERiUFhEdzJaTlM5TTB1bHE3RUhDSFdyY0dHOVppc1hBNjdzOVVxdEFmbjZJOGJ0bVFieDJvV0FmRUFDMzhQ) # <-- Put your encrypted keystore file here
+        CM_KEYSTORE_PASSWORD: Encrypted(Z0FBQUFBQmdxa3hTVE1UaU1NYjdySWtvTVd0TVVyb3FsdS1jdXF2X0pJcElBTXQzODlNcXItVWpRUXBkX3NqbjV5ZGlSUE5TT1ZFSWtpRjFOUXh6SXpNdFk3NXk1bnBzbVE9PQ==) # <-- Put your encrypted keystore password here
+        CM_KEY_ALIAS_PASSWORD: Encrypted(Z0FBQUFBQmdxa3hTVE1UaU1NYjdySWtvTVd0TVVyb3FsdS1jdXF2X0pJcElBTXQzODlNcXItVWpRUXBkX3NqbjV5ZGlSUE5TT1ZFSWtpRjFOUXh6SXpNdFk3NXk1bnBzbVE9PQ==) # <-- Put your encrypted keystore alias password here
+        CM_KEY_ALIAS_USERNAME: Encrypted(Z0FBQUFBQmdxa3MtbFV5R3FsTkpwQXNyQTM2ZU5VNWxNVUwzcmJEMTBwY1UzbG9wcVNLTWJBTnRjbWJXUEx2UGxSbDVoTFF2RFhKc3d6cUJKNlBycnIzREwycXY2aUdxWVE9PQ==) # <-- Put your encrypted keystore alias username here
+      node: 12.19.0
+    triggering:
+      events:
+        - push
+        - tag
+        - pull_request
+      branch_patterns:
+        - pattern: develop
+          include: true
+          source: true
+    scripts:
+      - name: Install npm dependencies
+        script: |
+          npm install --force
+      - name: Set Android SDK location
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$FCI_BUILD_DIR/android/local.properties"
+      - name: Set up keystore
+        script: |
+          echo $CM_KEYSTORE | base64 --decode > /tmp/keystore.keystore
+          cat >> "$FCI_BUILD_DIR/android/key.properties" <<EOF
+          storePassword=$CM_KEYSTORE_PASSWORD
+          keyPassword=$CM_KEY_ALIAS_PASSWORD
+          keyAlias=$CM_KEY_ALIAS_USERNAME
+          storeFile=/tmp/keystore.keystore
+          EOF
+
+      - name: chmod permissions
+        script: |
+          cd android && chmod +x ./gradlew
+      - name: Fix android build issues
+        script: |
+          npx jetify
+      - name: Build Android release
+        script: |
+          # Set environment variable so it can be used to increment build number in android/app/build.gradle
+          # Note that tracks can be specified when retrieving latest build number from Google Play, for example:
+          # export NEW_BUILD_NUMBER=$(($(google-play get-latest-build-number --package-name "$PACKAGE_NAME" --tracks=alpha) + 1))
+          #export NEW_BUILD_NUMBER=$(($(google-play get-latest-build-number --package-name "$PACKAGE_NAME") + 1))
+          cd android && ./gradlew assembleRelease
+    artifacts:
+      - android/app/build/outputs/**/*.apk
+    publishing:
+      # See the following link for details about email publishing - https://docs.codemagic.io/publishing-yaml/distribution/#email
+      email:
+        recipients:
+          - kaljaabari@ejada.com
+        notify:
+          success: true     # To not receive a notification when a build succeeds
+          failure: true    # To not receive a notification when a build fails
+#      slack:
+#        # See the following link about how to connect your Slack account - https://docs.codemagic.io/publishing-yaml/distribution/#slack
+#        channel: '#channel-name'
+#        notify_on_build_start: true   # To receive a notification when a build starts
+#        notify:
+#          success: true               # To receive a notification when a build succeeds
+#          failure: false              # To not receive a notification when a build fails
+      #google_play:
+        # See the following link for information regarding publishing to Google Play - https://docs.codemagic.io/publishing-yaml/distribution/#google-play
+        #credentials: Encrypted(...) # <-- Put your encrypted google-services.json here
+        #track: alpha

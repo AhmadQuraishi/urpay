@@ -22,7 +22,6 @@ import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessA
 import i18n from '../../i18next/i18n';
 import {useTranslation} from 'react-i18next';
 import {PublicRoutes} from '../../routes/RoutesList';
-
 type Props = {};
 export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
   const {t, i18n} = useTranslation();
@@ -40,11 +39,12 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
     return new Promise(async (resolve, reject) => {
       try {
         var registerDeviceResponse =
-          await API.API_Calls.Authentication.consumerRegisterDevice({
-            passcode: passcode,
+          await API.API_Calls.Authentication.consumerRegisterDevice(
+          {  passcode: passcode,
             mobile: reduxState.LoginProcessStatues.mobile,
             poiNum: reduxState.LoginProcessStatues.poiNumber,
-          });
+          },
+        );
 
         if (registerDeviceResponse.withError === true) {
           dispatch(
@@ -121,11 +121,12 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
         }
 
         const response =
-          await API.API_Calls.Authentication.changeConsumerPasscode({
-            action: 'reset',
+          await API.API_Calls.Authentication.changeConsumerPasscode(
+          {  action: 'reset',
             newPasscode: passcode,
             userName: reduxState.LoginProcessStatues.poiNumber,
-          });
+          },
+        );
 
         if (response.withError === true) {
           dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));

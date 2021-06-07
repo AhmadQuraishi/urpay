@@ -101,22 +101,18 @@ export const Chat = (props) => {
             );
             getLastMessage(element, userObject);
           });
-      }
-    );
+
+
     setLoading(false);
     resolve();
-  };
-catch
-  (e);
-  {
+  }
+catch(e) {
     setLoading(false);
     console.log(e);
 
     resolve();
   }
-};
-)
-;
+})
 }
 ;
 

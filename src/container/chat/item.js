@@ -65,23 +65,7 @@ export const Chat_Item = (props: Props) => {
   }, []);
 
   React.useEffect(() => {
-    initialList();
-    // to make all messages read in the beginng
-    // reference
-    //   .child('messages')
-    //   .orderByChild('chatId')
-    //   .equalTo(returnChatId(phone, mobileNumber))
-    //   .on('value', function (snapshot) {
-    //     snapshot.forEach(function (child) {
-    //       child.ref.update({
-    //         readStatus: true,
-    //       });
-    //     });
-    //   });
-    // to show messages on the fly
-
-    //we have to check if we can get the last meesage only without getting the whole messages list
-    reference
+    initialList()
       .child('messages')
       .orderByChild('chatId')
       .equalTo(returnChatId(phone, mobileNumber))
@@ -92,11 +76,17 @@ export const Chat_Item = (props: Props) => {
         // messageList.current = value.val();
         if (isInitiate.current) {
           setMessageList((messageList) => [...messageList, value.val()]);
+            setNewMessageRead(value.val())
         } else {
           isInitiate.current = true;
         }
       });
   }, []);
+    const setNewMessageRead=async(message)=>{
+        console.log("setNewMessageRead",message)
+        const reference = database().ref();
+
+    }
 
   const initialList = async () => {
     let newList = [];
@@ -113,7 +103,7 @@ export const Chat_Item = (props: Props) => {
       });
   };
   const onRefresh = async () => {
-    // setRefresh(true);
+
     // let newList = [];
     // console.log('here is your last Child', lastAddedChild);
     // let list = await reference

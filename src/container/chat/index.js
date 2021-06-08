@@ -34,12 +34,19 @@ export const Chat = (props) => {
   const contactsListRef = React.useRef();
   const [isContactsOpen, setIsContactsOpen] = React.useState(false);
   const [users, setUsers] = React.useState(null);
+  const [update, setUpdate] = React.useState(false);
 
   const usersList = [];
   const reference = database().ref();
   React.useEffect(() => {});
   React.useEffect(() => {
     allUserList();
+    return () => {
+      console.log('here it is ');
+      reference
+        .child(`users/${reduxState.UserDetails.mobile}/contacts`)
+        .off('value');
+    };
   }, [selectedContact]);
 
   const convertTime = (time) => {
@@ -66,6 +73,9 @@ export const Chat = (props) => {
           .child(yourMobileNumber)
           .child('contacts')
           .on('value', async function (snapshot) {
+            contactList = [];
+
+            setUpdate(true);
             let newList = snapshot.val();
             console.log('log t', newList);
             for (const element in newList) {
@@ -81,16 +91,23 @@ export const Chat = (props) => {
                 lastMessageTime: convertTime(
                   newList[element].lastMessageTimeStamp,
                 ),
+                sortingTime: newList[element].lastMessageTimeStamp,
                 lastMessage: newList[element].lastMessage,
+                sender: newList[element].sender,
+                counter: newList[element].numberOfUnread,
               });
             }
-
-            setUsers(contactList);
+            const sortedList = _.sortBy(contactList, (x) => {
+              return x.sortingTime;
+            }).reverse();
+            Util.Functions.LayoutAnimation('easeInEaseOut');
+            setUsers(sortedList);
+            setUpdate(false);
           });
         resolve();
       } catch (e) {
         console.log(e);
-
+        setUpdate(false);
         resolve();
       }
     });
@@ -107,7 +124,6 @@ export const Chat = (props) => {
   }, []);
 
   const onNamePress = (item) => {
-    console.log('here is Item', item);
     props.navigation.navigate('Chat_Item', {selectedContact: item});
   };
   const closeContactPage = (contacts) => {
@@ -191,7 +207,11 @@ export const Chat = (props) => {
   };
   const renderRow = ({item}) => {
     console.log('here is item', item.status);
-    console.log('heris the itm', item.img);
+    console.log(
+      'heris the itm',
+      item.sender == reduxState.UserDetails.mobile,
+      item.sender,
+    );
     return (
       <Card style={{marginBottom: 10}}>
         <TouchableOpacity onPress={onNamePress.bind(this, item)} style={{}}>
@@ -218,7 +238,8 @@ export const Chat = (props) => {
             <View size={3} style={{alignItems: 'flex-end', height: '100%'}}>
               <Text>{item.lastMessageTime}</Text>
 
-              {item.status.length !== 0 ? (
+              {item?.status?.length !== 0 &&
+              item.sender === reduxState.UserDetails.mobile ? (
                 <View
                   style={{
                     justifyContent: 'center',
@@ -226,7 +247,7 @@ export const Chat = (props) => {
                     marginTop: 5,
                   }}>
                   <Icon
-                    name={item.status ? 'TwoTick' : 'OneTick'}
+                    name={item.status === 'sent' ? 'OneTick':'TwoTick' }
                     width={13}
                     height={13}
                     fill={AppStyles.base_color_5}
@@ -285,6 +306,7 @@ export const Chat = (props) => {
                 data={users}
                 renderItem={renderRow}
                 keyExtractor={(item) => item.name}
+                extraData={update}
               />
             )}
           </View>

@@ -67,7 +67,7 @@ export const Chat_Item = (props: Props) => {
 
   React.useEffect(() => {
     initialList();
-
+    clearUnRead();
     reference
       .child('messages')
       .orderByChild('chatId')
@@ -80,11 +80,27 @@ export const Chat_Item = (props: Props) => {
         if (isInitiate.current) {
           setMessageList((messageList) => [...messageList, value.val()]);
           setNewMessageRead(value.val());
+          clearUnRead();
         } else {
           isInitiate.current = true;
         }
       });
+    return () => {
+      reference.child('messages').off('child_added');
+    };
   }, []);
+  const clearUnRead = async () => {
+    console.log('doing ');
+    const reference = database().ref(
+      `users/${reduxState.UserDetails.mobile}/contacts/${phone}/numberOfUnread`,
+    );
+
+    // Execute transaction
+    return reference.transaction((currentRead) => {
+      console.log('here is the current Read', currentRead);
+      return 0;
+    });
+  };
   const setNewMessageRead = async (messagePath) => {
     console.log('setNewMessageRead', messagePath);
     const reference = database().ref(messagePath);
@@ -110,6 +126,7 @@ export const Chat_Item = (props: Props) => {
         const sortedList = _.sortBy(Object.values(value.val()), (x) => {
           return x.time;
         });
+        Util.Functions.LayoutAnimation('easeInEaseOut');
         setMessageList(sortedList);
       });
   };
@@ -126,6 +143,7 @@ export const Chat_Item = (props: Props) => {
     console.log('here we are', Object.values(newList));
     // setMessageList((messages)=>([...Object.values(newList),...messages]))
     setRefresh(false);
+    clearUnRead();
   };
 
   const goBack = React.useCallback(() => {
@@ -418,6 +436,7 @@ export const Chat_Item = (props: Props) => {
           onRefresh={onRefresh}
           style={{width: '100%'}}
           data={messageList}
+          maxToRenderPerBatch={500}
           contentContainerStyle={{
             paddingTop: 30,
             paddingHorizontal: 10,

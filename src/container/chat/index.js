@@ -226,7 +226,7 @@ export const Chat = (props) => {
             <View size={3} style={{alignItems: 'flex-end', height: '100%'}}>
               <Text>{item.lastMessageTime}</Text>
 
-              {item.status.length !== 0 ? (
+              {item?.status?.length !== 0 ? (
                 <View
                   style={{
                     justifyContent: 'center',

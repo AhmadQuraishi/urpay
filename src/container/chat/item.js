@@ -79,11 +79,22 @@ export const Chat_Item = (props: Props) => {
         if (isInitiate.current) {
           setMessageList((messageList) => [...messageList, value.val()]);
           setNewMessageRead(value.val());
+          clearUnRead();
         } else {
           isInitiate.current = true;
         }
       });
   }, []);
+  const clearUnRead = async () => {
+    console.log('setNewMessageRead', messagePath);
+    const reference = database().ref(messagePath);
+
+    // Execute transaction
+    return reference.transaction((currentRead) => {
+      console.log('here is the current Read', currentRead);
+      return 0;
+    });
+  };
   const setNewMessageRead = async (messagePath) => {
     console.log('setNewMessageRead', messagePath);
     const reference = database().ref(messagePath);
@@ -188,8 +199,8 @@ export const Chat_Item = (props: Props) => {
       'users/' + mobileNumber + '/' + 'contacts' + '/' + phone + '/sender'
     ] = mobileNumber;
     updates[
-    'users/' + mobileNumber + '/' + 'contacts' + '/' + phone + '/status'
-      ] = 'sent';
+      'users/' + mobileNumber + '/' + 'contacts' + '/' + phone + '/status'
+    ] = 'sent';
 
     updates['messages/' + messageID] = messageAnotherUser;
     database()

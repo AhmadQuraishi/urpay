@@ -1,15 +1,12 @@
 //@flow
 import * as React from 'react';
-import {
-  View,
-  TouchableOpacity,
-  Text,
-  FlatList,
-  SafeAreaView,
-  Image,
-} from 'react-native';
+import {FlatList, TouchableOpacity, View} from 'react-native';
 import type {ReducerTypes} from '../../redux/redux.reducers';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
+import {useTranslation} from 'react-i18next';
+import moment from 'moment';
+import * as _ from 'lodash';
+import database from '@react-native-firebase/database';
 import {Pages_URPayContacts} from '../../components/Pages.URPayContacts';
 import {SliderModal} from '../../components/SliderModal';
 import {Util} from '../../util';
@@ -17,16 +14,13 @@ import {AppStyles} from '../../App.style';
 import {Chat_Item} from './item';
 import PageContainer from '../../components/PageContainer';
 import {AppHeader} from '../../components/AppHeader';
-import {useTranslation} from 'react-i18next';
-import moment from 'moment';
-import * as _ from 'lodash';
 import Card from '../../components/Card';
-import Pages_ContactsList from '../../components/Pages.ContactsList';
+import Text from '../../components/Text';
 import Icon from '../../components/Icons';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
-import {ProfilePicture} from '../../components/ProfilePicture';
-import database from '@react-native-firebase/database';
+import {CircleIconView} from '../../components/CircleIconView';
+import {GradientContainer} from '../../components/GradientContainer';
 
 type Props = {
   navigation: any,
@@ -34,22 +28,25 @@ type Props = {
 export const Chat = (props) => {
   const {navigation} = props;
   const {t} = useTranslation();
+  const dispatch = useDispatch();
   const reduxState: ReducerTypes = useSelector((state) => state);
   const [selectedContact, setSelectedContact] = React.useState(null);
   const contactsListRef = React.useRef();
   const [isContactsOpen, setIsContactsOpen] = React.useState(false);
-  const [users, setUsers] = React.useState([]);
-  const [loading, setLoading] = React.useState(true);
+  const [users, setUsers] = React.useState(null);
+  const [update, setUpdate] = React.useState(false);
+
   const usersList = [];
-  const reference = database().ref('messages');
-  React.useEffect(() => {
-    console.log('here is loading', loading);
-  });
+  const reference = database().ref();
+  React.useEffect(() => {});
   React.useEffect(() => {
     allUserList();
-    setTimeout(() => {
-      setUsers(usersList);
-    }, 5000);
+    return () => {
+      console.log('here it is ');
+      reference
+        .child(`users/${reduxState.UserDetails.mobile}/contacts`)
+        .off('value');
+    };
   }, [selectedContact]);
 
   const convertTime = (time) => {
@@ -58,12 +55,13 @@ export const Chat = (props) => {
       lastDay: '[Yesterday]',
       sameDay: 'h:mm a',
       nextDay: '[Tomorrow]',
-      lastWeek: '[last] dddd',
+      lastWeek: '[Last] dddd',
       nextWeek: 'dddd',
       sameElse: 'DD-MM-YYYY',
     });
   };
   const allUserList = async () => {
+    let contactList = [];
     return new Promise(async (resolve, reject) => {
       try {
         /* this should return the list of the contact that the user previously had a chat with
@@ -71,62 +69,50 @@ export const Chat = (props) => {
         const yourMobileNumber = reduxState.UserDetails.mobile;
 
         reference
+          .child('users')
           .child(yourMobileNumber)
+          .child('contacts')
           .on('value', async function (snapshot) {
-            //todo optimization
-            snapshot.forEach((element) => {
-              let userObject = {};
-              const newUser = _.find(reduxState.ContactsList, function (o) {
-                return o.mobile === element.key;
-              });
-              if (newUser == undefined) {
-                userObject.name = element.key;
-                userObject.img = null;
-              } else {
-                userObject.name = newUser.fullName;
-                userObject.img = newUser.img;
-              }
-              userObject.mobile = element.key;
+            contactList = [];
 
-              let unread = 0;
-              element.forEach((innerElement) => {
-                if (innerElement.val()['readStatus'] === false) {
-                  unread++;
-                }
+            setUpdate(true);
+            let newList = snapshot.val();
+            console.log('log t', newList);
+            for (const element in newList) {
+              const newUser = _.find(reduxState.ContactsList, function (o) {
+                return o.mobile === element;
               });
-              userObject.counter = unread;
-              console.log(
-                'ref +++++++',
-                element.ref.limitToLast(1).once('value'),
-              );
-              getLastMessage(element, userObject);
-            });
+              contactList.push({
+                name: newUser === undefined ? element : newUser.fullName,
+                img: newUser === undefined ? null : newUser.img,
+                mobile: element,
+                counter: newList[element].numbersOfUnread,
+                status: newList[element].status,
+                lastMessageTime: convertTime(
+                  newList[element].lastMessageTimeStamp,
+                ),
+                sortingTime: newList[element].lastMessageTimeStamp,
+                lastMessage: newList[element].lastMessage,
+                sender: newList[element].sender,
+                counter: newList[element].numberOfUnread,
+              });
+            }
+            const sortedList = _.sortBy(contactList, (x) => {
+              return x.sortingTime;
+            }).reverse();
+            Util.Functions.LayoutAnimation('easeInEaseOut');
+            setUsers(sortedList);
+            setUpdate(false);
           });
-        setLoading(false);
         resolve();
       } catch (e) {
-        setLoading(false);
         console.log(e);
-
+        setUpdate(false);
         resolve();
       }
     });
   };
 
-  const getLastMessage = async (ref: Object, userObject: Object) => {
-    try {
-      const lastMS = await ref.ref.limitToLast(1).once('value');
-      userObject.lastMessage = lastMS.val()[
-        Object.keys(lastMS.val())[0]
-      ].message;
-      userObject.lastMessageTime = convertTime(
-        lastMS.val()[Object.keys(lastMS.val())[0]].time,
-      );
-      usersList.push(userObject);
-    } catch (e) {
-      console.log(e);
-    }
-  };
   const addNewContactToggle = () => {
     setIsContactsOpen(!isContactsOpen);
   };
@@ -146,8 +132,86 @@ export const Chat = (props) => {
     }
     contactsListRef.current.onClose();
   };
+
+  const chatHeader = () => {
+    return (
+      <View
+        colors={AppStyles.gradiant_color_1}
+        style={{
+          backgroundColor: '#eff4f9',
+          justifyContents: 'center',
+          alignItems: 'center',
+          paddingTop: 20,
+          paddingBottom: 10,
+        }}>
+        <View />
+        <GradientContainer
+          colors={AppStyles.gradiant_color_1}
+          style={{
+            position: 'absolute',
+            width: '100%',
+            top: 0,
+            zIndex: -1,
+            height: 80,
+          }}
+        />
+        <TouchableOpacity
+          style={[{position: 'absolute', left: 10, top: 30}]}
+          hitSlop={{left: 5, top: 5, right: 5, bottom: 5}}
+          onPress={goBack}>
+          <Icon
+            name={'Back'}
+            width={20}
+            height={20}
+            fill={AppStyles.base_color_10}
+          />
+        </TouchableOpacity>
+        <TouchableOpacity
+          style={[{position: 'absolute', right: 10, top: 30}]}
+          hitSlop={{left: 5, top: 5, right: 5, bottom: 5}}
+          onPress={addNewContactToggle}>
+          <Icon
+            name={'Plus'}
+            width={20}
+            height={20}
+            fill={AppStyles.base_color_10}
+          />
+        </TouchableOpacity>
+        <Icon
+          style={{position: 'absolute', top: 11, opacity: 0.3}}
+          name={'TopupCurve'}
+          width={200}
+          height={70}
+          fill={AppStyles.body_bg_color_4}
+        />
+        <View
+          style={{
+            backgroundColor: `rgba(${Util.Functions.HexToRgb(
+              AppStyles.supporting_color_3,
+            )},0.1)`,
+            borderRadius: 30,
+            width: 50,
+            height: 50,
+            justifyContent: 'center',
+          }}>
+          <Icon
+            style={{alignSelf: 'center'}}
+            name={'Chat'}
+            fill={'#fff'}
+            width={38}
+            height={60}
+          />
+        </View>
+      </View>
+    );
+  };
   const renderRow = ({item}) => {
-    console.log('heris the itm', item.img);
+    console.log('here is item', item.status);
+    console.log(
+      'heris the itm',
+      item.sender == reduxState.UserDetails.mobile,
+      item.sender,
+    );
     return (
       <Card style={{marginBottom: 10}}>
         <TouchableOpacity onPress={onNamePress.bind(this, item)} style={{}}>
@@ -158,49 +222,39 @@ export const Chat = (props) => {
               justifyContent: 'space-between',
             }}>
             <View style={{flexDirection: 'row', alignItems: 'center'}}>
-              {item.img ? (
-                <Image
-                  source={{uri: item.img}}
-                  style={[
-                    {
-                      backgroundColor: 'white',
-                      width: 60,
-                      height: 60,
-                      borderRadius: 60 / 2,
-                      marginRight: 10,
-                    },
-                  ]}
-                />
-              ) : (
-                <View
-                  style={[
-                    {
-                      backgroundColor: AppStyles.base_color_9,
-                      width: 40,
-                      height: 40,
-                      borderRadius: 60 / 2,
-                      marginRight: 10,
-                      borderWidth: 1,
-                      borderColor: AppStyles.primary_color_1,
-                    },
-                  ]}>
-                  <Icon
-                    name={'Profile'}
-                    fill={AppStyles.primary_color_1}
-                    style={{marginTop: 2}}
-                  />
-                </View>
-              )}
-              <View>
-                <Text style={{fontSize: 20}}>{item.name}</Text>
-                <Text>{item.lastMessage}</Text>
+              <CircleIconView
+                type={item.img ? 'img' : 'text'}
+                icon={item.img ? {name: item.img} : {color: '#fff'}}
+                size={40}
+                bg={Util.Functions.GetNameBgColor(item.name)}
+                label={item.name}
+              />
+              <View style={{marginLeft: 10}}>
+                <Text size={6}>{item.name}</Text>
+
+                <Text size={3}>{item.lastMessage}</Text>
               </View>
             </View>
-            <View style={{alignItems: 'flex-end', height: '100%'}}>
+            <View size={3} style={{alignItems: 'flex-end', height: '100%'}}>
               <Text>{item.lastMessageTime}</Text>
 
-              {item.counter === 0 ? (
-                <View></View>
+              {item?.status?.length !== 0 &&
+              item.sender === reduxState.UserDetails.mobile ? (
+                <View
+                  style={{
+                    justifyContent: 'center',
+                    alignItems: 'center',
+                    marginTop: 5,
+                  }}>
+                  <Icon
+                    name={item.status === 'sent' ? 'OneTick':'TwoTick' }
+                    width={13}
+                    height={13}
+                    fill={AppStyles.base_color_5}
+                  />
+                </View>
+              ) : item.counter === 0 ? (
+                <View />
               ) : (
                 <View
                   style={{
@@ -212,7 +266,7 @@ export const Chat = (props) => {
                     alignItems: 'center',
                     marginTop: 5,
                   }}>
-                  <Text style={{color: AppStyles.base_color_10}}>
+                  <Text size={3} style={{color: AppStyles.base_color_10}}>
                     {item.counter}
                   </Text>
                 </View>
@@ -229,18 +283,19 @@ export const Chat = (props) => {
       {selectedContact == null && (
         <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_4}>
           <AppHeader
+            withGradiant={true}
             headerText={'Chat'}
             leftIcon={{icon: 'Back', action: goBack}}
             rightIcon={[{icon: 'Plus', action: addNewContactToggle}]}
           />
           <View>
-            {loading ? (
+            {users === null ? (
               <View
                 style={{
-                  height: '100%',
                   alignItems: 'center',
                   justifyContents: 'center',
                   selfAlign: 'canter',
+                  height: '100%',
                 }}>
                 <ActivityIndicator coloe={AppStyles.primary_color_1} />
                 <Text>Please Wait</Text>
@@ -251,6 +306,7 @@ export const Chat = (props) => {
                 data={users}
                 renderItem={renderRow}
                 keyExtractor={(item) => item.name}
+                extraData={update}
               />
             )}
           </View>

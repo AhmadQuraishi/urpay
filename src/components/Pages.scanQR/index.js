@@ -76,6 +76,7 @@ export const Pages_ScanQR = (props: Props) => {
 
   const onScan = React.useCallback(
     ({data}) => {
+      console.log('DATA: ', data);
       if (props.enableQRScanning === false) {
         return;
       }

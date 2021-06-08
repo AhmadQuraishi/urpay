@@ -13,6 +13,9 @@
 		13B07FC11A68108700A75B9A /* main.m in Sources */ = {isa = PBXBuildFile; fileRef = 13B07FB71A68108700A75B9A /* main.m */; };
 		1EAC40521BA2C3E567F5AA4C /* libPods-DWP-tvOS.a in Frameworks */ = {isa = PBXBuildFile; fileRef = B0F2C24D44653A422D7E3087 /* libPods-DWP-tvOS.a */; };
 		261A8968280C4F64B637F55C /* Cairo-ExtraLight.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 45CC44DD1DB7469EAC720C4A /* Cairo-ExtraLight.ttf */; };
+		2A5F39EC26132270002607A6 /* PassKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2A5F39EB26132270002607A6 /* PassKit.framework */; };
+		2A5F3AAB261340A5002607A6 /* apple_wallet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A5F3AAA261340A5002607A6 /* apple_wallet.swift */; };
+		2A5F3AB126134552002607A6 /* apple_wallet.m in Sources */ = {isa = PBXBuildFile; fileRef = 2A5F3AB026134551002607A6 /* apple_wallet.m */; };
 		2AE822A625EE00DC00F056B9 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 2AE822A525EE00DC00F056B9 /* GoogleService-Info.plist */; };
 		2AF80951252DA8C90033670D /* assets in Resources */ = {isa = PBXBuildFile; fileRef = 2AF80950252DA8C90033670D /* assets */; };
 		2AF80957252DA8D40033670D /* main.jsbundle in Resources */ = {isa = PBXBuildFile; fileRef = 2AF80956252DA8D40033670D /* main.jsbundle */; };
@@ -65,6 +68,10 @@
 		13B07FB71A68108700A75B9A /* main.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = main.m; path = DWP/main.m; sourceTree = "<group>"; };
 		18BDFA84BB78468AB549E914 /* Cairo-Regular.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Cairo-Regular.ttf"; path = "../assets/fonts/Cairo-Regular.ttf"; sourceTree = "<group>"; };
 		18CAB7271BF5C2DAB10C1C18 /* libPods-DWP.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-DWP.a"; sourceTree = BUILT_PRODUCTS_DIR; };
+		2A5F39EB26132270002607A6 /* PassKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PassKit.framework; path = System/Library/Frameworks/PassKit.framework; sourceTree = SDKROOT; };
+		2A5F3AA9261340A5002607A6 /* DWP-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "DWP-Bridging-Header.h"; sourceTree = "<group>"; };
+		2A5F3AAA261340A5002607A6 /* apple_wallet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = apple_wallet.swift; sourceTree = "<group>"; };
+		2A5F3AB026134551002607A6 /* apple_wallet.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = apple_wallet.m; sourceTree = "<group>"; };
 		2A9394FB25EA95E40062ADBE /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../Resources/CERTIFICATE/Firebase/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		2AE822A525EE00DC00F056B9 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		2AF8088C252B49C60033670D /* DWP.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = DWP.entitlements; path = DWP/DWP.entitlements; sourceTree = "<group>"; };
@@ -102,6 +109,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2A5F39EC26132270002607A6 /* PassKit.framework in Frameworks */,
 				862550E4E354A9E809679252 /* libPods-DWP.a in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -163,6 +171,7 @@
 		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				2A5F39EB26132270002607A6 /* PassKit.framework */,
 				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
 				ED2971642150620600B7C4FE /* JavaScriptCore.framework */,
 				18CAB7271BF5C2DAB10C1C18 /* libPods-DWP.a */,
@@ -196,6 +205,8 @@
 		83CBB9F61A601CBA00E9B192 = {
 			isa = PBXGroup;
 			children = (
+				2A5F3AB026134551002607A6 /* apple_wallet.m */,
+				2A5F3AAA261340A5002607A6 /* apple_wallet.swift */,
 				2AE822A525EE00DC00F056B9 /* GoogleService-Info.plist */,
 				13B07FAE1A68108700A75B9A /* DWP */,
 				832341AE1AAA6A7D00B99B32 /* Libraries */,
@@ -204,6 +215,7 @@
 				2D16E6871FA4F8E400B85C8A /* Frameworks */,
 				83FC421C676F8ADC40BD0D49 /* Pods */,
 				38ABE15A2A7B4CAFBEFD0CFE /* Resources */,
+				2A5F3AA9261340A5002607A6 /* DWP-Bridging-Header.h */,
 			);
 			indentWidth = 2;
 			sourceTree = "<group>";
@@ -248,6 +260,7 @@
 				00E356EB1AD99517003FC87E /* Frameworks */,
 				00E356EC1AD99517003FC87E /* Resources */,
 				264EB059FF88EDBDC5F3318C /* [CP] Copy Pods Resources */,
+				18646107110BD0DA6B98EF15 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -272,6 +285,7 @@
 				2A9C066B25C5841B000A0AAB /* Increment Build */,
 				86B5DD1B14F2FD7F498DF808 /* [CP] Copy Pods Resources */,
 				6B16FFE6A4E202F9994FFE0B /* [CP-User] [RNFB] Core Configuration */,
+				E6FC0B5CC27465B316BC7339 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -427,6 +441,24 @@
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "export NODE_BINARY=node\n../node_modules/react-native/scripts/react-native-xcode.sh\n";
+		};
+		18646107110BD0DA6B98EF15 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-DWP-DWPTests/Pods-DWP-DWPTests-frameworks.sh",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/OpenSSL/OpenSSL.framework/OpenSSL",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/OpenSSL.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-DWP-DWPTests/Pods-DWP-DWPTests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
 		};
 		19CDCB7FD35FC7386CCAD6F7 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
@@ -613,6 +645,24 @@
 			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
 			showEnvVarsInLog = 0;
 		};
+		E6FC0B5CC27465B316BC7339 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-DWP/Pods-DWP-frameworks.sh",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/OpenSSL/OpenSSL.framework/OpenSSL",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/OpenSSL.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-DWP/Pods-DWP-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		FD10A7F022414F080027D42C /* Start Packager */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -668,6 +718,8 @@
 			files = (
 				13B07FBC1A68108700A75B9A /* AppDelegate.m in Sources */,
 				13B07FC11A68108700A75B9A /* main.m in Sources */,
+				2A5F3AAB261340A5002607A6 /* apple_wallet.swift in Sources */,
+				2A5F3AB126134552002607A6 /* apple_wallet.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -708,6 +760,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 4182C223E2AA17546CD07EDA /* Pods-DWP-DWPTests.debug.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
@@ -731,6 +784,7 @@
 			isa = XCBuildConfiguration;
 			baseConfigurationReference = 3D812788BD970E9011745284 /* Pods-DWP-DWPTests.release.xcconfig */;
 			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				COPY_PHASE_STRIP = NO;
 				INFOPLIST_FILE = DWPTests/Info.plist;
@@ -771,6 +825,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.neoleap.urpay;
 				PRODUCT_NAME = DWP;
 				PROVISIONING_PROFILE_SPECIFIER = com.neoleap.urpay;
+				SWIFT_OBJC_BRIDGING_HEADER = "DWP-Bridging-Header.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
@@ -801,6 +856,7 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.neoleap.urpay;
 				PRODUCT_NAME = DWP;
 				PROVISIONING_PROFILE_SPECIFIER = com.neoleap.urpay;
+				SWIFT_OBJC_BRIDGING_HEADER = "DWP-Bridging-Header.h";
 				SWIFT_VERSION = 5.0;
 				VERSIONING_SYSTEM = "apple-generic";
 			};

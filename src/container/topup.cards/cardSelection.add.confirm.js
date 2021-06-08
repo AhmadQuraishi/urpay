@@ -67,7 +67,8 @@ export const _AddCardConfirmation = (props: Props): * => {
               type: 'amount',
               isTotal: true,
             },
-          ]}></TxnConfirmationCalculations>
+          ]}
+        />
       </Card>
       <ConfirmSlider
         onConfirm={props.submitPayment}

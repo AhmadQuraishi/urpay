@@ -21,7 +21,7 @@ import {Util} from '../../util';
 import {SetLoginProcessDataAction} from '../../redux/redux.actions/loginProcessActions';
 import i18n from '../../i18next/i18n';
 import {useTranslation} from 'react-i18next';
-
+import {PublicRoutes} from '../../routes/RoutesList';
 type Props = {};
 export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
   const {t, i18n} = useTranslation();
@@ -38,9 +38,9 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
     }
     return new Promise(async (resolve, reject) => {
       try {
-        var registerDeviceResponse = await API.API_Calls.Authentication.consumerRegisterDevice(
-          {
-            passcode: passcode,
+        var registerDeviceResponse =
+          await API.API_Calls.Authentication.consumerRegisterDevice(
+          {  passcode: passcode,
             mobile: reduxState.LoginProcessStatues.mobile,
             poiNum: reduxState.LoginProcessStatues.poiNumber,
           },
@@ -100,7 +100,7 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
       } catch (e) {
         reject();
         dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
-        props.navigation.navigate('Login');
+        props.navigation.navigate(PublicRoutes.AUTHENTICATION.REGISTRATION);
 
         setSubmitting(false);
       }
@@ -120,9 +120,9 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
           return;
         }
 
-        const response = await API.API_Calls.Authentication.changeConsumerPasscode(
-          {
-            action: 'reset',
+        const response =
+          await API.API_Calls.Authentication.changeConsumerPasscode(
+          {  action: 'reset',
             newPasscode: passcode,
             userName: reduxState.LoginProcessStatues.poiNumber,
           },
@@ -134,7 +134,7 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
           setSubmitting(false);
           return;
         } else {
-          dispatch(SetToast('Password Successfully Updated', 'success'));
+          dispatch(SetToast(t('authentication.messages.25'), 'success'));
           await toLogin(passcode);
         }
       } catch (e) {
@@ -153,10 +153,10 @@ export const ForgotPasscode_ConfirmPasscode = (props: Props) => {
         submitting={submitting}
         navigation={props.navigation}
         close={close}
-        message={'Please enter the value'}
+        message={t('authentication.messages.26')}
         onSubmit={onSubmit}
         route={props.route}
-        title={'Conform New Password'}
+        title={'Confirm New Passcode'}
       />
     </View>
   );

@@ -138,7 +138,7 @@ export const _AccountsList = (props: Props): * => {
           )}`,
         });
       }
-      Util.Functions.LayoutAnimation('easeInEaseOut');
+      // Util.Functions.LayoutAnimation('easeInEaseOut');
       setAccountsList(accountSummary);
     } catch (e) {
       console.log(e);

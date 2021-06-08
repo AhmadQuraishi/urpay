@@ -8,7 +8,11 @@ import {
   Image,
 } from 'react-native';
 import type {ReducerTypes} from '../../redux/redux.reducers';
-import {useSelector} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
+import {useTranslation} from 'react-i18next';
+import moment from 'moment';
+import * as _ from 'lodash';
+import database from '@react-native-firebase/database';
 import {Pages_URPayContacts} from '../../components/Pages.URPayContacts';
 import {SliderModal} from '../../components/SliderModal';
 import {Util} from '../../util';
@@ -16,9 +20,7 @@ import {AppStyles} from '../../App.style';
 import {Chat_Item} from './item';
 import PageContainer from '../../components/PageContainer';
 import {AppHeader} from '../../components/AppHeader';
-import {useTranslation} from 'react-i18next';
-import moment from 'moment';
-import * as _ from 'lodash';
+import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import Card from '../../components/Card';
 import Text from '../../components/Text';
 import Pages_ContactsList from '../../components/Pages.ContactsList';
@@ -26,7 +28,6 @@ import Icon from '../../components/Icons';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {ProfilePicture} from '../../components/ProfilePicture';
-import database from '@react-native-firebase/database';
 import {CircleIconView} from '../../components/CircleIconView';
 import {GradientContainer} from '../../components/GradientContainer';
 
@@ -36,6 +37,7 @@ type Props = {
 export const Chat = (props) => {
   const {navigation} = props;
   const {t} = useTranslation();
+  const dispatch = useDispatch();
   const reduxState: ReducerTypes = useSelector((state) => state);
   const [selectedContact, setSelectedContact] = React.useState(null);
   const contactsListRef = React.useRef();
@@ -125,6 +127,7 @@ export const Chat = (props) => {
     }
     contactsListRef.current.onClose();
   };
+
   const chatHeader = () => {
     return (
       <View
@@ -269,7 +272,12 @@ export const Chat = (props) => {
     <>
       {selectedContact == null && (
         <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_4}>
-          {chatHeader()}
+          <AppHeader
+            withGradiant={true}
+            headerText={'Chat'}
+            leftIcon={{icon: 'Back', action: goBack}}
+            rightIcon={[{icon: 'Plus', action: addNewContactToggle}]}
+          />
           <View>
             {users === null ? (
               <View

@@ -16,6 +16,7 @@ import {AppStyles} from '../../App.style';
 import {Button_Icon} from '../../components/Button.Icon';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useDispatch, useSelector} from 'react-redux';
+import _ from 'lodash';
 import style from '../requests.bulkRequest/style';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import PageContainer from '../../components/PageContainer';
@@ -102,7 +103,9 @@ export const Chat_Item = (props: Props) => {
     // Execute transaction
     return reference.transaction((currentRead) => {
       console.log('here is the current Read', currentRead);
-      if (currentRead === null) return 1;
+      if (currentRead === null) {
+        return 1;
+      }
       return currentRead + 1;
     });
   };
@@ -115,10 +118,10 @@ export const Chat_Item = (props: Props) => {
       .equalTo(returnChatId(phone, mobileNumber))
       .once('value')
       .then((value) => {
-        console.log('here are values', value.val());
-        // setLastAddedChild(Object.keys(value)[0]);
-        console.log('VALUEs: ', Object.keys(value.val()));
-        setMessageList(Object.values(value.val()));
+        const sortedList = _.sortBy(Object.values(value.val()), (x) => {
+          return x.time;
+        });
+        setMessageList(sortedList);
       });
   };
   const onRefresh = async () => {
@@ -206,7 +209,9 @@ export const Chat_Item = (props: Props) => {
     database()
       .ref()
       .update(updates, (error) => {
-        if (error) return;
+        if (error) {
+          return;
+        }
         setNewMessageRead(
           `${
             'users/' +
@@ -404,7 +409,11 @@ export const Chat_Item = (props: Props) => {
   };
   return (
     <View style={{flex: 1}} withPadding={false} bgColor={'transparent'}>
-      <View>{chatHeader()}</View>
+      <AppHeader
+        withGradiant={true}
+        headerText={props.route.params.selectedContact.name}
+        leftIcon={{icon: 'Back', action: goBack}}
+      />
 
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}

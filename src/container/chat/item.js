@@ -67,7 +67,7 @@ export const Chat_Item = (props: Props) => {
 
   React.useEffect(() => {
     initialList();
-
+    clearUnRead()
     reference
       .child('messages')
       .orderByChild('chatId')
@@ -90,8 +90,10 @@ export const Chat_Item = (props: Props) => {
     };
   }, []);
   const clearUnRead = async () => {
-    console.log('setNewMessageRead', messagePath);
-    const reference = database().ref(messagePath);
+    console.log('doing ');
+    const reference = database().ref(
+      `users/${reduxState.UserDetails.mobile}/contacts/${phone}/numberOfUnread`,
+    );
 
     // Execute transaction
     return reference.transaction((currentRead) => {
@@ -124,6 +126,7 @@ export const Chat_Item = (props: Props) => {
         const sortedList = _.sortBy(Object.values(value.val()), (x) => {
           return x.time;
         });
+        Util.Functions.LayoutAnimation('easeInEaseOut');
         setMessageList(sortedList);
       });
   };
@@ -140,6 +143,7 @@ export const Chat_Item = (props: Props) => {
     console.log('here we are', Object.values(newList));
     // setMessageList((messages)=>([...Object.values(newList),...messages]))
     setRefresh(false);
+    clearUnRead();
   };
 
   const goBack = React.useCallback(() => {

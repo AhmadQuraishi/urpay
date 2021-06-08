@@ -104,13 +104,13 @@ export const Chat = (props) => {
                 ),
                 sortingTime: newList[element].lastMessageTimeStamp,
                 lastMessage: newList[element].lastMessage,
+                sender: newList[element].sender,
+                counter: newList[element].numberOfUnread,
               });
             }
-            console.log('here i your list', contactList.length);
             const sortedList = _.sortBy(contactList, (x) => {
               return x.sortingTime;
             }).reverse();
-            console.log('DDD: ', sortedList);
             Util.Functions.LayoutAnimation('easeInEaseOut');
             setUsers(sortedList);
             setUpdate(false);
@@ -135,7 +135,6 @@ export const Chat = (props) => {
   }, []);
 
   const onNamePress = (item) => {
-    console.log('here is Item', item);
     props.navigation.navigate('Chat_Item', {selectedContact: item});
   };
   const closeContactPage = (contacts) => {
@@ -219,7 +218,11 @@ export const Chat = (props) => {
   };
   const renderRow = ({item}) => {
     console.log('here is item', item.status);
-    console.log('heris the itm', item.img);
+    console.log(
+      'heris the itm',
+      item.sender == reduxState.UserDetails.mobile,
+      item.sender,
+    );
     return (
       <Card style={{marginBottom: 10}}>
         <TouchableOpacity onPress={onNamePress.bind(this, item)} style={{}}>
@@ -246,7 +249,8 @@ export const Chat = (props) => {
             <View size={3} style={{alignItems: 'flex-end', height: '100%'}}>
               <Text>{item.lastMessageTime}</Text>
 
-              {item?.status?.length !== 0 ? (
+              {item?.status?.length !== 0 &&
+              item.sender === reduxState.UserDetails.mobile ? (
                 <View
                   style={{
                     justifyContent: 'center',
@@ -254,7 +258,7 @@ export const Chat = (props) => {
                     marginTop: 5,
                   }}>
                   <Icon
-                    name={item.status ? 'TwoTick' : 'OneTick'}
+                    name={item.status === 'sent' ? 'OneTick':'TwoTick' }
                     width={13}
                     height={13}
                     fill={AppStyles.base_color_5}

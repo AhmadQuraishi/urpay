@@ -67,7 +67,7 @@ export const Chat_Item = (props: Props) => {
 
   React.useEffect(() => {
     initialList();
-    clearUnRead()
+    clearUnRead();
     reference
       .child('messages')
       .orderByChild('chatId')
@@ -436,6 +436,7 @@ export const Chat_Item = (props: Props) => {
           onRefresh={onRefresh}
           style={{width: '100%'}}
           data={messageList}
+          maxToRenderPerBatch={500}
           contentContainerStyle={{
             paddingTop: 30,
             paddingHorizontal: 10,

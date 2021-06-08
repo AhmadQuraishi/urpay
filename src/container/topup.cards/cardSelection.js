@@ -242,8 +242,6 @@ export const _CardSelection = (props: Props): * => {
 
         return Promise.reject();
       } else {
-        console.log('MICROSITE: ', initiateResponse.body);
-        return;
         if (
           initiateResponse.body.require3DSecurity === false &&
           (initiateResponse.body.status ===

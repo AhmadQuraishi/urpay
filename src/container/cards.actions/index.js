@@ -109,12 +109,12 @@ export const Cards_Actions = (props: Props) => {
     return;
   };
 
-  const cancelCard = () => {
-    props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
-      vPan: props.vPan,
-      cardDetails: props.cardDetails,
-    });
-  };
+  // const cancelCard = () => {
+  //   props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
+  //     vPan: props.vPan,
+  //     cardDetails: props.cardDetails,
+  //   });
+  // };
 
   const walletToWallet = () => {
     props.navigation.push(PrivateRoutes.CARDS.WALLET_TO_WALLET_TRANFER, {
@@ -153,7 +153,7 @@ export const Cards_Actions = (props: Props) => {
     // {label:"Wallet to Wallet",action:walletToWallet},
     {label: props.locked, action: lockCard},
     {label: 'View INFO', action: viewInfo},
-    {label: 'Cancel Card', action: cancelCard},
+    {label: 'Cancel Card', action: viewInfo},
   ];
 
   return (

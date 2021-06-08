@@ -152,6 +152,10 @@ import SarieLogo from '../../assets/icons/SARIE-logoicon.svg';
 import IOS from '../../assets/icons/apple.svg';
 import AddCurrencyCurve from '../../assets/icons/AddCurrencyCurve.png';
 import AddCurrenciesList from '../../assets/icons/AddCurrenciesList.svg';
+import ArrowUpOverLine from '../../assets/icons/16-Send.svg';
+import Details from '../../assets/icons/21-Details.svg';
+import Card from '../../assets/icons/22-Cards.svg';
+import DeleteCan from '../../assets/icons/23-Del.svg';
 
 type Props = {
   name: string,
@@ -172,8 +176,18 @@ function Icon(props: Props): any {
       return (
         <GrayBar width={width} height={height} fill={fill} style={style} />
       );
+    case 'DeleteCan':
+      return (
+        <DeleteCan width={width} height={height} fill={fill} style={style} />
+      );
     case 'Flash':
       return <Flash width={width} height={height} fill={fill} style={style} />;
+    case 'Details':
+      return (
+        <Details width={width} height={height} fill={fill} style={style} />
+      );
+    case 'Card':
+      return <Card width={width} height={height} fill={fill} style={style} />;
     case 'Tick':
       return <Tick width={width} height={height} fill={fill} style={style} />;
     case 'Chip':
@@ -182,6 +196,15 @@ function Icon(props: Props): any {
       return <URpay width={width} height={height} fill={fill} style={style} />;
     case 'Line':
       return <Line width={width} height={height} fill={fill} style={style} />;
+    case 'ArrowUpOverLine':
+      return (
+        <ArrowUpOverLine
+          width={width}
+          height={height}
+          fill={fill}
+          style={style}
+        />
+      );
     case 'HidePassword':
       return (
         <HidePassword width={width} height={height} fill={fill} style={style} />

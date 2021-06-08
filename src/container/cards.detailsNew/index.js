@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Animated, View, Text, ScrollView} from 'react-native';
+import {Animated, View, ScrollView, TouchableOpacity} from 'react-native';
 import Passcode from '../../components/Passcode';
 import {Loader} from '../../components/Loader';
 import API from '../../api';
@@ -26,6 +26,11 @@ import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {SetVPanAction} from '../../redux/redux.actions/setCardsFlow';
 import CardNew from '../../components/CardNew';
+import {CardsSlider} from '../../components/Cards.Slider';
+import {Section_Container} from '../../components/Section.Container';
+import Icon from '../../components/Icons';
+import Text from '../../components/Text';
+import {Cards_Info} from '../cards.info';
 
 type Props = {
   vPan: string,
@@ -45,10 +50,14 @@ export const Card_Details = (props: Props) => {
   const [cardAuth, setCardAuth] = React.useState(null);
   const [eCom, setECom] = React.useState();
   const [priority, setPriority] = React.useState(null);
+  const modalRef2 = React.useRef();
+  const modalRef3 = React.useRef();
+  const [showCardDetails, setShowCardDetails] = React.useState(false);
 
   React.useEffect(() => {
     // cardsDetails.cardDetailsList[0].cardDetails.cardAuthorizationParameters[0]
     //   .position;
+    dispatch(SetIsTabsShowing(false));
     const unsubscribe = props.navigation.addListener('focus', () => {
       setCardsDetails(null);
       setPriority(null);
@@ -71,21 +80,10 @@ export const Card_Details = (props: Props) => {
       });
       if (response.withError !== true) {
         setCardsDetails(response.body);
-        console.log(
-          'response.body.cardDetailsList[0].LinkedAccountsList[0].Priority',
-        );
-        console.log(response.body.cardDetailsList[0].LinkedAccountsList);
         setPriority(
           response.body.cardDetailsList[0].LinkedAccountsList[0].Priority,
         );
-        console.log('_______________CardAuth in ca');
-        console.log(response.body.cardDetailsList[0].cardDetails);
         setCardAuth(
-          response.body.cardDetailsList[0].cardDetails
-            .cardAuthorizationParameters,
-        );
-        console.log('CARD AUTH');
-        console.log(
           response.body.cardDetailsList[0].cardDetails
             .cardAuthorizationParameters,
         );
@@ -117,8 +115,12 @@ export const Card_Details = (props: Props) => {
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
     }
   };
-
+  const viewInfo = () => {
+    setShowCardDetails(true);
+  };
   const goBack = () => {
+    dispatch(SetIsTabsShowing(true));
+
     props.navigation.goBack();
   };
 
@@ -126,55 +128,136 @@ export const Card_Details = (props: Props) => {
     props.navigation.push(PrivateRoutes.CARDS.ADD_NEW);
   };
 
+  const _card = () => {
+    return (
+      <CardNew
+        onPress={() => {}}
+        cardNum={
+          cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier
+            .MaskedPan
+        }
+        expireyDate={cardsDetails.cardDetailsList[0].cardDetails.expiryDate}
+        cardHolderName={
+          cardsDetails.cardDetailsList[0].cardDetails.embossingName
+        }
+        securityCode={'888'}
+        front={true}
+        style={{alignSelf: 'center'}}
+      />
+    );
+  };
+  const closeCardDetails = () => {
+    setShowCardDetails(!showCardDetails);
+  };
+  const cancelCard = () => {
+    props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD, {
+      vPan:
+        cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
+      cardDetails: cardsDetails,
+    });
+  };
+  const cardsList = [
+    {
+      id: 1,
+      component: _card,
+    },
+  ];
+  const actionList = [
+    {
+      title: 'Send Money',
+      icon: 'ArrowUpOverLine',
+      action: () => {},
+    },
+    {
+      title: 'Freeze Card',
+      icon: 'Details',
+      action: () => {},
+    },
+    {
+      title: 'See Card Number',
+      icon: 'Card',
+      action: viewInfo,
+    },
+    {
+      title: 'Cancel card',
+      icon: 'DeleteCan',
+      action: cancelCard,
+    },
+  ];
+
+  const _cardContent = ({index}): * => {
+    //this is for main account
+    return (
+      <View style={style.cardContent}>
+        <View style={{flexDirection: 'row', justifyContent: 'center'}}>
+          {actionList.map((elm) => (
+            <View
+              style={{
+                margin: 10,
+                flex: 1,
+                height: 100,
+              }}>
+              <TouchableOpacity
+                style={{
+                  borderRadius: 10,
+                  backgroundColor: 'white',
+                  shadowColor: '#000000',
+                  shadowOpacity: 0.09,
+                  shadowRadius: 2,
+                  shadowOffset: {
+                    height: 1,
+                    width: 1,
+                  },
+                  width: 60,
+                  height: 60,
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                }}
+                onPress={elm.action}>
+                <Icon
+                  name={elm.icon}
+                  width={20}
+                  height={20}
+                  fill={AppStyles.primary_color_3}
+                />
+              </TouchableOpacity>
+              <Text
+                size={3}
+                weight={'bold'}
+                style={{
+                  marginTop: 6,
+                  flexWrap: 'wrap',
+                  textAlign: 'center',
+                }}>
+                {elm.title}
+              </Text>
+            </View>
+          ))}
+        </View>
+      </View>
+    );
+  };
+  const contentList = [_cardContent];
+
   return (
     <View style={{flex: 1, backgroundColor: AppStyles.body_bg_color_4}}>
       <AppHeader
         headerText={t('cards.cards')}
         leftIcon={{icon: 'Back', action: goBack}}
-        // rightIcon={{icon: 'Plus', action: addNewCard}}
         style={{backgroundColor: AppStyles.primary_color_2}}
       />
       <ScrollView>
         {cardsDetails ? (
           <>
-            <CardNew
-              // front={true}
-              onPress={() => {}}
-              cardNum={
-                cardsDetails.cardDetailsList[0].cardDetails
-                  .responseCardIdentifier.MaskedPan
-              }
-              expireyDate={
-                cardsDetails.cardDetailsList[0].cardDetails.expiryDate
-              }
-              cardHolderName={
-                cardsDetails.cardDetailsList[0].cardDetails.embossingName
-              }
-              securityCode={'888'}
-              front={true}
-              style={{alignSelf: 'center'}}
+            <CardsSlider
+              style={{marginTop: 40}}
+              cardHeight={215}
+              initialCardSelectionIndex={0}
+              cardsList={cardsList}
+              contentList={contentList}
+              onCardChange={() => {}}
             />
-
-            <View
-              style={{
-                borderTopWidth: 1,
-                borderTopColor: AppStyles.base_color_7,
-              }}>
-              {/*{priority != null ? (*/}
-              {/*  <Cards_Management*/}
-              {/*    accountNumber={*/}
-              {/*      cardsDetails.accountDetailsList[0].accountDetails*/}
-              {/*        .accountNumber*/}
-              {/*    }*/}
-              {/*    vPan={*/}
-              {/*      cardsDetails.cardDetailsList[0].cardDetails*/}
-              {/*        .responseCardIdentifier.vPan*/}
-              {/*    }*/}
-              {/*    priority={priority}*/}
-              {/*    setPriority={setPriority}*/}
-              {/*  />*/}
-              {/*) : null}*/}
-
+            <View style={{}}>
               {cardsDetails && cardAuth ? (
                 <Cards_Actions
                   vPan={
@@ -183,50 +266,33 @@ export const Card_Details = (props: Props) => {
                   }
                   cardDetails={cardsDetails}
                   cardAuth={cardAuth}
-                  //     .cardAuthorizationParameter}
-                  // atm={
-                  //   cardsDetails.cardDetailsList[0].cardDetails
-                  //     .cardAuthorizationParameters[0]?.position === '1'
-                  //     ? cardsDetails.cardDetailsList[0].cardDetails
-                  //         .cardAuthorizationParameters[0].value
-                  //     : cardsDetails.cardDetailsList[0].cardDetails
-                  //         .cardAuthorizationParameters[0].value
-                  // }
-                  // eComm={
-                  //   cardsDetails.cardDetailsList[0].cardDetails
-                  //     .cardAuthorizationParameters[1]?.position === '3'
-                  //     ? cardsDetails.cardDetailsList[0].cardDetails
-                  //         .cardAuthorizationParameters[1].value
-                  //     : cardsDetails.cardDetailsList[0].cardDetails
-                  //         .cardAuthorizationParameters[0].value
-                  // }
                   navigation={props.navigation}
                   locked={locked}
                   disabled={disabled}
                 />
               ) : null}
-              {/*{cardsDetails ? (*/}
-              {/*  <CardNew*/}
-              {/*    onPress={() => {}}*/}
-              {/*    cardNum={*/}
-              {/*      cardsDetails.cardDetailsList[0].cardDetails*/}
-              {/*        .responseCardIdentifier.vPan*/}
-              {/*    }*/}
-              {/*    expireyDate={*/}
-              {/*      cardsDetails.cardDetailsList[0].cardDetails.expiryDate*/}
-              {/*    }*/}
-              {/*    cardHolderName={*/}
-              {/*      cardsDetails.cardDetailsList[0].cardDetails.embossingName*/}
-              {/*    }*/}
-              {/*    securityCode={'888'}*/}
-              {/*  />*/}
-              {/*) : null}*/}
             </View>
           </>
         ) : (
           <ActivityIndicator />
         )}
       </ScrollView>
+      {showCardDetails && cardsDetails.cardDetailsList[0].cardDetails ? (
+        <Cards_Info
+          close={closeCardDetails}
+          cardInfo={{
+            cardName: cardsDetails.cardDetailsList[0].cardDetails.embossingName,
+            cardNumber:
+              cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier
+                .vPan,
+            expirationDate:
+              cardsDetails.cardDetailsList[0].cardDetails.expiryDate,
+          }}
+          modalRef={modalRef3}
+          modalRef2={modalRef2}
+          onStateChange={closeCardDetails}
+        />
+      ) : null}
     </View>
   );
 };

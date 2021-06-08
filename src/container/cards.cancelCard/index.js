@@ -49,58 +49,58 @@ export const Card_Cancel = (props: Props) => {
         leftIcon={{icon: 'Back', action: goBack}}
         style={{backgroundColor: AppStyles.primary_color_2}}
       />
-      <View>
-        <View style={{paddingVertical: 20}}>
-          <Text
-            size={6}
-            weight={'bold'}
-            style={{
-              color: AppStyles.base_color_5,
-              marginLeft: 20,
-              padding: 15,
-            }}>
-            {t('cards.selectedCard')}
-          </Text>
-          <View>
-            <Cards_CreditCard2
-              type={'VISA'}
-              cardNum={
-                props.route.params.cardDetails.cardDetailsList[0].cardDetails
-                  .responseCardIdentifier.vPan
-              }
-              userName={
-                props.route.params.cardDetails.cardDetailsList[0].cardDetails
-                  .fullName
-              }
-              maskPan={
-                props.route.params.cardDetails.cardDetailsList[0].cardDetails
-                  .responseCardIdentifier.maskedPan
-              }
-              style={style.cards}
-              key={0}
-              // onDetailsPress={callAPI}
-            />
-            <Cards_Pockets
-              cardInfo={props.route.params.cardDetails}
-              cardStatus={
-                props.route.params.cardDetails.cardDetailsList[0].cardDetails
-                  .cardStatus
-              }
-              cardProdact={
-                props.route.params.cardDetails.cardDetailsList[0].cardProduct
-                  .productCode
-              }
-              cardType={
-                props.route.params.cardDetails.cardDetailsList[0].cardDetails
-                  .userData
-              }
-              accountDetailsList={
-                props.route.params.cardDetails.accountDetailsList
-              }
-            />
-          </View>
-        </View>
-      </View>
+      {/*<View>*/}
+      {/*  <View style={{paddingVertical: 20}}>*/}
+      {/*    <Text*/}
+      {/*      size={6}*/}
+      {/*      weight={'bold'}*/}
+      {/*      style={{*/}
+      {/*        color: AppStyles.base_color_5,*/}
+      {/*        marginLeft: 20,*/}
+      {/*        padding: 15,*/}
+      {/*      }}>*/}
+      {/*      {t('cards.selectedCard')}*/}
+      {/*    </Text>*/}
+      {/*    <View>*/}
+      {/*      <Cards_CreditCard2*/}
+      {/*        type={'VISA'}*/}
+      {/*        cardNum={*/}
+      {/*          props.route.params.cardDetails.cardDetailsList[0].cardDetails*/}
+      {/*            .responseCardIdentifier.vPan*/}
+      {/*        }*/}
+      {/*        userName={*/}
+      {/*          props.route.params.cardDetails.cardDetailsList[0].cardDetails*/}
+      {/*            .fullName*/}
+      {/*        }*/}
+      {/*        maskPan={*/}
+      {/*          props.route.params.cardDetails.cardDetailsList[0].cardDetails*/}
+      {/*            .responseCardIdentifier.maskedPan*/}
+      {/*        }*/}
+      {/*        style={style.cards}*/}
+      {/*        key={0}*/}
+      {/*        // onDetailsPress={callAPI}*/}
+      {/*      />*/}
+      {/*      <Cards_Pockets*/}
+      {/*        cardInfo={props.route.params.cardDetails}*/}
+      {/*        cardStatus={*/}
+      {/*          props.route.params.cardDetails.cardDetailsList[0].cardDetails*/}
+      {/*            .cardStatus*/}
+      {/*        }*/}
+      {/*        cardProdact={*/}
+      {/*          props.route.params.cardDetails.cardDetailsList[0].cardProduct*/}
+      {/*            .productCode*/}
+      {/*        }*/}
+      {/*        cardType={*/}
+      {/*          props.route.params.cardDetails.cardDetailsList[0].cardDetails*/}
+      {/*            .userData*/}
+      {/*        }*/}
+      {/*        accountDetailsList={*/}
+      {/*          props.route.params.cardDetails.accountDetailsList*/}
+      {/*        }*/}
+      {/*      />*/}
+      {/*    </View>*/}
+      {/*  </View>*/}
+      {/*</View>*/}
       <View
         style={{
           borderTopWidth: 1,

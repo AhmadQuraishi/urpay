@@ -43,12 +43,19 @@ export const Chat = (props) => {
   const contactsListRef = React.useRef();
   const [isContactsOpen, setIsContactsOpen] = React.useState(false);
   const [users, setUsers] = React.useState(null);
+  const [update, setUpdate] = React.useState(false);
 
   const usersList = [];
   const reference = database().ref();
   React.useEffect(() => {});
   React.useEffect(() => {
     allUserList();
+    return () => {
+      console.log('here it is ');
+      reference
+        .child(`users/${reduxState.UserDetails.mobile}/contacts`)
+        .off('value');
+    };
   }, [selectedContact]);
 
   const convertTime = (time) => {
@@ -75,6 +82,9 @@ export const Chat = (props) => {
           .child(yourMobileNumber)
           .child('contacts')
           .on('value', async function (snapshot) {
+            contactList = [];
+
+            setUpdate(true);
             let newList = snapshot.val();
             console.log('log t', newList);
             for (const element in newList) {
@@ -92,16 +102,23 @@ export const Chat = (props) => {
                 lastMessageTime: convertTime(
                   newList[element].lastMessageTimeStamp,
                 ),
+                sortingTime: newList[element].lastMessageTimeStamp,
                 lastMessage: newList[element].lastMessage,
               });
             }
-
-            setUsers(contactList);
+            console.log('here i your list', contactList.length);
+            const sortedList = _.sortBy(contactList, (x) => {
+              return x.sortingTime;
+            }).reverse();
+            console.log('DDD: ', sortedList);
+            Util.Functions.LayoutAnimation('easeInEaseOut');
+            setUsers(sortedList);
+            setUpdate(false);
           });
         resolve();
       } catch (e) {
         console.log(e);
-
+        setUpdate(false);
         resolve();
       }
     });
@@ -296,6 +313,7 @@ export const Chat = (props) => {
                 data={users}
                 renderItem={renderRow}
                 keyExtractor={(item) => item.name}
+                extraData={update}
               />
             )}
           </View>

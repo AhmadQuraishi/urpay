@@ -85,6 +85,9 @@ export const Chat_Item = (props: Props) => {
           isInitiate.current = true;
         }
       });
+    return () => {
+      reference.child('messages').off('child_added');
+    };
   }, []);
   const clearUnRead = async () => {
     console.log('setNewMessageRead', messagePath);

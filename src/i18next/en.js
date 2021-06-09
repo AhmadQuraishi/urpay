@@ -454,6 +454,7 @@ export const en = {
     lightBenefit: 'Light Benefit',
     fullBenefit: 'Full Benefit',
     forgotPassword: 'Did you forget your password?',
+    cancelChangeMobileAlertTitle: 'Confirmation',
     messages: {
       1: "You don't have an account?",
       2: 'User is not registered',
@@ -481,6 +482,8 @@ export const en = {
       24: 'Did you forget your passcode?',
       25: 'Passcode successfully updated',
       26: 'please enter the value',
+      27: 'Are you sure you want to cancel updating your mobile number?',
+      28: 'Verify your ID in order to update your mobile number',
     },
   },
   beneficiaries: {

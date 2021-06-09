@@ -64,7 +64,7 @@ class Login_ChangeMobile_Verification extends React.Component<Props, State> {
   cancel() {
     Util.Functions.Alert(
       this.props.t('authentication.cancelChangeMobileAlertTitle'),
-      this.props.t('authentication.messages.23'),
+      this.props.t('authentication.messages.27'),
       '34',
       this.props.t('general.yes'),
       this.props.t('general.cancel'),
@@ -179,7 +179,7 @@ class Login_ChangeMobile_Verification extends React.Component<Props, State> {
         <Pages_IDVerification
           changeOptionMode={'in-order'}
           close={this.close()}
-          pageHeaderText={t('authentication.messages.24')}
+          pageHeaderText={t('authentication.messages.28')}
           options={this.setupCard}
           activeOption={this.state.activeOptionIndex}
         />

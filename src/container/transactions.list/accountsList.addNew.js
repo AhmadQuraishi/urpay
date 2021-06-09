@@ -76,6 +76,9 @@ export const AccountsListAddNew = (props: Props) => {
   };
 
   const onValueChanged = (value) => {
+    if (!value) {
+      return setSelectedCurrency(null);
+    }
     const selectedAccount = _.find(currencyList.current, (item) => {
       if (item.code.toLowerCase() === value.toLowerCase()) {
         return true;
@@ -142,7 +145,10 @@ export const AccountsListAddNew = (props: Props) => {
             </View>
           ) : null}
         </Card>
-        <ConfirmSlider isDisabled={false} onConfirm={onConfirm} />
+        <ConfirmSlider
+          isDisabled={selectedCurrency === null}
+          onConfirm={onConfirm}
+        />
       </View>
     </SliderModalNew>
   );

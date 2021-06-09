@@ -59,6 +59,10 @@ export const Cancel_Card_Passcode = (props: Props) => {
           setSubmitting(false);
           return;
         } else {
+          console.log('BODY: ', consumerCode.body);
+          API.setHeaderData({
+            xPrivilegeToken: consumerCode.body.xPrivilegeToken,
+          });
           callCancel();
         }
       } catch (e) {
@@ -127,7 +131,10 @@ export const Cancel_Card_Passcode = (props: Props) => {
   };
   const close = () => {
     //if the user clicks on back we will redirect to login page
-    props.navigation.navigate(PrivateRoutes.CARDS.CARDS_LIST);
+
+      //if the user clicks on back we will redirect to login page
+      props.navigation.goBack();
+
   };
 
   return (

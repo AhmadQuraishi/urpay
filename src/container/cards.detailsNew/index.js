@@ -126,6 +126,25 @@ export const Card_Details = (props: Props) => {
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger'));
     }
   };
+  const lockCard = () => {
+    console.log(cardsDetails.cardDetailsList[0].cardDetails.cardStatus);
+    console.log('cardsDetails.cardDetailsList[0].cardDetails.cardStatus');
+    if (cardsDetails.cardDetailsList[0].cardDetails.cardStatus === '51') {
+      props.navigation.push(PrivateRoutes.CARDS.UNLOCK_CARD, {
+        vPan:
+          cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier
+            .vPan,
+        cardDetails: cardsDetails,
+      });
+    } else {
+      props.navigation.push(PrivateRoutes.CARDS.LOCK_CARD, {
+        vPan:
+          cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier
+            .vPan,
+        cardDetails: cardsDetails,
+      });
+    }
+  };
   const viewInfo = () => {
     setShowCardDetails(true);
   };
@@ -180,9 +199,9 @@ export const Card_Details = (props: Props) => {
       action: () => {},
     },
     {
-      title: 'Freeze Card',
+      title: locked,
       icon: 'Details',
-      action: () => {},
+      action: lockCard,
     },
     {
       title: 'See Card Number',

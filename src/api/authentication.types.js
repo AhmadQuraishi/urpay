@@ -294,7 +294,7 @@ export type ConsumerPrivilegeReqType = {
 
 }
 export type ConsumerPrivilegeResType = {
-
+    xPrivilegeToken:string,
     userId: string,
     phoneNumber: string,
     firstName: string,

@@ -931,6 +931,7 @@ class AuthenticationMapping {
     return {
       withError: false,
       body: {
+        xPrivilegeToken: httpHeader.xPrivilegeToken,
         userId: body.userId,
         phoneNumber: body.phoneNumber,
         firstName: body.firstName,

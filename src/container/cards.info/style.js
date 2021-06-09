@@ -1,5 +1,6 @@
 import {StyleSheet} from 'react-native';
 import {AppStyles} from '../../App.style';
+import {Util} from '../../util';
 
 const style = StyleSheet.create({
   tapAndPay: {
@@ -35,10 +36,41 @@ const style = StyleSheet.create({
   },
   apiNumber: {
     padding: 10,
-    color: AppStyles.base_color_10,
+    color: AppStyles.base_color_3,
     alignItems: 'flex-start',
     fontSize: 14,
     // textAlign: "left",
+  },
+  animationContainer: {
+    flexDirection: 'row',
+
+    overflow: 'hidden',
+  },
+  mainContainer: {
+    width: Util.Functions.GetDeviceDimensions().width,
+    overflow: 'hidden',
+  },
+
+  mainContainer2: {
+    alignItems: 'center',
+  },
+  topIconContainer: {
+    marginTop: -69,
+    marginBottom: 20,
+    zIndex: 10,
+  },
+  topIconCircle: {
+    position: 'absolute',
+    top: 10,
+    left: 70,
+    width: 60,
+    height: 60,
+    borderRadius: 60 / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  title: {
+    marginVertical: 10,
   },
 });
 

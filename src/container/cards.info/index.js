@@ -34,6 +34,7 @@ import {GradientContainer} from '../../components/GradientContainer';
 import {Button_Icon} from '../../components/Button.Icon';
 import styles from '../topup.options/sectionsContainer.style';
 import Card from '../../components/Card';
+import {ActivityIndicator} from '../../components/ActivityIndicator';
 
 type Props = {
   close: () => void,
@@ -71,7 +72,7 @@ export const Cards_Info = (props: Props) => {
     dispatch(SetIsTabsShowing(false));
     console.log('props.cardInfo');
     console.log(props.cardInfo);
-    callAPI(props.cardInfo.cardNumber);
+    // callAPI(props.cardInfo.cardNumber);
   }, []);
 
   const callAPI = async (cardId) => {
@@ -95,20 +96,15 @@ export const Cards_Info = (props: Props) => {
           if (!response.body[val]) {
             continue;
           }
-          console.log(
-            '---->',
-            val,
-            Util.Functions.DecryptCardInformation(
-              response.body[val],
-              randomKey.key,
-            ),
-          );
+          console.log('=====>', response.body[val]);
           obj[val] = Util.Functions.DecryptCardInformation(
             response.body[val],
             randomKey.key,
           );
         }
         setData(obj);
+        console.log('obj');
+        console.log(obj);
       }
     } catch (e) {
       if (e?.errorCode === 'E430063') {
@@ -138,6 +134,7 @@ export const Cards_Info = (props: Props) => {
           setSubmitting(false);
           return;
         } else {
+          callAPI(props.cardInfo.cardNumber);
           console.log('worked well passcode');
           // detailsRef.current.close()
           setHeighted(200);
@@ -210,8 +207,8 @@ export const Cards_Info = (props: Props) => {
                   zIndex: 99,
                 }}>
                 <View>
-                  <View style={styling.mainContainer}>
-                    <View style={styling.topIconContainer}>
+                  <View style={style.mainContainer2}>
+                    <View style={style.topIconContainer}>
                       <Icon
                         name={'TopupCurve'}
                         width={200}
@@ -220,7 +217,7 @@ export const Cards_Info = (props: Props) => {
                       />
                       <GradientContainer
                         colors={AppStyles.gradiant_color_1}
-                        style={styling.topIconCircle}>
+                        style={style.topIconCircle}>
                         <Icon
                           name={'Flash'}
                           width={20}
@@ -236,15 +233,6 @@ export const Cards_Info = (props: Props) => {
                       style={styling.title}>
                       Your card number
                     </Text>
-                    <Button_Icon
-                      icon={'Back'}
-                      color={AppStyles.primary_color_3}
-                      size={15}
-                      style={{position: 'absolute', left: 20, top: 20}}
-                      onPress={() => {
-                        close();
-                      }}
-                    />
                   </View>
                   <Animated.View
                     style={[
@@ -267,124 +255,149 @@ export const Cards_Info = (props: Props) => {
                     <View
                       style={[styles.mainContainer, {paddingHorizontal: 10}]}>
                       <>
-                        <Card
-                          style={{
-                            justifyContent: 'center',
-                          }}>
-                          <View
+                        {data ? (
+                          <Card
                             style={{
-                              flexDirection: 'row',
-                              alignItems: 'center',
+                              justifyContent: 'center',
                             }}>
-                            <View>
-                              <View
-                                style={{
-                                  flexDirection: 'column',
-                                  justifyContent: 'space-between',
-                                }}>
-                                <Text style={style.tapAndPayText}>
-                                  {t('general.cardHolderName')}
-                                </Text>
-                                <Text weight={'regular'}>
-                                  {data?.cardNumber}
-                                </Text>
-                              </View>
-                              <View
-                                style={{
-                                  flexDirection: 'row',
-                                  justifyContent: 'space-between',
-                                  alignItems: 'center',
-
-                                  backgroundColor: 'red',
-                                }}>
-                                <Text style={[style.apiText]}>
-                                  {props.cardInfo.cardName}
-                                </Text>
-                                <TouchableOpacity
-                                  onPress={() =>
-                                    Clipboard.setString(props.cardInfo.cardName)
-                                  }>
-                                  <Icon
-                                    name={'Copy'}
-                                    width={20}
-                                    height={20}
-                                    fill={AppStyles.base_color_2}
-                                    onPress={() =>
-                                      Clipboard.setString(
-                                        props.cardInfo.cardName,
-                                      )
-                                    }
-                                  />
-                                </TouchableOpacity>
-                              </View>
-                              <View
-                                style={{
-                                  flexDirection: 'column',
-                                  justifyContent: 'space-between',
-                                }}>
-                                <Text style={style.tapAndPayText}>
-                                  {t('general.cardNumber')}
-                                </Text>
-                                <View>
+                            <View
+                              style={{
+                                flexDirection: 'row',
+                                alignItems: 'center',
+                              }}>
+                              <View>
+                                <View
+                                  style={{
+                                    flexDirection: 'column',
+                                    justifyContent: 'space-between',
+                                  }}>
+                                  <Text style={style.tapAndPayText}>
+                                    {t('general.cardHolderName')}
+                                  </Text>
+                                  <Text weight={'regular'}>
+                                    {console.log(data)}
+                                  </Text>
+                                </View>
+                                <View
+                                  style={{
+                                    flexDirection: 'row',
+                                    justifyContent: 'space-evenly',
+                                    alignItems: 'center',
+                                    backgroundColor:
+                                      AppStyles.secondary_color_6,
+                                    padding: 5,
+                                    width: '100%',
+                                    borderRadius: 6,
+                                    //marginRight: 10,
+                                    //alignSelf: 'center',
+                                  }}>
                                   <View
                                     style={{
                                       flexDirection: 'row',
-                                      justifyContent: 'space-between',
                                       alignItems: 'center',
                                     }}>
-                                    <Text style={style.apiNumber}>
-                                      {'data.clearPan'}
+                                    <Text style={[style.apiText]}>
+                                      {props.cardInfo.cardName}
                                     </Text>
                                     <TouchableOpacity
                                       onPress={() =>
-                                        Clipboard.setString('data.clearPan')
-                                      }>
+                                        Clipboard.setString(
+                                          props.cardInfo.cardName,
+                                        )
+                                      }
+                                      style={{justifyContent: 'flex-end'}}>
                                       <Icon
                                         name={'Copy'}
                                         width={20}
                                         height={20}
-                                        fill={AppStyles.base_color_10}
+                                        fill={AppStyles.base_color_2}
                                         onPress={() =>
-                                          Clipboard.setString(data.clearPan)
+                                          Clipboard.setString(
+                                            props.cardInfo.cardName,
+                                          )
                                         }
                                       />
                                     </TouchableOpacity>
                                   </View>
                                 </View>
-                              </View>
-                              <View
-                                style={{
-                                  flexDirection: 'row',
-                                  justifyContent: 'space-between',
-                                }}>
-                                <View>
+                                <View
+                                  style={{
+                                    flexDirection: 'column',
+                                    justifyContent: 'space-between',
+                                  }}>
                                   <Text style={style.tapAndPayText}>
-                                    {t('general.cvv')}
+                                    {t('general.cardNumber')}
                                   </Text>
-                                  <Text style={style.apiText}>
-                                    {'data.cvv2'}
-                                  </Text>
+                                  <View>
+                                    <View
+                                      style={{
+                                        flexDirection: 'row',
+                                        justifyContent: 'space-evenly',
+                                        alignItems: 'center',
+                                        backgroundColor:
+                                          AppStyles.secondary_color_6,
+                                        padding: 5,
+                                        width: '100%',
+                                        borderRadius: 6,
+                                      }}>
+                                      <Text style={style.apiNumber}>
+                                        {data.clearPan}
+                                      </Text>
+                                      <TouchableOpacity
+                                        onPress={() =>
+                                          Clipboard.setString('data.clearPan')
+                                        }>
+                                        <Icon
+                                          name={'Copy'}
+                                          width={20}
+                                          height={20}
+                                          fill={AppStyles.base_color_3}
+                                          onPress={() =>
+                                            Clipboard.setString(data.clearPan)
+                                          }
+                                        />
+                                      </TouchableOpacity>
+                                    </View>
+                                  </View>
                                 </View>
-                                <View>
-                                  <Text style={style.tapAndPayText}>
-                                    {t('general.expirationDate')}
-                                  </Text>
-                                  <Text style={style.apiText}>{date()}</Text>
+                                <View
+                                  style={{
+                                    flexDirection: 'row',
+                                    // justifyContent: 'space-between',
+                                  }}>
+                                  <View>
+                                    <Text style={style.tapAndPayText}>
+                                      {t('general.cvv')}
+                                    </Text>
+                                    <Text style={style.apiText}>
+                                      {data.cvv2}
+                                    </Text>
+                                  </View>
+                                  <View>
+                                    <Text style={style.tapAndPayText}>
+                                      {t('general.expirationDate')}
+                                    </Text>
+                                    <Text style={style.apiText}>
+                                      {date(props.cardInfo.expirationDate)}
+                                    </Text>
+                                  </View>
                                 </View>
                               </View>
                             </View>
-                          </View>
-                        </Card>
+                          </Card>
+                        ) : (
+                          <ActivityIndicator />
+                        )}
+                        <Button
+                          onPress={() => {}}
+                          style={{
+                            marginHorizontal: 10,
+                            marginVertical: 10,
+                            alignSelf: 'center',
+                          }}
+                        />
                       </>
                     </View>
-                    <View
-                      style={[
-                        {
-                          paddingHorizontal: 10,
-                          width: Util.Functions.GetDeviceDimensions().width,
-                        },
-                      ]}
-                    />
                   </Animated.View>
                 </View>
               </View>

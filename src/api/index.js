@@ -57,6 +57,7 @@ class API extends _APIErrorCodes {
       'X-List-VPAN-Token': data.cardsToken || this.headerData.cardsToken,
       'X-Encryption-Key': data.cardEncryption || this.headerData.cardEncryption,
       'X-Payload-Signature': this.headerData.moneygramSignature,
+      'X-Privilege-Token': this.headerData.xPrivilegeToken,
     };
     //update previous header if there is any update
     this.headerData = {...this.headerData, data};
@@ -105,6 +106,7 @@ class API extends _APIErrorCodes {
         cardsToken: header['x-list-vpan-token'.toLowerCase()],
         cardEncryption: header['X-Encryption-Key'.toLowerCase()],
         moneygramSignature: header['X-Payload-Signature'.toLowerCase()],
+        xPrivilegeToken: header['X-Privilege-Token'.toLowerCase()],
       };
     } else {
       return {};
@@ -120,7 +122,6 @@ class API extends _APIErrorCodes {
     config: any = {},
   ) {
     let request;
-
 
     const URL = (() => {
       if (!apiURL.type) {
@@ -176,13 +177,13 @@ class API extends _APIErrorCodes {
       }
     })();
 
-        //check if any of the mapping functions are async function
-        if (typeof params?.then === 'function') {
-            params = await params;
-        }
-        if (typeof body?.then === 'function') {
-            body = await body;
-        }
+    //check if any of the mapping functions are async function
+    if (typeof params?.then === 'function') {
+      params = await params;
+    }
+    if (typeof body?.then === 'function') {
+      body = await body;
+    }
 
     switch (type) {
       case 'post':

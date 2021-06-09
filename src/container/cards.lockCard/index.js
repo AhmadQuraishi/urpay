@@ -55,9 +55,7 @@ export const Lock_Card = (props: Props) => {
       day = '0' + day;
     }
     let l = [year, month, day].join('-');
-    console.log('______________UNLOCK CARD__________');
-    console.log(l);
-    console.log('______________UNLOCK CARD__________');
+
     return l;
   };
   const cancel = () => {

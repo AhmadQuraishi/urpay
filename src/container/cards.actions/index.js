@@ -151,9 +151,9 @@ export const Cards_Actions = (props: Props) => {
     {label: 'Cards Benefits', action: cardBenefits},
     {label: 'Lost Card Procedure', action: lostCard},
     // {label:"Wallet to Wallet",action:walletToWallet},
-    {label: props.locked, action: lockCard},
-    {label: 'View INFO', action: viewInfo},
-    {label: 'Cancel Card', action: viewInfo},
+    // {label: props.locked, action: lockCard},
+    // {label: 'View INFO', action: viewInfo},
+    // {label: 'Cancel Card', action: viewInfo},
   ];
 
   return (

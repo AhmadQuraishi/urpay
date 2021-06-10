@@ -4,30 +4,33 @@ import {Util} from '../../util';
 
 const style = StyleSheet.create({
   tapAndPay: {
-    marginVertical: '10%',
-    padding: 10,
-    borderWidth: 1,
-    borderColor: AppStyles.base_color_4,
-    borderRadius: 15,
-    marginHorizontal: '10%',
-    height: 210,
-    // alignItems:"flex-start",
-    justifyContent: 'space-evenly',
+    // width: '50%',
+    // marginVertical: '10%',
+    // padding: 10,
+    // borderWidth: 1,
+    // borderColor: AppStyles.base_color_4,
+    // borderRadius: 15,
+    // // marginHorizontal: '10%',
+    // height: 210,
+    // // alignItems:"flex-start",
+    // justifyContent: 'space-between',
   },
   tapAndPayText: {
+    // width: '50%',
     // marginTop: 20,
+    //justifyContent: 'space-between',
     padding: 10,
-    textAlign: 'left',
+    //textAlign: 'left',
     color: AppStyles.base_color_2,
     fontSize: 14,
-    alignItems: 'flex-start',
+    // alignItems: 'flex-end',
   },
   apiText: {
     padding: 10,
     // paddingBottom:1,
     color: AppStyles.base_color_2,
     //textAlign: "center",
-    alignItems: 'flex-start',
+    //alignItems: 'flex-start',
     fontSize: 14,
   },
   columnLine: {
@@ -37,14 +40,13 @@ const style = StyleSheet.create({
   apiNumber: {
     padding: 10,
     color: AppStyles.base_color_3,
-    alignItems: 'flex-start',
+    // alignItems: 'flex-start',
     fontSize: 14,
     // textAlign: "left",
   },
   animationContainer: {
-    flexDirection: 'row',
-
-    overflow: 'hidden',
+    //flexDirection: 'row',
+    // overflow: 'hidden',
   },
   mainContainer: {
     width: Util.Functions.GetDeviceDimensions().width,

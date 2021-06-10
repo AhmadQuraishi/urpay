@@ -84,6 +84,7 @@ export const en = {
     mg_cancel: 'Cancel',
     pleaseSelect: 'Please Select',
     chat: 'Chat',
+    close: 'Close',
     purposeOfTransferLOV: {
       personal_transfer: 'Personal Transfer to Individual',
       transfer_to_family: 'Transfer to Family or Friends',

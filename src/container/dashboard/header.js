@@ -115,7 +115,17 @@ export const DashboardHeader = (props: Props): * => {
           name={'DashboardProfileHeader'}
           width={130}
           height={100}
-          style={{bottom: -12}}
+          style={{
+            bottom: -12,
+            transform: [
+              {
+                scaleX:
+                  Util.Functions.GetLanguageDirection(i18n.language) === 'rtl'
+                    ? -1
+                    : 1,
+              },
+            ],
+          }}
           fill={AppStyles.body_bg_color_4}
         />
 
@@ -194,7 +204,12 @@ export const DashboardHeader = (props: Props): * => {
               {
                 translateX: props.animationVar.interpolate({
                   inputRange: [0, 100],
-                  outputRange: [-100, 0],
+                  outputRange: [
+                    Util.Functions.GetLanguageDirection(i18n.language) === 'ltr'
+                      ? -100
+                      : 100,
+                    0,
+                  ],
                   extrapolate: 'clamp',
                 }),
               },

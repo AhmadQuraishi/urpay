@@ -21,7 +21,7 @@ type Props = {
 };
 
 export const ConfirmSlider = (props: Props): * => {
-  const {t} = useTranslation();
+  const {t, i18n} = useTranslation();
   const [compWidth, setCompWidth] = React.useState(0);
   const buttonWidth = React.useRef(80).current;
   const _xTranslateAnimation = React.useRef(new Animated.Value(0)).current;
@@ -161,7 +161,22 @@ export const ConfirmSlider = (props: Props): * => {
               justifyContent: 'center',
               alignItems: 'center',
             }}>
-            <Icon name={'SliderIcon'} width={60} height={60} />
+            <Icon
+              name={'SliderIcon'}
+              width={60}
+              height={60}
+              style={{
+                transform: [
+                  {
+                    scaleX:
+                      Util.Functions.GetLanguageDirection(i18n.language) ===
+                      'rtl'
+                        ? -1
+                        : 1,
+                  },
+                ],
+              }}
+            />
           </Animated.View>
         </PanGestureHandler>
       </Animated.View>

@@ -1833,6 +1833,8 @@ class CardsMapping {
             code: currency.Currency?.AlphaCode,
             feeAmount: currency.FeeAmount?.Amount,
             feeCurrency: currency.FeeAmount?.Currency?.AlphaCode,
+            vatAmount: currency?.VatAmount?.Amount,
+            vatCurrency: currency?.VatAmount?.Currency?.AlphaCode,
           };
         }),
       },

@@ -66,7 +66,7 @@ export const Mange_Card_Details = (props: Props) => {
           SetToast(API.getErrorMessage(response.errorCode), 'danger'),
         );
       }
-      dispatch(SetToast('card has been saved seccssfully', 'success'));
+      dispatch(SetToast(t('profile.messages.3'), 'success'));
       return onClose();
     } catch (e) {
       return dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));

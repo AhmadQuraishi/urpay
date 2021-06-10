@@ -288,6 +288,7 @@ export const hi = {
     loggedInDevices: 'Logged In Devices',
     messages: {
       1: 'Not able to get devices list',
+      3: 'Card has been saved successfully',
     },
   },
   authentication: {

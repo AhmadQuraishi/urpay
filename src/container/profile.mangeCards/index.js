@@ -116,7 +116,6 @@ export const MangeCards = (props: Props) => {
     }
   };
   const cardRemoveAlert = (card) => {
-    console.log('here is your card ', card);
     Util.Functions.Alert(
       'Remove card',
       ` Are you sure yuo want to remove ${card.cardAlias} ?`,
@@ -125,7 +124,6 @@ export const MangeCards = (props: Props) => {
       'Cancel',
       (id, isSuccess) => {
         if (isSuccess === true) {
-          console.log('here is your card ', card);
           remove(card.savedCardId);
         }
       },
@@ -137,7 +135,7 @@ export const MangeCards = (props: Props) => {
       setOpenModal(false);
       setLoading(true);
       selectedCard.current = id;
-      console.log('here is the id', selectedCard.current);
+
       const response = await API.API_Calls.Payments.updateSavedCard({
         isPrimary: value,
         savedCardId: selectedCard.current,

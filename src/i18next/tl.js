@@ -292,6 +292,7 @@ export const tl = {
     loggedInDevices: 'Logged In Devices',
     messages: {
       1: 'Not able to get devices list',
+      3: 'Card has been saved successfully',
     },
   },
   authentication: {
@@ -342,7 +343,7 @@ export const tl = {
       23: 'Enter New Passcode',
       24: 'Did you forget your passcode?',
       25: 'Passcode successfully updated',
-      26:'please enter the value'
+      26: 'please enter the value',
     },
   },
   beneficiaries: {

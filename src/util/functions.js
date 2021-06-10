@@ -2177,7 +2177,7 @@ class Functions {
               value2: dateTimeFormat,
             },
             {
-              key1: 'Beneficariy',
+              key1: 'Beneficiary',
               value1: `${txnData.moneygramTransactionInfo.receiverFirstName} ${txnData.moneygramTransactionInfo.receiverLastName}`,
               key2: `Amount in ${txnData.moneygramTransactionInfo.sendAmountInfo.sendAmount.currency}`,
               value2: this.MoneyFormat(

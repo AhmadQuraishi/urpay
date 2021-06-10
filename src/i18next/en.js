@@ -430,6 +430,7 @@ export const en = {
     messages: {
       1: 'Not able to get devices list',
       2: 'Device has been removed successfully',
+      3: 'Card has been saved successfully',
     },
   },
   authentication: {

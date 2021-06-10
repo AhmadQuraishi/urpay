@@ -30,6 +30,7 @@ import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {ProfilePicture} from '../../components/ProfilePicture';
 import {CircleIconView} from '../../components/CircleIconView';
 import {GradientContainer} from '../../components/GradientContainer';
+import {useFocusEffect} from '@react-navigation/native';
 
 type Props = {
   navigation: any,
@@ -47,17 +48,16 @@ export const Chat = (props) => {
 
   const usersList = [];
   const reference = database().ref();
-  React.useEffect(() => {});
-  React.useEffect(() => {
-    allUserList();
-    return () => {
-      console.log('here it is ');
-      reference
-        .child(`users/${reduxState.UserDetails.mobile}/contacts`)
-        .off('value');
-    };
-  }, [selectedContact]);
-
+  useFocusEffect(
+    React.useCallback(() => {
+      allUserList();
+      return () => {
+        reference
+          .child(`users/${reduxState.UserDetails.mobile}/contacts`)
+          .off('value');
+      };
+    },[])
+  )
   const convertTime = (time) => {
     const momentDate = moment(time);
     return moment(momentDate).calendar(null, {
@@ -258,7 +258,7 @@ export const Chat = (props) => {
                     marginTop: 5,
                   }}>
                   <Icon
-                    name={item.status === 'sent' ? 'OneTick':'TwoTick' }
+                    name={item.status === 'sent' ? 'OneTick' : 'TwoTick'}
                     width={13}
                     height={13}
                     fill={AppStyles.base_color_5}
@@ -291,38 +291,37 @@ export const Chat = (props) => {
 
   return (
     <>
-      {selectedContact == null && (
-        <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_4}>
-          <AppHeader
-            withGradiant={true}
-            headerText={'Chat'}
-            leftIcon={{icon: 'Back', action: goBack}}
-            rightIcon={[{icon: 'Plus', action: addNewContactToggle}]}
-          />
-          <View>
-            {users === null ? (
-              <View
-                style={{
-                  alignItems: 'center',
-                  justifyContents: 'center',
-                  selfAlign: 'canter',
-                  height: '100%',
-                }}>
-                <ActivityIndicator coloe={AppStyles.primary_color_1} />
-                <Text>Please Wait</Text>
-              </View>
-            ) : (
-              <FlatList
-                contentContainerStyle={{paddingTop: 15, paddingHorizontal: 15}}
-                data={users}
-                renderItem={renderRow}
-                keyExtractor={(item) => item.name}
-                extraData={update}
-              />
-            )}
-          </View>
-        </PageContainer>
-      )}
+      <PageContainer withPadding={false} bgColor={AppStyles.body_bg_color_4}>
+        <AppHeader
+          withGradiant={true}
+          headerText={'Chat'}
+          leftIcon={{icon: 'Back', action: goBack}}
+          rightIcon={[{icon: 'Plus', action: addNewContactToggle}]}
+        />
+        <View>
+          {users === null ? (
+            <View
+              style={{
+                alignItems: 'center',
+                justifyContents: 'center',
+                selfAlign: 'canter',
+                height: '100%',
+              }}>
+              <ActivityIndicator coloe={AppStyles.primary_color_1} />
+              <Text>Please Wait</Text>
+            </View>
+          ) : (
+            <FlatList
+              contentContainerStyle={{paddingTop: 15, paddingHorizontal: 15}}
+              data={users}
+              renderItem={renderRow}
+              keyExtractor={(item) => item.name}
+              extraData={update}
+            />
+          )}
+        </View>
+      </PageContainer>
+
       {isContactsOpen === true && (
         <SliderModal
           ref={contactsListRef}

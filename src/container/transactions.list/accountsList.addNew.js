@@ -76,6 +76,7 @@ export const AccountsListAddNew = (props: Props) => {
   };
 
   const onValueChanged = (value) => {
+    Util.Functions.LayoutAnimation('easeInEaseOut');
     if (!value) {
       return setSelectedCurrency(null);
     }
@@ -126,22 +127,45 @@ export const AccountsListAddNew = (props: Props) => {
             name={'newCurrency'}
           />
           {selectedCurrency !== null ? (
-            <View
-              style={{
-                flexDirection: 'row',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                marginTop: 20,
-              }}>
-              <Text size={5} weight={'bold'} color={AppStyles.base_color_4}>
-                Fees
-              </Text>
-              <Amount
-                amount={selectedCurrency?.feeAmount}
-                currency={selectedCurrency?.feeCurrency}
-                amountSize={5}
-                currencySize={1}
-              />
+            <View style={{flexDirection: 'column'}}>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  marginTop: 20,
+                }}>
+                <Text size={5} weight={'bold'} color={AppStyles.base_color_4}>
+                  Fees
+                </Text>
+                <Amount
+                  amount={Util.Functions.MoneyFormat(
+                    selectedCurrency?.feeAmount,
+                  )}
+                  currency={selectedCurrency?.feeCurrency}
+                  amountSize={5}
+                  currencySize={1}
+                />
+              </View>
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  marginTop: 20,
+                }}>
+                <Text size={5} weight={'bold'} color={AppStyles.base_color_4}>
+                  Vat
+                </Text>
+                <Amount
+                  amount={Util.Functions.MoneyFormat(
+                    selectedCurrency?.vatAmount,
+                  )}
+                  currency={selectedCurrency?.vatCurrency}
+                  amountSize={5}
+                  currencySize={1}
+                />
+              </View>
             </View>
           ) : null}
         </Card>

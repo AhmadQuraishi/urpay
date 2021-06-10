@@ -647,7 +647,7 @@ class AuthenticationMapping {
     const newPass = await Util.Functions.RSAEncryption(req?.newPasscode);
     return {
       action: req.action,
-      currentPasscode: currentPass,
+      // currentPasscode: currentPass,
       newPasscode: newPass,
       userName: req.userName,
     };

@@ -1,12 +1,6 @@
 //@flow
 import * as React from 'react';
-import {
-  View,
-  TouchableOpacity,
-  FlatList,
-  SafeAreaView,
-  Image,
-} from 'react-native';
+import {FlatList, TouchableOpacity, View} from 'react-native';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useDispatch, useSelector} from 'react-redux';
 import {useTranslation} from 'react-i18next';
@@ -20,14 +14,11 @@ import {AppStyles} from '../../App.style';
 import {Chat_Item} from './item';
 import PageContainer from '../../components/PageContainer';
 import {AppHeader} from '../../components/AppHeader';
-import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import Card from '../../components/Card';
 import Text from '../../components/Text';
-import Pages_ContactsList from '../../components/Pages.ContactsList';
 import Icon from '../../components/Icons';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
-import {ProfilePicture} from '../../components/ProfilePicture';
 import {CircleIconView} from '../../components/CircleIconView';
 import {GradientContainer} from '../../components/GradientContainer';
 import {useFocusEffect} from '@react-navigation/native';
@@ -91,8 +82,6 @@ export const Chat = (props) => {
               const newUser = _.find(reduxState.ContactsList, function (o) {
                 return o.mobile === element;
               });
-              console.log('TTTT: ', newUser);
-
               contactList.push({
                 name: newUser === undefined ? element : newUser.fullName,
                 img: newUser === undefined ? null : newUser.img,

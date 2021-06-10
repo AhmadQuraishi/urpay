@@ -77,14 +77,7 @@ export const Cards_Info = (props: Props) => {
           if (!response.body[val]) {
             continue;
           }
-          console.log(
-            '---->',
-            val,
-            Util.Functions.DecryptCardInformation(
-              response.body[val],
-              randomKey.key,
-            ),
-          );
+          console.log('---->', response.body[val]);
           obj[val] = Util.Functions.DecryptCardInformation(
             response.body[val],
             randomKey.key,
@@ -185,7 +178,7 @@ export const Cards_Info = (props: Props) => {
             }}>
             {t('cards.cardInfo')}
           </Text>
-          <View></View>
+          <View />
         </View>
         {data ? (
           <View style={style.tapAndPay}>

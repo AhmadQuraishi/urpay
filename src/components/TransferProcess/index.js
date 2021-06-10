@@ -21,6 +21,7 @@ import type {EnterAmountExtraFieldsType} from '../Pages.EnterAmount';
 import type {GetBeneficiaryDetailsResType} from '../../api/beneficiaries.types';
 import type {ExecuteMoneygramReqType} from '../../api/moneygram.types';
 import type {CardTransferSubmittedValue} from '../../container/cards.walletToWallet';
+import {Alert, DeviceEventEmitter, EventEmitter} from 'react-native';
 
 export type TransferProcessType =
   | 'toWallet'
@@ -72,10 +73,10 @@ type TransferProcessSendToType =
 export type TransferProcessPropsType = {
   transferType: TransferProcessType,
   /*
-        terminalId in case of merchant
-        consumer wallet id in case of wallet
-        mobile number in case of toMobile
-         */
+              terminalId in case of merchant
+              consumer wallet id in case of wallet
+              mobile number in case of toMobile
+               */
   sendTo: TransferProcessSendToType,
   amount: number | null,
   close: (isFinished: boolean) => void, //used to know if the process is finished successfully
@@ -285,9 +286,19 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
       Util.Functions.MoneyFormatRemove(formattedAmt) >
       reduxState.UserDetails.availableBalance
     ) {
-      return dispatch(
-        SetToast('you entered more money then the available ', 'danger'),
+      Util.Functions.Alert(
+        'Insufflation',
+        "You don't have enough funds in your account.\nWould you like to topup?",
+        'funds',
+        'Yes',
+        'No',
+        (id, isSuccess) => {
+          if (isSuccess === true) {
+            DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS);
+          }
+        },
       );
+      return;
     }
     if (props.amount > reduxState.UserDetails.availableBalance) {
       return dispatch(
@@ -312,10 +323,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
 
   const closeConfirmModal = React.useCallback(() => {
     /*check if we got the amount from QR(dynamic QR) if yes, and the user trying to close the confirmation modal
-                we have to call parent close to enable the qr code reading again.
-                if we got amountDetails === null that means we have to open the enter amount module and then the confirmation module.
-                so if the user close the confirmation module we are still in enter amount page so we don't need to enable the qr code reading again.
-                */
+                            we have to call parent close to enable the qr code reading again.
+                            if we got amountDetails === null that means we have to open the enter amount module and then the confirmation module.
+                            so if the user close the confirmation module we are still in enter amount page so we don't need to enable the qr code reading again.
+                            */
     if (showEnterAmount === false) {
       props.close();
     } else {

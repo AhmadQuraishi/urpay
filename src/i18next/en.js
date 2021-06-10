@@ -455,6 +455,7 @@ export const en = {
     lightBenefit: 'Light Benefit',
     fullBenefit: 'Full Benefit',
     forgotPassword: 'Did you forget your password?',
+    cancelChangeMobileAlertTitle: 'Confirmation',
     messages: {
       1: "You don't have an account?",
       2: 'User is not registered',
@@ -478,6 +479,12 @@ export const en = {
       20: 'Biometric is disabled on this device. Please enable the biometric from settings to be able to use this feature',
       21: 'The passcode should not be in sequence or consecutive',
       22: 'The passcode is not matched',
+      23: 'Enter New Passcode',
+      24: 'Did you forget your passcode?',
+      25: 'Passcode successfully updated',
+      26: 'please enter the value',
+      27: 'Are you sure you want to cancel updating your mobile number?',
+      28: 'Verify your ID in order to update your mobile number',
     },
   },
   beneficiaries: {

@@ -263,27 +263,12 @@ export const Cards_Info = (props: Props) => {
                             }}>
                             <View>
                               <View>
-                                <View
-                                  style={{
-                                    flexDirection: 'column',
-                                    justifyContent: 'space-between',
-                                  }}>
+                                <View style={style.insideField}>
                                   <Text style={[style.tapAndPayText]}>
                                     {t('general.cardHolderName')}
                                   </Text>
 
-                                  <View
-                                    style={{
-                                      flexDirection: 'row',
-                                      justifyContent: 'space-between',
-                                      //paddingHorizontal: 10,
-                                      alignItems: 'center',
-                                      backgroundColor:
-                                        AppStyles.secondary_color_6,
-                                      padding: 5,
-                                      width: '100%',
-                                      borderRadius: 6,
-                                    }}>
+                                  <View style={style.mainField}>
                                     <Text style={style.apiNumber}>
                                       {props.cardInfo.cardName}
                                     </Text>
@@ -307,27 +292,12 @@ export const Cards_Info = (props: Props) => {
                                     </TouchableOpacity>
                                   </View>
                                 </View>
-                                <View
-                                  style={{
-                                    flexDirection: 'column',
-                                    justifyContent: 'space-between',
-                                  }}>
+                                <View style={style.insideField}>
                                   <Text style={[style.tapAndPayText]}>
                                     {t('general.cardNumber')}
                                   </Text>
 
-                                  <View
-                                    style={{
-                                      flexDirection: 'row',
-                                      justifyContent: 'space-between',
-                                      //paddingHorizontal: 10,
-                                      alignItems: 'center',
-                                      backgroundColor:
-                                        AppStyles.secondary_color_6,
-                                      padding: 5,
-                                      width: '100%',
-                                      borderRadius: 6,
-                                    }}>
+                                  <View style={style.mainField}>
                                     <Text style={style.apiNumber}>
                                       {data.clearPan}
                                     </Text>
@@ -350,26 +320,14 @@ export const Cards_Info = (props: Props) => {
                                 <View
                                   style={{
                                     flexDirection: 'row',
-                                    //  width: '100%',
                                     alignItems: 'center',
                                     justifyContent: 'space-evenly',
-                                    //flexShrink: 3,
                                   }}>
-                                  <View style={{width: '50%', marginRight: 6}}>
+                                  <View style={style.cvvAndExp}>
                                     <Text style={style.tapAndPayText}>
                                       {t('general.cvv')}
                                     </Text>
-                                    <View
-                                      style={{
-                                        flexDirection: 'row',
-                                        justifyContent: 'center',
-                                        // alignSelf: 'stretch',
-                                        alignItems: 'center',
-                                        backgroundColor:
-                                          AppStyles.secondary_color_6,
-                                        padding: 5,
-                                        borderRadius: 6,
-                                      }}>
+                                    <View style={style.cvvAndExpContainer}>
                                       <Text style={style.apiText}>
                                         {data.cvv2}
                                       </Text>
@@ -384,20 +342,11 @@ export const Cards_Info = (props: Props) => {
                                       />
                                     </View>
                                   </View>
-                                  <View style={{width: '50%', marginLeft: 6}}>
+                                  <View style={style.cvvAndExp}>
                                     <Text style={style.tapAndPayText}>
                                       {t('general.expirationDate')}
                                     </Text>
-                                    <View
-                                      style={{
-                                        flexDirection: 'row',
-                                        justifyContent: 'space-between',
-                                        alignItems: 'center',
-                                        backgroundColor:
-                                          AppStyles.secondary_color_6,
-                                        padding: 5,
-                                        borderRadius: 6,
-                                      }}>
+                                    <View style={style.cvvAndExpContainer}>
                                       <Text style={style.apiText}>
                                         {date(props.cardInfo.expirationDate)}
                                       </Text>
@@ -424,11 +373,7 @@ export const Cards_Info = (props: Props) => {
                         <View style={{marginHorizontal: 20}}>
                           <Button
                             label={t('general.close')}
-                            style={{
-                              marginHorizontal: 10,
-                              marginVertical: 10,
-                              alignSelf: 'center',
-                            }}
+                            style={style.button}
                             action={() => {
                               close();
                             }}

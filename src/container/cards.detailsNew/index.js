@@ -193,11 +193,11 @@ export const Card_Details = (props: Props) => {
     },
   ];
   const actionList = [
-    {
-      title: 'Send Money',
-      icon: 'ArrowUpOverLine',
-      action: () => {},
-    },
+    // {
+    //   title: 'Send Money',
+    //   icon: 'ArrowUpOverLine',
+    //   action: () => {},
+    // },
     {
       title: locked,
       icon: 'Details',
@@ -226,6 +226,8 @@ export const Card_Details = (props: Props) => {
                 margin: 10,
                 flex: 1,
                 height: 100,
+                justifyContent: 'center',
+                alignItems: 'center',
               }}>
               <TouchableOpacity
                 style={{
@@ -255,7 +257,7 @@ export const Card_Details = (props: Props) => {
                 size={3}
                 weight={'bold'}
                 style={{
-                  marginTop: 6,
+                  marginTop: 20,
                   flexWrap: 'wrap',
                   textAlign: 'center',
                 }}>

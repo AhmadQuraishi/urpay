@@ -3,7 +3,36 @@ import {AppStyles} from '../../App.style';
 import {Util} from '../../util';
 
 const style = StyleSheet.create({
-  tapAndPay: {
+  mainField: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    //paddingHorizontal: 10,
+    alignItems: 'center',
+    backgroundColor: AppStyles.secondary_color_6,
+    padding: 5,
+    width: '100%',
+    borderRadius: 6,
+  },
+  insideField: {
+    flexDirection: 'column',
+    justifyContent: 'space-between',
+  },
+  cvvAndExpContainer: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: AppStyles.secondary_color_6,
+    padding: 5,
+    borderRadius: 6,
+  },
+  button: {
+    marginHorizontal: 10,
+    marginVertical: 10,
+    alignSelf: 'center',
+  },
+  cvvAndExp: {
+    width: '48%',
+    marginLeft: 6,
     // width: '50%',
     // marginVertical: '10%',
     // padding: 10,
@@ -20,7 +49,7 @@ const style = StyleSheet.create({
     // marginTop: 20,
     //justifyContent: 'space-between',
     padding: 10,
-    //textAlign: 'left',
+    textAlign: 'left',
     color: AppStyles.base_color_2,
     fontSize: 14,
     // alignItems: 'flex-end',

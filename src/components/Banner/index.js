@@ -95,7 +95,7 @@ export const Banner = (props: BannerType): * => {
                     {item.text2}
                   </Text>
                   <Button
-                    label={'Help me save money'}
+                    label={item?.action?.label || 'Help me save money'}
                     style={{marginTop: 10}}
                     action={() => {}}
                   />

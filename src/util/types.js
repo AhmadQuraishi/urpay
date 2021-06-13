@@ -157,6 +157,7 @@ export type APIHeaderType = {
     cardsToken?: string,
     cardEncryption?: string,
     moneygramSignature?: string,
+    xIBMClientId?:string,
 }
 
 export type IDTypeTyps = string;

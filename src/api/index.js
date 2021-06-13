@@ -58,6 +58,7 @@ class API extends _APIErrorCodes {
       'X-Encryption-Key': data.cardEncryption || this.headerData.cardEncryption,
       'X-Payload-Signature': this.headerData.moneygramSignature,
       'X-Privilege-Token': this.headerData.xPrivilegeToken,
+      'X-IBM-Client-Id': this.headerData.xIBMClientId,
     };
     //update previous header if there is any update
     this.headerData = {...this.headerData, data};
@@ -106,7 +107,6 @@ class API extends _APIErrorCodes {
         cardsToken: header['x-list-vpan-token'.toLowerCase()],
         cardEncryption: header['X-Encryption-Key'.toLowerCase()],
         moneygramSignature: header['X-Payload-Signature'.toLowerCase()],
-        xPrivilegeToken: header['X-Privilege-Token'.toLowerCase()],
       };
     } else {
       return {};
@@ -122,6 +122,7 @@ class API extends _APIErrorCodes {
     config: any = {},
   ) {
     let request;
+
 
     const URL = (() => {
       if (!apiURL.type) {

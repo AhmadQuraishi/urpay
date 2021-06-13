@@ -36,7 +36,9 @@ export const Chat = (props) => {
   const [isContactsOpen, setIsContactsOpen] = React.useState(false);
   const [users, setUsers] = React.useState(null);
   const [update, setUpdate] = React.useState(false);
-
+  const allowedMobilesReg = new RegExp(
+    '^\\+9665[0-9]{8}$|^9665[0-9]{8}$|^009665[0-9]{8}$|^05[0-9]{8}$',
+  );
   const usersList = [];
   const reference = database().ref();
   useFocusEffect(
@@ -47,8 +49,8 @@ export const Chat = (props) => {
           .child(`users/${reduxState.UserDetails.mobile}/contacts`)
           .off('value');
       };
-    },[])
-  )
+    }, []),
+  );
   const convertTime = (time) => {
     const momentDate = moment(time);
     return moment(momentDate).calendar(null, {
@@ -223,8 +225,20 @@ export const Chat = (props) => {
             }}>
             <View style={{flexDirection: 'row', alignItems: 'center'}}>
               <CircleIconView
-                type={item.img ? 'img' : 'text'}
-                icon={item.img ? {name: item.img} : {color: '#fff'}}
+                type={
+                  item.img
+                    ? 'img'
+                    : allowedMobilesReg.test(item.name)
+                    ? 'icon'
+                    : 'text'
+                }
+                icon={
+                  item.img
+                    ? {name: item.img}
+                    : allowedMobilesReg.test(item.name)
+                    ? {name: 'Profile', color: '#fff'}
+                    : {color: '#fff'}
+                }
                 size={40}
                 bg={Util.Functions.GetNameBgColor(item.name)}
                 label={item.name}

@@ -290,6 +290,10 @@ export const ur = {
     messages: {
       1: 'Not able to get devices list',
       3: 'Card has been saved successfully',
+      4: 'the card has been deleted',
+      5: 'Are you sure you want to remove',
+      6:'card has been set primary',
+      7: 'card has been updated successfully',
     },
   },
   authentication: {
@@ -340,7 +344,7 @@ export const ur = {
       23: 'Enter New Passcode',
       24: 'Did you forget your passcode?',
       25: 'Passcode successfully updated',
-      26:'please enter the value'
+      26: 'please enter the value',
     },
   },
   beneficiaries: {
@@ -655,5 +659,8 @@ export const ur = {
       'Technical error while performing the operation, please try again later!',
     E700008:
       'Technical error while performing the operation, please try again later!',
+
+    E810612:
+      'Promotion Code not found. Please review code and reenter if necessary.',
   },
 };

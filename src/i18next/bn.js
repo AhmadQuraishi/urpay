@@ -289,6 +289,11 @@ export const bn = {
     loggedInDevices: 'ডিভাইসগুলিতে লগ ইন',
     messages: {
       1: 'ডিভাইসগুলির তালিকা পেতে সক্ষম নয়',
+      3: 'Card has been saved successfully',
+      4: 'the card has been deleted',
+      5: 'Are you sure you want to remove',
+      6: 'card has been set primary',
+      7: 'card has been updated successfully',
     },
   },
   authentication: {
@@ -339,7 +344,7 @@ export const bn = {
       23: 'Enter New Passcode',
       24: 'Did you forget your passcode?',
       25: 'Passcode successfully updated',
-      26:'please enter the value'
+      26: 'please enter the value',
     },
   },
   beneficiaries: {
@@ -654,5 +659,7 @@ export const bn = {
       'Technical error while performing the operation, please try again later!',
     E700008:
       'Technical error while performing the operation, please try again later!',
+    E810612:
+      'Promotion Code not found. Please review code and reenter if necessary.',
   },
 };

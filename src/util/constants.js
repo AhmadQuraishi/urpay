@@ -697,6 +697,11 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     // {value: '33', label: 'FRAUD ANALYSIS REQUEST '},
     // {value: '34', label: 'LEGAL PROCESS REQUEST'},
   ];
+  CARD_CANCEL_REASON = [
+    {value: 'Lost', label: 'Lost'},
+    {value: 'Stolen', label: 'Stolen'},
+    {value: 'Fraud', label: 'Fraud'},
+  ];
   COUNTRIES = [
     {name: 'Select All', code: 'All'},
     {name: 'Afghanistan', code: '004'},

@@ -92,6 +92,7 @@ export const Cancel_Card_Passcode = (props: Props) => {
         CustomerId: reduxState.UserDetails.consumerId,
         CardType: cardType,
         VPAN: props.route.params.vPan,
+        CancelationReason: props.route.params.CancelationReason,
       });
 
       console.log('WE REACHED AFTER TH API OF CANCELLATION');
@@ -132,9 +133,8 @@ export const Cancel_Card_Passcode = (props: Props) => {
   const close = () => {
     //if the user clicks on back we will redirect to login page
 
-      //if the user clicks on back we will redirect to login page
-      props.navigation.goBack();
-
+    //if the user clicks on back we will redirect to login page
+    props.navigation.goBack();
   };
 
   return (

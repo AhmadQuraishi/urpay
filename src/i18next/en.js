@@ -650,6 +650,7 @@ export const en = {
     countries: 'Countries',
     paymentControl: 'Payment Control',
     cardStatus: 'Card Status',
+    cancelReason: 'Cancellation Reason',
     messages: {
       1: 'Please enter the code sent to mobile number',
       2: 'Please set your 4 digit pin code',
@@ -677,6 +678,7 @@ export const en = {
       18: 'In case of lack of available funds, a top up will automatically occur from the source account to complete the payment',
       19: 'Helps you manage expenses by deciding where, when and how money is used',
       20: 'The card PIN not match ',
+      21: 'Please enter the cancellation reason',
     },
   },
   errorCodes: {

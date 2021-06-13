@@ -598,6 +598,7 @@ class CardsMapping {
       CustomerId: req.CustomerId,
       CardType: req.CardType,
       VPAN: req.VPAN,
+      CancelationReason: req.CancelationReason,
     };
   }
 

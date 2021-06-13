@@ -16,6 +16,7 @@ import Button from '../../components/Button';
 import {DatePicker} from '../../components/inputFields/DatePicker';
 import {Util} from '../../util';
 import {RadioButton} from '../../components/inputFields/RadioButton';
+import moment from 'moment';
 
 export type SearchValuesType = {
   dateFrom?: string,
@@ -167,6 +168,7 @@ export const TransactionSearch = (props: Props) => {
                         label={'From'}
                         placeholder={'dd-mm-yyyy'}
                         style={{flex: 1, marginRight: 5}}
+                        maxAllowed={new Date(moment())}
                       />
 
                       <Field
@@ -175,6 +177,7 @@ export const TransactionSearch = (props: Props) => {
                         label={'To'}
                         placeholder={'dd-mm-yyyy'}
                         style={{flex: 1, marginLeft: 5}}
+                        maxAllowed={new Date(moment())}
                       />
                       <View style={{marginTop: 20, marginLeft: 5}}>
                         <Icon

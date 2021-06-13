@@ -476,6 +476,7 @@ export type CardCancelReqType = {
   CustomerId: string,
   CardType: string,
   VPAN: string,
+  CancelationReason: string,
 };
 export type CardCancelResType = {};
 

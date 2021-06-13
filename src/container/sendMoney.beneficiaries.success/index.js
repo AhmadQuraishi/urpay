@@ -28,6 +28,9 @@ export const CreateBeneficiary_Success = (props: Props) => {
       routes: [{name: PrivateRoutes.DASHBOARD.DASHBOARD}],
     });
   };
+  const send = () => {
+    props.navigation.push(PrivateRoutes.DASHBOARD.SEND_MONEY);
+  };
 
   const sendMoney = () => {
     setShowSendMoney(true);
@@ -42,7 +45,10 @@ export const CreateBeneficiary_Success = (props: Props) => {
         type={'beneficiary'}
         message={t('beneficiaries.messages.6')}
         name={props.route.params.data.nickName}
-        actionButton={[{label: 'Done', action: closePage}]}
+        actionButton={[
+          {label: 'Done', action: closePage},
+          {label: 'Send', action: send},
+        ]}
         tabsActions={[
           ...(props.route.params.data.bankCode
             ? [{label: 'Send', action: sendMoney, icon: 'SendMoney_Menu'}]

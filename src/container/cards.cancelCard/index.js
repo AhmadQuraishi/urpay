@@ -20,22 +20,34 @@ import style from '../cards/style';
 import {Field} from 'formik';
 import i18n from '../../i18next/i18n';
 import Button from '../../components/Button';
+import {Form} from '../../components/Form';
+import FormBody from '../../components/FormBody';
+import {SelectInput} from '../../components/inputFields/SelectInput';
+import InputField from '../../components/inputFields/TextInputField';
 
 export const Card_Cancel = (props: Props) => {
   const reduxState: ReducerTypes = useSelector((state) => state);
   const {t} = useTranslation();
+  const [submitting, setSubmitting] = React.useState(false);
   const [cardsDetails, setCardsDetails] = React.useState(
     props.route.params.cardDetails,
   );
   const dispatch = useDispatch();
 
-  const cancel = () => {
-    callAPI();
-  };
-  const callAPI = async () => {
+  // const cancel = () => {
+  //   callAPI();
+  // };
+  // const callAPI = async () => {
+  //   props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD_PASSCODE, {
+  //     vPan: props.route.params.vPan,
+  //     cardDetails: props.route.params.cardDetails,
+  //   });
+  // };
+  const onSubmit = async (values: {reasonForCancellation: string}) => {
     props.navigation.push(PrivateRoutes.CARDS.CANCEL_CARD_PASSCODE, {
       vPan: props.route.params.vPan,
       cardDetails: props.route.params.cardDetails,
+      CancelationReason: values.reasonForCancellation,
     });
   };
 
@@ -134,37 +146,34 @@ export const Card_Cancel = (props: Props) => {
             {t('cards.messages.9')}
           </Text>
         </View>
-        {/*<View style={{*/}
-        {/*  flexDirection: 'row',*/}
-        {/*  justifyContent: 'space-between',*/}
-        {/*  alignItems: 'center',*/}
-        {/*  marginBottom: 10,*/}
-        {/*  padding: 10*/}
-        {/*}}>*/}
-        {/*  <Text size={6} type={'label'}>Reason for cancellation</Text>*/}
+        <Form initialValues={{reasonForCancellation: ''}} onSubmit={onSubmit}>
+          {({handleSubmit, submitting}) => (
+            <FormBody handleKeyboard={false} backgroundColor={'transparent'}>
+              <Field
+                name={'reasonForCancellation'}
+                component={SelectInput}
+                options={Util.Constants.CARD_CANCEL_REASON}
+                label={t('cards.cancelReason')}
+                placeholder={t('cards.messages.21')}
+                style={{marginBottom: 10, flex: 1}}
+              />
+              <Button
+                label={'Confirm'}
+                action={handleSubmit}
+                disabled={submitting}
+                style={'primary'}
+              />
+            </FormBody>
+          )}
+        </Form>
 
-        {/*</View>*/}
-        {/*{*/}
-        {/*  switchList.limit &&*/}
-        {/*  <Form initialValues={{}} onSubmit={()=>consloe.log('')}>*/}
-        {/*    {({handleSubmit, isSubmitting}) => (*/}
-        {/*      <FormBody handleKeyboard={false} backgroundColor={'transparent'}>*/}
-        {/*        <Field name={'spendingLimit'} component={InputField} label={'Monthly spending limit'}*/}
-        {/*               placeholder={'Please enter amount'} style={{marginBottom: 10, flex: 1}}/>*/}
-        {/*        <Button label={'Confirm'} action={handleSubmit} style={'primary'}/>*/}
-        {/*      </FormBody>*/}
-        {/*    )*/}
-        {/*    }*/}
-        {/*  </Form>*/}
-        {/*}*/}
-
-        <Button
-          label={i18n.t('cards.cancelCard')}
-          action={cancel}
-          shape={'round'}
-          type={'primary'}
-          style={{marginTop: 20, alignSelf: 'center', width: '100%'}}
-        />
+        {/*<Button*/}
+        {/*  label={i18n.t('cards.cancelCard')}*/}
+        {/*  action={cancel}*/}
+        {/*  shape={'round'}*/}
+        {/*  type={'primary'}*/}
+        {/*  style={{marginTop: 20, alignSelf: 'center', width: '100%'}}*/}
+        {/*/>*/}
       </View>
     </View>
   );

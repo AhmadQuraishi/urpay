@@ -166,7 +166,7 @@ export const DatePicker = (props: Props) => {
                     props.inputFieldFontStyle,
                   ]}>
                   {props.field
-                    ? moment(props.field.value).format(`DD/MM/YYYY`)
+                    ? moment(props.field.value).format('DD/MM/YYYY')
                     : props.value}
                 </Text>
               )}
@@ -194,6 +194,7 @@ export const DatePicker = (props: Props) => {
               display="spinner"
               onChange={onChange}
               style={{flex: 1}}
+              maximumDate={props.maxAllowed}
             />
           </View>
         </Modal>
@@ -206,6 +207,7 @@ export const DatePicker = (props: Props) => {
           display="spinner"
           onChange={onChange}
           style={{flex: 1}}
+          maximumDate={props.maxAllowed}
         />
       ) : null}
     </>

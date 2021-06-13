@@ -102,11 +102,13 @@ export const Dashboard_Summary = (props: Props): * => {
       case Util.Constants.TRANSACTION_REQUEST_TYPES.CONSUMER_MONEY_REQUEST:
       case Util.Constants.TRANSACTION_REQUEST_TYPES.SEND_MONEY:
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM_REVERSAL:
-        return {
-          label: t('general.share'),
-          icon: 'Share',
-          action: share.bind(this, index, data.transactionRequestType),
-        };
+        return [
+          {
+            label: t('general.share'),
+            icon: 'Share',
+            action: share.bind(this, index, data.transactionRequestType),
+          },
+        ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
         return [
           {

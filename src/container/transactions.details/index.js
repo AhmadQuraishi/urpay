@@ -42,6 +42,7 @@ export const TransactionDetails = (props: Props) => {
   const [data2, setData2] = React.useState(null);
 
   React.useEffect(() => {
+    console.log('inside the transaction details');
     dispatch(SetIsTabsShowing(false));
     const params = props.route.params;
     getTxnDetails(params.txnId);
@@ -147,6 +148,8 @@ export const TransactionDetails = (props: Props) => {
   };
 
   const actionsList = () => {
+    console.log(data);
+    console.log('data____________________');
     if (data === null) {
       return [];
     }

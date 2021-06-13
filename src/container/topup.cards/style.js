@@ -4,6 +4,7 @@ import {Util} from '../../util';
 const style = StyleSheet.create({
   mainContainer: {
     overflow: 'hidden',
+    height:Util.Functions.GetDeviceDimensions().height * 0.7
   },
   closeButton: {
     position: 'absolute',

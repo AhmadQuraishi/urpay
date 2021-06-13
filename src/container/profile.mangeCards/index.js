@@ -43,7 +43,6 @@ export const MangeCards = (props: Props) => {
   const {t} = useTranslation();
 
   React.useEffect(() => {
-    console.log('here is useEffect');
     getSavedList();
   }, []);
 
@@ -67,14 +66,12 @@ export const MangeCards = (props: Props) => {
       let defaultCard;
       savedCardList.find((element, index) => {
         if (element.isPrimary === true) {
-          console.log('we are inside logic', element, index);
           defaultCard = element;
           delete savedCardList[index];
           return {elm: element, index: index};
         }
       });
 
-      console.log('here is the primary', defaultCard);
       if (defaultCard !== undefined) {
         savedCardList.unshift(defaultCard);
       }
@@ -82,7 +79,6 @@ export const MangeCards = (props: Props) => {
       setSavedCards(savedCardList);
       setLoading(false);
     } catch (e) {
-      console.log('e', e);
       setLoading(false);
       return dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger'));
     }
@@ -90,7 +86,6 @@ export const MangeCards = (props: Props) => {
 
   const remove = async (cardId) => {
     try {
-      console.log('we are in remove carss', cardId);
       selectedCard.current = cardId;
       setLoading(true);
       const response = await API.API_Calls.Payments.deleteSavedCard({
@@ -108,7 +103,7 @@ export const MangeCards = (props: Props) => {
       setLoading(true);
       selectedCard.current = null;
       await getSavedList();
-      return dispatch(SetToast('the chad has been deleted', 'success'));
+      return dispatch(SetToast(t('profile.messages.4'), 'success'));
     } catch (e) {
       setLoading(false);
       selectedCard.current = null;
@@ -116,16 +111,14 @@ export const MangeCards = (props: Props) => {
     }
   };
   const cardRemoveAlert = (card) => {
-    console.log('here is your card ', card);
     Util.Functions.Alert(
       'Remove card',
-      ` Are you sure yuo want to remove ${card.cardAlias} ?`,
+      `${t('profile.messages.5')} ${card.cardAlias} ?`,
       '0',
       'Yes',
       'Cancel',
       (id, isSuccess) => {
         if (isSuccess === true) {
-          console.log('here is your card ', card);
           remove(card.savedCardId);
         }
       },
@@ -137,7 +130,7 @@ export const MangeCards = (props: Props) => {
       setOpenModal(false);
       setLoading(true);
       selectedCard.current = id;
-      console.log('here is the id', selectedCard.current);
+
       const response = await API.API_Calls.Payments.updateSavedCard({
         isPrimary: value,
         savedCardId: selectedCard.current,
@@ -150,7 +143,7 @@ export const MangeCards = (props: Props) => {
       }
       selectedCard.current = null;
       getSavedList();
-      return dispatch(SetToast('card has been set primary', 'success'));
+      return dispatch(SetToast(t('profile.messages.6'), 'success'));
     } catch (e) {
       setLoading(false);
       selectedCard.current = null;
@@ -162,12 +155,10 @@ export const MangeCards = (props: Props) => {
     selectedCard.current = id;
 
     setOpenModal(true);
-    console.log('here is fine the element id', selectedCard.current);
   };
 
   const updateCard = async () => {
     try {
-      console.log('here is fine updateCard ', selectedCard.current);
       setOpenModal(false);
       setLoading(true);
       const response = await API.API_Calls.Payments.updateSavedCard({
@@ -184,7 +175,7 @@ export const MangeCards = (props: Props) => {
       selectedCard.current = null;
 
       getSavedList();
-      return dispatch(SetToast('card has been updated seccssfully', 'success'));
+      return dispatch(SetToast(t('profile.messages.7'), 'success'));
     } catch (e) {
       setLoading(false);
       selectedCard.current = null;

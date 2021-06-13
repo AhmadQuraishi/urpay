@@ -24,15 +24,37 @@ export const Pages_URPayContacts = (props: Props) => {
   const {t} = useTranslation();
   const dispatch = useDispatch();
   const reduxState: ReducerTypes = useSelector((state) => state);
+  const [premited, setPremitted] = React.useState(false);
   const [urPayContacts, setUrPayContacts] = React.useState([]);
   const [filteredContacts, setFilteredContacts] = React.useState(null);
   const [selectedContacts, setSelectedContacts] = React.useState<string>([]);
+  const [updatingList, setUpdatingList] = React.useState(false);
   // for chat
   const [oneContact, setContact] = React.useState(null);
 
   React.useEffect(() => {
-    getContactsList();
-  }, []);
+    const premissionContact = async () => {
+      if (reduxState.ContactsList === null && !premited) {
+        const isAuthorized = await Util.Functions.CheckContactsPermission(
+          false,
+        );
+        if (isAuthorized === false) {
+          setTimeout(async () => {
+            const isAuthorized = await Util.Functions.CheckContactsPermission(
+              true,
+            );
+            if (isAuthorized === true) {
+              await Util.SharedProcess.GetContactsList();
+              setPremitted(true);
+            }
+          }, 1000);
+        }
+      } else {
+        getContactsList();
+      }
+    };
+    premissionContact();
+  }, [premited]);
 
   const onFinish = () => {
     if (selectedContacts.length > 10) {
@@ -47,11 +69,15 @@ export const Pages_URPayContacts = (props: Props) => {
   };
 
   const getContactsList = () => {
+    setUpdatingList(true);
     const urPayContacts = _.filter(reduxState.ContactsList, {isURPay: true});
     setUrPayContacts(urPayContacts);
+
     setTimeout(() => {
       setSelectedContacts(props.selectedContactsList);
     }, 200);
+
+    setUpdatingList(false);
   };
 
   const onSearch = (value) => {
@@ -146,6 +172,7 @@ export const Pages_URPayContacts = (props: Props) => {
         <FlatList
           data={filteredContacts || urPayContacts}
           renderItem={renderItem}
+          refreshing={updatingList}
           extraData={filteredContacts}
           keyExtractor={(item) => item.id}
         />

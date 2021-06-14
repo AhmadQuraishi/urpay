@@ -288,6 +288,11 @@ export const _AccountTransactions = (props: Props) => {
           color={AppStyles.primary_color_3}
           style={style.tabsStyle}
         />
+        {/*<View style={{flexDirection: 'row'}}>*/}
+        {/*  <Text>ECOMM</Text>*/}
+        {/*  <Text>POS</Text>*/}
+        {/*  <Text>ATMTransaction</Text>*/}
+        {/*</View>*/}
       </Card>
     );
   };

@@ -16,7 +16,6 @@ import Button from '../../components/Button';
 import {DatePicker} from '../../components/inputFields/DatePicker';
 import {Util} from '../../util';
 import {RadioButton} from '../../components/inputFields/RadioButton';
-import moment from 'moment';
 
 export type SearchValuesType = {
   dateFrom?: string,
@@ -24,6 +23,7 @@ export type SearchValuesType = {
   type?: string,
   selectedDateType: 'today' | 'yesterday' | 'last7Dasy' | 'dateRange',
   sign: string,
+  creditCardSearch: boolean, //to decide weather to show the transaction type search or searching by the credit card number
 };
 type Props = {
   initialValues: SearchValuesType,
@@ -39,6 +39,7 @@ export const TransactionSearch = (props: Props) => {
   /**
    * Get transaction type based on the sign, all/credit/debit
    */
+  const getCardsList = () => {};
   const getTransactionsListTypes = () => {
     let list;
     switch (props.initialValues.sign) {
@@ -126,15 +127,17 @@ export const TransactionSearch = (props: Props) => {
               backgroundColor={AppStyles.base_color_10}
               handleKeyboard={true}>
               <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
-                <Field
-                  name={'type'}
-                  component={SelectInput}
-                  keyboardType={'numeric'}
-                  label={t('transactions.transactionType')}
-                  placeholder={t('transactions.select')}
-                  options={getTransactionsListTypes()}
-                  style={{marginBottom: 20}}
-                />
+                {props.creditCardSearch ? null : (
+                  <Field
+                    name={'type'}
+                    component={SelectInput}
+                    keyboardType={'numeric'}
+                    label={t('transactions.transactionType')}
+                    placeholder={t('transactions.select')}
+                    options={getTransactionsListTypes()}
+                    style={{marginBottom: 20}}
+                  />
+                )}
                 <View style={{paddingLeft: 2}}>
                   <Text
                     size={2}
@@ -168,7 +171,6 @@ export const TransactionSearch = (props: Props) => {
                         label={'From'}
                         placeholder={'dd-mm-yyyy'}
                         style={{flex: 1, marginRight: 5}}
-                        maxAllowed={new Date(moment())}
                       />
 
                       <Field
@@ -177,7 +179,6 @@ export const TransactionSearch = (props: Props) => {
                         label={'To'}
                         placeholder={'dd-mm-yyyy'}
                         style={{flex: 1, marginLeft: 5}}
-                        maxAllowed={new Date(moment())}
                       />
                       <View style={{marginTop: 20, marginLeft: 5}}>
                         <Icon

@@ -83,6 +83,7 @@ export const en = {
     scanCard: 'Scan Your Card',
     mg_cancel: 'Cancel',
     pleaseSelect: 'Please Select',
+    pleaseEnter: 'Please Enter',
     chat: 'Chat',
     close: 'Close',
     purposeOfTransferLOV: {

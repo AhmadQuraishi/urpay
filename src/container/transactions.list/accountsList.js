@@ -106,7 +106,8 @@ export const _AccountsList = (props: Props): * => {
         navigation.goBack();
         return;
       }
-
+      console.log('__________CARDS LIST');
+      console.log(response.body.cardDetailsList);
       API.setHeaderData({cardsToken: response.body.cardsListToken});
       const accountSummary = [];
       //set first card as selected card to get transactions list

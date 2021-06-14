@@ -14,6 +14,13 @@ import {useDispatch, useSelector} from 'react-redux';
 import {useTranslation} from 'react-i18next';
 import {useNavigation} from '@react-navigation/core';
 import type {SearchValuesType} from '../cards.transactions/search';
+import moment from 'moment';
+import Card from '../../components/Card';
+import style from './walletTransactions.style';
+import Text from '../../components/Text';
+import {Button_Icon} from '../../components/Button.Icon';
+import {Tabs} from '../../components/Tabs';
+import {TransactionSearch} from './search';
 
 type Props = {
   cardId: string,
@@ -27,6 +34,7 @@ export const _AccountTransactions = (props: Props) => {
   const dispatch = useDispatch();
   const navigation = useNavigation();
   //used to show the loader over the page(on clear all for example)
+
   const [isLoaderShowing, setIsLoaderShowing] = React.useState(false);
   const searchValues = React.useRef<SearchValuesType>({});
   const pageDetails = React.useRef<{
@@ -63,6 +71,11 @@ export const _AccountTransactions = (props: Props) => {
         pageSize: pageDetails.current.recordPerPage,
         //pageDetails.current.pageNumber,
         pageNumber: pageNumber,
+        transactionDateFrom: searchValues.current.dateFrom?.format(
+          'YYYY-MM-DD',
+        ),
+        transactionDateTo: searchValues.current.dateTo?.format('YYYY-MM-DD'),
+        creditDebitFlag: searchValues.current.sign,
       });
       console.log(response.body.CreditCardTransactionList);
       if (response.withError === true) {
@@ -108,6 +121,8 @@ export const _AccountTransactions = (props: Props) => {
   const onRefresh = async () => {
     return new Promise(async (resolve) => {
       //get list and start from page 0
+      console.log('reduxState.CardsFlow');
+      console.log(reduxState);
       await callAPI(1);
       pageDetails.current = {...pageDetails.current, pageNumber: 1};
       resolve();
@@ -124,7 +139,67 @@ export const _AccountTransactions = (props: Props) => {
       data: showData,
     });
   };
+  const onTabChanged = React.useCallback(
+    async (selectedIndex) => {
+      if (selectedIndex !== selectedTabIndex) {
+        setSelectedTabIndex(selectedIndex);
+        switch (selectedIndex) {
+          case 0:
+            //all transaction
+            searchValues.current = {};
+            await callAPI(0);
+            break;
+          case 1:
+            searchValues.current = {};
+            searchValues.current.sign =
+              API.CONSTANTS.CREDIT_TRANSACTIONS_SIGNS.CREDIT;
+            await callAPI(0);
+            break;
+          case 2:
+            searchValues.current = {};
+            searchValues.current.sign =
+              API.CONSTANTS.CREDIT_TRANSACTIONS_SIGNS.DEBIT;
+            await callAPI(0);
+            break;
+          default:
+            searchValues.current = {};
+            await callAPI(0);
+        }
+      }
+    },
+    [selectedTabIndex],
+  );
 
+  const onSearch = React.useCallback(
+    async (values: SearchValuesType) => {
+      let dateFrom, dateTo;
+      switch (values.selectedDateType) {
+        case 'today':
+          dateFrom = moment();
+          dateTo = moment();
+          break;
+        case 'yesterday':
+          dateFrom = moment().subtract(1, 'days');
+          dateTo = moment().subtract(1, 'days');
+          break;
+        case 'last7Dasy':
+          dateFrom = moment().subtract(7, 'days');
+          dateTo = moment();
+          break;
+        case 'dateRange':
+          dateFrom = values.dateFrom;
+          dateTo = values.dateTo;
+          break;
+      }
+
+      searchValues.current.selectedDateType = values.selectedDateType;
+      searchValues.current.dateTo = dateTo;
+      searchValues.current.dateFrom = dateFrom;
+      searchValues.current.txnType = values.type;
+      await callAPI(0);
+    },
+    [searchValues.current],
+  );
   const itemRender = (x) => {
     const showData = {
       ItemId: x.item.CreditTransactionDetails.ItemId,
@@ -184,6 +259,38 @@ export const _AccountTransactions = (props: Props) => {
       />
     );
   };
+  const HeaderRender = () => {
+    return (
+      <Card style={style.mainContainer}>
+        <View style={style.tabTitleContainer}>
+          <Text
+            size={5}
+            weight={'bold'}
+            style={{color: AppStyles.base_color_4}}>
+            Transactions
+          </Text>
+          <Button_Icon
+            icon={'Filter'}
+            color={AppStyles.primary_color_3}
+            size={20}
+            onPress={setShowFilter.bind(this, true)}
+          />
+        </View>
+        <Tabs
+          type={1}
+          items={[
+            t('transactions.all'),
+            t('transactions.income'),
+            t('transactions.expense'),
+          ]}
+          onPress={onTabChanged}
+          activeTab={selectedTabIndex}
+          color={AppStyles.primary_color_3}
+          style={style.tabsStyle}
+        />
+      </Card>
+    );
+  };
 
   return (
     <View>
@@ -206,6 +313,7 @@ export const _AccountTransactions = (props: Props) => {
           <ActivityIndicator />
         ) : (
           <ListView
+            renderHeader={HeaderRender}
             data={data}
             isSectionList={false}
             onLoadMore={onLoadMore}
@@ -214,6 +322,21 @@ export const _AccountTransactions = (props: Props) => {
           />
         )
       }
+      {showFilter && (
+        <TransactionSearch
+          initialValues={{
+            sign: searchValues.current.sign,
+            selectedDateType: searchValues.current.selectedDateType,
+            dateFrom: searchValues.current.dateFrom,
+            dateTo: searchValues.current.dateTo,
+          }}
+          creditCardSearch={true}
+          onClose={() => {
+            setShowFilter(false);
+          }}
+          onSearch={onSearch}
+        />
+      )}
     </View>
   );
 };

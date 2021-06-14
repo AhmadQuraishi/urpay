@@ -38,6 +38,10 @@ class Constants {
     DEBIT: 'DEBIT',
     CREDIT: 'CREDIT',
   };
+  CREDIT_TRANSACTIONS_SIGNS = {
+    DEBIT: 'D',
+    CREDIT: 'C',
+  };
   REQUEST_MONEY_UPDATE_DETAILS_ACTIONS = {
     APPROVE: 'APPROVE',
     CANCEL: 'CANCEL',

@@ -432,6 +432,11 @@ export const en = {
     messages: {
       1: 'Not able to get devices list',
       2: 'Device has been removed successfully',
+      3: 'Card has been saved successfully',
+      4: 'Card has been deleted',
+      5: 'Are you sure you want to remove',
+      6: 'Card has been set primary',
+      7: 'Card has been updated successfully',
     },
   },
   authentication: {
@@ -3626,6 +3631,8 @@ export const en = {
     E801840: 'General Error',
     E801841: 'Failed to establish a backside connection',
     E801842: 'Failed to establish a backside connection',
+    E810612:
+      'Promotion Code not found. Please review code and reenter if necessary.',
     I000000: 'Successful operation',
     E099997: 'Wrong device OS type',
     E200994: 'Mandatory Headers Value Error.',

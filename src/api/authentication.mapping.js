@@ -643,7 +643,9 @@ class AuthenticationMapping {
   }
 
   async changeConsumerPasscodeReq(req: ChangeConsumerPasscodeReqType) {
-    const currentPass = await Util.Functions.RSAEncryption(req.currentPasscode);
+    // const currentPass = await Util.Functions.RSAEncryption(
+    //   req?.currentPasscode,
+    // );
     const newPass = await Util.Functions.RSAEncryption(req?.newPasscode);
     return {
       action: req.action,

@@ -49,11 +49,11 @@ export const CardRow = (props: Props) => {
     props.update(info);
   }, []);
   const setDefault = (value) => {
-    console.log('wegot the valuse', value);
+
     props.setDefault(props.element.savedCardId, value);
   };
   const updateNickname = () => {
-    console.log('we are', props);
+
     props.updateCardName(props.element.savedCardId);
   };
   const removeCard = () => {

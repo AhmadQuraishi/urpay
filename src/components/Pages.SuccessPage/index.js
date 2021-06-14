@@ -109,7 +109,7 @@ export const Pages_SuccessPage = (props: Props): any => {
           size={6}
           weight={'regular'}
           style={[style.bigText, {marginBottom: 10}]}>
-          {Util.Functions.DateTimeFormat(new Date(), true)}s
+          {Util.Functions.DateTimeFormat(new Date(), true)}
         </Text>
         {props.tabsActions && props.tabsActions.length > 1 ? (
           <TabsActions actions={props.tabsActions} />

@@ -32,6 +32,7 @@ import {CircleIconView} from '../../components/CircleIconView';
 import Text from '../../components/Text';
 import TextInputField from '../../components/inputFields/TextInputField';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import {useFocusEffect} from '@react-navigation/native';
 
 type Props = {
   selectedContact: string,
@@ -65,30 +66,33 @@ export const Chat_Item = (props: Props) => {
     };
   }, []);
 
-  React.useEffect(() => {
-    initialList();
-    clearUnRead();
-    reference
-      .child('messages')
-      .orderByChild('chatId')
-      .equalTo(returnChatId(phone, mobileNumber))
-      .limitToLast(1)
-      .on('child_added', (value) => {
-        //this is when we add messages
-        //this need to be change to the useState hooks
-        // messageList.current = value.val();
-        if (isInitiate.current) {
-          setMessageList((messageList) => [...messageList, value.val()]);
-          setNewMessageRead(value.val());
-          clearUnRead();
-        } else {
-          isInitiate.current = true;
-        }
-      });
-    return () => {
-      reference.child('messages').off('child_added');
-    };
-  }, []);
+  useFocusEffect(
+    React.useCallback(() => {
+      initialList();
+      clearUnRead();
+      reference
+        .child('messages')
+        .orderByChild('chatId')
+        .equalTo(returnChatId(phone, mobileNumber))
+        .limitToLast(1)
+        .on('child_added', (value) => {
+          //this is when we add messages
+          //this need to be change to the useState hooks
+          // messageList.current = value.val();
+          if (isInitiate.current || messageList.length === 0) {
+            setMessageList((messageList) => [...messageList, value.val()]);
+            setNewMessageRead(value.val());
+            clearUnRead();
+            isInitiate.current = true;
+          } else {
+            isInitiate.current = true;
+          }
+        });
+      return () => {
+        reference.child('messages').off('child_added');
+      };
+    }, []),
+  );
   const clearUnRead = async () => {
     console.log('doing ');
     const reference = database().ref(
@@ -436,7 +440,6 @@ export const Chat_Item = (props: Props) => {
           onRefresh={onRefresh}
           style={{width: '100%'}}
           data={messageList}
-          maxToRenderPerBatch={500}
           contentContainerStyle={{
             paddingTop: 30,
             paddingHorizontal: 10,

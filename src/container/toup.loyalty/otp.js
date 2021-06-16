@@ -32,9 +32,8 @@ type Props = {
   onSubmit: (pin: string) => Promise<any>,
 };
 export const Topup_OTP = (props: Props): * => {
-  const topupLoyalityContextState: TopupLoyalityContextType = React.useContext<TopupLoyalityContextType>(
-    TopupLoyalityContext,
-  );
+  const topupLoyalityContextState: TopupLoyalityContextType =
+    React.useContext<TopupLoyalityContextType>(TopupLoyalityContext);
   const reduxState: ReducerTypes = useSelector((state) => state);
   const passCodeModalRef = React.useRef();
   const {height} = Util.Functions.GetDeviceDimensions();

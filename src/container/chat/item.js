@@ -79,6 +79,7 @@ export const Chat_Item = (props: Props) => {
           //this is when we add messages
           //this need to be change to the useState hooks
           // messageList.current = value.val();
+          console.log('executed');
           if (isInitiate.current || messageList.length === 0) {
             setMessageList((messageList) => [...messageList, value.val()]);
             setNewMessageRead(value.val());
@@ -89,7 +90,13 @@ export const Chat_Item = (props: Props) => {
           }
         });
       return () => {
-        reference.child('messages').off('child_added');
+        console.log('this is executred now');
+        reference
+          .child('messages')
+          .orderByChild('chatId')
+          .equalTo(returnChatId(phone, mobileNumber))
+          .limitToLast(1)
+          .off('child_added');
       };
     }, []),
   );

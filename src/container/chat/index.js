@@ -46,7 +46,9 @@ export const Chat = (props) => {
       allUserList();
       return () => {
         reference
-          .child(`users/${reduxState.UserDetails.mobile}/contacts`)
+          .child('users')
+          .child(reduxState.UserDetails.mobile)
+          .child('contacts')
           .off('value');
       };
     }, []),

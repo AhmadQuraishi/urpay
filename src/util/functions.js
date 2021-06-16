@@ -2651,6 +2651,9 @@ class Functions {
   }
 
   LayoutAnimation(animationType: 'easeInEaseOut' | 'spring') {
+    if(Platform.OS === 'android'){
+      return;
+    }
     try {
       switch (animationType) {
         case 'easeInEaseOut':

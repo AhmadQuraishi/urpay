@@ -286,38 +286,38 @@ export const _AccountTransactions = (props: Props) => {
     },
   ];
   const onSelect = (code: string) => {
-    let list = selectedTransactionTypes;
-    let listCode;
-    let indexOfSelection = selectedTransactionTypes?.indexOf(code);
-    if (indexOfSelection > -1) {
-      list.slice(indexOfSelection, 1);
-    } else {
-      //list.push(code);
-    }
-    list.map((elm) => {
-      if (elm !== 'ALL') {
-        switch (elm) {
-          case 'ATM':
-            return (listCode = listCode.concat(
-              Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ATM,
-            ));
-          case 'E-Comm':
-            return (listCode = listCode.concat(
-              Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ECOM,
-            ));
-          case 'POS':
-            return (listCode = listCode.concat(
-              Util.Constants.CREDIT_CARD_TRANSACTION_CODES.POS,
-            ));
-        }
-      } else {
-        listCode = Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ALL;
-      }
-      console.log('____________________listCode');
-      console.log(listCode);
-      setSelectedTransactionTypes(listCode);
-    });
-    callAPI(1);
+    // let list = selectedTransactionTypes;
+    // let listCode;
+    // let indexOfSelection = selectedTransactionTypes?.indexOf(code);
+    // if (indexOfSelection > -1) {
+    //   list.slice(indexOfSelection, 1);
+    // } else {
+    //   //list.push(code);
+    // }
+    // list.map((elm) => {
+    //   if (elm !== 'ALL') {
+    //     switch (elm) {
+    //       case 'ATM':
+    //         return (listCode = listCode.concat(
+    //           Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ATM,
+    //         ));
+    //       case 'E-Comm':
+    //         return (listCode = listCode.concat(
+    //           Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ECOM,
+    //         ));
+    //       case 'POS':
+    //         return (listCode = listCode.concat(
+    //           Util.Constants.CREDIT_CARD_TRANSACTION_CODES.POS,
+    //         ));
+    //     }
+    //   } else {
+    //     listCode = Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ALL;
+    //   }
+    //   console.log('____________________listCode');
+    //   console.log(listCode);
+    //   setSelectedTransactionTypes(listCode);
+    // });
+    // callAPI(1);
   };
 
   const HeaderRender = () => {

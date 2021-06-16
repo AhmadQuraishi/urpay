@@ -30,11 +30,11 @@ import {Pages_LanguagesList} from '../../components/Pages.LanguagesList';
 type Props = {
   show: boolean,
   close: () => void,
+  showForget: boolean,
 };
 export const MoreOptions = (props: Props): any => {
-  const [showLanguageSelection, setShowLanguageSelection] = React.useState(
-    false,
-  );
+  const [showLanguageSelection, setShowLanguageSelection] =
+    React.useState(false);
   const {t} = useTranslation();
   const reduxState: ReducerTypes = useSelector((state) => state);
   const dispatch = useDispatch();
@@ -117,14 +117,16 @@ export const MoreOptions = (props: Props): any => {
             isFocused={false}
             iconName={'Language'}
           />
-          <Navigation_MoreNav_Item
-            index={-1}
-            onPress={logout}
-            label={t('loginWithCamera.forgetMe')}
-            route={{}}
-            isFocused={false}
-            iconName={'Logout'}
-          />
+          {props.showForget && (
+            <Navigation_MoreNav_Item
+              index={-1}
+              onPress={logout}
+              label={t('loginWithCamera.forgetMe')}
+              route={{}}
+              isFocused={false}
+              iconName={'Logout'}
+            />
+          )}
         </PageContainer>
         <View style={[style.versionContainer]}>
           <Text size={3} style={{color: AppStyles.base_color_3}}>
@@ -138,4 +140,8 @@ export const MoreOptions = (props: Props): any => {
       )}
     </Modal>
   );
+};
+
+MoreOptions.defaultProps = {
+  showForget: true,
 };

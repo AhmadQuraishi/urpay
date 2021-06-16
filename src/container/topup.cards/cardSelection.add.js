@@ -51,18 +51,6 @@ export const _AddNewCard = (props: Props): * => {
   };
   React.useEffect(() => {
     const eventListener = DeviceEventEmitter.addListener('eventKey', onCancel);
-    // const keyboardDidShowListener = Keyboard.addListener(
-    //   'keyboardDidShow',
-    //   () => {setBtnBottomMargin(0)
-    //
-    // );
-    const keyboardDidHideListener = Keyboard.addListener(
-      'keyboardDidHide',
-      () => {
-        Util.Functions.LayoutAnimation('easeInEaseOut');
-        setBtnBottomMargin(30);
-      },
-    );
 
     return () => {
       eventListener.remove();
@@ -164,20 +152,19 @@ export const _AddNewCard = (props: Props): * => {
       validateSchema={Util.FormValidations.addCard}>
       {({handleSubmit, isSubmitting, values, setFieldValue}) => {
         return (
-          <ScrollView style={{}}>
-            <FormBody
-              handleKeyboard={false}
-              backgroundColor={'transparent'}
-              containerStyle={{padding: 0}}>
-              <Card style={{margin: 0}}>
-                <Button_Icon
-                  icon={'Cancel'}
-                  color={AppStyles.primary_color_3}
-                  size={15}
-                  style={style.closeButton}
-                  onPress={onCancel}
-                />
-
+          <FormBody
+            handleKeyboard={Platform.OS === 'ios' ? true : false}
+            backgroundColor={'transparent'}
+            containerStyle={{padding: 0}}>
+            <Card style={{margin: 0}}>
+              <Button_Icon
+                icon={'Cancel'}
+                color={AppStyles.primary_color_3}
+                size={15}
+                style={style.closeButton}
+                onPress={onCancel}
+              />
+              <KeyboardAvoidingView enabled={false} keyboardVerticalOffset={0}>
                 <Field
                   name={'cardHolderName'}
                   component={InputField}
@@ -276,17 +263,17 @@ export const _AddNewCard = (props: Props): * => {
                     />
                   </View>
                 )}
-              </Card>
-              <Button
-                label={'Submit'}
-                action={handleSubmit}
-                disabled={isSubmitting}
-                loading={isSubmitting}
-                type={'primary'}
-                style={{marginTop: 30}}
-              />
-            </FormBody>
-          </ScrollView>
+              </KeyboardAvoidingView>
+            </Card>
+            <Button
+              label={'Submit'}
+              action={handleSubmit}
+              disabled={isSubmitting}
+              loading={isSubmitting}
+              type={'primary'}
+              style={{marginTop: 30}}
+            />
+          </FormBody>
         );
       }}
     </Form>

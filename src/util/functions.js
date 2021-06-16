@@ -2650,17 +2650,32 @@ class Functions {
     }
   }
 
-  LayoutAnimation(animationType: 'easeInEaseOut' | 'spring') {
-    if(Platform.OS === 'android'){
-      return;
-    }
+  LayoutAnimation(animationType: 'easeInEaseOut' | 'spring',noScrollView=false) {
     try {
       switch (animationType) {
         case 'easeInEaseOut':
-          LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+          LayoutAnimation.configureNext({
+            duration: 300,
+            create: {
+              type: LayoutAnimation.Types.easeInEaseOut,
+              property: LayoutAnimation.Properties.opacity,
+            },
+            update: { type: LayoutAnimation.Types.easeInEaseOut },
+          });
           break;
         case 'spring':
-          LayoutAnimation.configureNext(LayoutAnimation.Presets.spring);
+          if(noScrollView){
+            LayoutAnimation.configureNext(LayoutAnimation.Presets.spring)
+          }
+          else{
+          LayoutAnimation.configureNext({
+            duration: 300,
+            create: {
+              type: LayoutAnimation.Types.spring,
+              property: LayoutAnimation.Properties.opacity,
+            },
+            update: { type: LayoutAnimation.Types.spring },
+          });}
           break;
       }
     } catch (e) {

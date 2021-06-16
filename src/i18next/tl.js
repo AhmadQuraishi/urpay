@@ -60,6 +60,7 @@ export const tl = {
     skip: 'Skip',
     cashWithdrawal: 'Cash Withdrawal',
     scanCard: 'Scan Your Card',
+    shop: 'Shop',
     transactionRequestType: {
       PAY: 'PAY WALLET',
       PAY_WALLET: 'PAY WALLET',
@@ -295,7 +296,7 @@ export const tl = {
       3: 'Card has been saved successfully',
       4: 'the card has been deleted',
       5: 'Are you sure you want to remove',
-      6:'card has been set primary',
+      6: 'card has been set primary',
       7: 'card has been updated successfully',
     },
   },

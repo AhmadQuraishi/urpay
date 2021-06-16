@@ -59,6 +59,7 @@ export const ur = {
     skip: 'Skip',
     cashWithdrawal: 'Cash Withdrawal',
     scanCard: 'Scan Your Card',
+    shop: 'Shop',
     transactionRequestType: {
       PAY: 'ادائیگی والیٹ',
       PAY_WALLET: 'ادائیگی والیٹ',
@@ -292,7 +293,7 @@ export const ur = {
       3: 'Card has been saved successfully',
       4: 'the card has been deleted',
       5: 'Are you sure you want to remove',
-      6:'card has been set primary',
+      6: 'card has been set primary',
       7: 'card has been updated successfully',
     },
   },

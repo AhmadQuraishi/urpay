@@ -267,24 +267,24 @@ export const _AccountTransactions = (props: Props) => {
       />
     );
   };
-  const transactionTypesFilter = [
-    {
-      label: 'All',
-      value: Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ALL,
-    },
-    {
-      label: 'ATM',
-      value: Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ATM,
-    },
-    {
-      label: 'E-Comm',
-      value: Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ECOM,
-    },
-    {
-      label: 'POS',
-      value: Util.Constants.CREDIT_CARD_TRANSACTION_CODES.POS,
-    },
-  ];
+  // const transactionTypesFilter = [
+  //   {
+  //     label: 'All',
+  //     value: Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ALL,
+  //   },
+  //   {
+  //     label: 'ATM',
+  //     value: Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ATM,
+  //   },
+  //   {
+  //     label: 'E-Comm',
+  //     value: Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ECOM,
+  //   },
+  //   {
+  //     label: 'POS',
+  //     value: Util.Constants.CREDIT_CARD_TRANSACTION_CODES.POS,
+  //   },
+  // ];
   const onSelect = (code: string) => {
     // let list = selectedTransactionTypes;
     // let listCode;

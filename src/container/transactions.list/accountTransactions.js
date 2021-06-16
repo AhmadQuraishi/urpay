@@ -31,6 +31,7 @@ export const _AccountTransactions = (props: Props) => {
   const [data, setData] = React.useState(null);
   const [selectedTabIndex, setSelectedTabIndex] = React.useState(0);
   const [showFilter, setShowFilter] = React.useState(false);
+  const [checked, setChecked] = React.useState([]);
   const dispatch = useDispatch();
   const navigation = useNavigation();
   //used to show the loader over the page(on clear all for example)

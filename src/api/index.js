@@ -107,6 +107,7 @@ class API extends _APIErrorCodes {
         cardsToken: header['x-list-vpan-token'.toLowerCase()],
         cardEncryption: header['X-Encryption-Key'.toLowerCase()],
         moneygramSignature: header['X-Payload-Signature'.toLowerCase()],
+        xPrivilegeToken: header['X-Privilege-Token'.toLowerCase()],
       };
     } else {
       return {};
@@ -122,7 +123,6 @@ class API extends _APIErrorCodes {
     config: any = {},
   ) {
     let request;
-
 
     const URL = (() => {
       if (!apiURL.type) {

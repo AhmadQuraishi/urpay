@@ -48,6 +48,8 @@ export const _AccountTransactions = (props: Props) => {
   });
 
   React.useEffect(() => {
+    console.log('props.cardDetails');
+    console.log(props.cardDetails);
     const {pageNumber} = pageDetails.current;
     callAPI(pageNumber);
 
@@ -67,7 +69,9 @@ export const _AccountTransactions = (props: Props) => {
       }
 
       const response = await API.API_Calls.Cards.creditCardTransactionsInquiry({
-        cardId: props.cardId,
+        cardId: searchValues.current.type
+          ? searchValues.current.type
+          : props.cardId,
         pageSize: pageDetails.current.recordPerPage,
         //pageDetails.current.pageNumber,
         pageNumber: pageNumber,
@@ -334,12 +338,14 @@ export const _AccountTransactions = (props: Props) => {
             selectedDateType: searchValues.current.selectedDateType,
             dateFrom: searchValues.current.dateFrom,
             dateTo: searchValues.current.dateTo,
+            type: searchValues.current.type,
           }}
           creditCardSearch={true}
           onClose={() => {
             setShowFilter(false);
           }}
           onSearch={onSearch}
+          cardList={props.cardDetails}
         />
       )}
     </View>

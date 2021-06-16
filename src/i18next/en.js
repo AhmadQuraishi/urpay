@@ -619,6 +619,7 @@ export const en = {
     },
   },
   cards: {
+    cardNumber: 'Card Number',
     cards: 'Card',
     verificationCode: 'Verification Code',
     oldPinCode: 'Old PIN code',

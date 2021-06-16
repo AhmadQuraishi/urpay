@@ -24,6 +24,7 @@ export type SearchValuesType = {
   selectedDateType: 'today' | 'yesterday' | 'last7Dasy' | 'dateRange',
   sign: string,
   creditCardSearch: boolean, //to decide weather to show the transaction type search or searching by the credit card number
+  cardList?: Array,
 };
 type Props = {
   initialValues: SearchValuesType,
@@ -39,7 +40,15 @@ export const TransactionSearch = (props: Props) => {
   /**
    * Get transaction type based on the sign, all/credit/debit
    */
-  const getCardsList = () => {};
+  const getCardsList = () => {
+    let list = props.cardList.map((elm) => {
+      return {
+        label: elm.cardDetails.responseCardIdentifier.maskedPan,
+        value: elm.cardDetails.responseCardIdentifier.vPan,
+      };
+    });
+    return list;
+  };
   const getTransactionsListTypes = () => {
     let list;
     switch (props.initialValues.sign) {
@@ -127,7 +136,17 @@ export const TransactionSearch = (props: Props) => {
               backgroundColor={AppStyles.base_color_10}
               handleKeyboard={true}>
               <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
-                {props.creditCardSearch ? null : (
+                {props.creditCardSearch ? (
+                  <Field
+                    name={'type'}
+                    component={SelectInput}
+                    keyboardType={'numeric'}
+                    label={t('cards.cardNumber')}
+                    placeholder={t('transactions.select')}
+                    options={getCardsList()}
+                    style={{marginBottom: 20}}
+                  />
+                ) : (
                   <Field
                     name={'type'}
                     component={SelectInput}

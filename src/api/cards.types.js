@@ -886,6 +886,7 @@ export type CreditCardTransactionsInquiryReqType = {
   postedFlag?: boolean,
   creditDebitFlag?: string,
   mccList?: string,
+  CategoryCodeList?: string,
 };
 
 export type CreditCardTransactionsInquiryResType = {

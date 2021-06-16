@@ -245,14 +245,14 @@ const Profile = (props) => {
         name: 'profile.png',
         type: 'image/png',
       });
-      formData.append('userId', reduxState.UserDetails.consumerId);
 
       const uploadResponse = await API.API_Calls.General.updateProfileImg(
         formData,
       );
+      console.log("uploadResponse",uploadResponse);
       setSettingsItem(
         'profilePic',
-        `${uploadResponse.hash}${uploadResponse.ext}`,
+        `${uploadResponse[0].hash}${uploadResponse[0].ext}`,
       );
       setLoader(false);
       dispatch(SetToast('Upload successfully', 'success'));

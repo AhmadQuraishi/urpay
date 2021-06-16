@@ -40,7 +40,7 @@ export const _CardSelectionInput = (props: Props): * => {
   }, []);
 
   const selectCard = (element) => {
-    console.log('you shoose ', element);
+
     setSelectedCard(element);
     setIsOpen(false);
     props.cardInfo.current = {

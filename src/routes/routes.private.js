@@ -415,7 +415,7 @@ const PrivateRoutes = () => [
     name: 'Cards',
     component: TransactionsListRoutes,
     iconName: 'MarketPlace',
-    label: i18n.t('general.cards'),
+    label: i18n.t('general.accounts'),
     visible: true,
   },
   {
@@ -429,7 +429,7 @@ const PrivateRoutes = () => [
     name: 'TransactionList',
     component: TransactionsListRoutes,
     iconName: 'MarketPlace',
-    label: i18n.t('general.marketPlace'),
+    label: i18n.t('general.shop'),
     visible: true,
   },
 

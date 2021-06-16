@@ -21,6 +21,7 @@ import Card from '../../components/Card';
 import Icon from '../../components/Icons';
 import LinearGradient from 'react-native-linear-gradient';
 import {GradientContainer} from '../../components/GradientContainer';
+import {MoreOptions} from '../auth.login.withCamera/MoreOption';
 
 type Props = {
   navigation: any,
@@ -30,6 +31,8 @@ export const Registration = (props: Props) => {
   const dispatch = useDispatch();
   const {t} = useTranslation();
   const idRef = React.useRef();
+  const [showMoreOptions, setShowMoreOptions] = React.useState(false);
+
   const {width, height} = Dimensions.get('window');
   React.useEffect(() => {
     //clear flag in case the user cancel change mobile number
@@ -99,7 +102,9 @@ export const Registration = (props: Props) => {
       actions.setSubmitting(false);
     }
   };
-
+  const onMenuToggle = React.useCallback(async () => {
+    setShowMoreOptions(!showMoreOptions);
+  }, [showMoreOptions]);
   /**
    * handle form submit
    * @type {function(*, *): Promise<undefined>}
@@ -157,12 +162,11 @@ export const Registration = (props: Props) => {
         async (id, isSuccess) => {
           if (isSuccess) {
             try {
-              const response = await API.API_Calls.Authentication.validateMobileChange(
-                {
+              const response =
+                await API.API_Calls.Authentication.validateMobileChange({
                   consumerId: values.id,
                   newMobileNumber: mobile,
-                },
-              );
+                });
               if (response.withError === true) {
                 dispatch(
                   SetToast(API.getErrorMessage(response.errorCode), 'danger'),
@@ -235,6 +239,11 @@ export const Registration = (props: Props) => {
     <GradientContainer
       colors={AppStyles.gradiant_color_1}
       style={{width: '100%', height: '100%'}}>
+      <TouchableOpacity
+        style={{position: 'absolute', top: 15, left: 10, zIndex: 2}}
+        onPress={onMenuToggle}>
+        <Icon name={'side-menu'} width={30} height={30} fill={'#fff'} />
+      </TouchableOpacity>
       <Form
         initialValues={{mobile: '', id: ''}}
         onSubmit={onSubmit}
@@ -326,6 +335,11 @@ export const Registration = (props: Props) => {
           </FormBody>
         )}
       </Form>
+      <MoreOptions
+        showForget={false}
+        show={showMoreOptions}
+        close={onMenuToggle}
+      />
     </GradientContainer>
   );
 };

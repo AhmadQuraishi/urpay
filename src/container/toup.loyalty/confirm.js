@@ -79,8 +79,7 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
         dispatch(
           SetToast(API.getErrorMessage(response.errorCode), 'danger', false),
         );
-        topupLoyalityContextState.setPageName(null);
-        topupLoyalityContextState.setPageName(null);
+        props.setPageName(null);
       }
       props.onValidateFinish({
         fees: response.body.feeAmt.value,
@@ -93,7 +92,7 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
     } catch (e) {
       console.log(e);
       dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger', false));
-      topupLoyalityContextState.setPageName(null);
+      props.setPageName(null);
     }
   };
 
@@ -113,7 +112,7 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
         dispatch(
           SetToast(API.getErrorMessage(response.errorCode), 'danger', false),
         );
-        topupLoyalityContextState.setPageName(null);
+        props.setPageName(null);
       }
 
       props.onInitiate({
@@ -147,14 +146,14 @@ export const Topup_Loyalty_Confirm = (props: Props): React.Node => {
         dispatch(
           SetToast(API.getErrorMessage(response.errorCode), 'danger', false),
         );
-        topupLoyalityContextState.setPageName(null);
+        props.setPageName(null);
       } else {
-        topupLoyalityContextState.setPageName('otp');
+        props.setPageName('otp');
         // props.onSuccess(parseFloat(Util.Functions.MoneyFormatRemove(topupLoyalityContextState.selectedAmt)));
       }
     } catch (e) {
       dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger', false));
-      topupLoyalityContextState.setPageName(null);
+      props.setPageName(null);
     }
   };
 

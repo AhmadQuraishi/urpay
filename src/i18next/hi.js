@@ -57,6 +57,8 @@ export const hi = {
     perMonth: 'Month',
     split: 'Split',
     skip: 'Skip',
+    accountsDashbord: 'Accounts',
+    shop: 'Shop',
     cashWithdrawal: 'Cash Withdrawal',
     scanCard: 'Scan Your Card',
     transactionRequestType: {

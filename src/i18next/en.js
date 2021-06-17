@@ -87,6 +87,7 @@ export const en = {
     chat: 'Chat',
     close: 'Close',
     shop: 'Shop',
+    accountsDashbord: 'Accounts',
     purposeOfTransferLOV: {
       personal_transfer: 'Personal Transfer to Individual',
       transfer_to_family: 'Transfer to Family or Friends',

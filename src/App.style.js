@@ -72,8 +72,8 @@ class AppStyles {
   page_padding = 15;
   card_border_radius = 10;
   tabs_height = hasNotch()
-    ? 90 + platformTabHandel()
-    : 70 + platformTabHandel();
+    ? 70 + platformTabHandel()
+    : 60 + platformTabHandel();
 
   shadow(size?: number = 2) {
     return {

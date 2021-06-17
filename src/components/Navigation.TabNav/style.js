@@ -9,7 +9,7 @@ const style = StyleSheet.create({
     width: '100%',
     flexDirection: 'row',
     backgroundColor: AppStyles.body_bg_color_5,
-    paddingTop: 15,
+    paddingTop: 10,
   },
   shadow: {
     shadowColor: AppStyles.base_color_6,

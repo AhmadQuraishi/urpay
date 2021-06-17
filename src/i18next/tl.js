@@ -61,6 +61,7 @@ export const tl = {
     cashWithdrawal: 'Cash Withdrawal',
     scanCard: 'Scan Your Card',
     shop: 'Shop',
+    accountsDashbord: 'Accounts',
     transactionRequestType: {
       PAY: 'PAY WALLET',
       PAY_WALLET: 'PAY WALLET',

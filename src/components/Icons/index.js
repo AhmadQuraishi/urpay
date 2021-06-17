@@ -159,7 +159,8 @@ import ArrowUpOverLine from '../../assets/icons/16-Send.svg';
 import Details from '../../assets/icons/21-Details.svg';
 import Card from '../../assets/icons/22-Cards.svg';
 import DeleteCan from '../../assets/icons/23-Del.svg';
-
+import Accounts2 from '../../assets/icons/24-Account.svg';
+import Shop from '../../assets/icons/24-Shop.svg';
 type Props = {
   name: string,
   width: number,
@@ -1294,6 +1295,48 @@ function Icon(props: Props): any {
     case 'AddCurrenciesList':
       return (
         <AddCurrenciesList
+          {...props}
+          width={width}
+          height={height}
+          fill={fill}
+          style={[style]}
+        />
+      );
+
+    case 'Shop':
+      return (
+        <Shop
+          {...props}
+          width={width}
+          height={height}
+          fill={fill}
+          style={[style]}
+        />
+      );
+    case 'Accounts2':
+      return (
+        <Accounts2
+          {...props}
+          width={width}
+          height={height}
+          fill={fill}
+          style={[style]}
+        />
+      );
+
+    case 'Shop':
+      return (
+        <Shop
+          {...props}
+          width={width}
+          height={height}
+          fill={fill}
+          style={[style]}
+        />
+      );
+    case 'Accounts2':
+      return (
+        <Accounts2
           {...props}
           width={width}
           height={height}

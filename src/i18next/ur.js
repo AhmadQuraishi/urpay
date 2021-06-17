@@ -60,6 +60,7 @@ export const ur = {
     cashWithdrawal: 'Cash Withdrawal',
     scanCard: 'Scan Your Card',
     shop: 'Shop',
+    accountsDashbord: 'Accounts',
     transactionRequestType: {
       PAY: 'ادائیگی والیٹ',
       PAY_WALLET: 'ادائیگی والیٹ',

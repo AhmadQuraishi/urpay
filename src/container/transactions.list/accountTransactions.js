@@ -83,7 +83,7 @@ export const _AccountTransactions = (props: Props) => {
         ),
         transactionDateTo: searchValues.current.dateTo?.format('YYYY-MM-DD'),
         creditDebitFlag: searchValues.current.sign,
-        CategoryCodeList: searchValues.current.sign.`${searchValues.current.cardNumber}`,
+       // CategoryCodeList: searchValues.current.sign.`${searchValues.current.cardNumber}`,
       });
       console.log(response.body.CreditCardTransactionList);
       if (response.withError === true) {

@@ -298,44 +298,11 @@ export const Card_Details = (props: Props) => {
                   }
                   cardDetails={cardsDetails}
                   cardAuth={cardAuth}
-                  //     .cardAuthorizationParameter}
-                  // atm={
-                  //   cardsDetails.cardDetailsList[0].cardDetails
-                  //     .cardAuthorizationParameters[0]?.position === '1'
-                  //     ? cardsDetails.cardDetailsList[0].cardDetails
-                  //         .cardAuthorizationParameters[0].value
-                  //     : cardsDetails.cardDetailsList[0].cardDetails
-                  //         .cardAuthorizationParameters[0].value
-                  // }
-                  // eComm={
-                  //   cardsDetails.cardDetailsList[0].cardDetails
-                  //     .cardAuthorizationParameters[1]?.position === '3'
-                  //     ? cardsDetails.cardDetailsList[0].cardDetails
-                  //         .cardAuthorizationParameters[1].value
-                  //     : cardsDetails.cardDetailsList[0].cardDetails
-                  //         .cardAuthorizationParameters[0].value
-                  // }
                   navigation={props.navigation}
                   locked={locked}
                   disabled={disabled}
                 />
               ) : null}
-              {/*{cardsDetails ? (*/}
-              {/*  <CardNew*/}
-              {/*    onPress={() => {}}*/}
-              {/*    cardNum={*/}
-              {/*      cardsDetails.cardDetailsList[0].cardDetails*/}
-              {/*        .responseCardIdentifier.vPan*/}
-              {/*    }*/}
-              {/*    expireyDate={*/}
-              {/*      cardsDetails.cardDetailsList[0].cardDetails.expiryDate*/}
-              {/*    }*/}
-              {/*    cardHolderName={*/}
-              {/*      cardsDetails.cardDetailsList[0].cardDetails.embossingName*/}
-              {/*    }*/}
-              {/*    securityCode={'888'}*/}
-              {/*  />*/}
-              {/*) : null}*/}
             </View>
           </>
         ) : (

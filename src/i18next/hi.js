@@ -79,6 +79,7 @@ export const hi = {
       SEND_MONEY: 'पैसे भेजो',
       COUT_BANK_ACCOUNT: 'बैंक खाता',
       PARTNER: 'साथी',
+      shop: 'Shop',
     },
     messages: {
       1: 'This field is required',

@@ -210,7 +210,7 @@ export const Chat = (props) => {
     );
   };
   const renderRow = ({item}) => {
-    console.log('here is item', item.status);
+    console.log('here is item', item.img);
     console.log(
       'heris the itm',
       item.sender == reduxState.UserDetails.mobile,

@@ -35,6 +35,10 @@ export const _AccountTransactions = (props: Props) => {
   const dispatch = useDispatch();
   const navigation = useNavigation();
   //used to show the loader over the page(on clear all for example)
+  const [
+    selectedTransactionTypes,
+    setSelectedTransactionTypes,
+  ] = React.useState([]);
 
   const [isLoaderShowing, setIsLoaderShowing] = React.useState(false);
   const searchValues = React.useRef<SearchValuesType>({});
@@ -49,8 +53,6 @@ export const _AccountTransactions = (props: Props) => {
   });
 
   React.useEffect(() => {
-    console.log('props.cardDetails');
-    console.log(props.cardDetails);
     const {pageNumber} = pageDetails.current;
     callAPI(pageNumber);
 
@@ -81,9 +83,7 @@ export const _AccountTransactions = (props: Props) => {
         ),
         transactionDateTo: searchValues.current.dateTo?.format('YYYY-MM-DD'),
         creditDebitFlag: searchValues.current.sign,
-        CategoryCodeList: selectedTransactionTypes
-          ? selectedTransactionTypes
-          : undefined,
+        CategoryCodeList: searchValues.current.sign.`${searchValues.current.cardNumber}`,
       });
       console.log(response.body.CreditCardTransactionList);
       if (response.withError === true) {
@@ -204,6 +204,7 @@ export const _AccountTransactions = (props: Props) => {
       searchValues.current.dateTo = dateTo;
       searchValues.current.dateFrom = dateFrom;
       searchValues.current.txnType = values.type;
+      searchValues.current.cardNumber = values.cardNumber;
       await callAPI(0);
     },
     [searchValues.current],
@@ -267,59 +268,6 @@ export const _AccountTransactions = (props: Props) => {
       />
     );
   };
-  // const transactionTypesFilter = [
-  //   {
-  //     label: 'All',
-  //     value: Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ALL,
-  //   },
-  //   {
-  //     label: 'ATM',
-  //     value: Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ATM,
-  //   },
-  //   {
-  //     label: 'E-Comm',
-  //     value: Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ECOM,
-  //   },
-  //   {
-  //     label: 'POS',
-  //     value: Util.Constants.CREDIT_CARD_TRANSACTION_CODES.POS,
-  //   },
-  // ];
-  const onSelect = (code: string) => {
-    // let list = selectedTransactionTypes;
-    // let listCode;
-    // let indexOfSelection = selectedTransactionTypes?.indexOf(code);
-    // if (indexOfSelection > -1) {
-    //   list.slice(indexOfSelection, 1);
-    // } else {
-    //   //list.push(code);
-    // }
-    // list.map((elm) => {
-    //   if (elm !== 'ALL') {
-    //     switch (elm) {
-    //       case 'ATM':
-    //         return (listCode = listCode.concat(
-    //           Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ATM,
-    //         ));
-    //       case 'E-Comm':
-    //         return (listCode = listCode.concat(
-    //           Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ECOM,
-    //         ));
-    //       case 'POS':
-    //         return (listCode = listCode.concat(
-    //           Util.Constants.CREDIT_CARD_TRANSACTION_CODES.POS,
-    //         ));
-    //     }
-    //   } else {
-    //     listCode = Util.Constants.CREDIT_CARD_TRANSACTION_CODES.ALL;
-    //   }
-    //   console.log('____________________listCode');
-    //   console.log(listCode);
-    //   setSelectedTransactionTypes(listCode);
-    // });
-    // callAPI(1);
-  };
-
   const HeaderRender = () => {
     return (
       <Card style={style.mainContainer}>
@@ -350,9 +298,29 @@ export const _AccountTransactions = (props: Props) => {
           style={style.tabsStyle}
         />
         {/*<View style={{flexDirection: 'row'}}>*/}
-        {/*  <Text>ECOMM</Text>*/}
-        {/*  <Text>POS</Text>*/}
-        {/*  <Text>ATMTransaction</Text>*/}
+        {/*  <ScrollView horizontal={true} style={{}}>*/}
+        {/*    {transactionTypesFilter.map((elm) => {*/}
+        {/*      return (*/}
+        {/*        <TouchableOpacity*/}
+        {/*          onPress={() => onSelect(elm.label)}*/}
+        {/*          style={{*/}
+        {/*            backgroundColor: AppStyles.primary_color_3,*/}
+        {/*            borderColor: AppStyles.primary_color_4,*/}
+        {/*            borderWidth: 1,*/}
+        {/*            borderRadius: 10,*/}
+        {/*            paddingHorizontal: 20,*/}
+        {/*            paddingVertical: 10,*/}
+        {/*            margin: 5,*/}
+        {/*          }}>*/}
+        {/*          <View>*/}
+        {/*            <Text color={AppStyles.primary_color_4}>{elm.label}</Text>*/}
+        {/*          </View>*/}
+        {/*        </TouchableOpacity>*/}
+        {/*      );*/}
+        {/*    })}*/}
+        {/*//kfvemvk*/}
+
+        {/*  </ScrollView>*/}
         {/*</View>*/}
       </Card>
     );
@@ -396,6 +364,7 @@ export const _AccountTransactions = (props: Props) => {
             dateFrom: searchValues.current.dateFrom,
             dateTo: searchValues.current.dateTo,
             type: searchValues.current.type,
+            cardNumber:searchValues.current.type,
           }}
           creditCardSearch={true}
           onClose={() => {

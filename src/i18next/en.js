@@ -658,6 +658,10 @@ export const en = {
     paymentControl: 'Payment Control',
     cardStatus: 'Card Status',
     cancelReason: 'Cancellation Reason',
+    ATM: 'ATM',
+    ALL: 'All',
+    POS: 'POS',
+    ECOM: 'E-Comm',
     messages: {
       1: 'Please enter the code sent to mobile number',
       2: 'Please set your 4 digit pin code',

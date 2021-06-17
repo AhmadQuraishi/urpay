@@ -21,6 +21,7 @@ export type SearchValuesType = {
   dateFrom?: string,
   dateTo?: string,
   type?: string,
+  cardNumber?:string,
   selectedDateType: 'today' | 'yesterday' | 'last7Dasy' | 'dateRange',
   sign: string,
   creditCardSearch: boolean, //to decide weather to show the transaction type search or searching by the credit card number
@@ -49,6 +50,20 @@ export const TransactionSearch = (props: Props) => {
     });
     return list;
   };
+
+  const getCardsTransaction = () => {
+    let list = [
+      Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES.ALL,
+      Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES.ECOM,
+      Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES.ATM,
+      Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES.POS,
+    ];
+    return list.map((x) => ({
+      label: t(`cards.${x}`),
+      value: x,
+    }));
+  };
+
   const getTransactionsListTypes = () => {
     let list;
     switch (props.initialValues.sign) {
@@ -137,15 +152,26 @@ export const TransactionSearch = (props: Props) => {
               handleKeyboard={true}>
               <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
                 {props.creditCardSearch ? (
-                  <Field
-                    name={'type'}
-                    component={SelectInput}
-                    keyboardType={'numeric'}
-                    label={t('cards.cardNumber')}
-                    placeholder={t('transactions.select')}
-                    options={getCardsList()}
-                    style={{marginBottom: 20}}
-                  />
+                  <>
+                    <Field
+                      name={'type'}
+                      component={SelectInput}
+                      keyboardType={'numeric'}
+                      label={t('transactions.transactionType')}
+                      placeholder={t('transactions.select')}
+                      options={getCardsTransaction()}
+                      style={{marginBottom: 20}}
+                    />
+                    <Field
+                      name={'cardNumber'}
+                      component={SelectInput}
+                      keyboardType={'numeric'}
+                      label={t('cards.cardNumber')}
+                      placeholder={t('transactions.select')}
+                      options={getCardsList()}
+                      style={{marginBottom: 20}}
+                    />
+                  </>
                 ) : (
                   <Field
                     name={'type'}

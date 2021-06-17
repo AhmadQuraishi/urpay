@@ -61,7 +61,12 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
   DATE_FORMAT = 'DD/MM/YYYY';
   TIME_FORMAT = 'hh:mm A';
   DATE_TIME_FORMAT = `${this.DATE_FORMAT} ${this.TIME_FORMAT}`;
-
+  CREDIT_TRANSACTION_REQUEST_TYPES = {
+    ALL: 'ALL',
+    ECOM: 'ECOM',
+    ATM: 'ATM',
+    POS: 'POS',
+  };
   //used in wallet to wallet transfer call
   TRANSACTION_REQUEST_TYPES = {
     PAY: 'PAY_WALLET',

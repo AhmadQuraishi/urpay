@@ -64,16 +64,38 @@ export const _AccountTransactions = (props: Props) => {
       refreshList.remove();
     };
   }, []);
+  const switchType = (type) => {
+    switch (type) {
+      case 'ALL':
+        return Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES_LIST.ALL;
+        break;
+      case 'ECOM':
+        return Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES_LIST.ECOM;
+        break;
+      case 'ATM':
+        return Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES_LIST.ATM;
+        break;
+      case 'POS':
+        return Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES_LIST.POS;
+        break;
+      default:
+        return Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES_LIST.ALL;
+
+      // code block
+    }
+  };
 
   const callAPI = async (pageNumber = 1) => {
     try {
       if (pageNumber === 0) {
         setData(null);
       }
+      let type = switchType(searchValues.current.txnType);
+      console.log('WHY IS IT NOT SHOWING', type[0]);
 
       const response = await API.API_Calls.Cards.creditCardTransactionsInquiry({
-        cardId: searchValues.current.type
-          ? searchValues.current.type
+        cardId: searchValues.current.cardNumber
+          ? searchValues.current.cardNumber
           : props.cardId,
         pageSize: pageDetails.current.recordPerPage,
         //pageDetails.current.pageNumber,
@@ -83,8 +105,9 @@ export const _AccountTransactions = (props: Props) => {
         ),
         transactionDateTo: searchValues.current.dateTo?.format('YYYY-MM-DD'),
         creditDebitFlag: searchValues.current.sign,
-       // CategoryCodeList: searchValues.current.sign.`${searchValues.current.cardNumber}`,
+        CategoryCodeList: type[0],
       });
+
       console.log(response.body.CreditCardTransactionList);
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -364,7 +387,7 @@ export const _AccountTransactions = (props: Props) => {
             dateFrom: searchValues.current.dateFrom,
             dateTo: searchValues.current.dateTo,
             type: searchValues.current.type,
-            cardNumber:searchValues.current.type,
+            cardNumber: searchValues.current.type,
           }}
           creditCardSearch={true}
           onClose={() => {

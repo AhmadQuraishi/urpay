@@ -31,6 +31,8 @@ import {Section_Container} from '../../components/Section.Container';
 import Icon from '../../components/Icons';
 import Text from '../../components/Text';
 import {Cards_Info} from '../cards.info';
+import Card from '../../components/Card';
+import {CircleIconView} from '../../components/CircleIconView';
 
 type Props = {
   vPan: string,
@@ -337,6 +339,41 @@ export const Card_Details = (props: Props) => {
               {/*  />*/}
               {/*) : null}*/}
             </View>
+            <Card
+              onPress={() => {}}
+              style={{
+                marginBottom: 10,
+                paddingVertical: 20,
+                paddingHorizontal: 10,
+                flexDirection: 'row',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+              }}>
+              {/*<CircleIconView*/}
+              {/*  type={}*/}
+              {/*  size={}*/}
+              {/*  withShadow={false}></CircleIconView>*/}
+              <View>
+                <Text
+                  size={6}
+                  type={'label'}
+                  style={{color: AppStyles.supporting_color_4}}>
+                  {t('cards.setPinCode')}
+                </Text>
+                <Text
+                  size={6}
+                  type={'label'}
+                  style={{color: AppStyles.supporting_color_4}}>
+                  {t('cards.setCardPin')}
+                </Text>
+              </View>
+              <Icon
+                name={'RightArrow'}
+                width={20}
+                height={20}
+                fill={AppStyles.primary_color_3}
+              />
+            </Card>
           </>
         ) : (
           <ActivityIndicator />

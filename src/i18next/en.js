@@ -663,6 +663,8 @@ export const en = {
     ALL: 'All',
     POS: 'POS',
     ECOM: 'E-Comm',
+    setPinCode: 'Secure your card by setting your PIN',
+    setCardPin: 'Set card PIN',
     messages: {
       1: 'Please enter the code sent to mobile number',
       2: 'Please set your 4 digit pin code',

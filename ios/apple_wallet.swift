@@ -79,8 +79,8 @@ extension AppleWallet: PKAddPaymentPassViewControllerDelegate {
             certificatesList.append(key.base64EncodedString());
         }
         let result :NSDictionary=[
-            "nonce":nonce.base64EncodedString(),
-            "nonceSignature":nonceSignature.base64EncodedString(),
+            "nonce":nonce.hexEncodedString(),
+            "nonceSignature":nonceSignature.hexEncodedString(),
             "certificates":certificatesList
         ]
         self.resultCallback!([result]);
@@ -95,5 +95,18 @@ extension AppleWallet: PKAddPaymentPassViewControllerDelegate {
         let delegate = UIApplication.shared.delegate as? AppDelegate
         delegate?.window.rootViewController?.dismiss(animated: true, completion: nil)
         // This method will be called when enroll process ends (with success / error)
+    }
+}
+
+
+extension Data {
+    struct HexEncodingOptions: OptionSet {
+        let rawValue: Int
+        static let upperCase = HexEncodingOptions(rawValue: 1 << 0)
+    }
+
+    func hexEncodedString(options: HexEncodingOptions = []) -> String {
+        let format = options.contains(.upperCase) ? "%02hhX" : "%02hhx"
+        return self.map { String(format: format, $0) }.joined()
     }
 }

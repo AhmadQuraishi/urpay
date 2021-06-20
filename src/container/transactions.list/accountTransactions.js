@@ -79,7 +79,7 @@ export const _AccountTransactions = (props: Props) => {
         return Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES_LIST.POS;
         break;
       default:
-        return Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES_LIST.ALL;
+        return [];
 
       // code block
     }
@@ -104,7 +104,7 @@ export const _AccountTransactions = (props: Props) => {
         ),
         transactionDateTo: searchValues.current.dateTo?.format('YYYY-MM-DD'),
         creditDebitFlag: searchValues.current.sign,
-        CategoryCodeList: type[0],
+        CategoryCodeList: type[0] ? type[0] : null,
       });
 
       console.log(response.body.CreditCardTransactionList);

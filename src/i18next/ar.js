@@ -64,6 +64,7 @@ export const ar = {
     scanCard: 'Scan Your Card',
     chat: 'Chat',
     shop: 'Shop',
+    accountsDashbord: 'الحسابات',
     transactionRequestType: {
       PAY: ' مدفوعات المحفظة',
       PAY_WALLET: ' مدفوعات المحفظة',

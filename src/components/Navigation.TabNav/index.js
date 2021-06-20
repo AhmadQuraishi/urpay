@@ -150,23 +150,23 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
               style={{flex: 1, alignItems: 'center'}}>
               <View
                 style={{
-                  width: 45,
-                  height: 45,
+                  width: 30,
+                  height: 30,
                   alignItems: 'center',
                   justifyContent: 'center',
                   backgroundColor: AppStyles.primary_color_2,
-                  borderRadius: 45 / 2,
-                  marginTop: -10,
+                  borderRadius: 35 / 2,
+                  marginTop: 0,
                 }}>
                 <Icon
                   name={iconName}
                   fill={AppStyles.base_color_10}
-                  width={20}
-                  height={20}
+                  width={15}
+                  height={15}
                 />
               </View>
               <Text
-                size={2}
+                size={1}
                 weight={isFocused ? 'regular' : 'light'}
                 style={[
                   {
@@ -188,20 +188,23 @@ const TabNavigationContent = ({state, descriptors, navigation, ...props}) => {
               onPress={onPress.bind(this, index)}
               style={{flex: 1, alignItems: 'center'}}>
               <Icon
-                name={isFocused ? `${iconName}_Filled` : iconName}
-                fill={AppStyles.primary_color_2}
-                width={30}
-                height={30}
+                style={{marginTop: 6}}
+                name={iconName}
+                fill={
+                  isFocused ? AppStyles.primary_color_2 : AppStyles.base_color_7
+                }
+                width={20}
+                height={20}
               />
               <Text
-                size={2}
+                size={1}
                 weight={isFocused ? 'regular' : 'light'}
                 style={[
                   {
-                    marginTop: 10,
+                    marginTop: 5,
                     color: isFocused
                       ? AppStyles.primary_color_2
-                      : AppStyles.base_color_4,
+                      : AppStyles.base_color_7,
                     textAlign: 'center',
                   },
                 ]}>

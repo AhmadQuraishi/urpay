@@ -35,7 +35,7 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
           easing: Easing.elastic(1),
           useNativeDriver: true,
         }).start(() => {
-          Util.Functions.LayoutAnimation('spring');
+          Util.Functions.LayoutAnimation('spring',true);
           setShowContent(true);
         });
         break;
@@ -46,14 +46,14 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
           easing: Easing.elastic(1),
           useNativeDriver: true,
         }).start(() => {
-          Util.Functions.LayoutAnimation('spring');
+          Util.Functions.LayoutAnimation('spring',true);
           setShowContent(true);
         });
     }
   }, [TopupOptionsContextState.topupOptions.selectedTopupOption]);
 
   const onClose = () => {
-    Util.Functions.LayoutAnimation('spring');
+    Util.Functions.LayoutAnimation('spring',true);;
     setShowContent(false);
     Animated.parallel([
       Animated.timing(animation1Ref, {

@@ -51,23 +51,9 @@ export const _AddNewCard = (props: Props): * => {
   };
   React.useEffect(() => {
     const eventListener = DeviceEventEmitter.addListener('eventKey', onCancel);
-    // const keyboardDidShowListener = Keyboard.addListener(
-    //   'keyboardDidShow',
-    //   () => {setBtnBottomMargin(0)
-    //
-    // );
-    const keyboardDidHideListener = Keyboard.addListener(
-      'keyboardDidHide',
-      () => {
-        Util.Functions.LayoutAnimation('easeInEaseOut');
-        setBtnBottomMargin(30);
-      },
-    );
 
     return () => {
       eventListener.remove();
-      keyboardDidShowListener.remove();
-      keyboardDidShowListener.remove();
     };
   }, []);
   const onCancel = () => {
@@ -166,130 +152,128 @@ export const _AddNewCard = (props: Props): * => {
       validateSchema={Util.FormValidations.addCard}>
       {({handleSubmit, isSubmitting, values, setFieldValue}) => {
         return (
-          <ScrollView style={{}}>
-            <FormBody
-              handleKeyboard={false}
-              backgroundColor={'transparent'}
-              containerStyle={{padding: 0}}>
-              <Card style={{margin: 0}}>
-                <Button_Icon
-                  icon={'Cancel'}
-                  color={AppStyles.primary_color_3}
-                  size={15}
-                  style={style.closeButton}
-                  onPress={onCancel}
+          <FormBody
+            handleKeyboard={Platform.OS === 'ios' ? true : false}
+            backgroundColor={'transparent'}
+            containerStyle={{padding: 0}}>
+            <Card style={{margin: 0}}>
+              <Button_Icon
+                icon={'Cancel'}
+                color={AppStyles.primary_color_3}
+                size={15}
+                style={style.closeButton}
+                onPress={onCancel}
+              />
+              <KeyboardAvoidingView enabled={false} keyboardVerticalOffset={0}>
+                <Field
+                  name={'cardHolderName'}
+                  component={InputField}
+                  blurOnSubmit={false}
+                  label={'Cardholder Name'}
+                  nextAutoSelectedRef={refsList.cardName}
+                  placeholder={'Please Enter'}
+                  style={style.field}
                 />
-                <KeyboardAvoidingView enabled={false} keyboardVerticalOffset={0}>
+                <Field
+                  forwardRef={refsList.cardName}
+                  name={'cardNumber'}
+                  component={InputField}
+                  label={'Cardholder Number'}
+                  blurOnSubmit={false}
+                  nextAutoSelectedRef={refsList.expiry}
+                  placeholder={'XXXX XXXX XXXX XXXX'}
+                  style={style.field}
+                  keyboardType={'number-pad'}
+                  maxLength={16}
+                />
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                  }}>
                   <Field
-                    name={'cardHolderName'}
+                    forwardRef={refsList.expiry}
+                    name={'expiry'}
                     component={InputField}
+                    label={'Expiry Date'}
                     blurOnSubmit={false}
-                    label={'Cardholder Name'}
-                    nextAutoSelectedRef={refsList.cardName}
-                    placeholder={'Please Enter'}
-                    style={style.field}
+                    nextAutoSelectedRef={refsList.cvv}
+                    fieldFormatter={expiryDateFormatter}
+                    maxLength={5}
+                    placeholder={'MM / YY'}
+                    keyboardType={'numeric'}
+                    style={{marginBottom: 10, flex: 1.5, marginRight: 5}}
                   />
                   <Field
-                    forwardRef={refsList.cardName}
-                    name={'cardNumber'}
+                    forwardRef={refsList.cvv}
+                    name={'cvv'}
                     component={InputField}
-                    label={'Cardholder Number'}
-                    blurOnSubmit={false}
-                    nextAutoSelectedRef={refsList.expiry}
-                    placeholder={'XXXX XXXX XXXX XXXX'}
-                    style={style.field}
-                    keyboardType={'number-pad'}
-                    maxLength={16}
+                    label={'CVV'}
+                    keyboardType={'numeric'}
+                    maxLength={3}
+                    placeholder={'XXX'}
+                    style={{marginBottom: 10, flex: 1}}
                   />
-                  <View
-                    style={{
-                      flexDirection: 'row',
-                      justifyContent: 'space-between',
-                    }}>
-                    <Field
-                      forwardRef={refsList.expiry}
-                      name={'expiry'}
-                      component={InputField}
-                      label={'Expiry Date'}
-                      blurOnSubmit={false}
-                      nextAutoSelectedRef={refsList.cvv}
-                      fieldFormatter={expiryDateFormatter}
-                      maxLength={5}
-                      placeholder={'MM / YY'}
-                      keyboardType={'numeric'}
-                      style={{marginBottom: 10, flex: 1.5, marginRight: 5}}
-                    />
-                    <Field
-                      forwardRef={refsList.cvv}
-                      name={'cvv'}
-                      component={InputField}
-                      label={'CVV'}
-                      keyboardType={'numeric'}
-                      maxLength={3}
-                      placeholder={'XXX'}
-                      style={{marginBottom: 10, flex: 1}}
-                    />
-                  </View>
+                </View>
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                  }}>
+                  <Text size={6} weight={'light'} style={[style.label]}>
+                    save this card
+                  </Text>
+                  <Switcher
+                    value={saveCard}
+                    upperFunction={(value) => {
+                      Util.Functions.LayoutAnimation('easeInEaseOut');
+                      setSaveCard(value);
+                    }}
+                  />
+                </View>
+                {saveCard && (
+                  <Field
+                    forwardRef={refsList.cardAlias}
+                    name={'cardAlias'}
+                    component={InputField}
+                    label={'Nik Name'}
+                    disabled={!saveCard}
+                    blurOnSubmit={false}
+                    placeholder={'NikName'}
+                    style={style.field}
+                    maxLength={30}
+                  />
+                )}
+                {saveCard && (
                   <View
                     style={{
                       flexDirection: 'row',
                       justifyContent: 'space-between',
                     }}>
                     <Text size={6} weight={'light'} style={[style.label]}>
-                      save this card
+                      set it as Primary cards
                     </Text>
                     <Switcher
-                      value={saveCard}
+                      disabled={!saveCard}
+                      value={values.isPrimary}
                       upperFunction={(value) => {
-                        Util.Functions.LayoutAnimation('easeInEaseOut');
-                        setSaveCard(value);
+                        console.log('here is the value ', value);
+                        setFieldValue('isPrimary', value);
                       }}
                     />
                   </View>
-                  {saveCard && (
-                    <Field
-                      forwardRef={refsList.cardAlias}
-                      name={'cardAlias'}
-                      component={InputField}
-                      label={'Nik Name'}
-                      disabled={!saveCard}
-                      blurOnSubmit={false}
-                      placeholder={'NikName'}
-                      style={style.field}
-                      maxLength={30}
-                    />
-                  )}
-                  {saveCard && (
-                    <View
-                      style={{
-                        flexDirection: 'row',
-                        justifyContent: 'space-between',
-                      }}>
-                      <Text size={6} weight={'light'} style={[style.label]}>
-                        set it as Primary cards
-                      </Text>
-                      <Switcher
-                        disabled={!saveCard}
-                        value={values.isPrimary}
-                        upperFunction={(value) => {
-                          console.log('here is the value ', value);
-                          setFieldValue('isPrimary', value);
-                        }}
-                      />
-                    </View>
-                  )}
-                </KeyboardAvoidingView>
-              </Card>
-              <Button
-                label={'Submit'}
-                action={handleSubmit}
-                disabled={isSubmitting}
-                loading={isSubmitting}
-                type={'primary'}
-                style={{marginTop: 30}}
-              />
-            </FormBody>
-          </ScrollView>
+                )}
+              </KeyboardAvoidingView>
+            </Card>
+            <Button
+              label={'Submit'}
+              action={handleSubmit}
+              disabled={isSubmitting}
+              loading={isSubmitting}
+              type={'primary'}
+              style={{marginTop: 30}}
+            />
+          </FormBody>
         );
       }}
     </Form>

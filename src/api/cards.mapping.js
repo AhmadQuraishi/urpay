@@ -1291,6 +1291,7 @@ class CardsMapping {
       postedFlag: req.postedFlag,
       creditDebitFlag: req.creditDebitFlag,
       mccList: req.mccList,
+      CategoryCodeList: req.CategoryCodeList,
     };
   }
 

@@ -68,7 +68,7 @@ class General extends GeneralMapping {
   }
 
   async updateProfileImg(req: UpdateProfileImgReqType): any {
-    const FUNCTION_URL = 'user-photos/uplodePhoto';
+    const FUNCTION_URL = 'upload';
 
     const requestData = this.updateProfileImgReq(req);
     const msgRqHdr: APIHeaderType = {'Content-Type': 'multipart/form-data'};

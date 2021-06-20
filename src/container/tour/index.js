@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {Text} from 'react-native';
+import {Text, TouchableOpacity} from 'react-native';
 import Carousel from '../../components/Carousel';
 import {AppStyles} from '../../App.style';
 import Icon from '../../components/Icons';
@@ -10,19 +10,36 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import {Loader} from '../../components/Loader';
 import AsyncStorage from '@react-native-community/async-storage';
 import {Util} from '../../util';
+import {MoreOptions} from '../auth.login.withCamera/MoreOption';
+import {GradientContainer} from '../../components/GradientContainer';
 
 type Props = {};
 export const Tour = (props: Props) => {
   React.useEffect(() => {
     AsyncStorage.setItem(Util.Constants.ASYNC_STORAGE_KEYS.SHOW_TOUR, 'false');
   }, []);
+  const [showMoreOptions, setShowMoreOptions] = React.useState(false);
 
+  const onMenuToggle = React.useCallback(async () => {
+    setShowMoreOptions(!showMoreOptions);
+  }, [showMoreOptions]);
   const getStarted = React.useCallback(() => {
     props.navigation.push('Registration');
   }, []);
 
   return (
     <>
+
+      <TouchableOpacity
+        style={{position: 'absolute', top: 20, left: 10,zIndex:2}}
+        onPress={onMenuToggle}>
+        <Icon
+          name={'side-menu'}
+          width={30}
+          height={30}
+          fill={AppStyles.base_color_5}
+        />
+      </TouchableOpacity>
       <Carousel
         action={getStarted}
         data={[
@@ -44,6 +61,7 @@ export const Tour = (props: Props) => {
         ]}
         indicatorColor={AppStyles.primary_color_2}
       />
+      <MoreOptions showForget={false} show={showMoreOptions} close={onMenuToggle} />
     </>
   );
 };

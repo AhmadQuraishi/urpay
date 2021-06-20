@@ -16,14 +16,16 @@ import Button from '../../components/Button';
 import {DatePicker} from '../../components/inputFields/DatePicker';
 import {Util} from '../../util';
 import {RadioButton} from '../../components/inputFields/RadioButton';
-import moment from 'moment';
 
 export type SearchValuesType = {
   dateFrom?: string,
   dateTo?: string,
   type?: string,
+  cardNumber?:string,
   selectedDateType: 'today' | 'yesterday' | 'last7Dasy' | 'dateRange',
   sign: string,
+  creditCardSearch: boolean, //to decide weather to show the transaction type search or searching by the credit card number
+  cardList?: Array,
 };
 type Props = {
   initialValues: SearchValuesType,
@@ -39,6 +41,29 @@ export const TransactionSearch = (props: Props) => {
   /**
    * Get transaction type based on the sign, all/credit/debit
    */
+  const getCardsList = () => {
+    let list = props.cardList.map((elm) => {
+      return {
+        label: elm.cardDetails.responseCardIdentifier.maskedPan,
+        value: elm.cardDetails.responseCardIdentifier.vPan,
+      };
+    });
+    return list;
+  };
+
+  const getCardsTransaction = () => {
+    let list = [
+      Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES.ALL,
+      Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES.ECOM,
+      Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES.ATM,
+      Util.Constants.CREDIT_TRANSACTION_REQUEST_TYPES.POS,
+    ];
+    return list.map((x) => ({
+      label: t(`cards.${x}`),
+      value: x,
+    }));
+  };
+
   const getTransactionsListTypes = () => {
     let list;
     switch (props.initialValues.sign) {
@@ -126,15 +151,38 @@ export const TransactionSearch = (props: Props) => {
               backgroundColor={AppStyles.base_color_10}
               handleKeyboard={true}>
               <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
-                <Field
-                  name={'type'}
-                  component={SelectInput}
-                  keyboardType={'numeric'}
-                  label={t('transactions.transactionType')}
-                  placeholder={t('transactions.select')}
-                  options={getTransactionsListTypes()}
-                  style={{marginBottom: 20}}
-                />
+                {props.creditCardSearch ? (
+                  <>
+                    <Field
+                      name={'type'}
+                      component={SelectInput}
+                      keyboardType={'numeric'}
+                      label={t('transactions.transactionType')}
+                      placeholder={t('transactions.select')}
+                      options={getCardsTransaction()}
+                      style={{marginBottom: 20}}
+                    />
+                    <Field
+                      name={'cardNumber'}
+                      component={SelectInput}
+                      keyboardType={'numeric'}
+                      label={t('cards.cardNumber')}
+                      placeholder={t('transactions.select')}
+                      options={getCardsList()}
+                      style={{marginBottom: 20}}
+                    />
+                  </>
+                ) : (
+                  <Field
+                    name={'type'}
+                    component={SelectInput}
+                    keyboardType={'numeric'}
+                    label={t('transactions.transactionType')}
+                    placeholder={t('transactions.select')}
+                    options={getTransactionsListTypes()}
+                    style={{marginBottom: 20}}
+                  />
+                )}
                 <View style={{paddingLeft: 2}}>
                   <Text
                     size={2}
@@ -168,7 +216,6 @@ export const TransactionSearch = (props: Props) => {
                         label={'From'}
                         placeholder={'dd-mm-yyyy'}
                         style={{flex: 1, marginRight: 5}}
-                        maxAllowed={new Date(moment())}
                       />
 
                       <Field
@@ -177,7 +224,6 @@ export const TransactionSearch = (props: Props) => {
                         label={'To'}
                         placeholder={'dd-mm-yyyy'}
                         style={{flex: 1, marginLeft: 5}}
-                        maxAllowed={new Date(moment())}
                       />
                       <View style={{marginTop: 20, marginLeft: 5}}>
                         <Icon

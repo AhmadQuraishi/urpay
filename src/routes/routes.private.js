@@ -414,8 +414,8 @@ const PrivateRoutes = () => [
   {
     name: 'Cards',
     component: TransactionsListRoutes,
-    iconName: 'MarketPlace',
-    label: i18n.t('general.cards'),
+    iconName: 'Accounts2',
+    label: i18n.t('general.accountsDashbord'),
     visible: true,
   },
   {
@@ -428,14 +428,14 @@ const PrivateRoutes = () => [
   {
     name: 'TransactionList',
     component: TransactionsListRoutes,
-    iconName: 'MarketPlace',
-    label: i18n.t('general.marketPlace'),
+    iconName: 'Shop',
+    label: i18n.t('general.shop'),
     visible: true,
   },
 
   //---
   {
-    iconName: 'More',
+    iconName: 'MoreMenuFilled',
     label: i18n.t('general.more'),
     component: '',
     name: 'MoreNav',
@@ -448,13 +448,14 @@ const PrivateRoutes = () => [
     name: 'requestsList',
   },
   {
-    iconName: 'Cards',
+    iconName: 'Accounts2',
     label: i18n.t('general.transactionsList'),
     component: TransactionsListRoutes,
     name: 'Cardss',
+
   },
   {
-    iconName: 'Accounts',
+    iconName: 'Accounts2',
     label: i18n.t('general.accounts'),
     component: DashboardRoutes,
     name: 'Accounts',

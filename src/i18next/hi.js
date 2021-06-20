@@ -57,6 +57,8 @@ export const hi = {
     perMonth: 'Month',
     split: 'Split',
     skip: 'Skip',
+    accountsDashbord: 'Accounts',
+    shop: 'Shop',
     cashWithdrawal: 'Cash Withdrawal',
     scanCard: 'Scan Your Card',
     transactionRequestType: {
@@ -79,6 +81,7 @@ export const hi = {
       SEND_MONEY: 'पैसे भेजो',
       COUT_BANK_ACCOUNT: 'बैंक खाता',
       PARTNER: 'साथी',
+      shop: 'Shop',
     },
     messages: {
       1: 'This field is required',

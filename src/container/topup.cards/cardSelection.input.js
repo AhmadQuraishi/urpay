@@ -1,6 +1,6 @@
 // @flow
 import * as React from 'react';
-import {TouchableOpacity, View} from 'react-native';
+import {Platform, TouchableOpacity, View} from 'react-native';
 import style from './cardSelection.input.style';
 import Text from '../../components/Text';
 import {AppStyles} from '../../App.style';
@@ -18,19 +18,19 @@ import Card from '../../components/Card';
 import type {TopupOptionsContextType} from '../topup.options/index.type';
 import {TopupOptionsContext} from '../topup.options';
 import {Button_Icon} from '../../components/Button.Icon';
+import FormBody from '../../components/FormBody';
 
 type Props = {};
 export const _CardSelectionInput = (props: Props): * => {
-  const TopupCardsContextState: Topup_CardsContextType = React.useContext(
-    Topup_CardsContext,
-  );
-  const topupOptionsContextState: TopupOptionsContextType = React.useContext(
-    TopupOptionsContext,
-  );
+  const TopupCardsContextState: Topup_CardsContextType =
+    React.useContext(Topup_CardsContext);
+  const topupOptionsContextState: TopupOptionsContextType =
+    React.useContext(TopupOptionsContext);
   const [isOpen, setIsOpen] = React.useState(false);
-  const [cardsList, setCardsList] = React.useState<
-    null | {id: string, label: string, icon: string, iconColor: string}[],
-  >(null);
+  const [cardsList, setCardsList] =
+    React.useState<
+      null | {id: string, label: string, icon: string, iconColor: string}[],
+    >(null);
   const [selectedCard, setSelectedCard] = React.useState(null);
   const [cvv, setCvv] = React.useState(null);
   const dispatch = useDispatch();
@@ -40,7 +40,7 @@ export const _CardSelectionInput = (props: Props): * => {
   }, []);
 
   const selectCard = (element) => {
-    console.log('you shoose ', element);
+
     setSelectedCard(element);
     setIsOpen(false);
     props.cardInfo.current = {
@@ -139,127 +139,132 @@ export const _CardSelectionInput = (props: Props): * => {
 
   return (
     <View style={{width: '100%'}}>
-      <Card>
-        <View style={style.mainContainer}>
-          <View style={style.row}>
-            <View style={style.iconContainer}>
-              <Icon
-                name={'Visa'}
-                width={30}
-                height={30}
-                fill={'blue'}
-                style={style.icon}
-              />
-              <Icon
-                name={'Mastercard'}
-                width={30}
-                height={30}
-                style={style.icon}
-              />
-              <Icon name={'MADA'} width={30} height={30} fill={'#000'} />
+      <FormBody
+        handleKeyboard={Platform.OS === 'ios' ? true : false}
+        backgroundColor={'transparent'}
+        containerStyle={{padding: 0}}>
+        <Card>
+          <View style={style.mainContainer}>
+            <View style={style.row}>
+              <View style={style.iconContainer}>
+                <Icon
+                  name={'Visa'}
+                  width={30}
+                  height={30}
+                  fill={'blue'}
+                  style={style.icon}
+                />
+                <Icon
+                  name={'Mastercard'}
+                  width={30}
+                  height={30}
+                  style={style.icon}
+                />
+                <Icon name={'MADA'} width={30} height={30} fill={'#000'} />
+              </View>
             </View>
+            <TouchableOpacity
+              style={style.cardSelectionField}
+              onPress={toggleOpen}>
+              <Text size={4} weight={'bold'} color={AppStyles.base_color_1}>
+                {cardsList === null ? (
+                  <ActivityIndicator
+                    color={AppStyles.primary_color_3}
+                    size={'small'}
+                  />
+                ) : selectedCard === null ? (
+                  'Please select card'
+                ) : (
+                  selectedCard.maskedCardNumber
+                )}
+              </Text>
+              <Icon
+                name={'DownArrow'}
+                width={20}
+                height={20}
+                fill={AppStyles.primary_color_3}
+              />
+            </TouchableOpacity>
+            {isOpen === true && (
+              <View>
+                <TouchableOpacity onPress={addNewCard} style={style.row}>
+                  <Text
+                    size={4}
+                    weight={'regular'}
+                    color={AppStyles.base_color_1}>
+                    Add new card
+                  </Text>
+                  <View style={style.row}>
+                    <Icon
+                      name={'Visa'}
+                      width={25}
+                      height={25}
+                      fill={AppStyles.primary_color_2}
+                      style={style.icon}
+                    />
+                    <Icon
+                      name={'Mastercard'}
+                      width={25}
+                      height={25}
+                      style={style.icon}
+                    />
+                    <Icon
+                      name={'MADA'}
+                      width={25}
+                      height={25}
+                      fill={'#000'}
+                      style={style.icon}
+                    />
+                  </View>
+                </TouchableOpacity>
+                {cardsList === null ? (
+                  <ActivityIndicator
+                    size={'small'}
+                    color={AppStyles.primary_color_3}
+                  />
+                ) : (
+                  cardsList.map((card) => (
+                    <TouchableOpacity
+                      onPress={() => selectCard(card)}
+                      style={style.row}>
+                      <Text
+                        size={4}
+                        weight={'regular'}
+                        color={AppStyles.base_color_1}>
+                        {card.maskedCardNumber}
+                      </Text>
+                      {/*<View style={style.row}>*/}
+                      {/*    <Icon name={card.icon} width={30} height={30} fill={card.iconColor || '#000'}*/}
+                      {/*          style={style.icon}/>*/}
+                      {/*</View>*/}
+                    </TouchableOpacity>
+                  ))
+                )}
+              </View>
+            )}
+            {selectedCard === null || isOpen === true ? null : (
+              <InputField
+                name={'cvv'}
+                label={'cvv'}
+                value={cvv}
+                style={{width: '30%', marginTop: 10, marginBottom: 10}}
+                styleType={1}
+                placeholder={'ccv'}
+                onChange={changePassword}
+                type={'text'}
+                keyboardType={'numeric'}
+                maxLength={3}
+              />
+            )}
           </View>
-          <TouchableOpacity
-            style={style.cardSelectionField}
-            onPress={toggleOpen}>
-            <Text size={4} weight={'bold'} color={AppStyles.base_color_1}>
-              {cardsList === null ? (
-                <ActivityIndicator
-                  color={AppStyles.primary_color_3}
-                  size={'small'}
-                />
-              ) : selectedCard === null ? (
-                'Please select card'
-              ) : (
-                selectedCard.maskedCardNumber
-              )}
-            </Text>
-            <Icon
-              name={'DownArrow'}
-              width={20}
-              height={20}
-              fill={AppStyles.primary_color_3}
-            />
-          </TouchableOpacity>
-          {isOpen === true && (
-            <View>
-              <TouchableOpacity onPress={addNewCard} style={style.row}>
-                <Text
-                  size={4}
-                  weight={'regular'}
-                  color={AppStyles.base_color_1}>
-                  Add new card
-                </Text>
-                <View style={style.row}>
-                  <Icon
-                    name={'Visa'}
-                    width={25}
-                    height={25}
-                    fill={AppStyles.primary_color_2}
-                    style={style.icon}
-                  />
-                  <Icon
-                    name={'Mastercard'}
-                    width={25}
-                    height={25}
-                    style={style.icon}
-                  />
-                  <Icon
-                    name={'MADA'}
-                    width={25}
-                    height={25}
-                    fill={'#000'}
-                    style={style.icon}
-                  />
-                </View>
-              </TouchableOpacity>
-              {cardsList === null ? (
-                <ActivityIndicator
-                  size={'small'}
-                  color={AppStyles.primary_color_3}
-                />
-              ) : (
-                cardsList.map((card) => (
-                  <TouchableOpacity
-                    onPress={() => selectCard(card)}
-                    style={style.row}>
-                    <Text
-                      size={4}
-                      weight={'regular'}
-                      color={AppStyles.base_color_1}>
-                      {card.maskedCardNumber}
-                    </Text>
-                    {/*<View style={style.row}>*/}
-                    {/*    <Icon name={card.icon} width={30} height={30} fill={card.iconColor || '#000'}*/}
-                    {/*          style={style.icon}/>*/}
-                    {/*</View>*/}
-                  </TouchableOpacity>
-                ))
-              )}
-            </View>
-          )}
-          {selectedCard === null || isOpen === true ? null : (
-            <InputField
-              name={'cvv'}
-              label={'cvv'}
-              value={cvv}
-              style={{width: '30%', marginTop: 10, marginBottom: 10}}
-              styleType={1}
-              placeholder={'ccv'}
-              onChange={changePassword}
-              type={'text'}
-              keyboardType={'numeric'}
-              maxLength={3}
-            />
-          )}
-        </View>
-      </Card>
-      <Button
-        label={'Next'}
-        action={onSubmit}
-        type={'primary'}
-        style={style.submitButton}
-      />
+        </Card>
+        <Button
+          label={'Next'}
+          action={onSubmit}
+          type={'primary'}
+          style={style.submitButton}
+        />
+      </FormBody>
     </View>
   );
 };

@@ -83,8 +83,11 @@ export const en = {
     scanCard: 'Scan Your Card',
     mg_cancel: 'Cancel',
     pleaseSelect: 'Please Select',
+    pleaseEnter: 'Please Enter',
     chat: 'Chat',
     close: 'Close',
+    shop: 'Shop',
+    accountsDashbord: 'Accounts',
     purposeOfTransferLOV: {
       personal_transfer: 'Personal Transfer to Individual',
       transfer_to_family: 'Transfer to Family or Friends',
@@ -618,6 +621,7 @@ export const en = {
     },
   },
   cards: {
+    cardNumber: 'Card Number',
     cards: 'Card',
     verificationCode: 'Verification Code',
     oldPinCode: 'Old PIN code',
@@ -656,6 +660,10 @@ export const en = {
     paymentControl: 'Payment Control',
     cardStatus: 'Card Status',
     cancelReason: 'Cancellation Reason',
+    ATM: 'ATM',
+    ALL: 'All',
+    POS: 'POS',
+    ECOM: 'E-Comm',
     messages: {
       1: 'Please enter the code sent to mobile number',
       2: 'Please set your 4 digit pin code',

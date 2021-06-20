@@ -62,7 +62,7 @@ class Cards extends CardsMapping {
   }
 
   async getCardsListInquiry(req: GetCardsListInquiryReqType): any {
-    const FUNCTION_URL = `v1/cards/list`;
+    const FUNCTION_URL = 'v1/cards/list';
     const requestData = this.getCardsListInquiryReq(req);
     const msgRqHdr: APIHeaderType = {};
     try {
@@ -83,7 +83,7 @@ class Cards extends CardsMapping {
   }
 
   async getCardFee(req: GetCardFeeReqType): any {
-    const FUNCTION_URL = `v1/cards/fees`;
+    const FUNCTION_URL = 'v1/cards/fees';
 
     const requestData = this.getCardFeeReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -106,7 +106,7 @@ class Cards extends CardsMapping {
   }
 
   async getCardsEmbossingInfo(req: GetCardEmbossingInfoReqType): any {
-    const FUNCTION_URL = `v1/cards/embossing-information`;
+    const FUNCTION_URL = 'v1/cards/embossing-information';
 
     const requestData = this.getCardsEmbossingInfosReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -129,7 +129,7 @@ class Cards extends CardsMapping {
   }
 
   async cardManage(req: CardManageReqType): any {
-    const FUNCTION_URL = `v1/cards/manage`;
+    const FUNCTION_URL = 'v1/cards/manage';
 
     const requestData = this.cardManageReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -152,7 +152,7 @@ class Cards extends CardsMapping {
   }
 
   async cardCancel(req: CardCancelReqType): any {
-    const FUNCTION_URL = `v1/cards/card-cancel`;
+    const FUNCTION_URL = 'v1/cards/card-cancel';
 
     const requestData = this.cardCancelReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -174,7 +174,7 @@ class Cards extends CardsMapping {
   }
 
   async cardClaimManage(req: CardClaimManageReqType): any {
-    const FUNCTION_URL = `v1/cards/claim/manage`;
+    const FUNCTION_URL = 'v1/cards/claim/manage';
 
     const requestData = this.cardClaimManageReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -221,7 +221,7 @@ class Cards extends CardsMapping {
   async cardPendingAuthorizationsInquiry(
     req: CardPendingAuthorizationsInquiryReqType,
   ): any {
-    const FUNCTION_URL = `v1/cards/embossing-information`;
+    const FUNCTION_URL = 'v1/cards/embossing-information';
 
     const requestData = this.cardPendingAuthorizationsInquiryReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -246,7 +246,7 @@ class Cards extends CardsMapping {
   }
 
   async cardPinManage(req: CardPinManageReqType): any {
-    const FUNCTION_URL = `v1/cards/pin/manage`;
+    const FUNCTION_URL = 'v1/cards/pin/manage';
 
     const requestData = this.cardPinManageReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -290,7 +290,7 @@ class Cards extends CardsMapping {
   }
 
   async cardRiskPreferencesManage(req: CardRiskPreferencesManageReqType): any {
-    const FUNCTION_URL = `v1/cards/risk-preferences/manage`;
+    const FUNCTION_URL = 'v1/cards/risk-preferences/manage';
     const requestData = this.cardRiskPreferencesManageReq(req);
     const msgRqHdr: APIHeaderType = {};
     try {
@@ -310,7 +310,7 @@ class Cards extends CardsMapping {
   }
 
   async CardAuthParamUpdate(req: CardAuthParamUpdateReqType): any {
-    const FUNCTION_URL = `v1/cards/authparam/update`;
+    const FUNCTION_URL = 'v1/cards/authparam/update';
     const requestData = this.CardAuthParamUpdateReq(req);
     const msgRqHdr: APIHeaderType = {};
     try {
@@ -331,7 +331,7 @@ class Cards extends CardsMapping {
 
   async cardFailoverManage(req: CardFailoverManageReqType): any {
     console.log('_____CARD SAVE');
-    const FUNCTION_URL = `v1/cards/failover/manage`;
+    const FUNCTION_URL = 'v1/cards/failover/manage';
     const requestData = this.cardFailoverManageReq(req);
     const msgRqHdr: APIHeaderType = {};
 
@@ -352,7 +352,7 @@ class Cards extends CardsMapping {
   }
 
   async cardIssuance(req: CardIssuanceReqType): any {
-    const FUNCTION_URL = `v1/cards/issue-card`;
+    const FUNCTION_URL = 'v1/cards/issue-card';
 
     const requestData = this.cardIssuanceReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -374,7 +374,7 @@ class Cards extends CardsMapping {
   }
 
   async cardIssuanceValidate(req: CardIssuanceValidateReqType): any {
-    const FUNCTION_URL = `v1/cards/issuance/validate`;
+    const FUNCTION_URL = 'v1/cards/issuance/validate';
 
     const requestData = this.cardIssuanceValidateReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -399,7 +399,6 @@ class Cards extends CardsMapping {
     req: CreditCardTransactionsInquiryReqType,
   ): any {
     const FUNCTION_URL = `v1/cards/${req.cardId}/transactions`;
-
     const requestData = this.creditCardTransactionsInquiryReq(req);
     const msgRqHdr: APIHeaderType = {};
 
@@ -414,10 +413,6 @@ class Cards extends CardsMapping {
         msgRqHdr,
         requestData,
       );
-      console.log('____________');
-      console.log(JSON.stringify(response));
-      console.log('____________');
-
       return Promise.resolve(this.creditCardTransactionsInquiryRes(response));
     } catch (e) {
       return Promise.reject(e);
@@ -427,7 +422,7 @@ class Cards extends CardsMapping {
   async creditCardStatusUpdateInquiry(
     req: CreditCardStatusUpdateInquiryReqType,
   ): any {
-    const FUNCTION_URL = `v1/cards/update-status`;
+    const FUNCTION_URL = 'v1/cards/update-status';
 
     const requestData = this.creditCardStatusUpdateInquiryReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -449,7 +444,7 @@ class Cards extends CardsMapping {
   }
 
   async forexRate(req: ForexRateReqType): any {
-    const FUNCTION_URL = `v1/forex/rates`;
+    const FUNCTION_URL = 'v1/forex/rates';
 
     const requestData = this.forexRateReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -472,7 +467,7 @@ class Cards extends CardsMapping {
   }
 
   async validateCardLoad(req: ValidateCardLoadReqType): any {
-    const FUNCTION_URL = `v1/cards/load/validate`;
+    const FUNCTION_URL = 'v1/cards/load/validate';
 
     const requestData = this.validateCardLoadReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -494,7 +489,7 @@ class Cards extends CardsMapping {
   }
 
   async executeCardLoad(req: ValidateCardLoadReqType): any {
-    const FUNCTION_URL = `v1/cards/load/execute`;
+    const FUNCTION_URL = 'v1/cards/load/execute';
 
     const requestData = this.executeCardLoadReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -516,7 +511,7 @@ class Cards extends CardsMapping {
   }
 
   async validateCardUnLoad(req: ValidateCardUnLoadReqType): any {
-    const FUNCTION_URL = `v1/cards/unload/validate`;
+    const FUNCTION_URL = 'v1/cards/unload/validate';
 
     const requestData = this.validateCardUnLoadReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -538,7 +533,7 @@ class Cards extends CardsMapping {
   }
 
   async executeCardUnLoad(req: ExecuteCardUnLoadReqType): any {
-    const FUNCTION_URL = `v1/cards/unload/execute`;
+    const FUNCTION_URL = 'v1/cards/unload/execute';
 
     const requestData = this.executeCardUnLoadReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -560,7 +555,7 @@ class Cards extends CardsMapping {
   }
 
   async cardExchangeCurrency(req: CardExchangeCurrencyReqType): any {
-    const FUNCTION_URL = `v1/cards/currency-exchange`;
+    const FUNCTION_URL = 'v1/cards/currency-exchange';
 
     const requestData = this.cardExchangeCurrencyReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -582,7 +577,7 @@ class Cards extends CardsMapping {
   }
 
   async addCardAccountCurrency(req: AddCardAccountCurrencyReqType): any {
-    const FUNCTION_URL = `v1/cards/accounts/currencies`;
+    const FUNCTION_URL = 'v1/cards/accounts/currencies';
 
     const requestData = this.addCardAccountCurrencyReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -604,7 +599,7 @@ class Cards extends CardsMapping {
   }
 
   async getCardAllowedCurrency(req: AddCardAccountCurrencyReqType): any {
-    const FUNCTION_URL = `v1/cards/accounts/currencies`;
+    const FUNCTION_URL = 'v1/cards/accounts/currencies';
 
     const requestData = this.getCardAllowedCurrencyReqType(req);
     const msgRqHdr: APIHeaderType = {};
@@ -627,7 +622,7 @@ class Cards extends CardsMapping {
   }
 
   async removeCardAccountCurrency(req: RemoveCardAccountCurrencyReqType): any {
-    const FUNCTION_URL = `v1/cards/accounts/currencies`;
+    const FUNCTION_URL = 'v1/cards/accounts/currencies';
 
     const requestData = this.removeCardAccountCurrencyReq(req);
     const msgRqHdr: APIHeaderType = {};

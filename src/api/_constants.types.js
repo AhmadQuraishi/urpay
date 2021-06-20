@@ -127,6 +127,10 @@ export interface APIConstantsInterface {
         CARD_ACTIVATION: string,
         ANNUAL_FEE: string
     }
+    CREDIT_TRANSACTIONS_SIGNS:{
+    DEBIT:string,
+    CREDIT: string,
+},
 
     MONEYGRAM_DELIVERY_OPTIONS: {
         WILL_CALL: 'WILL_CALL',

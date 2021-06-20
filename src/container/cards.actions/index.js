@@ -48,7 +48,7 @@ export const Cards_Actions = (props: Props) => {
     console.log('elmmmmmmmm');
     console.log(elm);
     switch (elm.position) {
-      case '3':
+      case 3:
         console.log('in the elmpostion 3');
         if (elm.value === '0') {
           setAtm(false);
@@ -56,7 +56,7 @@ export const Cards_Actions = (props: Props) => {
           setAtm(true);
         }
         break;
-      case '1':
+      case 1:
         console.log('in the elmpostion 1');
         if (elm.value === '0') {
           setEcom(false);
@@ -74,14 +74,12 @@ export const Cards_Actions = (props: Props) => {
   const cardSecurity = () => {
     console.log('atm');
     console.log(atm);
-    if (atm != null) {
+    if (atm != null && atm != undefined) {
       props.navigation.push(PrivateRoutes.CARDS.CARD_SECURITY, {
         vPan: props.vPan,
         atm: atm,
         eComm: eCom,
       });
-    } else {
-      dispatch(SetToast('Something Went wrong', 'danger'));
     }
   };
   const limits = () => {

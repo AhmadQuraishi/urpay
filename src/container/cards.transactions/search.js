@@ -23,6 +23,7 @@ export type SearchValuesType = {
   type?: string,
   selectedDateType: 'today' | 'yesterday' | 'last7Dasy' | 'dateRange',
   sign: string,
+  cardNumber: string,
 };
 type Props = {
   initialValues: SearchValuesType,

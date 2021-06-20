@@ -15,6 +15,8 @@ import {SetToast} from '../../redux/redux.actions/setToast';
 import API from '../../api';
 import {useDispatch} from 'react-redux';
 import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
+import {PrivateRoutes} from '../../routes/RoutesList';
+import { Util } from "../../util";
 type Props = {};
 export const TopupOptions_Types = (props: Props) => {
   const TopupOptionsContextState: TopupOptionsContextType =
@@ -137,7 +139,10 @@ export const TopupOptions_Types = (props: Props) => {
         </Text>
       </Card>
       <Card
-        onPress={onPress.bind(this, topupOptionsList.REQUEST_MONEY)}
+        onPress={() => {
+          console.log('here is ', PrivateRoutes.REQUEST_MONEY.REQUEST);
+          Util.Functions.setNavigation(PrivateRoutes.REQUEST_MONEY.REQUEST);
+        }}
         style={style.typeContainer}>
         <Icon
           name={'ArrowDownWithLine'}

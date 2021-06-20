@@ -1,5 +1,4 @@
 // @flow
-
 export const PrivateRoutes = {
   DASHBOARD: {
     DASHBOARD: 'dashboard',

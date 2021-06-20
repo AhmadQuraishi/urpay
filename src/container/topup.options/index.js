@@ -19,11 +19,10 @@ import {Util} from '../../util';
 import Toast from '../../redux/redux.reducers/toasts';
 import CustomToast from '../../components/customToast';
 
-
-type Props = {};
-export const TopupOptionsContext: TopupOptionsContextType = React.createContext(
-  null,
-);
+type Props = {
+};
+export const TopupOptionsContext: TopupOptionsContextType =
+  React.createContext(null);
 export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
   const [isOpen, setIsOpen] = React.useState(false);
   const [selectedTopupOption, setSelectedTopupOption] = React.useState(null);

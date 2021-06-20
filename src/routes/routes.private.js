@@ -452,7 +452,6 @@ const PrivateRoutes = () => [
     label: i18n.t('general.transactionsList'),
     component: TransactionsListRoutes,
     name: 'Cardss',
-
   },
   {
     iconName: 'Accounts2',

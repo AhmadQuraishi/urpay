@@ -56,6 +56,8 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         return t('beneficiaries.bankAccNum');
       case 'Purpose of Transaction':
         return t('beneficiaries.PurposeOfTrans');
+      default:
+        return label;
     }
   };
 
@@ -167,7 +169,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
   return (
     <View>
       <Field
-        name={`_nickname`}
+        name={'_nickname'}
         label={t('beneficiaries.nickname')}
         keyboardType={'default'}
         component={InputField}
@@ -177,7 +179,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         style={style.fieldStyle}
       />
       <Field
-        name={`_firstName`}
+        name={'_firstName'}
         label={t('beneficiaries.firstName')}
         keyboardType={'default'}
         component={InputField}
@@ -186,7 +188,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         style={style.fieldStyle}
       />
       <Field
-        name={`_lastName`}
+        name={'_lastName'}
         label={t('beneficiaries.lastName')}
         keyboardType={'default'}
         component={InputField}
@@ -195,7 +197,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         style={style.fieldStyle}
       />
       <Field
-        name={`_phoneCountryCode`}
+        name={'_phoneCountryCode'}
         label={t('beneficiaries.phoneCode')}
         type={'searchable'}
         keyboardType={'numeric'}
@@ -206,7 +208,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         style={style.fieldStyle}
       />
       <Field
-        name={`_mobile`}
+        name={'_mobile'}
         label={t('beneficiaries.mobile')}
         keyboardType={'numeric'}
         component={InputField}
@@ -215,7 +217,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         style={style.fieldStyle}
       />
       <Field
-        name={`_relationship`}
+        name={'_relationship'}
         label={t('beneficiaries.relationsShip')}
         component={SelectInput}
         options={Util.Constants.RELATION_SHIP_LIST}

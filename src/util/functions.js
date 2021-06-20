@@ -35,6 +35,7 @@ import messaging from '@react-native-firebase/messaging';
 import {PrivateRoutes} from '../routes/RoutesList';
 import type {ReducerTypes} from '../redux/redux.reducers';
 import {LOGIN_STATUS} from '../redux/redux.actions/setLoginStatus';
+import _ from 'lodash';
 
 class Functions {
   notificationHandler;
@@ -494,6 +495,12 @@ class Functions {
         fee: feeAmt,
       };
     }
+  }
+
+  Fil(list) {
+    return _.filter(list, (x) => {
+      return x.value !== 'ISR';
+    });
   }
 
   NumToHex(n) {
@@ -2879,7 +2886,10 @@ class Functions {
     }
   }
 
-  LayoutAnimation(animationType: 'easeInEaseOut' | 'spring',noScrollView=false) {
+  LayoutAnimation(
+    animationType: 'easeInEaseOut' | 'spring',
+    noScrollView = false,
+  ) {
     try {
       switch (animationType) {
         case 'easeInEaseOut':
@@ -2889,22 +2899,22 @@ class Functions {
               type: LayoutAnimation.Types.easeInEaseOut,
               property: LayoutAnimation.Properties.opacity,
             },
-            update: { type: LayoutAnimation.Types.easeInEaseOut },
+            update: {type: LayoutAnimation.Types.easeInEaseOut},
           });
           break;
         case 'spring':
-          if(noScrollView){
-            LayoutAnimation.configureNext(LayoutAnimation.Presets.spring)
+          if (noScrollView) {
+            LayoutAnimation.configureNext(LayoutAnimation.Presets.spring);
+          } else {
+            LayoutAnimation.configureNext({
+              duration: 300,
+              create: {
+                type: LayoutAnimation.Types.spring,
+                property: LayoutAnimation.Properties.opacity,
+              },
+              update: {type: LayoutAnimation.Types.spring},
+            });
           }
-          else{
-          LayoutAnimation.configureNext({
-            duration: 300,
-            create: {
-              type: LayoutAnimation.Types.spring,
-              property: LayoutAnimation.Properties.opacity,
-            },
-            update: { type: LayoutAnimation.Types.spring },
-          });}
           break;
       }
     } catch (e) {

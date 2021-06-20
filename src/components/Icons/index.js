@@ -1302,6 +1302,38 @@ function Icon(props: Props): any {
         />
       );
 
+    case 'AddToAppleWalletEn':
+      return (
+        <AddToAppleWalletEn
+          {...props}
+          width={width}
+          height={height}
+          fill={fill}
+          style={[style]}
+        />
+      );
+
+    case 'OneTick':
+      return (
+        <OneTick
+          {...props}
+          width={width}
+          height={height}
+          fill={fill}
+          style={[style]}
+        />
+      );
+    case 'TwoTick':
+      return (
+        <TwoTicks
+          {...props}
+          width={width}
+          height={height}
+          fill={fill}
+          style={[style]}
+        />
+      );
+
     //=================================== LOTTIE ========================
     case 'Animation_Profile':
       return (

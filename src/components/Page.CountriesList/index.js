@@ -13,6 +13,8 @@ import {Countries_Item} from './item';
 import _ from 'lodash';
 import Button from '../Button';
 import {Util} from '../../util';
+import { SetToast } from "../../redux/redux.actions/setToast";
+import API from "../../api";
 
 type Props = {
   close: (countriesList: null | {name: string, code: string}[]) => void,
@@ -29,6 +31,7 @@ export const Pages_CountriesList = (props: Props) => {
 
   React.useEffect(() => {
     getCountriesList();
+    getMostFrequent()
   }, []);
 
   const onFinish = () => {

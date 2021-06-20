@@ -186,6 +186,7 @@ export type GetCardsDetailsResType = {
       l10NTitle: string,
       l10NFirstName: string,
       l10NLastName: string,
+      PinStatus: string,
     },
     cardPinDetailsList: {
       pinTries: number,

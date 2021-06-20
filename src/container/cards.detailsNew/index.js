@@ -33,6 +33,7 @@ import Text from '../../components/Text';
 import {Cards_Info} from '../cards.info';
 import Card from '../../components/Card';
 import {CircleIconView} from '../../components/CircleIconView';
+import {useNavigation} from '@react-navigation/core';
 
 type Props = {
   vPan: string,
@@ -50,8 +51,9 @@ export const Card_Details = (props: Props) => {
   const [locked, setLocked] = React.useState();
   const [disabled, setDisabled] = React.useState();
   const [cardAuth, setCardAuth] = React.useState(null);
-  const [eCom, setECom] = React.useState();
+
   const [priority, setPriority] = React.useState(null);
+  const [cardPinSet, setCardPinSet] = React.useState(null);
   const modalRef2 = React.useRef();
   const modalRef3 = React.useRef();
   const [showCardDetails, setShowCardDetails] = React.useState(false);
@@ -64,6 +66,7 @@ export const Card_Details = (props: Props) => {
       setCardsDetails(null);
       setPriority(null);
       setCardAuth(null);
+      setCardPinSet(null);
       setDisabled(null);
       setLocked(null);
       getCardDetails();
@@ -82,24 +85,21 @@ export const Card_Details = (props: Props) => {
       });
       if (response.withError !== true) {
         setCardsDetails(response.body);
-        console.log(
-          'response.body.cardDetailsList[0].LinkedAccountsList[0].Priority',
-        );
-        console.log(response.body.cardDetailsList[0].LinkedAccountsList);
+        console.log(response.body.cardDetailsList[0]);
         setPriority(
           response.body.cardDetailsList[0].LinkedAccountsList[0].Priority,
         );
-        console.log('_______________CardAuth in ca');
-        console.log(response.body.cardDetailsList[0].cardDetails);
+        console.log(response.body.cardDetailsList[0].cardDetails.PinStatus);
+        if (response.body.cardDetailsList[0].cardDetails.PinStatus === '40') {
+          setCardPinSet(false);
+        } else {
+          setCardPinSet(true);
+        }
         setCardAuth(
           response.body.cardDetailsList[0].cardDetails
             .cardAuthorizationParameters,
         );
-        console.log('CARD AUTH');
-        console.log(
-          response.body.cardDetailsList[0].cardDetails
-            .cardAuthorizationParameters,
-        );
+
         dispatch(
           SetVPanAction(
             response.body.cardDetailsList[0].cardDetails.responseCardIdentifier
@@ -216,7 +216,13 @@ export const Card_Details = (props: Props) => {
       action: cancelCard,
     },
   ];
-
+  const setCardPinPage = () => {
+    props.navigation.push(PrivateRoutes.CARDS.CARD_SET_PIN, {
+      vPan:
+        cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan,
+      cardDetails: cardsDetails,
+    });
+  };
   const _cardContent = ({index}): * => {
     //this is for main account
     return (
@@ -291,6 +297,56 @@ export const Card_Details = (props: Props) => {
               contentList={contentList}
               onCardChange={() => {}}
             />
+            {cardPinSet ? null : (
+              <View style={{margin: 10}}>
+                <Card
+                  // onPress={() => {props.navigation.push(PrivateRoutes.CARDS.)}}
+                  onPress={setCardPinPage}
+                  style={{
+                    marginHorizontal: 30,
+                    // padding: 10,
+                    alignSelf: 'center',
+                    flexDirection: 'row',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                  }}>
+                  <View>
+                    <CircleIconView
+                      style={{marginBottom: 10}}
+                      icon={{name: '../../assets/img/91-No-cards.png'}}
+                      type={'img'}
+                      size={30}
+                    />
+                    <Text size={1}>
+                      {cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan.slice(
+                        2,
+                      )}
+                    </Text>
+                  </View>
+                  <View>
+                    <Text
+                      size={6}
+                      type={'label'}
+                      style={{color: AppStyles.supporting_color_4}}>
+                      {t('cards.setPinCode')}
+                    </Text>
+                    <Text
+                      size={6}
+                      type={'label'}
+                      style={{color: AppStyles.supporting_color_4}}>
+                      {t('cards.setCardPin')}
+                    </Text>
+                  </View>
+                  <Icon
+                    name={'RightArrow'}
+                    width={20}
+                    height={20}
+                    fill={AppStyles.primary_color_3}
+                  />
+                </Card>
+              </View>
+            )}
+
             <View style={{}}>
               {cardsDetails && cardAuth ? (
                 <Cards_Actions
@@ -339,41 +395,6 @@ export const Card_Details = (props: Props) => {
               {/*  />*/}
               {/*) : null}*/}
             </View>
-            <Card
-              onPress={() => {}}
-              style={{
-                marginBottom: 10,
-                paddingVertical: 20,
-                paddingHorizontal: 10,
-                flexDirection: 'row',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-              }}>
-              {/*<CircleIconView*/}
-              {/*  type={}*/}
-              {/*  size={}*/}
-              {/*  withShadow={false}></CircleIconView>*/}
-              <View>
-                <Text
-                  size={6}
-                  type={'label'}
-                  style={{color: AppStyles.supporting_color_4}}>
-                  {t('cards.setPinCode')}
-                </Text>
-                <Text
-                  size={6}
-                  type={'label'}
-                  style={{color: AppStyles.supporting_color_4}}>
-                  {t('cards.setCardPin')}
-                </Text>
-              </View>
-              <Icon
-                name={'RightArrow'}
-                width={20}
-                height={20}
-                fill={AppStyles.primary_color_3}
-              />
-            </Card>
           </>
         ) : (
           <ActivityIndicator />

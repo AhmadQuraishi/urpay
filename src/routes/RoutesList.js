@@ -57,6 +57,9 @@ export const PrivateRoutes = {
     CARD_BENEFITS: 'card_benefits',
     CARD_DETAILS: 'card_details',
     CARD_SECURITY: 'card_security',
+    CARD_SET_PIN: 'card_set_pin',
+    CARD_SET_PIN_CONFIRM: 'card_set_pin_confirm',
+    CARD_SET_PIN_SUCCESS: 'card_set_pin_success',
   },
   REQUEST_MONEY: {
     REQUEST: 'requestMoney',

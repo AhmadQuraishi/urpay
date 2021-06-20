@@ -162,6 +162,7 @@ class CardsMapping {
             l10NTitle: elm.CardDetails.L10NTitle,
             l10NFirstName: elm.CardDetails.L10NFirstName,
             l10NLastName: elm.CardDetails.L10NLastName,
+            PinStatus: elm.CardDetails.PinStatus,
           },
           cardPinDetailsList: elm.CardPinDetailsList?.map((xyz) => ({
             pinTries: xyz.PinTries,

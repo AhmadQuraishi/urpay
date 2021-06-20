@@ -314,35 +314,59 @@ export const Card_WalletToWallet = (props: Props) => {
       setInputValue(null);
     }
     //setInputValue(null);
-    await console.log(
-      getAccountDetails(
-        selectedAccounts.from.account,
-        selectedAccounts.from.isWallet,
-      ).balance,
-    );
+    // await console.log(
+    //   getAccountDetails(
+    //     selectedAccounts.from.account,
+    //     selectedAccounts.from.isWallet,
+    //   ).balance,
+    // );
     console.log('_________________________________', exchangeRate);
-
-    if (
-      value >
+    if (selectedAccounts.to.isWallet) {
+      if (
+        value >
         getAccountDetails(
           selectedAccounts.from.account,
           selectedAccounts.from.isWallet,
-        ).balance /
-          exchangeRate.rate &&
-      selectedAccounts.from.isWallet
-    ) {
-      setInputValue(t('cards.messages.15'));
-      return;
-    } else if (
-      value >
-      getAccountDetails(
-        selectedAccounts.from.account,
-        selectedAccounts.from.isWallet,
-      ).balance
-    ) {
-      setInputValue(t('cards.messages.15'));
-      return;
+        ).balance
+      ) {
+        setInputValue(t('cards.messages.15'));
+        return;
+      }
+    } else if (selectedAccounts.from.isWallet) {
+      if (
+        value >
+        getAccountDetails(
+          selectedAccounts.from.account,
+          selectedAccounts.from.isWallet,
+        ).balance *
+          exchangeRate.rate
+      ) {
+        setInputValue(t('cards.messages.15'));
+        return;
+      }
     }
+    //
+    // if (
+    //   value >
+    //     getAccountDetails(
+    //       selectedAccounts.to.account,
+    //       selectedAccounts.to.isWallet,
+    //     ).balance /
+    //       exchangeRate.rate &&
+    //   selectedAccounts.to.isWallet
+    // ) {
+    //   setInputValue(t('cards.messages.15'));
+    //   return;
+    // } else if (
+    //   value >
+    //   getAccountDetails(
+    //     selectedAccounts.from.account,
+    //     selectedAccounts.from.isWallet,
+    //   ).balance
+    // ) {
+    //   setInputValue(t('cards.messages.15'));
+    //   return;
+    // }
     console.log('VALUE: ', value);
     setTransferAbility(false);
     setAmount(value);

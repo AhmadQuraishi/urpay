@@ -513,9 +513,6 @@ const PrivateNavigation = (props: {type: 'tab' | 'drawer' | 'stack'}) => {
             );
           })}
         </Tabs.Navigator>
-        {/*================== TOP UP OPTIONS SECTION ================*/}
-        <TopupOptions />
-        {/*==========================================================*/}
       </View>
     );
   } else {

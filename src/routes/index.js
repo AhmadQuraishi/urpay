@@ -28,6 +28,7 @@ import {BlockedDevice} from './blocked';
 import {PrivateRoutes} from './RoutesList';
 import PushNotification from 'react-native-push-notification';
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
+import {TopupOptions} from '../container/topup.options';
 
 const MainRoutes = (props) => {
   const reduxState: ReducerTypes = useSelector((state) => state);
@@ -235,6 +236,9 @@ const MainRoutes = (props) => {
           )}
         </NavigationContainer>
         {reduxState.ShowComingSoon && <ComingSoon />}
+        {/*================== TOP UP OPTIONS SECTION ================*/}
+        <TopupOptions />
+        {/*==========================================================*/}
       </View>
     );
   }

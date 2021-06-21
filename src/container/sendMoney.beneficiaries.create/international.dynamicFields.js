@@ -140,7 +140,12 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
   };
 
   const validateStaticFields = (
-    validationType: 'mandatory' | 'email' | 'english',
+    validationType:
+      | 'mandatory'
+      | 'email'
+      | 'english'
+      | 'english-20'
+      | 'english-30',
     value,
   ) => {
     let error;
@@ -148,6 +153,26 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
       case 'mandatory':
         if (!value) {
           error = t('beneficiaries.pleaseEnter');
+        }
+        break;
+      case 'english-20':
+        if (!value) {
+          error = 'Please enter';
+        } else {
+          const reg = new RegExp('^[0-9a-zA-Z_ ]{0,20}$');
+          if (reg.test(value) === false) {
+            error = 'Please enter a valid value';
+          }
+        }
+        break;
+      case 'english-30':
+        if (!value) {
+          error = 'Please enter';
+        } else {
+          const reg = new RegExp('^[0-9a-zA-Z_ ]{0,30}$');
+          if (reg.test(value) === false) {
+            error = 'Please enter a valid value';
+          }
         }
         break;
       case 'english':
@@ -184,7 +209,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         keyboardType={'default'}
         component={InputField}
         placeholder={t('beneficiaries.pleaseEnter')}
-        validate={validateStaticFields.bind(this, 'english')}
+        validate={validateStaticFields.bind(this, 'english-20')}
         style={style.fieldStyle}
       />
       <Field
@@ -193,7 +218,7 @@ export const InternationalTransfer_DynamicFields = (props: Props) => {
         keyboardType={'default'}
         component={InputField}
         placeholder={t('beneficiaries.pleaseEnter')}
-        validate={validateStaticFields.bind(this, 'english')}
+        validate={validateStaticFields.bind(this, 'english-30')}
         style={style.fieldStyle}
       />
       <Field

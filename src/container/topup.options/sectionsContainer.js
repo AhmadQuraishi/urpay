@@ -15,9 +15,8 @@ import Topup_LoyeltyCards from '../toup.loyalty';
 
 type Props = {};
 export const ToupOptions_SectionsContainer = (props: Props): * => {
-  const TopupOptionsContextState: TopupOptionsContextType = React.useContext<TopupOptionsContextType>(
-    TopupOptionsContext,
-  );
+  const TopupOptionsContextState: TopupOptionsContextType =
+    React.useContext<TopupOptionsContextType>(TopupOptionsContext);
   const animation1Ref = React.useRef(new Animated.Value(0)).current;
   const animation2Ref = React.useRef(new Animated.Value(0)).current;
   const [showContent, setShowContent] = React.useState(false);
@@ -25,6 +24,10 @@ export const ToupOptions_SectionsContainer = (props: Props): * => {
   const padding = React.useRef(10).current;
 
   React.useEffect(() => {
+    console.log(
+      'here is the options',
+      TopupOptionsContextState.topupOptions.selectedTopupOption,
+    );
     switch (TopupOptionsContextState.topupOptions.selectedTopupOption) {
       case topupOptionsList.BANK_TRANSFER:
       case topupOptionsList.CARDS:

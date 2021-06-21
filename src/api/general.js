@@ -11,6 +11,8 @@ import type {
   GetPromotionsListReqType,
   LOVReqType,
   UpdateProfileImgReqType,
+  ConsumerFrequentContactsDetailsInquirReqType,
+  ConsumerFrequentContactsDetailsInquirResType,
 } from './general.types';
 
 class General extends GeneralMapping {
@@ -154,6 +156,32 @@ class General extends GeneralMapping {
         msgRqHdr,
       );
       return Promise.resolve(this.addToApplePayRes(response));
+    } catch (e) {
+      return Promise.reject(e);
+    }
+  }
+
+  async consumerFrequentContactsDetailsInquir(
+    req: ConsumerFrequentContactsDetailsInquirResType,
+  ): any {
+    const FUNCTION_URL = `v1/wallets/${req.walletId}/transactions/freq-contacts`;
+
+    const requestData = this.consumerFrequentContactsDetailsInquirReq(req);
+    const msgRqHdr: APIHeaderType = {};
+
+    try {
+      const response = await this.CallAPI(
+        'get',
+        {
+          url: FUNCTION_URL,
+          type: this.CONSTANTS.API_URL_TYPES.GENERAL,
+        },
+        {},
+        {},
+      );
+      return Promise.resolve(
+        this.consumerFrequentContactsDetailsInquirRes(response),
+      );
     } catch (e) {
       return Promise.reject(e);
     }

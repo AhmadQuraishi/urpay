@@ -89,7 +89,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
         });
       }
     };
-
+    this.getMostFrequent();
     const isAuthorized = await Util.Functions.CheckContactsPermission(false);
     if (isAuthorized === false) {
       setTimeout(async () => {
@@ -254,9 +254,10 @@ class Pages_ContactsList extends React.Component<Props, State> {
   searchOnURPay = async (mobile: string) => {
     try {
       this.setState({loadingURPayDetails: true});
-      const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails(
-        {mobile: mobile},
-      );
+      const response =
+        await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({
+          mobile: mobile,
+        });
       if (response.withError === true) {
         const consumerDetails = {
           mobile: mobile,
@@ -296,6 +297,22 @@ class Pages_ContactsList extends React.Component<Props, State> {
 
   onScanQrPressed = () => {
     console.log('dddd');
+  };
+  getMostFrequent = async () => {
+    console.log('besm allah', this.props.UserDetails);
+    try {
+      const frequentContact =
+        await API.API_Calls.General.consumerFrequentContactsDetailsInquir({
+          walletId: this.props.UserDetails.wallets[0].id,
+        });
+      if (frequentContact.withError === true) {
+        console.log(API.getErrorMessage(frequentContact.withError));
+      } else {
+        console.log('here is my function ', frequentContact.body.contacts);
+      }
+    } catch (e) {
+      console.log(e);
+    }
   };
 
   /**
@@ -518,8 +535,8 @@ class Pages_ContactsList extends React.Component<Props, State> {
 const mapActionToProps = (dispatch) => {
   return bindActionCreators({SetToast, SetIsTabsShowing}, dispatch);
 };
-const mapStateToProps = ({ContactsList}: ReducerTypes) => {
-  return {ContactsList};
+const mapStateToProps = ({ContactsList, UserDetails}: ReducerTypes) => {
+  return {ContactsList,UserDetails};
 };
 export default connect(
   mapStateToProps,

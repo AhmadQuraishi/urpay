@@ -25,6 +25,8 @@ import type {
   UpdateKYCReqType,
   ValidateOTPReqType,
   ValidateOTPResType,
+  ConsumerFrequentContactsDetailsInquirReqType,
+  ConsumerFrequentContactsDetailsInquirResType,
 } from './authentication.types';
 import type {
   APIResponseHeaderType,
@@ -178,6 +180,38 @@ class GeneralMapping {
     return {
       withError: false,
       body: body,
+    };
+  }
+  consumerFrequentContactsDetailsInquirReq(
+    req: ConsumerFrequentContactsDetailsInquirReqType,
+  ) {
+    return {
+      walletId: req,
+    };
+  }
+  consumerFrequentContactsDetailsInquirRes(res) {
+    const body = res.body;
+    const header = res.header;
+    const validate = this.validate(header);
+    if (validate !== null) {
+      return {
+        withError: true,
+        errorCode: validate,
+        body: null,
+      };
+    }
+    return {
+      withError: false,
+      body: {
+        contacts: body.contacts.map((element) => ({
+          count: element.count,
+          otherPartyId: element.otherPartyId,
+          otherWalletId: element.otherWalletId,
+          otherWalletNameAr: element.otherWalletNameAr,
+          otherWalletNameEn: element.otherWalletNameEn,
+          profilePicture: element.profilePicture,
+        })),
+      },
     };
   }
 }

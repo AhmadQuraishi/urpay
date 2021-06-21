@@ -13,6 +13,7 @@ export interface GeneralInterface {
     getBanksList(req: GetBanksListReqType): Promise<{ body: GetBanksListResType } & APIResponseType>
 
     addToApplePay(req: AddToApplePayReqType): Promise<{ body: AddToApplePayResType } & APIResponseType>
+    consumerFrequentContactsDetailsInquir(req:ConsumerFrequentContactsDetailsInquirReqType):Promise<{body: ConsumerFrequentContactsDetailsInquirResType} & APIResponseType>
 }
 
 export type GetPromotionsListReqType = {}
@@ -82,4 +83,20 @@ export type AddToApplePayResType = {
     activationCode: string,
 }
 
+export type ConsumerFrequentContactsDetailsInquirReqType ={
+    walletId :string
+}
+
+export type ConsumerFrequentContactsDetailsInquirResType ={
+    contacts:
+        {
+            count: number,
+            otherPartyId: string,
+            otherWalletId: number,
+            otherWalletNameAr: string,
+            otherWalletNameEn: string,
+            profilePicture: string
+        }[]
+
+}
 

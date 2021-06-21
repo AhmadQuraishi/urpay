@@ -239,17 +239,17 @@ export const Card_Details = (props: Props) => {
     {
       title: locked,
       icon: 'Details',
-      action: close ? lockCard : () => {},
+      action: close ? lockCard : null,
     },
     {
       title: 'See Card Number',
       icon: 'Card',
-      action: close ? viewInfo : () => {},
+      action: close ? viewInfo : null,
     },
     {
       title: 'Cancel card',
       icon: 'DeleteCan',
-      action: close ? cancelCard : () => {},
+      action: close ? cancelCard : null,
     },
   ];
   const setCardPinPage = () => {
@@ -268,6 +268,7 @@ export const Card_Details = (props: Props) => {
             <View
               style={{
                 margin: 10,
+                opacity: close ? 1 : 0.5,
                 flex: 1,
                 height: 100,
                 justifyContent: 'center',
@@ -289,6 +290,7 @@ export const Card_Details = (props: Props) => {
                   justifyContent: 'center',
                   alignItems: 'center',
                 }}
+                disabled={elm.action === null}
                 onPress={elm.action}>
                 <Icon
                   name={elm.icon}
@@ -334,8 +336,8 @@ export const Card_Details = (props: Props) => {
               onCardChange={() => {}}
             />
             <ButtonAddToWallet
-                onPress={addToWallet}
-                size={Util.Functions.GetDeviceDimensions().width * 0.4}
+              onPress={addToWallet}
+              size={Util.Functions.GetDeviceDimensions().width * 0.4}
             />
             {cardPinSet ? null : (
               <View style={{margin: 10}}>

@@ -52,7 +52,7 @@ export const Card_Details = (props: Props) => {
   const [locked, setLocked] = React.useState();
   const [disabled, setDisabled] = React.useState();
   const [cardAuth, setCardAuth] = React.useState(null);
-
+  const [close, setClose] = React.useState(true);
   const [priority, setPriority] = React.useState(null);
   const [cardPinSet, setCardPinSet] = React.useState(null);
   const modalRef2 = React.useRef();
@@ -117,8 +117,14 @@ export const Card_Details = (props: Props) => {
         ) {
           setLocked('Lock Card');
           setDisabled(false);
+        } else if (
+          response.body.cardDetailsList[0].cardDetails.cardStatus === '06'
+        ) {
+          setClose(false);
+          setLocked('Lock Card');
+          setDisabled(true);
         } else {
-          setLocked('lock Card');
+          setLocked('Lock Card');
           setDisabled(true);
         }
         //dispatch(SetIsTabsShowing(false));
@@ -233,17 +239,17 @@ export const Card_Details = (props: Props) => {
     {
       title: locked,
       icon: 'Details',
-      action: lockCard,
+      action: close ? lockCard : () => {},
     },
     {
       title: 'See Card Number',
       icon: 'Card',
-      action: viewInfo,
+      action: close ? viewInfo : () => {},
     },
     {
       title: 'Cancel card',
       icon: 'DeleteCan',
-      action: cancelCard,
+      action: close ? cancelCard : () => {},
     },
   ];
   const setCardPinPage = () => {

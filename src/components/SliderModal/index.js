@@ -105,32 +105,31 @@ export const SliderModal: any = React.forwardRef(
               transform: [{translateY: animationVar}],
             },
           ]}>
-          {typeof props.title !== 'undefined' ? (
-            <View style={[style.headerContainer, props.titleContainerStyle]}>
-              <Text size={7} style={{color: AppStyles.base_color_10}}>
-                {props.title}
-              </Text>
-              {props.showClose && (
-                <TouchableOpacity
-                  hitSlop={{left: 5, right: 5, top: 5, bottom: 5}}
-                  onPress={onClose}
-                  style={{padding: 10}}>
-                  <Icon
-                    fill={
-                      props.closeIconColor
-                        ? props.closeIconColor
-                        : AppStyles.base_color_10
-                    }
-                    name={'Cancel'}
-                    width={15}
-                    height={15}
-                  />
-                </TouchableOpacity>
-              )}
-            </View>
-          ) : null}
           <View style={{flex: 1}}>
             {props.isCurvyHeader === true && <SliderModalModalHeader />}
+            {typeof props.title !== 'undefined' ? (
+              <View style={[style.headerContainer, props.titleContainerStyle]}>
+                <Text
+                  size={7}
+                  color={AppStyles.base_color_1}
+                  style={{textAlign: 'center'}}>
+                  {props.title}
+                </Text>
+                {props.showClose && (
+                  <TouchableOpacity
+                    hitSlop={{left: 5, right: 5, top: 5, bottom: 5}}
+                    onPress={onClose}
+                    style={style.closeIcon}>
+                    <Icon
+                      fill={AppStyles.base_color_1}
+                      name={'Cancel'}
+                      width={15}
+                      height={15}
+                    />
+                  </TouchableOpacity>
+                )}
+              </View>
+            ) : null}
             {props.children}
           </View>
         </Animated.View>

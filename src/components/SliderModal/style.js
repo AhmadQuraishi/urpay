@@ -41,15 +41,18 @@ const style = StyleSheet.create({
   headerContainer: {
     flexDirection: 'row',
     height: 50,
-    backgroundColor: AppStyles.primary_color_2,
     paddingHorizontal: AppStyles.page_padding,
-    justifyContent: 'space-between',
+    justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 20,
   },
   noBorderRadius: {
     borderTopLeftRadius: 0,
     borderTopRightRadius: 0,
+  },
+  closeIcon: {
+    position: 'absolute',
+    right: 20,
   },
 });
 

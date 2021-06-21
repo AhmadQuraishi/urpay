@@ -23,6 +23,7 @@ export const EnterAmount_LimitInfo = (props: Props) => {
       showClose={true}
       bgColor={AppStyles.body_bg_color_5}
       closeOnClickOutside={true}
+      title={'Transaction Limit'}
       isCurvyHeader={true}
       heightSizes={[400]}
       selectedHeightIndex={1}>

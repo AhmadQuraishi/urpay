@@ -15,6 +15,7 @@ import {AppStyles} from '../../App.style';
 import Icon from '../Icons';
 import {BlurContainer} from '../BlurContainer';
 import CustomToast from '../customToast';
+import {SliderModalModalHeader} from './sliderModalHeader';
 
 type Props = {
   onClose: () => void,
@@ -27,6 +28,7 @@ type Props = {
   titleContainerStyle?: any,
   heightSizes?: Array<number>,
   animationType: 'slide' | 'bounce',
+  isCurvyHeader: boolean,
   selectedHeightIndex: number, //index start from 1
 };
 export const SliderModal: any = React.forwardRef(
@@ -94,6 +96,7 @@ export const SliderModal: any = React.forwardRef(
         <Animated.View
           style={[
             style.mainContainer,
+            props.isCurvyHeader === true ? style.noBorderRadius : null,
             {
               width: width,
               height: height,
@@ -126,7 +129,10 @@ export const SliderModal: any = React.forwardRef(
               )}
             </View>
           ) : null}
-          {props.children}
+          <View style={{flex: 1}}>
+            {props.isCurvyHeader === true && <SliderModalModalHeader />}
+            {props.children}
+          </View>
         </Animated.View>
       </>
     );

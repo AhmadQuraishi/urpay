@@ -6,15 +6,15 @@ const {width, height} = Util.Functions.GetDeviceDimensions();
 const style = StyleSheet.create({
   mainContainer: {
     position: 'absolute',
-    overflow: 'hidden',
+    // overflow: 'hidden',
     borderTopLeftRadius: 15,
     borderTopRightRadius: 15,
     bottom: 0,
     left: 0,
     elevation: 1,
     backgroundColor: AppStyles.body_bg_color_5,
-    shadowColor: AppStyles.base_color_8,
-    shadowOpacity: 0.5,
+    // shadowColor: AppStyles.base_color_8,
+    // shadowOpacity: 0.5,
   },
   mainContainerNoModule: {
     position: 'absolute',
@@ -46,6 +46,10 @@ const style = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 20,
+  },
+  noBorderRadius: {
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: 0,
   },
 });
 

@@ -118,7 +118,9 @@ export const _AccountTransactions = (props: Props) => {
         };
 
         //const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.transactions);
-        setData([...(data || []), ...response.body.CreditCardTransactionList]);
+        console.log('response.body.CreditCardTransactionList');
+        console.log(response.body.CreditCardTransactionList);
+        setData(response.body.CreditCardTransactionList);
       }
     } catch (e) {
       if (e?.errorCode === 'E430063') {
@@ -151,8 +153,6 @@ export const _AccountTransactions = (props: Props) => {
   const onRefresh = async () => {
     return new Promise(async (resolve) => {
       //get list and start from page 0
-      console.log('reduxState.CardsFlow');
-      console.log(reduxState);
       await callAPI(1);
       pageDetails.current = {...pageDetails.current, pageNumber: 1};
       resolve();

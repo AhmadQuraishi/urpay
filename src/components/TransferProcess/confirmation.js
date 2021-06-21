@@ -97,7 +97,8 @@ export const TransferProcess_Confirmation = (
       selectedHeightIndex={1}
       isCurvyHeader={true}
       isModal={false}>
-      <View style={{width: width, height: height - AppStyles.header_height}}>
+      <View
+        style={{width: width, height: height - (AppStyles.header_height + 50)}}>
         <View style={[style.row, style.padding, {borderBottomWidth: 0}]}>
           <View style={style.header}>
             <Text size={8} weight={'regular'} style={style.headerColor}>

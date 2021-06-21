@@ -91,7 +91,6 @@ export const _AccountTransactions = (props: Props) => {
         setData(null);
       }
       let type = switchType(searchValues.current.txnType);
-      console.log('WHY IS IT NOT SHOWING', type[0]);
 
       const response = await API.API_Calls.Cards.creditCardTransactionsInquiry({
         cardId: searchValues.current.cardNumber

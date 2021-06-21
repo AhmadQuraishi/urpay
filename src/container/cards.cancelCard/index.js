@@ -50,7 +50,29 @@ export const Card_Cancel = (props: Props) => {
       CancelationReason: values.reasonForCancellation,
     });
   };
-
+  const validateStaticFields = (
+    validationType: 'mandatory' | 'email' | 'english',
+    value,
+  ) => {
+    let error;
+    switch (validationType) {
+      case 'mandatory':
+        if (!value) {
+          error = t('beneficiaries.pleaseEnter');
+        }
+        break;
+      case 'english':
+        if (!value) {
+          error = 'Please enter';
+        } else {
+          const reg = new RegExp('^[0-9a-zA-Z_ ]{0,50}$');
+          if (reg.test(value) === false) {
+            error = 'Please enter a valid value';
+          }
+        }
+    }
+    return error;
+  };
   const goBack = () => {
     props.navigation.goBack();
   };
@@ -155,6 +177,7 @@ export const Card_Cancel = (props: Props) => {
                 options={Util.Constants.CARD_CANCEL_REASON}
                 label={t('cards.cancelReason')}
                 placeholder={t('cards.messages.21')}
+                validate={validateStaticFields.bind(this, 'mandatory')}
                 style={{marginBottom: 10, flex: 1}}
               />
               <Button

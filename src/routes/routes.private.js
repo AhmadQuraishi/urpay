@@ -63,6 +63,10 @@ import {Cards_Transaction_Details} from '../container/cards.transaction.details'
 import {MangeCards} from '../container/profile.mangeCards';
 import Topup_LoyeltyCards from '../container/toup.loyalty';
 import {Cards_Benefits} from '../container/cards.benefits';
+// eslint-disable-next-line camelcase
+import {Card_Set_PinCode} from '../container/cardSetPin/cardSetPin';
+import {Card_Set_PinCode_Confirm} from '../container/cardSetPin/cardSetPinConfirm';
+import {Card_Set_PinCode_Success} from '../container/cardSetPin/cardSetPinSuccess';
 //Card_Dispute
 import {Card_Dispute} from '../container/cards.dispute';
 import {Card_Details} from '../container/cards.detailsNew';
@@ -240,6 +244,18 @@ const TransactionsListRoutes = () => {
       <StackNavigation.Screen
         name={PRV_Routes.CARDS.UNLOCK_CARD}
         component={Unlock_Card}
+      />
+      <StackNavigation.Screen
+        name={'card_set_pin'}
+        component={Card_Set_PinCode}
+      />
+      <StackNavigation.Screen
+        name={'card_set_pin_confirm'}
+        component={Card_Set_PinCode_Confirm}
+      />
+      <StackNavigation.Screen
+        name={'card_set_pin_success'}
+        component={Card_Set_PinCode_Success}
       />
       <StackNavigation.Screen
         name={PRV_Routes.CARDS.LOCK_CARD}
@@ -452,7 +468,6 @@ const PrivateRoutes = () => [
     label: i18n.t('general.transactionsList'),
     component: TransactionsListRoutes,
     name: 'Cardss',
-
   },
   {
     iconName: 'Accounts2',

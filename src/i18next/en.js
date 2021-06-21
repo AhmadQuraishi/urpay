@@ -632,6 +632,8 @@ export const en = {
     lockCardTitle: 'Lock ' + 'Card',
     lockCard: 'Lock',
     confirm: 'Confirm',
+    cardPinCode: 'New Pin Code',
+    cardPinCodeConfirm: 'New Pin Code confirmation',
     availableLimit: 'Available Limit',
     unlockCard: 'Unlock',
     unlockCardTitle: 'Un-Lock ' + 'Card',
@@ -664,6 +666,8 @@ export const en = {
     ALL: 'All',
     POS: 'POS',
     ECOM: 'E-Comm',
+    setPinCode: 'Secure your card by setting your PIN',
+    setCardPin: 'Set card PIN',
     messages: {
       1: 'Please enter the code sent to mobile number',
       2: 'Please set your 4 digit pin code',
@@ -692,6 +696,8 @@ export const en = {
       19: 'Helps you manage expenses by deciding where, when and how money is used',
       20: 'The card PIN not match ',
       21: 'Please enter the cancellation reason',
+      22: 'Please enter your new 4 digit pin code',
+      23: 'Please confirm your new 4 digit pin code',
     },
   },
   errorCodes: {

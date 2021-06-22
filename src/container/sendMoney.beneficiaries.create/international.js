@@ -74,10 +74,11 @@ export const InternationalTransfer = (props: Props): * => {
       }
 
       //setup dropdown options
-      const countriesList = response.body.countriesList.map((country) => ({
+      let countriesList = response.body.countriesList.map((country) => ({
         label: country.countryName,
         value: country.countryCode,
       }));
+      countriesList = Util.Functions.Fil(countriesList);
       setCountriesList(countriesList);
       setDeliveryOptions(null);
       setCountryCurrencies(null);
@@ -148,7 +149,6 @@ export const InternationalTransfer = (props: Props): * => {
         setCountryCurrencies(null);
       } else if (currency === undefined) {
         const selectedDelivery = deliveriesGroup[deliveryID];
-        console.log('-----||', selectedDelivery);
         const currenciesList = selectedDelivery.map((x) => {
           if (x.receiveAgentId) {
             return {

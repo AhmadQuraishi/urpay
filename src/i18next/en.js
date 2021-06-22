@@ -702,7 +702,8 @@ export const en = {
   },
   errorCodes: {
     somethingWrong: 'Something Wrong',
-    E000203: 'Maximum balance of 2,000 USD would be exceeded',
+    E000203:
+      'Technical error while performing the operation, please try again later!',
     E999996:
       'Technical error while performing the operation, please try again later!',
     E999997:
@@ -2578,7 +2579,7 @@ export const en = {
     E800996: 'Delivery option not available.',
     E800997: 'Invalid receive country.',
     E800998: 'Use Receive Code 11629 for EBMUD Payments',
-    E800999: 'Use Receive Code 11628 for EBMUD Payments',
+    E800999: 'Maximum balance would be exceeded',
     E801000:
       'The Overnight service is not available. Please select the 10 minute service to send the transaction.',
     E801001:
@@ -3701,7 +3702,7 @@ export const en = {
     E430095: 'missing validation fields',
     E430097: 'card not found',
     E430098: 'card not active',
-    E430099: 'parent Transaction not found',
+    E430099: 'card not active',
     E430100: 'party not assigned mobile',
     E430101: 'Exceed Upper Group Outgoing Limit',
     E430103: 'Exceed Upper Group Incoming Limit',

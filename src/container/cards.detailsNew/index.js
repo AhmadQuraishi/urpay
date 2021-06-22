@@ -31,6 +31,7 @@ import {Section_Container} from '../../components/Section.Container';
 import Icon from '../../components/Icons';
 import Text from '../../components/Text';
 import {Cards_Info} from '../cards.info';
+import {ButtonAddToWallet} from '../../components/Button.AddToWallet';
 import Card from '../../components/Card';
 import {CircleIconView} from '../../components/CircleIconView';
 import {useNavigation} from '@react-navigation/core';
@@ -162,6 +163,35 @@ export const Card_Details = (props: Props) => {
     props.navigation.push(PrivateRoutes.CARDS.ADD_NEW);
   };
 
+  const addToWallet = () => {
+    try {
+      const cardSuffix = props.route.params.cards[0].cardDetails.responseCardIdentifier.maskedPan.substring(
+        props.route.params.cards[0].cardDetails.responseCardIdentifier.maskedPan
+          .length - 4,
+      );
+      const name = props.route.params.cards[0].cardDetails.embossingName;
+      Util.Functions.AddToAppleWallet(
+        name,
+        cardSuffix,
+        true,
+        async (result) => {
+          console.log('RESULT: ', result);
+          const response = await API.API_Calls.General.addToApplePay({
+            nonce: result.nonce,
+            nonceSignature: result.nonceSignature,
+            apexCertificates: result.certificates,
+            vpan:
+              cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier
+                .vPan,
+          });
+          console.log('RESULT: ', response);
+        },
+      );
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
   const _card = () => {
     return (
       <CardNew
@@ -205,17 +235,17 @@ export const Card_Details = (props: Props) => {
     {
       title: locked,
       icon: 'Details',
-      action: close ? lockCard : () => {},
+      action: close ? lockCard : null,
     },
     {
       title: 'See Card Number',
       icon: 'Card',
-      action: close ? viewInfo : () => {},
+      action: close ? viewInfo : null,
     },
     {
       title: 'Cancel card',
       icon: 'DeleteCan',
-      action: close ? cancelCard : () => {},
+      action: close ? cancelCard : null,
     },
   ];
   const setCardPinPage = () => {
@@ -234,6 +264,7 @@ export const Card_Details = (props: Props) => {
             <View
               style={{
                 margin: 10,
+                opacity: close ? 1 : 0.5,
                 flex: 1,
                 height: 100,
                 justifyContent: 'center',
@@ -255,6 +286,7 @@ export const Card_Details = (props: Props) => {
                   justifyContent: 'center',
                   alignItems: 'center',
                 }}
+                disabled={elm.action === null}
                 onPress={elm.action}>
                 <Icon
                   name={elm.icon}
@@ -298,6 +330,10 @@ export const Card_Details = (props: Props) => {
               cardsList={cardsList}
               contentList={contentList}
               onCardChange={() => {}}
+            />
+            <ButtonAddToWallet
+              onPress={addToWallet}
+              size={Util.Functions.GetDeviceDimensions().width * 0.4}
             />
             {cardPinSet ? null : (
               <View style={{margin: 10}}>
@@ -358,44 +394,11 @@ export const Card_Details = (props: Props) => {
                   }
                   cardDetails={cardsDetails}
                   cardAuth={cardAuth}
-                  //     .cardAuthorizationParameter}
-                  // atm={
-                  //   cardsDetails.cardDetailsList[0].cardDetails
-                  //     .cardAuthorizationParameters[0]?.position === '1'
-                  //     ? cardsDetails.cardDetailsList[0].cardDetails
-                  //         .cardAuthorizationParameters[0].value
-                  //     : cardsDetails.cardDetailsList[0].cardDetails
-                  //         .cardAuthorizationParameters[0].value
-                  // }
-                  // eComm={
-                  //   cardsDetails.cardDetailsList[0].cardDetails
-                  //     .cardAuthorizationParameters[1]?.position === '3'
-                  //     ? cardsDetails.cardDetailsList[0].cardDetails
-                  //         .cardAuthorizationParameters[1].value
-                  //     : cardsDetails.cardDetailsList[0].cardDetails
-                  //         .cardAuthorizationParameters[0].value
-                  // }
                   navigation={props.navigation}
                   locked={locked}
                   disabled={disabled}
                 />
               ) : null}
-              {/*{cardsDetails ? (*/}
-              {/*  <CardNew*/}
-              {/*    onPress={() => {}}*/}
-              {/*    cardNum={*/}
-              {/*      cardsDetails.cardDetailsList[0].cardDetails*/}
-              {/*        .responseCardIdentifier.vPan*/}
-              {/*    }*/}
-              {/*    expireyDate={*/}
-              {/*      cardsDetails.cardDetailsList[0].cardDetails.expiryDate*/}
-              {/*    }*/}
-              {/*    cardHolderName={*/}
-              {/*      cardsDetails.cardDetailsList[0].cardDetails.embossingName*/}
-              {/*    }*/}
-              {/*    securityCode={'888'}*/}
-              {/*  />*/}
-              {/*) : null}*/}
             </View>
           </>
         ) : (

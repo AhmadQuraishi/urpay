@@ -21,8 +21,10 @@ export const EnterAmount_LimitInfo = (props: Props) => {
       onClose={props.onClose}
       isModal={true}
       showClose={true}
+      bgColor={AppStyles.body_bg_color_5}
       closeOnClickOutside={true}
       title={'Transaction Limit'}
+      isCurvyHeader={true}
       heightSizes={[400]}
       selectedHeightIndex={1}>
       <View style={{padding: AppStyles.page_padding}}>

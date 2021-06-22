@@ -14,12 +14,13 @@ import type {TopupOptionsContextType} from './index.type';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import API from '../../api';
 import {useDispatch} from 'react-redux';
-
+import SetComingSoon from '../../redux/redux.actions/setShowComingSoon';
+import {PrivateRoutes} from '../../routes/RoutesList';
+import { Util } from "../../util";
 type Props = {};
 export const TopupOptions_Types = (props: Props) => {
-  const TopupOptionsContextState: TopupOptionsContextType = useContext(
-    TopupOptionsContext,
-  );
+  const TopupOptionsContextState: TopupOptionsContextType =
+    useContext(TopupOptionsContext);
   const {t} = useTranslation();
   const dispatch = useDispatch();
   const onPress = (id: string) => {
@@ -37,7 +38,7 @@ export const TopupOptions_Types = (props: Props) => {
   return (
     <View style={style.mainContainer}>
       <Card
-        onPress={onPress.bind(this, topupOptionsList.RAJHI_ACCOUNT)}
+        onPress={() => dispatch(SetComingSoon(true))}
         style={style.typeContainer}>
         <Icon name={'RajhiLogo'} width={45} height={45} />
         <Text
@@ -121,7 +122,7 @@ export const TopupOptions_Types = (props: Props) => {
         </Text>
       </Card>
       <Card
-        onPress={onPress.bind(this, topupOptionsList.VOUCHER)}
+        onPress={() => dispatch(SetComingSoon(true))}
         style={style.typeContainer}>
         <Icon
           name={'Voucher'}
@@ -138,7 +139,10 @@ export const TopupOptions_Types = (props: Props) => {
         </Text>
       </Card>
       <Card
-        onPress={onPress.bind(this, topupOptionsList.REQUEST_MONEY)}
+        onPress={() => {
+          console.log('here is ', PrivateRoutes.REQUEST_MONEY.REQUEST);
+          Util.Functions.setNavigation(PrivateRoutes.REQUEST_MONEY.REQUEST);
+        }}
         style={style.typeContainer}>
         <Icon
           name={'ArrowDownWithLine'}

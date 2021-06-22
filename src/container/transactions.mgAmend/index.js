@@ -56,7 +56,7 @@ export const Moneygram_Amend = (props: Props) => {
           return;
         }
         dispatch(
-          SetToast('Cancel request has been sent successfully', 'success'),
+          SetToast('Amend request has been sent successfully', 'success'),
         );
         props.navigation.reset({
           index: 0,

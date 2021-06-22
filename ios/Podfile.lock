@@ -366,6 +366,8 @@ PODS:
     - React-Core
   - react-native-image-picker (3.1.1):
     - React
+  - react-native-netinfo (6.0.0):
+    - React-Core
   - react-native-payments (0.8.1):
     - Braintree
     - React
@@ -531,6 +533,7 @@ DEPENDENCIES:
   - react-native-camera (from `../node_modules/react-native-camera`)
   - react-native-contacts (from `../node_modules/react-native-contacts`)
   - react-native-image-picker (from `../node_modules/react-native-image-picker`)
+  - "react-native-netinfo (from `../node_modules/@react-native-community/netinfo`)"
   - react-native-payments (from `../node_modules/react-native-payments`)
   - react-native-restart (from `../node_modules/react-native-restart`)
   - react-native-rsa-native (from `../node_modules/react-native-rsa-native`)
@@ -645,6 +648,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-contacts"
   react-native-image-picker:
     :path: "../node_modules/react-native-image-picker"
+  react-native-netinfo:
+    :path: "../node_modules/@react-native-community/netinfo"
   react-native-payments:
     :path: "../node_modules/react-native-payments"
   react-native-restart:
@@ -765,6 +770,7 @@ SPEC CHECKSUMS:
   react-native-camera: 5c1fbfecf63b802b8ca4a71c60d30a71550fb348
   react-native-contacts: 81059c05ae61884092dade66536987274b81aed9
   react-native-image-picker: 510ea4e35cbe99ec92ecd89e9449e7e149c930e6
+  react-native-netinfo: 34f4d7a42f49157f3b45c14217d256bce7dc9682
   react-native-payments: f456da8e6b815ff80961705af0ab20f10b961968
   react-native-restart: 2722e03914ae50025ec44fb8399c2ac9d26886fb
   react-native-rsa-native: ec31d1a3ef07c070ad034797f0a40bb72ea0b2b3

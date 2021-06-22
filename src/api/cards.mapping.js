@@ -1482,8 +1482,6 @@ class CardsMapping {
       const formattedDate = Util.Functions.FormatDateRelativeToToday(element);
       return {title: formattedDate, data: groupedList[element]};
     });
-    console.log('finalList');
-    console.log(finalList);
     return {
       withError: false,
       body: {

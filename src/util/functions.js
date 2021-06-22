@@ -3031,6 +3031,10 @@ class Functions {
   }
 
   AddToAppleWallet(name, cardSuffix, withExecute: boolean, callback): boolean {
+    if (this.IsIOS() === false) {
+      callback(false);
+      return;
+    }
     NativeModules.AppleWallet.CheckAvailability((result: boolean) => {
       if (result === false) {
         callback(false);

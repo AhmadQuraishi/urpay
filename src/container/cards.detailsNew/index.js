@@ -85,11 +85,9 @@ export const Card_Details = (props: Props) => {
       });
       if (response.withError !== true) {
         setCardsDetails(response.body);
-        console.log(response.body.cardDetailsList[0]);
         setPriority(
           response.body.cardDetailsList[0].LinkedAccountsList[0].Priority,
         );
-        console.log(response.body.cardDetailsList[0].cardDetails.PinStatus);
         if (response.body.cardDetailsList[0].cardDetails.PinStatus === '40') {
           setCardPinSet(false);
         } else {
@@ -135,8 +133,6 @@ export const Card_Details = (props: Props) => {
     }
   };
   const lockCard = () => {
-    console.log(cardsDetails.cardDetailsList[0].cardDetails.cardStatus);
-    console.log('cardsDetails.cardDetailsList[0].cardDetails.cardStatus');
     if (cardsDetails.cardDetailsList[0].cardDetails.cardStatus === '51') {
       props.navigation.push(PrivateRoutes.CARDS.UNLOCK_CARD, {
         vPan:

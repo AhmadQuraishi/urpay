@@ -23,7 +23,7 @@ import {RootReducer} from '../../App';
 import PushNotification from 'react-native-push-notification';
 import API from '../api';
 import Constants from './constants';
-import i18n from '../i18next/i18n';
+import i18ni18n from '../i18next/i18n';
 import {Util} from './index';
 import AsyncStorage from '@react-native-community/async-storage';
 import RNRestart from 'react-native-restart';

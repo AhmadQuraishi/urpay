@@ -289,11 +289,11 @@ export const _AccountsList = (props: Props): * => {
   const _moreMenuAction = (actionType: 'remove') => {
     if (actionType === 'remove') {
       Util.Functions.Alert(
-        'Remove',
-        'Are you sure you want to delete this account?',
+        t('cards.remove'),
+        t('cards.messages.26'),
         'aa',
-        'Yes',
-        'Cancel',
+        t('cards.yes'),
+        t('cards.cancel'),
         (id, isSuccess) => {
           if (isSuccess === true) {
             _removeAccount();

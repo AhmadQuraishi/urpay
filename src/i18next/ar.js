@@ -65,6 +65,7 @@ export const ar = {
     chat: 'المحادثة',
     shop: 'المتجر',
     accountsDashbord: 'الحسابات',
+    yesterday:'Yesterday',
     transactionRequestType: {
       PAY: ' مدفوعات المحفظة',
       PAY_WALLET: ' مدفوعات المحفظة',
@@ -578,13 +579,15 @@ export const ar = {
     ECOM: 'E-Comm',
     setPinCode: 'Secure your card by setting your PIN',
     setCardPin: 'Set card PIN',
-    sendMoney:'تحويل مالي',
-    addMoney:'اضافة مبلغ إلى المحفظة',
-    mainAccount:'Main Account',
-    SAR:'SAR',
-    addNewCurrency:'Add New Currency',
-
-    selectNewAccountCurrency:'Select new account currency',
+    sendMoney: 'تحويل مالي',
+    addMoney: 'اضافة مبلغ إلى المحفظة',
+    mainAccount: 'Main Account',
+    SAR: 'SAR',
+    addNewCurrency: 'Add New Currency',
+    remove: 'Remove',
+    yes:'Yes',
+    Cancel:'Cancel',
+    selectNewAccountCurrency: 'Select new account currency',
     messages: {
       1: 'Please enter the code sent to mobile number',
       2: 'Please set your 4 digit pin code',
@@ -615,12 +618,11 @@ export const ar = {
       21: 'Please enter the cancellation reason',
       22: 'Please enter your new 4 digit pin code',
       23: 'Please confirm your new 4 digit pin code',
-      24:'Not able to remove the account',
-      25:'Account has been removed successfully',
-
+      24: 'Not able to remove the account',
+      25: 'Account has been removed successfully',
+      26: 'Are you sure you want to delete this account?',
     },
   },
-
 
   errorCodes: {
     somethingWrong: 'تم حدوث خطا اثناء اجراء العملية, برجاء المحاولة لاحقا',

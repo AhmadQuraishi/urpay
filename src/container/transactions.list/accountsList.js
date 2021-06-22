@@ -177,14 +177,14 @@ export const _AccountsList = (props: Props): * => {
         vpan: vpan.current,
       });
       if (response.withError === true) {
-        dispatch(SetToast('Not able to remove the account', 'danger'));
+        dispatch(SetToast(t('cards.message.24'), 'danger'));
         return;
       }
-      dispatch(SetToast('Account has been removed successfully', 'success'));
+      dispatch(SetToast(t('cards.message.25'), 'success'));
       _getAccountsList();
     } catch (e) {
       console.log(e);
-      dispatch(SetToast('Not able to remove the account', 'danger'));
+      dispatch(SetToast(t('cards.message.24'), 'danger'));
     }
   };
 
@@ -196,14 +196,14 @@ export const _AccountsList = (props: Props): * => {
         <View style={style.cardContent}>
           <View style={style.cardContentContainer}>
             <Button
-              label={'Add Money'}
+              label={t('cards.addMoney')}
               icon={'ArrowDownWithLine'}
               action={_addMoneyAction.bind(this, true)}
               type={'primary'}
               style={{width: '49%'}}
             />
             <Button
-              label={'Send Money'}
+              label={t('cards.sendMoney')}
               icon={'ArrowUpWithLine'}
               action={_sendMoneyAction.bind(this, true)}
               type={'primary'}
@@ -217,14 +217,14 @@ export const _AccountsList = (props: Props): * => {
         <View style={style.cardContent}>
           <View style={style.cardContentContainer}>
             <Button
-              label={'Add Money'}
+              label={t('cards.addMoney')}
               icon={'ArrowDownWithLine'}
               action={load.bind(this, index)}
               type={'primary'}
               style={{width: '49%'}}
             />
             <Button
-              label={'Send Money'}
+              label={t('cards.sendMoney')}
               icon={'ArrowUpWithLine'}
               action={unload.bind(this, index)}
               type={'primary'}
@@ -244,8 +244,8 @@ export const _AccountsList = (props: Props): * => {
         leftTitleBottom={Util.Functions.MoneyFormat(
           reduxState.UserDetails.availableBalance,
         )}
-        leftTitleBottomExt={'SAR'}
-        leftTitleTop={'Main Account'}
+        leftTitleBottomExt={t('cards.SAR')}
+        leftTitleTop={t('cards.mainAccount')}
         rightTitleTop={' '}
       />
     );

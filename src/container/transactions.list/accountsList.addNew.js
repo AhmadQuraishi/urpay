@@ -115,12 +115,12 @@ export const AccountsListAddNew = (props: Props) => {
     <SliderModalNew
       isOpen={isModalOpen}
       close={onCancel}
-      header={'Add New Currency'}>
+      header={t('cards.addNewCurrency')}>
       <View style={style.mainContainer}>
         <Card style={{marginBottom: 10, paddingVertical: 20}}>
           <SelectInput
             selectedValue={selectedCurrency?.code}
-            label={'Select new account currency'}
+            label={t('cards.selectNewAccountCurrency')}
             isLoading={currenciesList === null}
             options={currenciesList || []}
             onValueChange={onValueChanged}

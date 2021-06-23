@@ -9,6 +9,7 @@ import API from '../../api';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {useSelector} from 'react-redux';
 import _ from 'lodash';
+import {AppStyles} from '../../App.style';
 type Props = {
   action: () => void,
 };
@@ -46,14 +47,20 @@ const Frequent = (props: Props) => {
       return o.fullName == item.otherWalletNameEn;
     });
     console.log('here is your contacts', contact);
-    console.log('here is the other contacts',reduxState.ContactsList[20]);
+    console.log('here is the other contacts', reduxState.ContactsList[20]);
   };
   return (
     <View>
-      <Text weight={'bold'} numberOfLines={1} size={4} style={style.name}>
-        Frequent Contact
-      </Text>
-      <ScrollView horizontal >
+      <View style={{padding: AppStyles.page_padding}}>
+        <Text
+          weight={'regular'}
+          numberOfLines={1}
+          size={7}
+          style={{color: AppStyles.base_color_5}}>
+          Frequent Contact
+        </Text>
+      </View>
+      <ScrollView horizontal contentContainerStyle={{paddingBottom: 20}}>
         {data === null ? (
           <View></View>
         ) : (
@@ -65,7 +72,7 @@ const Frequent = (props: Props) => {
                   paddingHorizontal: 10,
                   marginLeft: 20,
                   width: windowWidth * 0.25,
-                  height: 120,
+                  height: 130,
                   justifyContent: 'space-between',
                 },
               ]}
@@ -80,10 +87,10 @@ const Frequent = (props: Props) => {
                 }
                 bg={Util.Functions.GetNameBgColor(element.otherWalletNameEn)}
               />
-              <View style={style.info}>
+              <View style={[style.info]}>
                 <Text
-                  weight={'bold'}
-                  numberOfLines={1}
+                  weight={'regular'}
+                  numberOfLines={2}
                   size={4}
                   style={style.name}>
                   {element.otherWalletNameEn}

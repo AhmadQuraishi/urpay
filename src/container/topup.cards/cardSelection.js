@@ -34,12 +34,10 @@ import {_AddCardResult} from './cardSelection.add.result';
 
 type Props = {};
 export const _CardSelection = (props: Props): * => {
-  const topupOptionsContextState: TopupOptionsContextType = React.useContext(
-    TopupOptionsContext,
-  );
-  const TopupCardsContextState: Topup_CardsContextType = React.useContext(
-    Topup_CardsContext,
-  );
+  const topupOptionsContextState: TopupOptionsContextType =
+    React.useContext(TopupOptionsContext);
+  const TopupCardsContextState: Topup_CardsContextType =
+    React.useContext(Topup_CardsContext);
   const [screenWidth, setScreenWidth] = React.useState(null);
   const [isAddNewCard, setIsAddNewCard] = React.useState(false);
   const [microSiteURL, setMicroSiteURL] = React.useState(null);
@@ -107,8 +105,6 @@ export const _CardSelection = (props: Props): * => {
         break;
       default:
         topupOptionsContextState.setLeftButton('close');
-
-        console.log('REACHED');
         Animated.timing(animationRef, {
           toValue: 0,
           duration: 250,
@@ -153,7 +149,7 @@ export const _CardSelection = (props: Props): * => {
       }
     } catch (e) {
       setSubmitting(false);
-      console.log(e);
+      console.log('here is the error', e);
       dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger', false));
     }
   };
@@ -273,11 +269,12 @@ export const _CardSelection = (props: Props): * => {
             'initiateResponseRef.current.body.amt ',
             initiateResponseRef.current.body.amt,
           );
-          return Promise.reject();
+          return Promise.resolve();
         }
       }
     } catch (e) {
       setSubmitting(false);
+      console.log('here is the problem', e);
       dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'danger', false));
 
       return Promise.reject();
@@ -315,7 +312,7 @@ export const _CardSelection = (props: Props): * => {
       } else {
         //redirect to the success page
 
-        props.onSuccess(amount);
+        //props.onSuccess(amount);
         TopupCardsContextState.cardManage.setCardPage('addNewCardResult');
       }
     } catch (e) {

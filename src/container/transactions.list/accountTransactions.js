@@ -87,7 +87,7 @@ export const _AccountTransactions = (props: Props) => {
 
   const callAPI = async (pageNumber = 1) => {
     try {
-      if (pageNumber === 0) {
+      if (pageNumber === 1) {
         setData(null);
       }
       let type = switchType(searchValues.current.txnType);
@@ -107,7 +107,6 @@ export const _AccountTransactions = (props: Props) => {
         CategoryCodeList: type[0] ? type[0] : null,
       });
 
-      console.log(response.body.CreditCardTransactionList);
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
       } else {
@@ -116,11 +115,11 @@ export const _AccountTransactions = (props: Props) => {
           ...pageDetails.current,
           numberOfRecords: response.body.PageDetails.TotalNumberOfResults,
         };
-
-        //const newData = Util.Functions.SortSectionListOnTitle(pageNumber === 0 ? [] : data, response.body.transactions);
-        console.log('response.body.CreditCardTransactionList');
-        console.log(response.body.CreditCardTransactionList);
-        setData(response.body.CreditCardTransactionList);
+        const newData = Util.Functions.SortSectionListOnTitle(
+          pageNumber === 1 ? [] : data,
+          response.body.CreditCardTransactionList,
+        );
+        setData(newData);
       }
     } catch (e) {
       if (e?.errorCode === 'E430063') {
@@ -227,46 +226,40 @@ export const _AccountTransactions = (props: Props) => {
       searchValues.current.dateFrom = dateFrom;
       searchValues.current.txnType = values.type;
       searchValues.current.cardNumber = values.cardNumber;
-      await callAPI(0);
+      await callAPI(1);
     },
     [searchValues.current],
   );
-  const itemRender = (x) => {
+  const itemRender = React.useCallback(({item}) => {
+
     const showData = {
-      ItemId: x.item.CreditTransactionDetails.ItemId,
+      ItemId: item.ItemId,
       logoType: 'text',
       icon: {
         icon: 'null',
-        bg: Util.Functions.GetNameBgColor(
-          x.item.CreditTransactionDetails.CardAcceptorLocation + ' ',
-        ),
+        bg: Util.Functions.GetNameBgColor(item.CardAcceptorLocation + ' '),
         color: AppStyles.base_color_10,
       },
       type: Util.Functions.CreditCardTransactionType(
-        x.item.CreditTransactionDetails.ItemCategory.CategoryCode,
+        item.ItemCategory.CategoryCode,
       ),
-      subTitle: x.item.CreditTransactionDetails.Description,
-      dateTime: new Date(
-        x.item.CreditTransactionDetails.TransactionDate,
-      ).toDateString(),
-      title: x.item.AdditionalTransactionDetails.CardAcceptorName,
-      amount: Util.Functions.MoneyFormat(
-        x.item.CreditTransactionDetails.TransactionAmount.Amount,
-      ),
-      amountNotEdited: x.item.CreditTransactionDetails.TransactionAmount.Amount,
-      currency:
-        x.item.CreditTransactionDetails.TransactionAmount.Currency.AlphaCode,
-      refCode: x.item.CreditTransactionDetails.ReferenceCode,
-      cardNum: x.item.CreditTransactionDetails.ResponseCardIdentifier.MaskedPan,
+      subTitle: item.Description,
+      dateTime: new Date(item.TransactionDate).toDateString(),
+      title: item.CardAcceptorName,
+      amount: Util.Functions.MoneyFormat(item.TransactionAmount.Amount),
+      amountNotEdited: item.TransactionAmount.Amount,
+      currency: item.TransactionAmount.Currency.AlphaCode,
+      refCode: item.ReferenceCode,
+      cardNum: item.ResponseCardIdentifier.MaskedPan,
       cardDetails: props.cardDetails,
-      accountNumber: x.item.CreditTransactionDetails.AccountNumber,
-      vPan: x.item.CreditTransactionDetails.ResponseCardIdentifier.VPan,
-      tLogID: x.item.CreditTransactionDetails.TlogId,
+      accountNumber: item.AccountNumber,
+      vPan: item.ResponseCardIdentifier.VPan,
+      tLogID: item.TlogId,
     };
 
     return (
       <ListView_FlatListItemTransactional
-        key={`${showData.ItemId}_${x.index}`}
+        key={`${showData.ItemId}_${item.index}`}
         id={showData.ItemId}
         iconType={showData.logoType}
         leftIcon={showData.icon?.icon}
@@ -289,7 +282,7 @@ export const _AccountTransactions = (props: Props) => {
         }}
       />
     );
-  };
+  });
   const HeaderRender = () => {
     return (
       <Card style={style.mainContainer}>
@@ -319,50 +312,12 @@ export const _AccountTransactions = (props: Props) => {
           color={AppStyles.primary_color_3}
           style={style.tabsStyle}
         />
-        {/*<View style={{flexDirection: 'row'}}>*/}
-        {/*  <ScrollView horizontal={true} style={{}}>*/}
-        {/*    {transactionTypesFilter.map((elm) => {*/}
-        {/*      return (*/}
-        {/*        <TouchableOpacity*/}
-        {/*          onPress={() => onSelect(elm.label)}*/}
-        {/*          style={{*/}
-        {/*            backgroundColor: AppStyles.primary_color_3,*/}
-        {/*            borderColor: AppStyles.primary_color_4,*/}
-        {/*            borderWidth: 1,*/}
-        {/*            borderRadius: 10,*/}
-        {/*            paddingHorizontal: 20,*/}
-        {/*            paddingVertical: 10,*/}
-        {/*            margin: 5,*/}
-        {/*          }}>*/}
-        {/*          <View>*/}
-        {/*            <Text color={AppStyles.primary_color_4}>{elm.label}</Text>*/}
-        {/*          </View>*/}
-        {/*        </TouchableOpacity>*/}
-        {/*      );*/}
-        {/*    })}*/}
-        {/*//kfvemvk*/}
-
-        {/*  </ScrollView>*/}
-        {/*</View>*/}
       </Card>
     );
   };
 
   return (
     <View>
-      {/*<Card style={style.mainContainer}>*/}
-      {/*    <View style={style.tabTitleContainer}>*/}
-      {/*        <Text size={5} weight={'bold'} style={{color: AppStyles.base_color_4}}>*/}
-      {/*            Transactions*/}
-      {/*        </Text>*/}
-      {/*        <Button_Icon icon={'Filter'} color={AppStyles.primary_color_3} size={20}*/}
-      {/*                     onPress={setShowFilter.bind(this, true)}/>*/}
-      {/*    </View>*/}
-      {/*    <Tabs type={1} items={[t('transactions.all'), t('transactions.income'), t('transactions.expense')]}*/}
-      {/*          onPress={onTabChanged}*/}
-      {/*          activeTab={selectedTabIndex}*/}
-      {/*          color={AppStyles.primary_color_3} style={style.tabsStyle}/>*/}
-      {/*</Card>*/}
       {
         /*show the list*/
         data === null ? (
@@ -371,7 +326,7 @@ export const _AccountTransactions = (props: Props) => {
           <ListView
             renderHeader={HeaderRender}
             data={data}
-            isSectionList={false}
+            isSectionList={true}
             onLoadMore={onLoadMore}
             renderComponent={itemRender}
             onRefresh={onRefresh}

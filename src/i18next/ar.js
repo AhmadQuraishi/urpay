@@ -1,5 +1,3 @@
-import Text from '../components/Text';
-
 export const ar = {
   general: {
     mobile: ' رقم الجوال',

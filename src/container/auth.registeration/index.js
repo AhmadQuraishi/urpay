@@ -306,7 +306,7 @@ export const Registration = (props: Props) => {
                   name={'mobile'}
                   component={InputField}
                   keyboardType={'phone-pad'}
-                  label={i18n.t('authentication.mobile')}
+                  label={t('authentication.mobile')}
                   placeholder={'05XXXXXX'}
                   style={{marginBottom: 20}}
                   nextAutoSelectedRef={idRef}
@@ -317,12 +317,12 @@ export const Registration = (props: Props) => {
                   name={'id'}
                   component={InputField}
                   keyboardType={'numeric'}
-                  label={i18n.t('authentication.id')}
-                  placeholder={i18n.t('general.messages.1')}
+                  label={t('authentication.id')}
+                  placeholder={t('general.messages.1')}
                   style={{marginBottom: 20}}
                 />
                 <Button
-                  label={i18n.t('authentication.next')}
+                  label={t('authentication.next')}
                   action={handleSubmit}
                   loading={isSubmitting}
                   shape={'round'}

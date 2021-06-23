@@ -18,6 +18,7 @@ import {AppStyles} from '../../App.style';
 import Icon from '../../components/Icons';
 import Text from '../../components/Text';
 import {AccountsListAddNew} from './accountsList.addNew';
+import {useTranslation} from 'react-i18next';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 type AccountsListType = {
@@ -36,12 +37,11 @@ export const _AccountsList = (props: Props): * => {
   const reduxState: ReducerTypes = useSelector((state) => state);
   const [vPan, setVPan] = React.useState(false);
   const dispatch = useDispatch();
-  const [accountsList, setAccountsList] = React.useState<AccountsListType[]>(
-    null,
-  );
+  const [accountsList, setAccountsList] =
+    React.useState<AccountsListType[]>(null);
   const vpan = React.useRef();
   const selectedCardIndex = React.useRef(null);
-
+  const {t} = useTranslation();
   React.useEffect(() => {
     _getAccountsList();
     const event = DeviceEventEmitter.addListener(
@@ -352,7 +352,7 @@ export const _AccountsList = (props: Props): * => {
             fill={AppStyles.primary_color_3}
           />
           <Text size={8} style={{marginLeft: 10}}>
-            Add New Currency
+            {t('cards.addNewCurrency')}
           </Text>
           <Icon
             name={'AddCurrenciesList'}

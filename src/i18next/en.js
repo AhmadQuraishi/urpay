@@ -132,6 +132,11 @@ export const en = {
       CARD_LOADING: 'CARD LOADING',
       CARD_UNLOAD: 'CARD UNLOAD',
       MERCHANT_PAYOUT: 'MERCHANT PAYOUT',
+      EXTERNAL_TERMINAL: 'EXTERNAL_TERMINAL',
+      BKF_REFUND: 'BKF_REFUND',
+      BKF_TRANSFER: 'BKF_TRANSFER',
+      AUTO_MERCHANT_CASHOUT: 'AUTO_MERCHANT_CASHOUT',
+
     },
     messages: {
       1: 'This field is required',
@@ -178,6 +183,11 @@ export const en = {
     lastTxn: 'Recent Transactions',
     enable: 'Enable',
     dismiss: 'Dismiss',
+    mainAccount: 'Main Account',
+    summary: 'Summary',
+    transactions: 'Transactions',
+    requests:'Requests',
+    messagesLabel:'messages',
     messages: {
       1: 'For a richer and more secure experience, please enable push notifications on this device.',
     },
@@ -668,6 +678,15 @@ export const en = {
     ECOM: 'E-Comm',
     setPinCode: 'Secure your card by setting your PIN',
     setCardPin: 'Set card PIN',
+    addNewCurrency: 'Add New Currency',
+    remove: 'Remove',
+    yes: 'Yes',
+    Cancel: 'Cancel',
+    selectNewAccountCurrency: 'Select new account currency',
+    viewCards: 'View Cards',
+    transactions: 'Transactions',
+    mainAccount:'Main Account',
+
     messages: {
       1: 'Please enter the code sent to mobile number',
       2: 'Please set your 4 digit pin code',
@@ -698,6 +717,9 @@ export const en = {
       21: 'Please enter the cancellation reason',
       22: 'Please enter your new 4 digit pin code',
       23: 'Please confirm your new 4 digit pin code',
+      24: 'Not able to remove the account',
+      25: 'Account has been removed successfully',
+      26: 'Are you sure you want to delete this account?',
     },
   },
   errorCodes: {
@@ -2099,7 +2121,7 @@ export const en = {
     E800608: 'Transaction Failed {Reasons}',
     E800609: 'Store is invalid',
     E800610: 'User does not exist',
-    E800611: 'General API Error',
+    E800611: 'General DAPI Error',
     E800612:
       'Cannot pass the security checks that are required by the target API or operation, Enable debug headers for more details',
     E800613: 'INTERNAL - DEFAULT ERROR CODE . NOT RETURNED TO POE',

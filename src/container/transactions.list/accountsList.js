@@ -18,6 +18,7 @@ import {AppStyles} from '../../App.style';
 import Icon from '../../components/Icons';
 import Text from '../../components/Text';
 import {AccountsListAddNew} from './accountsList.addNew';
+import {useTranslation} from 'react-i18next';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 
 type AccountsListType = {
@@ -36,12 +37,11 @@ export const _AccountsList = (props: Props): * => {
   const reduxState: ReducerTypes = useSelector((state) => state);
   const [vPan, setVPan] = React.useState(false);
   const dispatch = useDispatch();
-  const [accountsList, setAccountsList] = React.useState<AccountsListType[]>(
-    null,
-  );
+  const [accountsList, setAccountsList] =
+    React.useState<AccountsListType[]>(null);
   const vpan = React.useRef();
   const selectedCardIndex = React.useRef(null);
-
+  const {t} = useTranslation();
   React.useEffect(() => {
     _getAccountsList();
     const event = DeviceEventEmitter.addListener(
@@ -177,14 +177,14 @@ export const _AccountsList = (props: Props): * => {
         vpan: vpan.current,
       });
       if (response.withError === true) {
-        dispatch(SetToast('Not able to remove the account', 'danger'));
+        dispatch(SetToast(t('cards.message.24'), 'danger'));
         return;
       }
-      dispatch(SetToast('Account has been removed successfully', 'success'));
+      dispatch(SetToast(t('cards.message.25'), 'success'));
       _getAccountsList();
     } catch (e) {
       console.log(e);
-      dispatch(SetToast('Not able to remove the account', 'danger'));
+      dispatch(SetToast(t('cards.message.24'), 'danger'));
     }
   };
 
@@ -196,14 +196,14 @@ export const _AccountsList = (props: Props): * => {
         <View style={style.cardContent}>
           <View style={style.cardContentContainer}>
             <Button
-              label={'Add Money'}
+              label={t('cards.addMoney')}
               icon={'ArrowDownWithLine'}
               action={_addMoneyAction.bind(this, true)}
               type={'primary'}
               style={{width: '49%'}}
             />
             <Button
-              label={'Send Money'}
+              label={t('cards.sendMoney')}
               icon={'ArrowUpWithLine'}
               action={_sendMoneyAction.bind(this, true)}
               type={'primary'}
@@ -217,14 +217,14 @@ export const _AccountsList = (props: Props): * => {
         <View style={style.cardContent}>
           <View style={style.cardContentContainer}>
             <Button
-              label={'Add Money'}
+              label={t('cards.addMoney')}
               icon={'ArrowDownWithLine'}
               action={load.bind(this, index)}
               type={'primary'}
               style={{width: '49%'}}
             />
             <Button
-              label={'Send Money'}
+              label={t('cards.sendMoney')}
               icon={'ArrowUpWithLine'}
               action={unload.bind(this, index)}
               type={'primary'}
@@ -244,8 +244,8 @@ export const _AccountsList = (props: Props): * => {
         leftTitleBottom={Util.Functions.MoneyFormat(
           reduxState.UserDetails.availableBalance,
         )}
-        leftTitleBottomExt={'SAR'}
-        leftTitleTop={'Main Account'}
+        leftTitleBottomExt={t('cards.SAR')}
+        leftTitleTop={t('cards.mainAccount')}
         rightTitleTop={' '}
       />
     );
@@ -289,11 +289,11 @@ export const _AccountsList = (props: Props): * => {
   const _moreMenuAction = (actionType: 'remove') => {
     if (actionType === 'remove') {
       Util.Functions.Alert(
-        'Remove',
-        'Are you sure you want to delete this account?',
+        t('cards.remove'),
+        t('cards.messages.26'),
         'aa',
-        'Yes',
-        'Cancel',
+        t('cards.yes'),
+        t('cards.cancel'),
         (id, isSuccess) => {
           if (isSuccess === true) {
             _removeAccount();
@@ -352,7 +352,7 @@ export const _AccountsList = (props: Props): * => {
             fill={AppStyles.primary_color_3}
           />
           <Text size={8} style={{marginLeft: 10}}>
-            Add New Currency
+            {t('cards.addNewCurrency')}
           </Text>
           <Icon
             name={'AddCurrenciesList'}

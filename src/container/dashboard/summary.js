@@ -358,11 +358,18 @@ export const Dashboard_Summary = (props: Props): * => {
   return (
     <View style={{paddingHorizontal: AppStyles.page_padding}}>
       <Card style={style.mainContainer}>
-        <Dashboard_HeaderText title={'Summary'} seeAllAction={expand} />
+        <Dashboard_HeaderText
+          title={t('dashboard.summary')}
+          seeAllAction={expand}
+        />
         <Tabs
           onPress={onTabChange}
           activeTab={activeTabIndex}
-          items={['Transactions', 'Requests', 'Messages']}
+          items={[
+            t('dashboard.transactions'),
+            t('dashboard.requests'),
+            t('dashboard.messagesLabel'),
+          ]}
           type={1}
           color={AppStyles.primary_color_3}
           style={style.tabsStyle}

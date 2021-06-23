@@ -15,6 +15,7 @@ import {Util} from '../../util';
 import {useDispatch, useSelector} from 'react-redux';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {SetToast} from '../../redux/redux.actions/setToast';
+import {useTranslation} from 'react-i18next';
 
 type Props = {
   vpan: string,
@@ -22,6 +23,7 @@ type Props = {
 export const AccountsListAddNew = (props: Props) => {
   const reduxState: ReducerTypes = useSelector((state) => state);
   const dispatch = useDispatch();
+  const {t} = useTranslation();
   const [selectedCurrency, setSelectedCurrency] = React.useState<{
     currency: string,
     amount: string,
@@ -115,12 +117,12 @@ export const AccountsListAddNew = (props: Props) => {
     <SliderModalNew
       isOpen={isModalOpen}
       close={onCancel}
-      header={'Add New Currency'}>
+      header={t('cards.addNewCurrency')}>
       <View style={style.mainContainer}>
         <Card style={{marginBottom: 10, paddingVertical: 20}}>
           <SelectInput
             selectedValue={selectedCurrency?.code}
-            label={'Select new account currency'}
+            label={t('cards.selectNewAccountCurrency')}
             isLoading={currenciesList === null}
             options={currenciesList || []}
             onValueChange={onValueChanged}

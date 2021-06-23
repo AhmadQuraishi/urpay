@@ -302,7 +302,7 @@ export const _AccountTransactions = (props: Props) => {
             size={5}
             weight={'bold'}
             style={{color: AppStyles.base_color_4}}>
-            Transactions
+            {t('cards.transactions')}
           </Text>
           <Button_Icon
             icon={'Filter'}

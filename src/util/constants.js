@@ -353,7 +353,7 @@ B4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S
     {
       supportedMethods: ['apple-pay'],
       data: {
-        merchantIdentifier: 'merchant.org.reactjs.native.RAJHI',
+        merchantIdentifier: 'merchant.com.neoleap.urpay',
         supportedNetworks: ['visa', 'mastercard', 'mada'],
         countryCode: 'SA',
         currencyCode: 'SAR',

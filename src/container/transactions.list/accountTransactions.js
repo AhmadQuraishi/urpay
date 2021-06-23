@@ -160,7 +160,7 @@ export const _AccountTransactions = (props: Props) => {
   const navigateToDetails = (showData) => {
     // dispatch(SetComingSoon(true));
     // return;
-    //  props.modalRef.current.returnToInitial();
+    // props.modalRef.current.returnToInitial();
     navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS, {
       txnId: showData.itemId,
       cardDetails: props.cardDetails,
@@ -231,7 +231,6 @@ export const _AccountTransactions = (props: Props) => {
     [searchValues.current],
   );
   const itemRender = React.useCallback(({item}) => {
-
     const showData = {
       ItemId: item.ItemId,
       logoType: 'text',

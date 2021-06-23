@@ -255,10 +255,11 @@ class Pages_ContactsList extends React.Component<Props, State> {
   searchOnURPay = async (mobile: string) => {
     try {
       this.setState({loadingURPayDetails: true});
-      const response =
-        await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({
+      const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails(
+        {
           mobile: mobile,
-        });
+        },
+      );
       if (response.withError === true) {
         const consumerDetails = {
           mobile: mobile,
@@ -441,7 +442,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
             </Text>
           </TouchableOpacity>
         )}
-        {this.props.withFreq && <Frequent />}
+        {/*{this.props.withFreq && <Frequent />}*/}
         <View style={style.contactsList}>
           <Text
             size={5}
@@ -476,11 +477,11 @@ class Pages_ContactsList extends React.Component<Props, State> {
             )}
           {
             /*show "not found" in case of
-                         search result is zero
-                        * and userDetails is null
-                          and there is no loading.
-                          -- Note: we are searching locally first then we did a call for the BE to check
-                          if the user is available as URPay */
+                                     search result is zero
+                                    * and userDetails is null
+                                      and there is no loading.
+                                      -- Note: we are searching locally first then we did a call for the BE to check
+                                      if the user is available as URPay */
             this.state.filteredContacts?.length === 0 &&
               this.state.URPayUserDetails === null &&
               this.state.loadingURPayDetails === false && (

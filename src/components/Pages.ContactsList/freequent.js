@@ -27,10 +27,11 @@ const Frequent = (props: Props) => {
   const getMostFrequent = async () => {
     console.log('besm allah', reduxState.UserDetails);
     try {
-      const frequentContact =
-        await API.API_Calls.General.consumerFrequentContactsDetailsInquir({
+      const frequentContact = await API.API_Calls.General.consumerFrequentContactsDetailsInquir(
+        {
           walletId: reduxState.UserDetails.wallets[0].id,
-        });
+        },
+      );
       if (frequentContact.withError === true) {
         console.log(API.getErrorMessage(frequentContact.withError));
       } else {
@@ -60,9 +61,12 @@ const Frequent = (props: Props) => {
           Frequent Contact
         </Text>
       </View>
-      <ScrollView horizontal contentContainerStyle={{paddingBottom: 20}}>
+      <ScrollView
+        horizontal
+        contentContainerStyle={{paddingBottom: 20}}
+        showsHorizontalScrollIndicator={false}>
         {data === null ? (
-          <View></View>
+          <View />
         ) : (
           data.map((element) => (
             <Card

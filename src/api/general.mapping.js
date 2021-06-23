@@ -200,6 +200,7 @@ class GeneralMapping {
         body: null,
       };
     }
+    console.log(JSON.stringify(res));
     return {
       withError: false,
       body: {

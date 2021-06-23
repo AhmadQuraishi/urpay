@@ -28,6 +28,7 @@ import {ActivityIndicator} from '../ActivityIndicator';
 import {ContactsList_SyncingContacts} from './syncing';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import PageContainer from '../PageContainer';
+import Frequent from './freequent';
 
 type Props = {
   type: 'sendMoney' | 'requestMoney',
@@ -35,6 +36,7 @@ type Props = {
   onContactSelect: (contactId: string, mobile: string) => void,
   navigation?: any,
   i18n?: any,
+  withFreq: boolean,
 };
 type State = {
   showFilter: boolean,
@@ -89,7 +91,6 @@ class Pages_ContactsList extends React.Component<Props, State> {
         });
       }
     };
-    this.getMostFrequent();
     const isAuthorized = await Util.Functions.CheckContactsPermission(false);
     if (isAuthorized === false) {
       setTimeout(async () => {
@@ -254,10 +255,11 @@ class Pages_ContactsList extends React.Component<Props, State> {
   searchOnURPay = async (mobile: string) => {
     try {
       this.setState({loadingURPayDetails: true});
-      const response =
-        await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({
+      const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails(
+        {
           mobile: mobile,
-        });
+        },
+      );
       if (response.withError === true) {
         const consumerDetails = {
           mobile: mobile,
@@ -297,22 +299,6 @@ class Pages_ContactsList extends React.Component<Props, State> {
 
   onScanQrPressed = () => {
     console.log('dddd');
-  };
-  getMostFrequent = async () => {
-    console.log('besm allah', this.props.UserDetails);
-    try {
-      const frequentContact =
-        await API.API_Calls.General.consumerFrequentContactsDetailsInquir({
-          walletId: this.props.UserDetails.wallets[0].id,
-        });
-      if (frequentContact.withError === true) {
-        console.log(API.getErrorMessage(frequentContact.withError));
-      } else {
-        console.log('here is my function ', frequentContact.body.contacts);
-      }
-    } catch (e) {
-      console.log(e);
-    }
   };
 
   /**
@@ -456,6 +442,7 @@ class Pages_ContactsList extends React.Component<Props, State> {
             </Text>
           </TouchableOpacity>
         )}
+        {/*{this.props.withFreq && <Frequent />}*/}
         <View style={style.contactsList}>
           <Text
             size={5}
@@ -490,11 +477,11 @@ class Pages_ContactsList extends React.Component<Props, State> {
             )}
           {
             /*show "not found" in case of
-                         search result is zero
-                        * and userDetails is null
-                          and there is no loading.
-                          -- Note: we are searching locally first then we did a call for the BE to check
-                          if the user is available as URPay */
+                                     search result is zero
+                                    * and userDetails is null
+                                      and there is no loading.
+                                      -- Note: we are searching locally first then we did a call for the BE to check
+                                      if the user is available as URPay */
             this.state.filteredContacts?.length === 0 &&
               this.state.URPayUserDetails === null &&
               this.state.loadingURPayDetails === false && (
@@ -536,7 +523,11 @@ const mapActionToProps = (dispatch) => {
   return bindActionCreators({SetToast, SetIsTabsShowing}, dispatch);
 };
 const mapStateToProps = ({ContactsList, UserDetails}: ReducerTypes) => {
-  return {ContactsList,UserDetails};
+  return {ContactsList, UserDetails};
+};
+
+Pages_ContactsList.defaultProps = {
+  withFreq: true,
 };
 export default connect(
   mapStateToProps,

@@ -180,7 +180,7 @@ export const DashboardHeader = (props: Props): * => {
           weight={'light'}
           size={4}
           style={{color: AppStyles.base_color_10}}>
-          34C Mostly sunny
+          54C Mostly sunny
         </Text>
       </Animated.View>
 

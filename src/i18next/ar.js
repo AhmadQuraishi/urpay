@@ -1,3 +1,5 @@
+import Text from '../components/Text';
+
 export const ar = {
   general: {
     mobile: ' رقم الجوال',
@@ -65,7 +67,6 @@ export const ar = {
     chat: 'المحادثة',
     shop: 'المتجر',
     accountsDashbord: 'الحسابات',
-    yesterday:'Yesterday',
     transactionRequestType: {
       PAY: ' مدفوعات المحفظة',
       PAY_WALLET: ' مدفوعات المحفظة',
@@ -133,8 +134,10 @@ export const ar = {
     lastTxn: 'العمليات السابقة',
     enable: 'تفعيل',
     dismiss: 'الغاء',
+    mainAccount:'Main Account',
     messages: {
       1: 'للحصول على تجربة أكثر ثراءً وأمانًا ، يرجى تمكين الإشعارات على هذا الجهاز.',
+
     },
   },
   helpCenter: {
@@ -585,9 +588,11 @@ export const ar = {
     SAR: 'SAR',
     addNewCurrency: 'Add New Currency',
     remove: 'Remove',
-    yes:'Yes',
-    Cancel:'Cancel',
+    yes: 'Yes',
+    Cancel: 'Cancel',
     selectNewAccountCurrency: 'Select new account currency',
+    viewCards: 'View Cards',
+    transactions: 'Transactions',
     messages: {
       1: 'Please enter the code sent to mobile number',
       2: 'Please set your 4 digit pin code',

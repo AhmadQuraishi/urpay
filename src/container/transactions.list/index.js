@@ -90,7 +90,7 @@ export const TransactionsList = (props: Props) => {
                 size={6}
                 type={'label'}
                 style={{color: AppStyles.supporting_color_4}}>
-                View Cards
+                {t('cards.viewCards')}
               </Text>
             </View>
             <Icon

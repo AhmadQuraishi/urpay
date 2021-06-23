@@ -1402,6 +1402,7 @@ class Functions {
           i18n.t('general.cancel'),
           async (id, isSuccess) => {
             if (isSuccess) {
+              moment.locale(lang);
               await AsyncStorage.setItem(
                 Util.Constants.ASYNC_STORAGE_KEYS.LANG,
                 lang,

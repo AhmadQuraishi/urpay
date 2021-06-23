@@ -8,7 +8,6 @@ import {AppStyles} from './App.style';
 import type {ReducerTypes} from './redux/redux.reducers';
 import {Util} from './util';
 import SetUserDetails from './redux/redux.actions/setUserDetails';
-import {SetInternetConnectionStatus} from './redux/redux.actions/setInternetConnectionStatus';
 
 type Props = {};
 /**
@@ -20,10 +19,8 @@ type Props = {};
 export const OnStart = (props: Props) => {
   const reduxState: ReducerTypes = useSelector((state) => state);
   const dispatch = useDispatch();
-  const [
-    isInternetConnectDisabled,
-    setIsInternetConnectionDisabled,
-  ] = React.useState(false);
+  const [isInternetConnectDisabled, setIsInternetConnectionDisabled] =
+    React.useState(false);
   const appState = React.useRef(AppState.currentState);
 
   React.useEffect(() => {

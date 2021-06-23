@@ -17,12 +17,10 @@ import Card from '../../components/Card';
 
 type Props = {};
 export const _AddCardConfirmation = (props: Props): * => {
-  const topupOptionContextState: TopupOptionsContextType = React.useContext(
-    TopupOptionsContext,
-  );
-  const topup_CardsContextState: Topup_CardsContextType = React.useContext(
-    Topup_CardsContext,
-  );
+  const topupOptionContextState: TopupOptionsContextType =
+    React.useContext(TopupOptionsContext);
+  const topup_CardsContextState: Topup_CardsContextType =
+    React.useContext(Topup_CardsContext);
 
   React.useEffect(() => {
     const eventListener = DeviceEventEmitter.addListener('eventKey', onCancel);
@@ -74,7 +72,6 @@ export const _AddCardConfirmation = (props: Props): * => {
         onConfirm={props.submitPayment}
         isModel={true}
         isDisabled={false}
-        placeholder={'Slide to Pay'}
       />
     </>
   );

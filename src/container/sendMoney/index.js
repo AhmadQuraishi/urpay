@@ -111,6 +111,7 @@ export const SendMoney = (props: Props) => {
           receiveCurrency: response.body.currency,
           receiverFirstName: response.body.firstName,
           receiverLastName: response.body.lastName,
+          receiverPhoneNumber: response.body.mobile,
           receiverPhoneCountryCode: '966',
           purposeOfTransaction:
             Util.Constants.MONEY_GRAM_PURPOSE_OF_TRANSFER[0].value,

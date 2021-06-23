@@ -31,6 +31,7 @@ export const _AccountTransactions = (props: Props) => {
   const [data, setData] = React.useState(null);
   const [selectedTabIndex, setSelectedTabIndex] = React.useState(0);
   const [showFilter, setShowFilter] = React.useState(false);
+  const [currencyList, setCurrencyList] = React.useState([]);
   const [checked, setChecked] = React.useState([]);
   const dispatch = useDispatch();
   const navigation = useNavigation();
@@ -91,7 +92,14 @@ export const _AccountTransactions = (props: Props) => {
         setData(null);
       }
       let type = switchType(searchValues.current.txnType);
-
+      console.log('_________________props.cardDetails.cardDetails');
+      console.log(props.cardDetails[0].accountDetailsList[0]);
+      let currList = props.cardDetails[0].accountDetailsList.map((elm) => {
+        return elm.accountDetails.currency;
+      });
+      console.log('currList');
+      console.log(currList);
+      setCurrencyList(currList);
       const response = await API.API_Calls.Cards.creditCardTransactionsInquiry({
         cardId: searchValues.current.cardNumber
           ? searchValues.current.cardNumber
@@ -105,6 +113,9 @@ export const _AccountTransactions = (props: Props) => {
         transactionDateTo: searchValues.current.dateTo?.format('YYYY-MM-DD'),
         creditDebitFlag: searchValues.current.sign,
         CategoryCodeList: type[0] ? type[0] : null,
+        ISOAlphaCodeList: searchValues.current.currency
+          ? searchValues.current.currency
+          : null,
       });
 
       if (response.withError === true) {
@@ -160,7 +171,7 @@ export const _AccountTransactions = (props: Props) => {
   const navigateToDetails = (showData) => {
     // dispatch(SetComingSoon(true));
     // return;
-    //  props.modalRef.current.returnToInitial();
+    // props.modalRef.current.returnToInitial();
     navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS, {
       txnId: showData.itemId,
       cardDetails: props.cardDetails,
@@ -226,12 +237,12 @@ export const _AccountTransactions = (props: Props) => {
       searchValues.current.dateFrom = dateFrom;
       searchValues.current.txnType = values.type;
       searchValues.current.cardNumber = values.cardNumber;
+      searchValues.current.currency = values.currency;
       await callAPI(1);
     },
     [searchValues.current],
   );
   const itemRender = React.useCallback(({item}) => {
-
     const showData = {
       ItemId: item.ItemId,
       logoType: 'text',
@@ -342,6 +353,7 @@ export const _AccountTransactions = (props: Props) => {
             dateTo: searchValues.current.dateTo,
             type: searchValues.current.type,
             cardNumber: searchValues.current.type,
+            currency: searchValues.current.currency,
           }}
           creditCardSearch={true}
           onClose={() => {
@@ -349,6 +361,7 @@ export const _AccountTransactions = (props: Props) => {
           }}
           onSearch={onSearch}
           cardList={props.cardDetails}
+          currencies={currencyList}
         />
       )}
     </View>

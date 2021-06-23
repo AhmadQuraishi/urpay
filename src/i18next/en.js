@@ -1,7 +1,3 @@
-import {Util} from '../util';
-import {View} from 'react-native';
-import i18n from './i18n';
-
 export const en = {
   general: {
     cardHolderName: 'Card Holder Name',
@@ -88,6 +84,7 @@ export const en = {
     close: 'Close',
     shop: 'Shop',
     accountsDashbord: 'Accounts',
+    details: 'Details',
     purposeOfTransferLOV: {
       personal_transfer: 'Personal Transfer to Individual',
       transfer_to_family: 'Transfer to Family or Friends',
@@ -714,6 +711,10 @@ export const en = {
     ECOM: 'E-Comm',
     setPinCode: 'Secure your card by setting your PIN',
     setCardPin: 'Set card PIN',
+    currency: 'Currency',
+    selectCurrency: 'Select Currency',
+    selectCard: 'Select Card',
+    selectTansactionType: 'Select Transaction Type',
     addNewCurrency: 'Add New Currency',
     remove: 'Remove',
     yes: 'Yes',

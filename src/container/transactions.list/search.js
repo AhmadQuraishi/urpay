@@ -50,6 +50,15 @@ export const TransactionSearch = (props: Props) => {
     });
     return list;
   };
+  const getCurrencyList = () => {
+    let list = props.currencies.map((elm) => {
+      return {
+        label: elm.alphaCode,
+        value: elm.alphaCode,
+      };
+    });
+    return list;
+  };
 
   const getCardsTransaction = () => {
     let list = [
@@ -149,15 +158,22 @@ export const TransactionSearch = (props: Props) => {
           return (
             <FormBody
               backgroundColor={AppStyles.base_color_10}
-              handleKeyboard={true}>
-              <View style={{flex: 1, backgroundColor: AppStyles.base_color_10}}>
+              handleKeyboard={true}
+              containerStyle={{
+                paddingBottom:
+                  Util.Functions.GetDeviceDimensions().height - 400,
+              }}>
+              <View
+                style={{
+                  flex: 1,
+                  backgroundColor: AppStyles.base_color_10,
+                }}>
                 {props.creditCardSearch ? (
                   <>
                     <Field
                       name={'type'}
                       component={SelectInput}
-                      keyboardType={'numeric'}
-                      label={t('transactions.transactionType')}
+                      label={t('cards.selectTansactionType')}
                       placeholder={t('transactions.select')}
                       options={getCardsTransaction()}
                       style={{marginBottom: 20}}
@@ -165,10 +181,17 @@ export const TransactionSearch = (props: Props) => {
                     <Field
                       name={'cardNumber'}
                       component={SelectInput}
-                      keyboardType={'numeric'}
                       label={t('cards.cardNumber')}
-                      placeholder={t('transactions.select')}
+                      placeholder={t('cards.selectCard')}
                       options={getCardsList()}
+                      style={{marginBottom: 20}}
+                    />
+                    <Field
+                      name={'currency'}
+                      component={SelectInput}
+                      label={t('cards.currency')}
+                      placeholder={t('cards.selectCurrency')}
+                      options={getCurrencyList()}
                       style={{marginBottom: 20}}
                     />
                   </>

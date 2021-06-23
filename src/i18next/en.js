@@ -668,6 +668,10 @@ export const en = {
     ECOM: 'E-Comm',
     setPinCode: 'Secure your card by setting your PIN',
     setCardPin: 'Set card PIN',
+    currency: 'Currency',
+    selectCurrency: 'Select Currency',
+    selectCard: 'Select Card',
+    selectTansactionType: 'Select Transaction Type',
     messages: {
       1: 'Please enter the code sent to mobile number',
       2: 'Please set your 4 digit pin code',

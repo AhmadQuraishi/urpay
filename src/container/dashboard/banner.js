@@ -9,9 +9,8 @@ import {ActivityIndicator} from '../../components/ActivityIndicator';
 
 type Props = {};
 export const Dashboard_Banner = (props: Props) => {
-  const [promotions, setPromotions] = React.useState<
-    {img: string, text1: string, text2: string}[],
-  >(null);
+  const [promotions, setPromotions] =
+    React.useState<{img: string, text1: string, text2: string}[]>(null);
 
   React.useEffect(() => {
     getPromo();

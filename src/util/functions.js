@@ -13,7 +13,6 @@ import {
   Animated,
   Linking,
 } from 'react-native';
-
 import moment from 'moment';
 import Keychain from 'react-native-keychain';
 import CryptoJS from 'react-native-crypto-js';

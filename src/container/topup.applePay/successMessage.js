@@ -16,6 +16,7 @@ export const Topup_ApplePay_Success = (props: Props) => {
   const TopupOptionsContextState: TopupOptionsContextType = useContext(
     TopupOptionsContext,
   );
+
   return (
     <Card style={style.mainContainer}>
       <Icon

@@ -18,12 +18,15 @@ import {ToupOptions_SectionsContainer} from './sectionsContainer';
 import {Util} from '../../util';
 import Toast from '../../redux/redux.reducers/toasts';
 import CustomToast from '../../components/customToast';
+import {useSelector} from 'react-redux';
+import type {ReducerTypes} from '../../redux/redux.reducers';
 
-type Props = {
-};
-export const TopupOptionsContext: TopupOptionsContextType =
-  React.createContext(null);
+type Props = {};
+export const TopupOptionsContext: TopupOptionsContextType = React.createContext(
+  null,
+);
 export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
+  const reduxState: ReducerTypes = useSelector((state) => state);
   const [isOpen, setIsOpen] = React.useState(false);
   const [selectedTopupOption, setSelectedTopupOption] = React.useState(null);
   const [enteredAmt, setEnteredAmt] = React.useState(0);
@@ -45,13 +48,21 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
   const open = () => {
     setIsOpen(true);
   };
-  const close = () => {
+  const close = async () => {
     //clear data before close
     setSelectedTopupOption(null);
     enteredAmt.current = 0;
 
     Util.Functions.LayoutAnimation('easeInEaseOut');
     setIsOpen(false);
+
+    try {
+      await Util.SharedProcess.GetWalletDetails(
+        reduxState.UserDetails.wallets[0].id,
+      );
+    } catch (e) {
+      //do nothing
+    }
   };
 
   React.useImperativeHandle(ref, () => ({

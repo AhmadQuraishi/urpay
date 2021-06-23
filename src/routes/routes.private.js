@@ -163,6 +163,10 @@ const DashboardRoutes = () => {
       />
       <StackNavigation.Screen name={'mgCancel'} component={Moneygram_Cancel} />
       <StackNavigation.Screen name={'mgAmend'} component={Moneygram_Amend} />
+      <StackNavigation.Screen
+        name={PRV_Routes.CARDS.TRANSACTION_DETAILS}
+        component={TransactionDetails}
+      />
     </StackNavigation.Navigator>
   );
 };

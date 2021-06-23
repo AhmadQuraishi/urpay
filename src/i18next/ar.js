@@ -52,7 +52,6 @@ export const ar = {
     notifications: 'الاشعارات',
     purposeOfTransfer: 'الغرض من التحويل',
     youPay: 'المبلغ المدفوع',
-    youPay: 'المبلغ المرسل',
     enterAmt: 'ادخل المبلغ',
     perMonth: 'شهر',
     split: 'تقسيم',
@@ -65,6 +64,7 @@ export const ar = {
     chat: 'المحادثة',
     shop: 'المتجر',
     accountsDashbord: 'الحسابات',
+    details: 'Details',
     transactionRequestType: {
       PAY: ' مدفوعات المحفظة',
       PAY_WALLET: ' مدفوعات المحفظة',

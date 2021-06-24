@@ -22,7 +22,7 @@ type Props = {};
 export const Dashboard_Summary = (props: Props): * => {
   const dispatch = useDispatch();
   const reduxState: ReducerTypes = useSelector((state) => state);
-  const {t} = useTranslation();
+  const {t, i18n} = useTranslation();
   const navigation = useNavigation();
   const [activeTabIndex, setActiveTabIndex] = React.useState(0);
   const [data, setData] = React.useState(null);
@@ -289,17 +289,17 @@ export const Dashboard_Summary = (props: Props): * => {
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
       } else {
-        // //update number of records
-        // pageDetails.current = {
-        //     ...pageDetails.current,
-        //     pageNumber: pageDetails.current.pageNumber + 1,
-        //     numberOfRecords: response.body.transactionsCount,
-        // };
         const newData = Util.Functions.SortSectionListOnTitle(
           [],
           response.body.moneyRequests,
         );
-        setData(newData);
+        const txnList = [];
+        for (let x = 0; x < response.body.moneyRequests.length; x++) {
+          const dataToMerge = response.body.moneyRequests[x].data;
+          txnList.push(...dataToMerge);
+        }
+        console.log('YYYY: ', txnList);
+        setData(txnList);
       }
     } catch (e) {
       if (e.errorCode === 'E430075') {
@@ -325,7 +325,7 @@ export const Dashboard_Summary = (props: Props): * => {
           data.push(...dataToMerge);
         }
         if (data.length === 0) {
-          props.modalRef.current.close();
+          // props.modalRef.current.close();
         } else {
           setData(data);
         }
@@ -335,24 +335,56 @@ export const Dashboard_Summary = (props: Props): * => {
     }
   };
 
+  const imageRender = (item, title) => {
+    return {
+      icon: {
+        name: item.requesterLogo
+          ? Util.Functions.GetProfileImageURI(item.requesterLogo)
+          : null,
+        color: AppStyles.base_color_10,
+      },
+      label: item.requesterLogo ? undefined : title,
+      type: item.requesterLogo ? 'img' : 'text',
+      color: AppStyles.base_color_10,
+      bg: Util.Functions.GetNameBgColor(title),
+    };
+  };
+
   const RenderItem = ({item, index}) => {
-    const showData = Util.Functions.GetTransactionListData(item);
-    return (
-      <Section_Container
-        style={{marginHorizontal: index === 1 ? 16 : 0}}
-        actions={actionsList(item, index)}
-        title={showData.title}
-        status={showData.subTitle}
-        amount={showData.amount}
-        currency={showData.currency}
-        icon={{
-          type: showData.logoType,
-          bg: showData.icon?.bg,
-          label: showData.title,
-          icon: {name: showData.icon?.icon, color: showData.icon?.color},
-        }}
-      />
-    );
+    if (item.status === 'REQUESTED') {
+      const isAR = i18n.language === Util.Constants.LANGUAGES.AR;
+      const title = isAR === true ? item.requesterNameAr : item.requesterNameEn;
+      let icon = imageRender(item, title);
+      return (
+        <Section_Container
+          style={{marginHorizontal: index === 1 ? 16 : 0}}
+          title={title}
+          disableDetails={true}
+          status={'Money Request'}
+          amount={Util.Functions.MoneyFormat(item.amount.value)}
+          currency={item.amount.currency}
+          icon={icon}
+        />
+      );
+    } else {
+      const showData = Util.Functions.GetTransactionListData(item);
+      return (
+        <Section_Container
+          style={{marginHorizontal: index === 1 ? 16 : 0}}
+          actions={actionsList(item, index)}
+          title={showData.title}
+          status={showData.subTitle}
+          amount={showData.amount}
+          currency={showData.currency}
+          icon={{
+            type: showData.logoType,
+            bg: showData.icon?.bg,
+            label: showData.title,
+            icon: {name: showData.icon?.icon, color: showData.icon?.color},
+          }}
+        />
+      );
+    }
   };
 
   return (

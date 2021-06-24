@@ -116,7 +116,7 @@ export const TransactionDetails = (props: Props) => {
         ${data?.bottomContainer[4].key1}: ${data?.bottomContainer[4].value1}\n
         ${data?.bottomContainer[2].key3}: ${data?.bottomContainer[2].value2}\n`);
   };
-  const Dispute = () => {
+  const dispute = () => {
     props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE, {
       vpan: data2.vpan,
       tLogID: data2.transactionReferenceId,

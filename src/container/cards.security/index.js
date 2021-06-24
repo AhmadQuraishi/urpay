@@ -38,16 +38,7 @@ export const Card_Security = (props: Props) => {
   const isFirstTime = React.useRef(false);
 
   React.useEffect(() => {
-    console.log('props.route.params.eComm');
-    console.log(props.route.params.atm);
-    console.log(props.route.params.eComm);
-    //console.log(formState);
-    // setFormState({
-    //   atm: props.route.params.atm,
-    //   eComm: props.route.params.eComm,
-    // });
     callAPI();
-    console.log('formState');
     if (isFirstTime.current) {
       onSubmit();
     }
@@ -55,12 +46,9 @@ export const Card_Security = (props: Props) => {
 
   const toggleCounrtySelection = () => {
     dispatch(SetComingSoon(true));
-    //setShowCounrtySelection(!showCounrtySelection);
   };
 
   const switcherAction = (type, value) => {
-    console.log('LKLKLKLKLKLKLK');
-    console.log(type, value);
     isFirstTime.current = true;
     let formStateCopy;
     switch (type) {
@@ -72,29 +60,9 @@ export const Card_Security = (props: Props) => {
         formStateCopy = {...formState, eComm: value};
         onSubmit({position: 1, value: value});
         break;
-      // case 'countries':
-      //   formStateCopy = {...formState, allowedCountries: value};
-      //   break;
     }
     setFormState(formStateCopy);
   };
-  //
-  // const startAction = (type, value) => {
-  //   isFirstTime.current = true;
-  //   let formStateCopy;
-  //   switch (type) {
-  //     case 'atm':
-  //       formStateCopy = {...formState, atm: value};
-  //       break;
-  //     case 'ecomm':
-  //       formStateCopy = {...formState, eComm: value};
-  //       break;
-  //     case 'countries':
-  //       formStateCopy = {...formState, allowedCountries: value};
-  //       break;
-  //   }
-  //   setFormState(formStateCopy);
-  // };
 
   const switchlist = [
     {
@@ -103,36 +71,13 @@ export const Card_Security = (props: Props) => {
       label: 'ATM Withdraw',
       desc: 'Withdraw cash from card accounts',
     },
-    // {
-    //     value:formState.eComm,
-    //     function:switcherAction.bind( this,'ecomm'),
-    //     label: 'Contactless Payment',
-    //     desc:'Make payments without PIN',
-    // },
     {
       value: formState.eComm,
       function: switcherAction.bind(this, 'eComm'),
       label: 'Online Transactions',
       desc: 'Allow payments for online transactions',
     },
-    // {
-    //     value: formState.eComm,
-    //     function:switcherAction.bind( this,'ecomm'),
-    //     label: 'Swipe Payments',
-    //     desc:'Add more protection to my card',
-    // },
   ];
-
-  const setTransactionPrefrence = () => {
-    let array = [];
-    if (formState.transactions.atm === true) {
-      array.push('1');
-    }
-    if (formState.transactions.eComm === true) {
-      array.push('3');
-    }
-    return array;
-  };
 
   const spendingLimit = () => {
     dispatch(SetComingSoon(true));
@@ -145,13 +90,11 @@ export const Card_Security = (props: Props) => {
   };
 
   const onSubmit = async (values: {position: string, value: string}) => {
-    console.log('values');
-    console.log(values);
     try {
       const response = await API.API_Calls.Cards.CardAuthParamUpdate({
         Vpan: props.route.params.vPan,
         AuthParamPosition: values.position,
-        AuthParamValue: values.value === true ? '1' : '0',
+        AuthParamValue: values.value === true ? '0' : '1',
       });
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
@@ -181,28 +124,10 @@ export const Card_Security = (props: Props) => {
   };
 
   const callAPI = () => {
-    // try {
-    //   const response = await API.API_Calls.Cards.cardRiskPreferencesInquiry({
-    //     cardId: props.route.params.vPan,
-    //   });
-    //   if (response.withError === true) {
-    //     dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-    //     return;
-    //   } else {
-    // let ss =
-    console.log('props.route.params.eComm');
-    console.log(props.route.params.atm);
-    console.log(props.route.params.eComm);
     setFormState({
       atm: props.route.params.atm,
       eComm: props.route.params.eComm,
     });
-
-    //   }
-    // } catch (e) {
-    //   dispatch(SetToast(API.getErrorMessage(e.errorCode, e), 'warning'));
-    //   return;
-    // }
   };
 
   const goBack = React.useCallback(() => {
@@ -232,7 +157,7 @@ export const Card_Security = (props: Props) => {
                 }}
                 onPress={spendingLimit}>
                 <Text size={8} weight={'normal'}>
-                  Card Security
+                  {t('cards.cardSecurity')}
                 </Text>
               </View>
               <Card style={{marginBottom: 10, padding: 10}}>
@@ -275,7 +200,6 @@ export const Card_Security = (props: Props) => {
                           {item.desc}
                         </Text>
                       </View>
-
                       <Switcher
                         value={item.value}
                         upperFunction={item.function}

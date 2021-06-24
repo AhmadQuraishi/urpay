@@ -715,6 +715,7 @@ export const en = {
     selectCurrency: 'Select Currency',
     selectCard: 'Select Card',
     selectTansactionType: 'Select Transaction Type',
+    cardSecurity: 'Card Security',
     addNewCurrency: 'Add New Currency',
     remove: 'Remove',
     yes: 'Yes',
@@ -723,7 +724,6 @@ export const en = {
     viewCards: 'View Cards',
     transactions: 'Transactions',
     mainAccount:'Main Account',
-
     messages: {
       1: 'Please enter the code sent to mobile number',
       2: 'Please set your 4 digit pin code',
@@ -2158,7 +2158,7 @@ export const en = {
     E800608: 'Transaction Failed {Reasons}',
     E800609: 'Store is invalid',
     E800610: 'User does not exist',
-    E800611: 'General DAPI Error',
+    E800611: 'General API Error',
     E800612:
       'Cannot pass the security checks that are required by the target API or operation, Enable debug headers for more details',
     E800613: 'INTERNAL - DEFAULT ERROR CODE . NOT RETURNED TO POE',

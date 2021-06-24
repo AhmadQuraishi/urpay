@@ -155,7 +155,7 @@ class Registration_IDVerification extends React.Component<Props, State> {
 
       //user use this component from dashboard
       if (this.props.LoginStatus === LOGIN_STATUS.USER_LOGGED_IN) {
-        this.props.navigation.reset({index: 0, routes: [{name: 'Dashboard'}]});
+        this.props.navigation.reset({index: 0, routes: [{name: 'ProfileKYC'}]});
       } else if (
         this.props.UserDetails.consumerStatus ===
         Util.Constants.USER_STATUS.INACTIVE

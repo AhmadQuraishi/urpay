@@ -1,13 +1,14 @@
 // @flow
 import * as React from 'react';
-import {View} from 'react-native';
+import {DeviceEventEmitter, View} from 'react-native';
 import {AppHeader} from '../../components/AppHeader';
 import {useTranslation} from 'react-i18next';
+import _ from 'lodash';
 import {ListView} from '../../components/ListView';
 import {ListView_FlatListItemWithMoreMenu} from '../../components/ListView.FlatListItemWithMoreMenu';
 import {AppStyles} from '../../App.style';
 import {ListView_FlatListItemTransactional} from '../../components/listView.FlatListItemTransactional';
-import {useDispatch} from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import API from '../../api';
 import {SetToast} from '../../redux/redux.actions/setToast';
 import {Util} from '../../util';
@@ -15,11 +16,13 @@ import {Tabs} from '../../components/Tabs';
 import {ActivityIndicator} from '../../components/ActivityIndicator';
 import {ManageRequest} from './manageRequest';
 import {PrivateRoutes} from '../../routes/RoutesList';
+import type {ReducerTypes} from '../../redux/redux.reducers';
 
 type Props = {};
 export const Requests_RequestList = (props: Props) => {
   const {t, i18n} = useTranslation();
   const dispatch = useDispatch();
+  const reduxState: ReducerTypes = useSelector((state) => state);
   const [data, setData] = React.useState(null);
   const [selectedTabIndex, setSelectedTabIndex] = React.useState(0);
   const [showFilter, setShowFilter] = React.useState(false);
@@ -147,7 +150,14 @@ export const Requests_RequestList = (props: Props) => {
     console.log(id);
   };
 
-  const manageRequest = (id: string, type: string) => {
+  const manageRequest = (id: string, amount: string, type: string) => {
+    if (
+      type === 'approve' &&
+      reduxState.UserDetails.availableBalance < parseFloat(amount)
+    ) {
+      DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS);
+      return;
+    }
     setActionType({type: type, id: id});
   };
 
@@ -191,80 +201,87 @@ export const Requests_RequestList = (props: Props) => {
     [selectedTabIndex],
   );
 
-  const itemRender = React.useCallback(
-    ({item}) => {
-      const actionsList = [];
-      const isIncomingTabSelected = selectedTabIndex === 0;
-      const itemStatus = item.status;
-      const isAR = i18n.language === Util.Constants.LANGUAGES.AR;
-      let title;
+  const itemRender = ({item}) => {
+    const actionsList = [];
+    const isIncomingTabSelected = selectedTabIndex === 0;
+    const itemStatus = item.status;
+    const isAR = i18n.language === Util.Constants.LANGUAGES.AR;
+    let title;
 
-      if (isIncomingTabSelected === true) {
-        title = isAR === true ? item.requesterNameAr : item.requesterNameEn;
-      } else {
-        title = isAR === true ? item.receiverNameAr : item.receiverNameEn;
-      }
+    if (isIncomingTabSelected === true) {
+      title = isAR === true ? item.requesterNameAr : item.requesterNameEn;
+    } else {
+      title = isAR === true ? item.receiverNameAr : item.receiverNameEn;
+    }
 
-      if (
-        isIncomingTabSelected === true &&
-        itemStatus === API.CONSTANTS.REQUEST_MONEY_LIST_STATUSES.REQUESTED
-      ) {
-        actionsList.push(
-          {
-            label: t('requests.approve'),
-            action: manageRequest.bind(this, item.id, 'approve'),
-            type: 'primary',
-          },
-          {
-            label: t('requests.reject'),
-            action: manageRequest.bind(this, item.id, 'reject'),
-            type: 'tertiary',
-          },
-        );
-      } else if (
-        isIncomingTabSelected === false &&
-        itemStatus === API.CONSTANTS.REQUEST_MONEY_LIST_STATUSES.REQUESTED
-      ) {
-        actionsList.push({
-          label: t('requests.cancelButt'),
-          action: manageRequest.bind(this, item.id, 'cancel'),
+    if (
+      isIncomingTabSelected === true &&
+      itemStatus === API.CONSTANTS.REQUEST_MONEY_LIST_STATUSES.REQUESTED
+    ) {
+      actionsList.push(
+        {
+          label: t('requests.approve'),
+          action: manageRequest.bind(
+            this,
+            item.id,
+            item.amount.value,
+            'approve',
+          ),
+          type: 'primary',
+        },
+        {
+          label: t('requests.reject'),
+          action: manageRequest.bind(
+            this,
+            item.id,
+            item.amount.value,
+            'reject',
+          ),
           type: 'tertiary',
-        });
-      }
-
-      let icon = imageRender(item, title);
-
-      return (
-        <ListView_FlatListItemTransactional
-          id={item.id}
-          onPress={openDetails}
-          iconType={icon.logoType}
-          leftIcon={icon?.icon}
-          iconSettings={{
-            bg: icon?.bg,
-            iconColor: icon?.color,
-          }}
-          firstRow={{
-            leftValue: title,
-            rightValue: {
-              val: Util.Functions.MoneyFormat(item.amount.value),
-              currency: item.amount.currency,
-            },
-          }}
-          secRow={{
-            leftValue: item.status,
-            rightValue: item.timeFormat,
-          }}
-          iconSettings={{
-            iconColor: AppStyles.base_color_10,
-            bg: AppStyles.primary_color_2,
-          }}
-          actions={actionsList}
-        />
+        },
       );
-    },
-    [selectedTabIndex],
-  );
+    } else if (
+      isIncomingTabSelected === false &&
+      itemStatus === API.CONSTANTS.REQUEST_MONEY_LIST_STATUSES.REQUESTED
+    ) {
+      actionsList.push({
+        label: t('requests.cancelButt'),
+        action: manageRequest.bind(this, item.id, 'cancel'),
+        type: 'tertiary',
+      });
+    }
+
+    let icon = imageRender(item, title);
+
+    return (
+      <ListView_FlatListItemTransactional
+        id={item.id}
+        onPress={openDetails}
+        iconType={icon.logoType}
+        leftIcon={icon?.icon}
+        iconSettings={{
+          bg: icon?.bg,
+          iconColor: icon?.color,
+        }}
+        firstRow={{
+          leftValue: title,
+          rightValue: {
+            val: Util.Functions.MoneyFormat(item.amount.value),
+            currency: item.amount.currency,
+          },
+        }}
+        secRow={{
+          leftValue: item.status,
+          rightValue: item.timeFormat,
+        }}
+        iconSettings={{
+          iconColor: AppStyles.base_color_10,
+          bg: AppStyles.primary_color_2,
+        }}
+        actions={actionsList}
+      />
+    );
+  };
 
   return (
     <>
@@ -291,6 +308,7 @@ export const Requests_RequestList = (props: Props) => {
             ) : (
               <ListView
                 data={data}
+                extraData={reduxState.UserDetails.availableBalance}
                 isSectionList={true}
                 onLoadMore={onLoadMore}
                 renderComponent={itemRender}

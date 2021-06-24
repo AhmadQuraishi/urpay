@@ -28,6 +28,7 @@ export type Section_ContainerProps = {
   currency: string,
   style?: any,
   actions: {label: string, icon: string, iconColor: string, action(): void}[],
+  disableDetails: boolean,
   icon: {
     type: 'icon' | 'text' | 'img',
     size: number,
@@ -51,6 +52,9 @@ export const Section_Container = (props: Section_ContainerProps): * => {
   const position = React.useRef<{x: number, y: number}>();
 
   const onItemOpen = () => {
+    if (props.disableDetails === true) {
+      return;
+    }
     itemRef.current.measure((x, y, width, height, pageX, pageY) => {
       console.log(x, y, width, height, pageX, pageY);
       position.current = {x: pageX, y: pageY};

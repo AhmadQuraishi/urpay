@@ -672,6 +672,7 @@ export const en = {
     selectCurrency: 'Select Currency',
     selectCard: 'Select Card',
     selectTansactionType: 'Select Transaction Type',
+    cardSecurity: 'Card Security',
     messages: {
       1: 'Please enter the code sent to mobile number',
       2: 'Please set your 4 digit pin code',

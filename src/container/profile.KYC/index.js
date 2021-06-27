@@ -2,6 +2,7 @@
 import * as React from 'react';
 import API from '../../api';
 import Pages_KYC from '../../components/Pages.KYC';
+import {PrivateRoutes} from '../../routes/RoutesList';
 import {useDispatch, useSelector} from 'react-redux';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 import {Util} from '../../util';
@@ -17,7 +18,10 @@ const Profile_KYC = (props) => {
   }, []);
 
   const onCancel = React.useCallback(() => {
-    props.navigation.goBack();
+    props.navigation.reset({
+      index: 0,
+      routes: [{name: PrivateRoutes.DASHBOARD.DASHBOARD}],
+    });
   }, [props.navigation]);
 
   const onSubmit = React.useCallback((val) => {

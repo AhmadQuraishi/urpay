@@ -55,15 +55,13 @@ const Frequent = (props: Props) => {
   }
   return (
     <View>
-      <View style={{padding: AppStyles.page_padding}}>
         <Text
           weight={'regular'}
           numberOfLines={1}
           size={7}
-          style={{color: AppStyles.base_color_5}}>
+          style={{color: AppStyles.base_color_5,paddingBottom:AppStyles.page_padding}}>
           Frequent Contact
         </Text>
-      </View>
       <ScrollView
         horizontal
         contentContainerStyle={{paddingBottom: 20}}

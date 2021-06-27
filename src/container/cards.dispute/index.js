@@ -42,11 +42,14 @@ export const Card_Dispute = (props: Props) => {
 
   React.useEffect(() => {
     let result;
-    if (transactionType === 'ECOM') {
+    if (
+      props.route.params.transactionType ===
+      ('PAY_CARD_ECOM_CLEARANCE' || 'PAY_CARD_ECOM')
+    ) {
       result = Util.Constants.CLAIM_REASON.filter(
         (reason) => reason.value !== '81',
       );
-    } else if (transactionType === 'POS') {
+    } else if (props.route.params.transactionType === 'PAY_CARD_POS') {
       result = Util.Constants.CLAIM_REASON.filter(
         (reason) => reason.value !== '83',
       );
@@ -56,9 +59,6 @@ export const Card_Dispute = (props: Props) => {
       );
     }
     setOptions(result);
-    console.log('_____________props.route.params.cardDetails_____________');
-    console.log(props.route.params.data);
-    console.log('_____________props.route.params.cardDetails_____________');
   }, []);
   const cancel = () => {};
 
@@ -78,10 +78,7 @@ export const Card_Dispute = (props: Props) => {
       console.log(
         'props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan',
       );
-      console.log(
-        props.route.params.cardDetails.cardDetailsList[0].cardDetails
-          .responseCardIdentifier.vPan,
-      );
+      console.log(props.route.params.vpan);
       const response = await API.API_Calls.Cards.cardClaimManage({
         TlogId: props.route.params.tLogID,
         OperationMode: props.action,
@@ -117,7 +114,7 @@ export const Card_Dispute = (props: Props) => {
           dispatch(SetToast('Claim has already been raised', 'danger'));
         } else {
           dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
-          console.log('WE REACHED AFTER TH API OF LOCK BUT WITH AN ERROR');
+          console.log('WE REACHED AFTER TH API BUT WITH AN ERROR');
         }
         setSubmitting(false);
         return;
@@ -148,57 +145,6 @@ export const Card_Dispute = (props: Props) => {
       />
       <View>
         <View style={{paddingVertical: 20}}>
-          <Text
-            size={6}
-            weight={'bold'}
-            style={{
-              color: AppStyles.base_color_5,
-              marginLeft: 20,
-              padding: 15,
-            }}>
-            {t('cards.selectedCard')}
-          </Text>
-          <View>
-            {/*{console.log("_____________props.route.params.cardDetails_____________")}*/}
-            {/*{console.log(props.route.params.cardDetails)}*/}
-            {/*{console.log("_____________props.route.params.cardDetails_____________")}*/}
-            <Cards_CreditCard2
-              type={'VISA'}
-              cardNum={
-                props.route.params.cardDetails.cardDetailsList[0].cardDetails
-                  .responseCardIdentifier.vPan
-              }
-              userName={
-                props.route.params.cardDetails.cardDetailsList[0].cardDetails
-                  .fullName
-              }
-              maskPan={
-                props.route.params.cardDetails.cardDetailsList[0].cardDetails
-                  .responseCardIdentifier.maskedPan
-              }
-              style={style.cards}
-              key={0}
-              // onDetailsPress={callAPI}
-            />
-            <Cards_Pockets
-              cardInfo={props.route.params.cardDetails}
-              cardStatus={
-                props.route.params.cardDetails.cardDetailsList[0].cardDetails
-                  .cardStatus
-              }
-              cardProdact={
-                props.route.params.cardDetails.cardDetailsList[0].cardProduct
-                  .productCode
-              }
-              cardType={
-                props.route.params.cardDetails.cardDetailsList[0].cardDetails
-                  .userData
-              }
-              accountDetailsList={
-                props.route.params.cardDetails.accountDetailsList
-              }
-            />
-          </View>
           <View
             style={{
               borderTopWidth: 1,
@@ -223,48 +169,10 @@ export const Card_Dispute = (props: Props) => {
                 }}>
                 {t('cards.messages.16')}
               </Text>
-              <Text
-                size={4}
-                weight={'regular'}
-                style={
-                  {
-                    // textAlign: "flex-start",
-                  }
-                }>
+              <Text size={4} weight={'regular'}>
                 {t('cards.messages.16')}
               </Text>
             </View>
-            {/*<View style={{*/}
-            {/*  flexDirection: "row",*/}
-            {/*  justifyContent: "space-between",*/}
-            {/*  alignItems: "center",*/}
-            {/*  marginBottom: 10,*/}
-            {/* paddingHorizontal: 10,*/}
-            {/*}}>*/}
-            {/*  /!*  <Text size={6} type={'label'}>Reason for cancellation</Text>*!/*/}
-
-            {/*</View>*/}
-            {/*{*/}
-            {/*  switchList.limit &&*/}
-            {/*  <Form initialValues={{}} onSubmit={()=>consloe.log('')}>*/}
-            {/*    {({handleSubmit, isSubmitting}) => (*/}
-            {/*      <FormBody handleKeyboard={false} backgroundColor={'transparent'}>*/}
-            {/*        <Field name={'spendingLimit'} component={InputField} label={'Monthly spending limit'}*/}
-            {/*               placeholder={'Please enter amount'} style={{marginBottom: 10, flex: 1}}/>*/}
-            {/*        <Field name={'spendingLimit'} component={InputField} label={'Monthly spending limit'}*/}
-            {/*               placeholder={'Please enter amount'} style={{marginBottom: 10, flex: 1}}/>*/}
-            {/*        <Button label={'Confirm'} action={handleSubmit} style={'primary'}/>*/}
-            {/*      </FormBody>*/}
-            {/*    )*/}
-            {/*    }*/}
-            {/*  </Form>*/}
-            {/*}*/}
-
-            {/*<Button label={i18n.t("cards.cancelCard")} action={cancel}*/}
-            {/*        shape={"round"}*/}
-            {/*        type={"primary"}*/}
-            {/*        style={{marginTop: 20, alignSelf: 'center',width: '100%',}}*/}
-            {/*/>*/}
           </View>
           <Text
             size={6}

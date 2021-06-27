@@ -42,7 +42,6 @@ export const TransactionDetails = (props: Props) => {
   const [data2, setData2] = React.useState(null);
 
   React.useEffect(() => {
-    console.log('inside the transaction details');
     dispatch(SetIsTabsShowing(false));
     const params = props.route.params;
     getTxnDetails(params.txnId);
@@ -77,7 +76,7 @@ export const TransactionDetails = (props: Props) => {
         }
         setData2(response.body);
         const mapping = Util.Functions.GetTransactionDetailsData(response.body);
-        console.log('here i you maping ', mapping);
+        //  console.log('here i you maping ', mapping);
         setData(mapping);
       }
     } catch (e) {
@@ -117,13 +116,16 @@ export const TransactionDetails = (props: Props) => {
         ${data?.bottomContainer[2].key3}: ${data?.bottomContainer[2].value2}\n`);
   };
   const dispute = () => {
+    console.log('data2__________________________');
+    console.log(data2);
     props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE, {
       vpan: data2.vpan,
       tLogID: data2.transactionReferenceId,
       amountNotEdited: data2.originalAmount.value,
-      currency: data2.originalAmount.currency,
+      currency: data2.amount.currency,
       currencyCode: data2.originalAmount.currency,
-      accountNumber: data2.accountNumber,
+      accountNumber: data2.vpan,
+      transactionType: data2.transactionRequestType,
     });
   };
   const split = () => {
@@ -148,8 +150,8 @@ export const TransactionDetails = (props: Props) => {
   };
 
   const actionsList = () => {
-    console.log(data);
-    console.log('data____________________');
+    console.log('data to check whether there are actions or not', data);
+
     if (data === null) {
       return [];
     }

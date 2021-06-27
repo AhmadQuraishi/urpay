@@ -270,6 +270,10 @@ const TransactionsListRoutes = () => {
         component={Cards_Transaction_Details}
       />
       <StackNavigation.Screen
+        name={PRV_Routes.CARDS.CARD_DISPUTE}
+        component={Card_Dispute}
+      />
+      <StackNavigation.Screen
         name={'card_benefits'}
         component={Cards_Benefits}
       />

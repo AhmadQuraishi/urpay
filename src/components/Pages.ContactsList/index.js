@@ -28,7 +28,7 @@ import {ActivityIndicator} from '../ActivityIndicator';
 import {ContactsList_SyncingContacts} from './syncing';
 import {SetIsTabsShowing} from '../../redux/redux.actions/setIsMenuShow';
 import PageContainer from '../PageContainer';
-import Frequent from './freequent';
+import ListHeader from './listHeader';
 
 type Props = {
   type: 'sendMoney' | 'requestMoney',
@@ -255,11 +255,10 @@ class Pages_ContactsList extends React.Component<Props, State> {
   searchOnURPay = async (mobile: string) => {
     try {
       this.setState({loadingURPayDetails: true});
-      const response = await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails(
-        {
+      const response =
+        await API.API_Calls.ConsumerMng.getConsumerProfileDisplayDetails({
           mobile: mobile,
-        },
-      );
+        });
       if (response.withError === true) {
         const consumerDetails = {
           mobile: mobile,
@@ -442,16 +441,8 @@ class Pages_ContactsList extends React.Component<Props, State> {
             </Text>
           </TouchableOpacity>
         )}
-        {/*{this.props.withFreq && <Frequent />}*/}
+
         <View style={style.contactsList}>
-          <Text
-            size={5}
-            weight={'regular'}
-            style={{color: AppStyles.base_color_5, marginBottom: 20}}>
-            {this.state.URPayUserDetails !== null
-              ? t('sendMoney.foundInURPay')
-              : t('sendMoney.yourContacts')}
-          </Text>
           {this.state.filteredContacts?.length === 0 &&
             this.state.URPayUserDetails !== null && (
               <TouchableOpacity
@@ -498,6 +489,13 @@ class Pages_ContactsList extends React.Component<Props, State> {
           }
           <SafeAreaView style={{flex: 1}}>
             <FlatList
+              ListHeaderComponent={
+                <ListHeader
+                  onContactClick={this.onContactClick}
+                  withFreq={this.props.withFreq}
+                  URPayUserDetails={this.props.URPayUserDetails}
+                />
+              }
               data={
                 this.state.filteredContacts ||
                 this.state.contacts_beneficiaries_list

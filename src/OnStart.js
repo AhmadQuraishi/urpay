@@ -19,8 +19,10 @@ type Props = {};
 export const OnStart = (props: Props) => {
   const reduxState: ReducerTypes = useSelector((state) => state);
   const dispatch = useDispatch();
-  const [isInternetConnectDisabled, setIsInternetConnectionDisabled] =
-    React.useState(false);
+  const [
+    isInternetConnectDisabled,
+    setIsInternetConnectionDisabled,
+  ] = React.useState(true);
   const appState = React.useRef(AppState.currentState);
 
   React.useEffect(() => {

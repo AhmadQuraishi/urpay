@@ -132,6 +132,10 @@ class FormsValidations {
   internationalTransfer: any = Yup.object().shape({
     country: Yup.string().required('Please enter'),
   });
+  dispute: any = Yup.object().shape({
+    reasonForDispute: Yup.string().required('Please Choose a Reason'),
+    disputeDescription: Yup.string().required('Please enter a Description'),
+  });
 }
 
 module.exports = FormsValidations;

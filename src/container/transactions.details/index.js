@@ -40,7 +40,7 @@ export const TransactionDetails = (props: Props) => {
   const dispatch = useDispatch();
   const [data, setData] = React.useState<States>(null);
   const [data2, setData2] = React.useState(null);
-
+  const [acc, setAcc] = React.useState(null);
   React.useEffect(() => {
     dispatch(SetIsTabsShowing(false));
     const params = props.route.params;
@@ -118,13 +118,14 @@ export const TransactionDetails = (props: Props) => {
   const dispute = () => {
     console.log('data2__________________________');
     console.log(data2);
+    console.log(reduxState.UserDetails.wallets[0].id);
     props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE, {
       vpan: data2.vpan,
       tLogID: data2.transactionReferenceId,
       amountNotEdited: data2.originalAmount.value,
       currency: data2.amount.currency,
       currencyCode: data2.originalAmount.currency,
-      accountNumber: data2.vpan,
+      accountNumber: reduxState.UserDetails.wallets[0].id,
       transactionType: data2.transactionRequestType,
     });
   };

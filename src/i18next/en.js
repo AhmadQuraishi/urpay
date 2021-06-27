@@ -127,7 +127,6 @@ export const en = {
       PLATINUM_CARD_ISSUANCE: 'PLATINUM',
       CLASSIC_CARD_ISSUANCE: 'CLASSIC',
       CARD_LOADING: 'CARD LOADING',
-      PAY_CARD_ECOM_CLEARANCE: 'PAY CARD ECOM CLEARANCE',
       CARD_UNLOAD: 'CARD UNLOAD',
       MERCHANT_PAYOUT: 'MERCHANT PAYOUT',
       EXTERNAL_TERMINAL: 'EXTERNAL_TERMINAL',
@@ -150,7 +149,8 @@ export const en = {
       PAY_CARD_ATM: 'PAY_CARD_ATM',
       PAY_CARD_REVERSAL: 'PAY_CARD_REVERSAL',
       PAY_CARD_PARTIAL_REVERSAL: 'PAY_CARD_PARTIAL_REVERSAL',
-      PAY_CARD_PARTIAL_REVERSAL_CLEARANCE: 'PAY_CARD_PARTIAL_REVERSAL_CLEARANCE',
+      PAY_CARD_PARTIAL_REVERSAL_CLEARANCE:
+        'PAY_CARD_PARTIAL_REVERSAL_CLEARANCE',
       PAY_CARD_REFUND: ' PAY_CARD_REFUND',
       PAY_CARD_REFUND_CLEARANCE: 'PAY_CARD_REFUND_CLEARANCE',
       PAY_MONEY_GRAM_AUTO_REVERSAL: 'PAY_MONEY_GRAM_AUTO_REVERSAL',
@@ -170,7 +170,6 @@ export const en = {
       MOBILE_TOP_UP: 'MOBILE_TOP_UP',
       MARKETPLACE_PAY: 'MARKETPLACE_PAY',
       MARKETPLACE_PAY_REVERSAL: 'MARKETPLACE_PAY_REVERSAL',
-
     },
     messages: {
       1: 'This field is required',
@@ -220,8 +219,8 @@ export const en = {
     mainAccount: 'Main Account',
     summary: 'Summary',
     transactions: 'Transactions',
-    requests:'Requests',
-    messagesLabel:'messages',
+    requests: 'Requests',
+    messagesLabel: 'messages',
     messages: {
       1: 'For a richer and more secure experience, please enable push notifications on this device.',
     },
@@ -688,7 +687,7 @@ export const en = {
     selectedCard: 'Selected Card',
     disputeTransaction: 'Dispute Transactions',
     disputeReason: 'Dispute Reason',
-    disputedDescription: 'Disputed Description',
+    disputedDescription: 'Dispute Description',
     enablingAutoFunding: 'Enabling Auto Funding',
     disputeList: 'Dispute List',
     lock: 'Lock',
@@ -724,7 +723,7 @@ export const en = {
     selectNewAccountCurrency: 'Select new account currency',
     viewCards: 'View Cards',
     transactions: 'Transactions',
-    mainAccount:'Main Account',
+    mainAccount: 'Main Account',
     messages: {
       1: 'Please enter the code sent to mobile number',
       2: 'Please set your 4 digit pin code',
@@ -744,11 +743,11 @@ export const en = {
       14: 'Please select a destination  wallet different from the source wallet.',
       15: 'Amount entered is more than the available balance',
       16:
-        'By submit a dispute, I acknowledge and agree on the following:\n' +
+        'By submitting a dispute, I acknowledge and agree on the following:\n' +
         ' \n' +
-        '- Resolution period (60-day maximum)\n' +
-        '- Wrong dispute fee (SAR 50)',
-      17: 'One of the Currencies should be SAR',
+        '- Resolution period (60-day maximum).\n' +
+        '- Wrong dispute fee (SAR 50).',
+      17: 'One of the Currencies should be SAR.',
       18: 'In case of lack of available funds, a top up will automatically occur from the source account to complete the payment',
       19: 'Helps you manage expenses by deciding where, when and how money is used',
       20: 'The card PIN not match ',

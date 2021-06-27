@@ -67,13 +67,19 @@ export const Card_Dispute = (props: Props) => {
     disputeDescription: string,
   }) => {
     setSubmitting(true);
-    let claimType = '14';
-    // if (values.reasonForDispute === "28" || "29" || "30" || "32" || "33" || "34") {
-    //   claimType = "15";
-    //
-    // } else {
-    //   claimType = "14";
-    // }
+    let claimType;
+    if (
+      values.reasonForDispute === '28' ||
+      '29' ||
+      '30' ||
+      '32' ||
+      '33' ||
+      '34'
+    ) {
+      claimType = '15';
+    } else {
+      claimType = '14';
+    }
     try {
       console.log(
         'props.route.params.cardDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.vPan',
@@ -147,8 +153,6 @@ export const Card_Dispute = (props: Props) => {
         <View style={{paddingVertical: 20}}>
           <View
             style={{
-              borderTopWidth: 1,
-              borderTopColor: AppStyles.base_color_7,
               padding: 15,
             }}>
             <View
@@ -158,15 +162,11 @@ export const Card_Dispute = (props: Props) => {
                   AppStyles.supporting_color_3,
                 )},0.2)`,
                 paddingVertical: 10,
-                paddingHorizontal: 5,
+                paddingHorizontal: 10,
                 marginBottom: 20,
+                alignItems: 'center',
               }}>
-              <Text
-                size={4}
-                weight={'regular'}
-                style={{
-                  textAlign: 'center',
-                }}>
+              <Text size={4} weight={'regular'}>
                 {t('cards.messages.16')}
               </Text>
               <Text size={4} weight={'regular'}>
@@ -174,37 +174,39 @@ export const Card_Dispute = (props: Props) => {
               </Text>
             </View>
           </View>
-          <Text
-            size={6}
-            weight={'bold'}
-            style={{
-              color: AppStyles.base_color_5,
-              marginLeft: 20,
-              paddingHorizontal: 15,
-            }}>
-            {t('cards.disputeTransaction')}
-          </Text>
+          {/*<Text*/}
+          {/*  size={6}*/}
+          {/*  weight={'bold'}*/}
+          {/*  style={{*/}
+          {/*    color: AppStyles.base_color_5,*/}
+          {/*    marginLeft: 20,*/}
+          {/*    paddingHorizontal: 15,*/}
+          {/*  }}>*/}
+          {/*  {t('cards.disputeTransaction')}*/}
+          {/*</Text>*/}
           <Form
             initialValues={{reasonForDispute: '', disputeDescription: ''}}
-            onSubmit={onSubmit}>
+            onSubmit={onSubmit}
+            validateSchema={Util.FormValidations.dispute}>
             {({handleSubmit, submitting}) => (
               <FormBody handleKeyboard={false} backgroundColor={'transparent'}>
                 <Field
                   name={'reasonForDispute'}
                   component={SelectInput}
-                  options={Util.Constants.CLAIM_REASON}
+                  options={options}
                   label={t('cards.disputeReason')}
                   placeholder={t('cards.messages.11')}
                   style={{marginBottom: 10, flex: 1}}
                 />
                 <Field
+                  // validate={}
                   name={'disputeDescription'}
                   component={InputField}
                   label={t('cards.disputedDescription')}
                   multiline={true}
                   numberOfLines={6}
                   maxLength={512}
-                  placeholder={t('cards.messages.11')}
+                  placeholder={t('cards.messages.12')}
                   style={{marginBottom: 10, flex: 1}}
                 />
                 <Button
@@ -224,5 +226,5 @@ export const Card_Dispute = (props: Props) => {
 Card_Dispute.defaultProps = {
   InstitutionCode: '0001',
   action: 'create',
-  Channel: 'Wallet',
+  Channel: 'WLT',
 };

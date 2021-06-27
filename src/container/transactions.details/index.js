@@ -107,8 +107,6 @@ export const TransactionDetails = (props: Props) => {
   }, []);
 
   const share = () => {
-    console.log('XXXXX: ', data);
-
     Util.Functions.Share(`
         Moneygram Transfer\n${data?.bottomContainer[2].key1} ${data?.bottomContainer[2].value1}\n
         ${data?.topContainer[1].key2}${data?.topContainer[1].value2}\n

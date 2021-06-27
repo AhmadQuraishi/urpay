@@ -137,6 +137,7 @@ export const _CardSelection = (props: Props): * => {
         dispatch(SetToast(API.getErrorMessage(e.errorCode), 'danger', false));
       } else {
         setSubmitting(false);
+        console.log('print the float',response.body);
         const fees = parseFloat(response.body[0].feeAmt.value);
         const vat = parseFloat(response.body[0].vatAmt.value);
         Util.Functions.LayoutAnimation('easeInEaseOut');

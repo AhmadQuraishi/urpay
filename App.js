@@ -23,6 +23,7 @@ import {OnStart} from './src/OnStart';
 import {Util} from './src/util';
 import {I18nManager, PanResponder, View} from 'react-native';
 import {ComingSoon} from './src/components/ComingSoon';
+import 'moment/locale/ar';
 import {
   LOGIN_STATUS,
   SetLoginStatus,
@@ -30,6 +31,7 @@ import {
 import {ClearReducer} from './src/redux/redux.actions/clearRedcuers';
 import API from './src/api';
 import {SetToast} from './src/redux/redux.actions/setToast';
+import moment from 'moment';
 
 export const RootReducer = createStore(Reducers);
 
@@ -111,7 +113,7 @@ class App extends React.Component<{}, StatesTypes> {
       lang = Util.Constants.LANGUAGES.EN;
     }
     initializeLang(lang || 'en', () => {
-      Util.initializeLang();
+      Util.initializeLang(lang);
       this.setState({loadedLang: true});
     });
     if (I18nManager.isRTL && lang === Util.Constants.LANGUAGES.EN) {

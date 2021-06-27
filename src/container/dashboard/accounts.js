@@ -10,14 +10,14 @@ import {useSelector} from 'react-redux';
 import {Util} from '../../util';
 import {PrivateRoutes} from '../../routes/RoutesList';
 import {useNavigation} from '@react-navigation/core';
-
+import {useTranslation} from 'react-i18next';
 type Props = {
   topupRef: *,
 };
 export const Dashboard_Accounts = (props: Props) => {
   const navigation = useNavigation();
   const reduxState: ReducerTypes = useSelector((state) => state);
-
+  const {t} = useTranslation();
   const addMoney = () => {
     DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS);
   };
@@ -31,14 +31,14 @@ export const Dashboard_Accounts = (props: Props) => {
       <View style={style.cardContent}>
         <View style={style.cardContentContainer}>
           <Button
-            label={'Add Money'}
+            label={t('dashboard.addMoney')}
             icon={'ArrowDownWithLine'}
             action={addMoney}
             type={'primary'}
             style={{width: '49%'}}
           />
           <Button
-            label={'Send Money'}
+            label={t('dashboard.sendMoney')}
             icon={'ArrowUpWithLine'}
             action={sendMoney}
             type={'primary'}
@@ -58,7 +58,7 @@ export const Dashboard_Accounts = (props: Props) => {
           reduxState.UserDetails.availableBalance,
         )}
         leftTitleBottomExt={'SAR'}
-        leftTitleTop={'Main Account'}
+        leftTitleTop={t('dashboard.mainAccount')}
         rightTitleTop={''}
       />
     );

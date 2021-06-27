@@ -184,7 +184,12 @@ export const Card_Details = (props: Props) => {
               cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier
                 .vPan,
           });
-          console.log('RESULT: ', response);
+          Util.Functions.ConfirmAddToAppleWallet(
+            response.body.activationCode,
+            response.body.encryptedPassData,
+            response.body.wrappedKey || '',
+            response.body.ephemeralPublicKey || '',
+          );
         },
       );
     } catch (e) {

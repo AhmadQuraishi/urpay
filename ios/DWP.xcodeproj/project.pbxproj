@@ -72,7 +72,6 @@
 		2A5F3AA9261340A5002607A6 /* DWP-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "DWP-Bridging-Header.h"; sourceTree = "<group>"; };
 		2A5F3AAA261340A5002607A6 /* apple_wallet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = apple_wallet.swift; sourceTree = "<group>"; };
 		2A5F3AB026134551002607A6 /* apple_wallet.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = apple_wallet.m; sourceTree = "<group>"; };
-		2A9394FB25EA95E40062ADBE /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = "GoogleService-Info.plist"; path = "../../../Resources/CERTIFICATE/Firebase/GoogleService-Info.plist"; sourceTree = "<group>"; };
 		2AE822A525EE00DC00F056B9 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
 		2AF8088C252B49C60033670D /* DWP.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = DWP.entitlements; path = DWP/DWP.entitlements; sourceTree = "<group>"; };
 		2AF80950252DA8C90033670D /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = assets; path = DWP/assets; sourceTree = "<group>"; };
@@ -153,7 +152,6 @@
 		13B07FAE1A68108700A75B9A /* DWP */ = {
 			isa = PBXGroup;
 			children = (
-				2A9394FB25EA95E40062ADBE /* GoogleService-Info.plist */,
 				2AF80956252DA8D40033670D /* main.jsbundle */,
 				2AF80950252DA8C90033670D /* assets */,
 				2AF8088C252B49C60033670D /* DWP.entitlements */,
@@ -260,6 +258,7 @@
 				00E356EB1AD99517003FC87E /* Frameworks */,
 				00E356EC1AD99517003FC87E /* Resources */,
 				264EB059FF88EDBDC5F3318C /* [CP] Copy Pods Resources */,
+				503D206C3DA302965BD16632 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -284,6 +283,7 @@
 				2A9C066B25C5841B000A0AAB /* Increment Build */,
 				86B5DD1B14F2FD7F498DF808 /* [CP] Copy Pods Resources */,
 				6B16FFE6A4E202F9994FFE0B /* [CP-User] [RNFB] Core Configuration */,
+				30EF4F3B191E0D94AAB4B4BF /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -520,6 +520,42 @@
 			shellPath = /bin/sh;
 			shellScript = "export NODE_BINARY=node\n../node_modules/react-native/scripts/react-native-xcode.sh";
 		};
+		30EF4F3B191E0D94AAB4B4BF /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-DWP/Pods-DWP-frameworks.sh",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/OpenSSL/OpenSSL.framework/OpenSSL",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/OpenSSL.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-DWP/Pods-DWP-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		503D206C3DA302965BD16632 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-DWP-DWPTests/Pods-DWP-DWPTests-frameworks.sh",
+				"${PODS_XCFRAMEWORKS_BUILD_DIR}/OpenSSL/OpenSSL.framework/OpenSSL",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/OpenSSL.framework",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-DWP-DWPTests/Pods-DWP-DWPTests-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 		6B16FFE6A4E202F9994FFE0B /* [CP-User] [RNFB] Core Configuration */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -724,6 +760,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
 					"$(inherited)",
@@ -748,6 +785,7 @@
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				COPY_PHASE_STRIP = NO;
 				INFOPLIST_FILE = DWPTests/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 10.0;

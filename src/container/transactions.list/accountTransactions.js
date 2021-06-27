@@ -171,7 +171,7 @@ export const _AccountTransactions = (props: Props) => {
   const navigateToDetails = (showData) => {
     // dispatch(SetComingSoon(true));
     // return;
-    //  props.modalRef.current.returnToInitial();
+    // props.modalRef.current.returnToInitial();
     navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS, {
       txnId: showData.itemId,
       cardDetails: props.cardDetails,
@@ -302,7 +302,7 @@ export const _AccountTransactions = (props: Props) => {
             size={5}
             weight={'bold'}
             style={{color: AppStyles.base_color_4}}>
-            Transactions
+            {t('cards.transactions')}
           </Text>
           <Button_Icon
             icon={'Filter'}

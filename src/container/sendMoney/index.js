@@ -111,12 +111,22 @@ export const SendMoney = (props: Props) => {
           receiveCurrency: response.body.currency,
           receiverFirstName: response.body.firstName,
           receiverLastName: response.body.lastName,
+          receiverPhoneNumber: response.body.mobile,
           receiverPhoneCountryCode: '966',
           purposeOfTransaction:
             Util.Constants.MONEY_GRAM_PURPOSE_OF_TRANSFER[0].value,
           accountNumber: response.body.iban,
           receiveAgentID: response.body.agentId,
-          receiverDynamicFields: {keyValuePair: response.body.dynamicFields},
+          receiverDynamicFields: {
+            keyValuePair: response.body.dynamicFields.map((x) => {
+              if (response.body.countryCode === 'GHA' && x.BANKNAME) {
+                const bankName = x.BANKNAME.split('-')[0];
+                return {BANKNAME: bankName};
+              } else {
+                return x;
+              }
+            }),
+          },
         },
       );
       setLoader(false);

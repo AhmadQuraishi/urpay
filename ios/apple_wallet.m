@@ -12,4 +12,5 @@
 @interface RCT_EXTERN_MODULE(AppleWallet, NSObject)
 RCT_EXTERN_METHOD(Initiate:(NSString *)name cardSuffix:(NSString *)cardSuffix callback:(RCTResponseSenderBlock *)successCallback)
 RCT_EXTERN_METHOD(CheckAvailability:(RCTResponseSenderBlock *)successCallback)
+RCT_EXTERN_METHOD(ConfirmRequest:(NSString *)activiationData encryptedPassData:(NSString *)encryptedPassData wrappedKey:(NSString *)wrappedKey ephemeralPublicKey:(NSString *)ephemeralPublicKey callback:(RCTResponseSenderBlock *)successCallback)
 @end

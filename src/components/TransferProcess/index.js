@@ -73,10 +73,10 @@ type TransferProcessSendToType =
 export type TransferProcessPropsType = {
   transferType: TransferProcessType,
   /*
-                terminalId in case of merchant
-                consumer wallet id in case of wallet
-                mobile number in case of toMobile
-                 */
+                    terminalId in case of merchant
+                    consumer wallet id in case of wallet
+                    mobile number in case of toMobile
+                     */
   sendTo: TransferProcessSendToType,
   amount: number | null,
   close: (isFinished: boolean) => void, //used to know if the process is finished successfully
@@ -323,10 +323,10 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
 
   const closeConfirmModal = React.useCallback(() => {
     /*check if we got the amount from QR(dynamic QR) if yes, and the user trying to close the confirmation modal
-                                we have to call parent close to enable the qr code reading again.
-                                if we got amountDetails === null that means we have to open the enter amount module and then the confirmation module.
-                                so if the user close the confirmation module we are still in enter amount page so we don't need to enable the qr code reading again.
-                                */
+                                        we have to call parent close to enable the qr code reading again.
+                                        if we got amountDetails === null that means we have to open the enter amount module and then the confirmation module.
+                                        so if the user close the confirmation module we are still in enter amount page so we don't need to enable the qr code reading again.
+                                        */
     if (showEnterAmount === false) {
       props.close();
     } else {
@@ -613,11 +613,21 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
             receiverFirstName: props.sendTo.firstName,
             receiverLastName: props.sendTo.lastName,
             receiverPhoneCountryCode: '966',
+            receiverPhoneNumber: props.sendTo.mobile,
             purposeOfTransaction:
               enterAmtScreenDetails.current.purposeOfTransfer,
             accountNumber: props.sendTo.iban,
             receiveAgentID: props.sendTo.agentId,
-            receiverDynamicFields: {keyValuePair: props.sendTo.dynamicFields},
+            receiverDynamicFields: {
+              keyValuePair: props.sendTo.dynamicFields.map((x) => {
+                if (props.sendTo.countryCode === 'GHA' && x.BANKNAME) {
+                  const bankName = x.BANKNAME.split('-')[0];
+                  return {BANKNAME: bankName};
+                } else {
+                  return x;
+                }
+              }),
+            },
           },
         );
 

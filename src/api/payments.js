@@ -26,7 +26,7 @@ class Payments extends PaymentsMapping {
   }
 
   async initiateCardTopUp(req: InitiateCardTopUpReqType): any {
-    const FUNCTION_URL = `v2/topups/card/initiate`;
+    const FUNCTION_URL = 'v2/topups/card/initiate';
 
     const requestData = this.initiateCardTopUpReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -48,7 +48,7 @@ class Payments extends PaymentsMapping {
   }
 
   async validateCardTopUp(req: ValidateCardTopUpReqType): any {
-    const FUNCTION_URL = `v1/topups/card/validate`;
+    const FUNCTION_URL = 'v1/topups/card/validate';
 
     const requestData = this.validateCardTopUpReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -70,7 +70,7 @@ class Payments extends PaymentsMapping {
   }
 
   async confirmCardTopUp(req: ConfirmCardTopUpReqType): any {
-    const FUNCTION_URL = `v1/topups/card/confirm`;
+    const FUNCTION_URL = 'v1/topups/card/confirm';
 
     const requestData = this.confirmCardTopUpReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -92,14 +92,14 @@ class Payments extends PaymentsMapping {
   }
 
   async executeApplePay(req: ExecuteApplePayReqType): any {
-    const FUNCTION_URL = `v1/topups/apple-pay/execute`;
+    const FUNCTION_URL = 'v1/topups/apple-pay/execute';
 
     const requestData = this.executeApplePayReq(req);
     const msgRqHdr: APIHeaderType = {};
 
     try {
       const response = await this.CallAPI(
-        'get',
+        'post',
         {
           url: FUNCTION_URL,
           type: this.CONSTANTS.API_URL_TYPES.TOP_UP,
@@ -114,7 +114,7 @@ class Payments extends PaymentsMapping {
   }
 
   async getConsumerSavedCard(req: GetConsumerSavedCardReqType): any {
-    const FUNCTION_URL = `v1/topups/saved-cards`;
+    const FUNCTION_URL = 'v1/topups/saved-cards';
 
     const requestData = this.getConsumerSavedCardReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -159,7 +159,7 @@ class Payments extends PaymentsMapping {
   }
 
   async updateSavedCard(req: UpdateSavedCardReqType): any {
-    const FUNCTION_URL = `v1/topups/saved-cards`;
+    const FUNCTION_URL = 'v1/topups/saved-cards';
 
     const requestData = this.updateSavedCardReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -181,7 +181,7 @@ class Payments extends PaymentsMapping {
   }
 
   async createSavedCard(req: CreateSavedCardReqType): any {
-    const FUNCTION_URL = `v1/topups/saved-cards`;
+    const FUNCTION_URL = 'v1/topups/saved-cards';
 
     const requestData = this.createSavedCardReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -203,7 +203,7 @@ class Payments extends PaymentsMapping {
   }
 
   async loyaltyPointTopupValidate(req: LoyaltyPointTopupValidateReqType): any {
-    const FUNCTION_URL = `v1/topups/loyalty-points/validate`;
+    const FUNCTION_URL = 'v1/topups/loyalty-points/validate';
 
     const requestData = this.loyaltyPointTopupValidateReq(req);
     const msgRqHdr: APIHeaderType = {};
@@ -225,7 +225,7 @@ class Payments extends PaymentsMapping {
   }
 
   async loyaltyPointTopupInitiat(req: LoyaltyPointTopupInitiateReqType): any {
-    const FUNCTION_URL = `v1/topups/loyalty-points/initiate`;
+    const FUNCTION_URL = 'v1/topups/loyalty-points/initiate';
     const requestData = this.loyaltyPointTopupInitiateReq(req);
     const msgRqHdr: APIHeaderType = {};
 
@@ -246,7 +246,7 @@ class Payments extends PaymentsMapping {
   }
 
   async loyaltyPointTopupConfirm(req: LoyaltyPointTopupConfirmReqType): any {
-    const FUNCTION_URL = `v1/topups/loyalty-points/confirm`;
+    const FUNCTION_URL = 'v1/topups/loyalty-points/confirm';
 
     const requestData = this.loyaltyPointTopupConfirmReq(req);
     const msgRqHdr: APIHeaderType = {};

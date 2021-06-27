@@ -16,6 +16,7 @@ export const Topup_ApplePay_Success = (props: Props) => {
   const TopupOptionsContextState: TopupOptionsContextType = useContext(
     TopupOptionsContext,
   );
+
   return (
     <Card style={style.mainContainer}>
       <Icon
@@ -28,8 +29,8 @@ export const Topup_ApplePay_Success = (props: Props) => {
         color={AppStyles.base_color_10}
         style={style.text}>
         Your account has been topped up with{' '}
-        {Util.Functions.MoneyFormat(TopupOptionsContextState.amt.current)} SAR
-        from Apple Pay
+        {Util.Functions.MoneyFormat(TopupOptionsContextState.amt)} SAR from
+        Apple Pay
       </Text>
       <Text
         size={6}

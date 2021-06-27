@@ -56,7 +56,7 @@ export const Topup_ApplePay = (props: Props): * => {
       } = paymentProcess.details;
       const response = await API.API_Calls.Payments.executeApplePay({
         walletNum: reduxState.UserDetails.wallets[0].id,
-        amt: topupOptionsContextState.amt.current,
+        amt: topupOptionsContextState.amt,
         currency: 'SAR',
         applePayToken: transactionIdentifier,
         paymentData: JSON.stringify(paymentData),
@@ -101,9 +101,11 @@ export const Topup_ApplePay = (props: Props): * => {
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
       } else {
+        console.log('RES: ', response.body[0]);
         const fees = parseFloat(response.body[0].feeAmt.value);
         const vat = parseFloat(response.body[0].vatAmt.value);
         const total = parseFloat(txnAmt) + fees + vat;
+        console.log('TOT: ', total);
         return Promise.resolve({fees, vat, total});
       }
     } catch (e) {
@@ -114,7 +116,7 @@ export const Topup_ApplePay = (props: Props): * => {
   };
 
   return (
-    <View style={{minHeight: 300}}>
+    <View style={{minHeight: 300, alignItems: 'center'}}>
       {isSuccess === null && (
         <ActivityIndicator color={AppStyles.primary_color_3} size={'large'} />
       )}

@@ -1531,38 +1531,38 @@ class Functions {
 
   GetTransactionListData(txnData: any) {
     /*
-                                                            //first one is the default for non know types
-                                                            ----Pay Wallet / PAY_MOBILE /SEND_MONEY
-                                                                counterpartPartyNameAr - title
-                                                                transactionRequestType - sub-title
-                                                                LOGO - Text / IMG when available
-                                                                transactionType: 'credit" amount in black 'debit' in red with minus
-                                                                transactionDateAndTime: for date and time
-                                                            ----PAY_STATIC_QR / PAY_DYNAMIC_QR
-                                                                counterpartPartyNameAr - title
-                                                                transactionRequestType - sub-title
-                                                                LOGO - Text / IMG when available
-                                                                transactionType: 'credit" amount in black 'debit' in red with minus
-                                                                transactionDateAndTime: for date and time
-                                                            ----CIN_CARD_VISA / CIN_CARD_MASTER / CIN_CARD_MADA /CIN_APPLEPAY
-                                                                transactionRequestType - Title (from our translation  + cardSuffix)
-                                                                "Add Money" - Static value
-                                                                LOGO - Visa/master/mada/apple LOGO -- from our side
-                                                                transactionType: 'credit" amount in black 'debit' in red with minus
-                                                                transactionDateAndTime: for date and time
-                                                            ----COUT_SARIE
-                                                                counterpartPartyNameAr - title
-                                                                transactionRequestType - sub-title
-                                                                LOGO - TEXT
-                                                                transactionType: 'credit" amount in black 'debit' in red with minus
-                                                                transactionDateAndTime: for date and time
-                                                            ----COUT_BANK_ACCOUNT:
-                                                                counterpartIBAN - title
-                                                                transactionRequestType - sub-title
-                                                                LOGO - STATIC Icon
-                                                                transactionType: 'credit" amount in black 'debit' in red with minus
-                                                                transactionDateAndTime: for date and time
-                                                             */
+                                                                //first one is the default for non know types
+                                                                ----Pay Wallet / PAY_MOBILE /SEND_MONEY
+                                                                    counterpartPartyNameAr - title
+                                                                    transactionRequestType - sub-title
+                                                                    LOGO - Text / IMG when available
+                                                                    transactionType: 'credit" amount in black 'debit' in red with minus
+                                                                    transactionDateAndTime: for date and time
+                                                                ----PAY_STATIC_QR / PAY_DYNAMIC_QR
+                                                                    counterpartPartyNameAr - title
+                                                                    transactionRequestType - sub-title
+                                                                    LOGO - Text / IMG when available
+                                                                    transactionType: 'credit" amount in black 'debit' in red with minus
+                                                                    transactionDateAndTime: for date and time
+                                                                ----CIN_CARD_VISA / CIN_CARD_MASTER / CIN_CARD_MADA /CIN_APPLEPAY
+                                                                    transactionRequestType - Title (from our translation  + cardSuffix)
+                                                                    "Add Money" - Static value
+                                                                    LOGO - Visa/master/mada/apple LOGO -- from our side
+                                                                    transactionType: 'credit" amount in black 'debit' in red with minus
+                                                                    transactionDateAndTime: for date and time
+                                                                ----COUT_SARIE
+                                                                    counterpartPartyNameAr - title
+                                                                    transactionRequestType - sub-title
+                                                                    LOGO - TEXT
+                                                                    transactionType: 'credit" amount in black 'debit' in red with minus
+                                                                    transactionDateAndTime: for date and time
+                                                                ----COUT_BANK_ACCOUNT:
+                                                                    counterpartIBAN - title
+                                                                    transactionRequestType - sub-title
+                                                                    LOGO - STATIC Icon
+                                                                    transactionType: 'credit" amount in black 'debit' in red with minus
+                                                                    transactionDateAndTime: for date and time
+                                                                 */
     let showData: {
       id: string,
       title: string,
@@ -3053,6 +3053,23 @@ class Functions {
       }
       NativeModules.AppleWallet.Initiate(name, cardSuffix, callback);
     });
+  }
+
+  ConfirmAddToAppleWallet(
+    activationData: string,
+    encryptedPassData: string,
+    wrappedKey?: string,
+    ephemeralPublicKey?: string,
+  ): boolean {
+    NativeModules.AppleWallet.ConfirmRequest(
+      activationData,
+      encryptedPassData,
+      wrappedKey,
+      ephemeralPublicKey,
+      (result) => {
+        console.log('RESULT: ', result);
+      },
+    );
   }
 }
 

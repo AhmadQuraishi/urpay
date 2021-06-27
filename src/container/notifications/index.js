@@ -50,7 +50,7 @@ export const Notifications = (props: Props) => {
     try {
       const response = await API.API_Calls.Notifications.notificationRetained({
         notificationMethod: 'INBOX',
-        offset: pageNumber * 10,
+        offset: pageNumber * 10 === 0 ? 1 : pageNumber * 10,
         limit: 10,
         relationType: API.CONSTANTS.NOTIFICATION_RELATION_TYPES.WALLET_NUM,
         relationValue: reduxState.UserDetails.wallets[0].id,

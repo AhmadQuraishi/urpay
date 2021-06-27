@@ -162,11 +162,12 @@ export const Registration = (props: Props) => {
         async (id, isSuccess) => {
           if (isSuccess) {
             try {
-              const response =
-                await API.API_Calls.Authentication.validateMobileChange({
+              const response = await API.API_Calls.Authentication.validateMobileChange(
+                {
                   consumerId: values.id,
                   newMobileNumber: mobile,
-                });
+                },
+              );
               if (response.withError === true) {
                 dispatch(
                   SetToast(API.getErrorMessage(response.errorCode), 'danger'),
@@ -240,7 +241,12 @@ export const Registration = (props: Props) => {
       colors={AppStyles.gradiant_color_1}
       style={{width: '100%', height: '100%'}}>
       <TouchableOpacity
-        style={{position: 'absolute', top: 20, left: 10, zIndex: 2}}
+        style={{
+          position: 'absolute',
+          top: AppStyles.header_height / 2,
+          left: 10,
+          zIndex: 2,
+        }}
         onPress={onMenuToggle}>
         <Icon name={'side-menu'} width={30} height={30} fill={'#fff'} />
       </TouchableOpacity>
@@ -306,7 +312,7 @@ export const Registration = (props: Props) => {
                   name={'mobile'}
                   component={InputField}
                   keyboardType={'phone-pad'}
-                  label={i18n.t('authentication.mobile')}
+                  label={t('authentication.mobile')}
                   placeholder={'05XXXXXX'}
                   style={{marginBottom: 20}}
                   nextAutoSelectedRef={idRef}
@@ -317,12 +323,12 @@ export const Registration = (props: Props) => {
                   name={'id'}
                   component={InputField}
                   keyboardType={'numeric'}
-                  label={i18n.t('authentication.id')}
-                  placeholder={i18n.t('general.messages.1')}
+                  label={t('authentication.id')}
+                  placeholder={t('general.messages.1')}
                   style={{marginBottom: 20}}
                 />
                 <Button
-                  label={i18n.t('authentication.next')}
+                  label={t('authentication.next')}
                   action={handleSubmit}
                   loading={isSubmitting}
                   shape={'round'}

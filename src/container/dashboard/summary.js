@@ -22,7 +22,7 @@ type Props = {};
 export const Dashboard_Summary = (props: Props): * => {
   const dispatch = useDispatch();
   const reduxState: ReducerTypes = useSelector((state) => state);
-  const {t} = useTranslation();
+  const {t, i18n} = useTranslation();
   const navigation = useNavigation();
   const [activeTabIndex, setActiveTabIndex] = React.useState(0);
   const [data, setData] = React.useState(null);
@@ -59,35 +59,41 @@ export const Dashboard_Summary = (props: Props): * => {
     }
   };
 
-  const dispute = (index: number) => {
-    navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE, {
-      vpan: data[index].vpan,
-      tLogID: data[index].transactionReferenceId,
-      amountNotEdited: data[index].originalAmount.value,
-      currency: data[index].originalAmount.currency,
-      currencyCode: data[index].originalAmount.currency,
-      accountNumber: data[index].accountNumber,
-    });
-  };
-  const split = (index: number) => {
-    console.log('DATA: ', data[index]);
-    navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {
-      id: data[index].id,
-    });
-  };
+  // const dispute = (index: number) => {
+  //   navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE, {
+  //     vpan: data[index].vpan,
+  //     tLogID: data[index].transactionReferenceId,
+  //     amountNotEdited: data[index].originalAmount.value,
+  //     currency: data[index].originalAmount.currency,
+  //     currencyCode: data[index].originalAmount.currency,
+  //     accountNumber: data[index].accountNumber,
+  //   });
+  // };
+  // const split = (index: number) => {
+  //   console.log('DATA: ', data[index]);
+  //   navigation.navigate(PrivateRoutes.DASHBOARD.SPLIT_BILL, {
+  //     id: data[index].id,
+  //   });
+  // };
+  //
+  // const mg_cancel = () => {
+  //   navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_CANCEL, {
+  //     id: data.id,
+  //   });
+  // };
+  //
+  // const mg_amend = (index) => {
+  //   navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_AMEND, {
+  //     id: data[index].id,
+  //     beneficiaryId: data[index].walletTransactionInfo.beneficiaryId,
+  //     firstName: data[index].moneygramTransactionInfo.receiverFirstName,
+  //     lastName: data[index].moneygramTransactionInfo.receiverLastName,
+  //   });
+  // };
 
-  const mg_cancel = () => {
-    navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_CANCEL, {
-      id: data.id,
-    });
-  };
-
-  const mg_amend = (index) => {
-    navigation.navigate(PrivateRoutes.DASHBOARD.MONEYGRAM_AMEND, {
-      id: data[index].id,
-      beneficiaryId: data[index].walletTransactionInfo.beneficiaryId,
-      firstName: data[index].moneygramTransactionInfo.receiverFirstName,
-      lastName: data[index].moneygramTransactionInfo.receiverLastName,
+  const details = (index: number) => {
+    navigation.navigate(PrivateRoutes.CARDS.TRANSACTION_DETAILS, {
+      txnId: data[index].id,
     });
   };
 
@@ -108,6 +114,11 @@ export const Dashboard_Summary = (props: Props): * => {
             icon: 'Share',
             action: share.bind(this, index, data.transactionRequestType),
           },
+          {
+            label: t('general.details'),
+            icon: 'Details',
+            action: details.bind(this, index, data.transactionRequestType),
+          },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_PAYMENT_REQUEST:
         return [
@@ -117,9 +128,9 @@ export const Dashboard_Summary = (props: Props): * => {
             action: share.bind(this, index, data.transactionRequestType),
           },
           {
-            label: t('general.split'),
-            icon: 'SplitBill',
-            action: split.bind(this, index),
+            label: t('general.details'),
+            icon: 'Details',
+            action: details.bind(this, index, data.transactionRequestType),
           },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MERCHANT_QR:
@@ -130,9 +141,9 @@ export const Dashboard_Summary = (props: Props): * => {
             action: share.bind(this, index, data.transactionRequestType),
           },
           {
-            label: t('general.split'),
-            icon: 'SplitBill',
-            action: split.bind(this, index),
+            label: t('general.details'),
+            icon: 'Details',
+            action: details.bind(this, index, data.transactionRequestType),
           },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_CARD_VISA:
@@ -145,6 +156,11 @@ export const Dashboard_Summary = (props: Props): * => {
             icon: 'Share',
             action: share.bind(this, index, data.transactionRequestType),
           },
+          {
+            label: t('general.details'),
+            icon: 'Details',
+            action: details.bind(this, index, data.transactionRequestType),
+          },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_LOYALTY:
         return [
@@ -152,6 +168,11 @@ export const Dashboard_Summary = (props: Props): * => {
             label: t('general.share'),
             icon: 'Share',
             action: share.bind(this, index, data.transactionRequestType),
+          },
+          {
+            label: t('general.details'),
+            icon: 'Details',
+            action: details.bind(this, index, data.transactionRequestType),
           },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
@@ -162,14 +183,9 @@ export const Dashboard_Summary = (props: Props): * => {
             action: share.bind(this, index, data.transactionRequestType),
           },
           {
-            label: t('general.mg_cancel'),
-            icon: 'SplitBill',
-            action: mg_cancel.bind(this, index),
-          },
-          {
-            label: 'Amend',
-            icon: 'SplitBill',
-            action: mg_amend.bind(this, index),
+            label: t('general.details'),
+            icon: 'Details',
+            action: details.bind(this, index, data.transactionRequestType),
           },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.CIN_SARIE:
@@ -179,6 +195,11 @@ export const Dashboard_Summary = (props: Props): * => {
             icon: 'Share',
             action: share.bind(this, index, data.transactionRequestType),
           },
+          {
+            label: t('general.details'),
+            icon: 'Details',
+            action: details.bind(this, index, data.transactionRequestType),
+          },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.MERCHANT_REFUND:
         return [
@@ -186,6 +207,11 @@ export const Dashboard_Summary = (props: Props): * => {
             label: t('general.share'),
             icon: 'Share',
             action: share.bind(this, index, data.transactionRequestType),
+          },
+          {
+            label: t('general.details'),
+            icon: 'Details',
+            action: details.bind(this, index, data.transactionRequestType),
           },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.DEFAULT_CARD_ISSUANCE:
@@ -197,6 +223,11 @@ export const Dashboard_Summary = (props: Props): * => {
             icon: 'Share',
             action: share.bind(this, index, data.transactionRequestType),
           },
+          {
+            label: t('general.details'),
+            icon: 'Details',
+            action: details.bind(this, index, data.transactionRequestType),
+          },
         ];
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_ECOM:
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_POS:
@@ -207,6 +238,11 @@ export const Dashboard_Summary = (props: Props): * => {
             icon: 'Share',
             action: share.bind(this, index, data.transactionRequestType),
           },
+          {
+            label: t('general.details'),
+            icon: 'Details',
+            action: details.bind(this, index, data.transactionRequestType),
+          },
         ];
       default:
         return [
@@ -214,6 +250,11 @@ export const Dashboard_Summary = (props: Props): * => {
             label: t('general.share'),
             icon: 'Share',
             action: share.bind(this, index, data.transactionRequestType),
+          },
+          {
+            label: t('general.details'),
+            icon: 'Details',
+            action: details.bind(this, index, data.transactionRequestType),
           },
         ];
     }
@@ -248,17 +289,17 @@ export const Dashboard_Summary = (props: Props): * => {
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
       } else {
-        // //update number of records
-        // pageDetails.current = {
-        //     ...pageDetails.current,
-        //     pageNumber: pageDetails.current.pageNumber + 1,
-        //     numberOfRecords: response.body.transactionsCount,
-        // };
         const newData = Util.Functions.SortSectionListOnTitle(
           [],
           response.body.moneyRequests,
         );
-        setData(newData);
+        const txnList = [];
+        for (let x = 0; x < response.body.moneyRequests.length; x++) {
+          const dataToMerge = response.body.moneyRequests[x].data;
+          txnList.push(...dataToMerge);
+        }
+        console.log('YYYY: ', txnList);
+        setData(txnList);
       }
     } catch (e) {
       if (e.errorCode === 'E430075') {
@@ -284,7 +325,7 @@ export const Dashboard_Summary = (props: Props): * => {
           data.push(...dataToMerge);
         }
         if (data.length === 0) {
-          props.modalRef.current.close();
+          // props.modalRef.current.close();
         } else {
           setData(data);
         }
@@ -294,34 +335,73 @@ export const Dashboard_Summary = (props: Props): * => {
     }
   };
 
+  const imageRender = (item, title) => {
+    return {
+      icon: {
+        name: item.requesterLogo
+          ? Util.Functions.GetProfileImageURI(item.requesterLogo)
+          : null,
+        color: AppStyles.base_color_10,
+      },
+      label: item.requesterLogo ? undefined : title,
+      type: item.requesterLogo ? 'img' : 'text',
+      color: AppStyles.base_color_10,
+      bg: Util.Functions.GetNameBgColor(title),
+    };
+  };
+
   const RenderItem = ({item, index}) => {
-    const showData = Util.Functions.GetTransactionListData(item);
-    return (
-      <Section_Container
-        style={{marginHorizontal: index === 1 ? 16 : 0}}
-        actions={actionsList(item, index)}
-        title={showData.title}
-        status={showData.subTitle}
-        amount={showData.amount}
-        currency={showData.currency}
-        icon={{
-          type: showData.logoType,
-          bg: showData.icon?.bg,
-          label: showData.title,
-          icon: {name: showData.icon?.icon, color: showData.icon?.color},
-        }}
-      />
-    );
+    if (item.status === 'REQUESTED') {
+      const isAR = i18n.language === Util.Constants.LANGUAGES.AR;
+      const title = isAR === true ? item.requesterNameAr : item.requesterNameEn;
+      let icon = imageRender(item, title);
+      return (
+        <Section_Container
+          style={{marginHorizontal: index === 1 ? 16 : 0}}
+          title={title}
+          disableDetails={true}
+          status={'Money Request'}
+          amount={Util.Functions.MoneyFormat(item.amount.value)}
+          currency={item.amount.currency}
+          icon={icon}
+        />
+      );
+    } else {
+      const showData = Util.Functions.GetTransactionListData(item);
+      return (
+        <Section_Container
+          style={{marginHorizontal: index === 1 ? 16 : 0}}
+          actions={actionsList(item, index)}
+          title={showData.title}
+          status={showData.subTitle}
+          amount={showData.amount}
+          currency={showData.currency}
+          icon={{
+            type: showData.logoType,
+            bg: showData.icon?.bg,
+            label: showData.title,
+            icon: {name: showData.icon?.icon, color: showData.icon?.color},
+          }}
+        />
+      );
+    }
   };
 
   return (
     <View style={{paddingHorizontal: AppStyles.page_padding}}>
       <Card style={style.mainContainer}>
-        <Dashboard_HeaderText title={'Summary'} seeAllAction={expand} />
+        <Dashboard_HeaderText
+          title={t('dashboard.summary')}
+          seeAllAction={expand}
+        />
         <Tabs
           onPress={onTabChange}
           activeTab={activeTabIndex}
-          items={['Transactions', 'Requests', 'Messages']}
+          items={[
+            t('dashboard.transactions'),
+            t('dashboard.requests'),
+            t('dashboard.messagesLabel'),
+          ]}
           type={1}
           color={AppStyles.primary_color_3}
           style={style.tabsStyle}

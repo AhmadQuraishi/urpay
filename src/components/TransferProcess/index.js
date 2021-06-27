@@ -287,7 +287,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
       reduxState.UserDetails.availableBalance
     ) {
       Util.Functions.Alert(
-        'Insufflation',
+        'Insufficient',
         "You don't have enough funds in your account.\nWould you like to topup?",
         'funds',
         'Yes',

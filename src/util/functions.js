@@ -2634,6 +2634,7 @@ class Functions {
           // actionsList: [Constants.ACTIONS_LIST.SHARE,Constants.ACTIONS_LIST.DISPUTE],
         };
     }
+    finalData.transactionType = txnData?.transactionRequestType;
     return finalData;
   }
 

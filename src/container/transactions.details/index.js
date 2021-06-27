@@ -116,9 +116,6 @@ export const TransactionDetails = (props: Props) => {
         ${data?.bottomContainer[2].key3}: ${data?.bottomContainer[2].value2}\n`);
   };
   const dispute = () => {
-    console.log('data2__________________________');
-    console.log(data2);
-    console.log(reduxState.UserDetails.wallets[0].id);
     props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE, {
       vpan: data2.vpan,
       tLogID: data2.transactionReferenceId,

@@ -62,7 +62,7 @@ export const _SaveCardConfirmation = (props: Props): * => {
               label: 'Fees',
               value:
                 topup_CardsContextState?.cardManage.validation.validationData
-                  .fees,
+                  .fee,
               type: 'amount',
             },
             {

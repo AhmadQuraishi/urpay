@@ -287,7 +287,7 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
       reduxState.UserDetails.availableBalance
     ) {
       Util.Functions.Alert(
-        'Insufflation',
+        'Insufficient',
         "You don't have enough funds in your account.\nWould you like to topup?",
         'funds',
         'Yes',
@@ -687,12 +687,12 @@ export const TransferProcess = (props: TransferProcessPropsType): any => {
               : 'CLASSIC_CARD_ISSUANCE',
           consumerId: reduxState.UserDetails.consumerId,
         });
-        console.log('------->>>', response);
+
         if (response.withError === true) {
           dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
           return;
         }
-        console.log('RESPONS: ', response.body);
+
         setTxnDetails({
           txnAmt: null,
           vatAmt: response.body.vatAmt ? response.body.vatAmt : 0,

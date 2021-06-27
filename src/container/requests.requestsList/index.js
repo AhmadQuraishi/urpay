@@ -155,7 +155,18 @@ export const Requests_RequestList = (props: Props) => {
       type === 'approve' &&
       reduxState.UserDetails.availableBalance < parseFloat(amount)
     ) {
-      DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS);
+      Util.Functions.Alert(
+        'Insufficient',
+        "You don't have enough funds in your account.\nWould you like to topup?",
+        'funds',
+        'Yes',
+        'No',
+        (id, isSuccess) => {
+          if (isSuccess === true) {
+            DeviceEventEmitter.emit(Util.Constants.EVENTS_LIST.TOPUP_OPTIONS);
+          }
+        },
+      );
       return;
     }
     setActionType({type: type, id: id});

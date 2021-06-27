@@ -27,16 +27,16 @@ const Frequent = (props: Props) => {
   const getMostFrequent = async () => {
     console.log('besm allah', reduxState.UserDetails);
     try {
-      const frequentContact = await API.API_Calls.General.consumerFrequentContactsDetailsInquir(
-        {
+      const frequentContact =
+        await API.API_Calls.General.consumerFrequentContactsDetailsInquir({
           walletId: reduxState.UserDetails.wallets[0].id,
-        },
-      );
+        });
       if (frequentContact.withError === true) {
         console.log(API.getErrorMessage(frequentContact.withError));
       } else {
         console.log('here is my function ', frequentContact.body.contacts);
         const newData = frequentContact.body.contacts.splice(0, 5);
+
         setData(newData);
       }
     } catch (e) {
@@ -44,23 +44,24 @@ const Frequent = (props: Props) => {
     }
   };
   const mapToPropsAction = (item) => {
-    const contact = _.find(reduxState.ContactsList, function (o) {
-      return o.fullName == item.otherWalletNameEn;
+    return props.onContactClick({
+      id: item.mobile,
+      name: item.otherWalletNameEn,
+      mobile: item.mobile,
     });
-    console.log('here is your contacts', contact);
-    console.log('here is the other contacts', reduxState.ContactsList[20]);
   };
+  if(data === null||data===[]){
+    return null
+  }
   return (
     <View>
-      <View style={{padding: AppStyles.page_padding}}>
         <Text
           weight={'regular'}
           numberOfLines={1}
           size={7}
-          style={{color: AppStyles.base_color_5}}>
+          style={{color: AppStyles.base_color_5,paddingBottom:AppStyles.page_padding}}>
           Frequent Contact
         </Text>
-      </View>
       <ScrollView
         horizontal
         contentContainerStyle={{paddingBottom: 20}}
@@ -80,13 +81,18 @@ const Frequent = (props: Props) => {
                   justifyContent: 'space-between',
                 },
               ]}
-              onPress={(element) => mapToPropsAction(element)}>
+              onPress={() => mapToPropsAction(element)}>
               <CircleIconView
                 type={element.profilePicture ? 'img' : 'text'}
                 size={(54 / 375) * windowWidth}
                 icon={
                   element.profilePicture
-                    ? {name: element.profilePicture}
+                    ? {
+                        name: Util.Functions.GetProfileImageURI(
+                          element.profilePicture,
+                          'small',
+                        ),
+                      }
                     : {color: '#fff'}
                 }
                 bg={Util.Functions.GetNameBgColor(element.otherWalletNameEn)}

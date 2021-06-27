@@ -95,7 +95,8 @@ export type ConsumerFrequentContactsDetailsInquirResType ={
             otherWalletId: number,
             otherWalletNameAr: string,
             otherWalletNameEn: string,
-            profilePicture: string
+            profilePicture: string,
+            mobile:string
         }[]
 
 }

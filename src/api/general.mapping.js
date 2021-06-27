@@ -200,7 +200,7 @@ class GeneralMapping {
         body: null,
       };
     }
-    console.log(JSON.stringify(res));
+    console.log(body.contacts[2]);
     return {
       withError: false,
       body: {
@@ -211,6 +211,7 @@ class GeneralMapping {
           otherWalletNameAr: element.otherWalletNameAr,
           otherWalletNameEn: element.otherWalletNameEn,
           profilePicture: element.profilePicture,
+          mobile:element.mobile
         })),
       },
     };

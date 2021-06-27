@@ -149,7 +149,8 @@ export const en = {
       PAY_CARD_ATM: 'PAY_CARD_ATM',
       PAY_CARD_REVERSAL: 'PAY_CARD_REVERSAL',
       PAY_CARD_PARTIAL_REVERSAL: 'PAY_CARD_PARTIAL_REVERSAL',
-      PAY_CARD_PARTIAL_REVERSAL_CLEARANCE: 'PAY_CARD_PARTIAL_REVERSAL_CLEARANCE',
+      PAY_CARD_PARTIAL_REVERSAL_CLEARANCE:
+        'PAY_CARD_PARTIAL_REVERSAL_CLEARANCE',
       PAY_CARD_REFUND: ' PAY_CARD_REFUND',
       PAY_CARD_REFUND_CLEARANCE: 'PAY_CARD_REFUND_CLEARANCE',
       PAY_MONEY_GRAM_AUTO_REVERSAL: 'PAY_MONEY_GRAM_AUTO_REVERSAL',
@@ -169,7 +170,6 @@ export const en = {
       MOBILE_TOP_UP: 'MOBILE_TOP_UP',
       MARKETPLACE_PAY: 'MARKETPLACE_PAY',
       MARKETPLACE_PAY_REVERSAL: 'MARKETPLACE_PAY_REVERSAL',
-
     },
     messages: {
       1: 'This field is required',
@@ -200,7 +200,7 @@ export const en = {
   dashboard: {
     goodMorning: 'Good Morning',
     hello: 'Hello there!',
-    addMoney: 'Transfer',
+    addMoney: 'Add Money',
     sendMoney: 'Send Money',
     requestMoney: 'Request Money',
     billPayment: 'Bill Payment',
@@ -219,8 +219,8 @@ export const en = {
     mainAccount: 'Main Account',
     summary: 'Summary',
     transactions: 'Transactions',
-    requests:'Requests',
-    messagesLabel:'messages',
+    requests: 'Requests',
+    messagesLabel: 'messages',
     messages: {
       1: 'For a richer and more secure experience, please enable push notifications on this device.',
     },
@@ -666,6 +666,8 @@ export const en = {
   cards: {
     cardNumber: 'Card Number',
     cards: 'Card',
+    addMoney: 'Add Money',
+    sendMoney: 'Send Money',
     verificationCode: 'Verification Code',
     oldPinCode: 'Old PIN code',
     newPinCode: 'Enter Card Pin',
@@ -723,7 +725,7 @@ export const en = {
     selectNewAccountCurrency: 'Select new account currency',
     viewCards: 'View Cards',
     transactions: 'Transactions',
-    mainAccount:'Main Account',
+    mainAccount: 'Main Account',
     messages: {
       1: 'Please enter the code sent to mobile number',
       2: 'Please set your 4 digit pin code',
@@ -813,6 +815,18 @@ export const en = {
       'Technical error while performing the operation, please try again later!',
     E300016:
       'Technical error while performing the operation, please try again later!',
+    E320001: 'Error while validating the operation',
+    E320002: 'Insufficient balance',
+    E320003: 'Insufficient balance',
+    E320004: 'Invalid OTP, Please make sure you entered the correct OTP!',
+    E320005: 'Invalid OTP, Please make sure you entered the correct OTP!',
+    E320006: 'OTP is expired',
+    E320007: 'Transaction failed {Reason}',
+    E320008: 'Unauthorized operation',
+    E320009: 'User does not exist',
+    E320010: 'Technical error',
+    E320012: 'Technical error',
+
     //==============================
     E430018: 'Wallet account does not exist',
     E430019:

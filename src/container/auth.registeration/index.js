@@ -162,11 +162,12 @@ export const Registration = (props: Props) => {
         async (id, isSuccess) => {
           if (isSuccess) {
             try {
-              const response =
-                await API.API_Calls.Authentication.validateMobileChange({
+              const response = await API.API_Calls.Authentication.validateMobileChange(
+                {
                   consumerId: values.id,
                   newMobileNumber: mobile,
-                });
+                },
+              );
               if (response.withError === true) {
                 dispatch(
                   SetToast(API.getErrorMessage(response.errorCode), 'danger'),
@@ -240,7 +241,12 @@ export const Registration = (props: Props) => {
       colors={AppStyles.gradiant_color_1}
       style={{width: '100%', height: '100%'}}>
       <TouchableOpacity
-        style={{position: 'absolute', top: 20, left: 10, zIndex: 2}}
+        style={{
+          position: 'absolute',
+          top: AppStyles.header_height / 2,
+          left: 10,
+          zIndex: 2,
+        }}
         onPress={onMenuToggle}>
         <Icon name={'side-menu'} width={30} height={30} fill={'#fff'} />
       </TouchableOpacity>

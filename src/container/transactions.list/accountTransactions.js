@@ -172,6 +172,8 @@ export const _AccountTransactions = (props: Props) => {
     // dispatch(SetComingSoon(true));
     // return;
     // props.modalRef.current.returnToInitial();
+    console.log('_________showData__________');
+    console.log(showData);
     navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS, {
       txnId: showData.itemId,
       cardDetails: props.cardDetails,
@@ -243,6 +245,8 @@ export const _AccountTransactions = (props: Props) => {
     [searchValues.current],
   );
   const itemRender = React.useCallback(({item}) => {
+    console.log('___----___item....');
+    console.log(item);
     const showData = {
       ItemId: item.ItemId,
       logoType: 'text',
@@ -260,12 +264,13 @@ export const _AccountTransactions = (props: Props) => {
       amount: Util.Functions.MoneyFormat(item.TransactionAmount.Amount),
       amountNotEdited: item.TransactionAmount.Amount,
       currency: item.TransactionAmount.Currency.AlphaCode,
-      refCode: item.ReferenceCode,
+      refCode: item.ItemId,
       cardNum: item.ResponseCardIdentifier.MaskedPan,
       cardDetails: props.cardDetails,
       accountNumber: item.AccountNumber,
       vPan: item.ResponseCardIdentifier.VPan,
       tLogID: item.TlogId,
+      Description: item.Description,
     };
 
     return (

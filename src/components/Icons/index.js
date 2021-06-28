@@ -160,6 +160,7 @@ import Details from '../../assets/icons/21-Details.svg';
 import Card from '../../assets/icons/22-Cards.svg';
 import DeleteCan from '../../assets/icons/23-Del.svg';
 import Accounts2 from '../../assets/icons/24-Account.svg';
+import VisaPin from '../../assets/icons/visaPin.svg';
 import Shop from '../../assets/icons/24-Shop.svg';
 type Props = {
   name: string,
@@ -1522,6 +1523,17 @@ function Icon(props: Props): any {
           autoPlay
           loop={true}
           style={style}
+        />
+      );
+    case 'VisaPin':
+      return (
+        <VisaPin
+          source={require('../../assets/icons/visaPin.svg')}
+          {...props}
+          width={width}
+          height={height}
+          fill={fill}
+          style={[style]}
         />
       );
 

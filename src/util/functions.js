@@ -2508,6 +2508,8 @@ class Functions {
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_POS:
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_ATM:
       case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_ECOM_CLEARANCE:
+      case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_POS_CLEARANCE:
+      case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_ATM_CLEARANCE:
         dateTimeFormat = txnData.transactionDateAndTime.format(
           `${Util.Constants.DATE_FORMAT} ${Util.Constants.TIME_FORMAT}`,
         );
@@ -2934,6 +2936,8 @@ class Functions {
     // Purchase Code : 0001, 0002, 0003, 0004, 0007, 0008, 0071, 0072, 0073, 0074, 0075, 0076, 0077, 0078, 0079, 0080, 0081, 0082
     // ECOMM Code: 0083, 0084, 0085, 0086, 0087, 0088, 0089, 0090, 0091, 0092
     // ATM: 0023, 0024, 0025, 0026, 0029, 0030
+    console.log('_____type_______');
+    console.log(type);
 
     switch (type) {
       case '0001' ||
@@ -2952,6 +2956,8 @@ class Functions {
         '0078' ||
         '0079' ||
         '0080' ||
+        '0037' ||
+        '0035' ||
         '0081' ||
         '0082':
         return 'Purchase Code';
@@ -2970,6 +2976,9 @@ class Functions {
         break;
       case '0023' || '0024' || '0025' || '0026' || '0029' || '0030':
         return 'ATM';
+        break;
+      default:
+        return 'Purchase';
         break;
     }
   }

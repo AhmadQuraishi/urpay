@@ -152,7 +152,7 @@ export const TransactionDetails = (props: Props) => {
       amountNotEdited: data2.originalAmount.value,
       currency: data2.amount.currency,
       currencyCode: data2.originalAmount.currency,
-      accountNumber: reduxState.UserDetails.consumerId,
+      accountNumber: reduxState.UserDetails.wallets[0].id,
       transactionType: data2.transactionRequestType,
     });
   };

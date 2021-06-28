@@ -170,7 +170,9 @@ export const Cards_Transactions = (props: Props) => {
   const navigateToDetails = (showData) => {
     // dispatch(SetComingSoon(true));
     // return;
-    //  props.modalRef.current.returnToInitial();
+    props.modalRef.current.returnToInitial();
+    console.log('-------data transaction------');
+    console.log(showData);
     navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS, {
       txnId: showData.itemId,
       cardDetails: props.route.params.cardDetails,
@@ -210,6 +212,7 @@ export const Cards_Transactions = (props: Props) => {
       accountNumber: x.item.CreditTransactionDetails.AccountNumber,
       vPan: x.item.CreditTransactionDetails.ResponseCardIdentifier.VPan,
       tLogID: x.item.CreditTransactionDetails.TlogId,
+      desc: x.item.CreditTransactionDetails.Description,
     };
 
     return (

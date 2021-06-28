@@ -79,8 +79,6 @@ export const LastTransactionList = (props) => {
     });
   }, []);
   const onTxnPressed = (data) => {
-    // dispatch(SetComingSoon(true));
-    // return;
     props.modalRef.current.returnToInitial();
     navigation.push(PrivateRoutes.CARDS.TRANSACTION_DETAILS, {
       txnId: data.itemId,
@@ -169,6 +167,7 @@ export const LastTransactionList = (props) => {
                   vPan: x.CreditTransactionDetails.ResponseCardIdentifier.VPan,
                   tLogID: x.CreditTransactionDetails.TlogId,
                 };
+
                 return (
                   <ListView_FlatListItemTransactional
                     key={`${data.ItemId}_${index}`}

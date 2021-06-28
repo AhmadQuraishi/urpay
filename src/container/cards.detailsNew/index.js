@@ -353,12 +353,17 @@ export const Card_Details = (props: Props) => {
                     justifyContent: 'space-between',
                     alignItems: 'center',
                   }}>
-                  <View>
-                    <CircleIconView
-                      style={{marginBottom: 10}}
-                      icon={{name: '../../assets/img/91-No-cards.png'}}
-                      type={'img'}
-                      size={30}
+                  <View
+                    style={{
+                      padding: 10,
+                      justifyContent: 'center',
+                      alignItems: 'center',
+                    }}>
+                    <Icon
+                      height={50}
+                      width={50}
+                      name={'VisaPin'}
+                      style={{padding: 0, margin: 0}}
                     />
                     <Text size={1}>
                       {cardsDetails.cardDetailsList[0].cardDetails.responseCardIdentifier.maskedPan.slice(
@@ -368,7 +373,7 @@ export const Card_Details = (props: Props) => {
                   </View>
                   <View>
                     <Text
-                      size={6}
+                      size={5}
                       type={'label'}
                       style={{color: AppStyles.supporting_color_4}}>
                       {t('cards.setPinCode')}
@@ -376,16 +381,12 @@ export const Card_Details = (props: Props) => {
                     <Text
                       size={6}
                       type={'label'}
-                      style={{color: AppStyles.supporting_color_4}}>
+                      weight={'bold'}
+                      style={{color: AppStyles.primary_color_3}}>
                       {t('cards.setCardPin')}
                     </Text>
                   </View>
-                  <Icon
-                    name={'RightArrow'}
-                    width={20}
-                    height={20}
-                    fill={AppStyles.primary_color_3}
-                  />
+                  <View />
                 </Card>
               </View>
             )}

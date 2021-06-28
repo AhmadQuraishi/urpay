@@ -40,8 +40,9 @@ export const TransactionDetails = (props: Props) => {
   const dispatch = useDispatch();
   const [data, setData] = React.useState<States>(null);
   const [data2, setData2] = React.useState(null);
-  const [acc, setAcc] = React.useState(null);
+
   React.useEffect(() => {
+    console.log('inside the transaction details');
     dispatch(SetIsTabsShowing(false));
     const params = props.route.params;
     getTxnDetails(params.txnId);
@@ -59,6 +60,18 @@ export const TransactionDetails = (props: Props) => {
       if (response.withError === true) {
         dispatch(SetToast(API.getErrorMessage(response.errorCode), 'danger'));
       } else {
+        const transactionRequests = [
+          Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_ECOM,
+          Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_POS,
+          Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_ATM,
+          Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_ECOM_CLEARANCE,
+          Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_CARD_POS_CLEARANCE,
+        ];
+        if (transactionRequests.indexOf(response.body.transactionRequestType)) {
+          const claimResponse = await getClaimDetails(response.body);
+          response.body.claimable = claimResponse;
+        }
+
         let moneygramResponse;
         if (
           response.body.transactionRequestType ===
@@ -76,7 +89,7 @@ export const TransactionDetails = (props: Props) => {
         }
         setData2(response.body);
         const mapping = Util.Functions.GetTransactionDetailsData(response.body);
-        //  console.log('here i you maping ', mapping);
+        console.log('here i you maping ', mapping);
         setData(mapping);
       }
     } catch (e) {
@@ -102,6 +115,23 @@ export const TransactionDetails = (props: Props) => {
     }
   };
 
+  const getClaimDetails = async (obj: string) => {
+    console.log('___________obj_________');
+    console.log(obj);
+    let response = await API.API_Calls.Cards.cardClaimsInquiry({
+      customerCode: reduxState.UserDetails.consumerId,
+      cardId: obj.vpan,
+      TlogId: obj.externalTransactionId,
+    });
+    console.log('_____response_______externalTransactionId');
+    console.log(response);
+    // if (response.body.ClaimStatus != null) {
+    //   return response.body.ClaimId;
+    // } else {
+    //   return false;
+    // }
+  };
+
   const goBack = React.useCallback(() => {
     props.navigation.goBack();
   }, []);
@@ -118,11 +148,11 @@ export const TransactionDetails = (props: Props) => {
   const dispute = () => {
     props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE, {
       vpan: data2.vpan,
-      tLogID: data2.transactionReferenceId,
+      tLogID: data2.externalTransactionId,
       amountNotEdited: data2.originalAmount.value,
       currency: data2.amount.currency,
       currencyCode: data2.originalAmount.currency,
-      accountNumber: reduxState.UserDetails.wallets[0].id,
+      accountNumber: reduxState.UserDetails.consumerId,
       transactionType: data2.transactionRequestType,
     });
   };
@@ -148,8 +178,8 @@ export const TransactionDetails = (props: Props) => {
   };
 
   const actionsList = () => {
-    console.log('data to check whether there are actions or not', data);
-
+    console.log(data);
+    console.log('data____________________');
     if (data === null) {
       return [];
     }

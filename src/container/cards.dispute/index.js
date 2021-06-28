@@ -190,14 +190,16 @@ export const Card_Dispute = (props: Props) => {
             validateSchema={Util.FormValidations.dispute}>
             {({handleSubmit, submitting}) => (
               <FormBody handleKeyboard={false} backgroundColor={'transparent'}>
-                <Field
-                  name={'reasonForDispute'}
-                  component={SelectInput}
-                  options={options}
-                  label={t('cards.disputeReason')}
-                  placeholder={t('cards.messages.11')}
-                  style={{marginBottom: 10, flex: 1}}
-                />
+                {options ? (
+                  <Field
+                    name={'reasonForDispute'}
+                    component={SelectInput}
+                    options={options}
+                    label={t('cards.disputeReason')}
+                    placeholder={t('cards.messages.11')}
+                    style={{marginBottom: 10, flex: 1}}
+                  />
+                ) : null}
                 <Field
                   // validate={}
                   name={'disputeDescription'}

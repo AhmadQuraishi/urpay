@@ -22,9 +22,8 @@ import {useSelector} from 'react-redux';
 import type {ReducerTypes} from '../../redux/redux.reducers';
 
 type Props = {};
-export const TopupOptionsContext: TopupOptionsContextType = React.createContext(
-  null,
-);
+export const TopupOptionsContext: TopupOptionsContextType =
+  React.createContext(null);
 export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
   const reduxState: ReducerTypes = useSelector((state) => state);
   const [isOpen, setIsOpen] = React.useState(false);
@@ -51,6 +50,7 @@ export const TopupOptions: * = React.forwardRef((props: Props, ref): * => {
   const close = async () => {
     //clear data before close
     setSelectedTopupOption(null);
+    setEnteredAmt(0);
     enteredAmt.current = 0;
 
     Util.Functions.LayoutAnimation('easeInEaseOut');

@@ -137,13 +137,19 @@ export const TransactionDetails = (props: Props) => {
   }, []);
 
   const share = () => {
-    Util.Functions.Share(`
+    console.log('XXXX: ', data.transactionType);
+    switch (data.transactiontype) {
+      case Util.Constants.TRANSACTION_REQUEST_TYPES.PAY_MONEY_GRAM:
+        Util.Functions.Share(`
         Moneygram Transfer\n${data?.bottomContainer[2].key1} ${data?.bottomContainer[2].value1}\n
         ${data?.topContainer[1].key2}${data?.topContainer[1].value2}\n
         Transaction Reference Number: ${data?.topContainer[1].value1}\n
         ${data?.topContainer[2].key2} ${data?.topContainer[2].value2}\n
         ${data?.bottomContainer[4].key1}: ${data?.bottomContainer[4].value1}\n
         ${data?.bottomContainer[2].key3}: ${data?.bottomContainer[2].value2}\n`);
+      default:
+        Util.Functions.Share(`TXN TYPE: ${data.transactionType}`);
+    }
   };
   const dispute = () => {
     props.navigation.navigate(PrivateRoutes.CARDS.CARD_DISPUTE, {

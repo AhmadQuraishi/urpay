@@ -88,9 +88,3 @@ buck-out/
 
 #Android
 /android/app/.cxx
-
-/react-native-hivecfm-0.2.8.tgz
-/react-native-module-fhp-ios-1.3.0.tgz
-/react-native-module-fhp-ios-2-9-2.tgz
-/android/*
-/ios/*

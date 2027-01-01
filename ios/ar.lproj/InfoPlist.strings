@@ -1,0 +1,8 @@
+/*
+  InfoPlist.strings
+  DWP
+
+  Created by Leena AlNahabi on 13/04/2023.
+
+*/
+NSCameraUsageDescription = "يرجى السماح بالوصول للكاميرا للاستفادة من جميع المميزات والاستمتاع بها";

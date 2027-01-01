@@ -1,0 +1,241 @@
+# This file contains the fastlane.tools configuration <testing with consumerApp_sit_dev>
+# You can find the documentation at https://docs.fastlane.tools
+#
+# For a list of all available actions, check out
+#
+#     https://docs.fastlane.tools/actions
+#
+# For a list of all available plugins, check out
+#
+#     https://docs.fastlane.tools/plugins/available-plugins
+#
+
+# Uncomment the line if you want fastlane to automatically update itself k
+# update_fastlane
+
+output_directory = "./dist"
+schemaEnv = "DWP"
+workspaceEnv = "DWP.xcworkspace"
+xcodeproj = "DWP.xcodeproj"
+info_plist_file_name = "DWP/Info.plist" # Path to info plist file, relative to xcodeproj
+
+app_identifier = "com.urpay.consumer"
+app_identifier_sit = "com.urpay.consumer.sit"
+
+
+
+production_app_name = "urpay"
+sit_app_name = "urpay SIT"
+
+
+firebase_production_app_id="1:575978084305:ios:b36b856458a56982f332f0"
+firebase_sit_app_id="1:575978084305:ios:1de8e818b5cb06d9f332f0"
+firebase_beta_app_id="1:575978084305:ios:e1076529d5ef347ef332f0"
+
+url_name_production="urpay"
+url_name_sit="urpaySIT"
+
+
+output_name_production="#{url_name_production}.ipa"
+output_name_sit="#{url_name_sit}.ipa"
+
+
+output_name_production_protected="#{url_name_production}.protected_resigned.ipa"
+output_name_sit_protected="#{url_name_sit}.protected_resigned.ipa"
+
+app_store_connect_api_key_key_id="BGLAZSM7YP"
+# ENV["APP_STORE_API_KEY"]
+app_store_connect_api_key_issuer_id="470e3736-77f7-4688-b8df-ff02ed66eeb7"
+
+# ENV["APP_STORE_API_KEY_ISSUER_ID"]
+app_store_connect_api_key_key_content="-----BEGIN PRIVATE KEY-----\nMIGTAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBHkwdwIBAQQggXdSSfZgk8F/2GlU\np0Ef0B5ngAZ7UvXld0ebOAapUNigCgYIKoZIzj0DAQehRANCAAS2feS2zr5WaStp\n7qzC4byeau/q6nrwn59clSOeuSXbI6YZqovK0PfFCW94pKUxZtOs/TcWMFqzdKGg\n7QJcOFmO\n-----END PRIVATE KEY-----"
+
+# ENV["APP_STORE_API_KEY_CONTENT"]
+
+
+default_platform(:ios)
+
+
+
+
+platform :ios do
+
+  api_key_store = app_store_connect_api_key(
+    key_id: app_store_connect_api_key_key_id,
+    issuer_id: app_store_connect_api_key_issuer_id,
+    key_content: app_store_connect_api_key_key_content,
+    duration: 1200, # optional (maximum 1200)
+    in_house: false # optional but may be required if using match/sigh
+  )
+
+  def updateCodeSigning(profile_name,bundle_identifier,target)
+    update_code_signing_settings(
+        path: "DWP.xcodeproj",
+        team_id: "3DWD24U3GX",
+        code_sign_identity:"Apple Distribution: GLOBAL FINANCIAL DIGITAL SOLUTIONS COMPANY (3DWD24U3GX)",
+        profile_name:profile_name,
+        bundle_identifier:bundle_identifier,
+        targets: [target]
+      )
+  
+    return
+  end
+  
+  
+  def buildIosApp(appName)
+    sourcemap_output_path = "./ios/DWP/main.jsbundle.map" # Path where the source map will be save
+    build_app(
+      workspace: "DWP.xcworkspace",
+      scheme: "DWP",
+      archive_path: "./build/archive",
+      build_path: "./build/work",
+      derived_data_path: "./build/deriveddata",
+      buildlog_path: "./build/log",
+      output_directory: "./dist",
+      clean: true,
+      xcargs: "-allowProvisioningUpdates SOURCEMAP_FILE=#{sourcemap_output_path}",
+      export_xcargs: "-allowProvisioningUpdates",
+      export_method: "app-store",
+      xcodebuild_formatter: "xcbeautify --quieter",
+      output_name: appName,
+      )
+  
+      return
+  end 
+  
+  
+  def uploadToCrashlytics(firebaseAppID,appName)
+    begin
+    upload_symbols_to_crashlytics(
+          app_id: firebaseAppID,
+          dsym_path:  "./dist/#{appName}.app.dSYM.zip",
+          gsp_path: "./GoogleService-Info.plist",
+          binary_path: "./Pods/FirebaseCrashlytics/upload-symbols",
+        )
+      rescue => ex
+      UI.error(ex)
+    end
+  end
+  
+def incrementBuildNumber(api_key_store,appIdentifier)
+  version = get_version_number(target: "DWP")
+  
+  build_num = latest_testflight_build_number(
+    api_key: api_key_store,
+    version: version,
+    app_identifier: appIdentifier
+  )
+
+  UI.header "Version #{version} (#{build_num + 1})"
+
+  increment_build_number({
+    build_number: build_num + 1
+  })
+
+  return 
+
+end
+
+  def resolveUploadIpa(urlName)
+    dist_dir = File.expand_path("../dist", __dir__)
+    protected_ipa = File.join(dist_dir, "#{urlName}.protected_resigned.ipa")
+    return protected_ipa if File.exist?(protected_ipa)
+
+    source_ipa = File.join(dist_dir, "#{urlName}.ipa")
+    return source_ipa if File.exist?(source_ipa)
+
+    UI.user_error!("Could not find IPA for upload. Expected one of: #{protected_ipa} or #{source_ipa}. Build SIT/production first.")
+  end
+
+  def pilotApp(api_key_store,ipaPath,appIdentifier)
+    begin
+      UI.user_error!("IPA file not found at #{ipaPath}") unless File.exist?(ipaPath)
+
+    pilot(
+        api_key: api_key_store,
+        ipa: ipaPath,
+        distribute_external: false,
+        app_identifier: appIdentifier,
+        skip_waiting_for_build_processing: false
+      )
+      UI.success("Build uploaded successfully! Testers will be notified automatically once Apple finishes processing.")
+        rescue => ex
+      UI.error("error: #{ex} ex.message: #{ex.message}")
+    end
+      # sh("gem cleanup")
+    return
+  end
+
+   def yarnPreBuild()
+    sh("yarn build:ios")
+    return 
+   end
+
+  desc "generate ios production build for distribution"
+  lane :production do
+    updateCodeSigning( "urpay_consumer","com.urpay.consumer","DWP")
+    updateCodeSigning( "urpay_consumer_IssuerNonUIExtension","com.urpay.consumer.IssuerNonUIExtension","WalletExtension")
+    updateCodeSigning( "urpay_consumer_widget","com.urpay.consumer.widget","DWPWidgetExtension")
+    updateCodeSigning( "urpay_consumer_IssuerUIExtension","com.urpay.consumer.IssuerUIExtension","WalletExtensionUI")
+    yarnPreBuild()
+    update_info_plist(
+      scheme: schemaEnv,
+      display_name: production_app_name,
+    )
+    incrementBuildNumber(api_key_store,app_identifier)
+    buildIosApp(output_name_production)
+    
+    uploadToCrashlytics(firebase_production_app_id,url_name_production)
+    sh("cd ../digitalaiIOSNative && pwd && bash protect_and_resign.bash #{url_name_production}")
+  end
+
+  desc "generate ios production build for distribution without Digital.ai protection"
+  lane :productionNoAi do
+    updateCodeSigning( "urpay_consumer","com.urpay.consumer","DWP")
+    updateCodeSigning( "urpay_consumer_IssuerNonUIExtension","com.urpay.consumer.IssuerNonUIExtension","WalletExtension")
+    updateCodeSigning( "urpay_consumer_widget","com.urpay.consumer.widget","DWPWidgetExtension")
+    updateCodeSigning( "urpay_consumer_IssuerUIExtension","com.urpay.consumer.IssuerUIExtension","WalletExtensionUI")
+    yarnPreBuild()
+    update_info_plist(
+      scheme: schemaEnv,
+      display_name: production_app_name,
+    )
+    incrementBuildNumber(api_key_store,app_identifier)
+    buildIosApp(output_name_production)
+
+    uploadToCrashlytics(firebase_production_app_id,url_name_production)
+  end
+
+  desc "upload generated Production build"
+  lane :uploadProduction do 
+    ipa_path = resolveUploadIpa(url_name_production)
+    pilotApp(api_key_store,ipa_path,app_identifier)
+  end
+
+  desc "generate ios SIT build for distribution"
+  lane :sit do
+
+    sh("bash customSitShell.bash")
+
+    updateCodeSigning( "urpay_consumer_sit","com.urpay.consumer.sit","DWP")
+    updateCodeSigning( "urpay_consumer_sit_IssuerNonUIExtension","com.urpay.consumer.sit.IssuerNonUIExtension","WalletExtension")
+    updateCodeSigning( "urpay_consumer_sit_widget","com.urpay.consumer.sit.widget","DWPWidgetExtension")
+    updateCodeSigning( "urpay_consumer_sit_IssuerUIExtension","com.urpay.consumer.sit.IssuerUIExtension","WalletExtensionUI")
+    yarnPreBuild()
+    update_info_plist(
+      scheme: schemaEnv,
+      display_name: sit_app_name,
+    )
+    incrementBuildNumber(api_key_store,app_identifier_sit)
+    buildIosApp(output_name_sit)
+    uploadToCrashlytics(firebase_sit_app_id,url_name_sit)
+  end
+
+  desc "upload generated SIT build"
+  lane :uploadSIT do 
+    ipa_path = resolveUploadIpa(url_name_sit)
+    pilotApp(api_key_store,ipa_path,app_identifier_sit)
+  end
+
+end
+

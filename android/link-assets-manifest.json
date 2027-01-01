@@ -1,0 +1,21 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/SF-Arabic.ttf",
+      "sha1": "41ce78c327775ab5221845e969b46854c3d8a4e7"
+    },
+    {
+      "path": "assets/fonts/SF-Pro.ttf",
+      "sha1": "b4db42133347c7d8fb3d298669e78811d126deed"
+    },
+    {
+      "path": "assets/fonts/Urpay-EN.ttf",
+      "sha1": "68e8beeb2875429f8de25d007cd3d3d8dd547afc"
+    },
+    {
+      "path": "assets/fonts/UrpayAR.ttf",
+      "sha1": "052b2e0467d2bb78a4a22333212993b980827dc5"
+    }
+  ]
+}

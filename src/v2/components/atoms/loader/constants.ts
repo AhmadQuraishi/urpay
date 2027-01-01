@@ -1,0 +1,5 @@
+const LOADER_SIZE_LARGE = 'large';
+const LOADER_SIZE_MEDIUM = 'medium';
+const LOADER_SIZE_SMALL = 'small';
+
+export {LOADER_SIZE_LARGE, LOADER_SIZE_MEDIUM, LOADER_SIZE_SMALL};

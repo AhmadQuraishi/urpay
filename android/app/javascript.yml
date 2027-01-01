@@ -1,0 +1,55 @@
+processing:
+  assumptions:
+    false-variables:
+      whitelist:
+        - DEBUG
+    no-side-effect-methods:
+      whitelist:
+        - console.log
+
+  shrinking:
+    # The obfuscator is not always able to detect references to global
+    # variables or properties. You can leave it disabled, or add an extra
+    # blacklist that excludes problematic globals/properties. (as done for
+    # this sample)
+    # globals:
+    # properties:
+    #   blacklist:
+    #     - methodName
+    #     - runApplicationclear
+    #     - receiveTouches
+    #     - alignItems
+    #     - justifyContent
+    code:
+
+  protection:
+      data:
+        strings:
+          encrypt:
+            allowlist:
+              - '-----BEGIN*'
+              - '-----BEGIN PUBLIC KEY-----\n    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA03BB/3FokXQPYDK1d6/T\nrvVR3UK11f3fuSdYJgU6gxI94UjdDNskPbkuQeudZgtwOYepqTyE2V1d47AHa63L\nnqifixPB8Ko3an5ipXtnC2AlJD9xUVZafI5rI1jtKnp1Mw+IGs6NHQ8fIHrvlGdQ\nXyBUmH8uup45yt4ruLadAUkWh1K4zQII4E2RFznmwhyVrEvC9z15535//h01wP66\n4oRZR9U+s1fnZfzbAmnUJEmv1Hx/F8SIovMQXYfSc6WKWjcP2HkBmbYo87C9ygvQ\nAYFhcnGWFY9a7AtMRROXC3eQe1hy3FcDPD/C2xSX7LJwYnOx6/uoMQWPGPNZrR6g\nVwIDAQAB\n-----END PUBLIC KEY-----'
+              - '-----BEGIN PUBLIC KEY-----\nMIGeMA0GCSqGSIb3DQEBAQUAA4GMADCBiAKBgG7cnPB7V2vykv09azXKR9G+rjFT\nsvKC1pLAYna4diKM9VB4mga2TLY3bBmvBMqcSOkeG1G8OAWe0tHkhsZtISSmJSg1\nB4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn/Rj29sWnXVfqDXLOzElQIXXm+S\n9/5KVnH4YBPs7xTNAgMBAAE=\n-----END PUBLIC KEY-----'
+              - "-----BEGIN PUBLIC KEY-----\\\nMIGeMA0GCSqGSIb3DQEBAQUAA4GMADCBiAKBgG7cnPB7V2vykv09azXKR9G\\+rjFT\\\nsvKC1pLAYna4diKM9VB4mga2TLY3bBmvBMqcSOkeG1G8OAWe0tHkhsZtISSmJSg1\\\nB4qVkyOryB8lfw8aKYsQ3eJJ5fLjRy8qQkF6vn\\/Rj29sWnXVfqDXLOzElQIXXm\\+S\\\n9\\/5KVnH4YBPs7xTNAgMBAAE=\\\n-----END PUBLIC KEY-----"
+              - "-----BEGIN PUBLIC KEY-----\\\n    MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA03BB\\/3FokXQPYDK1d6\\/T\\\nrvVR3UK11f3fuSdYJgU6gxI94UjdDNskPbkuQeudZgtwOYepqTyE2V1d47AHa63L\\\nnqifixPB8Ko3an5ipXtnC2AlJD9xUVZafI5rI1jtKnp1Mw\\+IGs6NHQ8fIHrvlGdQ\\\nXyBUmH8uup45yt4ruLadAUkWh1K4zQII4E2RFznmwhyVrEvC9z15535\\/\\/h01wP66\\\n4oRZR9U\\+s1fnZfzbAmnUJEmv1Hx\\/F8SIovMQXYfSc6WKWjcP2HkBmbYo87C9ygvQ\\\nAYFhcnGWFY9a7AtMRROXC3eQe1hy3FcDPD\\/C2xSX7LJwYnOx6\\/uoMQWPGPNZrR6g\\\nVwIDAQAB\\\n-----END PUBLIC KEY-----"
+          arrayize:
+      code:
+        names:
+          # The obfuscator is not always able to detect references to global
+          # variables or properties. You can leave them disabled, or add an extra
+          # blacklist that excludes problematic globals/properties.
+          # globals:
+          # properties:
+        property-access:
+        control-flow:
+        numbers:
+        arithmetic-operations:
+        shuffle:
+      environment-integrity:
+        debugger:
+          obstruction:
+
+# Use the prettify option to control whether the written JavaScript files should be
+# formatted with proper indentation. Only use this for debugging.
+# output:
+#   prettify: true

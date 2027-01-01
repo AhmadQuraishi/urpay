@@ -1,0 +1,83 @@
+{
+  "globalConfiguration": {
+    "skipCodesigning": true,
+    "input": "file-path-dynamic",
+    "output": "file-path-dynamic"
+  },
+  
+  "guards": {
+    "obfuscation": {
+      "disable": true,
+      "percentage": 5
+    },
+
+    "checksum": {
+      "disable": false,
+      "invocationLocations": [
+        {
+          "type": "periodic",
+          "initialDelay": 10,
+          "interval": 120
+        }
+      ]
+    },
+
+    "stringEncryption": {
+      "disable": true
+    }
+
+  },
+
+  "targets": {
+    "DWP": {
+      "path": "Payload/DWP.app/DWP"
+    },
+
+    "DWPWidgetExtension": {
+      "disable": true,
+      "path": "Payload/DWP.app/PlugIns/DWPWidgetExtension.appex/DWPWidgetExtension"
+    },
+
+    "Dynatrace": {
+      "disable": true,
+      "path": "Payload/DWP.app/Frameworks/Dynatrace.framework/Dynatrace"
+    },
+
+    "GIBMobileSdk": {
+      "disable": true,
+      "path": "Payload/DWP.app/Frameworks/GIBMobileSdk.framework/GIBMobileSdk"
+    },
+
+    "FPAppsCapability": {
+      "disable": true,
+      "path": "Payload/DWP.app/Frameworks/FPAppsCapability.framework/FPAppsCapability"
+    },
+
+    "FPCallCapability": {
+      "disable": true,
+      "path": "Payload/DWP.app/Frameworks/FPCallCapability.framework/FPCallCapability"
+    },
+
+    "IDWiseSDK": {
+      "disable": true,
+      "path": "Payload/DWP.app/Frameworks/IDWiseSDK.framework/IDWiseSDK"
+    },
+
+    "WalletExtension": {
+      "disable": true,
+      "path": "Payload/DWP.app/PlugIns/WalletExtension.appex/WalletExtension"
+    },
+
+    "WalletExtensionUI": {
+      "disable": true,
+      "path": "Payload/DWP.app/PlugIns/WalletExtensionUI.appex/WalletExtensionUI"
+    },
+
+    "hermesvm": {
+      "disable": true,
+      "path": "Payload/DWP.app/Frameworks/hermesvm.framework/hermesvm"
+    }
+  }
+}
+
+ 

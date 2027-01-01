@@ -1,0 +1,11 @@
+# For more information about the Appfile, see:
+#     https://docs.fastlane.tools/advanced/#appfile
+
+# Author: Yasser Alsaif
+
+
+app_identifier("com.urpay.consumer.sit") # The bundle identifier of your app
+apple_id("eabdelrahman.c@neoleap.com.sa") # Your Apple Developer Portal username
+
+# itc_team_id("3DWD24U3GX") # App Store Connect Team ID
+team_id("3DWD24U3GX") # Developer Portal Team ID

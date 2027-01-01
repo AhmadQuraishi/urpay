@@ -1,0 +1,11 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+buildscript {
+    dependencies {
+        // Add ai.digital.protect-android plugin as a dependency
+        classpath group: 'ai.digital.protect-android', name: 'ai.digital.protect-android', version: '1.1.0'
+    }
+}
+plugins {
+    id 'com.android.application' version '8.3.0' apply false
+    id 'com.android.library' version '8.3.0' apply false
+}

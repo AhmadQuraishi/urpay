@@ -1,0 +1,38 @@
+diff --git a/node_modules/@dongminyu/react-native-step-counter/ios/StepCounter.h b/node_modules/@dongminyu/react-native-step-counter/ios/StepCounter.h
+index ffe5e9d..c086ce5 100644
+--- a/node_modules/@dongminyu/react-native-step-counter/ios/StepCounter.h
++++ b/node_modules/@dongminyu/react-native-step-counter/ios/StepCounter.h
+@@ -1,14 +1,8 @@
+-#ifdef RCT_NEW_ARCH_ENABLED
+-#import "RNStepCounterSpec.h"
+-
+-@interface StepCounter : NSObject <NativeStepCounterSpec>
+-#else
+ #import <Foundation/Foundation.h>
+ #import <React/RCTBridgeModule.h>
+ #import <React/RCTEventEmitter.h>
+ #import "SOMotionDetecter.h"
+ 
+ @interface StepCounter : RCTEventEmitter<RCTBridgeModule>
+-#endif
+ 
+ @end
+diff --git a/node_modules/@dongminyu/react-native-step-counter/ios/StepCounter.mm b/node_modules/@dongminyu/react-native-step-counter/ios/StepCounter.mm
+index f93fe28..d6e239f 100644
+--- a/node_modules/@dongminyu/react-native-step-counter/ios/StepCounter.mm
++++ b/node_modules/@dongminyu/react-native-step-counter/ios/StepCounter.mm
+@@ -126,13 +126,6 @@ - (instancetype)init {
+     return self;
+ }
+ 
+-// Don't compile this code when we build for the old architecture.
+-#ifdef RCT_NEW_ARCH_ENABLED
+-- (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
+-(const facebook::react::ObjCTurboModule::InitParams &)params
+-{
+-    return std::make_shared<facebook::react::NativeStepCounterSpecJSI>(params);
+-}
+-#endif
++// TurboModule support disabled to avoid new-architecture symbol issues.
+ 
+ @end

@@ -1,0 +1,255 @@
+{
+  "globalConfiguration": {
+    "verbosityLevel": {
+      "global": 1
+    },
+    "exclude": [
+      {
+        "type": "class",
+        "name": "com.facebook.*"
+      },
+      {
+        "type": "class",
+        "name": "com.*"
+      },
+      {
+        "type": "class",
+        "name": "com.urpay.consumer.SecurityTamperAction"
+      }
+    ],
+    "backgroundPeriodicInvocation": false
+  },
+  "guardConfiguration": {
+    "checksum": [
+      {
+        "executeOnBackgroundThread": true,
+        "invocationLocations": [
+          {
+            "type": "startup",
+            "initialDelay": 2
+          }
+        ],
+        "name": "Checksum Guard",
+        "nonTamperAction": {
+          "type": "doNothing"
+        },
+        "tamperAction": {
+          "name": "com.urpay.consumer.SecurityTamperAction.onChecksumTamperDetected",
+          "type": "method"
+        }
+      }
+    ],
+    "controlFlowFlattening": {
+      "safeMode": true,
+
+      "disable": false
+    },
+    "debugInfoStrip": {},
+    "debuggerDetection": [
+      {
+        "invocationLocations": [
+          {
+            "initialDelay": 2,
+            "interval": 8,
+            "type": "periodic"
+          }
+        ],
+        "name": "Debugger Detection Guard",
+        "nonTamperAction": {
+          "type": "doNothing"
+        },
+        "tamperAction": {
+          "name": "com.urpay.consumer.SecurityTamperAction.onDebuggerDetected",
+          "type": "method"
+        }
+      }
+    ],
+    "dynamicInstrumentationDetection": [
+      {
+        "frida": {},
+        "gameGuardian": {},
+        "invocationLocations": [
+          {
+            "initialDelay": 2,
+            "interval": 8,
+            "type": "periodic"
+          }
+        ],
+        "name": "Dynamic Instrumentation Detection Guard",
+        "nonTamperAction": {
+          "type": "doNothing"
+        },
+        "tamperAction": {
+          "name": "com.urpay.consumer.SecurityTamperAction.onDynamicInstrumentationDetected",
+          "type": "method"
+        }
+      }
+    ],
+    "emulatorDetection": [
+      {
+        "invocationLocations": [
+          {
+            "initialDelay": 2,
+            "type": "startup"
+          }
+        ],
+        "name": "Emulator Detection Guard",
+        "nonTamperAction": {
+          "type": "doNothing"
+        },
+        "tamperAction": {
+          "name": "com.urpay.consumer.SecurityTamperAction.onEmulatorDetected",
+          "type": "method"
+        }
+      }
+    ],
+    "hookDetection": [
+      {
+        "invocationLocations": [
+          {
+            "initialDelay": 2,
+            "interval": 10,
+            "type": "periodic"
+          }
+        ],
+        "name": "Hook Detection Guard",
+        "nonTamperAction": {
+          "type": "doNothing"
+        },
+        "tamperAction": {
+          "name": "com.urpay.consumer.SecurityTamperAction.onHookDetected",
+          "type": "method"
+        }
+      }
+    ],
+    "inlining": {
+      "size": "large",
+      "disable": true
+    },
+    "literalHiding": {},
+    "logStrip": {
+      "safeMode": true
+    },
+    "operatorRemoval": {},
+    "rootDetection": [
+      {
+        "invocationLocations": [
+          {
+            "initialDelay": 2,
+            "type": "startup"
+          }
+        ],
+        "name": "Root Detection Guard",
+        "nonTamperAction": {
+          "type": "doNothing"
+        },
+        "tamperAction": {
+          "name": "com.urpay.consumer.SecurityTamperAction.onRootDetected",
+          "type": "method"
+        }
+      }
+    ],
+
+    "stringEncryption": {
+      "disable": false,
+      "inlineProbability": 100
+    },
+
+    "virtualControlDetection": [
+      {
+        "invocationLocations": [
+          {
+            "type": "startup",
+            "initialDelay": 2
+          }
+        ],
+        "name": "Virtual Control Detection Guard",
+        "nonTamperAction": {
+          "type": "doNothing"
+        },
+        "tamperAction": {
+          "name": "com.urpay.consumer.SecurityTamperAction.onVirtualControlDetected",
+          "type": "method"
+        }
+      }
+    ],
+    "virtualizationDetection": [
+      {
+        "invocationLocations": [
+          {
+            "type": "startup",
+            "initialDelay": 2
+          }
+        ],
+        "name": "Virtualization Detection Guard",
+        "nonTamperAction": {
+          "type": "doNothing"
+        },
+        "tamperAction": {
+          "name": "com.urpay.consumer.SecurityTamperAction.onVirtualizationDetected",
+          "type": "method"
+        }
+      }
+    ],
+
+    "bootloaderIntegrity": [
+      {
+        "name": "Bootloader Integrity Guard",
+        "executeOnBackgroundThread": true,
+        "invocationLocations": [
+          {
+            "type": "startup",
+            "initialDelay": 2
+          }
+        ],
+        "tamperAction": {
+          "name": "com.urpay.consumer.SecurityTamperAction.onBootloaderIntegrityDetected",
+          "type": "method"
+        },
+        "nonTamperAction": {
+          "type": "doNothing"
+        }
+      }
+    ],
+
+    "usbDebuggingModeDetection": [
+      {
+        "invocationLocations": [
+          {
+            "type": "startup",
+            "initialDelay": 2
+          }
+        ],
+        "name": "USB Debugging Mode Detection Guard",
+        "nonTamperAction": {
+          "type": "doNothing"
+        },
+        "tamperAction": {
+          "name": "com.urpay.consumer.SecurityTamperAction.onUsbDebuggingDetected",
+          "type": "method"
+        }
+      }
+    ],
+    "sideloadingDetection": [
+      {
+        "invocationLocations": [
+          {
+            "type": "startup",
+            "initialDelay": 2
+          }
+        ],
+        "name": "Sideloading Detection Guard",
+        "nonTamperAction": {
+          "type": "doNothing"
+        },
+        "tamperAction": {
+          "name": "com.urpay.consumer.SecurityTamperAction.onSideloadingDetected",
+          "type": "method"
+        }
+      }
+    ],
+    "staticMemberShuffling": {
+      "safeMode": true
+    }
+  }
+}

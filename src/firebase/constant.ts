@@ -1,0 +1,27 @@
+export const FIREBASE_REGISTRATION_FLOW = {
+  REGISTRATION: 'registration',
+  REGISTRATION_NAFATH: 'registration_nafath',
+  STEPS: {
+    CONFIRM_PASSCODE_VIEW: 'confirmpasscode.view',
+    CONFIRM_PASSCODE_NEXT: 'confirmpasscode.next',
+    NAFATH: {
+      VIEW: 'nafath.view',
+      SUCCESS: 'nafath.push.success',
+      FAILED: 'nafath.push.failed',
+      OPEN_APP: 'nafath.openApp',
+    },
+    IDENTIFIERS_VIEW: 'identifiers.view',
+    IDENTIFIERS_NEXT: 'identifiers.next',
+    BIRTH_VIEW: 'birth.view',
+    BIRTH_NEXT: 'birth.next',
+    VERIFICATION_VIEW: 'verification-code.view',
+    VERIFICATION_NEXT: 'verification-code.next',
+    PASSCODE_VIEW: 'passcode.view',
+    PASSCODE_NEXT: 'passcode.next',
+    SUCCESS_VIEW: 'success.view',
+    CARD_VIEW: 'card.view',
+    SUCCESS_NEXT: 'success.next',
+    VERIFICATON_RESEND_CODE: 'verification-code.resend-code',
+    VERIFICATON_REQUIREMENTS_VIEW: 'verficationRequirements.view',
+  },
+};

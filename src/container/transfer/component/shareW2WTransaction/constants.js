@@ -1,0 +1,3 @@
+export const WALLET_SHARE_SNAP_POINT = 385;
+
+export const IMAGE_CAPTURE_DELAY_MS = 350;

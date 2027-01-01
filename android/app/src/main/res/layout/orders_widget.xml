@@ -1,0 +1,95 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.DWP.AppWidget.Container"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:id="@+id/main_container"
+    android:background="@drawable/rounded_widget"
+    android:padding="16dp"
+    android:theme="@style/AppTheme.AppWidgetContainer">
+    <TextView
+        android:id="@+id/header_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/last_orders"
+        android:textColor="@color/white"
+        android:textSize="14sp" />
+    <ImageView
+        android:id="@+id/icon"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:importantForAccessibility="no"
+        android:src="@drawable/ic_ur_pay" />
+     <LinearLayout
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
+         android:orientation="horizontal"
+         android:layout_marginTop="16dp"
+         android:layout_below="@id/icon"
+         android:baselineAligned="false">
+         <RelativeLayout
+             android:layout_width="0dp"
+             android:layout_weight=".9"
+             android:background="@drawable/rounded_order_item"
+             android:layout_height="@dimen/widget_card_height">
+             <FrameLayout
+                 android:id="@+id/order_1"
+                 android:layout_width="match_parent"
+                 android:layout_height="match_parent">
+
+             </FrameLayout>
+             <ImageView
+                 android:id="@+id/order_image1"
+                 android:layout_width="26dp"
+                 android:layout_height="35dp"
+                 android:layout_margin="8dp"
+                 tools:ignore="ContentDescription" />
+
+         </RelativeLayout>
+         <TextView
+             android:layout_width="5dp"
+             android:layout_height="5dp"/>
+         <RelativeLayout
+             android:layout_width="0dp"
+             android:layout_weight=".9"
+             android:background="@drawable/rounded_order_item"
+             android:layout_height="@dimen/widget_card_height">
+             <FrameLayout
+                 android:id="@+id/order_2"
+                 android:layout_width="match_parent"
+                 android:layout_height="match_parent">
+
+             </FrameLayout>
+             <ImageView
+                 android:id="@+id/order_image2"
+                 android:layout_width="26dp"
+                 android:layout_height="35dp"
+                 android:layout_margin="8dp"
+                 tools:ignore="ContentDescription" />
+
+         </RelativeLayout>
+         <TextView
+             android:layout_width="5dp"
+             android:layout_height="5dp"/>
+         <RelativeLayout
+             android:layout_width="0dp"
+             android:layout_weight=".9"
+             android:background="@drawable/rounded_order_item"
+             android:layout_height="@dimen/widget_card_height">
+             <FrameLayout
+                 android:id="@+id/order_3"
+                 android:layout_width="match_parent"
+                 android:layout_height="match_parent">
+
+             </FrameLayout>
+             <ImageView
+                 android:id="@+id/order_image3"
+                 android:layout_width="26dp"
+                 android:layout_height="35dp"
+                 android:layout_margin="8dp"
+                 tools:ignore="ContentDescription" />
+         </RelativeLayout>
+
+     </LinearLayout>
+</RelativeLayout>

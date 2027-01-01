@@ -1,0 +1,126 @@
+{
+  "serviceIds": {
+    "INTERNATIONAL_TRANSFER": "international-transfer",
+    "STORE": "STORE",
+    "SADAD": "SADAD",
+    "SALARIES": "SALARIES"
+  },
+  "rules": [
+    {
+      "id": "earn",
+      "iconName": "RevampFeesType",
+      "title": { "key": "neopVirtualMoney.Rules.Label1" },
+      "description": { "key": "neopVirtualMoney.Rules.Description2" }
+    },
+    {
+      "id": "double",
+      "iconName": "sendMessage#revamp",
+      "title": { "key": "neopVirtualMoney.Rules.Label2" },
+      "description": { "key": "neopVirtualMoney.Rules.Description3" }
+    },
+    {
+      "id": "deadline",
+      "iconName": "ClockV3",
+      "title": { "key": "neopVirtualMoney.Rules.Label3" },
+      "description": { "key": "neopVirtualMoney.Rules.Description4" }
+    },
+    {
+      "id": "spend",
+      "iconName": "walletV2",
+      "title": { "key": "neopVirtualMoney.Rules.Label4" },
+      "description": { "key": "neopVirtualMoney.Rules.Description5" }
+    },
+    {
+      "id": "unlock",
+      "iconName": "MingcuteBillLine",
+      "title": { "key": "neopVirtualMoney.Rules.Label5" },
+      "description": { "key": "neopVirtualMoney.Rules.Description6" }
+    }
+  ],
+  "services": {
+    "INTERNATIONAL_TRANSFER": {
+      "id": "international-transfer",
+      "labelKey": "neopVirtualMoney.Service.Label1",
+      "resetLabelKey": "neopVirtualMoney.Reset.Label1",
+      "descriptionKey": "neopVirtualMoney.Confirm.Hint",
+      "iconName": "VCashTransfer",
+      "enabled": true,
+      "mtos": {
+        "WU": {
+          "enabled": false
+        },
+        "MoneyGram": {
+          "enabled": false
+        },
+        "H2H": {
+          "enabled": false
+        },
+        "TransFast": {
+          "enabled": false
+        },
+        "Ria": {
+          "enabled": true
+        }
+      },
+      "destination": {
+        "name": "dashboard",
+        "params": {
+          "screen": "Beneficiaries",
+          "params": {
+            "initialChip": "INTERNATIONAL"
+          }
+        }
+      },
+      "requiresNationalAddress": true
+    },
+    "STORE": {
+      "id": "STORE",
+      "labelKey": "neopVirtualMoney.Service.Label2",
+      "resetLabelKey": "neopVirtualMoney.Reset.Label2",
+      "descriptionKey": "neopVirtualMoney.StoreB.Hint",
+      "iconName": "dashboard#Shopi",
+      "enabled": false,
+      "destination": {
+        "name": "MPNavigation",
+        "params": {
+          "screen": "MarketPlaceMainPage"
+        }
+      }
+    },
+    "SADAD": {
+      "id": "SADAD",
+      "labelKey": "neopVirtualMoney.Service.Label3",
+      "resetLabelKey": "neopVirtualMoney.Reset.Label3",
+      "descriptionKey": "neopVirtualMoney.SadadB.Hint",
+      "iconName": "MingcuteBillLine",
+      "enabled": false,
+      "destination": {
+        "name": "dashboard",
+        "params": {
+          "screen": "Payments",
+          "params": {
+            "index": 0
+          }
+        }
+      }
+    },
+    "SALARIES": {
+      "id": "SALARIES",
+      "labelKey": "neopVirtualMoney.Service.Label4",
+      "resetLabelKey": "neopVirtualMoney.Reset.Label4",
+      "descriptionKey": "neopVirtualMoney.HouseholdB.Hint",
+      "iconName": "cashHand_revamp",
+      "enabled": false,
+      "destination": {
+        "name": "EmployeeSalaries",
+        "params": {
+          "screen": "AllEmployees",
+          "params": {
+            "chip": "urpay",
+            "index": 0
+          }
+        }
+      }
+    }
+  }
+}

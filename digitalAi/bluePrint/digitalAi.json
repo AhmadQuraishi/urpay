@@ -1,0 +1,141 @@
+{
+  "globalConfiguration": {
+    "appId": "xxxxxxx",
+    "seed": "random",
+    "runtimeEnvironmentCheck": true,
+    "ephemeralMode": "1fe17fa2-a776-47c0-acaf-f29aeaf027d8",
+    "licenseRegion": "NorthAmerica"
+  },
+  // added in case we will need to debug on next tuesday
+  "debugMode": {
+    "enable": false,
+    "refreshRate": 3000,
+    "domOutput": false
+  },
+  "guardConfigurations": {
+    "bundle_default": {
+      "protectionPreset": "NoProtection",
+      "IdentifierRenaming": {
+        // Should be enabled for whole bundle
+        "enable": true
+      },
+      "stringEncryption": {
+        "enable": true,
+        "protectionCoverage": 0,
+        "forceFast": [
+          "ANDROID_STORE_APP_URL",
+          "APPLICATION_TIMOUT",
+          "BASE_URL_1",
+          "BASE_URL_2",
+          "BASE_URL_3",
+          "BASE_URL_4",
+          "BASE_URL_5",
+          "BASE_URL_6",
+          "BASE_URL_7",
+          "BASE_URL_OPEN_WEATHER",
+          "BASE_URL_REALTIME_DATABASE",
+          "BASE_URL_STRAP_2",
+          "BASE_URL_STRAP_3",
+          "BASE_URL_STRAP_4",
+          "BASE_URL_STRIP_1",
+          "CONSUMER_HELP_CENTER_CHANEL",
+          "CONTENT_API_MAX_LENGTH",
+          "FIREBASE_COLLECTION",
+          "FIREBASE_DOC_KEY",
+          "IOS_STORE_APP_URL",
+          "MAINTENANCE_MSG_DOC",
+          "MAINTENANCE_MSG_MODE",
+          "NGO_BASE_URL",
+          "OPEN_WEATHER_KEY",
+          "PHRASE_ID",
+          "PHRASE_SECRET",
+          "RYADH_LATITUDE",
+          "RYADH_LONGTITUDE",
+          "SCANCARD",
+          "USER_LOCATION",
+          "XIBMCLIENT_ID",
+          "XIBMCLIENT_SECRET",
+          "X_CLIENT_ID",
+          "FIREBASE_FUNCTIONS_URL",
+          "FIREBASE_QATTA_ICONS_COLLECTION",
+          "FIREBASE_QATTA_ICONS_DOC_KEY",
+          "FD_FIREBASE_COLLECTION",
+          "FD_FIREBASE_DOC",
+          "APP_THEME_FIREBASE_COLLECTION",
+          "APP_THEME_FIREBASE_DOC",
+          "ENVIRONMENT_VALUE",
+          "DMP_FB_FUNCTIONS_BANNER_URL",
+          "DMP_EGIFT_CARDS_FUNCTION_URL",
+          "BASE_URL_DMP",
+          "BASE_FIREBASE_STORAGE_URL",
+          "CTA_URL",
+          "SAMSUNG_SERVICE_ID",
+          "SAMSUNG_ISSUER_NAME",
+          "FIREBASE_START_UP_MARKETING_BANNER_MODAL_DOC_ID",
+          "NPM_TOKEN",
+          "X_HIVE_CLIENT_ID",
+          "X_HIVE_CLIENT_SECRETE",
+          "SURVEY_BASE_URL",
+          "FIREBASE_ERROR_COLLECTION",
+          "IS_VPN_AVAILABLE",
+          "BE_DB_PUBLIC_KEY",
+          "CARDS_PUBLIC_KEY",
+          "URPAY_MMKV_ID",
+          "URPAY_MMKV_ENCRYPTION_KEY",
+          "PUBLIC_KEY_HASHES"
+        ]
+      }
+    },
+    "protected_cfg": {
+      "protectionPreset": "Normal",
+      "debugDetection": [
+        {
+          "enable": true,
+          "invocationLocations": "auto",
+          "tamperAction": "terminateApp",
+          "nonTamperAction": "noAction",
+          "name": "Debug Detection Guard"
+        }
+      ],
+      "IdentifierRenaming": {
+        // Should be enabled for whole bundle
+        "enable": true
+      },
+      "stringEncryption": {
+        "enable": true,
+        "protectionCoverage": 100
+      },
+      "operatorRemoval": {
+        "enable": true
+      },
+      "numericLiteralHiding": {
+        "enable": true,
+        "inlineCalculations": false
+      },
+      "externalHiding": {
+        "enable": true
+      },
+      "controlFlowFlattening": {
+        "enable": true
+      },
+      "minification": {
+        "enable": false // disable minification - seems hermes do not like long strings - or switch to new protect-hybrid-js 7.6.0 version there minification could be enabled for Hermes as well
+      }
+    }
+  },
+  "targets": {
+    "target": {
+      "bundleConfiguration": {
+        "validateIgnorePaths": false,
+        "guardConfiguration": "bundle_default", // For parts which are not defined in this configuration
+        "subTargets": {
+          "ProtectedPart": {
+            "guardConfiguration": "protected_cfg",
+            "ignorePaths": "ignore_paths",
+            "input": "file-path-dynamic"
+          }
+        }
+      }
+    }
+  }
+}

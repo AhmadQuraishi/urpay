@@ -1,0 +1,24 @@
+<svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g clip-path="url(#clip0_206_1648)">
+    <!-- Background circle -->
+    <path d="M17 34C26.3888 34 34 26.3888 34 17C34 7.61116 26.3888 0 17 0C7.61116 0 0 7.61116 0 17C0 26.3888 7.61116 34 17 34Z" fill="#F0F0F0"/>
+    <!-- Red stripe (top) -->
+    <path d="M17 0C9.6906 0 3.45937 4.61338 1.05739 11.087H32.9427C30.5406 4.61338 24.3094 0 17 0Z" fill="#007A3D"/>
+    <!-- Black stripe (bottom) -->
+    <path d="M17 34.0001C24.3094 34.0001 30.5406 29.3867 32.9426 22.9131H1.05739C3.45937 29.3867 9.6906 34.0001 17 34.0001Z" fill="black"/>
+    
+    <!-- Star 1 (left) -->
+    <path d="M7.5 13L8.3 15.5H11L8.85 17L9.7 19.5L7.5 18L5.3 19.5L6.15 17L4 15.5H6.7L7.5 13Z" fill="#CE1126"/>
+    
+    <!-- Star 2 (center) -->
+    <path d="M17 13L17.8 15.5H20.5L18.35 17L19.2 19.5L17 18L14.8 19.5L15.65 17L13.5 15.5H16.2L17 13Z" fill="#CE1126"/>
+    
+    <!-- Star 3 (right) -->
+    <path d="M26.5 13L27.3 15.5H30L27.85 17L28.7 19.5L26.5 18L24.3 19.5L25.15 17L23 15.5H25.7L26.5 13Z" fill="#CE1126"/>
+  </g>
+  <defs>
+    <clipPath id="clip0_206_1648">
+      <rect width="34" height="34" fill="white"/>
+    </clipPath>
+  </defs>
+</svg>

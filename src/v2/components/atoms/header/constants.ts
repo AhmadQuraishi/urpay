@@ -1,0 +1,6 @@
+export const HEADER_STYLES = {
+  SCREEN: 'SCREEN',
+  CARD: 'CARD',
+  DEFAULT: 'DEFAULT',
+  SECTION_LIST: 'SECTION_LIST',
+} as const;

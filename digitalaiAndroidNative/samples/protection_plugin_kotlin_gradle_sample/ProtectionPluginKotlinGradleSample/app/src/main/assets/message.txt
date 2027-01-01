@@ -1,0 +1,1 @@
+Android Protection Plugin Sample With Kotlin and Kotlin Gradle

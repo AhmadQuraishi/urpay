@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="106" height="106" fill="none" viewBox="0 0 106 106">
+  <g clip-path="url(#a)">
+    <path fill="#4DBEE8" d="M53 106A53 53 0 1 0 53-.001 53 53 0 0 0 53 106Zm0-79.5a4.957 4.957 0 0 1 4.969 4.969v23.187A4.957 4.957 0 0 1 53 59.625a4.957 4.957 0 0 1-4.969-4.969V31.47A4.957 4.957 0 0 1 53 26.5Zm-6.625 46.375a6.625 6.625 0 1 1 13.25 0 6.625 6.625 0 0 1-13.25 0Z"/>
+  </g>
+  <defs>
+    <clipPath id="a">
+      <path fill="#fff" d="M0 0h106v106H0z"/>
+    </clipPath>
+  </defs>
+</svg>

@@ -1,0 +1,49 @@
+pluginManagement {
+    includeBuild("../node_modules/@react-native/gradle-plugin")
+ 
+    repositories {
+        gradlePluginPortal()
+        google()
+        mavenCentral()
+           maven {
+            url("$rootDir/../node_modules/react-native/android")
+        }
+    }
+}
+
+plugins {
+    id("com.facebook.react.settings")
+}
+
+extensions.configure(com.facebook.react.ReactSettingsExtension) { ex ->
+    ex.autolinkLibrariesFromCommand()
+}
+
+dependencyResolutionManagement {
+
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
+    repositories {
+        google()
+        mavenCentral()
+        mavenLocal()
+        flatDir {
+            dirs "$rootDir/app/libs"
+        }
+        flatDir {
+            dirs "$rootDir/DexGuard/lib"
+        }
+        maven {
+            url("$rootDir/../node_modules/react-native/android")
+        }
+        maven {
+            url("$rootDir/../node_modules/@react-native-async-storage/async-storage/android/local_repo")
+        }
+        maven {
+            url("$rootDir/DexGuard/lib")
+        }
+        maven { url 'https://www.jitpack.io' }
+    }
+}
+
+rootProject.name = "DWP"
+include(":app")

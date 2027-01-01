@@ -1,0 +1,18 @@
+export const TakafulRoutesList = {
+  TAKAFUL: 'Takaful',
+  TUTORIAL: 'TakafulTutorial',
+  POLICY_FORM: 'TakafulPolicyForm',
+  VEHICLE_FORM: 'TakafulVehicleForm',
+  SUMMARY: 'TakafulSummary',
+  OTP: 'TakafulOTP',
+  SUCCESS: 'TakafulSuccess',
+  TERMS: 'TakafulTerms',
+  ADDING_DRIVER_DETAILS: 'TakafulAddingDriverDetails',
+  VEHICLE_DETAILS: 'TakafulVehicleDetails',
+  PLANS: 'TakafulPlans',
+  PLANS_CUSTOMIZATION: 'TakafulPlanCustomization',
+  CAR_IMAGES: 'TakafulCarImages',
+  ADD_IMAGE: 'TakafulAddImage',
+  PREVIEW_IMAGE: 'TakafulPreviewImage',
+  COVERAGE: 'TakafulCoverage',
+};

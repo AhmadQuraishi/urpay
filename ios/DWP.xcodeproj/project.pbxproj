@@ -1,0 +1,2213 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 54;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		158544EF2AC2EC39000BEB6A /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 13B07FB51A68108700A75B9A /* Images.xcassets */; };
+		159256AE2A765E0100D909D8 /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 159256AD2A765E0100D909D8 /* GoogleService-Info.plist */; };
+		15C6124D2AFA5D1F0010A7D2 /* assets in Resources */ = {isa = PBXBuildFile; fileRef = 15C6124C2AFA5D1F0010A7D2 /* assets */; };
+		15C612542AFA5E510010A7D2 /* testingModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15C612532AFA5E510010A7D2 /* testingModule.swift */; };
+		17A5D5A05B0148058C296F26 /* Urpay-EN.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 4EA5CCCA2FE44C58BF3C325D /* Urpay-EN.ttf */; };
+		32CA73867DD2434DB2F9AE00 /* SF-Arabic.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 0EFAA23BA6A84614B5843803 /* SF-Arabic.ttf */; };
+		71083DEDEE145BA0A6C10102 /* AppIconModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EE60B1DC08EC9DE751727F1 /* AppIconModule.swift */; };
+		761780ED2CA45674006654EE /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 761780EC2CA45674006654EE /* AppDelegate.swift */; };
+		81261BA7FF2B7F699838B4F8 /* Pods_WalletExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BB2C75894768D78906396502 /* Pods_WalletExtension.framework */; };
+		81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */; };
+		93198CE72AC1762F00F16F2E /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 93198CCA2AC1760F00F16F2E /* WidgetKit.framework */; };
+		93198CE82AC1762F00F16F2E /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 93198CCC2AC1760F00F16F2E /* SwiftUI.framework */; };
+		93198CF52AC1763000F16F2E /* DWPWidget.intentdefinition in Sources */ = {isa = PBXBuildFile; fileRef = 93198CF02AC1763000F16F2E /* DWPWidget.intentdefinition */; };
+		93198CF82AC1763000F16F2E /* DWPWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 93198CE62AC1762F00F16F2E /* DWPWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		93198D032AC184BC00F16F2E /* LiveActivityManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93198D022AC184BC00F16F2E /* LiveActivityManager.swift */; };
+		93198D052AC1990C00F16F2E /* OrderStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93198D042AC1990C00F16F2E /* OrderStatus.swift */; };
+		933ED3942D8968EF00637533 /* silver.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 933ED3912D8968EF00637533 /* silver.mp3 */; };
+		933ED3952D8968EF00637533 /* gold.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 933ED3922D8968EF00637533 /* gold.mp3 */; };
+		933ED3962D8968EF00637533 /* bomb.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 933ED3932D8968EF00637533 /* bomb.mp3 */; };
+		9361BFD82A5AB79A00810E4A /* AppTrackingTransparency.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9361BFD72A5AB79A00810E4A /* AppTrackingTransparency.framework */; };
+		9361BFDA2A5AB7A100810E4A /* PassKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9361BFD92A5AB7A100810E4A /* PassKit.framework */; };
+		937532B02D8AF89600392387 /* background.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = 937532AF2D8AF89500392387 /* background.mp3 */; };
+		95B5A33BA26A17DD72F84D76 /* Pods_DWP.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B1FD126E2F8C5DCF486DF0E9 /* Pods_DWP.framework */; };
+		A3293E7EDF3032D6BD3EC427 /* Pods_WalletExtensionUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A9247ED68EC123CF898D34FD /* Pods_WalletExtensionUI.framework */; };
+		A95D7CDB97D74711A7B823F9 /* UrpayAR.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 666E55BE04F740AFB9B2EEAD /* UrpayAR.ttf */; };
+		ACE0AAE34C314973A7F088AC /* SF-Pro.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 583E98C4BEE14045A9899D03 /* SF-Pro.ttf */; };
+		C10202B12C15968C00FF79D3 /* ProvisionApplePayService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10202B02C15968C00FF79D3 /* ProvisionApplePayService.swift */; };
+		C10202B22C15CBFD00FF79D3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C1FF5A9B2C0DD3B8004F5CA9 /* Assets.xcassets */; };
+		C10297C92CF35CDD002248C8 /* LockScreenWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10297C82CF35CDD002248C8 /* LockScreenWidget.swift */; };
+		C10297CA2CF35CDD002248C8 /* LockScreenWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10297C82CF35CDD002248C8 /* LockScreenWidget.swift */; };
+		C10297D62CF35D7E002248C8 /* LockScreenProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10297D52CF35D7E002248C8 /* LockScreenProvider.swift */; };
+		C10297D72CF35D7E002248C8 /* LockScreenProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10297D52CF35D7E002248C8 /* LockScreenProvider.swift */; };
+		C105E3272B8C5BF5008934B7 /* apple_wallet.m in Sources */ = {isa = PBXBuildFile; fileRef = C105E3262B8C5BF5008934B7 /* apple_wallet.m */; };
+		C113A2732C119D50007692D4 /* AMToaster.swift in Sources */ = {isa = PBXBuildFile; fileRef = C113A2702C119D50007692D4 /* AMToaster.swift */; };
+		C113A2742C119D50007692D4 /* AMToasterAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C113A2712C119D50007692D4 /* AMToasterAssets.xcassets */; };
+		C113A2752C119D50007692D4 /* AMToaster.xib in Resources */ = {isa = PBXBuildFile; fileRef = C113A2722C119D50007692D4 /* AMToaster.xib */; };
+		C113A2792C11A92B007692D4 /* LoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C113A2782C11A92B007692D4 /* LoginService.swift */; };
+		C113A27B2C11B9E7007692D4 /* StoreLoginData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C113A27A2C11B9E7007692D4 /* StoreLoginData.swift */; };
+		C113A27C2C11B9E7007692D4 /* StoreLoginData.swift in Sources */ = {isa = PBXBuildFile; fileRef = C113A27A2C11B9E7007692D4 /* StoreLoginData.swift */; };
+		C113A27D2C11BCE8007692D4 /* LoginService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C113A2782C11A92B007692D4 /* LoginService.swift */; };
+		C113A27E2C11BCF2007692D4 /* UserInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1746CC62C10962E00785103 /* UserInfo.swift */; };
+		C12766CC2B68D38B009E33AE /* DWPEventEmitter.m in Sources */ = {isa = PBXBuildFile; fileRef = C12766CB2B68D38B009E33AE /* DWPEventEmitter.m */; };
+		C12766CE2B68D3F1009E33AE /* DWPEventEmitter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C12766CD2B68D3F1009E33AE /* DWPEventEmitter.swift */; };
+		C14FAE462C2809AF00EB8612 /* IntentHandler+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14FAE452C2809AF00EB8612 /* IntentHandler+Extensions.swift */; };
+		C14FAE482C2809C600EB8612 /* Utilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14FAE472C2809C600EB8612 /* Utilities.swift */; };
+		C14FAE4A2C280BAA00EB8612 /* IntentViewController+DigitEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14FAE492C280BAA00EB8612 /* IntentViewController+DigitEntry.swift */; };
+		C14FAE4C2C280BE300EB8612 /* IntentViewController+Login.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14FAE4B2C280BE300EB8612 /* IntentViewController+Login.swift */; };
+		C14FAE4E2C280C0600EB8612 /* IntentViewController+Biometrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14FAE4D2C280C0600EB8612 /* IntentViewController+Biometrics.swift */; };
+		C14FAE512C281FD500EB8612 /* Environment.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14FAE502C281FD500EB8612 /* Environment.swift */; };
+		C14FAE522C281FD500EB8612 /* Environment.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14FAE502C281FD500EB8612 /* Environment.swift */; };
+		C152CBAC2C3E8DB80047AD8F /* Environment.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14FAE502C281FD500EB8612 /* Environment.swift */; };
+		C152CBAF2C3E97340047AD8F /* EnvironmentManager.m in Sources */ = {isa = PBXBuildFile; fileRef = C152CBAE2C3E97340047AD8F /* EnvironmentManager.m */; };
+		C1746CC12C1089C400785103 /* IntentViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = C1746CC02C1089C400785103 /* IntentViewController.xib */; };
+		C1746CC32C108B2500785103 /* DigitEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1746CC22C108B2500785103 /* DigitEntryView.swift */; };
+		C1746CC72C10962E00785103 /* UserInfo.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1746CC62C10962E00785103 /* UserInfo.swift */; };
+		C17692032B84BCB200E3014C /* orders.json in Resources */ = {isa = PBXBuildFile; fileRef = C17692022B84BCB200E3014C /* orders.json */; };
+		C17D21B62C0F3E9D00963D84 /* CardParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = C17D21B52C0F3E9D00963D84 /* CardParser.swift */; };
+		C183A7FC2BE2217A0012C6C0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C183A7FB2BE2217A0012C6C0 /* PrivacyInfo.xcprivacy */; };
+		C183A7FD2BE2217A0012C6C0 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C183A7FB2BE2217A0012C6C0 /* PrivacyInfo.xcprivacy */; };
+		C1975EA32B665C1100E11C6E /* LivePush.json in Resources */ = {isa = PBXBuildFile; fileRef = C1975EA22B665C1100E11C6E /* LivePush.json */; };
+		C1CCB3652C1850020051ECD7 /* SwiftyJSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1CCB3642C1850020051ECD7 /* SwiftyJSON.swift */; };
+		C1CCB3662C1850020051ECD7 /* SwiftyJSON.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1CCB3642C1850020051ECD7 /* SwiftyJSON.swift */; };
+		C1E547002C3D8BE5004A88B8 /* WidgetColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E546F72C3D8BE5004A88B8 /* WidgetColors.swift */; };
+		C1E547012C3D8BE5004A88B8 /* LastOrderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E546F82C3D8BE5004A88B8 /* LastOrderView.swift */; };
+		C1E547022C3D8BE5004A88B8 /* OrderProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E546F92C3D8BE5004A88B8 /* OrderProvider.swift */; };
+		C1E547032C3D8BE5004A88B8 /* OrderItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E546FA2C3D8BE5004A88B8 /* OrderItem.swift */; };
+		C1E547042C3D8BE5004A88B8 /* UpdateIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E546FB2C3D8BE5004A88B8 /* UpdateIntent.swift */; };
+		C1E547062C3D8BE5004A88B8 /* EntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E546FD2C3D8BE5004A88B8 /* EntryView.swift */; };
+		C1E547072C3D8BE5004A88B8 /* DWPWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E546FE2C3D8BE5004A88B8 /* DWPWidget.swift */; };
+		C1E547082C3D8BE5004A88B8 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C1E546FF2C3D8BE5004A88B8 /* Assets.xcassets */; };
+		C1E547262C3D8CC5004A88B8 /* CustomProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E5471D2C3D8CC5004A88B8 /* CustomProgressBarView.swift */; };
+		C1E547272C3D8CC5004A88B8 /* ProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E5471E2C3D8CC5004A88B8 /* ProgressBarView.swift */; };
+		C1E547282C3D8CC5004A88B8 /* OrderAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E5471F2C3D8CC5004A88B8 /* OrderAttributes.swift */; };
+		C1E547292C3D8CC5004A88B8 /* LiveActivityView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E547202C3D8CC5004A88B8 /* LiveActivityView.swift */; };
+		C1E5472A2C3D8CC5004A88B8 /* CustomLinearProgressViewStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E547212C3D8CC5004A88B8 /* CustomLinearProgressViewStyle.swift */; };
+		C1E5472B2C3D8CC5004A88B8 /* MessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E547222C3D8CC5004A88B8 /* MessageView.swift */; };
+		C1E5472C2C3D8CC5004A88B8 /* ImageOverlayProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E547232C3D8CC5004A88B8 /* ImageOverlayProgressView.swift */; };
+		C1E5472D2C3D8CC5004A88B8 /* DWPWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E547242C3D8CC5004A88B8 /* DWPWidgetBundle.swift */; };
+		C1E5472E2C3D8CC5004A88B8 /* DWPWidgetLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E547252C3D8CC5004A88B8 /* DWPWidgetLiveActivity.swift */; };
+		C1E547352C3D8D78004A88B8 /* ImageFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E547332C3D8D78004A88B8 /* ImageFetcher.swift */; };
+		C1E547362C3D8D78004A88B8 /* CachedImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E547342C3D8D78004A88B8 /* CachedImageView.swift */; };
+		C1E547382C3D8F73004A88B8 /* CachedImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E547342C3D8D78004A88B8 /* CachedImageView.swift */; };
+		C1E547392C3D8F77004A88B8 /* ImageFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E547332C3D8D78004A88B8 /* ImageFetcher.swift */; };
+		C1E547412C3DA3E9004A88B8 /* URLImage in Frameworks */ = {isa = PBXBuildFile; productRef = C1E547402C3DA3E9004A88B8 /* URLImage */; };
+		C1E547432C3DA3E9004A88B8 /* URLImageStore in Frameworks */ = {isa = PBXBuildFile; productRef = C1E547422C3DA3E9004A88B8 /* URLImageStore */; };
+		C1E547452C3DA3F6004A88B8 /* URLImage in Frameworks */ = {isa = PBXBuildFile; productRef = C1E547442C3DA3F6004A88B8 /* URLImage */; };
+		C1E547472C3DA3F6004A88B8 /* URLImageStore in Frameworks */ = {isa = PBXBuildFile; productRef = C1E547462C3DA3F6004A88B8 /* URLImageStore */; };
+		C1E5474A2C3DA408004A88B8 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = C1E547492C3DA408004A88B8 /* Kingfisher */; };
+		C1E5474C2C3DA411004A88B8 /* Kingfisher in Frameworks */ = {isa = PBXBuildFile; productRef = C1E5474B2C3DA411004A88B8 /* Kingfisher */; };
+		C1E5474D2C3DA53B004A88B8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C183A7FB2BE2217A0012C6C0 /* PrivacyInfo.xcprivacy */; };
+		C1E5474E2C3DA53C004A88B8 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = C183A7FB2BE2217A0012C6C0 /* PrivacyInfo.xcprivacy */; };
+		C1E547502C3DA594004A88B8 /* DWPWidget.intentdefinition in Sources */ = {isa = PBXBuildFile; fileRef = C1E5474F2C3DA594004A88B8 /* DWPWidget.intentdefinition */; };
+		C1E547512C3DA594004A88B8 /* DWPWidget.intentdefinition in Sources */ = {isa = PBXBuildFile; fileRef = C1E5474F2C3DA594004A88B8 /* DWPWidget.intentdefinition */; };
+		C1E547542C3DAC5F004A88B8 /* OrdersManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E547522C3DAC5F004A88B8 /* OrdersManager.swift */; };
+		C1E547562C3DAD49004A88B8 /* WidgetColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E546F72C3D8BE5004A88B8 /* WidgetColors.swift */; };
+		C1E547582C3DADED004A88B8 /* WidgetModuleiOS.m in Sources */ = {isa = PBXBuildFile; fileRef = C1E547572C3DADED004A88B8 /* WidgetModuleiOS.m */; };
+		C1E5475A2C3DAE7E004A88B8 /* OrderItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E546FA2C3D8BE5004A88B8 /* OrderItem.swift */; };
+		C1E5475C2C3DAEEC004A88B8 /* CustomProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E5471D2C3D8CC5004A88B8 /* CustomProgressBarView.swift */; };
+		C1E5475D2C3DAF81004A88B8 /* OrderAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E5471F2C3D8CC5004A88B8 /* OrderAttributes.swift */; };
+		C1E5475F2C3DB02F004A88B8 /* ProgressBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E5471E2C3D8CC5004A88B8 /* ProgressBarView.swift */; };
+		C1E547602C3DB056004A88B8 /* LastOrderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E546F82C3D8BE5004A88B8 /* LastOrderView.swift */; };
+		C1E547612C3DB09E004A88B8 /* OrdersManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E547522C3DAC5F004A88B8 /* OrdersManager.swift */; };
+		C1E547622C3DB142004A88B8 /* apple_wallet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A058C4A2AE908AF0089F44F /* apple_wallet.swift */; };
+		C1E547632C3DBB33004A88B8 /* RCTLiveActivityModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 93198CFF2AC17BC800F16F2E /* RCTLiveActivityModule.m */; };
+		C1E8F0D12C2D749300804F99 /* AppleWalletExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E8F0D02C2D749300804F99 /* AppleWalletExtension.swift */; };
+		C1E8F0D22C2D749300804F99 /* AppleWalletExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E8F0D02C2D749300804F99 /* AppleWalletExtension.swift */; };
+		C1E8F0D32C2D749300804F99 /* AppleWalletExtension.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1E8F0D02C2D749300804F99 /* AppleWalletExtension.swift */; };
+		C1E8F0D52C2D8E8100804F99 /* Environment.swift in Sources */ = {isa = PBXBuildFile; fileRef = C14FAE502C281FD500EB8612 /* Environment.swift */; };
+		C1FF5A812C0DB769004F5CA9 /* WalletExtensionUI.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C1FF5A782C0DB769004F5CA9 /* WalletExtensionUI.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C1FF5A8E2C0DB7A7004F5CA9 /* IntentHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1FF5A8D2C0DB7A7004F5CA9 /* IntentHandler.swift */; };
+		C1FF5A922C0DB7A7004F5CA9 /* WalletExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C1FF5A8A2C0DB7A7004F5CA9 /* WalletExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C1FF5A972C0DB973004F5CA9 /* PassKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9361BFD92A5AB7A100810E4A /* PassKit.framework */; };
+		C1FF5A982C0DB97A004F5CA9 /* PassKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 9361BFD92A5AB7A100810E4A /* PassKit.framework */; };
+		C1FF5A9A2C0DB999004F5CA9 /* IntentViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1FF5A992C0DB999004F5CA9 /* IntentViewController.swift */; };
+		C1FF5A9C2C0DD3B8004F5CA9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C1FF5A9B2C0DD3B8004F5CA9 /* Assets.xcassets */; };
+		C1FF5A9E2C0DE21C004F5CA9 /* AppColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1FF5A9D2C0DE21C004F5CA9 /* AppColors.swift */; };
+		D2C647F8B7E6B0AD8201DF43 /* AppIconModule.m in Sources */ = {isa = PBXBuildFile; fileRef = 04FA016629C73C876EA3B78F /* AppIconModule.m */; };
+		DE560CD82DE453E40029C974 /* wolf.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = DE560CD52DE453E30029C974 /* wolf.mp3 */; };
+		DE560CD92DE453E40029C974 /* sheep.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = DE560CD62DE453E40029C974 /* sheep.mp3 */; };
+		DE560CDA2DE453E40029C974 /* sheepbackground.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = DE560CD72DE453E40029C974 /* sheepbackground.mp3 */; };
+		E13264C98BB33C9FCC8CD245 /* Pods_DWPWidgetExtension.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = CD55BC186AB08A13F7B8B66B /* Pods_DWPWidgetExtension.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		93198CF62AC1763000F16F2E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 93198CE52AC1762F00F16F2E;
+			remoteInfo = DWPWidgetExtension;
+		};
+		C1FF5A7F2C0DB769004F5CA9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C1FF5A772C0DB769004F5CA9;
+			remoteInfo = WalletExtensionUI;
+		};
+		C1FF5A902C0DB7A7004F5CA9 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 83CBB9F71A601CBA00E9B192 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C1FF5A892C0DB7A7004F5CA9;
+			remoteInfo = WalletExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		93198CDE2AC1761100F16F2E /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				93198CF82AC1763000F16F2E /* DWPWidgetExtension.appex in Embed Foundation Extensions */,
+				C1FF5A812C0DB769004F5CA9 /* WalletExtensionUI.appex in Embed Foundation Extensions */,
+				C1FF5A922C0DB7A7004F5CA9 /* WalletExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		04FA016629C73C876EA3B78F /* AppIconModule.m */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.c.objc; path = AppIconModule.m; sourceTree = "<group>"; };
+		0EFAA23BA6A84614B5843803 /* SF-Arabic.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Arabic.ttf"; path = "../assets/fonts/SF-Arabic.ttf"; sourceTree = "<group>"; };
+		13B07F961A680F5B00A75B9A /* DWP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DWP.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		13B07FB51A68108700A75B9A /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Images.xcassets; path = DWP/Images.xcassets; sourceTree = "<group>"; };
+		13B07FB61A68108700A75B9A /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = Info.plist; path = DWP/Info.plist; sourceTree = "<group>"; };
+		13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; name = PrivacyInfo.xcprivacy; path = DWP/PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		15198D6B2B4BEFE5008AC2BF /* CachedImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CachedImageView.swift; sourceTree = "<group>"; };
+		159256AD2A765E0100D909D8 /* GoogleService-Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "GoogleService-Info.plist"; sourceTree = "<group>"; };
+		15C6124C2AFA5D1F0010A7D2 /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = assets; path = DWP/assets; sourceTree = "<group>"; };
+		15C612532AFA5E510010A7D2 /* testingModule.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = testingModule.swift; path = DWP/testingModule.swift; sourceTree = "<group>"; };
+		16BF6D8631B9560CDA89356C /* Pods-DWPWidgetExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DWPWidgetExtension.debug.xcconfig"; path = "Target Support Files/Pods-DWPWidgetExtension/Pods-DWPWidgetExtension.debug.xcconfig"; sourceTree = "<group>"; };
+		2A058C472AE908550089F44F /* DWP-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "DWP-Bridging-Header.h"; sourceTree = "<group>"; };
+		2A058C482AE908560089F44F /* testingModule.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = testingModule.swift; path = DWP/testingModule.swift; sourceTree = "<group>"; };
+		2A058C4A2AE908AF0089F44F /* apple_wallet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = apple_wallet.swift; path = DWP/apple_wallet.swift; sourceTree = "<group>"; };
+		2AF80950252DA8C90033670D /* assets */ = {isa = PBXFileReference; lastKnownFileType = folder; name = assets; path = DWP/assets; sourceTree = "<group>"; };
+		3034C24A07F440CA85FD6F2C /* Pods-WalletExtensionUI.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WalletExtensionUI.release.xcconfig"; path = "Target Support Files/Pods-WalletExtensionUI/Pods-WalletExtensionUI.release.xcconfig"; sourceTree = "<group>"; };
+		3EE60B1DC08EC9DE751727F1 /* AppIconModule.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = AppIconModule.swift; sourceTree = "<group>"; };
+		48858564C20C941D11EC04E7 /* Pods-DWP.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DWP.debug.xcconfig"; path = "Target Support Files/Pods-DWP/Pods-DWP.debug.xcconfig"; sourceTree = "<group>"; };
+		4BB0BAB1809C4C50300FD41D /* Pods-WalletExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WalletExtension.release.xcconfig"; path = "Target Support Files/Pods-WalletExtension/Pods-WalletExtension.release.xcconfig"; sourceTree = "<group>"; };
+		4D52EBD22C3320567F3C8542 /* Pods-DWP.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DWP.release.xcconfig"; path = "Target Support Files/Pods-DWP/Pods-DWP.release.xcconfig"; sourceTree = "<group>"; };
+		4EA5CCCA2FE44C58BF3C325D /* Urpay-EN.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "Urpay-EN.ttf"; path = "../assets/fonts/Urpay-EN.ttf"; sourceTree = "<group>"; };
+		583E98C4BEE14045A9899D03 /* SF-Pro.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = "SF-Pro.ttf"; path = "../assets/fonts/SF-Pro.ttf"; sourceTree = "<group>"; };
+		666E55BE04F740AFB9B2EEAD /* UrpayAR.ttf */ = {isa = PBXFileReference; explicitFileType = undefined; fileEncoding = 9; includeInIndex = 0; lastKnownFileType = unknown; name = UrpayAR.ttf; path = ../assets/fonts/UrpayAR.ttf; sourceTree = "<group>"; };
+		761780EC2CA45674006654EE /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = DWP/AppDelegate.swift; sourceTree = "<group>"; };
+		81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.storyboard; name = LaunchScreen.storyboard; path = DWP/LaunchScreen.storyboard; sourceTree = "<group>"; };
+		93198CCA2AC1760F00F16F2E /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		93198CCC2AC1760F00F16F2E /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		93198CE62AC1762F00F16F2E /* DWPWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = DWPWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		93198CEA2AC1763000F16F2E /* DWPWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DWPWidgetBundle.swift; sourceTree = "<group>"; };
+		93198CEC2AC1763000F16F2E /* DWPWidgetLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DWPWidgetLiveActivity.swift; sourceTree = "<group>"; };
+		93198CEE2AC1763000F16F2E /* DWPWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DWPWidget.swift; sourceTree = "<group>"; };
+		93198CF02AC1763000F16F2E /* DWPWidget.intentdefinition */ = {isa = PBXFileReference; lastKnownFileType = file.intentdefinition; path = DWPWidget.intentdefinition; sourceTree = "<group>"; };
+		93198CF12AC1763000F16F2E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		93198CFE2AC17B8B00F16F2E /* RCTLiveActivityModule.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = RCTLiveActivityModule.h; sourceTree = "<group>"; };
+		93198CFF2AC17BC800F16F2E /* RCTLiveActivityModule.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = RCTLiveActivityModule.m; sourceTree = "<group>"; };
+		93198D022AC184BC00F16F2E /* LiveActivityManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityManager.swift; sourceTree = "<group>"; };
+		93198D042AC1990C00F16F2E /* OrderStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderStatus.swift; sourceTree = "<group>"; };
+		933ED3912D8968EF00637533 /* silver.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = silver.mp3; sourceTree = "<group>"; };
+		933ED3922D8968EF00637533 /* gold.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = gold.mp3; sourceTree = "<group>"; };
+		933ED3932D8968EF00637533 /* bomb.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = bomb.mp3; sourceTree = "<group>"; };
+		9361BFD72A5AB79A00810E4A /* AppTrackingTransparency.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppTrackingTransparency.framework; path = System/Library/Frameworks/AppTrackingTransparency.framework; sourceTree = SDKROOT; };
+		9361BFD92A5AB7A100810E4A /* PassKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = PassKit.framework; path = System/Library/Frameworks/PassKit.framework; sourceTree = SDKROOT; };
+		937532AF2D8AF89500392387 /* background.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = background.mp3; sourceTree = "<group>"; };
+		93C1F5272A5EE7EE0077FF34 /* app.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = app.json; sourceTree = "<group>"; };
+		93C1F52C2A5EE7EE0077FF34 /* 0-TourB.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "0-TourB.png"; sourceTree = "<group>"; };
+		93C1F5302A5EE7EE0077FF34 /* logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = logo.png; sourceTree = "<group>"; };
+		93C1F5332A5EE7EE0077FF34 /* alrajhi-logo.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "alrajhi-logo.png"; sourceTree = "<group>"; };
+		93C1F5342A5EE7EE0077FF34 /* 18889-rocket-qualibrate.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "18889-rocket-qualibrate.json"; sourceTree = "<group>"; };
+		93C1F5352A5EE7EE0077FF34 /* lf30_editor_scanning.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = lf30_editor_scanning.json; sourceTree = "<group>"; };
+		93C1F5362A5EE7EE0077FF34 /* 2596-fingerprint-success.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "2596-fingerprint-success.json"; sourceTree = "<group>"; };
+		93C1F53A2A5EE7EE0077FF34 /* URPay_Splash.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = URPay_Splash.json; sourceTree = "<group>"; };
+		93C1F53B2A5EE7EE0077FF34 /* 9993-name-proile-icon-animation-stroke.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "9993-name-proile-icon-animation-stroke.json"; sourceTree = "<group>"; };
+		93C1F53C2A5EE7EE0077FF34 /* search-file-updated-colors.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "search-file-updated-colors.json"; sourceTree = "<group>"; };
+		93C1F53D2A5EE7EE0077FF34 /* 197-glow-loading.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "197-glow-loading.json"; sourceTree = "<group>"; };
+		93C1F53E2A5EE7EE0077FF34 /* 16395-success.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "16395-success.json"; sourceTree = "<group>"; };
+		93C1F53F2A5EE7EE0077FF34 /* 43634-card-two-line-item.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = "43634-card-two-line-item.json"; sourceTree = "<group>"; };
+		93C1F5402A5EE7EE0077FF34 /* animation_notifiction_2.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = animation_notifiction_2.json; sourceTree = "<group>"; };
+		9B926BE0AB1E1FB3A23C78A1 /* Pods-DWPWidgetExtension.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-DWPWidgetExtension.release.xcconfig"; path = "Target Support Files/Pods-DWPWidgetExtension/Pods-DWPWidgetExtension.release.xcconfig"; sourceTree = "<group>"; };
+		A9247ED68EC123CF898D34FD /* Pods_WalletExtensionUI.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_WalletExtensionUI.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1FD126E2F8C5DCF486DF0E9 /* Pods_DWP.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_DWP.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB2C75894768D78906396502 /* Pods_WalletExtension.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_WalletExtension.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		C10202B02C15968C00FF79D3 /* ProvisionApplePayService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProvisionApplePayService.swift; sourceTree = "<group>"; };
+		C10297C82CF35CDD002248C8 /* LockScreenWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenWidget.swift; sourceTree = "<group>"; };
+		C10297D52CF35D7E002248C8 /* LockScreenProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LockScreenProvider.swift; sourceTree = "<group>"; };
+		C105B42C2B678B0D0065B8C8 /* LastOrderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LastOrderView.swift; sourceTree = "<group>"; };
+		C105E3262B8C5BF5008934B7 /* apple_wallet.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = apple_wallet.m; path = DWP/apple_wallet.m; sourceTree = "<group>"; };
+		C113A2702C119D50007692D4 /* AMToaster.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AMToaster.swift; sourceTree = "<group>"; };
+		C113A2712C119D50007692D4 /* AMToasterAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = AMToasterAssets.xcassets; sourceTree = "<group>"; };
+		C113A2722C119D50007692D4 /* AMToaster.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = AMToaster.xib; sourceTree = "<group>"; };
+		C113A2782C11A92B007692D4 /* LoginService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoginService.swift; sourceTree = "<group>"; };
+		C113A27A2C11B9E7007692D4 /* StoreLoginData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreLoginData.swift; sourceTree = "<group>"; };
+		C12766CB2B68D38B009E33AE /* DWPEventEmitter.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = DWPEventEmitter.m; sourceTree = "<group>"; };
+		C12766CD2B68D3F1009E33AE /* DWPEventEmitter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DWPEventEmitter.swift; sourceTree = "<group>"; };
+		C14CD7772B6BB5DE00300E85 /* UpdateIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateIntent.swift; sourceTree = "<group>"; };
+		C14FAE452C2809AF00EB8612 /* IntentHandler+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IntentHandler+Extensions.swift"; sourceTree = "<group>"; };
+		C14FAE472C2809C600EB8612 /* Utilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Utilities.swift; sourceTree = "<group>"; };
+		C14FAE492C280BAA00EB8612 /* IntentViewController+DigitEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IntentViewController+DigitEntry.swift"; sourceTree = "<group>"; };
+		C14FAE4B2C280BE300EB8612 /* IntentViewController+Login.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IntentViewController+Login.swift"; sourceTree = "<group>"; };
+		C14FAE4D2C280C0600EB8612 /* IntentViewController+Biometrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "IntentViewController+Biometrics.swift"; sourceTree = "<group>"; };
+		C14FAE502C281FD500EB8612 /* Environment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Environment.swift; sourceTree = "<group>"; };
+		C152CBAD2C3E96FE0047AD8F /* EnvironmentManager.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = EnvironmentManager.h; sourceTree = "<group>"; };
+		C152CBAE2C3E97340047AD8F /* EnvironmentManager.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = EnvironmentManager.m; sourceTree = "<group>"; };
+		C15623992B738ED000FB41C4 /* EntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryView.swift; sourceTree = "<group>"; };
+		C15739982C17336B00618F53 /* DWP.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = DWP.entitlements; path = DWP/DWP.entitlements; sourceTree = "<group>"; };
+		C15B453B2B5E3E240056C43E /* DWPWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DWPWidgetExtension.entitlements; sourceTree = "<group>"; };
+		C15B453C2B5E4C250056C43E /* CustomLinearProgressViewStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomLinearProgressViewStyle.swift; sourceTree = "<group>"; };
+		C16A4F642B81DF6300A8C9B0 /* ImageFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageFetcher.swift; sourceTree = "<group>"; };
+		C16A4F672B81EAF100A8C9B0 /* ProgressBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressBarView.swift; sourceTree = "<group>"; };
+		C1746CC02C1089C400785103 /* IntentViewController.xib */ = {isa = PBXFileReference; lastKnownFileType = file.xib; path = IntentViewController.xib; sourceTree = "<group>"; };
+		C1746CC22C108B2500785103 /* DigitEntryView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DigitEntryView.swift; sourceTree = "<group>"; };
+		C1746CC62C10962E00785103 /* UserInfo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserInfo.swift; sourceTree = "<group>"; };
+		C17692022B84BCB200E3014C /* orders.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = orders.json; sourceTree = "<group>"; };
+		C17D21B52C0F3E9D00963D84 /* CardParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardParser.swift; sourceTree = "<group>"; };
+		C183A7FB2BE2217A0012C6C0 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C18EB9D52B6F7E6900F7DECC /* WidgetModuleiOS.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = WidgetModuleiOS.m; sourceTree = "<group>"; };
+		C1975EA22B665C1100E11C6E /* LivePush.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; name = LivePush.json; path = DWP/LivePush.json; sourceTree = "<group>"; };
+		C1975EA62B668DDD00E11C6E /* OrderItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderItem.swift; sourceTree = "<group>"; };
+		C1975EA82B668E7400E11C6E /* OrderProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderProvider.swift; sourceTree = "<group>"; };
+		C1A995432B6A5CB9003AF281 /* OrdersManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrdersManager.swift; sourceTree = "<group>"; };
+		C1BA221B2B62508B0079BC43 /* LiveActivityView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityView.swift; sourceTree = "<group>"; };
+		C1BA221D2B6251420079BC43 /* WidgetColors.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WidgetColors.swift; sourceTree = "<group>"; };
+		C1BA22202B627F8F0079BC43 /* OrderAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OrderAttributes.swift; sourceTree = "<group>"; };
+		C1BA22242B62869F0079BC43 /* CustomProgressBarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomProgressBarView.swift; sourceTree = "<group>"; };
+		C1BA22272B62875F0079BC43 /* ImageOverlayProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageOverlayProgressView.swift; sourceTree = "<group>"; };
+		C1BA222A2B628AC10079BC43 /* MessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MessageView.swift; sourceTree = "<group>"; };
+		C1CCB3642C1850020051ECD7 /* SwiftyJSON.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftyJSON.swift; sourceTree = "<group>"; };
+		C1E546F72C3D8BE5004A88B8 /* WidgetColors.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = WidgetColors.swift; sourceTree = "<group>"; };
+		C1E546F82C3D8BE5004A88B8 /* LastOrderView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LastOrderView.swift; sourceTree = "<group>"; };
+		C1E546F92C3D8BE5004A88B8 /* OrderProvider.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OrderProvider.swift; sourceTree = "<group>"; };
+		C1E546FA2C3D8BE5004A88B8 /* OrderItem.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OrderItem.swift; sourceTree = "<group>"; };
+		C1E546FB2C3D8BE5004A88B8 /* UpdateIntent.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UpdateIntent.swift; sourceTree = "<group>"; };
+		C1E546FD2C3D8BE5004A88B8 /* EntryView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = EntryView.swift; sourceTree = "<group>"; };
+		C1E546FE2C3D8BE5004A88B8 /* DWPWidget.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DWPWidget.swift; sourceTree = "<group>"; };
+		C1E546FF2C3D8BE5004A88B8 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C1E5471B2C3D8CAD004A88B8 /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C1E5471D2C3D8CC5004A88B8 /* CustomProgressBarView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CustomProgressBarView.swift; sourceTree = "<group>"; };
+		C1E5471E2C3D8CC5004A88B8 /* ProgressBarView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ProgressBarView.swift; sourceTree = "<group>"; };
+		C1E5471F2C3D8CC5004A88B8 /* OrderAttributes.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OrderAttributes.swift; sourceTree = "<group>"; };
+		C1E547202C3D8CC5004A88B8 /* LiveActivityView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LiveActivityView.swift; sourceTree = "<group>"; };
+		C1E547212C3D8CC5004A88B8 /* CustomLinearProgressViewStyle.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CustomLinearProgressViewStyle.swift; sourceTree = "<group>"; };
+		C1E547222C3D8CC5004A88B8 /* MessageView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MessageView.swift; sourceTree = "<group>"; };
+		C1E547232C3D8CC5004A88B8 /* ImageOverlayProgressView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImageOverlayProgressView.swift; sourceTree = "<group>"; };
+		C1E547242C3D8CC5004A88B8 /* DWPWidgetBundle.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DWPWidgetBundle.swift; sourceTree = "<group>"; };
+		C1E547252C3D8CC5004A88B8 /* DWPWidgetLiveActivity.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DWPWidgetLiveActivity.swift; sourceTree = "<group>"; };
+		C1E547332C3D8D78004A88B8 /* ImageFetcher.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ImageFetcher.swift; sourceTree = "<group>"; };
+		C1E547342C3D8D78004A88B8 /* CachedImageView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CachedImageView.swift; sourceTree = "<group>"; };
+		C1E5474F2C3DA594004A88B8 /* DWPWidget.intentdefinition */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.intentdefinition; path = DWPWidget.intentdefinition; sourceTree = SOURCE_ROOT; };
+		C1E547522C3DAC5F004A88B8 /* OrdersManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; name = OrdersManager.swift; path = "Custom Modules/WidgetModule/OrdersManager.swift"; sourceTree = SOURCE_ROOT; };
+		C1E547572C3DADED004A88B8 /* WidgetModuleiOS.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = WidgetModuleiOS.m; path = WidgetModule/WidgetModuleiOS.m; sourceTree = "<group>"; };
+		C1E547592C3DADF9004A88B8 /* WidgetModuleiOS.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; name = WidgetModuleiOS.h; path = WidgetModule/WidgetModuleiOS.h; sourceTree = "<group>"; };
+		C1E8F0D02C2D749300804F99 /* AppleWalletExtension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleWalletExtension.swift; sourceTree = "<group>"; };
+		C1F511D22C1736F10011095B /* WalletExtensionUI.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WalletExtensionUI.entitlements; sourceTree = "<group>"; };
+		C1F511D32C1737440011095B /* WalletExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = WalletExtension.entitlements; sourceTree = "<group>"; };
+		C1FF5A782C0DB769004F5CA9 /* WalletExtensionUI.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WalletExtensionUI.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1FF5A792C0DB769004F5CA9 /* Intents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Intents.framework; path = System/Library/Frameworks/Intents.framework; sourceTree = SDKROOT; };
+		C1FF5A7E2C0DB769004F5CA9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C1FF5A8A2C0DB7A7004F5CA9 /* WalletExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = WalletExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C1FF5A8D2C0DB7A7004F5CA9 /* IntentHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentHandler.swift; sourceTree = "<group>"; };
+		C1FF5A8F2C0DB7A7004F5CA9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C1FF5A992C0DB999004F5CA9 /* IntentViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentViewController.swift; sourceTree = "<group>"; };
+		C1FF5A9B2C0DD3B8004F5CA9 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C1FF5A9D2C0DE21C004F5CA9 /* AppColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppColors.swift; sourceTree = "<group>"; };
+		C36C296B6777D5319D55ED31 /* Pods-WalletExtensionUI.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WalletExtensionUI.debug.xcconfig"; path = "Target Support Files/Pods-WalletExtensionUI/Pods-WalletExtensionUI.debug.xcconfig"; sourceTree = "<group>"; };
+		CD55BC186AB08A13F7B8B66B /* Pods_DWPWidgetExtension.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_DWPWidgetExtension.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		DE560CD52DE453E30029C974 /* wolf.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = wolf.mp3; path = sounds/wolf.mp3; sourceTree = "<group>"; };
+		DE560CD62DE453E40029C974 /* sheep.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = sheep.mp3; path = sounds/sheep.mp3; sourceTree = "<group>"; };
+		DE560CD72DE453E40029C974 /* sheepbackground.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; name = sheepbackground.mp3; path = sounds/sheepbackground.mp3; sourceTree = "<group>"; };
+		ED297162215061F000B7C4FE /* JavaScriptCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = JavaScriptCore.framework; path = System/Library/Frameworks/JavaScriptCore.framework; sourceTree = SDKROOT; };
+		F0731D3A1D852F6B8543D635 /* Pods-WalletExtension.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-WalletExtension.debug.xcconfig"; path = "Target Support Files/Pods-WalletExtension/Pods-WalletExtension.debug.xcconfig"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		13B07F8C1A680F5B00A75B9A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1E5474A2C3DA408004A88B8 /* Kingfisher in Frameworks */,
+				9361BFDA2A5AB7A100810E4A /* PassKit.framework in Frameworks */,
+				9361BFD82A5AB79A00810E4A /* AppTrackingTransparency.framework in Frameworks */,
+				C1E547452C3DA3F6004A88B8 /* URLImage in Frameworks */,
+				C1E547472C3DA3F6004A88B8 /* URLImageStore in Frameworks */,
+				95B5A33BA26A17DD72F84D76 /* Pods_DWP.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		93198CE32AC1762F00F16F2E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1E5474C2C3DA411004A88B8 /* Kingfisher in Frameworks */,
+				93198CE82AC1762F00F16F2E /* SwiftUI.framework in Frameworks */,
+				93198CE72AC1762F00F16F2E /* WidgetKit.framework in Frameworks */,
+				C1E547412C3DA3E9004A88B8 /* URLImage in Frameworks */,
+				C1E547432C3DA3E9004A88B8 /* URLImageStore in Frameworks */,
+				E13264C98BB33C9FCC8CD245 /* Pods_DWPWidgetExtension.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1FF5A752C0DB769004F5CA9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1FF5A972C0DB973004F5CA9 /* PassKit.framework in Frameworks */,
+				A3293E7EDF3032D6BD3EC427 /* Pods_WalletExtensionUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1FF5A872C0DB7A7004F5CA9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1FF5A982C0DB97A004F5CA9 /* PassKit.framework in Frameworks */,
+				81261BA7FF2B7F699838B4F8 /* Pods_WalletExtension.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		13B07FAE1A68108700A75B9A /* DWP */ = {
+			isa = PBXGroup;
+			children = (
+				933ED3902D8968E100637533 /* sounds */,
+				C15739982C17336B00618F53 /* DWP.entitlements */,
+				2AF80950252DA8C90033670D /* assets */,
+				761780EC2CA45674006654EE /* AppDelegate.swift */,
+				13B07FB51A68108700A75B9A /* Images.xcassets */,
+				13B07FB61A68108700A75B9A /* Info.plist */,
+				13B07FB81A68108700A75B9A /* PrivacyInfo.xcprivacy */,
+				81AB9BB72411601600AC10FF /* LaunchScreen.storyboard */,
+				2A058C482AE908560089F44F /* testingModule.swift */,
+				2A058C472AE908550089F44F /* DWP-Bridging-Header.h */,
+				2A058C4A2AE908AF0089F44F /* apple_wallet.swift */,
+				C1E8F0D02C2D749300804F99 /* AppleWalletExtension.swift */,
+			);
+			name = DWP;
+			sourceTree = "<group>";
+		};
+		155C752C2AB0713800500341 /* Recovered References */ = {
+			isa = PBXGroup;
+			children = (
+				93C1F5332A5EE7EE0077FF34 /* alrajhi-logo.png */,
+				93C1F5402A5EE7EE0077FF34 /* animation_notifiction_2.json */,
+				159256AD2A765E0100D909D8 /* GoogleService-Info.plist */,
+				93C1F5362A5EE7EE0077FF34 /* 2596-fingerprint-success.json */,
+				93C1F53E2A5EE7EE0077FF34 /* 16395-success.json */,
+				93C1F5342A5EE7EE0077FF34 /* 18889-rocket-qualibrate.json */,
+				93C1F5302A5EE7EE0077FF34 /* logo.png */,
+				93C1F53C2A5EE7EE0077FF34 /* search-file-updated-colors.json */,
+				93C1F53F2A5EE7EE0077FF34 /* 43634-card-two-line-item.json */,
+				C105E3262B8C5BF5008934B7 /* apple_wallet.m */,
+				93C1F5352A5EE7EE0077FF34 /* lf30_editor_scanning.json */,
+				583E98C4BEE14045A9899D03 /* SF-Pro.ttf */,
+				93C1F5272A5EE7EE0077FF34 /* app.json */,
+				93C1F53B2A5EE7EE0077FF34 /* 9993-name-proile-icon-animation-stroke.json */,
+				93C1F53A2A5EE7EE0077FF34 /* URPay_Splash.json */,
+				93C1F52C2A5EE7EE0077FF34 /* 0-TourB.png */,
+				93C1F53D2A5EE7EE0077FF34 /* 197-glow-loading.json */,
+				C15B453C2B5E4C250056C43E /* CustomLinearProgressViewStyle.swift */,
+				93198CEC2AC1763000F16F2E /* DWPWidgetLiveActivity.swift */,
+				C18EB9D52B6F7E6900F7DECC /* WidgetModuleiOS.m */,
+				C1975EA62B668DDD00E11C6E /* OrderItem.swift */,
+				15C612532AFA5E510010A7D2 /* testingModule.swift */,
+				C105B42C2B678B0D0065B8C8 /* LastOrderView.swift */,
+				C16A4F672B81EAF100A8C9B0 /* ProgressBarView.swift */,
+				C16A4F642B81DF6300A8C9B0 /* ImageFetcher.swift */,
+				15198D6B2B4BEFE5008AC2BF /* CachedImageView.swift */,
+				C15623992B738ED000FB41C4 /* EntryView.swift */,
+				C1BA22202B627F8F0079BC43 /* OrderAttributes.swift */,
+				C1BA222A2B628AC10079BC43 /* MessageView.swift */,
+				C1BA221B2B62508B0079BC43 /* LiveActivityView.swift */,
+				93198CF02AC1763000F16F2E /* DWPWidget.intentdefinition */,
+				C1BA221D2B6251420079BC43 /* WidgetColors.swift */,
+				C1BA22272B62875F0079BC43 /* ImageOverlayProgressView.swift */,
+				C14CD7772B6BB5DE00300E85 /* UpdateIntent.swift */,
+				C1A995432B6A5CB9003AF281 /* OrdersManager.swift */,
+				C1BA22242B62869F0079BC43 /* CustomProgressBarView.swift */,
+				C17692022B84BCB200E3014C /* orders.json */,
+				15C6124C2AFA5D1F0010A7D2 /* assets */,
+				C1975EA22B665C1100E11C6E /* LivePush.json */,
+				93198CE62AC1762F00F16F2E /* DWPWidgetExtension.appex */,
+				93198CEE2AC1763000F16F2E /* DWPWidget.swift */,
+				C1975EA82B668E7400E11C6E /* OrderProvider.swift */,
+				93198CEA2AC1763000F16F2E /* DWPWidgetBundle.swift */,
+				93198CCC2AC1760F00F16F2E /* SwiftUI.framework */,
+				93198CCA2AC1760F00F16F2E /* WidgetKit.framework */,
+				93198CF12AC1763000F16F2E /* Assets.xcassets */,
+			);
+			name = "Recovered References";
+			sourceTree = "<group>";
+		};
+		2D16E6871FA4F8E400B85C8A /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				9361BFD92A5AB7A100810E4A /* PassKit.framework */,
+				9361BFD72A5AB79A00810E4A /* AppTrackingTransparency.framework */,
+				ED297162215061F000B7C4FE /* JavaScriptCore.framework */,
+				C1FF5A792C0DB769004F5CA9 /* Intents.framework */,
+				B1FD126E2F8C5DCF486DF0E9 /* Pods_DWP.framework */,
+				CD55BC186AB08A13F7B8B66B /* Pods_DWPWidgetExtension.framework */,
+				BB2C75894768D78906396502 /* Pods_WalletExtension.framework */,
+				A9247ED68EC123CF898D34FD /* Pods_WalletExtensionUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		832341AE1AAA6A7D00B99B32 /* Libraries */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Libraries;
+			sourceTree = "<group>";
+		};
+		83CBB9F61A601CBA00E9B192 = {
+			isa = PBXGroup;
+			children = (
+				DE560CD62DE453E40029C974 /* sheep.mp3 */,
+				DE560CD72DE453E40029C974 /* sheepbackground.mp3 */,
+				DE560CD52DE453E30029C974 /* wolf.mp3 */,
+				C15B453B2B5E3E240056C43E /* DWPWidgetExtension.entitlements */,
+				C183A7FB2BE2217A0012C6C0 /* PrivacyInfo.xcprivacy */,
+				93198CFC2AC17B0C00F16F2E /* Custom Modules */,
+				13B07FAE1A68108700A75B9A /* DWP */,
+				832341AE1AAA6A7D00B99B32 /* Libraries */,
+				C1E546CE2C3D8AFB004A88B8 /* DWPWidget */,
+				C1FF5A7B2C0DB769004F5CA9 /* WalletExtensionUI */,
+				C1FF5A8C2C0DB7A7004F5CA9 /* WalletExtension */,
+				83CBBA001A601CBA00E9B192 /* Products */,
+				2D16E6871FA4F8E400B85C8A /* Frameworks */,
+				BBD78D7AC51CEA395F1C20DB /* Pods */,
+				E7B4D85941284117A97F3DEB /* Resources */,
+				155C752C2AB0713800500341 /* Recovered References */,
+			);
+			indentWidth = 2;
+			sourceTree = "<group>";
+			tabWidth = 2;
+			usesTabs = 0;
+		};
+		83CBBA001A601CBA00E9B192 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				13B07F961A680F5B00A75B9A /* DWP.app */,
+				C1FF5A782C0DB769004F5CA9 /* WalletExtensionUI.appex */,
+				C1FF5A8A2C0DB7A7004F5CA9 /* WalletExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		93198CFC2AC17B0C00F16F2E /* Custom Modules */ = {
+			isa = PBXGroup;
+			children = (
+				C1E547592C3DADF9004A88B8 /* WidgetModuleiOS.h */,
+				C1E547572C3DADED004A88B8 /* WidgetModuleiOS.m */,
+				C152CBB02C3E979C0047AD8F /* EnvironmentManager */,
+				93198CFD2AC17B5C00F16F2E /* Live Activiy */,
+				EAB9FCE90342112E08EC39F6 /* AppIcon */,
+			);
+			path = "Custom Modules";
+			sourceTree = "<group>";
+		};
+		93198CFD2AC17B5C00F16F2E /* Live Activiy */ = {
+			isa = PBXGroup;
+			children = (
+				93198CFE2AC17B8B00F16F2E /* RCTLiveActivityModule.h */,
+				93198CFF2AC17BC800F16F2E /* RCTLiveActivityModule.m */,
+				93198D022AC184BC00F16F2E /* LiveActivityManager.swift */,
+				93198D042AC1990C00F16F2E /* OrderStatus.swift */,
+				C12766CB2B68D38B009E33AE /* DWPEventEmitter.m */,
+				C12766CD2B68D3F1009E33AE /* DWPEventEmitter.swift */,
+			);
+			path = "Live Activiy";
+			sourceTree = "<group>";
+		};
+		933ED3902D8968E100637533 /* sounds */ = {
+			isa = PBXGroup;
+			children = (
+				937532AF2D8AF89500392387 /* background.mp3 */,
+				933ED3932D8968EF00637533 /* bomb.mp3 */,
+				933ED3922D8968EF00637533 /* gold.mp3 */,
+				933ED3912D8968EF00637533 /* silver.mp3 */,
+			);
+			path = sounds;
+			sourceTree = "<group>";
+		};
+		BBD78D7AC51CEA395F1C20DB /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				48858564C20C941D11EC04E7 /* Pods-DWP.debug.xcconfig */,
+				4D52EBD22C3320567F3C8542 /* Pods-DWP.release.xcconfig */,
+				16BF6D8631B9560CDA89356C /* Pods-DWPWidgetExtension.debug.xcconfig */,
+				9B926BE0AB1E1FB3A23C78A1 /* Pods-DWPWidgetExtension.release.xcconfig */,
+				F0731D3A1D852F6B8543D635 /* Pods-WalletExtension.debug.xcconfig */,
+				4BB0BAB1809C4C50300FD41D /* Pods-WalletExtension.release.xcconfig */,
+				C36C296B6777D5319D55ED31 /* Pods-WalletExtensionUI.debug.xcconfig */,
+				3034C24A07F440CA85FD6F2C /* Pods-WalletExtensionUI.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		C113A2762C119D6A007692D4 /* AMToaster */ = {
+			isa = PBXGroup;
+			children = (
+				C113A2722C119D50007692D4 /* AMToaster.xib */,
+				C113A2702C119D50007692D4 /* AMToaster.swift */,
+				C113A2712C119D50007692D4 /* AMToasterAssets.xcassets */,
+			);
+			path = AMToaster;
+			sourceTree = "<group>";
+		};
+		C113A2772C119D89007692D4 /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				C1FF5A9B2C0DD3B8004F5CA9 /* Assets.xcassets */,
+				C1FF5A9D2C0DE21C004F5CA9 /* AppColors.swift */,
+				C1746CC22C108B2500785103 /* DigitEntryView.swift */,
+				C1CCB3642C1850020051ECD7 /* SwiftyJSON.swift */,
+				C113A2762C119D6A007692D4 /* AMToaster */,
+			);
+			path = Helpers;
+			sourceTree = "<group>";
+		};
+		C14FAE432C28027800EB8612 /* Modules */ = {
+			isa = PBXGroup;
+			children = (
+				C1746CC62C10962E00785103 /* UserInfo.swift */,
+				C113A2782C11A92B007692D4 /* LoginService.swift */,
+				C113A27A2C11B9E7007692D4 /* StoreLoginData.swift */,
+				C14FAE502C281FD500EB8612 /* Environment.swift */,
+			);
+			path = Modules;
+			sourceTree = "<group>";
+		};
+		C14FAE442C2802C800EB8612 /* Modules */ = {
+			isa = PBXGroup;
+			children = (
+				C17D21B52C0F3E9D00963D84 /* CardParser.swift */,
+				C10202B02C15968C00FF79D3 /* ProvisionApplePayService.swift */,
+			);
+			path = Modules;
+			sourceTree = "<group>";
+		};
+		C14FAE4F2C280C9F00EB8612 /* IntentViewController+Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				C14FAE4D2C280C0600EB8612 /* IntentViewController+Biometrics.swift */,
+				C14FAE4B2C280BE300EB8612 /* IntentViewController+Login.swift */,
+				C14FAE492C280BAA00EB8612 /* IntentViewController+DigitEntry.swift */,
+			);
+			path = "IntentViewController+Extensions";
+			sourceTree = "<group>";
+		};
+		C152CBB02C3E979C0047AD8F /* EnvironmentManager */ = {
+			isa = PBXGroup;
+			children = (
+				C152CBAD2C3E96FE0047AD8F /* EnvironmentManager.h */,
+				C152CBAE2C3E97340047AD8F /* EnvironmentManager.m */,
+			);
+			path = EnvironmentManager;
+			sourceTree = "<group>";
+		};
+		C1E546CE2C3D8AFB004A88B8 /* DWPWidget */ = {
+			isa = PBXGroup;
+			children = (
+				C1E5474F2C3DA594004A88B8 /* DWPWidget.intentdefinition */,
+				C1E546FF2C3D8BE5004A88B8 /* Assets.xcassets */,
+				C1E546FE2C3D8BE5004A88B8 /* DWPWidget.swift */,
+				C10297C82CF35CDD002248C8 /* LockScreenWidget.swift */,
+				C10297D52CF35D7E002248C8 /* LockScreenProvider.swift */,
+				C1E546FD2C3D8BE5004A88B8 /* EntryView.swift */,
+				C1E546F82C3D8BE5004A88B8 /* LastOrderView.swift */,
+				C1E546FA2C3D8BE5004A88B8 /* OrderItem.swift */,
+				C1E546F92C3D8BE5004A88B8 /* OrderProvider.swift */,
+				C1E547522C3DAC5F004A88B8 /* OrdersManager.swift */,
+				C1E546FB2C3D8BE5004A88B8 /* UpdateIntent.swift */,
+				C1E546F72C3D8BE5004A88B8 /* WidgetColors.swift */,
+				C1E5471B2C3D8CAD004A88B8 /* Info.plist */,
+				C1E547342C3D8D78004A88B8 /* CachedImageView.swift */,
+				C1E547332C3D8D78004A88B8 /* ImageFetcher.swift */,
+				C1E546E42C3D8B6A004A88B8 /* LiveActivity */,
+			);
+			path = DWPWidget;
+			sourceTree = "<group>";
+		};
+		C1E546E42C3D8B6A004A88B8 /* LiveActivity */ = {
+			isa = PBXGroup;
+			children = (
+				C1E547212C3D8CC5004A88B8 /* CustomLinearProgressViewStyle.swift */,
+				C1E5471D2C3D8CC5004A88B8 /* CustomProgressBarView.swift */,
+				C1E547242C3D8CC5004A88B8 /* DWPWidgetBundle.swift */,
+				C1E547252C3D8CC5004A88B8 /* DWPWidgetLiveActivity.swift */,
+				C1E547232C3D8CC5004A88B8 /* ImageOverlayProgressView.swift */,
+				C1E547202C3D8CC5004A88B8 /* LiveActivityView.swift */,
+				C1E547222C3D8CC5004A88B8 /* MessageView.swift */,
+				C1E5471F2C3D8CC5004A88B8 /* OrderAttributes.swift */,
+				C1E5471E2C3D8CC5004A88B8 /* ProgressBarView.swift */,
+			);
+			path = LiveActivity;
+			sourceTree = "<group>";
+		};
+		C1FF5A7B2C0DB769004F5CA9 /* WalletExtensionUI */ = {
+			isa = PBXGroup;
+			children = (
+				C1F511D22C1736F10011095B /* WalletExtensionUI.entitlements */,
+				C1746CC02C1089C400785103 /* IntentViewController.xib */,
+				C1FF5A992C0DB999004F5CA9 /* IntentViewController.swift */,
+				C14FAE4F2C280C9F00EB8612 /* IntentViewController+Extensions */,
+				C14FAE432C28027800EB8612 /* Modules */,
+				C113A2772C119D89007692D4 /* Helpers */,
+				C1FF5A7E2C0DB769004F5CA9 /* Info.plist */,
+			);
+			path = WalletExtensionUI;
+			sourceTree = "<group>";
+		};
+		C1FF5A8C2C0DB7A7004F5CA9 /* WalletExtension */ = {
+			isa = PBXGroup;
+			children = (
+				C1F511D32C1737440011095B /* WalletExtension.entitlements */,
+				C1FF5A8D2C0DB7A7004F5CA9 /* IntentHandler.swift */,
+				C14FAE452C2809AF00EB8612 /* IntentHandler+Extensions.swift */,
+				C14FAE472C2809C600EB8612 /* Utilities.swift */,
+				C14FAE442C2802C800EB8612 /* Modules */,
+				C1FF5A8F2C0DB7A7004F5CA9 /* Info.plist */,
+			);
+			path = WalletExtension;
+			sourceTree = "<group>";
+		};
+		E7B4D85941284117A97F3DEB /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				0EFAA23BA6A84614B5843803 /* SF-Arabic.ttf */,
+				4EA5CCCA2FE44C58BF3C325D /* Urpay-EN.ttf */,
+				666E55BE04F740AFB9B2EEAD /* UrpayAR.ttf */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		EAB9FCE90342112E08EC39F6 /* AppIcon */ = {
+			isa = PBXGroup;
+			children = (
+				3EE60B1DC08EC9DE751727F1 /* AppIconModule.swift */,
+				04FA016629C73C876EA3B78F /* AppIconModule.m */,
+			);
+			name = AppIcon;
+			path = AppIcon;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		13B07F861A680F5B00A75B9A /* DWP */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "DWP" */;
+			buildPhases = (
+				FCB10D9A1CBA7221A045AF90 /* [CP] Check Pods Manifest.lock */,
+				13B07F871A680F5B00A75B9A /* Sources */,
+				13B07F8C1A680F5B00A75B9A /* Frameworks */,
+				13B07F8E1A680F5B00A75B9A /* Resources */,
+				00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */,
+				93198CDE2AC1761100F16F2E /* Embed Foundation Extensions */,
+				CA158B878F8F040B335822C6 /* [CP] Embed Pods Frameworks */,
+				A8BBA84AA526D596BCE130D2 /* [CP] Copy Pods Resources */,
+				FCC9E2BBC952A615B268B906 /* [CP-User] [RNFB] Core Configuration */,
+				2C56D560815E44EF8A5AEAEF /* [CP-User] [RNFB] Crashlytics Configuration */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				93198CF72AC1763000F16F2E /* PBXTargetDependency */,
+			);
+			name = DWP;
+			packageProductDependencies = (
+				C1E547442C3DA3F6004A88B8 /* URLImage */,
+				C1E547462C3DA3F6004A88B8 /* URLImageStore */,
+				C1E547492C3DA408004A88B8 /* Kingfisher */,
+			);
+			productName = DWP;
+			productReference = 13B07F961A680F5B00A75B9A /* DWP.app */;
+			productType = "com.apple.product-type.application";
+		};
+		93198CE52AC1762F00F16F2E /* DWPWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 93198CF92AC1763100F16F2E /* Build configuration list for PBXNativeTarget "DWPWidgetExtension" */;
+			buildPhases = (
+				878433E31FA1FCCEC560AAB6 /* [CP] Check Pods Manifest.lock */,
+				93198CE22AC1762F00F16F2E /* Sources */,
+				93198CE32AC1762F00F16F2E /* Frameworks */,
+				93198CE42AC1762F00F16F2E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C1FF5A802C0DB769004F5CA9 /* PBXTargetDependency */,
+				C1FF5A912C0DB7A7004F5CA9 /* PBXTargetDependency */,
+			);
+			name = DWPWidgetExtension;
+			packageProductDependencies = (
+				C1E547402C3DA3E9004A88B8 /* URLImage */,
+				C1E547422C3DA3E9004A88B8 /* URLImageStore */,
+				C1E5474B2C3DA411004A88B8 /* Kingfisher */,
+			);
+			productName = DWPWidgetExtension;
+			productReference = 93198CE62AC1762F00F16F2E /* DWPWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C1FF5A772C0DB769004F5CA9 /* WalletExtensionUI */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C1FF5A822C0DB769004F5CA9 /* Build configuration list for PBXNativeTarget "WalletExtensionUI" */;
+			buildPhases = (
+				88ED889C0BC46AC06CEE9918 /* [CP] Check Pods Manifest.lock */,
+				C1FF5A742C0DB769004F5CA9 /* Sources */,
+				C1FF5A752C0DB769004F5CA9 /* Frameworks */,
+				C1FF5A762C0DB769004F5CA9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WalletExtensionUI;
+			productName = WalletExtensionUI;
+			productReference = C1FF5A782C0DB769004F5CA9 /* WalletExtensionUI.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		C1FF5A892C0DB7A7004F5CA9 /* WalletExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C1FF5A932C0DB7A7004F5CA9 /* Build configuration list for PBXNativeTarget "WalletExtension" */;
+			buildPhases = (
+				58F36AE78D5CCD35438DF5D5 /* [CP] Check Pods Manifest.lock */,
+				C1FF5A862C0DB7A7004F5CA9 /* Sources */,
+				C1FF5A872C0DB7A7004F5CA9 /* Frameworks */,
+				C1FF5A882C0DB7A7004F5CA9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = WalletExtension;
+			productName = WalletExtension;
+			productReference = C1FF5A8A2C0DB7A7004F5CA9 /* WalletExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		83CBB9F71A601CBA00E9B192 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 1520;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					13B07F861A680F5B00A75B9A = {
+						LastSwiftMigration = 1120;
+					};
+					93198CE52AC1762F00F16F2E = {
+						CreatedOnToolsVersion = 14.3;
+						LastSwiftMigration = 1520;
+					};
+					C1FF5A772C0DB769004F5CA9 = {
+						CreatedOnToolsVersion = 15.2;
+					};
+					C1FF5A892C0DB7A7004F5CA9 = {
+						CreatedOnToolsVersion = 15.2;
+					};
+				};
+			};
+			buildConfigurationList = 83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "DWP" */;
+			compatibilityVersion = "Xcode 12.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 83CBB9F61A601CBA00E9B192;
+			packageReferences = (
+				C1E5473F2C3DA3E9004A88B8 /* XCRemoteSwiftPackageReference "url-image" */,
+				C1E547482C3DA408004A88B8 /* XCRemoteSwiftPackageReference "Kingfisher" */,
+			);
+			productRefGroup = 83CBBA001A601CBA00E9B192 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				13B07F861A680F5B00A75B9A /* DWP */,
+				93198CE52AC1762F00F16F2E /* DWPWidgetExtension */,
+				C1FF5A892C0DB7A7004F5CA9 /* WalletExtension */,
+				C1FF5A772C0DB769004F5CA9 /* WalletExtensionUI */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		13B07F8E1A680F5B00A75B9A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DE560CD82DE453E40029C974 /* wolf.mp3 in Resources */,
+				DE560CD92DE453E40029C974 /* sheep.mp3 in Resources */,
+				DE560CDA2DE453E40029C974 /* sheepbackground.mp3 in Resources */,
+				937532B02D8AF89600392387 /* background.mp3 in Resources */,
+				933ED3942D8968EF00637533 /* silver.mp3 in Resources */,
+				81AB9BB82411601600AC10FF /* LaunchScreen.storyboard in Resources */,
+				13B07FBF1A68108700A75B9A /* Images.xcassets in Resources */,
+				C17692032B84BCB200E3014C /* orders.json in Resources */,
+				C183A7FC2BE2217A0012C6C0 /* PrivacyInfo.xcprivacy in Resources */,
+				159256AE2A765E0100D909D8 /* GoogleService-Info.plist in Resources */,
+				933ED3952D8968EF00637533 /* gold.mp3 in Resources */,
+				15C6124D2AFA5D1F0010A7D2 /* assets in Resources */,
+				933ED3962D8968EF00637533 /* bomb.mp3 in Resources */,
+				32CA73867DD2434DB2F9AE00 /* SF-Arabic.ttf in Resources */,
+				C1975EA32B665C1100E11C6E /* LivePush.json in Resources */,
+				ACE0AAE34C314973A7F088AC /* SF-Pro.ttf in Resources */,
+				17A5D5A05B0148058C296F26 /* Urpay-EN.ttf in Resources */,
+				A95D7CDB97D74711A7B823F9 /* UrpayAR.ttf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		93198CE42AC1762F00F16F2E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C183A7FD2BE2217A0012C6C0 /* PrivacyInfo.xcprivacy in Resources */,
+				C1E547082C3D8BE5004A88B8 /* Assets.xcassets in Resources */,
+				158544EF2AC2EC39000BEB6A /* Images.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1FF5A762C0DB769004F5CA9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1746CC12C1089C400785103 /* IntentViewController.xib in Resources */,
+				C1FF5A9C2C0DD3B8004F5CA9 /* Assets.xcassets in Resources */,
+				C113A2752C119D50007692D4 /* AMToaster.xib in Resources */,
+				C1E5474D2C3DA53B004A88B8 /* PrivacyInfo.xcprivacy in Resources */,
+				C113A2742C119D50007692D4 /* AMToasterAssets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1FF5A882C0DB7A7004F5CA9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1E5474E2C3DA53C004A88B8 /* PrivacyInfo.xcprivacy in Resources */,
+				C10202B22C15CBFD00FF79D3 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		00DD1BFF1BD5951E006B06BC /* Bundle React Native code and images */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/.xcode.env.local",
+				"$(SRCROOT)/.xcode.env",
+			);
+			name = "Bundle React Native code and images";
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\n\nWITH_ENVIRONMENT=\"$REACT_NATIVE_PATH/scripts/xcode/with-environment.sh\"\nREACT_NATIVE_XCODE=\"$REACT_NATIVE_PATH/scripts/react-native-xcode.sh\"\n\n/bin/sh -c \"\\\"$WITH_ENVIRONMENT\\\" \\\"$REACT_NATIVE_XCODE\\\"\"\n";
+		};
+		2C56D560815E44EF8A5AEAEF /* [CP-User] [RNFB] Crashlytics Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${TARGET_NAME}",
+				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "[CP-User] [RNFB] Crashlytics Configuration";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\nset -e\n\nif [[ ${PODS_ROOT} ]]; then\n  echo \"info: Exec FirebaseCrashlytics Run from Pods\"\n  \"${PODS_ROOT}/FirebaseCrashlytics/run\"\nelse\n  echo \"info: Exec FirebaseCrashlytics Run from framework\"\n  \"${PROJECT_DIR}/FirebaseCrashlytics.framework/run\"\nfi\n";
+		};
+		58F36AE78D5CCD35438DF5D5 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-WalletExtension-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		878433E31FA1FCCEC560AAB6 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-DWPWidgetExtension-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		88ED889C0BC46AC06CEE9918 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-WalletExtensionUI-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		A8BBA84AA526D596BCE130D2 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-DWP/Pods-DWP-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-DWP/Pods-DWP-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-DWP/Pods-DWP-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		CA158B878F8F040B335822C6 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-DWP/Pods-DWP-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-DWP/Pods-DWP-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-DWP/Pods-DWP-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		FCB10D9A1CBA7221A045AF90 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-DWP-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		FCC9E2BBC952A615B268B906 /* [CP-User] [RNFB] Core Configuration */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(BUILT_PRODUCTS_DIR)/$(INFOPLIST_PATH)",
+			);
+			name = "[CP-User] [RNFB] Core Configuration";
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "#!/usr/bin/env bash\n#\n# Copyright (c) 2016-present Invertase Limited & Contributors\n#\n# Licensed under the Apache License, Version 2.0 (the \"License\");\n# you may not use this library except in compliance with the License.\n# You may obtain a copy of the License at\n#\n#   http://www.apache.org/licenses/LICENSE-2.0\n#\n# Unless required by applicable law or agreed to in writing, software\n# distributed under the License is distributed on an \"AS IS\" BASIS,\n# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n# See the License for the specific language governing permissions and\n# limitations under the License.\n#\n\n##########################################################################\n##########################################################################\n#\n#  NOTE THAT IF YOU CHANGE THIS FILE YOU MUST RUN pod install AFTERWARDS\n#\n#  This file is installed as an Xcode build script in the project file\n#  by cocoapods, and you will not see your changes until you pod install\n#\n##########################################################################\n##########################################################################\n\nset -e\n\n_MAX_LOOKUPS=2;\n_SEARCH_RESULT=''\n_RN_ROOT_EXISTS=''\n_CURRENT_LOOKUPS=1\n_JSON_ROOT=\"'react-native'\"\n_JSON_FILE_NAME='firebase.json'\n_JSON_OUTPUT_BASE64='e30=' # { }\n_CURRENT_SEARCH_DIR=${PROJECT_DIR}\n_PLIST_BUDDY=/usr/libexec/PlistBuddy\n_TARGET_PLIST=\"${BUILT_PRODUCTS_DIR}/${INFOPLIST_PATH}\"\n_DSYM_PLIST=\"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist\"\n\n# plist arrays\n_PLIST_ENTRY_KEYS=()\n_PLIST_ENTRY_TYPES=()\n_PLIST_ENTRY_VALUES=()\n\nfunction setPlistValue {\n  echo \"note:      setting plist entry '$1' of type '$2' in file '$4'\"\n  ${_PLIST_BUDDY} -c \"Add :$1 $2 '$3'\" $4 || echo \"note:      '$1' already exists\"\n}\n\nfunction getFirebaseJsonKeyValue () {\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    ruby -Ku -e \"require 'rubygems';require 'json'; output=JSON.parse('$1'); puts output[$_JSON_ROOT]['$2']\"\n  else\n    echo \"\"\n  fi;\n}\n\nfunction jsonBoolToYesNo () {\n  if [[ $1 == \"false\" ]]; then\n    echo \"NO\"\n  elif [[ $1 == \"true\" ]]; then\n    echo \"YES\"\n  else echo \"NO\"\n  fi\n}\n\necho \"note: -> RNFB build script started\"\necho \"note: 1) Locating ${_JSON_FILE_NAME} file:\"\n\nif [[ -z ${_CURRENT_SEARCH_DIR} ]]; then\n  _CURRENT_SEARCH_DIR=$(pwd)\nfi;\n\nwhile true; do\n  _CURRENT_SEARCH_DIR=$(dirname \"$_CURRENT_SEARCH_DIR\")\n  if [[ \"$_CURRENT_SEARCH_DIR\" == \"/\" ]] || [[ ${_CURRENT_LOOKUPS} -gt ${_MAX_LOOKUPS} ]]; then break; fi;\n  echo \"note:      ($_CURRENT_LOOKUPS of $_MAX_LOOKUPS) Searching in '$_CURRENT_SEARCH_DIR' for a ${_JSON_FILE_NAME} file.\"\n  _SEARCH_RESULT=$(find \"$_CURRENT_SEARCH_DIR\" -maxdepth 2 -name ${_JSON_FILE_NAME} -print | /usr/bin/head -n 1)\n  if [[ ${_SEARCH_RESULT} ]]; then\n    echo \"note:      ${_JSON_FILE_NAME} found at $_SEARCH_RESULT\"\n    break;\n  fi;\n  _CURRENT_LOOKUPS=$((_CURRENT_LOOKUPS+1))\ndone\n\nif [[ ${_SEARCH_RESULT} ]]; then\n  _JSON_OUTPUT_RAW=$(cat \"${_SEARCH_RESULT}\")\n  if ! _RN_ROOT_EXISTS=$(ruby -Ku -e \"require 'json'; output=JSON.parse('$_JSON_OUTPUT_RAW'); puts output[$_JSON_ROOT]\"); then\n    echo \"error: Failed to parse firebase.json, check for syntax errors.\"\n    exit 1\n  fi\n\n  if [[ ${_RN_ROOT_EXISTS} ]]; then\n    if ! python3 --version >/dev/null 2>&1; then echo \"error: python3 not found, firebase.json file processing error.\" && exit 1; fi\n    _JSON_OUTPUT_BASE64=$(python3 -c 'import json,sys,base64;print(base64.b64encode(bytes(json.dumps(json.loads(open('\"'${_SEARCH_RESULT}'\"', '\"'rb'\"').read())['${_JSON_ROOT}']), '\"'utf-8'\"')).decode())' || echo \"e30=\")\n  fi\n\n  _PLIST_ENTRY_KEYS+=(\"firebase_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n\n  # config.app_data_collection_default_enabled\n  _APP_DATA_COLLECTION_ENABLED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"app_data_collection_default_enabled\")\n  if [[ $_APP_DATA_COLLECTION_ENABLED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseDataCollectionDefaultEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_APP_DATA_COLLECTION_ENABLED\")\")\n  fi\n\n  # config.analytics_auto_collection_enabled\n  _ANALYTICS_AUTO_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_auto_collection_enabled\")\n  if [[ $_ANALYTICS_AUTO_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FIREBASE_ANALYTICS_COLLECTION_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AUTO_COLLECTION\")\")\n  fi\n\n  # config.analytics_collection_deactivated\n  _ANALYTICS_DEACTIVATED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_collection_deactivated\")\n  if [[ $_ANALYTICS_DEACTIVATED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FIREBASE_ANALYTICS_COLLECTION_DEACTIVATED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_DEACTIVATED\")\")\n  fi\n\n  # config.analytics_idfv_collection_enabled\n  _ANALYTICS_IDFV_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_idfv_collection_enabled\")\n  if [[ $_ANALYTICS_IDFV_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_IDFV_COLLECTION\")\")\n  fi\n\n  # config.analytics_default_allow_analytics_storage\n  _ANALYTICS_STORAGE=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_analytics_storage\")\n  if [[ $_ANALYTICS_STORAGE ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_ANALYTICS_STORAGE\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_STORAGE\")\")\n  fi\n\n  # config.analytics_default_allow_ad_storage\n  _ANALYTICS_AD_STORAGE=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_ad_storage\")\n  if [[ $_ANALYTICS_AD_STORAGE ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AD_STORAGE\")\")\n  fi\n\n  # config.analytics_default_allow_ad_user_data\n  _ANALYTICS_AD_USER_DATA=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_ad_user_data\")\n  if [[ $_ANALYTICS_AD_USER_DATA ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AD_USER_DATA\")\")\n  fi\n\n  # config.analytics_default_allow_ad_personalization_signals\n  _ANALYTICS_PERSONALIZATION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"analytics_default_allow_ad_personalization_signals\")\n  if [[ $_ANALYTICS_PERSONALIZATION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_PERSONALIZATION\")\")\n  fi\n\n  # config.analytics_registration_with_ad_network_enabled\n  _ANALYTICS_REGISTRATION_WITH_AD_NETWORK=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"google_analytics_registration_with_ad_network_enabled\")\n  if [[ $_ANALYTICS_REGISTRATION_WITH_AD_NETWORK ]]; then\n    _PLIST_ENTRY_KEYS+=(\"GOOGLE_ANALYTICS_REGISTRATION_WITH_AD_NETWORK_ENABLED\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_REGISTRATION_WITH_AD_NETWORK\")\")\n  fi\n\n  # config.google_analytics_automatic_screen_reporting_enabled\n  _ANALYTICS_AUTO_SCREEN_REPORTING=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"google_analytics_automatic_screen_reporting_enabled\")\n  if [[ $_ANALYTICS_AUTO_SCREEN_REPORTING ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseAutomaticScreenReportingEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_ANALYTICS_AUTO_SCREEN_REPORTING\")\")\n  fi\n\n  # config.perf_auto_collection_enabled\n  _PERF_AUTO_COLLECTION=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"perf_auto_collection_enabled\")\n  if [[ $_PERF_AUTO_COLLECTION ]]; then\n    _PLIST_ENTRY_KEYS+=(\"firebase_performance_collection_enabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_PERF_AUTO_COLLECTION\")\")\n  fi\n\n  # config.perf_collection_deactivated\n  _PERF_DEACTIVATED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"perf_collection_deactivated\")\n  if [[ $_PERF_DEACTIVATED ]]; then\n    _PLIST_ENTRY_KEYS+=(\"firebase_performance_collection_deactivated\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_PERF_DEACTIVATED\")\")\n  fi\n\n  # config.messaging_auto_init_enabled\n  _MESSAGING_AUTO_INIT=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"messaging_auto_init_enabled\")\n  if [[ $_MESSAGING_AUTO_INIT ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseMessagingAutoInitEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_MESSAGING_AUTO_INIT\")\")\n  fi\n\n  # config.in_app_messaging_auto_colllection_enabled\n  _FIAM_AUTO_INIT=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"in_app_messaging_auto_collection_enabled\")\n  if [[ $_FIAM_AUTO_INIT ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseInAppMessagingAutomaticDataCollectionEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_FIAM_AUTO_INIT\")\")\n  fi\n\n  # config.app_check_token_auto_refresh\n  _APP_CHECK_TOKEN_AUTO_REFRESH=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"app_check_token_auto_refresh\")\n  if [[ $_APP_CHECK_TOKEN_AUTO_REFRESH ]]; then\n    _PLIST_ENTRY_KEYS+=(\"FirebaseAppCheckTokenAutoRefreshEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"$(jsonBoolToYesNo \"$_APP_CHECK_TOKEN_AUTO_REFRESH\")\")\n  fi\n\n  # config.crashlytics_disable_auto_disabler - undocumented for now - mainly for debugging, document if becomes useful\n  _CRASHLYTICS_AUTO_DISABLE_ENABLED=$(getFirebaseJsonKeyValue \"$_JSON_OUTPUT_RAW\" \"crashlytics_disable_auto_disabler\")\n  if [[ $_CRASHLYTICS_AUTO_DISABLE_ENABLED == \"true\" ]]; then\n    echo \"Disabled Crashlytics auto disabler.\" # do nothing\n  else\n    _PLIST_ENTRY_KEYS+=(\"FirebaseCrashlyticsCollectionEnabled\")\n    _PLIST_ENTRY_TYPES+=(\"bool\")\n    _PLIST_ENTRY_VALUES+=(\"NO\")\n  fi\nelse\n  _PLIST_ENTRY_KEYS+=(\"firebase_json_raw\")\n  _PLIST_ENTRY_TYPES+=(\"string\")\n  _PLIST_ENTRY_VALUES+=(\"$_JSON_OUTPUT_BASE64\")\n  echo \"warning:   A firebase.json file was not found, whilst this file is optional it is recommended to include it to configure firebase services in React Native Firebase.\"\nfi;\n\necho \"note: 2) Injecting Info.plist entries: \"\n\n# Log out the keys we're adding\nfor i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n  echo \"    ->  $i) ${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\"\ndone\n\nfor plist in \"${_TARGET_PLIST}\" \"${_DSYM_PLIST}\" ; do\n  if [[ -f \"${plist}\" ]]; then\n\n    # paths with spaces break the call to setPlistValue. temporarily modify\n    # the shell internal field separator variable (IFS), which normally\n    # includes spaces, to consist only of line breaks\n    oldifs=$IFS\n    IFS=\"\n\"\n\n    for i in \"${!_PLIST_ENTRY_KEYS[@]}\"; do\n      setPlistValue \"${_PLIST_ENTRY_KEYS[$i]}\" \"${_PLIST_ENTRY_TYPES[$i]}\" \"${_PLIST_ENTRY_VALUES[$i]}\" \"${plist}\"\n    done\n\n    # restore the original internal field separator value\n    IFS=$oldifs\n  else\n    echo \"warning:   A Info.plist build output file was not found (${plist})\"\n  fi\ndone\n\necho \"note: <- RNFB build script finished\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		13B07F871A680F5B00A75B9A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1E547502C3DA594004A88B8 /* DWPWidget.intentdefinition in Sources */,
+				C1E547612C3DB09E004A88B8 /* OrdersManager.swift in Sources */,
+				C10297D72CF35D7E002248C8 /* LockScreenProvider.swift in Sources */,
+				C12766CC2B68D38B009E33AE /* DWPEventEmitter.m in Sources */,
+				C105E3272B8C5BF5008934B7 /* apple_wallet.m in Sources */,
+				C10297C92CF35CDD002248C8 /* LockScreenWidget.swift in Sources */,
+				93198D032AC184BC00F16F2E /* LiveActivityManager.swift in Sources */,
+				15C612542AFA5E510010A7D2 /* testingModule.swift in Sources */,
+				C1E547602C3DB056004A88B8 /* LastOrderView.swift in Sources */,
+				C1E5475F2C3DB02F004A88B8 /* ProgressBarView.swift in Sources */,
+				C1E8F0D12C2D749300804F99 /* AppleWalletExtension.swift in Sources */,
+				C1E5475A2C3DAE7E004A88B8 /* OrderItem.swift in Sources */,
+				C1E547382C3D8F73004A88B8 /* CachedImageView.swift in Sources */,
+				C1E547622C3DB142004A88B8 /* apple_wallet.swift in Sources */,
+				C1E5475C2C3DAEEC004A88B8 /* CustomProgressBarView.swift in Sources */,
+				C1E547632C3DBB33004A88B8 /* RCTLiveActivityModule.m in Sources */,
+				C1E547392C3D8F77004A88B8 /* ImageFetcher.swift in Sources */,
+				93198D052AC1990C00F16F2E /* OrderStatus.swift in Sources */,
+				C1E547582C3DADED004A88B8 /* WidgetModuleiOS.m in Sources */,
+				C12766CE2B68D3F1009E33AE /* DWPEventEmitter.swift in Sources */,
+				93198CF52AC1763000F16F2E /* DWPWidget.intentdefinition in Sources */,
+				C152CBAF2C3E97340047AD8F /* EnvironmentManager.m in Sources */,
+				C1E5475D2C3DAF81004A88B8 /* OrderAttributes.swift in Sources */,
+				C1E547562C3DAD49004A88B8 /* WidgetColors.swift in Sources */,
+				761780ED2CA45674006654EE /* AppDelegate.swift in Sources */,
+				C1E8F0D52C2D8E8100804F99 /* Environment.swift in Sources */,
+				71083DEDEE145BA0A6C10102 /* AppIconModule.swift in Sources */,
+				D2C647F8B7E6B0AD8201DF43 /* AppIconModule.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		93198CE22AC1762F00F16F2E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10297CA2CF35CDD002248C8 /* LockScreenWidget.swift in Sources */,
+				C1E547042C3D8BE5004A88B8 /* UpdateIntent.swift in Sources */,
+				C1E547072C3D8BE5004A88B8 /* DWPWidget.swift in Sources */,
+				C1E547032C3D8BE5004A88B8 /* OrderItem.swift in Sources */,
+				C1E5472C2C3D8CC5004A88B8 /* ImageOverlayProgressView.swift in Sources */,
+				C1E5472A2C3D8CC5004A88B8 /* CustomLinearProgressViewStyle.swift in Sources */,
+				C1E5472E2C3D8CC5004A88B8 /* DWPWidgetLiveActivity.swift in Sources */,
+				C1E547362C3D8D78004A88B8 /* CachedImageView.swift in Sources */,
+				C1E547292C3D8CC5004A88B8 /* LiveActivityView.swift in Sources */,
+				C1E547542C3DAC5F004A88B8 /* OrdersManager.swift in Sources */,
+				C1E547282C3D8CC5004A88B8 /* OrderAttributes.swift in Sources */,
+				C10297D62CF35D7E002248C8 /* LockScreenProvider.swift in Sources */,
+				C152CBAC2C3E8DB80047AD8F /* Environment.swift in Sources */,
+				C1E547272C3D8CC5004A88B8 /* ProgressBarView.swift in Sources */,
+				C1E547352C3D8D78004A88B8 /* ImageFetcher.swift in Sources */,
+				C1E547022C3D8BE5004A88B8 /* OrderProvider.swift in Sources */,
+				C1E547012C3D8BE5004A88B8 /* LastOrderView.swift in Sources */,
+				C1E5472B2C3D8CC5004A88B8 /* MessageView.swift in Sources */,
+				C1E547512C3DA594004A88B8 /* DWPWidget.intentdefinition in Sources */,
+				C1E547002C3D8BE5004A88B8 /* WidgetColors.swift in Sources */,
+				C1E547262C3D8CC5004A88B8 /* CustomProgressBarView.swift in Sources */,
+				C1E5472D2C3D8CC5004A88B8 /* DWPWidgetBundle.swift in Sources */,
+				C1E547062C3D8BE5004A88B8 /* EntryView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1FF5A742C0DB769004F5CA9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C14FAE4A2C280BAA00EB8612 /* IntentViewController+DigitEntry.swift in Sources */,
+				C14FAE512C281FD500EB8612 /* Environment.swift in Sources */,
+				C1FF5A9E2C0DE21C004F5CA9 /* AppColors.swift in Sources */,
+				C1746CC32C108B2500785103 /* DigitEntryView.swift in Sources */,
+				C1FF5A9A2C0DB999004F5CA9 /* IntentViewController.swift in Sources */,
+				C14FAE4C2C280BE300EB8612 /* IntentViewController+Login.swift in Sources */,
+				C1746CC72C10962E00785103 /* UserInfo.swift in Sources */,
+				C14FAE4E2C280C0600EB8612 /* IntentViewController+Biometrics.swift in Sources */,
+				C1E8F0D22C2D749300804F99 /* AppleWalletExtension.swift in Sources */,
+				C113A2732C119D50007692D4 /* AMToaster.swift in Sources */,
+				C1CCB3652C1850020051ECD7 /* SwiftyJSON.swift in Sources */,
+				C113A2792C11A92B007692D4 /* LoginService.swift in Sources */,
+				C113A27B2C11B9E7007692D4 /* StoreLoginData.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C1FF5A862C0DB7A7004F5CA9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C113A27C2C11B9E7007692D4 /* StoreLoginData.swift in Sources */,
+				C10202B12C15968C00FF79D3 /* ProvisionApplePayService.swift in Sources */,
+				C17D21B62C0F3E9D00963D84 /* CardParser.swift in Sources */,
+				C1FF5A8E2C0DB7A7004F5CA9 /* IntentHandler.swift in Sources */,
+				C14FAE462C2809AF00EB8612 /* IntentHandler+Extensions.swift in Sources */,
+				C113A27E2C11BCF2007692D4 /* UserInfo.swift in Sources */,
+				C14FAE482C2809C600EB8612 /* Utilities.swift in Sources */,
+				C1CCB3662C1850020051ECD7 /* SwiftyJSON.swift in Sources */,
+				C1E8F0D32C2D749300804F99 /* AppleWalletExtension.swift in Sources */,
+				C113A27D2C11BCE8007692D4 /* LoginService.swift in Sources */,
+				C14FAE522C281FD500EB8612 /* Environment.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		93198CF72AC1763000F16F2E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 93198CE52AC1762F00F16F2E /* DWPWidgetExtension */;
+			targetProxy = 93198CF62AC1763000F16F2E /* PBXContainerItemProxy */;
+		};
+		C1FF5A802C0DB769004F5CA9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C1FF5A772C0DB769004F5CA9 /* WalletExtensionUI */;
+			targetProxy = C1FF5A7F2C0DB769004F5CA9 /* PBXContainerItemProxy */;
+		};
+		C1FF5A912C0DB7A7004F5CA9 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C1FF5A892C0DB7A7004F5CA9 /* WalletExtension */;
+			targetProxy = C1FF5A902C0DB7A7004F5CA9 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		13B07F941A680F5B00A75B9A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 48858564C20C941D11EC04E7 /* Pods-DWP.debug.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconSaudi;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = DWP/DWP.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3DWD24U3GX;
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_BITCODE = NO;
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					"AIRGoogleMap*.m",
+					"AIRGMS*.m",
+					"RNMapsGoogle*.m",
+					"RNMapsGoogle*.mm",
+				);
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/AsyncStorage\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/BVLinearGradient\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/BoringSSL-GRPC\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/Braintree\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/BranchSDK\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseABTesting\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseAppCheckInterop\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseAuth\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseAuthInterop\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseCore\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseCoreExtension\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseCoreInternal\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseCrashlytics\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseDatabase\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseFirestore\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseFirestoreInternal\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseInstallations\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseMessaging\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseRemoteConfig\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseRemoteConfigInterop\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseSessions\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseSharedSwift\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/GTMSessionFetcher\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/Google-Maps-iOS-Utils\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/GoogleDataTransport\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/GoogleUtilities\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/HtmlToPdf\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/MMKVCore\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/NitroMmkv\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/NitroModules\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/PromisesObjC\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/PromisesSwift\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RCTSwiftUI\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RCTSwiftUIWrapper\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNCClipboard\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNCMaskedView\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNCPicker\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNCPushNotificationIOS\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNDateTimePicker\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNDeviceInfo\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBAnalytics\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBApp\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBAuth\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBCrashlytics\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBDatabase\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBFirestore\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBMessaging\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBRemoteConfig\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFS\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFastImage\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNGestureHandler\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNKeychain\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNPermissions\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNQrGenerator\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNRate\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNReanimated\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNSVG\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNScreens\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNSha256\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNShare\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNSound\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNWorklets\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/React-Codegen\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/ReactAppDependencyProvider\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/ReactCodegen\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/ReactNativeLocalization\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RecaptchaInterop\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/SDWebImage\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/SDWebImageWebPCoder\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/StepCounter\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/Stripe\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/SwiftUIIntrospect\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/TrustKit\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/ZXingObjC\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/abseil\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/gRPC-C++\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/gRPC-Core\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/jail-monkey\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/leveldb-library\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/libwebp\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/lottie-ios\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/lottie-react-native\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/nanopb\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-blob-util\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-blur\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-branch\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-camera\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-cameraroll\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-contacts\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-document-picker\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-dynatrace\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-flipper-performance-plugin\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-geolocation-service\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-image-picker\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-in-app-review\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-keep-awake\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-maps\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-module-fhp-ios\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-month-year-picker\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-netinfo\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-pager-view\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-payments\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-pdf\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-quick-md5\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-restart\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-rsa-native\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-safe-area-context\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-slider\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-ssl-public-key-pinning\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-view-shot\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-vpn-status\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-webview\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/rn-scratch-card\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/urpay-components\"",
+					"\"${PODS_ROOT}/../../node_modules/@react-native-async-storage/async-storage/apple-frameworks\"",
+					"\"${PODS_ROOT}/../../node_modules/react-native-module-fhp-ios/ios/Frameworks\"",
+					"\"${PODS_ROOT}/Dynatrace/XCFramework\"",
+					"\"${PODS_ROOT}/FingerprintPro\"",
+					"\"${PODS_ROOT}/FirebaseAnalytics/Frameworks\"",
+					"\"${PODS_ROOT}/GoogleAppMeasurement/Frameworks\"",
+					"\"${PODS_ROOT}/GoogleMaps/Maps/Frameworks\"",
+					"\"${PODS_ROOT}/IDWise\"",
+					"\"${PODS_ROOT}/React-Core-prebuilt\"",
+					"\"${PODS_ROOT}/ReactNativeDependencies/framework/packages/react-native\"",
+					"\"${PODS_ROOT}/Shield-Ptr\"",
+					"\"${PODS_ROOT}/hermes-engine/destroot/Library/Frameworks/universal\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/AsyncStorage\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/Dynatrace/xcframework\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/FingerprintPro\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/FirebaseAnalytics/Core\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/GoogleAppMeasurement/Core\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/GoogleMaps/Maps\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/IDWise\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/React-Core-prebuilt\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/ReactNativeDependencies\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/Shield-Ptr\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/react-native-module-fhp-ios\"",
+				);
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"COCOAPODS=1",
+					"FB_SONARKIT_ENABLED=1",
+					"$(inherited)",
+					"PB_FIELD_32BIT=1",
+					"PB_NO_PACKED_STRUCTS=1",
+					"PB_ENABLE_MALLOC=1",
+					"HAVE_GOOGLE_MAPS=1",
+				);
+				INFOPLIST_FILE = DWP/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "urpay SIT";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 6.7.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.urpay.consumer.sit;
+				PRODUCT_NAME = DWP;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "DWP-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		13B07F951A680F5B00A75B9A /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4D52EBD22C3320567F3C8542 /* Pods-DWP.release.xcconfig */;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ASSETCATALOG_COMPILER_ALTERNATE_APPICON_NAMES = AppIconSaudi;
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = DWP/DWP.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 3DWD24U3GX;
+				ENABLE_APP_SANDBOX = NO;
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					"AIRGoogleMap*.m",
+					"AIRGMS*.m",
+					"RNMapsGoogle*.m",
+					"RNMapsGoogle*.mm",
+				);
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/AsyncStorage\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/BVLinearGradient\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/BoringSSL-GRPC\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/Braintree\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/BranchSDK\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseABTesting\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseAppCheckInterop\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseAuth\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseAuthInterop\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseCore\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseCoreExtension\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseCoreInternal\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseCrashlytics\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseDatabase\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseFirestore\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseFirestoreInternal\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseInstallations\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseMessaging\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseRemoteConfig\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseRemoteConfigInterop\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseSessions\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/FirebaseSharedSwift\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/GTMSessionFetcher\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/Google-Maps-iOS-Utils\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/GoogleDataTransport\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/GoogleUtilities\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/HtmlToPdf\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/MMKVCore\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/NitroMmkv\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/NitroModules\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/PromisesObjC\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/PromisesSwift\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RCTSwiftUI\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RCTSwiftUIWrapper\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNCClipboard\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNCMaskedView\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNCPicker\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNCPushNotificationIOS\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNDateTimePicker\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNDeviceInfo\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBAnalytics\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBApp\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBAuth\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBCrashlytics\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBDatabase\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBFirestore\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBMessaging\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFBRemoteConfig\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFS\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNFastImage\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNGestureHandler\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNKeychain\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNPermissions\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNQrGenerator\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNRate\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNReanimated\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNSVG\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNScreens\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNSha256\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNShare\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNSound\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RNWorklets\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/React-Codegen\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/ReactAppDependencyProvider\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/ReactCodegen\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/ReactNativeLocalization\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/RecaptchaInterop\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/SDWebImage\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/SDWebImageWebPCoder\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/StepCounter\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/Stripe\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/SwiftUIIntrospect\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/TrustKit\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/ZXingObjC\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/abseil\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/gRPC-C++\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/gRPC-Core\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/jail-monkey\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/leveldb-library\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/libwebp\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/lottie-ios\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/lottie-react-native\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/nanopb\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-blob-util\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-blur\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-branch\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-camera\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-cameraroll\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-contacts\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-document-picker\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-dynatrace\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-flipper-performance-plugin\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-geolocation-service\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-image-picker\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-in-app-review\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-keep-awake\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-maps\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-module-fhp-ios\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-month-year-picker\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-netinfo\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-pager-view\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-payments\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-pdf\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-quick-md5\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-restart\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-rsa-native\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-safe-area-context\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-slider\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-ssl-public-key-pinning\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-view-shot\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-vpn-status\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/react-native-webview\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/rn-scratch-card\"",
+					"\"${PODS_CONFIGURATION_BUILD_DIR}/urpay-components\"",
+					"\"${PODS_ROOT}/../../node_modules/@react-native-async-storage/async-storage/apple-frameworks\"",
+					"\"${PODS_ROOT}/../../node_modules/react-native-module-fhp-ios/ios/Frameworks\"",
+					"\"${PODS_ROOT}/Dynatrace/XCFramework\"",
+					"\"${PODS_ROOT}/FingerprintPro\"",
+					"\"${PODS_ROOT}/FirebaseAnalytics/Frameworks\"",
+					"\"${PODS_ROOT}/GoogleAppMeasurement/Frameworks\"",
+					"\"${PODS_ROOT}/GoogleMaps/Maps/Frameworks\"",
+					"\"${PODS_ROOT}/IDWise\"",
+					"\"${PODS_ROOT}/React-Core-prebuilt\"",
+					"\"${PODS_ROOT}/ReactNativeDependencies/framework/packages/react-native\"",
+					"\"${PODS_ROOT}/Shield-Ptr\"",
+					"\"${PODS_ROOT}/hermes-engine/destroot/Library/Frameworks/universal\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/AsyncStorage\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/Dynatrace/xcframework\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/FingerprintPro\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/FirebaseAnalytics/Core\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/GoogleAppMeasurement/Core\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/GoogleMaps/Maps\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/IDWise\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/React-Core-prebuilt\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/ReactNativeDependencies\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/Shield-Ptr\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/hermes-engine/Pre-built\"",
+					"\"${PODS_XCFRAMEWORKS_BUILD_DIR}/react-native-module-fhp-ios\"",
+				);
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"COCOAPODS=1",
+					"$(inherited)",
+					"PB_FIELD_32BIT=1",
+					"PB_NO_PACKED_STRUCTS=1",
+					"PB_ENABLE_MALLOC=1",
+					"HAVE_GOOGLE_MAPS=1",
+				);
+				INFOPLIST_FILE = DWP/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = urpay;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 6.7.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
+					"-lc++",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.urpay.consumer.sit;
+				PRODUCT_NAME = DWP;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_OBJC_BRIDGING_HEADER = "DWP-Bridging-Header.h";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		83CBBA201A601CBA00E9B192 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = i386;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon-Samples/ReactCommon_Samples.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon/ReactCommon.framework/Headers/react/nativemodule/core",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon-Samples/ReactCommon_Samples.framework/Headers/platform/ios",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-NativeModulesApple/React_NativeModulesApple.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-graphics/React_graphics.framework/Headers/react/renderer/graphics/platform/ios",
+					"${PODS_ROOT}/ReactCommon",
+					"${PODS_ROOT}/ReactCommon/react/nativemodule/core",
+					"${PODS_ROOT}/React-runtimeexecutor",
+					"${PODS_ROOT}/React-runtimeexecutor/platform/ios",
+					"${PODS_ROOT}/ReactCommon-Samples",
+					"${PODS_ROOT}/ReactCommon-Samples/platform/ios",
+					"${PODS_ROOT}/React-Fabric/react/renderer/components/view/platform/cxx",
+					"${PODS_ROOT}/React-NativeModulesApple",
+					"${PODS_ROOT}/React-graphics",
+					"${PODS_ROOT}/React-graphics/react/renderer/graphics/platform/ios",
+					"${PODS_ROOT}/React-featureflags",
+					"${PODS_ROOT}/React-renderercss",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 13.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					/usr/lib/swift,
+					"$(inherited)",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"\"$(SDKROOT)/usr/lib/swift\"",
+					"\"$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)\"",
+					"\"$(inherited)\"",
+				);
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"$(OTHER_CFLAGS)",
+					"-DFOLLY_NO_CONFIG",
+					"-DFOLLY_MOBILE=1",
+					"-DFOLLY_USE_LIBCPP=1",
+					"-DFOLLY_CFG_NO_COROUTINES=1",
+					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "$(inherited) DEBUG";
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
+				USE_HERMES = true;
+			};
+			name = Debug;
+		};
+		83CBBA211A601CBA00E9B192 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "c++20";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = i386;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon-Samples/ReactCommon_Samples.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon/ReactCommon.framework/Headers/react/nativemodule/core",
+					"${PODS_CONFIGURATION_BUILD_DIR}/ReactCommon-Samples/ReactCommon_Samples.framework/Headers/platform/ios",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-NativeModulesApple/React_NativeModulesApple.framework/Headers",
+					"${PODS_CONFIGURATION_BUILD_DIR}/React-graphics/React_graphics.framework/Headers/react/renderer/graphics/platform/ios",
+					"${PODS_ROOT}/ReactCommon",
+					"${PODS_ROOT}/ReactCommon/react/nativemodule/core",
+					"${PODS_ROOT}/React-runtimeexecutor",
+					"${PODS_ROOT}/React-runtimeexecutor/platform/ios",
+					"${PODS_ROOT}/ReactCommon-Samples",
+					"${PODS_ROOT}/ReactCommon-Samples/platform/ios",
+					"${PODS_ROOT}/React-Fabric/react/renderer/components/view/platform/cxx",
+					"${PODS_ROOT}/React-NativeModulesApple",
+					"${PODS_ROOT}/React-graphics",
+					"${PODS_ROOT}/React-graphics/react/renderer/graphics/platform/ios",
+					"${PODS_ROOT}/React-featureflags",
+					"${PODS_ROOT}/React-renderercss",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 13.6;
+				LD_RUNPATH_SEARCH_PATHS = (
+					/usr/lib/swift,
+					"$(inherited)",
+				);
+				LIBRARY_SEARCH_PATHS = (
+					"\"$(SDKROOT)/usr/lib/swift\"",
+					"\"$(TOOLCHAIN_DIR)/usr/lib/swift/$(PLATFORM_NAME)\"",
+					"\"$(inherited)\"",
+				);
+				MTL_ENABLE_DEBUG_INFO = NO;
+				OTHER_CFLAGS = (
+					"$(inherited)",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
+				OTHER_CPLUSPLUSFLAGS = (
+					"$(OTHER_CFLAGS)",
+					"-DFOLLY_NO_CONFIG",
+					"-DFOLLY_MOBILE=1",
+					"-DFOLLY_USE_LIBCPP=1",
+					"-DFOLLY_CFG_NO_COROUTINES=1",
+					"-DFOLLY_HAVE_CLOCK_GETTIME=1",
+					"-DRCT_REMOVE_LEGACY_ARCH=1",
+				);
+				REACT_NATIVE_PATH = "${PODS_ROOT}/../../node_modules/react-native";
+				SDKROOT = iphoneos;
+				SWIFT_ENABLE_EXPLICIT_MODULES = NO;
+				USE_HERMES = true;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		93198CFA2AC1763100F16F2E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 16BF6D8631B9560CDA89356C /* Pods-DWPWidgetExtension.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = DWPWidgetExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 3DWD24U3GX;
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					"AIRGoogleMap*.m",
+					"AIRGMS*.m",
+					"RNMapsGoogle*.m",
+					"RNMapsGoogle*.mm",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DWPWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DWPWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.urpay.consumer.sit.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		93198CFB2AC1763100F16F2E /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 9B926BE0AB1E1FB3A23C78A1 /* Pods-DWPWidgetExtension.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = DWPWidgetExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 3DWD24U3GX;
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					"AIRGoogleMap*.m",
+					"AIRGMS*.m",
+					"RNMapsGoogle*.m",
+					"RNMapsGoogle*.mm",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DWPWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = DWPWidget;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.urpay.consumer.sit.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C1FF5A832C0DB769004F5CA9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C36C296B6777D5319D55ED31 /* Pods-WalletExtensionUI.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = WalletExtensionUI/WalletExtensionUI.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 3DWD24U3GX;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					"AIRGoogleMap*.m",
+					"AIRGMS*.m",
+					"RNMapsGoogle*.m",
+					"RNMapsGoogle*.mm",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WalletExtensionUI/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WalletExtensionUI;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Please allow the access in order to use if for securely login to your account.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.urpay.consumer.sit.IssuerUIExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C1FF5A842C0DB769004F5CA9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 3034C24A07F440CA85FD6F2C /* Pods-WalletExtensionUI.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = WalletExtensionUI/WalletExtensionUI.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 3DWD24U3GX;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					"AIRGoogleMap*.m",
+					"AIRGMS*.m",
+					"RNMapsGoogle*.m",
+					"RNMapsGoogle*.mm",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WalletExtensionUI/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WalletExtensionUI;
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Please allow the access in order to use if for securely login to your account.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.urpay.consumer.sit.IssuerUIExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		C1FF5A942C0DB7A7004F5CA9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = F0731D3A1D852F6B8543D635 /* Pods-WalletExtension.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = WalletExtension/WalletExtension.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 3DWD24U3GX;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					"AIRGoogleMap*.m",
+					"AIRGMS*.m",
+					"RNMapsGoogle*.m",
+					"RNMapsGoogle*.mm",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WalletExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WalletExtensionUI;
+				INFOPLIST_KEY_LSApplicationCategoryType = "$(CURRENT_PROJECT_VERSION)";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Please allow the access in order to use if for securely login to your account.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "$(MARKETING_VERSION)";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.urpay.consumer.sit.IssuerNonUIExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		C1FF5A952C0DB7A7004F5CA9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 4BB0BAB1809C4C50300FD41D /* Pods-WalletExtension.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CODE_SIGN_ENTITLEMENTS = WalletExtension/WalletExtensionRelease.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 3DWD24U3GX;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				EXCLUDED_SOURCE_FILE_NAMES = (
+					"AIRGoogleMap*.m",
+					"AIRGMS*.m",
+					"RNMapsGoogle*.m",
+					"RNMapsGoogle*.mm",
+				);
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = WalletExtension/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = WalletExtensionUI;
+				INFOPLIST_KEY_LSApplicationCategoryType = "$(CURRENT_PROJECT_VERSION)";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Please allow the access in order to use if for securely login to your account.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "$(MARKETING_VERSION)";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.urpay.consumer.sit.IssuerNonUIExtension;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SKIP_INSTALL = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		13B07F931A680F5B00A75B9A /* Build configuration list for PBXNativeTarget "DWP" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				13B07F941A680F5B00A75B9A /* Debug */,
+				13B07F951A680F5B00A75B9A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		83CBB9FA1A601CBA00E9B192 /* Build configuration list for PBXProject "DWP" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				83CBBA201A601CBA00E9B192 /* Debug */,
+				83CBBA211A601CBA00E9B192 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		93198CF92AC1763100F16F2E /* Build configuration list for PBXNativeTarget "DWPWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				93198CFA2AC1763100F16F2E /* Debug */,
+				93198CFB2AC1763100F16F2E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C1FF5A822C0DB769004F5CA9 /* Build configuration list for PBXNativeTarget "WalletExtensionUI" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C1FF5A832C0DB769004F5CA9 /* Debug */,
+				C1FF5A842C0DB769004F5CA9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C1FF5A932C0DB7A7004F5CA9 /* Build configuration list for PBXNativeTarget "WalletExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C1FF5A942C0DB7A7004F5CA9 /* Debug */,
+				C1FF5A952C0DB7A7004F5CA9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		C1E5473F2C3DA3E9004A88B8 /* XCRemoteSwiftPackageReference "url-image" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/dmytro-anokhin/url-image";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.1.1;
+			};
+		};
+		C1E547482C3DA408004A88B8 /* XCRemoteSwiftPackageReference "Kingfisher" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/onevcat/Kingfisher.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 7.12.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C1E547402C3DA3E9004A88B8 /* URLImage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C1E5473F2C3DA3E9004A88B8 /* XCRemoteSwiftPackageReference "url-image" */;
+			productName = URLImage;
+		};
+		C1E547422C3DA3E9004A88B8 /* URLImageStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C1E5473F2C3DA3E9004A88B8 /* XCRemoteSwiftPackageReference "url-image" */;
+			productName = URLImageStore;
+		};
+		C1E547442C3DA3F6004A88B8 /* URLImage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C1E5473F2C3DA3E9004A88B8 /* XCRemoteSwiftPackageReference "url-image" */;
+			productName = URLImage;
+		};
+		C1E547462C3DA3F6004A88B8 /* URLImageStore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C1E5473F2C3DA3E9004A88B8 /* XCRemoteSwiftPackageReference "url-image" */;
+			productName = URLImageStore;
+		};
+		C1E547492C3DA408004A88B8 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C1E547482C3DA408004A88B8 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+		C1E5474B2C3DA411004A88B8 /* Kingfisher */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C1E547482C3DA408004A88B8 /* XCRemoteSwiftPackageReference "Kingfisher" */;
+			productName = Kingfisher;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 83CBB9F71A601CBA00E9B192 /* Project object */;
+}

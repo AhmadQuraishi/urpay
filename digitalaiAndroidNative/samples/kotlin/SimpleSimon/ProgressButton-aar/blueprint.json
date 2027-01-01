@@ -1,0 +1,457 @@
+{
+  "targets": {
+    // Path to AAR file which we want to protect
+    "input": "progressbutton-debug.aar",
+    // Path to output directory
+    "output": "aar-output-a4a/"
+  },
+  "globalConfiguration": {
+    "seed": 12312,
+    "verbosityLevel": {
+      "global": 1
+    },
+    "backgroundPeriodicInvocation": true,
+    "appAware": {
+      //Follow analytics documentation to fill these fields
+      "disable": false,
+      "debug": true,
+      "endpointURL": "auto",
+      "applicationToken": "auto",
+      "uaiUserDefaultsKey": "auto"
+    },
+    "charsetType": "ascii",
+    "dependencyFile": "build/dependencies/debug-dependencies.txt",
+    "nativeGuardsComponent": {
+      "disable": false,
+      "supportedABIs": [
+        "arm64-v8a",
+        "armeabi-v7a",
+        "x86",
+        "x86_64"
+      ]
+    }
+  },
+  "guardConfiguration": {
+    // Code obfuscation guards
+    "renaming": {
+      "disable": false,
+      "renameInResources": true,
+      "renameInNativeLibraries": true,
+      "keepPublicNames": true
+    },
+    "controlFlowFlattening": {
+      "disable": false,
+      "safeMode": true
+    },
+    "staticMemberShuffling": {
+      "disable": false
+    },
+    "annotationEncryption": {
+      "disable": false,
+      "debug": true
+    },
+    "inlining": {
+      "disable": false
+    },
+    "stringEncryption": {
+      "disable": false
+    },
+    "operatorRemoval": {
+      "disable": false
+    },
+    "literalHiding": {
+      "disable": false
+    },
+    "debugInfoStrip": {
+      "disable": false,
+      "exclude": [
+        {
+          "type": "class",
+          "name": "android.*"
+        }
+      ]
+    },
+    "deadCodeInjection": {
+      "disable": false,
+      "targets": [
+        {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.DrawableSpan.*"
+        }
+      ]
+    },
+    "callHiding": {
+      "disable": false,
+      "targets": [
+        {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.DrawableSpan.*"
+        }
+      ]
+    },
+    "resourceEncryption": {
+      "disable": false,
+      "debug": true,
+      "files": [
+        "assets/rhyme.txt",
+        "jni/arm64-v8a/libnative-lib-aar.so",
+        "jni/armeabi-v7a/libnative-lib-aar.so",
+        "jni/x86/libnative-lib-aar.so",
+        "jni/x86_64/libnative-lib-aar.so"
+      ]
+    },
+    "logStrip": {
+      "disable": false,
+      "safeMode": false
+    },
+    "classEncryption": {
+      "disable": false,
+      "debug": true,
+      "targets": [
+        "com.github.razir.progressbutton.EncryptedClass"
+      ]
+    },
+    // Guards checking runtime
+    "debuggerDetection": [
+      {
+        "debug": true,
+        "disable": false,
+        "name": "Debugger detection instance 1",
+        "invocationLocations": [
+          {
+            "type": "method",
+            "name": "com.github.razir.progressbutton.DrawableSpan.draw"
+          }
+        ],
+        "tamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.debuggerDetectionTamperAction"
+        },
+        "nonTamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.debuggerDetectionNonTamperAction"
+        }
+      }
+    ],
+    "rootDetection": [
+      {
+        "disable": false,
+        "debug": true,
+        "name": "Root detection instance 1",
+        "invocationLocations": [
+          {
+            "type": "method",
+            "name": "com.github.razir.progressbutton.DrawableSpan.draw"
+          }
+        ],
+        "tamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.rootDetectionTamperAction",
+          "immediateAction": true
+        },
+        "nonTamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.rootDetectionNonTamperAction",
+          "immediateAction": true
+        }
+      }
+    ],
+    "hookDetection": [
+      {
+        "disable": false,
+        "debug": true,
+        "executeOnBackgroundThread": true,
+        "name": "Hook detection instance 1",
+        "detectLSPosed": true,
+        "detectMethodHooking": {
+          "include": [
+            {
+              "type": "class",
+              "name": "com.github.razir.progressbutton.DrawableSpan"
+            },
+            {
+              "type": "method",
+              "name": "com.github.razir.progressbutton.TamperAction.hookDetectionTamperAction"
+            }
+          ]
+        },
+        "invocationLocations": [
+          {
+            "type": "method",
+            "name": "com.github.razir.progressbutton.DrawableSpan.getSize"
+          }
+        ],
+        "tamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.hookDetectionTamperAction"
+        },
+        "nonTamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.hookDetectionNonTamperAction"
+        }
+      }
+    ],
+    "emulatorDetection": [
+      {
+        "name": "Emulator detection instance 1",
+        "disable": false,
+        "debug": true,
+        "executeOnBackgroundThread": true,
+        "invocationLocations": [
+          {
+            "type": "method",
+            "name": "com.github.razir.progressbutton.DrawableSpan.getSize"
+          }
+        ],
+        "tamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.emulatorDetectionTamperAction"
+        },
+        "nonTamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.emulatorDetectionNonTamperAction"
+        }
+      }
+    ],
+    "checksum": [
+      {
+        "disable": false,
+        "debug": true,
+        "name": "checksum1",
+        "invocationLocations": [
+          {
+            "type": "method",
+            "name": "com.github.razir.progressbutton.DrawableSpan.getSize"
+          }
+        ],
+        "tamperAction": {
+          "immediateAction": false,
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.checksumTamperAction"
+        },
+        "nonTamperAction": {
+          "immediateAction": true,
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.checksumNonTamperAction"
+        }
+      }
+    ],
+    "dynamicInstrumentationDetection": [
+      {
+        "name": "Dynamic instrumentation detection instance 1",
+        "disable": false,
+        "debug": true,
+        "frida": {
+          "detectFridaPresence": {
+            "disablePortScanning": false,
+            "excludePorts": [
+              58668
+            ],
+            "disableEmbeddedBinaryCheck": false,
+            "disableProcessCheck": false,
+            "disableParentCheck": false,
+            "disablePreloadedBinaryCheck": false
+          },
+          "detectMethodHooking": {
+            "include": [
+              {
+                "type": "method",
+                "name": "com.github.razir.progressbutton.AllCapsSpannedTransformationMethod.getTransformation"
+              },
+              {
+                "type": "method",
+                "name": "com.github.razir.progressbutton.DrawableSpan.draw"
+              },
+              {
+                "type": "method",
+                "name": "com.github.razir.progressbutton.DrawableSpan.getSize"
+              },
+              {
+                "type": "class",
+                "name": "com.github.razir.progressbutton.TamperAction"
+              }
+            ]
+          }
+        },
+        "gameGuardian": {},
+        "invocationLocations": [
+          {
+            "type": "method",
+            "name": "com.github.razir.progressbutton.AllCapsSpannedTransformationMethod.getTransformation"
+          }
+        ],
+        "tamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.dynamicInstrumentationDetectionTamperAction"
+        },
+        "nonTamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.dynamicInstrumentationDetectionNonTamperAction"
+        }
+      }
+    ],
+    "resourceVerification": [
+      {
+        "name": "Resource verification instance 1",
+        "disable": false,
+        "debug": true,
+        "invocationLocations": [
+          {
+            "type": "method",
+            "name": "com.github.razir.progressbutton.AllCapsSpannedTransformationMethod.getTransformation"
+          }
+        ],
+        "tamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.resourceVerificationTamperAction"
+        },
+        "nonTamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.resourceVerificationNonTamperAction"
+        },
+        "files": [
+          "assets/rhyme.txt"
+        ]
+      }
+    ],
+    "virtualizationDetection": [
+      {
+        "name": "Virtualization detection instance 1",
+        "disable": false,
+        "debug": true,
+        "executeOnBackgroundThread": true,
+        "invocationLocations": [
+          {
+            "type": "method",
+            "name": "com.github.razir.progressbutton.AllCapsSpannedTransformationMethod.getTransformation"
+          }
+        ],
+        "tamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.virtualizationDetectionTamperAction"
+        },
+        "nonTamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.virtualizationDetectionNonTamperAction"
+        }
+      }
+    ],
+    "protectionIntegrity": [
+      {
+        "name": "Protection integrity instance 1",
+        "disable": false,
+        "debug": true,
+        "executeOnBackgroundThread": true,
+        "invocationLocations": [
+          {
+            "type": "method",
+            "name": "com.github.razir.progressbutton.AllCapsSpannedTransformationMethod.getTransformation"
+          }
+        ],
+        "tamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.protectionIntegrityTamperAction"
+        },
+        "nonTamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.protectionIntegrityNonTamperAction"
+        }
+      }
+    ],
+    "usbDebuggingModeDetection": [
+      {
+        "name": "USB debugging mode detection instance 1",
+        "disable": false,
+        "debug": true,
+        "executeOnBackgroundThread": true,
+        "invocationLocations": [
+          {
+            "type": "method",
+            "name": "com.github.razir.progressbutton.AllCapsSpannedTransformationMethod.getTransformation"
+          }
+        ],
+        "tamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.usbDebuggingModeDetectionTamperAction"
+        },
+        "nonTamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.usbDebuggingModeDetectionNonTamperAction"
+        }
+      }
+    ],
+    "sideloadingDetection": [
+      {
+        "name": "Sideloading detection",
+        "disable": false,
+        "debug": true,
+        "executeOnBackgroundThread": true,
+        "allowedInstallers": [
+          "com.android.vending",
+          "com.sec.android.app.samsungapps"
+        ],
+        "invocationLocations": [
+          {
+            "type": "method",
+            "name": "com.github.razir.progressbutton.AllCapsSpannedTransformationMethod.getTransformation"
+          }
+        ],
+        "tamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.sideloadingDetectionTamperAction"
+        },
+        "nonTamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.sideloadingDetectionNonTamperAction"
+        }
+      }
+    ],
+    "accessibilityServiceDetection": [
+      {
+        "name": "Accessibility service detection instance 1",
+        "disable": false,
+        "debug": true,
+        "executeOnBackgroundThread": true,
+        "allowedServices": [
+          "com.google.android.apps.accessibility.voiceaccess/.JustSpeakService"
+        ],
+        "invocationLocations": [
+          {
+            "type": "method",
+            "name": "com.github.razir.progressbutton.DrawableSpan.draw"
+          }
+        ],
+        "tamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.accessibilityServiceDetectionTamperAction"
+        },
+        "nonTamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.accessibilityServiceDetectionNonTamperAction"
+        }
+      }
+    ],
+    "bootloaderIntegrity": [
+      {
+        "name": "Bootloader integrity instance 1",
+        "disable": false,
+        "debug": true,
+        "executeOnBackgroundThread": true,
+        "invocationLocations": [
+          {
+            "type": "method",
+            "name": "com.github.razir.progressbutton.DrawableSpan.draw"
+          }
+        ],
+        "tamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.bootloaderIntegrityTamperAction"
+        },
+        "nonTamperAction": {
+          "type": "method",
+          "name": "com.github.razir.progressbutton.TamperAction.bootloaderIntegrityNonTamperAction"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "project_info": {
+    "project_number": "575978084305",
+    "firebase_url": "https://urpay-np101-default-rtdb.firebaseio.com",
+    "project_id": "urpay-np101",
+    "storage_bucket": "urpay-np101.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:575978084305:android:2cdaf1b16132216ff332f0",
+        "android_client_info": {
+          "package_name": "com.urpay.consumer"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "575978084305-ct3nfn2jnmktnso853pdcf1igmp5c88d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwyR6UQc868ux121acMYeTfQIKNitZJ-o"
+        },
+        {
+          "current_key": "AIzaSyDj3U-cM5POmM7Vu3pjmtW9lvFXcTrP4nM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "575978084305-ct3nfn2jnmktnso853pdcf1igmp5c88d.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "575978084305-0mmud12r1dglvvu26k0fgqprf0oa4528.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.urpay.consumer"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:575978084305:android:a7663472f537af45f332f0",
+        "android_client_info": {
+          "package_name": "com.urpay.consumer.beta"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "575978084305-ct3nfn2jnmktnso853pdcf1igmp5c88d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwyR6UQc868ux121acMYeTfQIKNitZJ-o"
+        },
+        {
+          "current_key": "AIzaSyDj3U-cM5POmM7Vu3pjmtW9lvFXcTrP4nM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "575978084305-ct3nfn2jnmktnso853pdcf1igmp5c88d.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "575978084305-0mmud12r1dglvvu26k0fgqprf0oa4528.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.urpay.consumer"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:575978084305:android:7f52a43b4534300af332f0",
+        "android_client_info": {
+          "package_name": "com.urpay.consumer.sit"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "575978084305-ct3nfn2jnmktnso853pdcf1igmp5c88d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwyR6UQc868ux121acMYeTfQIKNitZJ-o"
+        },
+        {
+          "current_key": "AIzaSyDj3U-cM5POmM7Vu3pjmtW9lvFXcTrP4nM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "575978084305-ct3nfn2jnmktnso853pdcf1igmp5c88d.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "575978084305-0mmud12r1dglvvu26k0fgqprf0oa4528.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.urpay.consumer"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:575978084305:android:21c38665600f6bb2f332f0",
+        "android_client_info": {
+          "package_name": "com.urpay.merchant"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "575978084305-ct3nfn2jnmktnso853pdcf1igmp5c88d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwyR6UQc868ux121acMYeTfQIKNitZJ-o"
+        },
+        {
+          "current_key": "AIzaSyDj3U-cM5POmM7Vu3pjmtW9lvFXcTrP4nM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "575978084305-ct3nfn2jnmktnso853pdcf1igmp5c88d.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "575978084305-0mmud12r1dglvvu26k0fgqprf0oa4528.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.urpay.consumer"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:575978084305:android:32931880e1da503af332f0",
+        "android_client_info": {
+          "package_name": "com.urpay.merchant.beta"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "575978084305-ct3nfn2jnmktnso853pdcf1igmp5c88d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwyR6UQc868ux121acMYeTfQIKNitZJ-o"
+        },
+        {
+          "current_key": "AIzaSyDj3U-cM5POmM7Vu3pjmtW9lvFXcTrP4nM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "575978084305-ct3nfn2jnmktnso853pdcf1igmp5c88d.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "575978084305-0mmud12r1dglvvu26k0fgqprf0oa4528.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.urpay.consumer"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:575978084305:android:07be93d62dc93d50f332f0",
+        "android_client_info": {
+          "package_name": "com.urpay.merchant.sit"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "575978084305-ct3nfn2jnmktnso853pdcf1igmp5c88d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBwyR6UQc868ux121acMYeTfQIKNitZJ-o"
+        },
+        {
+          "current_key": "AIzaSyDj3U-cM5POmM7Vu3pjmtW9lvFXcTrP4nM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "575978084305-ct3nfn2jnmktnso853pdcf1igmp5c88d.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "575978084305-0mmud12r1dglvvu26k0fgqprf0oa4528.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.urpay.consumer"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

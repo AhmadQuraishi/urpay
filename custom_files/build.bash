@@ -1,0 +1,16 @@
+cp './fhp/build.gradle' '../node_modules/group-ib-fp/android/build.gradle'
+cp './fhp/fhp.gradle' '../node_modules/group-ib-fp/android/fhp.gradle'
+cp './fhp/FPEventEmitter.m' '../node_modules/group-ib-fp/ios/FPEventEmitter.m'
+cp './rn-scratch-card.podspec' '../node_modules/rn-scratch-card/rn-scratch-card.podspec'
+cp './react-native-vpn-status.podspec' '../node_modules/react-native-vpn-status/react-native-vpn-status.podspec'
+cp './react-native-restart.podspec' '../node_modules/react-native-restart/react-native-restart.podspec'
+cp './tabs/RNSTabBarController.h' '../node_modules/react-native-screens/ios/tabs/host/RNSTabBarController.h'
+cp './tabs/RNSTabBarController.mm' '../node_modules/react-native-screens/ios/tabs/host/RNSTabBarController.mm'
+
+# cp './hivecfm/authService.ts' '../node_modules/@hivecfm/react-native-hivecfm/src/services/authService.ts'
+# cp './rn-payments/PaymentRequest/index.js' '../node_modules/react-native-payments/js/PaymentRequest/index.js'
+# cp './react-native-boost/boost.podspec' '../node_modules/react-native/third-party-podspecs/boost.podspec'
+#cp './reanimated/initializers.ts' '../node_modules/react-native-reanimated/src/reanimated2/initializers.ts'
+# solution  https://github.com/invertase/react-native-firebase/issues/7816
+# cp './@react-native-firebase/ReactNativeFirebaseAuthModule.java' '../node_modules/@react-native-firebase/auth/android/src/main/java/io/invertase/firebase/auth/ReactNativeFirebaseAuthModule.java'
+# cp './react-native-payments/ReactNativePayments.m' '../node_modules/react-native-payments/ios/ReactNativePayments.m'

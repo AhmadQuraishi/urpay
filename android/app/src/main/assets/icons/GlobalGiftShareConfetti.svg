@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" width="24.7078" height="25.9033" viewBox="0 0 24.7078 25.9033" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Confetti Vector" clip-path="url(#clip0_0_258)">
+<path id="Vector" d="M3.1881 0.797024C8.23592 2.65675 14.2136 7.70457 21.1211 15.9405C22.7152 17.5345 23.2465 19.2614 22.7152 21.1211L14.745 25.1063C12.8852 24.8406 11.5569 22.9809 10.7598 19.5271C8.10308 14.4793 4.91498 11.2912 1.19554 9.9628C-0.398512 9.16578 -0.398512 7.70457 1.19554 5.57917L3.1881 0.797024Z" fill="url(#paint0_linear_0_258)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_258" x1="0" y1="0.797024" x2="24.2669" y2="23.6715" gradientUnits="userSpaceOnUse">
+<stop stop-color="#388BFF"/>
+<stop offset="1" stop-color="#6AC9FF"/>
+</linearGradient>
+<clipPath id="clip0_0_258">
+<rect width="24.7078" height="25.9033" fill="white"/>
+</clipPath>
+</defs>
+</svg>

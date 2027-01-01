@@ -1,0 +1,302 @@
+{
+  "0001": {
+    "code": "0001",
+    "supportedCardTypes": ["DIGITAL", "PHYSICAL"],
+    "name": "platinum",
+    "title": "PlatinumCard.Header",
+    "message": "neopCards.ExploreC.Des1",
+    "priority": 1,
+    "enabled": true,
+    "backgorundGradient": {
+      "start": "#152b99",
+      "end": "#4880f7"
+    },
+    "icons": {
+      "topRightIcon": "UrPayLogo",
+      "topLeftIcon": null,
+      "bottomRightIcon": "VisaLogoCard"
+    },
+    "images": {
+      "cardUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0001%20-%20Platinum%2Fplatinum-card.png?alt=media&token=34aaf0ce-f2de-4c68-87b9-74fa50c327eb",
+      "benefitsUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0001%20-%20Platinum%2Fv2%2FPlatinum.png?alt=media&token=32a4e94a-2404-47d5-845d-96fb4d89d8a2",
+      "issuanceFGUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0001%20-%20Platinum%2Fv2%2FPlatinum%20(vertical).png?alt=media&token=b031fbed-5dd9-4b9d-8c94-044d483d31a2",
+      "issuanceBGUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0001%20-%20Platinum%2Fplatinum-issuance-bg.png?alt=media&token=65cb8501-bc02-4524-94fc-507cb252bc23"
+    },
+    "benefits": [
+      {
+        "title": "neopCards.PlatBenift.Title1",
+        "description": "neopCards.PlatBenift.Des1",
+        "icon": "cashbackGame"
+      },
+      {
+        "title": "neopCards.PlatBenift.Title2",
+        "description": "neopCards.PlatBenift.Des2",
+        "icon": "zeroFees"
+      },
+      {
+        "title": "neopCards.PlatBenift.Title3",
+        "description": "neopCards.PlatBenift.Des3",
+        "icon": "multipay"
+      },
+      {
+        "title": "neopCards.PlatBenift.Title4",
+        "description": "neopCards.PlatBenift.Des4",
+        "icon": "choice"
+      },
+      {
+        "title": "neopCards.PlatBenift.Title5",
+        "description": "neopCards.PlatBenift.Des5",
+        "icon": "applicationOffers"
+      }
+    ]
+  },
+  "0003": {
+    "code": "0003",
+    "supportedCardTypes": ["DIGITAL", "PHYSICAL"],
+    "name": "Mada",
+    "title": "MadaCard.Header",
+    "message": "neopCards.ExploreC.Des3",
+    "priority": 2,
+    "enabled": true,
+    "backgorundGradient": {
+      "start": "#243ff5",
+      "end": "#6ec4fa"
+    },
+    "icons": {
+      "topRightIcon": "UrPayLogo",
+      "topLeftIcon": null,
+      "bottomRightIcon": "MadaLogoCard"
+    },
+    "images": {
+      "cardUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0003%20-%20Mada%2Fmada-card.png?alt=media&token=db768cd9-2681-4c55-bab6-4c36794c9115",
+      "benefitsUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0003%20-%20Mada%2Fv2%2FMada.png?alt=media&token=78bba734-d384-4b96-bc3d-3029806af194",
+      "issuanceFGUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0003%20-%20Mada%2Fv2%2FMada%20(vertical).png?alt=media&token=7eeeb8e0-6f39-4271-a62a-06cf9e12e41a",
+      "issuanceBGUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0003%20-%20Mada%2Fv2%2FMada%20(vertical).png?alt=media&token=7eeeb8e0-6f39-4271-a62a-06cf9e12e41a"
+    },
+    "benefits": [
+      {
+        "title": "neopCards.MadaBenift.Title1",
+        "description": "neopCards.MadaBenift.Des1",
+        "icon": "convenience"
+      },
+      {
+        "title": "neopCards.MadaBenift.Title2",
+        "description": "neopCards.MadaBenift.Des2",
+        "icon": "zeroFees"
+      },
+      {
+        "title": "neopCards.MadaBenift.Title3",
+        "description": "neopCards.MadaBenift.Des3",
+        "icon": "multipay"
+      },
+      {
+        "title": "neopCards.MadaBenift.Title4",
+        "description": "neopCards.MadaBenift.Des4",
+        "icon": "choice"
+      },
+      {
+        "title": "neopCards.MadaBenift.Title5",
+        "description": "neopCards.MadaBenift.Des5",
+        "icon": "applicationOffers"
+      }
+    ]
+  },
+  "0004": {
+    "code": "0004",
+    "supportedCardTypes": ["DIGITAL", "PHYSICAL"],
+    "name": "Signature",
+    "title": "SignatureCard.Header",
+    "message": "neopCards.ExploreC.Des2",
+    "priority": 3,
+    "enabled": true,
+    "backgorundGradient": {
+      "start": "#0a1747",
+      "end": "#3e53b5"
+    },
+    "icons": {
+      "topRightIcon": "UrPayLogo",
+      "topLeftIcon": null,
+      "bottomRightIcon": "VisaLogoCard"
+    },
+    "images": {
+      "cardUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0004%20-%20Signature%2Fsignature-card.png?alt=media&token=94d919e4-3fc9-4fea-abe0-df54132bc924",
+      "benefitsUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0004%20-%20Signature%2Fv2%2FSignature.png?alt=media&token=10dea650-7f9b-4216-8bd7-d359a689da39",
+      "issuanceFGUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0004%20-%20Signature%2Fv2%2FSignature%20(vertical).png?alt=media&token=9009dcfd-3339-4797-b49b-f4bd7cf4a205",
+      "issuanceBGUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0004%20-%20Signature%2Fsignature-issuance-bg.jpg?alt=media&token=f2c1d488-9928-42ab-81a0-94e131d698a3"
+    },
+    "benefits": [
+      {
+        "title": "neopCards.SignBenift.Title1",
+        "description": "neopCards.SignBenift.Des1",
+        "icon": "airportLounge"
+      },
+      {
+        "title": "neopCards.SignBenift.Title2",
+        "description": "neopCards.SignBenift.Des2",
+        "icon": "visaConcierge"
+      },
+      {
+        "title": "neopCards.SignBenift.Title3",
+        "description": "neopCards.SignBenift.Des3",
+        "icon": "cashback"
+      },
+      {
+        "title": "neopCards.SignBenift.Title4",
+        "description": "neopCards.SignBenift.Des4",
+        "icon": "zeroFees"
+      },
+      {
+        "title": "neopCards.SignBenift.Title5",
+        "description": "neopCards.SignBenift.Des5",
+        "icon": "multipay"
+      },
+      {
+        "title": "neopCards.SignBenift.Title6",
+        "description": "neopCards.SignBenift.Des6",
+        "icon": "choice"
+      },
+      {
+        "title": "neopCards.SignBenift.Title7",
+        "description": "neopCards.SignBenift.Des7",
+        "icon": "applicationOffers"
+      }
+    ]
+  },
+  "0009": {
+    "code": "0009",
+    "supportedCardTypes": ["DIGITAL", "PHYSICAL"],
+    "name": "MADA-Bracelet",
+    "title": "neopCards.ExploreC.Title4",
+    "message": "neopCards.ExploreC.Des4",
+    "priority": 5,
+    "enabled": true,
+    "backgorundGradient": {
+      "start": "#001B93",
+      "end": "#2259FF"
+    },
+    "backgorundGradientBLUE": {
+      "start": "#001B93",
+      "end": "#2259FF"
+    },
+    "backgorundGradientPINK": {
+      "start": "#6B214E",
+      "end": "#EA56AF"
+    },
+    "icons": {
+      "topRightIcon": "UrPayLogo",
+      "topLeftIcon": null,
+      "bottomRightIcon": "MadaLogoCard"
+    },
+    "images": {
+      "cardUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0009%20-%20Barcelet%20Mada%2Fv2%2Fbracelet-card-blue.png?alt=media&token=06c654f0-0447-434d-ad49-2f3f1cd5fe1e",
+      "cardUrlPINK": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0009%20-%20Barcelet%20Mada%2Fv2%2Fbracelet-card-pink.png?alt=media&token=1c40166f-ca51-4c51-a90c-529c4ac59f37",
+      "cardUrlBLUE": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0009%20-%20Barcelet%20Mada%2Fv2%2Fbracelet-card-blue.png?alt=media&token=06c654f0-0447-434d-ad49-2f3f1cd5fe1e",
+      "benefitsUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0009%20-%20Barcelet%20Mada%2Fv2%2Fbracelet-benefits.png?alt=media&token=63a55fed-36d1-4e25-898b-0af6fe294140",
+      "issuanceFGUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0009%20-%20Barcelet%20Mada%2Fv2%2Fbracelet-issuance-fg.png?alt=media&token=7996dddd-3560-4d9d-880d-e8ebfd107fa1",
+      "issuanceBGUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0009%20-%20Barcelet%20Mada%2Fbracelet-issuance-bg.jpg?alt=media&token=f8493e30-a2ab-449f-8a04-6c0c8cea08fe"
+    },
+    "issuanceOptions": [
+      {
+        "colors": {
+          "default": "#2259FF",
+          "light": "#527DFF"
+        },
+        "label": "Cards.BraceletC.Label1",
+        "value": "BLUE",
+        "image": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0009%20-%20Barcelet%20Mada%2Fv2%2Fbracelet-options-blue.png?alt=media&token=b1fcb85f-e3bf-4610-9903-9e08fd6f50ed"
+      },
+      {
+        "colors": {
+          "default": "#FFABBF",
+          "light": "#FFD9E2"
+        },
+        "label": "Cards.BraceletC.Label2",
+        "value": "PINK",
+        "image": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0009%20-%20Barcelet%20Mada%2Fv2%2Fbracelet-options-pink.png?alt=media&token=f33dc72e-3f85-4a1e-90fe-2a67a91f6143"
+      }
+    ],
+    "benefits": [
+      {
+        "title": "neopCards.BraceletBenift.Title1",
+        "description": "neopCards.BraceletBenift.Des1",
+        "icon": "secureTransaction"
+      },
+      {
+        "title": "neopCards.BraceletBenift.Title2",
+        "description": "neopCards.BraceletBenift.Des2",
+        "icon": "cardBenefits#user"
+      },
+      {
+        "title": "neopCards.BraceletBenift.Title3",
+        "description": "neopCards.BraceletBenift.Des3",
+        "icon": "benefits"
+      },
+      {
+        "title": "neopCards.BraceletBenift.Title4",
+        "description": "neopCards.BraceletBenift.Des4",
+        "icon": "multipay"
+      },
+      {
+        "title": "neopCards.BraceletBenift.Title5",
+        "description": "neopCards.BraceletBenift.Des5",
+        "icon": "bracelet"
+      },
+      {
+        "title": "neopCards.BraceletBenift.Title7",
+        "description": "neopCards.BraceletBenift.Des7",
+        "icon": "applicationOffers"
+      }
+    ]
+  },
+  "0011": {
+    "pageKey": "PG111245",
+    "supportedCardTypes": ["DIGITAL"],
+    "code": "0011",
+    "name": "STA",
+    "priority": 3,
+    "enabled": true,
+    "title": "CardsNUI.STA.Title",
+    "message": "CardsNUI.AddSTA.Description",
+    "backgorundGradient": {
+      "start": "#5A3D6E",
+      "end": "#AE411B"
+    },
+    "icons": {
+      "topLeftIcon": "UrPayLogo",
+      "topRightIcon": "VisaPlatinumCardLogo"
+    },
+    "images": {
+      "cardUrlDisabled": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0011%20-%20STA%2Fsta-card-disabled.png?alt=media&token=ee906802-c2e9-4e85-9892-c10f4d947ec8",
+      "cardUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0011%20-%20STA%2Fsta-card.png?alt=media&token=0a447b5c-d13b-406e-a4b6-10b5c4fa3518",
+      "benefitsUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0011%20-%20STA%2Fsta-benefits.png?alt=media&token=534d7e2c-5055-486a-a0ef-060c1b90bb21",
+      "issuanceFGUrl": "https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/cards%2F0011%20-%20STA%2Fsta-issuance-fg.png?alt=media&token=2dd26b5a-9e3c-4a78-91d4-b4e4c0496964"
+    },
+    "benefits": [
+      {
+        "title": "CardsNUI.STA.Section1",
+        "description": "neopCards.STABenef.Des1",
+        "icon": "cashbackGame"
+      },
+      {
+        "title": "neopCards.STABenef.Label1",
+        "description": "neopCards.STABenef.Des2",
+        "icon": "zeroFees"
+      },
+      {
+        "title": "CardsNUI.STA.Section3",
+        "description": "neopCards.STABenef.Des3",
+        "icon": "multipay"
+      },
+      {
+        "title": "neopCards.STABenef.Label2",
+        "description": "neopCards.STABenef.Des4",
+        "icon": "secureTransaction"
+      },
+      {
+        "title": "neopCards.STABenef.Label3",
+        "description": "neopCards.STABenef.Des5",
+        "icon": "secureTransaction"
+      }
+    ]
+  }
+}

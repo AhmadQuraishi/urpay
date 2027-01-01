@@ -1,0 +1,14 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_270_67429)">
+<rect width="24" height="24" rx="12" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-4 18H28V24H-4V18Z" fill="#55BA07"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-4 6H28V18H-4V6Z" fill="#1D1D1D"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-4 0H28V6H-4V0Z" fill="#E11C1B"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M11.7976 15.0659C10.0055 14.6955 9.54055 13.7578 9.55975 12.3114C9.55975 10.7808 10.3657 9.23167 11.7793 9.06231C13.193 8.89295 14.3508 9.42027 14.9577 10.1561C14.4501 8.15862 12.7685 7.94015 11.4774 7.94015C9.53364 7.92316 7.54004 9.4002 7.54004 12.1787C7.54004 14.5994 9.29729 16.4194 11.5335 16.4644C14.3293 16.4644 14.7669 14.5338 14.8473 13.8761C14.6856 13.9921 14.5352 14.1305 14.3808 14.2727C13.8186 14.7902 13.2035 15.3565 11.7976 15.0659ZM16.2631 11.2912L14.9392 11.7078L16.4217 12.2879L16.2153 13.8419L17.2201 12.7726L18.678 13.0728L17.6929 11.921L18.565 10.744L17.3474 11.0009L16.4871 10.0287L16.2631 11.2912Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_270_67429">
+<rect width="24" height="24" rx="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>

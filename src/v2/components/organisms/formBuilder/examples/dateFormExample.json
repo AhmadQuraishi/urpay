@@ -1,0 +1,59 @@
+{
+    "id": "loan-application-form",
+    "title": "",
+    "description": "",
+    "sections": [
+        {
+            "name": "personal-info",
+            "title": "Pay Salary",
+            "description": "Enter Details",
+            "order": 1,
+            "fields": [
+                {
+                    "name": "paymantAmount",
+                    "label": "Paymant Amount",
+                    "type": "number",
+                    "required": true,
+                    "validation": [
+                        {
+                            "type": "min",
+                            "value": 1000,
+                            "message": "Minimum loan amount is $1,000"
+                        },
+                        {
+                            "type": "max",
+                            "value": 100000,
+                            "message": "Maximum loan amount is $100,000"
+                        }
+                    ],
+                    "order": 1
+                },
+                {
+                    "name": "purposeOfPayment",
+                    "label": "Purpose Of Payment",
+                    "type": "select",
+                    "required": true,
+                    "validation": [
+                        {
+                            "label": "OverTime",
+                            "value": "overtime"
+                        },
+                        {
+                            "label": "salary",
+                            "value": "Salary"
+                        }
+                    ],
+                    "order": 2
+                },
+                {
+                    "id": "notes",
+                    "name": "notes",
+                    "label": "notes",
+                    "type": "textarea",
+                    "required": false,
+                    "order": 4
+                }
+            ]
+        }
+    ]
+}

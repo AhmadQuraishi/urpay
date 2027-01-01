@@ -1,0 +1,166 @@
+plugins {
+    id 'com.android.application'
+    id 'ai.digital.protect-android'
+}
+
+android {
+    compileSdk 35
+    buildToolsVersion "35.0.0"
+
+    defaultConfig {
+        namespace "ai.digital.sample"
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+
+            // if you don't want to define signing config for every flavor
+            // you can just declare it for specific build type
+            //signingConfig = signingConfigs.debug
+        }
+    }
+
+
+    flavorDimensions "version"
+    productFlavors {
+        dev {
+            dimension "version"
+            // signing can be declared for any build flavor
+            // you can use any signing config you want, but it must be declared in signingConfigs
+            signingConfig = signingConfigs.debug
+        }
+        prod {
+            dimension "version"
+            signingConfig = signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    buildFeatures {
+        viewBinding true
+    }
+}
+
+dependencies {
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.9.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation 'androidx.navigation:navigation-fragment:2.5.3'
+    implementation 'androidx.navigation:navigation-ui:2.5.3'
+}
+
+// Protection plugin configuration
+protectAndroid {
+    // Configure protection for different build variants
+    buildVariants {
+        debug {
+            // Optional: disable plugin
+            disabled false
+
+            // Optional: path to keepSignatures file
+            keepSignatures '../proguard.txt'
+
+            // Optional: path to protect-android binary
+            // If not specified, protect-android will be searched in plugin directory
+            // or in PROTECT_ANDROID_ROOT environment variable defined directory
+            protectAndroid '../../../bin/protect-android'
+
+            // Optional: seed to use. If not provided, random seed will be used
+            seed 42
+
+            // Optional: path to blueprint file for each target
+            // If blueprint closure is not specified, protection will be applied with zero configuration
+            blueprint {
+                apk '../blueprint.json'
+                aab '../blueprint-aab.json'
+            }
+
+            // Optional: log protection information to file
+            log 'mylog-debug.txt'
+
+            // Optional: finalizer files for protected AAR finalization
+            //finalizationFiles  "path/to/file.fin", "path/to/file2.fin"
+
+            // Optional: License Ephemeral Token
+            //licenseEphemeralToken ''
+
+            // Optional: license region, available options: Europe/NorthAmerica. NorthAmerica is the default
+            // licenseRegion 'Europe'
+
+            // Optional: sets minimum SDK version
+            //forceMinSdk 22
+
+            // Optional: if true, adds to blueprint an signing certificate hash from
+            // certificate that gradle uses to sign the app. False by default
+            // addGradleSigningCertificateHash true
+
+            // Optional: if true, the integration with Digital.ai Continuous Testing (CT) shall be enabled
+            // Switched off by default
+            // enableCTIntegration true
+        }
+
+        release {
+            // Optional: disable plugin
+            disabled false
+
+            keepSignatures '../proguard.txt'
+
+            // Optional: path to protect-android binary
+            // If not specified, protect-android will be searched in plugin directory
+            // or in PROTECT_ANDROID_ROOT environment variable defined directory
+            protectAndroid '../../../bin/protect-android'
+
+            // Optional: seed to use. If not provided, random seed will be used
+            seed 301
+
+            // Optional: path to blueprint file for each target
+            // If blueprint closure is not specified, protection will be applied with zero configuration
+            blueprint {
+                apk '../blueprint.json'
+                aab '../blueprint-aab.json'
+            }
+
+            // Optional: log protection information to file
+            log 'mylog-release.txt'
+
+            // Optional: finalizer files for protected AAR finalization
+            //finalizationFiles  "path/to/file.fin", "path/to/file2.fin"
+
+            // Optional: License Ephemeral Token
+            //licenseEphemeralToken ''
+
+            // Optional: license region, available options: Europe/NorthAmerica. NorthAmerica is the default
+            // licenseRegion 'Europe'
+
+            // Optional: sets minimum SDK version
+            //forceMinSdk 24
+
+            // Optional: if true, adds to blueprint an signing certificate hash from
+            // certificate that gradle uses to sign the app. False by default
+            // addGradleSigningCertificateHash true
+
+            // Optional: if true, the integration with Digital.ai Continuous Testing (CT) shall be enabled
+            // Switched off by default
+            // enableCTIntegration true
+        }
+
+        // if you don't need special protection configuration for your flavor/custom build,
+        // you can always reuse existing protection configurations. Eg (debug, release)
+        devRelease { initWith(release) }
+        devDebug { initWith(debug) }
+
+        prodRelease { initWith(release) }
+        prodDebug { initWith(debug) }
+    }
+}

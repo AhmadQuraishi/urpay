@@ -1,0 +1,52 @@
+Description:
+The purpose of this sample is to show how to protect Android Library and/or Android Application written in Kotlin.
+
+Android Library:
+It's a UI library which allows the user to have buttons showing progress
+
+Android Application:
+Application has two screens: login screen and congrats screen. Login screen asks user to enter the password and congrats screen prints a poem string coming from native library.
+
+Follow documentation to build and install Android App Protection before protecting samples
+
+Android Library build and protection:
+1) Navigate to ProgressButton-aar directory and build Library
+	cd ProgressButton-aar
+	./gradlew build
+
+2) Adjust in "blueprint.json" file the "input" and "output" options in "targets" to reflect your paths
+
+3) Execute:
+	protect-android -b blueprint.json
+4) Move protected Library to SimpleSimon-app/app/libs directory under name 'progressbutton-debug.aar'
+If you don't want to build and/or protect Android Library Android Application has a prebuilt unprotected Library included in 'SimpleSimon-app/app/libs'
+
+Android Application build and/or protection:
+1) Navigate to SimpleSimon-app directory and build app:
+	cd SimpleSimon-app
+	1a) For Application:
+	    ./gradlew clean build
+    1b) For AAB:
+        ./gradlew clean build bundle
+
+2) Adjust in "blueprint.json" and/or "blueprint-aab.json" files the "input" and "output" options in "targets" to reflect your paths
+
+3) If you want to protect built Application with protected Android Library inside:
+	3a) unzip the protected Android Library and copy path to "aap.fin" file
+	3b) execute:
+		protect-android -b blueprint.json --fin <path-to-fin-file>
+		OR for AAB mode:
+		protect-android -b blueprint-aab.json --fin <path-to-fin-file>
+
+Alternatively:
+3) If you want to protect built Application with unprotected Library:
+    execute:
+        protect-android -b blueprint.json
+        OR for AAB mode:
+        protect-android -b blueprint-aab.json
+
+If Guards/techniques requiring finalization were used during Android Library protection the
+following steps are required after integrating the protected Android Library into an Application:
+1) Navigate to directory where the final Application can be found
+2) Execute:
+	finalizer -i <path-to-final-apk-file> -f <path-to-fin-file> -o <output-directory-of-finalization>

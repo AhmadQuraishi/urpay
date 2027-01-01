@@ -1,0 +1,80 @@
+export const QATTA_GROUP = Object.freeze({
+  APARTMENT: 'APARTMENT',
+  ESTRAHA: 'ESTRAHA',
+  FAMILY: 'FAMILY',
+  OTHER: 'OTHER',
+  TRIP: 'TRIP',
+});
+
+export const EXPENSE_SPLIT_METHOD = Object.freeze({
+  EQUALLY: 'EQUALLY',
+  MANUALLY: 'MANUALLY',
+  PERCENTAGE: 'PERCENTAGE',
+  SHARES: 'SHARES',
+});
+
+export const CLOSE_EXPENDSE_GROUP_STATUS = Object.freeze({
+  CLOSED: 'closed',
+  TO_BE_CLOSED: 'to-be-closed',
+});
+
+export const MEMBER_STATUS = Object.freeze({
+  ACTIVE: 'ACTIVE',
+  ALL: 'ALL',
+  INACTIVE: 'INACTIVE',
+});
+
+export const EXPENSE_GROUPS_BALLANCE_OUTPUT = Object.freeze({
+  ALL_WITH_BALANCE: 'ALL_WITH_BALANCE',
+  ALL_WITH_MEMBERS: 'ALL_WITH_MEMBERS',
+  OWNED_ONLY: 'OWNED_ONLY',
+});
+
+export const GROUP_EXPENSE_SHARES_OUTPUT = Object.freeze({
+  WITHOUT_SHARES: 'WITHOUT_SHARES',
+  WITH_SHARES: 'WITH_SHARES',
+});
+
+export const GROUP_STATUS = Object.freeze({
+  ACTIVE: 'ACTIVE',
+  CLOSED: 'CLOSED',
+  INACTIVE: 'INACTIVE',
+  TO_BE_CLOSED: 'TO_BE_CLOSED',
+});
+
+export const GROUP_STATUS_CATEGORY = Object.freeze({
+  ACTIVE: 'ACTIVE',
+  CLOSED: 'CLOSED',
+});
+
+export const EXPENCE_GROUP_BALANCE_RECORD = Object.freeze({
+  BALANCED: 'BALANCED',
+  OWD: 'OWD',
+  OWS: 'OWS',
+  ALL: 'ALL',
+});
+
+export const EXPENSE_SETTELMENT = Object.freeze({
+  SINGLE: 'SINGLE',
+  MULTIPLE: 'MULTIPLE',
+});
+
+export const EXPENSE_STATUSE = Object.freeze({
+  REJECTED: 'REJECTED',
+  SETTLED: 'SETTLED',
+  UNSETTLED: 'UNSETTLED',
+});
+export const SHARE_STATUSE = Object.freeze({
+  REJECTED: 'REJECTED',
+  SETTLED_MANUALLY: 'SETTLED_MANUALLY',
+  SETTLED_PAID: 'SETTLED_PAID',
+  UNSETTLED: 'UNSETTLED',
+  UNSETTLED_FAILED: 'UNSETTLED_FAILED',
+  UNSETTLED_INITIATED: 'UNSETTLED_INITIATED',
+});
+
+export const SHARE_STATUSE_CATEGORY = Object.freeze({
+  REJECTED: 'REJECTED',
+  SETTLED: 'SETTLED',
+  UNSETTLED: 'UNSETTLED',
+});

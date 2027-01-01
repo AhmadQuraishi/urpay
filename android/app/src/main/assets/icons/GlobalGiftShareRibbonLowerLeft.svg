@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" width="171.36" height="227.152" viewBox="0 0 171.36 227.152" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Lower Left Ribbon" clip-path="url(#clip0_0_386)">
+<path id="Vector" d="M0 0C96.4399 13.5494 170.563 84.8831 154.224 161.397C145.457 194.474 131.509 212.407 117.163 227.152H58.1828C79.3039 199.256 89.6652 180.925 93.6504 157.811C102.418 102.418 52.6036 72.9277 0 63.762V0Z" fill="url(#paint0_linear_0_386)" stroke-width="0.797024" stroke="#A1DFFF"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_386" x1="0" y1="0" x2="212.246" y2="146.221" gradientUnits="userSpaceOnUse">
+<stop stop-color="#92DAFF"/>
+<stop offset="0.36" stop-color="#287AFF"/>
+<stop offset="1" stop-color="#0645FF"/>
+</linearGradient>
+<clipPath id="clip0_0_386">
+<rect width="171.36" height="227.152" fill="white"/>
+</clipPath>
+</defs>
+</svg>

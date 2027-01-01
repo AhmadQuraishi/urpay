@@ -1,0 +1,614 @@
+# Author: DWP Developer
+
+stages: #used to define stages that can be used by jobs and is defined globally
+  - lintCheck
+  - prepareProdEnv
+  - productionBuild
+  - productionBuildAPK
+  - sitBuild
+  - sitBuildAPK
+  - betaBuild
+  - productionUploadBuild
+  - sitUploadBuild
+  - betaUploadBuild
+
+variables:
+  #Set up environment values
+  LC_ALL: 'en_US.UTF-8'
+  LANG: 'en_US.UTF-8'
+  FIREBASE_TOKEN: $FIREBASE_TOKEN
+  IOS_FIREBASE_SECRET: $IOS_FIREBASE_SECRET
+  ANDROID_FIREBASE_SECRET: $ANDROID_FIREBASE_SECRET
+  KEY_STORE_PASSWORD: $KEY_STORE_PASSWORD
+  KEY_STORE_ALIAS: $KEY_STORE_ALIAS
+  CODEPUSH_PRODUCTION_ANDROID_DEPLOYMENT_KEY: $CODEPUSH_PRODUCTION_ANDROID_DEPLOYMENT_KEY
+  CODEPUSH_PRODUCTION_IOS_DEPLOYMENT_KEY: $CODEPUSH_PRODUCTION_IOS_DEPLOYMENT_KEY
+  CODEPUSH_SIT_ANDROID_DEPLOYMENT_KEY: $CODEPUSH_SIT_ANDROID_DEPLOYMENT_KEY
+  CODEPUSH_SIT_IOS_DEPLOYMENT_KEY: $CODEPUSH_SIT_IOS_DEPLOYMENT_KEY
+  CODEPUSH_SERVER_URL: $CODEPUSH_SERVER_URL
+  CODEPUSH_ACCESS_KEY: $CODEPUSH_ACCESS_KEY
+  CODEPUSH_ANDROID_APP_NAME: DWP-Android
+  CODEPUSH_IOS_APP_NAME: DWP-iOS
+  CODEPUSH_PRODUCTION_DEPLOYMENT_NAME: Production
+  CODEPUSH_SIT_DEPLOYMENT_NAME: Staging
+  # CODEPUSH_SIT_REGRESSION_DEPLOYMENT_NAME: Regression
+
+# Define the setup script using an anchor
+.setup_script: &setup_script
+  - FULL_PATH="$(pwd)"
+  - echo "FULL_PATH is $FULL_PATH"
+  - cd digitalAi/bluePrint
+  - grep '"input":["file-path-dynamic"]' digitalAi.json || echo "Placeholder not found!"
+  - 'sed -i "" "s|\"ignorePaths\": *\"ignore_paths\"|\"ignorePaths\":\"$FULL_PATH/node_modules\"|g" digitalAi.json'
+  - 'sed -i "" "s|\"input\": *\"file-path-dynamic\"|\"input\": [\"${FULL_PATH}/env.ts\", \"${FULL_PATH}/src\"]|g" digitalAi.json'
+  - cat digitalAi.json
+  - cd ../..
+  - python3 ./digitalAi/res/scripts/reactnative/hermes/protect-hybrid-hermes-setup.py -p .   --blueprint-for-android ./digitalAi/bluePrint/digitalAi.json --blueprint-for-ios ./digitalAi/bluePrint/digitalAi.json -ph ./digitalAi/bin/protect-hybrid-js
+  # stop seco
+
+# Android DigitalAI protect + re-sign commands (reused across Android jobs)
+.digital_ai_android_protect_cmd: &digital_ai_android_protect_cmd ../digitalaiAndroidNative/bin/protect-android --blueprint ../digitalaiAndroidNative/bluePrint/androidBluePrint.json --input ./app/build/outputs/bundle/release/app-release.aab --output ./builds --license-ephemeral-token "$DIGITAL_AI_TOKEN" --license-region "NorthAmerica"
+
+.digital_ai_android_resign_cmd: &digital_ai_android_resign_cmd jarsigner -verbose -sigalg SHA256withRSA -digestalg SHA-256 -keystore ./app/urpaykeystore.keystore -storepass "$KEY_STORE_PASSWORD" -keypass "$KEY_STORE_PASSWORD" ./builds/*.aab "$KEY_STORE_ALIAS"
+
+# SIT babel tweak: keep console logs in the JS bundle (reused by sitAOS + SIT codepush)
+.sit_babel_keep_console: &sit_babel_keep_console |
+  sed -i '' 's/transform-remove-console//g' babel.config.js
+  sed -i '' '22s/'plugins'/\/\/plugins/g' babel.config.js
+
+# stop seco
+build-job:
+  before_script: #Override a set of commands that are executed before job.
+    - yarn #install node_modules for RN project
+  stage: lintCheck
+  script:
+    - yarn eslintCheck --quiet
+
+productionIOS: # build production ios
+  dependencies: []
+  stage: productionBuild
+  environment: prod
+  cache:
+    - key:
+        files:
+          - yarn.lock
+      paths:
+        - .yarn-cache/
+    - key:
+        files:
+          - cd ios && Podfile.lock
+      paths:
+        - .pod-cache/
+    - key:
+        files:
+          - Gemfile.lock
+      paths:
+        - vendor/ruby
+  before_script: #Override a set of commands that are executed before job.
+    - yarn sync-translations
+    - yarn install #install node_modules for RN project
+  script: #scrip when work with current state
+
+    # setup dynatrace
+    - sed -i '' 's/22b7c1d9-ac55-41f5-a837-4de946afc6d3/291f9094-e806-443c-aa96-681ab620ea8d/g' ios/DWP/Info.plist
+    - sed -i '' 's,https://ffn236.dynatrace-managed.com:9999/mbeacon/d992db30-3ea1-44bc-9577-3a3a0be6f997,https://ffn236.dynatrace-managed.com:9999/mbeacon/a0e3ad67-9eb6-4c65-91dd-007a1c1859cf,g' ios/DWP/Info.plist
+    # setup firebase
+    - echo $IOS_FIREBASE_SECRET > ios/GoogleService-Info.plist
+    - /usr/libexec/PlistBuddy -c "Set :CodePushDeploymentKey $CODEPUSH_PRODUCTION_IOS_DEPLOYMENT_KEY" ios/DWP/Info.plist
+    - /usr/libexec/PlistBuddy -c "Set :CodePushServerURL $CODEPUSH_SERVER_URL" ios/DWP/Info.plist
+    - sed -i '' 's/com.urpay.consumer/com.urpay.consumer.sit/g' ios/DWP.xcodeproj/project.pbxproj
+    # - *setup_script # Reuse the setup script
+    - cd ios
+    - pod install
+    - fastlane production
+  after_script:
+    - cat ios/build/log/DWP-DWP.log | grep -A 10 -B 10 "PhaseScriptExecution \[CP-User\] \[Hermes\]" || echo "No Hermes phase script errors found"
+  only: #defines the names of branches and tags for which the job will run added test branch
+    - /^prod_v\S*/
+    - /^prod_ios_v\S*/
+    - /^deploy_prod\S*/
+    - /^deploy_ios_prod\S*/
+  except:
+    - /^deploy_prod_noDigital_ai\S*/
+  artifacts:
+    paths:
+      - ios/dist/urpay.ipa
+      - ios/dist/urpay.app.dSYM.zip
+      - ios/dist/urpay.protected_resigned.ipa
+      - ios/dist/ProtectionManifest.json
+    when: always
+    expire_in: 2 hrs
+
+uploadProductionIos:
+  stage: productionUploadBuild
+  needs:
+    - job: productionIOS
+      artifacts: true
+  script: #scrip when work with current state
+    - cd ios
+    - fastlane uploadProduction
+  only: #defines the names of branches and tags for which the job will run added test branch
+    - /^prod_v\S*/
+    - /^prod_ios_v\S*/
+    - /^deploy_prod\S*/
+    - /^deploy_ios_prod\S*/
+  except:
+    - /^deploy_prod_noDigital_ai\S*/
+
+sitIOS: # build SIT ios
+  dependencies: []
+  stage: sitBuild
+  environment: sit
+  services:
+    - name: 'bash'
+      command: ['--tls=false']
+  before_script: #Override a set of commands that are executed before job.
+    - yarn sync-translations
+    - yarn install #install node_modules for RN project
+
+  timeout: 2h
+  script: #scrip when work with current state
+    - echo $IOS_FIREBASE_SECRET > ios/GoogleService-Info.plist
+    # setup sit configuration
+    # - *setup_script # Reuse the setup script
+    - cd ios
+    - pod install
+    - fastlane sit
+  after_script:
+    - cat ios/build/log/DWP-DWP.log | grep -A 10 -B 10 "PhaseScriptExecution \[CP-User\] \[Hermes\]" || echo "No Hermes phase script errors found"
+  only: #defines the names of branches and tags for which the job will run
+    - /^sit_v\S*/
+    - /^sit_ios_v\S*/
+    - /^deploy_sit\S*/
+    - /^deploy_ios_sit\S*/
+  except:
+    - /^deploy_sit_regression\S*/
+
+  artifacts:
+    when: always
+    paths:
+      - ios/dist/urpaySIT.ipa
+      - ios/dist/urpaySIT.protected_resigned.ipa
+      - ios/dist/ProtectionManifest.json
+    expire_in: 2 hrs
+uploadSitIos:
+  stage: sitUploadBuild
+  needs:
+    - job: sitIOS
+      artifacts: true
+  script: #scrip when work with current state
+    - cd ios
+    - fastlane uploadSIT
+  only: #defines the names of branches and tags for which the job will run
+    - /^sit_v\S*/
+    - /^sit_ios_v\S*/
+    - /^deploy_sit\S*/
+    - /^deploy_ios_sit\S*/
+  except:
+    - /^deploy_sit_regression\S*/
+
+productionAOS:
+  stage: productionBuild
+  environment: prod
+  before_script: #Override a set of commands that are executed before job.
+    - yarn sync-translations
+    - yarn install #install node_modules for RN project
+  script: #scrip when work with current state
+    - export CODEPUSH_ANDROID_DEPLOYMENT_KEY="$CODEPUSH_PRODUCTION_ANDROID_DEPLOYMENT_KEY"
+    # setup dynatrace
+    - sed -i '' 's/22b7c1d9-ac55-41f5-a837-4de946afc6d3/291f9094-e806-443c-aa96-681ab620ea8d/g' android/build.gradle
+    - sed -i '' 's,https://ffn236.dynatrace-managed.com:9999/mbeacon/d992db30-3ea1-44bc-9577-3a3a0be6f997,https://ffn236.dynatrace-managed.com:9999/mbeacon/a0e3ad67-9eb6-4c65-91dd-007a1c1859cf,g' android/build.gradle
+    # setup firebase
+    - echo $ANDROID_FIREBASE_SECRET > android/app/google-services.json
+    # - *setup_script # Reuse the setup script
+    - cd android
+    - fastlane production
+    - *digital_ai_android_protect_cmd
+    # Re-sign the protected AAB for Google Play Console
+    - *digital_ai_android_resign_cmd
+
+  only: #defines the names of branches and tags for which the job will run
+    - /^prod_v\S*/
+    - /^prod_android_v\S*/
+    - /^deploy_prod\S*/
+    - /^deploy_android_prod\S*/
+  except:
+    - /^deploy_prod_noDigital_ai\S*/
+  artifacts:
+    paths:
+      - android/builds/*.aab
+      - android/app/build/outputs/**/app-release.aab
+    expire_in: 2 hrs
+
+uploadProductionAOS:
+  stage: productionUploadBuild
+  needs:
+    - job: productionAOS
+      artifacts: true
+  script: #scrip when work with current state
+    - cd android
+    - fastlane uploadProduction
+  only: #defines the names of branches and tags for which the job will run
+    - /^prod_v\S*/
+    - /^prod_android_v\S*/
+    - /^deploy_prod\S*/
+    - /^deploy_android_prod\S*/
+  except:
+    - /^deploy_prod_noDigital_ai\S*/
+
+createApkProductionAOS:
+  stage: productionBuildAPK
+  needs:
+    - job: productionAOS
+      artifacts: true
+  script: #scrip when work with current state
+    - cd android
+    - fastlane buildApk
+  only: #defines the names of branches and tags for which the job will run
+    - /^prod_v\S*/
+    - /^prod_android_v\S*/
+    - /^deploy_prod_apk\S*/
+    - /^deploy_android_prod_apk\S*/
+  artifacts:
+    paths:
+      - android/app/build/outputs/**/urpay_app.apk
+    expire_in: 1 days
+
+createApkSITAOS:
+  stage: sitBuildAPK
+  needs:
+    - job: sitAOS
+      artifacts: true
+  script: #scrip when work with current state
+    - cd android
+    - fastlane buildApk
+  only: #defines the names of branches and tags for which the job will run
+    - /^sit_v\S*/
+    - /^sit_android_v\S*/
+    - /^deploy_sit_apk\S*/
+    - /^deploy_android_sit_apk\S*/
+  artifacts:
+    paths:
+      - android/app/build/outputs/**/urpay_app.apk
+    expire_in: 1 days
+sitAOS:
+  stage: sitBuild
+  environment: sit
+  cache:
+    - key:
+        files:
+          - yarn.lock
+      paths:
+        - .yarn-cache/
+    - key:
+        files:
+          - cd ios && Podfile.lock
+      paths:
+        - .pod-cache/
+    - key:
+        files:
+          - Gemfile.lock
+      paths:
+        - vendor/ruby
+  before_script: #Override a set of commands that are executed before job.
+    - yarn sync-translations
+    - yarn install #install node_modules for RN project
+  script: #scrip when work with current state
+    - *sit_babel_keep_console
+    - mkdir -p android/app/src/main/java/com/urpay/consumer/sit
+    # setup firebase
+    - echo $ANDROID_FIREBASE_SECRET > android/app/google-services.json
+    # - *setup_script # Reuse the setup script
+    - cd android
+    - fastlane sit
+    # - *digital_ai_android_protect_cmd
+    # # Re-sign the protected AAB for Google Play Console
+    # - *digital_ai_android_resign_cmd
+  only: #defines the names of branches and tags for which the job will run
+    - /^sit_v\S*/
+    - /^sit_android_v\S*/
+    - /^deploy_sit\S*/
+    - /^deploy_android_sit\S*/
+  except:
+    - /^deploy_sit_regression\S*/
+  artifacts:
+    paths:
+      - android/app/build/outputs/**/*.aab
+    expire_in: 2 hrs
+uploadSITAOS:
+  stage: sitUploadBuild
+  needs:
+    - job: sitAOS
+      artifacts: true
+  script: #scrip when work with current state
+    - cd android
+    - fastlane uploadSIT
+  only: #defines the names of branches and tags for which the job will run
+    - /^sit_v\S*/
+    - /^sit_android_v\S*/
+    - /^deploy_sit\S*/
+    - /^deploy_android_sit\S*/
+  except:
+    - /^deploy_sit_regression\S*/
+
+# ---------------------------------------------------------------------------
+# Production builds WITHOUT Digital.ai protection
+#
+# Same production configuration (dynatrace, firebase, codepush keys) as the
+# protected prod jobs, but the Digital.ai protect + re-sign steps are skipped.
+# iOS uses the dedicated `productionNoAi` fastlane lane (no protect_and_resign).
+# Android runs the standard `production` lane and uploads the unprotected aab
+# via the `uploadProductionNoAi` lane.
+#
+# Trigger branch/tag: deploy_prod_noDigital_ai* (runs both android + ios)
+# ---------------------------------------------------------------------------
+
+productionIOSNoAi: # build production ios without Digital.ai
+  dependencies: []
+  stage: productionBuild
+  environment: prod
+  cache:
+    - key:
+        files:
+          - yarn.lock
+      paths:
+        - .yarn-cache/
+    - key:
+        files:
+          - cd ios && Podfile.lock
+      paths:
+        - .pod-cache/
+    - key:
+        files:
+          - Gemfile.lock
+      paths:
+        - vendor/ruby
+  before_script: #Override a set of commands that are executed before job.
+    - yarn sync-translations
+    - yarn install #install node_modules for RN project
+  script: #scrip when work with current state
+    # setup dynatrace
+    - sed -i '' 's/22b7c1d9-ac55-41f5-a837-4de946afc6d3/291f9094-e806-443c-aa96-681ab620ea8d/g' ios/DWP/Info.plist
+    - sed -i '' 's,https://ffn236.dynatrace-managed.com:9999/mbeacon/d992db30-3ea1-44bc-9577-3a3a0be6f997,https://ffn236.dynatrace-managed.com:9999/mbeacon/a0e3ad67-9eb6-4c65-91dd-007a1c1859cf,g' ios/DWP/Info.plist
+    # setup firebase
+    - echo $IOS_FIREBASE_SECRET > ios/GoogleService-Info.plist
+    - /usr/libexec/PlistBuddy -c "Set :CodePushDeploymentKey $CODEPUSH_PRODUCTION_IOS_DEPLOYMENT_KEY" ios/DWP/Info.plist
+    - /usr/libexec/PlistBuddy -c "Set :CodePushServerURL $CODEPUSH_SERVER_URL" ios/DWP/Info.plist
+    - sed -i '' 's/com.urpay.consumer/com.urpay.consumer.sit/g' ios/DWP.xcodeproj/project.pbxproj
+    - cd ios
+    - pod install --repo-update
+    - fastlane productionNoAi
+  after_script:
+    - cat ios/build/log/DWP-DWP.log | grep -A 10 -B 10 "PhaseScriptExecution \[CP-User\] \[Hermes\]" || echo "No Hermes phase script errors found"
+  only: #defines the names of branches and tags for which the job will run
+    - /^deploy_prod_noDigital_ai\S*/
+  artifacts:
+    paths:
+      - ios/dist/urpay.ipa
+      - ios/dist/urpay.app.dSYM.zip
+    when: always
+    expire_in: 2 hrs
+
+uploadProductionIosNoAi:
+  stage: productionUploadBuild
+  needs:
+    - job: productionIOSNoAi
+      artifacts: true
+  script: #scrip when work with current state
+    - cd ios
+    - fastlane uploadProduction
+  only: #defines the names of branches and tags for which the job will run
+    - /^deploy_prod_noDigital_ai\S*/
+
+productionAOSNoAi: # build production android without Digital.ai
+  stage: productionBuild
+  environment: prod
+  before_script: #Override a set of commands that are executed before job.
+    - yarn sync-translations
+    - yarn install #install node_modules for RN project
+  script: #scrip when work with current state
+    - export CODEPUSH_ANDROID_DEPLOYMENT_KEY="$CODEPUSH_PRODUCTION_ANDROID_DEPLOYMENT_KEY"
+    # setup dynatrace
+    - sed -i '' 's/22b7c1d9-ac55-41f5-a837-4de946afc6d3/291f9094-e806-443c-aa96-681ab620ea8d/g' android/build.gradle
+    - sed -i '' 's,https://ffn236.dynatrace-managed.com:9999/mbeacon/d992db30-3ea1-44bc-9577-3a3a0be6f997,https://ffn236.dynatrace-managed.com:9999/mbeacon/a0e3ad67-9eb6-4c65-91dd-007a1c1859cf,g' android/build.gradle
+    # setup firebase
+    - echo $ANDROID_FIREBASE_SECRET > android/app/google-services.json
+    - cd android
+    - fastlane production
+  only: #defines the names of branches and tags for which the job will run
+    - /^deploy_prod_noDigital_ai\S*/
+  artifacts:
+    paths:
+      - android/app/build/outputs/**/app-release.aab
+    expire_in: 2 hrs
+
+uploadProductionAOSNoAi:
+  stage: productionUploadBuild
+  needs:
+    - job: productionAOSNoAi
+      artifacts: true
+  script: #scrip when work with current state
+    - cd android
+    - fastlane uploadProductionNoAi
+  only: #defines the names of branches and tags for which the job will run
+    - /^deploy_prod_noDigital_ai\S*/
+
+# ---------------------------------------------------------------------------
+# CodePush deploy
+#
+# CodePush publishes the JS bundle. The flow mirrors the native pipeline:
+# a single publish-only job per platform/env (`code-push release-react`),
+# with no native build or store upload.
+#
+# Branch naming controls which platforms run:
+#   codepush_sit*           -> android + ios (SIT)
+#   codepush_sit_android*   -> android only  (SIT)
+#   codepush_sit_ios*       -> ios only      (SIT)
+#   codepush_prod*          -> android + ios (PROD)
+#   codepush_prod_android*  -> android only  (PROD)
+#   codepush_prod_ios*      -> ios only      (PROD)
+# ---------------------------------------------------------------------------
+
+# ---- SIT CodePush ----
+codepush_sit_android:
+  dependencies: []
+  stage: sitBuild
+  environment: sit
+  before_script:
+    - yarn sync-translations
+    - yarn install
+  script:
+    - *sit_babel_keep_console
+    - yarn preBuild
+    - rm -rf CodePush "$CI_PROJECT_DIR/.codepush_out" && mkdir -p "$CI_PROJECT_DIR/.codepush_out"
+    # - code-push login "$CODEPUSH_SERVER_URL" --accessKey "$CODEPUSH_ACCESS_KEY"
+    - export APP_VERSION=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' android/app/build.gradle | head -1)
+    - 'code-push release-react "$CODEPUSH_ANDROID_APP_NAME" android -d "$CODEPUSH_SIT_DEPLOYMENT_NAME" -t "$APP_VERSION" --outputDir "$CI_PROJECT_DIR/.codepush_out" --mandatory'
+  only:
+    - /^codepush_sit/
+  except:
+    - /^codepush_sit_ios/
+
+codepush_sit_ios:
+  dependencies: []
+  stage: sitBuild
+  environment: sit
+  before_script:
+    - yarn sync-translations
+    - yarn install
+  script:
+    - *sit_babel_keep_console
+    - yarn preBuild
+    - rm -rf CodePush "$CI_PROJECT_DIR/.codepush_out" && mkdir -p "$CI_PROJECT_DIR/.codepush_out"
+    # - code-push login "$CODEPUSH_SERVER_URL" --accessKey "$CODEPUSH_ACCESS_KEY"
+    - export APP_VERSION=$(awk '/INFOPLIST_FILE = DWP\/Info.plist;/{f=1} f && /MARKETING_VERSION/{gsub(/[^0-9.]/,"",$3); print $3; exit}' ios/DWP.xcodeproj/project.pbxproj)
+    - 'code-push release-react "$CODEPUSH_IOS_APP_NAME" ios -d "$CODEPUSH_SIT_DEPLOYMENT_NAME" -t "$APP_VERSION" --outputDir "$CI_PROJECT_DIR/.codepush_out" --mandatory'
+  only:
+    - /^codepush_sit/
+  except:
+    - /^codepush_sit_android/
+
+codepush_prod_android:
+  stage: productionBuild
+  environment: prod
+  before_script:
+    - yarn sync-translations
+    - yarn install
+  script:
+    - yarn preBuild
+    - rm -rf CodePush "$CI_PROJECT_DIR/.codepush_out" && mkdir -p "$CI_PROJECT_DIR/.codepush_out"
+    # Prod values are inlined from CI variables via .env.production; fail if missing or SIT
+    - 'echo "BASE_URL_1=$BASE_URL_1" && test -n "$BASE_URL_1" && ! echo "$BASE_URL_1" | grep -qi "sit"'
+    # - code-push login "$CODEPUSH_SERVER_URL" --accessKey "$CODEPUSH_ACCESS_KEY"
+    - yarn applyProdEnv
+    - export APP_VERSION=$(sed -n 's/.*versionName "\(.*\)".*/\1/p' android/app/build.gradle | head -1)
+    - 'code-push release-react "$CODEPUSH_ANDROID_APP_NAME" android -d "$CODEPUSH_PRODUCTION_DEPLOYMENT_NAME" -t "$APP_VERSION" --outputDir "$CI_PROJECT_DIR/.codepush_out"'
+  only:
+    - /^codepush_prod/
+  except:
+    - /^codepush_prod_ios/
+
+codepush_prod_ios:
+  stage: productionBuild
+  environment: prod
+  before_script:
+    - yarn sync-translations
+    - yarn install
+  script:
+    - yarn preBuild
+    # Stale/changing files in the bundle dir cause yazl "unexpected number of bytes"
+    - rm -rf CodePush "$CI_PROJECT_DIR/.codepush_out" && mkdir -p "$CI_PROJECT_DIR/.codepush_out"
+    # Prod values are inlined from CI variables via .env.production; fail if missing or SIT
+    - yarn applyProdEnv
+    - 'echo "BASE_URL_1=$BASE_URL_1" && test -n "$BASE_URL_1" && ! echo "$BASE_URL_1" | grep -qi "sit"'
+    # - code-push login "$CODEPUSH_SERVER_URL" --accessKey "$CODEPUSH_ACCESS_KEY"
+    - export APP_VERSION=$(awk '/INFOPLIST_FILE = DWP\/Info.plist;/{f=1} f && /MARKETING_VERSION/{gsub(/[^0-9.]/,"",$3); print $3; exit}' ios/DWP.xcodeproj/project.pbxproj)
+    - 'code-push release-react "$CODEPUSH_IOS_APP_NAME" ios -d "$CODEPUSH_PRODUCTION_DEPLOYMENT_NAME" -t "$APP_VERSION" --outputDir "$CI_PROJECT_DIR/.codepush_out"'
+  only:
+    - /^codepush_prod/
+  except:
+    - /^codepush_prod_android/
+
+# ---------------------------------------------------------------------------
+# CodePush regression channel
+#
+# Trigger: deploy_sit_regression*
+#
+# Publishes the JS bundle to an ISOLATED CodePush deployment (Regression), so
+# regression updates never reach the normal SIT build. Requires these CI/CD
+# variables to be defined (masked) in the project settings:
+#   CODEPUSH_SIT_ANDROID_DEPLOYMENT_KEY -> Staging deployment key (android)
+#   CODEPUSH_SIT_IOS_DEPLOYMENT_KEY    -> Staging deployment key (ios)
+# and a deployment named CODEPUSH_SIT_REGRESSION_DEPLOYMENT_NAME ("Regression")
+# created in both CodePush apps.
+#
+# The native jobs (sitAOSRegression / sitIOSRegression) build the SIT binary
+# with the Regression deployment key embedded, so the binary only receives
+# updates published by deploy_sit_regression.
+#
+# NOTE: the normal SIT jobs use `only: /^deploy_sit\S*/`, which also matches
+# `deploy_sit_regression`; those jobs exclude /^deploy_sit_regression/ above.
+# ---------------------------------------------------------------------------
+
+sitAOSRegression: # native SIT android build bound to the regression CodePush deployment
+  stage: sitBuild
+  environment: sit
+  before_script:
+    - yarn sync-translations
+    - yarn install
+  script:
+    - export CODEPUSH_ANDROID_DEPLOYMENT_KEY="$CODEPUSH_SIT_ANDROID_DEPLOYMENT_KEY"
+    - *sit_babel_keep_console
+    - mkdir -p android/app/src/main/java/com/urpay/consumer/sit
+    - echo $ANDROID_FIREBASE_SECRET > android/app/google-services.json
+    - cd android
+    - fastlane sit
+  only:
+    - /^deploy_sit_regression\S*/
+  artifacts:
+    paths:
+      - android/app/build/outputs/**/*.aab
+    expire_in: 2 hrs
+
+sitIOSRegression: # native SIT ios build bound to the regression CodePush deployment
+  stage: sitBuild
+  environment: sit
+  before_script:
+    - yarn sync-translations
+    - yarn install
+  script:
+    - echo $IOS_FIREBASE_SECRET > ios/GoogleService-Info.plist
+    - /usr/libexec/PlistBuddy -c "Set :CodePushDeploymentKey $CODEPUSH_SIT_IOS_DEPLOYMENT_KEY" ios/DWP/Info.plist
+    - /usr/libexec/PlistBuddy -c "Set :CodePushServerURL $CODEPUSH_SERVER_URL" ios/DWP/Info.plist
+    - cd ios
+    - pod install
+    - fastlane sit
+  only:
+    - /^deploy_sit_regression\S*/
+  artifacts:
+    when: always
+    paths:
+      - ios/dist/urpaySIT.ipa
+    expire_in: 2 hrs
+
+uploadSITAOSRegression: # upload the regression android build like deploy_sit
+  stage: sitUploadBuild
+  needs:
+    - job: sitAOSRegression
+      artifacts: true
+  script:
+    - cd android
+    - fastlane uploadSIT
+  only:
+    - /^deploy_sit_regression\S*/
+
+uploadSitIosRegression: # upload the regression ios build like deploy_sit
+  stage: sitUploadBuild
+  needs:
+    - job: sitIOSRegression
+      artifacts: true
+  script:
+    - cd ios
+    - fastlane uploadSIT
+  only:
+    - /^deploy_sit_regression\S*/

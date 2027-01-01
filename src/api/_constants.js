@@ -1,0 +1,228 @@
+// @flow
+import Env from '../../env';
+import {ERROR_CODES} from 'src/constants/errorCodes';
+
+class Constants {
+  // Use a getter so API_URLS reads current Env values at call time (after Env.init)
+  get API_URLS() {
+    return {
+      WALLET_CORE_API: Env.BASE_URL_1,
+      WALLET_OTP_API: Env.BASE_URL_1,
+      WALLET_CONSUMER_API: Env.BASE_URL_1,
+      WALLET_AUTH_API: Env.BASE_URL_1,
+      WALLET_WALLET_API: Env.BASE_URL_1,
+      WALLET_NOTIFICATIONS_API: Env.BASE_URL_1,
+      WALLET_TRANSFERS_API: Env.BASE_URL_1,
+      WALLET_TOPUP_API: Env.BASE_URL_2,
+      WALLET_GENERAL_API: Env.BASE_URL_2,
+      STRAPI_API: Env.STRAPI_URL,
+      BASE_FIREBASE_STORAGE_URL: Env.BASE_FIREBASE_STORAGE_URL,
+      // BASE_URL_OPEN_WEATHER: Env.BASE_URL_OPEN_WEATHER,
+      FOODPICKUP_API: Env.BASE_URL_5,
+      STRAPI_BLOCKED: Env.STRAP_URL4,
+      SADAD_API: Env.BASE_URL_1,
+      GLOBAL_GIFTS_API: Env.BASE_URL_3,
+      // NGO_API: Env.NGO_BASE_URL,
+      TRANSFAST: Env.TRANSFAST,
+      GOOGLE_VISION_API: 'https://vision.googleapis.com/v1', // Google Vision API URL To Env
+      API_C: Env.BASE_URL_3,
+    };
+  }
+
+  NOTIFICATIONS_CLEAR_FUNCTIONS = {
+    CLEAR_SPECIFIC_NOTIFICATION: '0001',
+    CLEAR_ALL_USER_NOTIFICATIONS: '0002',
+    CLEAR_ALL_DEVICES_NOTIFICATIONS: '0003',
+  };
+
+  API_URL_TYPES = {
+    CONSUMER: 'consumer',
+    OTP: 'otp',
+    AUTH: 'authentication',
+    WALLET: 'wallet',
+    NOTIFICATIONS: 'notifications',
+    TRANSFERS: 'transfers',
+    TOP_UP: 'top-up',
+    GENERAL: 'general',
+    STRAPI: 'strapi',
+    BASE_FIREBASE_STORAGE_URL: 'base-firebase-storage-url',
+    WEATHER: 'Weather',
+    FOODPICKUP: 'foodPickup',
+    SELA: 'Sela',
+    STRAPI_BLOCKED: 'strapiBlocked',
+    SADAD: 'sadad',
+    SPLITWISE: 'Splitwise',
+    EDIYAH: 'Ediyah',
+    MARKETPLACE: 'Marketplace',
+    FAMILY: 'family-requests',
+    SUBSCRIPTION: 'Subscription',
+    ACCOUNTSTATEMENT: 'AccountStatement',
+    IBAN_LETTER: 'IBANLetter',
+    HOI: 'HoiPay',
+    SURVEY: 'survey',
+    MUSAND: 'Musand',
+    DONATIONS: 'Donations',
+    NGO: 'NGO',
+    EMKAN: 'Emkan',
+    ARB: 'arb',
+    TAKAFUL: 'Takaful',
+    TADAWUL: 'Tadawul',
+    LOYALTY: 'Loyalty',
+    SENDGIFT: 'SendGift',
+    HELP_AND_SUPPORT: 'helpAndSupport',
+    FINANCIALMANAGER: 'FinancialManager',
+    CONSENT_MANAGEMENT: 'ConsentManagement',
+    UPDATE_MOBILE_NUMBER: 'UpdateMobileNumber',
+    GOOGLE_VISION: 'GoogleVision',
+    OPEN_BANKING_CONSENT: 'OpenBankingConsent',
+    GLOBAL_GIFTS: 'global-gifts',
+    API_C: 'API_C',
+  };
+  TRANSACTIONS_SIGNS = {
+    DEBIT: 'DEBIT',
+    CREDIT: 'CREDIT',
+  };
+  TRANSACTION_CATEGORIES = {
+    PAYMENTS_PURCHASE: 'PAYMENTS|PURCHASE',
+  };
+  CREDIT_TRANSACTIONS_SIGNS = {
+    DEBIT: 'D',
+    CREDIT: 'C',
+    UPDATE: 'U',
+  };
+  REQUEST_MONEY_UPDATE_DETAILS_ACTIONS = {
+    APPROVE: 'APPROVE',
+    CANCEL: 'CANCEL',
+    REJECT: 'REJECT',
+  };
+  REQUEST_MONEY_LIST_USER_ROLE = {RECEIVER: 'RECEIVER', REQUESTER: 'REQUESTER'};
+  REQUEST_MONEY_LIST_STATUSES = {
+    CANCELLED: 'CANCELLED',
+    EXPIRED: 'EXPIRED',
+    REJECTED: 'REJECTED',
+    REQUESTED: 'REQUESTED',
+  };
+
+  WALLET_TO_MERCHANT_VALIDATE_QR_TYPE = {STATIC: 'STATIC', DYNAMIC: 'DYNAMIC'};
+
+  BENEFICIARIES_TYPE = {LOCAL: 'LocalBeneficiary', INTERNATIONAL: 'MoneyGram'};
+
+  BENEFICIARIES_STATUS = {ACTIVE: 'Active', IN_ACTIVE: 'Inactive'};
+
+  HELP_CENTER_CHANNELS = {
+    CONSUMER: '',
+    //  Env.CONSUMER_HELP_CENTER_CHANEL,
+  };
+
+  NOTIFICATION_RELATION_TYPES = {
+    PARTY_ID: 'PARTY_ID',
+    WALLET_NUM: 'WALLET_NUMBER',
+    TERM_ID: 'TERMINAL_ID',
+  };
+
+  NOTIFICATION_MANAGE_MODE = {ALL: 'A', SINGLE: 'S'};
+
+  INITIATE_ABSHER_RES_STATUS = {
+    CONFIRMATION_PENDING: '001',
+    VERIFICATION_FAILED: '002',
+    NO_NEED_VERIFICATION: '003',
+    NOT_ALLOWED_TO_CHANGE_MOBILE: '004',
+  };
+
+  CONFIRM_ABSHER_RES_STATUS = {SUCCESS: '001', FAILED: '002'};
+
+  EXECUTE_ARB_RES_STATUS = {
+    SUCCESS: '001',
+    FAILED: '002',
+    NO_NEED_VERIFICATION: '003',
+    NOT_ALLOWED_TO_CHANGE_MOBILE: '004',
+  };
+
+  VALIDATE_CHANGE_MOBILE_RULES = {
+    ALLOWED: 'ALLOWED',
+    NOT_ALLOWED: 'NOT_ALLOWED',
+    VERIFICATION_REQUIRED: 'VERIFICATION_REQUIRED',
+    VERIFICATION_REQUIRED_BY_PARENT: 'VERIFICATION_REQUIRED_BY_PARENT',
+  };
+
+  CARDS_PRODUCTS = {
+    VISA_PLATINUM_MULTI_CURRENCY: '0001',
+    VISA_PREPAID_STANDARD: '0002',
+    MADA_STANDARD: '0003',
+    ALHALI_DIGITAL_CARD: '0005',
+    ALHALI_PHYSICAL_CARD: '0005',
+    VISA_SIGNATURE: '0004',
+  };
+  CARDS_PRODUCTS_NAME = {
+    '0001': 'PLATINUM_VISA',
+    '0003': 'MADA',
+    '0004': 'SIGNATURE',
+    '0005': 'ALAHLI_PLATINUM_VISA',
+  };
+
+  CARDS_TYPE = {DIGITAL: 'VIRTUAL', PLASTIC: 'PHYSICAL'};
+  CARDS_ADDRESS_ROLE = {DEFAULT: 0, OTHER: 1};
+  CARDS_FEE_CODES = {
+    ISSUE_NEW_CARD: '2010',
+    REPLACE_DAMAGE: '2012',
+    REPLACE_LOST: '2013',
+    CARD_ACTIVATION: '2017',
+    ANNUAL_FEE: '5000',
+  };
+  CREDIT_CARD_TYPES = {Multicurrency_Card: '0001', Classic_Prepaid: '0002'};
+
+  MONEYGRAM_DELIVERY_OPTIONS = {
+    WILL_CALL: 'WILL_CALL',
+    HDS_USD: 'HDS_USD',
+    HDS_LOCAL: 'HDS_LOCAL',
+    HOME_DELIVERY: 'HOME_DELIVERY',
+    CARD_DEPOSIT: 'CARD_DEPOSIT',
+    BANK_DEPOSIT: 'BANK_DEPOSIT',
+    OTHER: 'OTHER',
+  };
+  MONEYGRAM_FIELDS_VISIBILITY = {REQUIRED: 'REQ', OPTIONAL: 'OPT'};
+
+  MONEYGRAM_SENDER_USAGE = {
+    BUSINESS_RELATED: 'BUSINESS_RELATED',
+    CHARITY_SUPPORT: 'CHARITY_SUPPORT',
+    FAMILY_FRIENDS_SUPPORT: 'FAMILY_FRIENDS_SUPPORT',
+    THIRD_PARTY: 'THIRD_PARTY',
+  };
+
+  MONEYGRAM_DATA_TYPES = {
+    BOOLEAN: 'boolean',
+    STRING: 'string',
+    INT: 'int',
+    DEC: 'decimal',
+    DATE: 'date',
+    DATE_TIME: 'datetime',
+    TIME: 'time',
+    TEXT: 'text',
+    COUNTRY_CODE: 'cntrycode',
+    LOV: 'enum',
+    BOOLEAN_STRING: 'stringbool',
+  };
+
+  REQUEST_SEND_GIFT_LIST_USER_ROLE = {
+    RECEIVER: 'RECEIVER',
+    REQUESTER: 'REQUESTER',
+  };
+
+  ERRORS = ERROR_CODES;
+
+  FAMILY_REQUEST_STATUS_CATEGORY = {
+    PENDING: 'PENDING',
+    CLOSED: 'CLOSED',
+    RIA_ADD_MORE_DETAILS: 'E430025?',
+  };
+
+  CONSUMER_ID_RENEWAL = {
+    action: 'ID_RENEWAL',
+  };
+
+  REQUEST_HEADERS = {
+    X_SANCTION_TOKEN: 'X-Sanction-Token',
+  };
+}
+
+export default new Constants();

@@ -1,0 +1,179 @@
+# Resolve react_native_pods.rb with node to allow for hoisting
+require Pod::Executable.execute_command('node', ['-p',
+  'require.resolve(
+    "react-native/scripts/react_native_pods.rb",
+    {paths: [process.argv[1]]},
+  )', __dir__]).strip
+
+require_relative '../node_modules/react-native/scripts/react_native_pods'
+require_relative '../node_modules/react-native-permissions/scripts/setup'
+source 'https://cdn.cocoapods.org/'
+# source 'https://github.com/CocoaPods/Specs.git'
+source 'https://github.com/idwise/ios-sdk'
+
+platform :ios, "16.0"
+prepare_react_native_project!
+
+# ⬇️ uncomment the permissions you need
+setup_permissions([
+  'AppTrackingTransparency',
+  'Camera',
+  'Contacts',
+  'FaceID',
+  'LocationAccuracy',
+  'LocationAlways',
+  'LocationWhenInUse',
+  'Notifications',
+  'PhotoLibrary',
+])
+
+pre_install do |installer|
+  Pod::Installer::Xcode::TargetValidator.send(:define_method, :verify_no_static_framework_transitive_dependencies) {}
+end
+
+$react_native_config = nil
+
+# Enable New Architecture
+ENV['RCT_NEW_ARCH_ENABLED'] = '1'
+
+target 'DWP' do
+  inherit! :complete
+  config = use_native_modules!
+  $react_native_config = config
+  use_frameworks! :linkage => :static
+  $RNFirebaseAsStaticFramework = true
+
+  use_react_native!(
+    :path => config[:reactNativePath],
+    :hermes_enabled => true,
+    :new_arch_enabled => true,
+    :app_path => "#{Pod::Config.instance.installation_root}/.."
+  )
+
+  $RNFirebaseAnalyticsWithoutAdIdSupport = true
+
+  pod 'RNSVG', :path => '../node_modules/react-native-svg'
+  pod 'BVLinearGradient', :path => '../node_modules/react-native-linear-gradient'
+  pod 'RNPermissions', :path => '../node_modules/react-native-permissions'
+  pod 'RNSha256', :path => '../node_modules/react-native-sha256'
+  pod 'react-native-contacts', :path => '../node_modules/react-native-contacts'
+  pod 'RNGestureHandler', :path => '../node_modules/react-native-gesture-handler'
+  pod 'Firebase'
+  pod 'FirebaseCore'
+  pod 'Firebase/Messaging'
+  pod 'FirebaseCoreInternal'
+  pod 'FirebaseSessions'
+  pod 'GoogleUtilities', :modular_headers => true
+  pod 'FirebaseCoreExtension'
+  pod 'FirebaseInstallations'
+  pod 'GoogleDataTransport', :modular_headers => true
+  pod 'Google-Maps-iOS-Utils', :modular_headers => true
+  pod 'GoogleMaps', :modular_headers => true
+  pod 'react-native-maps/Google', :path => '../node_modules/react-native-maps'
+  pod 'nanopb', :modular_headers => true
+  pod 'RNSound', :path => '../node_modules/react-native-sound'
+  pod 'IDWise'
+  pod 'react-native-branch', path: '../node_modules/react-native-branch'
+  pod 'Braintree', :inhibit_warnings => true
+
+  target 'DWPWidgetExtension' do
+    inherit! :search_paths
+  end
+
+  target 'WalletExtension' do
+    inherit! :search_paths
+  end
+
+  target 'WalletExtensionUI' do
+    inherit! :search_paths
+  end
+end
+
+post_install do |installer|
+  react_native_post_install(
+    installer,
+    $react_native_config[:reactNativePath],
+    :mac_catalyst_enabled => false
+  )
+
+  installer.pods_project.targets.each do |target|
+    puts "Applying settings to #{target.name}"
+    target.build_configurations.each do |build_config|
+      build_config.build_settings['CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS'] = 'NO'
+      build_config.build_settings['CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER'] = 'NO'
+      build_config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+      build_config.build_settings['GCC_WARN_MACRO_REDEFINED'] = 'NO'
+      build_config.build_settings['ENABLE_USER_SCRIPT_SANDBOXING'] = 'NO'
+      
+      # Fix iOS deployment target to minimum 16.0 (required by React Native 0.84.1)
+      current_target = build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+      if current_target && Gem::Version.new(current_target) < Gem::Version.new('16.0')
+        build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '16.0'
+      end
+          #  to digital ai script
+    # installer.generated_projects.each do |project|
+    # project.targets.each do |target|
+    #   target.build_configurations.each do |config|
+    #     # ---------------------------------------------------------
+    #     # FIX 1: Update Unsupported Deployment Targets (iOS 11 -> 12+)
+    #     # ---------------------------------------------------------
+    #     # Check if the deployment target is less than 12.0 and bump it
+    #     if config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'].to_f < 12.0
+    #       config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '12.0'
+    #     end
+
+      # Fix RNFB module resolution issues with RN 0.84
+      if target.name.start_with?('RNFB')
+        # Disable Clang modules to avoid module ownership conflicts
+        build_config.build_settings['CLANG_ENABLE_MODULES'] = 'NO'
+        # Allow non-modular includes for RNFB
+        build_config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+        
+        # Add header search paths for RNFB dependencies
+        header_paths = build_config.build_settings['HEADER_SEARCH_PATHS'] || '$(inherited)'
+        header_paths = [header_paths].flatten.join(' ') if header_paths.is_a?(Array)
+        rnfb_headers = [
+          "$(PODS_ROOT)/RNFBApp",
+          "$(PODS_ROOT)/RNFBMessaging",
+          "$(PODS_ROOT)/RNFBAuth",
+          "$(PODS_ROOT)/@react-native-firebase/app",
+          "$(PODS_ROOT)/@react-native-firebase/messaging",
+          "$(PODS_ROOT)/React-Core/React",
+        ].join(' ')
+        build_config.build_settings['HEADER_SEARCH_PATHS'] = "#{header_paths} #{rnfb_headers}"
+      end
+
+      # Fix ReactCodegen header paths for Fabric components
+      if target.name == 'ReactCodegen'
+        codegen_headers = [
+          "$(PODS_ROOT)/React-Fabric/react/renderer/components/view",
+          "$(PODS_ROOT)/React-Fabric/react/renderer/core",
+          "$(PODS_ROOT)/React-Fabric/react/renderer/components",
+          "$(PODS_ROOT)/React-Fabric",
+          "$(PODS_ROOT)/React-Core/React",
+          "$(PODS_ROOT)/React-Codegen",
+        ].join(' ')
+        header_paths = build_config.build_settings['HEADER_SEARCH_PATHS'] || '$(inherited)'
+        header_paths = [header_paths].flatten.join(' ') if header_paths.is_a?(Array)
+        build_config.build_settings['HEADER_SEARCH_PATHS'] = "#{header_paths} #{codegen_headers}"
+        build_config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+      end
+
+      # Fix react-native-maps header search paths
+      if target.name == 'react-native-maps'
+        maps_headers = [
+          "$(PODS_ROOT)/react-native-maps/ios/AirMaps",
+          "$(PODS_ROOT)/react-native-maps/ios/AirGoogleMaps",
+          "$(PODS_ROOT)/react-native-maps",
+          "$(PODS_ROOT)/Google-Maps-iOS-Utils",
+          "$(PODS_ROOT)/GoogleMaps",
+          "$(PODS_ROOT)/React-Core",
+        ].join(' ')
+        header_paths = build_config.build_settings['HEADER_SEARCH_PATHS'] || '$(inherited)'
+        header_paths = [header_paths].flatten.join(' ') if header_paths.is_a?(Array)
+        build_config.build_settings['HEADER_SEARCH_PATHS'] = "#{header_paths} #{maps_headers}"
+        build_config.build_settings['CLANG_ALLOW_NON_MODULAR_INCLUDES_IN_FRAMEWORK_MODULES'] = 'YES'
+      end
+    end
+  end
+end

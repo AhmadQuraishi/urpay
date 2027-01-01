@@ -1,0 +1,49 @@
+
+Update case
+
+curl \
+  --header "apns-topic: com.urpay.consumer.sit.push-type.liveactivity" \
+  --header "apns-push-type: liveactivity" \
+  --header "apns-priority: 10" \
+  --header "authorization: bearer $AUTHENTICATION_TOKEN" \
+  --data '{
+      “aps”:{
+          "timestamp": 1685959200,
+                  "event": "update",
+        "stale-date": 1685959200,
+        "content-state": {
+    “old_status": “Accepted”,
+              “current_status": "Canceled",
+              “message”: “The restaurant preparing your order”,
+              "startDate": "2024-02-08T09:48:58Z",
+              "endDate": "2024-02-08T09:48:58Z"
+        }
+      }
+  }' \
+  --http2 https://api.sandbox.push.apple.com/3/device/$ACTIVITY_PUSH_TOKEN
+
+
+End case
+
+curl \
+  --header "apns-topic: com.urpay.consumer.sit.push-type.liveactivity" \
+  --header "apns-push-type: liveactivity" \
+  --header "apns-priority: 10" \
+  --header "authorization: bearer $AUTHENTICATION_TOKEN" \
+  --data '{
+      {
+    "aps": {
+        "timestamp": 1685952000,
+        "event": "end",
+        "dismissal-date": 1685959200,
+        "content-state": {
+            “message”: “The restaurant preparing your order”
+        }
+    }
+}
+  }' \
+  --http2 https://api.sandbox.push.apple.com/3/device/$ACTIVITY_PUSH_TOKEN
+
+-------------
+
+tutrial: "https://developer.apple.com/videos/play/wwdc2023/10185/"

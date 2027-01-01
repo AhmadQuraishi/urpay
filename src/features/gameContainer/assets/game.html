@@ -1,0 +1,804 @@
+<!doctype html>
+<html>
+  <head>
+    <meta
+      name="viewport"
+      content="viewport-fit=cover,width=device-width, initial-scale=1.0, user-scalable=no" />
+    <style>
+      canvas {
+        height: -webkit-fill-available;
+        background-color: #f1f1f1;
+      }
+    </style>
+  </head>
+  <body
+    onload="()=>{
+    preloadAssets().then();
+  }"
+    style="margin: 0; overflow: hidden">
+    <script>
+      //constanst
+      const WIDTH = window.innerWidth;
+      const HEIGHT = window.innerHeight;
+      const PLAYER_WIDTH = 377 / 3;
+      const PLAYER_HEIGHT = 246 / 3;
+      const PLAYER_HEAD_HEIGHT = 49 / 3;
+      const PLAYER_MARGIN_BOTTOM = 140;
+      const PLAYER_Y = HEIGHT - PLAYER_HEIGHT - PLAYER_MARGIN_BOTTOM;
+      const TYPE = {
+        GOLD: 'gold',
+        SILVER: 'silver',
+        BOMB: 'bomb',
+        BG: 'background',
+        PLAYER_BOTTOM: 'player_bottom',
+        PLAYER_TOP: 'player_top',
+      };
+      const ELEMENTS = {
+        [TYPE.GOLD]: {
+          url: 'https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2FGoldWithSar.png?alt=media&token=05917cfc-99e4-476b-95c3-ad633b7abed4',
+          image: null,
+          x: 0,
+          y: 0,
+          width: 143 / 3,
+          height: 150 / 3,
+          value: 25,
+          gravity: 0.05,
+          speed: {
+            min: 1,
+            max: 3,
+          },
+          count: 1,
+          sound: {
+            url: 'https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2Fgold.mp3?alt=media&token=3cd7fbde-4095-49b7-b24d-0522f94239d4',
+            audio: null,
+          },
+        },
+        [TYPE.SILVER]: {
+          url: 'https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2FWooded.png?alt=media&token=3aa76ab8-44aa-4a43-8205-89c870009032',
+          image: null,
+          x: 0,
+          y: 0,
+          width: 143 / 3,
+          height: 150 / 3,
+          value: -10,
+          gravity: 0.05,
+          speed: {
+            min: 5,
+            max: 10,
+          },
+          count: 1,
+          sound: {
+            url: 'https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2Fwooden.mp3?alt=media&token=76e533ef-a24f-4cbe-9adc-891f375e8986',
+            audio: null,
+          },
+        },
+        [TYPE.BOMB]: {
+          url: 'https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2Fbomb.png?alt=media&token=0c63d948-bb02-4ee7-96bf-721215f31009',
+          image: null,
+          x: 0,
+          y: 0,
+          width: 95 / 2,
+          height: 132 / 2,
+          value: -1000000,
+          gravity: 0.1,
+          speed: {
+            min: 5,
+            max: 10,
+          },
+          count: 2,
+          spriteSheet: {
+            url: 'https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2FExplosionSheet3X.png?alt=media&token=ceeb07a6-0bd4-46ba-9e52-ab835422a63a',
+            image: null,
+            spriteWidth: 3456 / 6,
+            spriteHeight: 495,
+            displayWidth: 150,
+            displayHeight: 150,
+            count: 6,
+            delayCount: 3,
+            sprites: null,
+          },
+          sound: {
+            url: 'https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2Fbomb.mp3?alt=media&token=561bc2bf-d8a3-422f-a270-96e5004dba1b',
+            audio: null,
+          },
+        },
+        [TYPE.PLAYER_TOP]: {
+          url: 'https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2Fbox_hall.png?alt=media&token=ecde952f-2898-4c27-bced-bb197a57b20d',
+          image: null,
+          x: PLAYER_WIDTH / 2,
+          y: PLAYER_Y - PLAYER_HEIGHT * 0.07,
+          width: PLAYER_WIDTH, //602 × 104
+          height: PLAYER_HEAD_HEIGHT,
+        },
+        [TYPE.PLAYER_BOTTOM]: {
+          url: 'https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2Fbox_body.png?alt=media&token=61526e38-4b24-45c1-9276-60bca858f3a7',
+          image: null,
+          x: PLAYER_WIDTH / 2,
+          y: PLAYER_Y,
+          width: PLAYER_WIDTH, //602 × 358
+          height: PLAYER_HEIGHT,
+        },
+        [TYPE.BG]: {
+          url: 'https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2Fbackgroud_game.png?alt=media&token=a2422b47-c6e0-4eab-952c-28a9eee67d6b',
+          image: null,
+          x: 0,
+          y: 0,
+          width: WIDTH,
+          height: HEIGHT,
+          sound: {
+            url: 'https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2Fbackground.mp3?alt=media&token=eaff3988-fe30-419f-81c4-feafa0a403eb',
+            audio: null,
+          },
+        },
+      };
+
+      //contols
+      var timeElapsed = 0;
+      var loadingCounter = 5;
+      var moveX = WIDTH / 2 - PLAYER_WIDTH / 2;
+      var numberOfCoins = [];
+      var score = 0;
+      var coins = [];
+      var newValues = [];
+      var spriteSheets = [];
+      var startDate = null;
+      var timer = null;
+      var background;
+      var playerTop;
+      var playerBottom;
+      var bgAudio = null;
+
+      function playBackgroundMusic() {
+        try {
+          if (canPlaySoundInApp()) {
+            window.ReactNativeWebView.postMessage(
+              'urpay://playMusic?sound=background'
+            );
+          } else {
+            if (!bgAudio) {
+              bgAudio = new Audio(ELEMENTS[TYPE.BG].sound.url);
+            }
+            bgAudio?.play();
+          }
+        } catch (error) {}
+      }
+
+      function stopBackgroundMusic() {
+        try {
+          if (canPlaySoundInApp()) {
+            window.ReactNativeWebView?.postMessage(
+              'urpay://stopMusic?sound=background'
+            );
+          } else {
+            bgAudio?.pause();
+          }
+        } catch (error) {}
+      }
+
+      function canPlaySoundInApp() {
+        return window?.ReactNativeWebView;
+      }
+
+      function playSoundEffect(type, element) {
+        if (canPlaySoundInApp()) {
+          window.ReactNativeWebView?.postMessage(
+            'urpay://soundEffect?sound=' + type
+          );
+        } else {
+          element.sound.audio.currentTime = 0;
+          element.sound.audio?.play();
+        }
+      }
+
+      function preloadAssets() {
+        return new Promise(async function (res, rej) {
+          var loadingCounter = Object.keys(ELEMENTS).length;
+          var progressBar = document.getElementById('progressBar');
+          var max = loadingCounter;
+
+          didLoad = () => {
+            loadingCounter--;
+            if (loadingCounter == 0) {
+              if (progressBar) {
+                progressBar.style.display = 'none';
+              }
+              res();
+            }
+            if (progressBar) {
+              progressBar.value = max - loadingCounter;
+            }
+          };
+          Object.keys(ELEMENTS).map((type) => {
+            const element = ELEMENTS[type];
+            if (!element.image) {
+              var image = new Image();
+              image.src = element.url;
+              image.onload = didLoad;
+              element.image = image;
+              if (element.spriteSheet) {
+                loadingCounter++;
+                loadSpriteSheet(element).then(didLoad);
+              }
+            } else {
+              didLoad();
+            }
+          });
+          max = loadingCounter;
+          if (progressBar) {
+            progressBar.max = loadingCounter;
+          }
+        });
+      }
+
+      function prepareAudio() {
+        if (!canPlaySoundInApp())
+          Object.keys(ELEMENTS).map((type) => {
+            const element = ELEMENTS[type];
+
+            if (element.sound) {
+              element.sound.audio = new Audio(element.sound.url);
+            }
+          });
+      }
+
+      function generateCoins() {
+        coins = [];
+        Object.keys(ELEMENTS).map((type) => {
+          const element = ELEMENTS[type];
+          if (!!element.value) {
+            for (var i = 0; i < element.count; i++)
+              coins.push(new Coin(type, element));
+          }
+        });
+      }
+
+      function stopTimer() {
+        stopBackgroundMusic();
+        clearInterval(timer);
+        timer = null;
+      }
+
+      function startTimer() {
+        if (timer) return;
+        timer = setInterval(updateGameArea, 20);
+        playBackgroundMusic();
+      }
+
+      function closeGame() {
+        window.ReactNativeWebView?.postMessage('urpay://close');
+      }
+
+      function onVisibilitychange() {
+        if (document.hidden) {
+          stopTimer();
+          const ms = new Date().getTime() - startDate.getTime();
+          const seconds = (ms / 1000).toFixed();
+        } else {
+          var now = new Date();
+          now.setSeconds(now.getSeconds() - timeElapsed);
+          startDate = now;
+          startTimer();
+        }
+      }
+
+      async function startGame() {
+        document.getElementById('progressBar').style.display = 'block';
+        document.getElementById('progressBar').style.zIndex = 1000;
+
+        prepareAudio();
+        gameArea.start();
+        await preloadAssets();
+        startDate = new Date();
+        generateCoins();
+        background = new BackgroundImage();
+        playerTop = new PlayerTop();
+        playerBottom = new PlayerBottom();
+
+        // window.addEventListener('devicemotion', handleMotionEvent, true);
+        gameArea.canvas.addEventListener('touchmove', handleMotionEvent, false);
+        gameArea.canvas.addEventListener('mousemove', handleMotionEvent, false);
+        document.addEventListener('visibilitychange', onVisibilitychange);
+
+        background.update();
+        playerTop.update();
+        playerBottom.update();
+        document.getElementById('hintDiv').style.display = 'block';
+        setTimeout(() => {
+          document.getElementById('hintDiv').style.display = 'none';
+          startTimer();
+        }, 4000);
+
+        document.getElementById('startOverlay').style.display = 'none';
+        document.getElementById('progressBar').style.display = 'none';
+        document.getElementById('gameOverlay').style.display = 'block';
+      }
+
+      function handleMotionEvent(event) {
+        // var x = event.accelerationIncludingGravity.x;
+        // var y = event.accelerationIncludingGravity.y;
+        // var z = event.accelerationIncludingGravity.z;
+        // moveX += x;
+        moveX =
+          (event.changedTouches?.[0].clientX || event.clientX) -
+          PLAYER_HEIGHT / 2;
+      }
+
+      var gameArea = {
+        canvas: document.createElement('canvas'),
+        start: function () {
+          this.canvas.width = WIDTH;
+          this.canvas.height = HEIGHT;
+          this.canvas.style = 'position: fixed; left: 0; top: 0';
+          this.context = this.canvas.getContext('2d');
+          document.body.insertBefore(this.canvas, document.body.childNodes[0]);
+          window.ReactNativeWebView?.postMessage('urpay://start');
+        },
+        stop: function () {
+          stopTimer();
+          window.ReactNativeWebView?.postMessage('urpay://end?score=' + score);
+          gameArea.canvas.removeEventListener('touchmove', handleMotionEvent);
+          gameArea.canvas.removeEventListener('mousemove', handleMotionEvent);
+          document.removeEventListener('visibilitychange', onVisibilitychange);
+          // window.location = 'urpay://eidAdhaGame2025/result?score=' + score;
+        },
+        clear: function () {
+          this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        },
+      };
+
+      var lastUpdate = 0;
+      function updateGameArea() {
+        const ms = new Date().getTime() - startDate.getTime();
+        const seconds = (ms / 1000).toFixed();
+        timeElapsed = seconds;
+
+        gameArea.clear();
+        background.update();
+        playerTop.update();
+        coins.map((box) => {
+          box.update();
+        });
+        playerBottom.update();
+
+        newValues.map((newValue) => {
+          newValue.update();
+        });
+
+        spriteSheets.map((sprite) => {
+          sprite.update();
+        });
+
+        if (coins.length < 10 && seconds % 10 === 0 && lastUpdate != seconds) {
+          lastUpdate = seconds;
+          if (seconds >= 20 && score < 500) {
+            const box = new Coin(TYPE.GOLD, ELEMENTS[TYPE.GOLD]);
+            var ttl = new Date();
+            ttl.setSeconds(ttl.getSeconds() + 20);
+            box.ttl = ttl;
+            coins.push(box);
+          }
+
+          if (score > 200) {
+            const box = new Coin(TYPE.SILVER, ELEMENTS[TYPE.SILVER]);
+            var ttl = new Date();
+            ttl.setSeconds(ttl.getSeconds() + 20);
+            box.ttl = ttl;
+            coins.push(box);
+          }
+
+          if (score > 600) {
+            const box = new Coin(TYPE.BOMB, ELEMENTS[TYPE.BOMB]);
+            var ttl = new Date();
+            ttl.setSeconds(ttl.getSeconds() + 15);
+            box.ttl = ttl;
+            coins.push(box);
+          }
+        }
+
+        document.getElementById('timer').innerText = seconds + '/60';
+        document.getElementById('score').innerText = score + '/1000';
+        document.getElementById('scoreProgress').style.width =
+          ((score * 100) / 1000).toFixed() + '%';
+
+        if (seconds >= 60 /*|| score > 1000*/) {
+          gameArea.stop();
+        }
+      }
+
+      function Coin(type, element) {
+        const {width, height, x, y, img} = element;
+        this.width = width;
+        this.height = height;
+        this.x = x;
+        this.y = y;
+        this.x = Math.random() * WIDTH - this.width;
+        this.gravity = element.gravity;
+        this.gravitySpeed = 0;
+        this.audio = element.sound?.url && new Audio(element.sound?.url);
+
+        this.step = Math.max(
+          element.speed.min,
+          Math.random() * element.speed.max
+        );
+
+        this.update = function () {
+          this.gravitySpeed += this.gravity;
+          this.y += this.step + this.gravitySpeed;
+          if (this.y > HEIGHT) {
+            this.y = 0;
+          }
+
+          const centerX = this.x + this.width / 2;
+          const playerCenterX = moveX + PLAYER_WIDTH / 2;
+          if (
+            moveX < this.x &&
+            this.x + this.width < moveX + PLAYER_WIDTH &&
+            this.y > PLAYER_Y &&
+            this.y < PLAYER_Y + this.height
+          ) {
+            if (element.sound) {
+              playSoundEffect(type, element);
+            }
+
+            newValues.push(new NewValue(this.x, this.y, element));
+            if (type === TYPE.BOMB) {
+              spriteSheets.push(new SpriteSheet(this.x, this.y, element));
+            }
+            const count = numberOfCoins?.[type] || 0;
+            numberOfCoins[type] = count + 1;
+            score += element.value;
+            if (score < 0) {
+              score = 0;
+            }
+            this.y = 0;
+          }
+
+          if (this.y == 0) {
+            this.step = Math.max(
+              element.speed.min,
+              Math.random() * element.speed.max
+            );
+            this.x = Math.max(0, Math.random() * (WIDTH - this.width));
+            this.gravitySpeed = 0;
+          }
+
+          if (
+            !!this.ttl &&
+            this.y == 0 &&
+            this.ttl.getTime() < new Date().getTime()
+          ) {
+            const index = coins.indexOf(this);
+            coins.splice(index, 1);
+          } else {
+            ctx = gameArea.context;
+            ctx.drawImage(
+              element.image,
+              this.x,
+              this.y,
+              this.width,
+              this.height
+            );
+          }
+        };
+      }
+
+      function NewValue(x, y, element) {
+        const limit = y - 100;
+        this.x = x;
+        this.y = y;
+        this.text =
+          (element.value > 0 ? '+' : '') +
+          (element.value === ELEMENTS[TYPE.BOMB].value
+            ? -score
+            : element.value);
+        this.color = element.value < 0 ? '#FE9898' : '#98FE98';
+        this.update = function () {
+          this.y -= 2;
+          const ctx = gameArea.context;
+          ctx.font = 'bold 20px SF Pro';
+          // Shadow
+          ctx.shadowColor = '#000000';
+          // ctx.shadowBlur = 1;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = 0.8;
+          ctx.lineWidth = 2;
+          // ctx.strokeStyle = '#000000';
+          // ctx.strokeRect(170, 20, 100, 100);
+          ctx.fillStyle = this.color;
+          ctx.strokeText(this.text, this.x, this.y);
+          ctx.fillText(this.text, this.x, this.y);
+          ctx.lineWidth = 0;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = 0;
+          if (this.y < limit) {
+            const index = coins.indexOf(this);
+            newValues.splice(index, 1);
+          }
+        };
+      }
+
+      async function loadSpriteSheet(element) {
+        return new Promise((res, rej) => {
+          try {
+            const {url, image, spriteWidth, spriteHeight, count} =
+              element.spriteSheet;
+            if (image) {
+              res(true);
+            }
+            var img = new Image();
+            img.src = url;
+            img.onload = async (event) => {
+              try {
+                element.spriteSheet.image = img;
+                const imageWidth = img.width;
+                const imageHeight = img.height;
+                const sprites = [];
+                var ix = 0;
+                var iy = 0;
+                for (var i = 0; i < count; i++) {
+                  sprites.push(
+                    await createImageBitmap(
+                      img,
+                      ix,
+                      iy,
+                      spriteWidth,
+                      spriteHeight
+                    )
+                  );
+                  ix += spriteWidth;
+                  if (ix >= imageWidth) {
+                    ix = 0;
+                    iy += spriteHeight;
+                  }
+                }
+
+                element.spriteSheet.sprites = sprites;
+                res(true);
+              } catch (error) {
+                rej(error);
+              }
+            };
+          } catch (error) {
+            rej(error);
+          }
+        });
+      }
+
+      function SpriteSheet(x, y, element) {
+        const {displayWidth, displayHeight, count, sprites, delayCount} =
+          element.spriteSheet;
+        this.x = x - displayWidth / 2;
+        this.y = y - displayHeight / 2;
+        this.width = displayWidth;
+        this.height = displayHeight;
+        this.index = 0;
+        this.numberOfSprites = count;
+        this.sprites = sprites;
+        this.delayCount = delayCount;
+        // generateCoins();
+        this.update = function () {
+          const ctx = gameArea.context;
+          const sprite = sprites[this.index];
+          ctx.drawImage(sprite, this.x, this.y, this.width, this.height);
+          this.delayCount -= 1;
+          if (this.delayCount <= 0) {
+            this.delayCount = delayCount;
+            this.index++;
+          }
+          if (this.index >= this.numberOfSprites) {
+            const ind = spriteSheets.indexOf(this);
+            spriteSheets.splice(ind, 1);
+          }
+        };
+      }
+
+      function BackgroundImage() {
+        const element = ELEMENTS[TYPE.BG];
+        this.update = function () {
+          const ctx = gameArea.context;
+          ctx.drawImage(element.image, 0, 0, element.width, element.height);
+        };
+      }
+
+      function PlayerTop() {
+        const element = ELEMENTS[TYPE.PLAYER_TOP];
+
+        this.update = function () {
+          const ctx = gameArea.context;
+          ctx.drawImage(
+            element.image,
+            moveX,
+            element.y,
+            element.width,
+            element.height
+          );
+        };
+      }
+
+      function PlayerBottom() {
+        const element = ELEMENTS[TYPE.PLAYER_BOTTOM];
+
+        this.update = function () {
+          const ctx = gameArea.context;
+          ctx.drawImage(
+            element.image,
+            moveX,
+            element.y,
+            element.width,
+            element.height
+          );
+        };
+      }
+
+      preloadAssets().then();
+    </script>
+    <div
+      id="gameOverlay"
+      style="
+        display: none;
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: env(safe-area-inset-top);
+        height: 100;
+        z-index: 100;
+      ">
+      <div
+        style="
+          position: absolute;
+          top: -75px;
+          left: 0px;
+          right: 0px;
+          height: 178px;
+          z-index: -1;
+          display: table-cell;
+          padding-top: 8px;
+          background-image: linear-gradient(#000000, #00000000);
+        "></div>
+      <div style="position: absolute; right: 16px; top: 8px; width: 142px">
+        <img
+          src="https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2FGoldWithSar.png?alt=media&token=05917cfc-99e4-476b-95c3-ad633b7abed4"
+          width="36"
+          height="36"
+          style="position: absolute; right: 0px; top: 2px; z-index: 1000" />
+        <img
+          src="https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2Fscore_bg.png?alt=media&token=778a2334-6138-47af-a0d7-cc605e3c427a"
+          width="100%"
+          height="27"
+          style="position: absolute; right: 26px; top: 8px" />
+        <img
+          id="scoreProgress"
+          src="https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2Fscore_fill.png?alt=media&token=b17ee0b2-9358-4341-8a47-5ad4199a5669"
+          width="0%"
+          height="27"
+          style="position: absolute; right: 26px; top: 8px" />
+        <span
+          id="score"
+          style="
+            position: absolute;
+            right: 26px;
+            top: 10px;
+            width: 100%;
+            color: #f1f1f1;
+            font-size: 18px;
+            font-weight: bolder;
+            text-align: center;
+            font-family: 'SF Pro';
+            z-index: 10;
+            text-shadow: 2px 2px #000000;
+          ">
+          0/1000
+        </span>
+      </div>
+    </div>
+
+    <table
+      style="
+        position: absolute;
+        top: env(safe-area-inset-top);
+        left: 16px;
+        z-index: 1001;
+        display: table-cell;
+        padding-top: 8px;
+      ">
+      <tr>
+        <td>
+          <img
+            src="https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2Fclose.png?alt=media&token=ee38c2b8-3a0f-4d6a-8da2-b0e2c77cdbae"
+            height="38px"
+            width="auto"
+            style="display: table-row; margin-right: 8px"
+            onclick="closeGame()" />
+        </td>
+        <td>
+          <p
+            id="timer"
+            style="
+              color: #f1f1f1;
+              font-size: 18px;
+              font-weight: bolder;
+              font-family: 'SF Pro';
+              text-align: center;
+              display: table-row;
+              text-shadow: 2px 2px #000000;
+            "></p>
+        </td>
+      </tr>
+    </table>
+    <div
+      id="hintDiv"
+      style="
+        display: none;
+        position: fixed;
+        left: 0px;
+        width: 100%;
+        bottom: 48px;
+        z-index: 101;
+      ">
+      <img
+        src="https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2FScroll%20Horizontally%20Guide_1%20(3X).gif?alt=media&token=5c92cf96-ad34-4eda-9855-dba12bed3098"
+        width="60%"
+        height="auto"
+        style="margin-left: 20%; margin-bottom: 32px" />
+      <center>
+        <p
+          style="
+            color: #f1f1f1;
+            font-size: 18px;
+            font-weight: bolder;
+            font-family: 'SF Pro';
+            text-align: center;
+            display: table-row;
+            text-shadow: 2px 2px #000000;
+          ">
+          Move the box to collect Coins
+        </p>
+      </center>
+    </div>
+
+    <progress
+      style="
+        position: fixed;
+        left: 0px;
+        right: 0px;
+        margin-right: auto;
+        margin-left: auto;
+        bottom: 45%;
+        width: 50%;
+        height: 20px;
+        z-index: 99;
+        display: none;
+      "
+      id="progressBar"
+      value="0"
+      max="100"></progress>
+
+    <div
+      id="startOverlay"
+      style="
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 100;
+      ">
+      <div>
+        <img
+          style="
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            object-fit: cover;
+            object-position: bottom;
+          "
+          src="https://firebasestorage.googleapis.com/v0/b/urpay-np101.appspot.com/o/games%2Feid_fiter_2025%2Fbackground_start.png?alt=media&token=183af69b-5874-47c2-be17-4a8d431c36ba"
+          width="100%"
+          height="100%"
+          onclick="startGame()" />
+      </div>
+    </div>
+  </body>
+</html>

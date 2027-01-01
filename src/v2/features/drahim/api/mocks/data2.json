@@ -1,0 +1,5178 @@
+{
+  "header": {
+    "requestId": "d775d13a-c869-11f1-b668-3d6e018f582b",
+    "status": {
+      "code": "I000000",
+      "description": ""
+    }
+  },
+  "body": {
+    "userStatus": "NOT_EXIST",
+    "partyAliasId": "67449acec6d24b57a544696fae142699",
+    "consumerDetails": {
+      "nameAr": {
+        "familyName": "امير",
+        "fatherName": "على",
+        "firstName": "محمد",
+        "fullName": "محمد على احمد امير",
+        "grandFatherName": "احمد"
+      },
+      "nameEn": {
+        "familyName": "Amir",
+        "fatherName": "Ali",
+        "firstName": "Mohamed",
+        "fullName": "Mohamed Ali Ahmed Amir",
+        "grandFatherName": "Ahmed"
+      },
+      "nationality": "SAU",
+      "dateOfBirth": "1993-04-13",
+      "dateOfBirthHijri": "1413-10-21",
+      "unverifiedDateOfBirthHijri": "1413-10-21",
+      "poiDetails": {
+        "firstAndLastNameAr": "محمد امير",
+        "firstAndLastNameEn": "Mohamed Amir",
+        "poi": {
+          "poiNumber": "1078544895",
+          "poiType": "NAT"
+        },
+        "poiExpiryDate": "2030-01-01T00:00:00.000+03:00",
+        "poiExpiryDateHijri": "1451-08-26"
+      },
+      "mobileNumber": "+966550182028",
+      "gender": "MALE"
+    },
+    "kycDetails": {
+      "kycQuestions": [
+        {
+          "id": "TAX_RESIDENCY_COUNTRY",
+          "titleAr": "الدولة المقيم فيها (لأغراض ضريبية)",
+          "titleEn": "Country of Tax Residency",
+          "answerType": "DROPDOWN",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "TAX_RESIDENCY",
+            "titleAr": "إضافة دولة ضريبية",
+            "titleEn": "Add Tax Country"
+          },
+          "options": [
+            {
+              "id": "GHA",
+              "valueAr": "غانا",
+              "valueEn": "Ghana",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "GIB",
+              "valueAr": "جبل طارق",
+              "valueEn": "Gibraltar",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "GLP",
+              "valueAr": "جوادلوب",
+              "valueEn": "Guadeloupe",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "GNB",
+              "valueAr": "غينيا بيساو",
+              "valueEn": "Guinea-Bissau",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "GRC",
+              "valueAr": "اليونان",
+              "valueEn": "Greece",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "GRD",
+              "valueAr": "جرينادا",
+              "valueEn": "Grenada",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "GRL",
+              "valueAr": "جرينلاند",
+              "valueEn": "Greenland",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "GTM",
+              "valueAr": "جواتيمالا",
+              "valueEn": "Guatemala",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "GUF",
+              "valueAr": "غويانا",
+              "valueEn": "French Guiana",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "GUM",
+              "valueAr": "جوام",
+              "valueEn": "Guam",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "HKG",
+              "valueAr": "هونج كونج الصينية",
+              "valueEn": "Hong Kong",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "HMD",
+              "valueAr": "جزيرة هيرد وماكدونالد",
+              "valueEn": "Heard Island and McDonald Islands",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "HND",
+              "valueAr": "هندوراس",
+              "valueEn": "Honduras",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "HRV",
+              "valueAr": "كرواتيا",
+              "valueEn": "Croatia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "HUN",
+              "valueAr": "المجر",
+              "valueEn": "Hungary",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "IDN",
+              "valueAr": "اندونيسيا",
+              "valueEn": "Indonesia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "IMN",
+              "valueAr": "جزيرة مان",
+              "valueEn": "Isle of Man",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "IND",
+              "valueAr": "الهند",
+              "valueEn": "India",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "IOT",
+              "valueAr": "المحيط الهندي البريطاني",
+              "valueEn": "British Indian Ocean Territory",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "IRL",
+              "valueAr": "أيرلندا",
+              "valueEn": "Ireland",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ISL",
+              "valueAr": "أيسلندا",
+              "valueEn": "Iceland",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ISR",
+              "valueAr": "اسرائيل",
+              "valueEn": "Israel",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ITA",
+              "valueAr": "ايطاليا",
+              "valueEn": "Italy",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "JAM",
+              "valueAr": "جامايكا",
+              "valueEn": "Jamaica",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "JEY",
+              "valueAr": "جيرسي",
+              "valueEn": "Jersey",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "JOR",
+              "valueAr": "الأردن",
+              "valueEn": "Jordan",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "JPN",
+              "valueAr": "اليابان",
+              "valueEn": "Japan",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "KAZ",
+              "valueAr": "كازاخستان",
+              "valueEn": "Kazakhstan",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "KEN",
+              "valueAr": "كينيا",
+              "valueEn": "Kenya",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "KIR",
+              "valueAr": "كيريباتي",
+              "valueEn": "Kiribati",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "KNA",
+              "valueAr": "سانت كيتس ونيفيس",
+              "valueEn": "Saint Kitts and Nevis",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "KOR",
+              "valueAr": "كوريا الجنوبية",
+              "valueEn": "Korea, Republic of",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "KWT",
+              "valueAr": "الكويت",
+              "valueEn": "Kuwait",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "LBN",
+              "valueAr": "لبنان",
+              "valueEn": "Lebanon",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "LBR",
+              "valueAr": "ليبيريا",
+              "valueEn": "Liberia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "LCA",
+              "valueAr": "سانت لوسيا",
+              "valueEn": "Saint Lucia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "LIE",
+              "valueAr": "ليختنشتاين",
+              "valueEn": "Liechtenstein",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "LSO",
+              "valueAr": "ليسوتو",
+              "valueEn": "Lesotho",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "LTU",
+              "valueAr": "ليتوانيا",
+              "valueEn": "Lithuania",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "LUX",
+              "valueAr": "لوكسمبورج",
+              "valueEn": "Luxembourg",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "LVA",
+              "valueAr": "لاتفيا",
+              "valueEn": "Latvia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MAC",
+              "valueAr": "ماكاو الصينية",
+              "valueEn": "Macao",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MAF",
+              "valueAr": "سانت مارتين",
+              "valueEn": "Saint Martin (French part)",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MAR",
+              "valueAr": "المغرب",
+              "valueEn": "Morocco",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MCO",
+              "valueAr": "موناكو",
+              "valueEn": "Monaco",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MDA",
+              "valueAr": "مولدافيا",
+              "valueEn": "Moldova, Republic of",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MDV",
+              "valueAr": "جزر الملديف",
+              "valueEn": "Maldives",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MEX",
+              "valueAr": "المكسيك",
+              "valueEn": "Mexico",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MHL",
+              "valueAr": "جزر المارشال",
+              "valueEn": "Marshall Islands",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MKD",
+              "valueAr": "مقدونيا",
+              "valueEn": "North Macedonia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MLT",
+              "valueAr": "مالطا",
+              "valueEn": "Malta",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MNE",
+              "valueAr": "الجبل الأسود",
+              "valueEn": "Montenegro",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MNG",
+              "valueAr": "منغوليا",
+              "valueEn": "Mongolia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MNP",
+              "valueAr": "جزر ماريانا الشمالية",
+              "valueEn": "Northern Mariana Islands",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MOZ",
+              "valueAr": "موزمبيق",
+              "valueEn": "Mozambique",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MRT",
+              "valueAr": "موريتانيا",
+              "valueEn": "Mauritania",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MSR",
+              "valueAr": "مونتسرات",
+              "valueEn": "Montserrat",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MTQ",
+              "valueAr": "مارتينيك",
+              "valueEn": "Martinique",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MUS",
+              "valueAr": "موريشيوس",
+              "valueEn": "Mauritius",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MYS",
+              "valueAr": "ماليزيا",
+              "valueEn": "Malaysia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "MYT",
+              "valueAr": "مايوت",
+              "valueEn": "Mayotte",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "NAM",
+              "valueAr": "ناميبيا",
+              "valueEn": "Namibia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "NCL",
+              "valueAr": "كاليدونيا الجديدة",
+              "valueEn": "New Caledonia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "NER",
+              "valueAr": "النيجر",
+              "valueEn": "Niger",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "NFK",
+              "valueAr": "جزيرة نورفوك",
+              "valueEn": "Norfolk Island",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "NGA",
+              "valueAr": "نيجيريا",
+              "valueEn": "Nigeria",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "NIU",
+              "valueAr": "نيوي",
+              "valueEn": "Niue",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "NLD",
+              "valueAr": "هولندا",
+              "valueEn": "Netherlands",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "NOR",
+              "valueAr": "النرويج",
+              "valueEn": "Norway",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "NRU",
+              "valueAr": "نورو",
+              "valueEn": "Nauru",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "NZL",
+              "valueAr": "نيوزيلاندا",
+              "valueEn": "New Zealand",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "OMN",
+              "valueAr": "عمان",
+              "valueEn": "Oman",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "PAK",
+              "valueAr": "باكستان",
+              "valueEn": "Pakistan",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "PAN",
+              "valueAr": "بنما",
+              "valueEn": "Panama",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "PCN",
+              "valueAr": "بتكايرن",
+              "valueEn": "Pitcairn",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "PER",
+              "valueAr": "بيرو",
+              "valueEn": "Peru",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "PLW",
+              "valueAr": "بالاو",
+              "valueEn": "Palau",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "PNG",
+              "valueAr": "بابوا غينيا الجديدة",
+              "valueEn": "Papua New Guinea",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "POL",
+              "valueAr": "بولندا",
+              "valueEn": "Poland",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "PRI",
+              "valueAr": "بورتوريكو",
+              "valueEn": "Puerto Rico",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "PRT",
+              "valueAr": "البرتغال",
+              "valueEn": "Portugal",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "PSE",
+              "valueAr": "فلسطين",
+              "valueEn": "Palestine, State of",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "PYF",
+              "valueAr": "بولينيزيا الفرنسية",
+              "valueEn": "French Polynesia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "QAT",
+              "valueAr": "قطر",
+              "valueEn": "Qatar",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "REU",
+              "valueAr": "روينيون",
+              "valueEn": "Réunion",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ROU",
+              "valueAr": "رومانيا",
+              "valueEn": "Romania",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "RUS",
+              "valueAr": "روسيا",
+              "valueEn": "Russian Federation",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "RWA",
+              "valueAr": "رواندا",
+              "valueEn": "Rwanda",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SEN",
+              "valueAr": "السنغال",
+              "valueEn": "Senegal",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SGP",
+              "valueAr": "سنغافورة",
+              "valueEn": "Singapore",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SGS",
+              "valueAr": "جورجيا الجنوبية وجزر ساندويتش الجنوبية",
+              "valueEn": "South Georgia and the South Sandwich Islands",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SHN",
+              "valueAr": "سانت هيلنا",
+              "valueEn": "Saint Helena, Ascension and Tristan da Cunha",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SJM",
+              "valueAr": "سفالبارد وجان مايان",
+              "valueEn": "Svalbard and Jan Mayen",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SLB",
+              "valueAr": "جزر سليمان",
+              "valueEn": "Solomon Islands",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SLV",
+              "valueAr": "السلفادور",
+              "valueEn": "El Salvador",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SMR",
+              "valueAr": "سان مارينو",
+              "valueEn": "San Marino",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SPM",
+              "valueAr": "سانت بيير وميكولون",
+              "valueEn": "Saint Pierre and Miquelon",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SSD",
+              "valueAr": "جنوب_السودان",
+              "valueEn": "South Sudan",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "STP",
+              "valueAr": "ساو تومي وبرينسيبي",
+              "valueEn": "Sao Tome and Principe",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SVK",
+              "valueAr": "سلوفاكيا",
+              "valueEn": "Slovakia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SVN",
+              "valueAr": "سلوفينيا",
+              "valueEn": "Slovenia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SWE",
+              "valueAr": "السويد",
+              "valueEn": "Sweden",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SWZ",
+              "valueAr": "سوازيلاند",
+              "valueEn": "Eswatini",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SXM",
+              "valueAr": "سينت مارتن",
+              "valueEn": "Sint Maarten (Dutch part)",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "SYC",
+              "valueAr": "سيشل",
+              "valueEn": "Seychelles",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "TCA",
+              "valueAr": "جزر الترك وجايكوس",
+              "valueEn": "Turks and Caicos Islands",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "THA",
+              "valueAr": "تايلند",
+              "valueEn": "Thailand",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "TKL",
+              "valueAr": "توكيلو",
+              "valueEn": "Tokelau",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "TLS",
+              "valueAr": "تيمور الشرقية",
+              "valueEn": "Timor-Leste",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "TON",
+              "valueAr": "تونجا",
+              "valueEn": "Tonga",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "TTO",
+              "valueAr": "ترينيداد وتوباغو",
+              "valueEn": "Trinidad and Tobago",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "TUN",
+              "valueAr": "تونس",
+              "valueEn": "Tunisia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "TUR",
+              "valueAr": "تركيا",
+              "valueEn": "Türkiye",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "TUV",
+              "valueAr": "توفالو",
+              "valueEn": "Tuvalu",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "TWN",
+              "valueAr": "تايوان",
+              "valueEn": "Taiwan, Province of China",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "UGA",
+              "valueAr": "أوغندا",
+              "valueEn": "Uganda",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "UKR",
+              "valueAr": "أوكرانيا",
+              "valueEn": "Ukraine",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "UMI",
+              "valueAr": "جزر الولايات المتحدة البعيدة الصغيرة",
+              "valueEn": "United States Minor Outlying Islands",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "URY",
+              "valueAr": "أورجواي",
+              "valueEn": "Uruguay",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "VCT",
+              "valueAr": "سانت فنسنت وغرنادين",
+              "valueEn": "Saint Vincent and the Grenadines",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "VGB",
+              "valueAr": "جزر فرجين البريطانية",
+              "valueEn": "Virgin Islands, British",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "VIR",
+              "valueAr": "جزر فرجين الأمريكية",
+              "valueEn": "Virgin Islands, U.S.",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "VUT",
+              "valueAr": "فانواتو",
+              "valueEn": "Vanuatu",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "WLF",
+              "valueAr": "جزر والس وفوتونا",
+              "valueEn": "Wallis and Futuna",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "WSM",
+              "valueAr": "ساموا",
+              "valueEn": "Samoa",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ZAF",
+              "valueAr": "جمهورية جنوب افريقيا",
+              "valueEn": "South Africa",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ABW",
+              "valueAr": "آروبا",
+              "valueEn": "Aruba",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "AIA",
+              "valueAr": "أنجويلا",
+              "valueEn": "Anguilla",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ALA",
+              "valueAr": "جزر أولان",
+              "valueEn": "Åland Islands",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ALB",
+              "valueAr": "ألبانيا",
+              "valueEn": "Albania",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "AND",
+              "valueAr": "أندورا",
+              "valueEn": "Andorra",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ARE",
+              "valueAr": "الامارات العربية المتحدة",
+              "valueEn": "United Arab Emirates",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ARG",
+              "valueAr": "الأرجنتين",
+              "valueEn": "Argentina",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ARM",
+              "valueAr": "أرمينيا",
+              "valueEn": "Armenia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ASM",
+              "valueAr": "ساموا الأمريكية",
+              "valueEn": "American Samoa",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ATA",
+              "valueAr": "القطب الجنوبي",
+              "valueEn": "Antarctica",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ATF",
+              "valueAr": "المقاطعات الجنوبية الفرنسية",
+              "valueEn": "French Southern Territories",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ATG",
+              "valueAr": "أنتيجوا وبربودا",
+              "valueEn": "Antigua and Barbuda",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "AUS",
+              "valueAr": "أستراليا",
+              "valueEn": "Australia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "AUT",
+              "valueAr": "النمسا",
+              "valueEn": "Austria",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "AZE",
+              "valueAr": "أذربيجان",
+              "valueEn": "Azerbaijan",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BEL",
+              "valueAr": "بلجيكا",
+              "valueEn": "Belgium",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BEN",
+              "valueAr": "بنين",
+              "valueEn": "Benin",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BES",
+              "valueAr": "بونير، سينت أوستاتيوس وسابا",
+              "valueEn": "Bonaire, Sint Eustatius and Saba",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BFA",
+              "valueAr": "بوركينا فاسو",
+              "valueEn": "Burkina Faso",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BGR",
+              "valueAr": "بلغاريا",
+              "valueEn": "Bulgaria",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BHR",
+              "valueAr": "البحرين",
+              "valueEn": "Bahrain",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BHS",
+              "valueAr": "الباهاما",
+              "valueEn": "Bahamas",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BIH",
+              "valueAr": "البوسنة والهرسك",
+              "valueEn": "Bosnia and Herzegovina",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BLM",
+              "valueAr": "سان بارتيلمي",
+              "valueEn": "Saint Barthélemy",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BLZ",
+              "valueAr": "بليز",
+              "valueEn": "Belize",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BRA",
+              "valueAr": "البرازيل",
+              "valueEn": "Brazil",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BRB",
+              "valueAr": "بربادوس",
+              "valueEn": "Barbados",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BRN",
+              "valueAr": "بروناي",
+              "valueEn": "Brunei Darussalam",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BTN",
+              "valueAr": "بوتان",
+              "valueEn": "Bhutan",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BVT",
+              "valueAr": "جزيرة بوفيه",
+              "valueEn": "Bouvet Island",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BWA",
+              "valueAr": "بتسوانا",
+              "valueEn": "Botswana",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CAN",
+              "valueAr": "كندا",
+              "valueEn": "Canada",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CCK",
+              "valueAr": "جزر كوكوس",
+              "valueEn": "Cocos (Keeling) Islands",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CHE",
+              "valueAr": "سويسرا",
+              "valueEn": "Switzerland",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CHL",
+              "valueAr": "شيلي",
+              "valueEn": "Chile",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CHN",
+              "valueAr": "الصين",
+              "valueEn": "China",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CIV",
+              "valueAr": "ساحل العاج",
+              "valueEn": "Côte d'Ivoire",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CMR",
+              "valueAr": "الكاميرون",
+              "valueEn": "Cameroon",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "COG",
+              "valueAr": "الكونغو - برازافيل",
+              "valueEn": "Congo",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "COK",
+              "valueAr": "جزر كوك",
+              "valueEn": "Cook Islands",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "COL",
+              "valueAr": "كولومبيا",
+              "valueEn": "Colombia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "COM",
+              "valueAr": "جزر القمر",
+              "valueEn": "Comoros",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CPV",
+              "valueAr": "الرأس الأخضر",
+              "valueEn": "Cabo Verde",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CRI",
+              "valueAr": "كوستاريكا",
+              "valueEn": "Costa Rica",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CUW",
+              "valueAr": "كوراساو",
+              "valueEn": "Curaçao",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CXR",
+              "valueAr": "جزيرة الكريسماس",
+              "valueEn": "Christmas Island",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CYM",
+              "valueAr": "جزر الكايمن",
+              "valueEn": "Cayman Islands",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CYP",
+              "valueAr": "قبرص",
+              "valueEn": "Cyprus",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "CZE",
+              "valueAr": "جمهورية التشيك",
+              "valueEn": "Czechia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "DEU",
+              "valueAr": "ألمانيا",
+              "valueEn": "Germany",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "DJI",
+              "valueAr": "جيبوتي",
+              "valueEn": "Djibouti",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "DMA",
+              "valueAr": "دومينيكا",
+              "valueEn": "Dominica",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "DNK",
+              "valueAr": "الدانمرك",
+              "valueEn": "Denmark",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "DOM",
+              "valueAr": "جمهورية الدومينيك",
+              "valueEn": "Dominican Republic",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ECU",
+              "valueAr": "الاكوادور",
+              "valueEn": "Ecuador",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ESH",
+              "valueAr": "الصحراء الغربية",
+              "valueEn": "Western Sahara",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "ESP",
+              "valueAr": "أسبانيا",
+              "valueEn": "Spain",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "EST",
+              "valueAr": "استونيا",
+              "valueEn": "Estonia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "FIN",
+              "valueAr": "فنلندا",
+              "valueEn": "Finland",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "FJI",
+              "valueAr": "فيجي",
+              "valueEn": "Fiji",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "FLK",
+              "valueAr": "جزر فوكلاند",
+              "valueEn": "Falkland Islands (Malvinas)",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "FRA",
+              "valueAr": "فرنسا",
+              "valueEn": "France",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "FRO",
+              "valueAr": "جزر فارو",
+              "valueEn": "Faroe Islands",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "FSM",
+              "valueAr": "ميكرونيزيا",
+              "valueEn": "Micronesia, Federated States of",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "GAB",
+              "valueAr": "الجابون",
+              "valueEn": "Gabon",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "GBR",
+              "valueAr": "المملكة المتحدة",
+              "valueEn": "United Kingdom",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "GEO",
+              "valueAr": "جورجيا",
+              "valueEn": "Georgia",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "GGY",
+              "valueAr": "غيرنسي",
+              "valueEn": "Guernsey",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            },
+            {
+              "id": "BMU",
+              "valueAr": "برمودا",
+              "valueEn": "Bermuda",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "OTHER_RESIDENCY_COUNTRY",
+          "titleAr": "الدولة",
+          "titleEn": "Country",
+          "answerType": "DROPDOWN",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "OTHER_RESIDENCY_COUNTRIES",
+            "titleAr": "يرجى ادخال معلومات تأشيرة الهجرة أو الإقامة الدائمة خارج السعودية",
+            "titleEn": "Please enter your immigration visa or permanent residency information outside Saudi Arabia"
+          },
+          "options": [
+            {
+              "id": "ABW",
+              "valueAr": "آروبا",
+              "valueEn": "Aruba"
+            },
+            {
+              "id": "AIA",
+              "valueAr": "أنجويلا",
+              "valueEn": "Anguilla"
+            },
+            {
+              "id": "ALA",
+              "valueAr": "جزر أولان",
+              "valueEn": "Åland Islands"
+            },
+            {
+              "id": "ALB",
+              "valueAr": "ألبانيا",
+              "valueEn": "Albania"
+            },
+            {
+              "id": "AND",
+              "valueAr": "أندورا",
+              "valueEn": "Andorra"
+            },
+            {
+              "id": "ARE",
+              "valueAr": "الامارات العربية المتحدة",
+              "valueEn": "United Arab Emirates"
+            },
+            {
+              "id": "ARG",
+              "valueAr": "الأرجنتين",
+              "valueEn": "Argentina"
+            },
+            {
+              "id": "ARM",
+              "valueAr": "أرمينيا",
+              "valueEn": "Armenia"
+            },
+            {
+              "id": "ASM",
+              "valueAr": "ساموا الأمريكية",
+              "valueEn": "American Samoa"
+            },
+            {
+              "id": "ATA",
+              "valueAr": "القطب الجنوبي",
+              "valueEn": "Antarctica"
+            },
+            {
+              "id": "ATF",
+              "valueAr": "المقاطعات الجنوبية الفرنسية",
+              "valueEn": "French Southern Territories"
+            },
+            {
+              "id": "ATG",
+              "valueAr": "أنتيجوا وبربودا",
+              "valueEn": "Antigua and Barbuda"
+            },
+            {
+              "id": "AUS",
+              "valueAr": "أستراليا",
+              "valueEn": "Australia"
+            },
+            {
+              "id": "AUT",
+              "valueAr": "النمسا",
+              "valueEn": "Austria"
+            },
+            {
+              "id": "AZE",
+              "valueAr": "أذربيجان",
+              "valueEn": "Azerbaijan"
+            },
+            {
+              "id": "BEL",
+              "valueAr": "بلجيكا",
+              "valueEn": "Belgium"
+            },
+            {
+              "id": "BEN",
+              "valueAr": "بنين",
+              "valueEn": "Benin"
+            },
+            {
+              "id": "BES",
+              "valueAr": "بونير، سينت أوستاتيوس وسابا",
+              "valueEn": "Bonaire, Sint Eustatius and Saba"
+            },
+            {
+              "id": "BFA",
+              "valueAr": "بوركينا فاسو",
+              "valueEn": "Burkina Faso"
+            },
+            {
+              "id": "BGR",
+              "valueAr": "بلغاريا",
+              "valueEn": "Bulgaria"
+            },
+            {
+              "id": "BHR",
+              "valueAr": "البحرين",
+              "valueEn": "Bahrain"
+            },
+            {
+              "id": "BHS",
+              "valueAr": "الباهاما",
+              "valueEn": "Bahamas"
+            },
+            {
+              "id": "BIH",
+              "valueAr": "البوسنة والهرسك",
+              "valueEn": "Bosnia and Herzegovina"
+            },
+            {
+              "id": "BLM",
+              "valueAr": "سان بارتيلمي",
+              "valueEn": "Saint Barthélemy"
+            },
+            {
+              "id": "BLZ",
+              "valueAr": "بليز",
+              "valueEn": "Belize"
+            },
+            {
+              "id": "BMU",
+              "valueAr": "برمودا",
+              "valueEn": "Bermuda"
+            },
+            {
+              "id": "BRA",
+              "valueAr": "البرازيل",
+              "valueEn": "Brazil"
+            },
+            {
+              "id": "BRB",
+              "valueAr": "بربادوس",
+              "valueEn": "Barbados"
+            },
+            {
+              "id": "BRN",
+              "valueAr": "بروناي",
+              "valueEn": "Brunei Darussalam"
+            },
+            {
+              "id": "BTN",
+              "valueAr": "بوتان",
+              "valueEn": "Bhutan"
+            },
+            {
+              "id": "BVT",
+              "valueAr": "جزيرة بوفيه",
+              "valueEn": "Bouvet Island"
+            },
+            {
+              "id": "BWA",
+              "valueAr": "بتسوانا",
+              "valueEn": "Botswana"
+            },
+            {
+              "id": "CAN",
+              "valueAr": "كندا",
+              "valueEn": "Canada"
+            },
+            {
+              "id": "CCK",
+              "valueAr": "جزر كوكوس",
+              "valueEn": "Cocos (Keeling) Islands"
+            },
+            {
+              "id": "CHE",
+              "valueAr": "سويسرا",
+              "valueEn": "Switzerland"
+            },
+            {
+              "id": "CHL",
+              "valueAr": "شيلي",
+              "valueEn": "Chile"
+            },
+            {
+              "id": "CHN",
+              "valueAr": "الصين",
+              "valueEn": "China"
+            },
+            {
+              "id": "CIV",
+              "valueAr": "ساحل العاج",
+              "valueEn": "Côte d'Ivoire"
+            },
+            {
+              "id": "CMR",
+              "valueAr": "الكاميرون",
+              "valueEn": "Cameroon"
+            },
+            {
+              "id": "COG",
+              "valueAr": "الكونغو - برازافيل",
+              "valueEn": "Congo"
+            },
+            {
+              "id": "COK",
+              "valueAr": "جزر كوك",
+              "valueEn": "Cook Islands"
+            },
+            {
+              "id": "COL",
+              "valueAr": "كولومبيا",
+              "valueEn": "Colombia"
+            },
+            {
+              "id": "COM",
+              "valueAr": "جزر القمر",
+              "valueEn": "Comoros"
+            },
+            {
+              "id": "CPV",
+              "valueAr": "الرأس الأخضر",
+              "valueEn": "Cabo Verde"
+            },
+            {
+              "id": "CRI",
+              "valueAr": "كوستاريكا",
+              "valueEn": "Costa Rica"
+            },
+            {
+              "id": "CUW",
+              "valueAr": "كوراساو",
+              "valueEn": "Curaçao"
+            },
+            {
+              "id": "CXR",
+              "valueAr": "جزيرة الكريسماس",
+              "valueEn": "Christmas Island"
+            },
+            {
+              "id": "CYM",
+              "valueAr": "جزر الكايمن",
+              "valueEn": "Cayman Islands"
+            },
+            {
+              "id": "CYP",
+              "valueAr": "قبرص",
+              "valueEn": "Cyprus"
+            },
+            {
+              "id": "CZE",
+              "valueAr": "جمهورية التشيك",
+              "valueEn": "Czechia"
+            },
+            {
+              "id": "DEU",
+              "valueAr": "ألمانيا",
+              "valueEn": "Germany"
+            },
+            {
+              "id": "DJI",
+              "valueAr": "جيبوتي",
+              "valueEn": "Djibouti"
+            },
+            {
+              "id": "DMA",
+              "valueAr": "دومينيكا",
+              "valueEn": "Dominica"
+            },
+            {
+              "id": "DNK",
+              "valueAr": "الدانمرك",
+              "valueEn": "Denmark"
+            },
+            {
+              "id": "DOM",
+              "valueAr": "جمهورية الدومينيك",
+              "valueEn": "Dominican Republic"
+            },
+            {
+              "id": "ECU",
+              "valueAr": "الاكوادور",
+              "valueEn": "Ecuador"
+            },
+            {
+              "id": "ESH",
+              "valueAr": "الصحراء الغربية",
+              "valueEn": "Western Sahara"
+            },
+            {
+              "id": "ESP",
+              "valueAr": "أسبانيا",
+              "valueEn": "Spain"
+            },
+            {
+              "id": "EST",
+              "valueAr": "استونيا",
+              "valueEn": "Estonia"
+            },
+            {
+              "id": "FIN",
+              "valueAr": "فنلندا",
+              "valueEn": "Finland"
+            },
+            {
+              "id": "FJI",
+              "valueAr": "فيجي",
+              "valueEn": "Fiji"
+            },
+            {
+              "id": "FLK",
+              "valueAr": "جزر فوكلاند",
+              "valueEn": "Falkland Islands (Malvinas)"
+            },
+            {
+              "id": "FRA",
+              "valueAr": "فرنسا",
+              "valueEn": "France"
+            },
+            {
+              "id": "FRO",
+              "valueAr": "جزر فارو",
+              "valueEn": "Faroe Islands"
+            },
+            {
+              "id": "FSM",
+              "valueAr": "ميكرونيزيا",
+              "valueEn": "Micronesia, Federated States of"
+            },
+            {
+              "id": "GAB",
+              "valueAr": "الجابون",
+              "valueEn": "Gabon"
+            },
+            {
+              "id": "GBR",
+              "valueAr": "المملكة المتحدة",
+              "valueEn": "United Kingdom"
+            },
+            {
+              "id": "GEO",
+              "valueAr": "جورجيا",
+              "valueEn": "Georgia"
+            },
+            {
+              "id": "GGY",
+              "valueAr": "غيرنسي",
+              "valueEn": "Guernsey"
+            },
+            {
+              "id": "GHA",
+              "valueAr": "غانا",
+              "valueEn": "Ghana"
+            },
+            {
+              "id": "GIB",
+              "valueAr": "جبل طارق",
+              "valueEn": "Gibraltar"
+            },
+            {
+              "id": "GLP",
+              "valueAr": "جوادلوب",
+              "valueEn": "Guadeloupe"
+            },
+            {
+              "id": "GNB",
+              "valueAr": "غينيا بيساو",
+              "valueEn": "Guinea-Bissau"
+            },
+            {
+              "id": "GRC",
+              "valueAr": "اليونان",
+              "valueEn": "Greece"
+            },
+            {
+              "id": "GRD",
+              "valueAr": "جرينادا",
+              "valueEn": "Grenada"
+            },
+            {
+              "id": "GRL",
+              "valueAr": "جرينلاند",
+              "valueEn": "Greenland"
+            },
+            {
+              "id": "GTM",
+              "valueAr": "جواتيمالا",
+              "valueEn": "Guatemala"
+            },
+            {
+              "id": "GUF",
+              "valueAr": "غويانا",
+              "valueEn": "French Guiana"
+            },
+            {
+              "id": "GUM",
+              "valueAr": "جوام",
+              "valueEn": "Guam"
+            },
+            {
+              "id": "HKG",
+              "valueAr": "هونج كونج الصينية",
+              "valueEn": "Hong Kong"
+            },
+            {
+              "id": "HMD",
+              "valueAr": "جزيرة هيرد وماكدونالد",
+              "valueEn": "Heard Island and McDonald Islands"
+            },
+            {
+              "id": "HND",
+              "valueAr": "هندوراس",
+              "valueEn": "Honduras"
+            },
+            {
+              "id": "HRV",
+              "valueAr": "كرواتيا",
+              "valueEn": "Croatia"
+            },
+            {
+              "id": "HUN",
+              "valueAr": "المجر",
+              "valueEn": "Hungary"
+            },
+            {
+              "id": "IDN",
+              "valueAr": "اندونيسيا",
+              "valueEn": "Indonesia"
+            },
+            {
+              "id": "IMN",
+              "valueAr": "جزيرة مان",
+              "valueEn": "Isle of Man"
+            },
+            {
+              "id": "IND",
+              "valueAr": "الهند",
+              "valueEn": "India"
+            },
+            {
+              "id": "IOT",
+              "valueAr": "المحيط الهندي البريطاني",
+              "valueEn": "British Indian Ocean Territory"
+            },
+            {
+              "id": "IRL",
+              "valueAr": "أيرلندا",
+              "valueEn": "Ireland"
+            },
+            {
+              "id": "ISL",
+              "valueAr": "أيسلندا",
+              "valueEn": "Iceland"
+            },
+            {
+              "id": "ISR",
+              "valueAr": "اسرائيل",
+              "valueEn": "Israel"
+            },
+            {
+              "id": "ITA",
+              "valueAr": "ايطاليا",
+              "valueEn": "Italy"
+            },
+            {
+              "id": "JAM",
+              "valueAr": "جامايكا",
+              "valueEn": "Jamaica"
+            },
+            {
+              "id": "JEY",
+              "valueAr": "جيرسي",
+              "valueEn": "Jersey"
+            },
+            {
+              "id": "JOR",
+              "valueAr": "الأردن",
+              "valueEn": "Jordan"
+            },
+            {
+              "id": "JPN",
+              "valueAr": "اليابان",
+              "valueEn": "Japan"
+            },
+            {
+              "id": "KAZ",
+              "valueAr": "كازاخستان",
+              "valueEn": "Kazakhstan"
+            },
+            {
+              "id": "KEN",
+              "valueAr": "كينيا",
+              "valueEn": "Kenya"
+            },
+            {
+              "id": "KIR",
+              "valueAr": "كيريباتي",
+              "valueEn": "Kiribati"
+            },
+            {
+              "id": "KNA",
+              "valueAr": "سانت كيتس ونيفيس",
+              "valueEn": "Saint Kitts and Nevis"
+            },
+            {
+              "id": "KOR",
+              "valueAr": "كوريا الجنوبية",
+              "valueEn": "Korea, Republic of"
+            },
+            {
+              "id": "KWT",
+              "valueAr": "الكويت",
+              "valueEn": "Kuwait"
+            },
+            {
+              "id": "LBN",
+              "valueAr": "لبنان",
+              "valueEn": "Lebanon"
+            },
+            {
+              "id": "LBR",
+              "valueAr": "ليبيريا",
+              "valueEn": "Liberia"
+            },
+            {
+              "id": "LCA",
+              "valueAr": "سانت لوسيا",
+              "valueEn": "Saint Lucia"
+            },
+            {
+              "id": "LIE",
+              "valueAr": "ليختنشتاين",
+              "valueEn": "Liechtenstein"
+            },
+            {
+              "id": "LSO",
+              "valueAr": "ليسوتو",
+              "valueEn": "Lesotho"
+            },
+            {
+              "id": "LTU",
+              "valueAr": "ليتوانيا",
+              "valueEn": "Lithuania"
+            },
+            {
+              "id": "LUX",
+              "valueAr": "لوكسمبورج",
+              "valueEn": "Luxembourg"
+            },
+            {
+              "id": "LVA",
+              "valueAr": "لاتفيا",
+              "valueEn": "Latvia"
+            },
+            {
+              "id": "MAC",
+              "valueAr": "ماكاو الصينية",
+              "valueEn": "Macao"
+            },
+            {
+              "id": "MAF",
+              "valueAr": "سانت مارتين",
+              "valueEn": "Saint Martin (French part)"
+            },
+            {
+              "id": "MAR",
+              "valueAr": "المغرب",
+              "valueEn": "Morocco"
+            },
+            {
+              "id": "MCO",
+              "valueAr": "موناكو",
+              "valueEn": "Monaco"
+            },
+            {
+              "id": "MDA",
+              "valueAr": "مولدافيا",
+              "valueEn": "Moldova, Republic of"
+            },
+            {
+              "id": "MDV",
+              "valueAr": "جزر الملديف",
+              "valueEn": "Maldives"
+            },
+            {
+              "id": "MEX",
+              "valueAr": "المكسيك",
+              "valueEn": "Mexico"
+            },
+            {
+              "id": "MHL",
+              "valueAr": "جزر المارشال",
+              "valueEn": "Marshall Islands"
+            },
+            {
+              "id": "MKD",
+              "valueAr": "مقدونيا",
+              "valueEn": "North Macedonia"
+            },
+            {
+              "id": "MLT",
+              "valueAr": "مالطا",
+              "valueEn": "Malta"
+            },
+            {
+              "id": "MNE",
+              "valueAr": "الجبل الأسود",
+              "valueEn": "Montenegro"
+            },
+            {
+              "id": "MNG",
+              "valueAr": "منغوليا",
+              "valueEn": "Mongolia"
+            },
+            {
+              "id": "MNP",
+              "valueAr": "جزر ماريانا الشمالية",
+              "valueEn": "Northern Mariana Islands"
+            },
+            {
+              "id": "MOZ",
+              "valueAr": "موزمبيق",
+              "valueEn": "Mozambique"
+            },
+            {
+              "id": "MRT",
+              "valueAr": "موريتانيا",
+              "valueEn": "Mauritania"
+            },
+            {
+              "id": "MSR",
+              "valueAr": "مونتسرات",
+              "valueEn": "Montserrat"
+            },
+            {
+              "id": "MTQ",
+              "valueAr": "مارتينيك",
+              "valueEn": "Martinique"
+            },
+            {
+              "id": "MUS",
+              "valueAr": "موريشيوس",
+              "valueEn": "Mauritius"
+            },
+            {
+              "id": "MYS",
+              "valueAr": "ماليزيا",
+              "valueEn": "Malaysia"
+            },
+            {
+              "id": "MYT",
+              "valueAr": "مايوت",
+              "valueEn": "Mayotte"
+            },
+            {
+              "id": "NAM",
+              "valueAr": "ناميبيا",
+              "valueEn": "Namibia"
+            },
+            {
+              "id": "NCL",
+              "valueAr": "كاليدونيا الجديدة",
+              "valueEn": "New Caledonia"
+            },
+            {
+              "id": "NER",
+              "valueAr": "النيجر",
+              "valueEn": "Niger"
+            },
+            {
+              "id": "NFK",
+              "valueAr": "جزيرة نورفوك",
+              "valueEn": "Norfolk Island"
+            },
+            {
+              "id": "NGA",
+              "valueAr": "نيجيريا",
+              "valueEn": "Nigeria"
+            },
+            {
+              "id": "NIU",
+              "valueAr": "نيوي",
+              "valueEn": "Niue"
+            },
+            {
+              "id": "NLD",
+              "valueAr": "هولندا",
+              "valueEn": "Netherlands"
+            },
+            {
+              "id": "NOR",
+              "valueAr": "النرويج",
+              "valueEn": "Norway"
+            },
+            {
+              "id": "NRU",
+              "valueAr": "نورو",
+              "valueEn": "Nauru"
+            },
+            {
+              "id": "NZL",
+              "valueAr": "نيوزيلاندا",
+              "valueEn": "New Zealand"
+            },
+            {
+              "id": "OMN",
+              "valueAr": "عمان",
+              "valueEn": "Oman"
+            },
+            {
+              "id": "PAK",
+              "valueAr": "باكستان",
+              "valueEn": "Pakistan"
+            },
+            {
+              "id": "PAN",
+              "valueAr": "بنما",
+              "valueEn": "Panama"
+            },
+            {
+              "id": "PCN",
+              "valueAr": "بتكايرن",
+              "valueEn": "Pitcairn"
+            },
+            {
+              "id": "PER",
+              "valueAr": "بيرو",
+              "valueEn": "Peru"
+            },
+            {
+              "id": "PLW",
+              "valueAr": "بالاو",
+              "valueEn": "Palau"
+            },
+            {
+              "id": "PNG",
+              "valueAr": "بابوا غينيا الجديدة",
+              "valueEn": "Papua New Guinea"
+            },
+            {
+              "id": "POL",
+              "valueAr": "بولندا",
+              "valueEn": "Poland"
+            },
+            {
+              "id": "PRI",
+              "valueAr": "بورتوريكو",
+              "valueEn": "Puerto Rico"
+            },
+            {
+              "id": "PRT",
+              "valueAr": "البرتغال",
+              "valueEn": "Portugal"
+            },
+            {
+              "id": "PSE",
+              "valueAr": "فلسطين",
+              "valueEn": "Palestine, State of"
+            },
+            {
+              "id": "PYF",
+              "valueAr": "بولينيزيا الفرنسية",
+              "valueEn": "French Polynesia"
+            },
+            {
+              "id": "QAT",
+              "valueAr": "قطر",
+              "valueEn": "Qatar"
+            },
+            {
+              "id": "REU",
+              "valueAr": "روينيون",
+              "valueEn": "Réunion"
+            },
+            {
+              "id": "ROU",
+              "valueAr": "رومانيا",
+              "valueEn": "Romania"
+            },
+            {
+              "id": "RUS",
+              "valueAr": "روسيا",
+              "valueEn": "Russian Federation"
+            },
+            {
+              "id": "RWA",
+              "valueAr": "رواندا",
+              "valueEn": "Rwanda"
+            },
+            {
+              "id": "SEN",
+              "valueAr": "السنغال",
+              "valueEn": "Senegal"
+            },
+            {
+              "id": "SGP",
+              "valueAr": "سنغافورة",
+              "valueEn": "Singapore"
+            },
+            {
+              "id": "SGS",
+              "valueAr": "جورجيا الجنوبية وجزر ساندويتش الجنوبية",
+              "valueEn": "South Georgia and the South Sandwich Islands"
+            },
+            {
+              "id": "SHN",
+              "valueAr": "سانت هيلنا",
+              "valueEn": "Saint Helena, Ascension and Tristan da Cunha"
+            },
+            {
+              "id": "SJM",
+              "valueAr": "سفالبارد وجان مايان",
+              "valueEn": "Svalbard and Jan Mayen"
+            },
+            {
+              "id": "SLB",
+              "valueAr": "جزر سليمان",
+              "valueEn": "Solomon Islands"
+            },
+            {
+              "id": "SLV",
+              "valueAr": "السلفادور",
+              "valueEn": "El Salvador"
+            },
+            {
+              "id": "SMR",
+              "valueAr": "سان مارينو",
+              "valueEn": "San Marino"
+            },
+            {
+              "id": "SPM",
+              "valueAr": "سانت بيير وميكولون",
+              "valueEn": "Saint Pierre and Miquelon"
+            },
+            {
+              "id": "SSD",
+              "valueAr": "جنوب_السودان",
+              "valueEn": "South Sudan"
+            },
+            {
+              "id": "STP",
+              "valueAr": "ساو تومي وبرينسيبي",
+              "valueEn": "Sao Tome and Principe"
+            },
+            {
+              "id": "SVK",
+              "valueAr": "سلوفاكيا",
+              "valueEn": "Slovakia"
+            },
+            {
+              "id": "SVN",
+              "valueAr": "سلوفينيا",
+              "valueEn": "Slovenia"
+            },
+            {
+              "id": "SWE",
+              "valueAr": "السويد",
+              "valueEn": "Sweden"
+            },
+            {
+              "id": "SWZ",
+              "valueAr": "سوازيلاند",
+              "valueEn": "Eswatini"
+            },
+            {
+              "id": "SXM",
+              "valueAr": "سينت مارتن",
+              "valueEn": "Sint Maarten (Dutch part)"
+            },
+            {
+              "id": "SYC",
+              "valueAr": "سيشل",
+              "valueEn": "Seychelles"
+            },
+            {
+              "id": "TCA",
+              "valueAr": "جزر الترك وجايكوس",
+              "valueEn": "Turks and Caicos Islands"
+            },
+            {
+              "id": "THA",
+              "valueAr": "تايلند",
+              "valueEn": "Thailand"
+            },
+            {
+              "id": "TKL",
+              "valueAr": "توكيلو",
+              "valueEn": "Tokelau"
+            },
+            {
+              "id": "TLS",
+              "valueAr": "تيمور الشرقية",
+              "valueEn": "Timor-Leste"
+            },
+            {
+              "id": "TON",
+              "valueAr": "تونجا",
+              "valueEn": "Tonga"
+            },
+            {
+              "id": "TTO",
+              "valueAr": "ترينيداد وتوباغو",
+              "valueEn": "Trinidad and Tobago"
+            },
+            {
+              "id": "TUN",
+              "valueAr": "تونس",
+              "valueEn": "Tunisia"
+            },
+            {
+              "id": "TUR",
+              "valueAr": "تركيا",
+              "valueEn": "Türkiye"
+            },
+            {
+              "id": "TUV",
+              "valueAr": "توفالو",
+              "valueEn": "Tuvalu"
+            },
+            {
+              "id": "TWN",
+              "valueAr": "تايوان",
+              "valueEn": "Taiwan, Province of China"
+            },
+            {
+              "id": "UGA",
+              "valueAr": "أوغندا",
+              "valueEn": "Uganda"
+            },
+            {
+              "id": "UKR",
+              "valueAr": "أوكرانيا",
+              "valueEn": "Ukraine"
+            },
+            {
+              "id": "UMI",
+              "valueAr": "جزر الولايات المتحدة البعيدة الصغيرة",
+              "valueEn": "United States Minor Outlying Islands"
+            },
+            {
+              "id": "URY",
+              "valueAr": "أورجواي",
+              "valueEn": "Uruguay"
+            },
+            {
+              "id": "VCT",
+              "valueAr": "سانت فنسنت وغرنادين",
+              "valueEn": "Saint Vincent and the Grenadines"
+            },
+            {
+              "id": "VGB",
+              "valueAr": "جزر فرجين البريطانية",
+              "valueEn": "Virgin Islands, British"
+            },
+            {
+              "id": "VIR",
+              "valueAr": "جزر فرجين الأمريكية",
+              "valueEn": "Virgin Islands, U.S."
+            },
+            {
+              "id": "VUT",
+              "valueAr": "فانواتو",
+              "valueEn": "Vanuatu"
+            },
+            {
+              "id": "WLF",
+              "valueAr": "جزر والس وفوتونا",
+              "valueEn": "Wallis and Futuna"
+            },
+            {
+              "id": "WSM",
+              "valueAr": "ساموا",
+              "valueEn": "Samoa"
+            },
+            {
+              "id": "ZAF",
+              "valueAr": "جمهورية جنوب افريقيا",
+              "valueEn": "South Africa"
+            }
+          ]
+        },
+        {
+          "id": "EMPLOYMENT",
+          "titleAr": "ماهي حالتك الوظيفية؟",
+          "titleEn": "Employment Status",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "EMPLOYMENT_INFO",
+          "options": [
+            {
+              "id": "UNEMPLOYED",
+              "valueAr": "غير موظف",
+              "valueEn": "Unemployed"
+            },
+            {
+              "id": "STUDENT",
+              "valueAr": "طالب",
+              "valueEn": "Student"
+            },
+            {
+              "id": "EMPLOYED",
+              "valueAr": "موظف",
+              "valueEn": "Employed",
+              "requiredQuestionsIds": [
+                "EMPLOYMENT_INFO_WORKPLACE_NAME",
+                "EMPLOYMENT_INFO_POSITION",
+                "EMPLOYMENT_INFO_YEARS_OF_EXPERIENCE",
+                "EMPLOYMENT_INFO_WORKPLACE_ADDRESS"
+              ],
+              "extendedFlowEntryType": "SINGLE"
+            },
+            {
+              "id": "RETIRED",
+              "valueAr": "متقاعد",
+              "valueEn": "Retired",
+              "requiredQuestionsIds": [
+                "EMPLOYMENT_INFO_WORKPLACE_NAME",
+                "EMPLOYMENT_INFO_POSITION",
+                "EMPLOYMENT_INFO_YEARS_OF_EXPERIENCE",
+                "EMPLOYMENT_INFO_WORKPLACE_ADDRESS"
+              ],
+              "extendedFlowEntryType": "SINGLE"
+            },
+            {
+              "id": "ENTREPRENEUR",
+              "valueAr": "رائد أعمال",
+              "valueEn": "Entrepreneur",
+              "requiredQuestionsIds": [
+                "ENTREPRENEUR_INFO_WORKPLACE_NAME",
+                "ENTREPRENEUR_INFO_WORK_ACTIVITY",
+                "ENTREPRENEUR_INFO_POSITION",
+                "ENTREPRENEUR_INFO_YEARS_OF_EXPERIENCE",
+                "ENTREPRENEUR_INFO_WORKPLACE_ADDRESS"
+              ],
+              "extendedFlowEntryType": "SINGLE"
+            }
+          ]
+        },
+        {
+          "id": "INVESTMENT_POLITICAL_EXPOSED_PERSON",
+          "titleAr": "هل ينطبق عليك أي من التالي؟",
+          "titleEn": "Does any of the following apply to you?",
+          "subTitleAr": "• عضو او ذو علاقة بعضو  مجلس إدارة أو لجنة مراجعة أو أحد كبار التنفيذيين في شركة مدرجة او مرخصة من هيئة السوق المالية او شركة الوساطة أوراق مالية او شخص  مسجل  كوسيط \n• شخص شغل او ومكلف بمهمات عليا  في المملكة أو في دولة أجنبية أو مناصب إدارة  عليا أو وظيفة في إحدى المنظمات الدولية او ذو علاقة بهذا الشخص ( تربطك فيه علاقة برابطة دم او الزوج وصولا الى الدرجة الثانية او شخص مقرب له)",
+          "subTitleEn": "• A member or related to a member of the Board of Directors, Audit Committee, or senior executive in a company listed or licensed by the Capital Market Authority, a securities brokerage company, or a person registered as an intermediary \n• A person who has held or is assigned high-level tasks in the Kingdom or in a foreign country, or senior management positions or functions in one of the international organizations, or related to this person (you are related by blood or marriage up to the second degree or a close person)",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "INVESTMENT_INFO",
+          "options": [
+            {
+              "id": "NO",
+              "valueAr": "لا ينطبق",
+              "valueEn": "Does not apply"
+            },
+            {
+              "id": "YES",
+              "valueAr": "ينطبق",
+              "valueEn": "Applies",
+              "requiredQuestionsIds": [
+                "POLITICALLY_EXPOSED_PERSON_NAME",
+                "POLITICALLY_EXPOSED_PERSON_POSITION",
+                "POLITICALLY_EXPOSED_PERSON_YEARS_OF_EXPERIENCE",
+                "POLITICALLY_EXPOSED_PERSON_COUNTRY",
+                "POLITICALLY_EXPOSED_PERSON_COMPANY"
+              ],
+              "extendedFlowEntryType": "MULTIPLE"
+            }
+          ]
+        },
+        {
+          "id": "EMPLOYMENT_INFO_YEARS_OF_EXPERIENCE",
+          "titleAr": "عدد سنوات الخبرة",
+          "titleEn": "Years of Experience",
+          "answerType": "DROPDOWN",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "EMPLOYMENT_INFO",
+          "group": {
+            "id": "EMPLOYMENT_WORKPLACE_INFO",
+            "titleAr": "معلومات العمل",
+            "titleEn": "Employment Information"
+          },
+          "options": [
+            {
+              "id": "LESS_THAN_1_YEAR",
+              "valueAr": "أقل من سنة",
+              "valueEn": "Less than 1 year"
+            },
+            {
+              "id": "FROM_1_TO_3_YEARS",
+              "valueAr": "من سنة إلى 3 سنوات",
+              "valueEn": "1 to 3 years"
+            },
+            {
+              "id": "FROM_3_TO_5_YEARS",
+              "valueAr": "من 3 إلى 5 سنوات",
+              "valueEn": "3 to 5 years"
+            },
+            {
+              "id": "FROM_5_TO_10_YEARS",
+              "valueAr": "من 5 إلى 10 سنوات",
+              "valueEn": "5 to 10 years"
+            },
+            {
+              "id": "MORE_THAN_10_YEARS",
+              "valueAr": "أكثر من 10 سنوات",
+              "valueEn": "More than 10 years"
+            }
+          ]
+        },
+        {
+          "id": "TAX_RESIDENCY_CRS_TIN_NOT_FOUND_REASON",
+          "titleAr": "سبب عدم وجود الرقم الضريبي",
+          "titleEn": "Reason for Tax Identification Number Not Found",
+          "answerType": "DROPDOWN",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "TAX_RESIDENCY",
+            "titleAr": "إضافة دولة ضريبية",
+            "titleEn": "Add Tax Country"
+          },
+          "options": [
+            {
+              "id": "REASON_A",
+              "valueAr": "السبب A: الدولة لا تصدر أرقام تعريف ضريبي للمقيمين فيها",
+              "valueEn": "Reason A: The country does not issue tax identification numbers for its residents"
+            },
+            {
+              "id": "REASON_B",
+              "valueAr": "السبب B: لا أستطيع الحصول على رقم تعريف ضريبي.",
+              "valueEn": "Reason B: I cannot obtain a tax identification number.",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_CRS_TIN_NOT_FOUND_REASON_B_EXPLANATION"
+              ]
+            },
+            {
+              "id": "REASON_C",
+              "valueAr": "السبب C: غير مطلوب الحصول على رقم تعريف ضريبي.",
+              "valueEn": "Reason C: It is not required to obtain a tax identification number."
+            }
+          ]
+        },
+        {
+          "id": "INCOME_SOURCE",
+          "titleAr": "ماهي مصادر دخلك؟",
+          "titleEn": "Sources of Income",
+          "answerType": "MULTI_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "INCOME_AND_WEALTH_INFO",
+          "options": [
+            {
+              "id": "EMPLOYMENT_INCOME",
+              "valueAr": "راتب وظيفة",
+              "valueEn": "Employment Salary"
+            },
+            {
+              "id": "INHERITANCE",
+              "valueAr": "إرث",
+              "valueEn": "Inheritance"
+            },
+            {
+              "id": "INVESTMENTS",
+              "valueAr": "استثمار",
+              "valueEn": "Investment"
+            },
+            {
+              "id": "BUSINESS_INCOME",
+              "valueAr": "عمل خاص",
+              "valueEn": "Business Income"
+            },
+            {
+              "id": "SAVINGS",
+              "valueAr": "إدخار",
+              "valueEn": "Savings"
+            },
+            {
+              "id": "FAMILY",
+              "valueAr": "عائلة",
+              "valueEn": "Family"
+            }
+          ]
+        },
+        {
+          "id": "TAX_RESIDENCY",
+          "titleAr": "هل تقيم ضريبيًا خارج السعودية؟",
+          "titleEn": "Are you a tax resident outside Saudi Arabia?",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO",
+          "options": [
+            {
+              "id": "NO",
+              "valueAr": "لا",
+              "valueEn": "No"
+            },
+            {
+              "id": "YES",
+              "valueAr": "نعم",
+              "valueEn": "Yes",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY"
+              ],
+              "extendedFlowEntryType": "MULTIPLE"
+            }
+          ]
+        },
+        {
+          "id": "TAX_RESIDENCY_CRS_TIN_STATUS",
+          "titleAr": "حالة وجود الرقم الضريبي",
+          "titleEn": "Tax Identification Number Status",
+          "answerType": "DROPDOWN",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "TAX_RESIDENCY",
+            "titleAr": "إضافة دولة ضريبية",
+            "titleEn": "Add Tax Country"
+          },
+          "options": [
+            {
+              "id": "EXISTS",
+              "valueAr": "موجود",
+              "valueEn": "Exists",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS",
+                "TAX_RESIDENCY_CRS_TIN"
+              ]
+            },
+            {
+              "id": "NOT_EXISTS",
+              "valueAr": "غير موجود",
+              "valueEn": "Not Exists",
+              "requiredQuestionsIds": [
+                "TAX_RESIDENCY_COUNTRY",
+                "TAX_RESIDENCY_CRS_TIN_STATUS",
+                "TAX_RESIDENCY_CRS_TIN_NOT_FOUND_REASON"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ENTREPRENEUR_INFO_YEARS_OF_EXPERIENCE",
+          "titleAr": "عدد سنوات ممارسة النشاط",
+          "titleEn": "Years of Experience in the Activity",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "EMPLOYMENT_INFO",
+          "group": {
+            "id": "ENTREPRENEUR_WORKPLACE_INFO",
+            "titleAr": "معلومات العمل",
+            "titleEn": "Employment Information"
+          },
+          "options": [
+            {
+              "id": "LESS_THAN_1_YEAR",
+              "valueAr": "أقل من سنة",
+              "valueEn": "Less than 1 year"
+            },
+            {
+              "id": "FROM_1_TO_3_YEARS",
+              "valueAr": "من سنة إلى 3 سنوات",
+              "valueEn": "1 to 3 years"
+            },
+            {
+              "id": "FROM_3_TO_5_YEARS",
+              "valueAr": "من 3 إلى 5 سنوات",
+              "valueEn": "3 to 5 years"
+            },
+            {
+              "id": "FROM_5_TO_10_YEARS",
+              "valueAr": "من 5 إلى 10 سنوات",
+              "valueEn": "5 to 10 years"
+            },
+            {
+              "id": "MORE_THAN_10_YEARS",
+              "valueAr": "أكثر من 10 سنوات",
+              "valueEn": "More than 10 years"
+            }
+          ]
+        },
+        {
+          "id": "POLITICALLY_EXPOSED_PERSON_YEARS_OF_EXPERIENCE",
+          "titleAr": "الخبرة",
+          "titleEn": "Experience",
+          "answerType": "DROPDOWN",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "INVESTMENT_INFO",
+          "group": {
+            "id": "POLITICALLY_EXPOSED_PERSON",
+            "titleAr": "معلومات الشخص ذو المنصب",
+            "titleEn": "Politically Exposed Person Information"
+          },
+          "options": [
+            {
+              "id": "LESS_THAN_1_YEAR",
+              "valueAr": "أقل من سنة",
+              "valueEn": "Less than 1 year"
+            },
+            {
+              "id": "FROM_1_TO_3_YEARS",
+              "valueAr": "من سنة إلى 3 سنوات",
+              "valueEn": "1 to 3 years"
+            },
+            {
+              "id": "FROM_3_TO_5_YEARS",
+              "valueAr": "من 3 إلى 5 سنوات",
+              "valueEn": "3 to 5 years"
+            },
+            {
+              "id": "FROM_5_TO_10_YEARS",
+              "valueAr": "من 5 إلى 10 سنوات",
+              "valueEn": "5 to 10 years"
+            },
+            {
+              "id": "MORE_THAN_10_YEARS",
+              "valueAr": "أكثر من 10 سنوات",
+              "valueEn": "More than 10 years"
+            }
+          ]
+        },
+        {
+          "id": "OTHER_RESIDENCY_COUNTRIES",
+          "titleAr": "هل لديك تأشيرة هجرة أو إقامة دائمة سارية في بلد آخر غير السعودية؟",
+          "titleEn": "Do you have a valid immigration or permanent residence visa in a country other than Saudi Arabia?",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO",
+          "options": [
+            {
+              "id": "NO",
+              "valueAr": "لا",
+              "valueEn": "No"
+            },
+            {
+              "id": "YES",
+              "valueAr": "نعم",
+              "valueEn": "Yes",
+              "requiredQuestionsIds": [
+                "OTHER_RESIDENCY_COUNTRY"
+              ],
+              "extendedFlowEntryType": "MULTIPLE"
+            }
+          ]
+        },
+        {
+          "id": "POLITICALLY_EXPOSED_PERSON_COUNTRY",
+          "titleAr": "الدولة",
+          "titleEn": "Country",
+          "answerType": "DROPDOWN",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "INVESTMENT_INFO",
+          "group": {
+            "id": "POLITICALLY_EXPOSED_PERSON",
+            "titleAr": "معلومات الشخص ذو المنصب",
+            "titleEn": "Politically Exposed Person Information"
+          },
+          "options": [
+            {
+              "id": "TD",
+              "valueAr": "تشاد",
+              "valueEn": "Chad"
+            },
+            {
+              "id": "TG",
+              "valueAr": "توجو",
+              "valueEn": "Togo"
+            },
+            {
+              "id": "TH",
+              "valueAr": "تايلند",
+              "valueEn": "Thailand"
+            },
+            {
+              "id": "TJ",
+              "valueAr": "طاجكستان",
+              "valueEn": "Tajikistan"
+            },
+            {
+              "id": "TK",
+              "valueAr": "توكيلو",
+              "valueEn": "Tokelau"
+            },
+            {
+              "id": "TM",
+              "valueAr": "تركمانستان",
+              "valueEn": "Turkmenistan"
+            },
+            {
+              "id": "TL",
+              "valueAr": "تيمور الشرقية",
+              "valueEn": "Timor-Leste"
+            },
+            {
+              "id": "TO",
+              "valueAr": "تونجا",
+              "valueEn": "Tonga"
+            },
+            {
+              "id": "TT",
+              "valueAr": "ترينيداد وتوباغو",
+              "valueEn": "Trinidad and Tobago"
+            },
+            {
+              "id": "TN",
+              "valueAr": "تونس",
+              "valueEn": "Tunisia"
+            },
+            {
+              "id": "TR",
+              "valueAr": "تركيا",
+              "valueEn": "Türkiye"
+            },
+            {
+              "id": "TV",
+              "valueAr": "توفالو",
+              "valueEn": "Tuvalu"
+            },
+            {
+              "id": "TW",
+              "valueAr": "تايوان",
+              "valueEn": "Taiwan, Province of China"
+            },
+            {
+              "id": "TZ",
+              "valueAr": "تانزانيا",
+              "valueEn": "Tanzania, United Republic of"
+            },
+            {
+              "id": "UG",
+              "valueAr": "أوغندا",
+              "valueEn": "Uganda"
+            },
+            {
+              "id": "UA",
+              "valueAr": "أوكرانيا",
+              "valueEn": "Ukraine"
+            },
+            {
+              "id": "UM",
+              "valueAr": "جزر الولايات المتحدة البعيدة الصغيرة",
+              "valueEn": "United States Minor Outlying Islands"
+            },
+            {
+              "id": "UY",
+              "valueAr": "أورجواي",
+              "valueEn": "Uruguay"
+            },
+            {
+              "id": "US",
+              "valueAr": "الولايات المتحدة الأمريكية",
+              "valueEn": "United States"
+            },
+            {
+              "id": "UZ",
+              "valueAr": "أوزبكستان",
+              "valueEn": "Uzbekistan"
+            },
+            {
+              "id": "VA",
+              "valueAr": "الفاتيكان",
+              "valueEn": "Holy See (Vatican City State)"
+            },
+            {
+              "id": "VC",
+              "valueAr": "سانت فنسنت وغرنادين",
+              "valueEn": "Saint Vincent and the Grenadines"
+            },
+            {
+              "id": "VE",
+              "valueAr": "فنزويلا",
+              "valueEn": "Venezuela, Bolivarian Republic of"
+            },
+            {
+              "id": "VG",
+              "valueAr": "جزر فرجين البريطانية",
+              "valueEn": "Virgin Islands, British"
+            },
+            {
+              "id": "VI",
+              "valueAr": "جزر فرجين الأمريكية",
+              "valueEn": "Virgin Islands, U.S."
+            },
+            {
+              "id": "VN",
+              "valueAr": "فيتنام",
+              "valueEn": "Viet Nam"
+            },
+            {
+              "id": "VU",
+              "valueAr": "فانواتو",
+              "valueEn": "Vanuatu"
+            },
+            {
+              "id": "WF",
+              "valueAr": "جزر والس وفوتونا",
+              "valueEn": "Wallis and Futuna"
+            },
+            {
+              "id": "WS",
+              "valueAr": "ساموا",
+              "valueEn": "Samoa"
+            },
+            {
+              "id": "YE",
+              "valueAr": "اليمن",
+              "valueEn": "Yemen"
+            },
+            {
+              "id": "ZA",
+              "valueAr": "جمهورية جنوب افريقيا",
+              "valueEn": "South Africa"
+            },
+            {
+              "id": "ZM",
+              "valueAr": "زامبيا",
+              "valueEn": "Zambia"
+            },
+            {
+              "id": "ZW",
+              "valueAr": "زيمبابوي",
+              "valueEn": "Zimbabwe"
+            },
+            {
+              "id": "AW",
+              "valueAr": "آروبا",
+              "valueEn": "Aruba"
+            },
+            {
+              "id": "AF",
+              "valueAr": "أفغانستان",
+              "valueEn": "Afghanistan"
+            },
+            {
+              "id": "AO",
+              "valueAr": "أنجولا",
+              "valueEn": "Angola"
+            },
+            {
+              "id": "AI",
+              "valueAr": "أنجويلا",
+              "valueEn": "Anguilla"
+            },
+            {
+              "id": "AX",
+              "valueAr": "جزر أولان",
+              "valueEn": "Åland Islands"
+            },
+            {
+              "id": "AL",
+              "valueAr": "ألبانيا",
+              "valueEn": "Albania"
+            },
+            {
+              "id": "AD",
+              "valueAr": "أندورا",
+              "valueEn": "Andorra"
+            },
+            {
+              "id": "AE",
+              "valueAr": "الامارات العربية المتحدة",
+              "valueEn": "United Arab Emirates"
+            },
+            {
+              "id": "AR",
+              "valueAr": "الأرجنتين",
+              "valueEn": "Argentina"
+            },
+            {
+              "id": "AM",
+              "valueAr": "أرمينيا",
+              "valueEn": "Armenia"
+            },
+            {
+              "id": "AS",
+              "valueAr": "ساموا الأمريكية",
+              "valueEn": "American Samoa"
+            },
+            {
+              "id": "AQ",
+              "valueAr": "القطب الجنوبي",
+              "valueEn": "Antarctica"
+            },
+            {
+              "id": "TF",
+              "valueAr": "المقاطعات الجنوبية الفرنسية",
+              "valueEn": "French Southern Territories"
+            },
+            {
+              "id": "AG",
+              "valueAr": "أنتيجوا وبربودا",
+              "valueEn": "Antigua and Barbuda"
+            },
+            {
+              "id": "AU",
+              "valueAr": "أستراليا",
+              "valueEn": "Australia"
+            },
+            {
+              "id": "AT",
+              "valueAr": "النمسا",
+              "valueEn": "Austria"
+            },
+            {
+              "id": "AZ",
+              "valueAr": "أذربيجان",
+              "valueEn": "Azerbaijan"
+            },
+            {
+              "id": "BI",
+              "valueAr": "بوروندي",
+              "valueEn": "Burundi"
+            },
+            {
+              "id": "BE",
+              "valueAr": "بلجيكا",
+              "valueEn": "Belgium"
+            },
+            {
+              "id": "BJ",
+              "valueAr": "بنين",
+              "valueEn": "Benin"
+            },
+            {
+              "id": "BQ",
+              "valueAr": "بونير، سينت أوستاتيوس وسابا",
+              "valueEn": "Bonaire, Sint Eustatius and Saba"
+            },
+            {
+              "id": "BF",
+              "valueAr": "بوركينا فاسو",
+              "valueEn": "Burkina Faso"
+            },
+            {
+              "id": "BD",
+              "valueAr": "بنجلاديش",
+              "valueEn": "Bangladesh"
+            },
+            {
+              "id": "BG",
+              "valueAr": "بلغاريا",
+              "valueEn": "Bulgaria"
+            },
+            {
+              "id": "BH",
+              "valueAr": "البحرين",
+              "valueEn": "Bahrain"
+            },
+            {
+              "id": "BS",
+              "valueAr": "الباهاما",
+              "valueEn": "Bahamas"
+            },
+            {
+              "id": "BA",
+              "valueAr": "البوسنة والهرسك",
+              "valueEn": "Bosnia and Herzegovina"
+            },
+            {
+              "id": "BL",
+              "valueAr": "سان بارتيلمي",
+              "valueEn": "Saint Barthélemy"
+            },
+            {
+              "id": "BY",
+              "valueAr": "روسيا البيضاء",
+              "valueEn": "Belarus"
+            },
+            {
+              "id": "BZ",
+              "valueAr": "بليز",
+              "valueEn": "Belize"
+            },
+            {
+              "id": "BM",
+              "valueAr": "برمودا",
+              "valueEn": "Bermuda"
+            },
+            {
+              "id": "BO",
+              "valueAr": "بوليفيا",
+              "valueEn": "Bolivia, Plurinational State of"
+            },
+            {
+              "id": "BR",
+              "valueAr": "البرازيل",
+              "valueEn": "Brazil"
+            },
+            {
+              "id": "BB",
+              "valueAr": "بربادوس",
+              "valueEn": "Barbados"
+            },
+            {
+              "id": "BN",
+              "valueAr": "بروناي",
+              "valueEn": "Brunei Darussalam"
+            },
+            {
+              "id": "BT",
+              "valueAr": "بوتان",
+              "valueEn": "Bhutan"
+            },
+            {
+              "id": "BV",
+              "valueAr": "جزيرة بوفيه",
+              "valueEn": "Bouvet Island"
+            },
+            {
+              "id": "BW",
+              "valueAr": "بتسوانا",
+              "valueEn": "Botswana"
+            },
+            {
+              "id": "CF",
+              "valueAr": "جمهورية افريقيا الوسطى",
+              "valueEn": "Central African Republic"
+            },
+            {
+              "id": "CA",
+              "valueAr": "كندا",
+              "valueEn": "Canada"
+            },
+            {
+              "id": "CC",
+              "valueAr": "جزر كوكوس",
+              "valueEn": "Cocos (Keeling) Islands"
+            },
+            {
+              "id": "CH",
+              "valueAr": "سويسرا",
+              "valueEn": "Switzerland"
+            },
+            {
+              "id": "CL",
+              "valueAr": "شيلي",
+              "valueEn": "Chile"
+            },
+            {
+              "id": "CN",
+              "valueAr": "الصين",
+              "valueEn": "China"
+            },
+            {
+              "id": "CI",
+              "valueAr": "ساحل العاج",
+              "valueEn": "Côte d'Ivoire"
+            },
+            {
+              "id": "CD",
+              "valueAr": "جمهورية الكونغو الديمقراطية",
+              "valueEn": "Congo, The Democratic Republic of the"
+            },
+            {
+              "id": "CG",
+              "valueAr": "الكونغو - برازافيل",
+              "valueEn": "Congo"
+            },
+            {
+              "id": "CK",
+              "valueAr": "جزر كوك",
+              "valueEn": "Cook Islands"
+            },
+            {
+              "id": "CO",
+              "valueAr": "كولومبيا",
+              "valueEn": "Colombia"
+            },
+            {
+              "id": "KM",
+              "valueAr": "جزر القمر",
+              "valueEn": "Comoros"
+            },
+            {
+              "id": "CV",
+              "valueAr": "الرأس الأخضر",
+              "valueEn": "Cabo Verde"
+            },
+            {
+              "id": "CR",
+              "valueAr": "كوستاريكا",
+              "valueEn": "Costa Rica"
+            },
+            {
+              "id": "CU",
+              "valueAr": "كوبا",
+              "valueEn": "Cuba"
+            },
+            {
+              "id": "CW",
+              "valueAr": "كوراساو",
+              "valueEn": "Curaçao"
+            },
+            {
+              "id": "CX",
+              "valueAr": "جزيرة الكريسماس",
+              "valueEn": "Christmas Island"
+            },
+            {
+              "id": "KY",
+              "valueAr": "جزر الكايمن",
+              "valueEn": "Cayman Islands"
+            },
+            {
+              "id": "CY",
+              "valueAr": "قبرص",
+              "valueEn": "Cyprus"
+            },
+            {
+              "id": "CZ",
+              "valueAr": "جمهورية التشيك",
+              "valueEn": "Czechia"
+            },
+            {
+              "id": "DE",
+              "valueAr": "ألمانيا",
+              "valueEn": "Germany"
+            },
+            {
+              "id": "DJ",
+              "valueAr": "جيبوتي",
+              "valueEn": "Djibouti"
+            },
+            {
+              "id": "DM",
+              "valueAr": "دومينيكا",
+              "valueEn": "Dominica"
+            },
+            {
+              "id": "DK",
+              "valueAr": "الدانمرك",
+              "valueEn": "Denmark"
+            },
+            {
+              "id": "DO",
+              "valueAr": "جمهورية الدومينيك",
+              "valueEn": "Dominican Republic"
+            },
+            {
+              "id": "DZ",
+              "valueAr": "الجزائر",
+              "valueEn": "Algeria"
+            },
+            {
+              "id": "EC",
+              "valueAr": "الاكوادور",
+              "valueEn": "Ecuador"
+            },
+            {
+              "id": "EG",
+              "valueAr": "مصر",
+              "valueEn": "Egypt"
+            },
+            {
+              "id": "ER",
+              "valueAr": "اريتريا",
+              "valueEn": "Eritrea"
+            },
+            {
+              "id": "EH",
+              "valueAr": "الصحراء الغربية",
+              "valueEn": "Western Sahara"
+            },
+            {
+              "id": "ES",
+              "valueAr": "أسبانيا",
+              "valueEn": "Spain"
+            },
+            {
+              "id": "EE",
+              "valueAr": "استونيا",
+              "valueEn": "Estonia"
+            },
+            {
+              "id": "ET",
+              "valueAr": "اثيوبيا",
+              "valueEn": "Ethiopia"
+            },
+            {
+              "id": "FI",
+              "valueAr": "فنلندا",
+              "valueEn": "Finland"
+            },
+            {
+              "id": "FJ",
+              "valueAr": "فيجي",
+              "valueEn": "Fiji"
+            },
+            {
+              "id": "FK",
+              "valueAr": "جزر فوكلاند",
+              "valueEn": "Falkland Islands (Malvinas)"
+            },
+            {
+              "id": "FR",
+              "valueAr": "فرنسا",
+              "valueEn": "France"
+            },
+            {
+              "id": "FO",
+              "valueAr": "جزر فارو",
+              "valueEn": "Faroe Islands"
+            },
+            {
+              "id": "FM",
+              "valueAr": "ميكرونيزيا",
+              "valueEn": "Micronesia, Federated States of"
+            },
+            {
+              "id": "GA",
+              "valueAr": "الجابون",
+              "valueEn": "Gabon"
+            },
+            {
+              "id": "GB",
+              "valueAr": "المملكة المتحدة",
+              "valueEn": "United Kingdom"
+            },
+            {
+              "id": "GE",
+              "valueAr": "جورجيا",
+              "valueEn": "Georgia"
+            },
+            {
+              "id": "GG",
+              "valueAr": "غيرنسي",
+              "valueEn": "Guernsey"
+            },
+            {
+              "id": "GH",
+              "valueAr": "غانا",
+              "valueEn": "Ghana"
+            },
+            {
+              "id": "GI",
+              "valueAr": "جبل طارق",
+              "valueEn": "Gibraltar"
+            },
+            {
+              "id": "GN",
+              "valueAr": "غينيا",
+              "valueEn": "Guinea"
+            },
+            {
+              "id": "GP",
+              "valueAr": "جوادلوب",
+              "valueEn": "Guadeloupe"
+            },
+            {
+              "id": "GM",
+              "valueAr": "غامبيا",
+              "valueEn": "Gambia"
+            },
+            {
+              "id": "GW",
+              "valueAr": "غينيا بيساو",
+              "valueEn": "Guinea-Bissau"
+            },
+            {
+              "id": "GQ",
+              "valueAr": "غينيا الاستوائية",
+              "valueEn": "Equatorial Guinea"
+            },
+            {
+              "id": "GR",
+              "valueAr": "اليونان",
+              "valueEn": "Greece"
+            },
+            {
+              "id": "GD",
+              "valueAr": "جرينادا",
+              "valueEn": "Grenada"
+            },
+            {
+              "id": "GL",
+              "valueAr": "جرينلاند",
+              "valueEn": "Greenland"
+            },
+            {
+              "id": "GT",
+              "valueAr": "جواتيمالا",
+              "valueEn": "Guatemala"
+            },
+            {
+              "id": "GF",
+              "valueAr": "غويانا",
+              "valueEn": "French Guiana"
+            },
+            {
+              "id": "GU",
+              "valueAr": "جوام",
+              "valueEn": "Guam"
+            },
+            {
+              "id": "GY",
+              "valueAr": "غيانا",
+              "valueEn": "Guyana"
+            },
+            {
+              "id": "CM",
+              "valueAr": "الكاميرون",
+              "valueEn": "Cameroon"
+            },
+            {
+              "id": "HK",
+              "valueAr": "هونج كونج الصينية",
+              "valueEn": "Hong Kong"
+            },
+            {
+              "id": "HM",
+              "valueAr": "جزيرة هيرد وماكدونالد",
+              "valueEn": "Heard Island and McDonald Islands"
+            },
+            {
+              "id": "HN",
+              "valueAr": "هندوراس",
+              "valueEn": "Honduras"
+            },
+            {
+              "id": "HR",
+              "valueAr": "كرواتيا",
+              "valueEn": "Croatia"
+            },
+            {
+              "id": "HT",
+              "valueAr": "هايتي",
+              "valueEn": "Haiti"
+            },
+            {
+              "id": "HU",
+              "valueAr": "المجر",
+              "valueEn": "Hungary"
+            },
+            {
+              "id": "IN",
+              "valueAr": "الهند",
+              "valueEn": "India"
+            },
+            {
+              "id": "IO",
+              "valueAr": "المحيط الهندي البريطاني",
+              "valueEn": "British Indian Ocean Territory"
+            },
+            {
+              "id": "IE",
+              "valueAr": "أيرلندا",
+              "valueEn": "Ireland"
+            },
+            {
+              "id": "IR",
+              "valueAr": "ايران",
+              "valueEn": "Iran, Islamic Republic of"
+            },
+            {
+              "id": "IQ",
+              "valueAr": "العراق",
+              "valueEn": "Iraq"
+            },
+            {
+              "id": "IS",
+              "valueAr": "أيسلندا",
+              "valueEn": "Iceland"
+            },
+            {
+              "id": "IL",
+              "valueAr": "اسرائيل",
+              "valueEn": "Israel"
+            },
+            {
+              "id": "IT",
+              "valueAr": "ايطاليا",
+              "valueEn": "Italy"
+            },
+            {
+              "id": "JM",
+              "valueAr": "جامايكا",
+              "valueEn": "Jamaica"
+            },
+            {
+              "id": "JE",
+              "valueAr": "جيرسي",
+              "valueEn": "Jersey"
+            },
+            {
+              "id": "JO",
+              "valueAr": "الأردن",
+              "valueEn": "Jordan"
+            },
+            {
+              "id": "JP",
+              "valueAr": "اليابان",
+              "valueEn": "Japan"
+            },
+            {
+              "id": "KZ",
+              "valueAr": "كازاخستان",
+              "valueEn": "Kazakhstan"
+            },
+            {
+              "id": "KE",
+              "valueAr": "كينيا",
+              "valueEn": "Kenya"
+            },
+            {
+              "id": "KG",
+              "valueAr": "قرغيزستان",
+              "valueEn": "Kyrgyzstan"
+            },
+            {
+              "id": "KH",
+              "valueAr": "كمبوديا",
+              "valueEn": "Cambodia"
+            },
+            {
+              "id": "KI",
+              "valueAr": "كيريباتي",
+              "valueEn": "Kiribati"
+            },
+            {
+              "id": "KN",
+              "valueAr": "سانت كيتس ونيفيس",
+              "valueEn": "Saint Kitts and Nevis"
+            },
+            {
+              "id": "KR",
+              "valueAr": "كوريا الجنوبية",
+              "valueEn": "Korea, Republic of"
+            },
+            {
+              "id": "KW",
+              "valueAr": "الكويت",
+              "valueEn": "Kuwait"
+            },
+            {
+              "id": "LA",
+              "valueAr": "لاوس",
+              "valueEn": "Lao People's Democratic Republic"
+            },
+            {
+              "id": "LB",
+              "valueAr": "لبنان",
+              "valueEn": "Lebanon"
+            },
+            {
+              "id": "LR",
+              "valueAr": "ليبيريا",
+              "valueEn": "Liberia"
+            },
+            {
+              "id": "LY",
+              "valueAr": "ليبيا",
+              "valueEn": "Libya"
+            },
+            {
+              "id": "LC",
+              "valueAr": "سانت لوسيا",
+              "valueEn": "Saint Lucia"
+            },
+            {
+              "id": "LI",
+              "valueAr": "ليختنشتاين",
+              "valueEn": "Liechtenstein"
+            },
+            {
+              "id": "LK",
+              "valueAr": "سريلانكا",
+              "valueEn": "Sri Lanka"
+            },
+            {
+              "id": "LS",
+              "valueAr": "ليسوتو",
+              "valueEn": "Lesotho"
+            },
+            {
+              "id": "LT",
+              "valueAr": "ليتوانيا",
+              "valueEn": "Lithuania"
+            },
+            {
+              "id": "LU",
+              "valueAr": "لوكسمبورج",
+              "valueEn": "Luxembourg"
+            },
+            {
+              "id": "LV",
+              "valueAr": "لاتفيا",
+              "valueEn": "Latvia"
+            },
+            {
+              "id": "MO",
+              "valueAr": "ماكاو الصينية",
+              "valueEn": "Macao"
+            },
+            {
+              "id": "MF",
+              "valueAr": "سانت مارتين",
+              "valueEn": "Saint Martin (French part)"
+            },
+            {
+              "id": "MA",
+              "valueAr": "المغرب",
+              "valueEn": "Morocco"
+            },
+            {
+              "id": "MC",
+              "valueAr": "موناكو",
+              "valueEn": "Monaco"
+            },
+            {
+              "id": "MD",
+              "valueAr": "مولدافيا",
+              "valueEn": "Moldova, Republic of"
+            },
+            {
+              "id": "MG",
+              "valueAr": "مدغشقر",
+              "valueEn": "Madagascar"
+            },
+            {
+              "id": "MV",
+              "valueAr": "جزر الملديف",
+              "valueEn": "Maldives"
+            },
+            {
+              "id": "MX",
+              "valueAr": "المكسيك",
+              "valueEn": "Mexico"
+            },
+            {
+              "id": "MH",
+              "valueAr": "جزر المارشال",
+              "valueEn": "Marshall Islands"
+            },
+            {
+              "id": "MK",
+              "valueAr": "مقدونيا",
+              "valueEn": "North Macedonia"
+            },
+            {
+              "id": "ML",
+              "valueAr": "مالي",
+              "valueEn": "Mali"
+            },
+            {
+              "id": "MT",
+              "valueAr": "مالطا",
+              "valueEn": "Malta"
+            },
+            {
+              "id": "MM",
+              "valueAr": "ميانمار",
+              "valueEn": "Myanmar"
+            },
+            {
+              "id": "ME",
+              "valueAr": "الجبل الأسود",
+              "valueEn": "Montenegro"
+            },
+            {
+              "id": "MN",
+              "valueAr": "منغوليا",
+              "valueEn": "Mongolia"
+            },
+            {
+              "id": "MP",
+              "valueAr": "جزر ماريانا الشمالية",
+              "valueEn": "Northern Mariana Islands"
+            },
+            {
+              "id": "MZ",
+              "valueAr": "موزمبيق",
+              "valueEn": "Mozambique"
+            },
+            {
+              "id": "MR",
+              "valueAr": "موريتانيا",
+              "valueEn": "Mauritania"
+            },
+            {
+              "id": "MS",
+              "valueAr": "مونتسرات",
+              "valueEn": "Montserrat"
+            },
+            {
+              "id": "ID",
+              "valueAr": "اندونيسيا",
+              "valueEn": "Indonesia"
+            },
+            {
+              "id": "IM",
+              "valueAr": "جزيرة مان",
+              "valueEn": "Isle of Man"
+            },
+            {
+              "id": "MQ",
+              "valueAr": "مارتينيك",
+              "valueEn": "Martinique"
+            },
+            {
+              "id": "MU",
+              "valueAr": "موريشيوس",
+              "valueEn": "Mauritius"
+            },
+            {
+              "id": "MW",
+              "valueAr": "ملاوي",
+              "valueEn": "Malawi"
+            },
+            {
+              "id": "MY",
+              "valueAr": "ماليزيا",
+              "valueEn": "Malaysia"
+            },
+            {
+              "id": "YT",
+              "valueAr": "مايوت",
+              "valueEn": "Mayotte"
+            },
+            {
+              "id": "NA",
+              "valueAr": "ناميبيا",
+              "valueEn": "Namibia"
+            },
+            {
+              "id": "NF",
+              "valueAr": "جزيرة نورفوك",
+              "valueEn": "Norfolk Island"
+            },
+            {
+              "id": "NG",
+              "valueAr": "نيجيريا",
+              "valueEn": "Nigeria"
+            },
+            {
+              "id": "NI",
+              "valueAr": "نيكاراجوا",
+              "valueEn": "Nicaragua"
+            },
+            {
+              "id": "NU",
+              "valueAr": "نيوي",
+              "valueEn": "Niue"
+            },
+            {
+              "id": "NL",
+              "valueAr": "هولندا",
+              "valueEn": "Netherlands"
+            },
+            {
+              "id": "NO",
+              "valueAr": "النرويج",
+              "valueEn": "Norway"
+            },
+            {
+              "id": "NP",
+              "valueAr": "نيبال",
+              "valueEn": "Nepal"
+            },
+            {
+              "id": "NR",
+              "valueAr": "نورو",
+              "valueEn": "Nauru"
+            },
+            {
+              "id": "NZ",
+              "valueAr": "نيوزيلاندا",
+              "valueEn": "New Zealand"
+            },
+            {
+              "id": "OM",
+              "valueAr": "عمان",
+              "valueEn": "Oman"
+            },
+            {
+              "id": "PK",
+              "valueAr": "باكستان",
+              "valueEn": "Pakistan"
+            },
+            {
+              "id": "PA",
+              "valueAr": "بنما",
+              "valueEn": "Panama"
+            },
+            {
+              "id": "PN",
+              "valueAr": "بتكايرن",
+              "valueEn": "Pitcairn"
+            },
+            {
+              "id": "PE",
+              "valueAr": "بيرو",
+              "valueEn": "Peru"
+            },
+            {
+              "id": "PH",
+              "valueAr": "الفيلبين",
+              "valueEn": "Philippines"
+            },
+            {
+              "id": "PW",
+              "valueAr": "بالاو",
+              "valueEn": "Palau"
+            },
+            {
+              "id": "PG",
+              "valueAr": "بابوا غينيا الجديدة",
+              "valueEn": "Papua New Guinea"
+            },
+            {
+              "id": "PL",
+              "valueAr": "بولندا",
+              "valueEn": "Poland"
+            },
+            {
+              "id": "PR",
+              "valueAr": "بورتوريكو",
+              "valueEn": "Puerto Rico"
+            },
+            {
+              "id": "KP",
+              "valueAr": "كوريا الشمالية",
+              "valueEn": "Korea, Democratic People's Republic of"
+            },
+            {
+              "id": "PT",
+              "valueAr": "البرتغال",
+              "valueEn": "Portugal"
+            },
+            {
+              "id": "PY",
+              "valueAr": "باراجواي",
+              "valueEn": "Paraguay"
+            },
+            {
+              "id": "PS",
+              "valueAr": "فلسطين",
+              "valueEn": "Palestine, State of"
+            },
+            {
+              "id": "PF",
+              "valueAr": "بولينيزيا الفرنسية",
+              "valueEn": "French Polynesia"
+            },
+            {
+              "id": "QA",
+              "valueAr": "قطر",
+              "valueEn": "Qatar"
+            },
+            {
+              "id": "RE",
+              "valueAr": "روينيون",
+              "valueEn": "Réunion"
+            },
+            {
+              "id": "RO",
+              "valueAr": "رومانيا",
+              "valueEn": "Romania"
+            },
+            {
+              "id": "RU",
+              "valueAr": "روسيا",
+              "valueEn": "Russian Federation"
+            },
+            {
+              "id": "RW",
+              "valueAr": "رواندا",
+              "valueEn": "Rwanda"
+            },
+            {
+              "id": "SA",
+              "valueAr": "المملكة العربية السعودية",
+              "valueEn": "Saudi Arabia"
+            },
+            {
+              "id": "SD",
+              "valueAr": "السودان",
+              "valueEn": "Sudan"
+            },
+            {
+              "id": "SN",
+              "valueAr": "السنغال",
+              "valueEn": "Senegal"
+            },
+            {
+              "id": "SG",
+              "valueAr": "سنغافورة",
+              "valueEn": "Singapore"
+            },
+            {
+              "id": "GS",
+              "valueAr": "جورجيا الجنوبية وجزر ساندويتش الجنوبية",
+              "valueEn": "South Georgia and the South Sandwich Islands"
+            },
+            {
+              "id": "SH",
+              "valueAr": "سانت هيلنا",
+              "valueEn": "Saint Helena, Ascension and Tristan da Cunha"
+            },
+            {
+              "id": "SJ",
+              "valueAr": "سفالبارد وجان مايان",
+              "valueEn": "Svalbard and Jan Mayen"
+            },
+            {
+              "id": "SB",
+              "valueAr": "جزر سليمان",
+              "valueEn": "Solomon Islands"
+            },
+            {
+              "id": "SL",
+              "valueAr": "سيراليون",
+              "valueEn": "Sierra Leone"
+            },
+            {
+              "id": "SV",
+              "valueAr": "السلفادور",
+              "valueEn": "El Salvador"
+            },
+            {
+              "id": "SM",
+              "valueAr": "سان مارينو",
+              "valueEn": "San Marino"
+            },
+            {
+              "id": "SO",
+              "valueAr": "الصومال",
+              "valueEn": "Somalia"
+            },
+            {
+              "id": "PM",
+              "valueAr": "سانت بيير وميكولون",
+              "valueEn": "Saint Pierre and Miquelon"
+            },
+            {
+              "id": "RS",
+              "valueAr": "صربيا",
+              "valueEn": "Serbia"
+            },
+            {
+              "id": "SS",
+              "valueAr": "جنوب_السودان",
+              "valueEn": "South Sudan"
+            },
+            {
+              "id": "ST",
+              "valueAr": "ساو تومي وبرينسيبي",
+              "valueEn": "Sao Tome and Principe"
+            },
+            {
+              "id": "SR",
+              "valueAr": "سورينام",
+              "valueEn": "Suriname"
+            },
+            {
+              "id": "SK",
+              "valueAr": "سلوفاكيا",
+              "valueEn": "Slovakia"
+            },
+            {
+              "id": "SI",
+              "valueAr": "سلوفينيا",
+              "valueEn": "Slovenia"
+            },
+            {
+              "id": "NC",
+              "valueAr": "كاليدونيا الجديدة",
+              "valueEn": "New Caledonia"
+            },
+            {
+              "id": "NE",
+              "valueAr": "النيجر",
+              "valueEn": "Niger"
+            },
+            {
+              "id": "SE",
+              "valueAr": "السويد",
+              "valueEn": "Sweden"
+            },
+            {
+              "id": "SZ",
+              "valueAr": "سوازيلاند",
+              "valueEn": "Eswatini"
+            },
+            {
+              "id": "SX",
+              "valueAr": "سينت مارتن",
+              "valueEn": "Sint Maarten (Dutch part)"
+            },
+            {
+              "id": "SC",
+              "valueAr": "سيشل",
+              "valueEn": "Seychelles"
+            },
+            {
+              "id": "SY",
+              "valueAr": "سوريا",
+              "valueEn": "Syrian Arab Republic"
+            },
+            {
+              "id": "TC",
+              "valueAr": "جزر الترك وجايكوس",
+              "valueEn": "Turks and Caicos Islands"
+            }
+          ]
+        },
+        {
+          "id": "LEVEL_OF_EDUCATION",
+          "titleAr": "ما هو مستواك التعليمي؟",
+          "titleEn": "What is your level of education?",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO",
+          "options": [
+            {
+              "id": "LEVEL_OF_EDUCATION_PRIMARY_SCHOOL",
+              "valueAr": "إبتدائية",
+              "valueEn": "Primary School"
+            },
+            {
+              "id": "LEVEL_OF_EDUCATION_INTERMEDIATE_SCHOOL",
+              "valueAr": "متوسطة",
+              "valueEn": "Intermediate School"
+            },
+            {
+              "id": "LEVEL_OF_EDUCATION_HIGH_SCHOOL",
+              "valueAr": "ثانوية عامة",
+              "valueEn": "High School"
+            },
+            {
+              "id": "LEVEL_OF_EDUCATION_DIPLOMA",
+              "valueAr": "دبلوم",
+              "valueEn": "Diploma Degree"
+            },
+            {
+              "id": "LEVEL_OF_EDUCATION_BACHELOR",
+              "valueAr": "جامعي",
+              "valueEn": "Bachelor Degree"
+            },
+            {
+              "id": "LEVEL_OF_EDUCATION_HIGHER_EDUCATION",
+              "valueAr": "دراسات عليا",
+              "valueEn": "Higher Education Degree"
+            }
+          ]
+        },
+        {
+          "id": "INVESTMENT_PREVIOUS_ASSETS",
+          "titleAr": "المنتجات التي سبق الاستثمار بها",
+          "titleEn": "Products you have invested in",
+          "answerType": "MULTI_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "INVESTMENT_INFO",
+          "group": {
+            "id": "INVESTMENT_PREVIOUS_ASSETS",
+            "titleAr": "المنتجات التي سبق الاستثمار بها",
+            "titleEn": "Products you have previously invested in"
+          },
+          "options": [
+            {
+              "id": "INVESTMENT_PREVIOUS_ASSETS_FUNDS",
+              "valueAr": "الصناديق الاستثمارية ",
+              "valueEn": "Investment Funds"
+            },
+            {
+              "id": "INVESTMENT_PREVIOUS_ASSETS_BONDS",
+              "valueAr": "أدوات الدين",
+              "valueEn": "Bonds"
+            },
+            {
+              "id": "INVESTMENT_PREVIOUS_ASSETS_STOCKS",
+              "valueAr": "الأسهم",
+              "valueEn": "Stocks"
+            },
+            {
+              "id": "INVESTMENT_PREVIOUS_ASSETS_DEPOSITS",
+              "valueAr": "ودائع ومرابحات",
+              "valueEn": "Deposits and Murabaha"
+            },
+            {
+              "id": "INVESTMENT_PREVIOUS_ASSETS_REAL_ESTATE",
+              "valueAr": "عقارات",
+              "valueEn": "Real Estate"
+            },
+            {
+              "id": "INVESTMENT_PREVIOUS_ASSETS_DERIVATIVES",
+              "valueAr": "عقود مشتقات",
+              "valueEn": "Derivatives"
+            },
+            {
+              "id": "INVESTMENT_PREVIOUS_ASSETS_ALTERNATIVE",
+              "valueAr": "استثمارات بديلة",
+              "valueEn": "Alternative Investments"
+            }
+          ]
+        },
+        {
+          "id": "INVESTMENT_TIME_HORIZON",
+          "titleAr": "ما هي مدة الاستثمار المتوقعة؟",
+          "titleEn": "What is the expected investment time horizon?",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "INVESTMENT_INFO",
+          "options": [
+            {
+              "id": "SHORT",
+              "valueAr": "أقل من سنة",
+              "valueEn": "Less than 1 year"
+            },
+            {
+              "id": "MEDIUM",
+              "valueAr": "من سنة الى خمس سنوات",
+              "valueEn": "From 1 to 5 years"
+            },
+            {
+              "id": "LONG",
+              "valueAr": "أكثر من 5 سنوات",
+              "valueEn": "More than 5 years"
+            }
+          ]
+        },
+        {
+          "id": "NET_ASSETS",
+          "titleAr": "كم تبلغ ثروتك التقديرية (باستثناء السكن)؟",
+          "titleEn": "What is your estimated net worth (excluding primary residence)?",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "INCOME_AND_WEALTH_INFO",
+          "options": [
+            {
+              "id": "NET_ASSETS_LESS_THAN_100K",
+              "valueAr": "أقل من 100 ألف ريال",
+              "valueEn": "Less than 100k"
+            },
+            {
+              "id": "NET_ASSETS_BETWEEN_100K_AND_500K",
+              "valueAr": "مابين 100 ألف و 500 ألف ريال",
+              "valueEn": "Between 100k and 500k"
+            },
+            {
+              "id": "NET_ASSETS_BETWEEN_500K_AND_1M",
+              "valueAr": "مابين 500 ألف و 1 مليون ريال",
+              "valueEn": "Between 500k and 1M"
+            },
+            {
+              "id": "NET_ASSETS_MORE_THAN_1M",
+              "valueAr": "أكثر من 1 مليون ريال",
+              "valueEn": "More than 1M"
+            }
+          ]
+        },
+        {
+          "id": "RISK_TOLERANCE",
+          "titleAr": "كيف تقيم قدرتك على تحمل المخاطرة؟",
+          "titleEn": "How do you assess your risk tolerance?",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "INVESTMENT_INFO",
+          "options": [
+            {
+              "id": "RISK_TOLERANCE_LOW",
+              "valueAr": "منخفضة",
+              "valueEn": "Low"
+            },
+            {
+              "id": "RISK_TOLERANCE_INTERMEDIATE",
+              "valueAr": "متوسطة",
+              "valueEn": "Intermediate"
+            },
+            {
+              "id": "RISK_TOLERANCE_HIGH",
+              "valueAr": "عالية",
+              "valueEn": "High"
+            }
+          ]
+        },
+        {
+          "id": "INVESTMENT_BACKGROUND",
+          "titleAr": "ما خبرتك الاستثمارية؟",
+          "titleEn": "What is your investment experience?",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "INVESTMENT_INFO",
+          "options": [
+            {
+              "id": "INVESTMENT_BACKGROUND_NO_EXPERIENCE",
+              "valueAr": "ما قد استثمرت",
+              "valueEn": "No Investment Experience"
+            },
+            {
+              "id": "INVESTMENT_BACKGROUND_INTERMEDIATE",
+              "valueAr": "هاوي",
+              "valueEn": "Intermediate",
+              "requiredQuestionsIds": [
+                "INVESTMENT_PREVIOUS_ASSETS"
+              ]
+            },
+            {
+              "id": "INVESTMENT_BACKGROUND_EXPERT",
+              "valueAr": "خبير",
+              "valueEn": "Expert",
+              "requiredQuestionsIds": [
+                "INVESTMENT_PREVIOUS_ASSETS"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ANNUAL_INCOME",
+          "titleAr": "كم يبلغ مجموع دخلك السنوي؟",
+          "titleEn": "What is your total annual income?",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "INCOME_AND_WEALTH_INFO",
+          "options": [
+            {
+              "id": "ANNUAL_INCOME_LESS_THAN_100K",
+              "valueAr": "أقل من 100 ألف ريال",
+              "valueEn": "Less than 100k"
+            },
+            {
+              "id": "ANNUAL_INCOME_BETWEEN_100K_AND_300K",
+              "valueAr": "مابين 100 ألف و 300 ألف ريال",
+              "valueEn": "Between 100k and 300k"
+            },
+            {
+              "id": "ANNUAL_INCOME_BETWEEN_300K_AND_500K",
+              "valueAr": "مابين 300 ألف و 500 ألف ريال",
+              "valueEn": "Between 300k and 500k"
+            },
+            {
+              "id": "ANNUAL_INCOME_BETWEEN_500K_AND_1_5M",
+              "valueAr": "مابين 500 ألف و 1.5 مليون ريال",
+              "valueEn": "Between 500k and 1.5M"
+            },
+            {
+              "id": "ANNUAL_INCOME_MORE_THAN_1_5M",
+              "valueAr": "أكثر من 1.5 مليون ريال",
+              "valueEn": "More than 1.5M"
+            }
+          ]
+        },
+        {
+          "id": "INVESTMENT_GOAL",
+          "titleAr": "ما هدفك من الاستثمار؟",
+          "titleEn": "What is your investment goal?",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "INVESTMENT_INFO",
+          "options": [
+            {
+              "id": "INVESTMENT_GOAL_GENERATE_INCOME",
+              "valueAr": "تحقيق الدخل",
+              "valueEn": "Generate Income"
+            },
+            {
+              "id": "INVESTMENT_GOAL_GROWTH",
+              "valueAr": "نمو رأس المال",
+              "valueEn": "Capital Growth"
+            },
+            {
+              "id": "INVESTMENT_GOAL_PRESERVE_CAPITAL",
+              "valueAr": "حماية رأس المال",
+              "valueEn": "Capital Preservation"
+            },
+            {
+              "id": "INVESTMENT_GOAL_RETIREMENT_SAVINGS",
+              "valueAr": "تكوين مدخرات التقاعد",
+              "valueEn": "Retirement Savings"
+            },
+            {
+              "id": "INVESTMENT_GOAL_PURCHASE_ASSET",
+              "valueAr": "شراء أصل",
+              "valueEn": "Purchase Asset"
+            }
+          ]
+        },
+        {
+          "id": "INVESTMENT_EXPECTED_PERCENTAGE_OF_TOTAL_ASSETS",
+          "titleAr": " كم يشكل استثمارك المتوقع من مجموع أصولك الحالية؟",
+          "titleEn": "What percentage does your expected investment represent from your total current assets?",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "INVESTMENT_INFO",
+          "options": [
+            {
+              "id": "INVESTMENT_EXPECTED_PERCENTAGE_5_TO_20",
+              "valueAr": "5-20%",
+              "valueEn": "5-20%"
+            },
+            {
+              "id": "INVESTMENT_EXPECTED_PERCENTAGE_20_TO_50",
+              "valueAr": "20-50%",
+              "valueEn": "20-50%"
+            },
+            {
+              "id": "INVESTMENT_EXPECTED_PERCENTAGE_50_TO_70",
+              "valueAr": "50-70%",
+              "valueEn": "50-70%"
+            },
+            {
+              "id": "INVESTMENT_EXPECTED_PERCENTAGE_70_TO_100",
+              "valueAr": "70-100%",
+              "valueEn": "70-100%"
+            },
+            {
+              "id": "INVESTMENT_EXPECTED_PERCENTAGE_1_TO_5",
+              "valueAr": "1-5%",
+              "valueEn": "1-5%"
+            }
+          ]
+        },
+        {
+          "id": "INVESTMENT_EXPERIENCE",
+          "titleAr": "هل عملت بالقطاع المالي خلال السنوات الخمس السابقة؟",
+          "titleEn": "Have you worked in the financial sector in the past five years?",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "INCOME_AND_WEALTH_INFO",
+          "options": [
+            {
+              "id": "NO",
+              "valueAr": "لا",
+              "valueEn": "No"
+            },
+            {
+              "id": "YES",
+              "valueAr": "نعم",
+              "valueEn": "Yes"
+            }
+          ]
+        },
+        {
+          "id": "MARITAL_STATUS",
+          "titleAr": "الحالة الاجتماعية",
+          "titleEn": "Marital Status",
+          "answerType": "SINGLE_SELECTION",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO",
+          "options": [
+            {
+              "id": "SINGLE",
+              "valueAr": "أعزب",
+              "valueEn": "Single"
+            },
+            {
+              "id": "MARRIED",
+              "valueAr": "متزوج",
+              "valueEn": "Married"
+            },
+            {
+              "id": "DIVORCED",
+              "valueAr": "مطلق",
+              "valueEn": "Divorced"
+            },
+            {
+              "id": "WIDOWED",
+              "valueAr": "أرمل",
+              "valueEn": "Widowed"
+            }
+          ]
+        },
+        {
+          "id": "MANUAL_ADDRESS_STREET_AR",
+          "titleAr": "اسم الشارع بالعربي",
+          "titleEn": "Street Name (Arabic)",
+          "answerType": "TEXT",
+          "regex": "^[ء-ي0-9 .,'\\-/]+$",
+          "validationType": "ARABIC_TEXT_ONLY",
+          "isRequired": false,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "MANUAL_ADDRESS",
+            "titleAr": "ادخل تفاصيل عنوانك",
+            "titleEn": "Enter Your Address Details"
+          }
+        },
+        {
+          "id": "EMPLOYMENT_INFO_WORKPLACE_NAME",
+          "titleAr": "اسم جهة العمل",
+          "titleEn": "Workplace Name",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "EMPLOYMENT_INFO",
+          "group": {
+            "id": "EMPLOYMENT_WORKPLACE_INFO",
+            "titleAr": "معلومات العمل",
+            "titleEn": "Employment Information"
+          }
+        },
+        {
+          "id": "MANUAL_ADDRESS_POSTAL_CODE",
+          "titleAr": "الرمز البريدي",
+          "titleEn": "Postal Code",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "MANUAL_ADDRESS",
+            "titleAr": "ادخل تفاصيل عنوانك",
+            "titleEn": "Enter Your Address Details"
+          }
+        },
+        {
+          "id": "DEPENDENTS_COUNT",
+          "titleAr": "كم عدد المعالين؟",
+          "titleEn": "How many dependents do you have?",
+          "answerType": "TEXT",
+          "regex": "\\d+$",
+          "validationType": "DIGIT",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO"
+        },
+        {
+          "id": "MANUAL_ADDRESS_STREET_EN",
+          "titleAr": "اسم الشارع بالإنجليزي",
+          "titleEn": "Street Name (English)",
+          "answerType": "TEXT",
+          "regex": "^[A-Za-z0-9 .,'\\-/]+$",
+          "validationType": "ENGLISH_TEXT_ONLY",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "MANUAL_ADDRESS",
+            "titleAr": "ادخل تفاصيل عنوانك",
+            "titleEn": "Enter Your Address Details"
+          }
+        },
+        {
+          "id": "TAX_RESIDENCY_CRS_TIN",
+          "titleAr": "الرقم الضريبي",
+          "titleEn": "Tax Identification Number",
+          "answerType": "TEXT",
+          "regex": "\\d+$",
+          "validationType": "DIGIT",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "TAX_RESIDENCY",
+            "titleAr": "إضافة دولة ضريبية",
+            "titleEn": "Add Tax Country"
+          }
+        },
+        {
+          "id": "TAX_RESIDENCY_CRS_TIN_NOT_FOUND_REASON_B_EXPLANATION",
+          "titleAr": "يرجى توضيح سبب عدم الاستطاعة",
+          "titleEn": "Please explain the reason for not being able to obtain a tax identification number",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "TAX_RESIDENCY",
+            "titleAr": "إضافة دولة ضريبية",
+            "titleEn": "Add Tax Country"
+          }
+        },
+        {
+          "id": "ENTREPRENEUR_INFO_WORKPLACE_ADDRESS",
+          "titleAr": "العنوان الجغرافي للعمل",
+          "titleEn": "Workplace Address",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "EMPLOYMENT_INFO",
+          "group": {
+            "id": "ENTREPRENEUR_WORKPLACE_INFO",
+            "titleAr": "معلومات العمل",
+            "titleEn": "Employment Information"
+          }
+        },
+        {
+          "id": "POLITICALLY_EXPOSED_PERSON_NAME",
+          "titleAr": "اسم الشخص ذو المنصب",
+          "titleEn": "Name of the politically exposed person",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "INVESTMENT_INFO",
+          "group": {
+            "id": "POLITICALLY_EXPOSED_PERSON",
+            "titleAr": "معلومات الشخص ذو المنصب",
+            "titleEn": "Politically Exposed Person Information"
+          }
+        },
+        {
+          "id": "MANUAL_ADDRESS_DISTRICT",
+          "titleAr": "الحي",
+          "titleEn": "District",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "MANUAL_ADDRESS",
+            "titleAr": "ادخل تفاصيل عنوانك",
+            "titleEn": "Enter Your Address Details"
+          }
+        },
+        {
+          "id": "IBAN",
+          "titleAr": "رقم الآيبان",
+          "titleEn": "IBAN",
+          "answerType": "TEXT",
+          "regex": "^SA[0-9]{2}[0-9]{2}[A-Z0-9]{18}$",
+          "validationType": "IBAN",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO"
+        },
+        {
+          "id": "ENTREPRENEUR_INFO_POSITION",
+          "titleAr": "المنصب",
+          "titleEn": "Position",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "EMPLOYMENT_INFO",
+          "group": {
+            "id": "ENTREPRENEUR_WORKPLACE_INFO",
+            "titleAr": "معلومات العمل",
+            "titleEn": "Employment Information"
+          }
+        },
+        {
+          "id": "EMAIL",
+          "titleAr": "البريد الإلكتروني",
+          "titleEn": "Email",
+          "answerType": "TEXT",
+          "regex": "^[\\w\\-\\.]+@([\\w-]+\\.)+[\\w\\-]{2,4}$",
+          "validationType": "EMAIL",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO"
+        },
+        {
+          "id": "MANUAL_ADDRESS_UNIT_NUMBER",
+          "titleAr": "رقم الوحدة",
+          "titleEn": "Unit Number",
+          "answerType": "TEXT",
+          "regex": "\\d+$",
+          "validationType": "DIGIT",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "MANUAL_ADDRESS",
+            "titleAr": "ادخل تفاصيل عنوانك",
+            "titleEn": "Enter Your Address Details"
+          }
+        },
+        {
+          "id": "EMPLOYMENT_INFO_POSITION",
+          "titleAr": "المسمى الوظيفي",
+          "titleEn": "Position",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "EMPLOYMENT_INFO",
+          "group": {
+            "id": "EMPLOYMENT_WORKPLACE_INFO",
+            "titleAr": "معلومات العمل",
+            "titleEn": "Employment Information"
+          }
+        },
+        {
+          "id": "POLITICALLY_EXPOSED_PERSON_POSITION",
+          "titleAr": "المنصب",
+          "titleEn": "Position",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "INVESTMENT_INFO",
+          "group": {
+            "id": "POLITICALLY_EXPOSED_PERSON",
+            "titleAr": "معلومات الشخص ذو المنصب",
+            "titleEn": "Politically Exposed Person Information"
+          }
+        },
+        {
+          "id": "MANUAL_ADDRESS_ADDITIONAL_NUMBER",
+          "titleAr": "رقم إضافي",
+          "titleEn": "Additional Number",
+          "answerType": "TEXT",
+          "regex": "\\d+$",
+          "validationType": "DIGIT",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "MANUAL_ADDRESS",
+            "titleAr": "ادخل تفاصيل عنوانك",
+            "titleEn": "Enter Your Address Details"
+          }
+        },
+        {
+          "id": "MANUAL_ADDRESS_BUILDING_NUMBER",
+          "titleAr": "رقم المبنى",
+          "titleEn": "Building Number",
+          "answerType": "TEXT",
+          "regex": "\\d+$",
+          "validationType": "DIGIT",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "MANUAL_ADDRESS",
+            "titleAr": "ادخل تفاصيل عنوانك",
+            "titleEn": "Enter Your Address Details"
+          }
+        },
+        {
+          "id": "EMPLOYMENT_INFO_WORKPLACE_ADDRESS",
+          "titleAr": "العنوان الجغرافي للعمل",
+          "titleEn": "Workplace Address",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "EMPLOYMENT_INFO",
+          "group": {
+            "id": "EMPLOYMENT_WORKPLACE_INFO",
+            "titleAr": "معلومات العمل",
+            "titleEn": "Employment Information"
+          }
+        },
+        {
+          "id": "MANUAL_ADDRESS_CITY",
+          "titleAr": "المدينة",
+          "titleEn": "City",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": false,
+          "section": "PERSONAL_INFO",
+          "group": {
+            "id": "MANUAL_ADDRESS",
+            "titleAr": "ادخل تفاصيل عنوانك",
+            "titleEn": "Enter Your Address Details"
+          }
+        },
+        {
+          "id": "ENTREPRENEUR_INFO_WORKPLACE_NAME",
+          "titleAr": "اسم الشركة/المؤسسة",
+          "titleEn": "Company/Institution Name",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "EMPLOYMENT_INFO",
+          "group": {
+            "id": "ENTREPRENEUR_WORKPLACE_INFO",
+            "titleAr": "معلومات العمل",
+            "titleEn": "Employment Information"
+          }
+        },
+        {
+          "id": "ENTREPRENEUR_INFO_WORK_ACTIVITY",
+          "titleAr": "نوع النشاط",
+          "titleEn": "Type of Activity",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "EMPLOYMENT_INFO",
+          "group": {
+            "id": "ENTREPRENEUR_WORKPLACE_INFO",
+            "titleAr": "معلومات العمل",
+            "titleEn": "Employment Information"
+          }
+        },
+        {
+          "id": "POLITICALLY_EXPOSED_PERSON_COMPANY",
+          "titleAr": "اسم الشركة / اسم الجهة",
+          "titleEn": "Company/Entity Name",
+          "answerType": "TEXT",
+          "isRequired": true,
+          "isConditionalQuestion": true,
+          "section": "INVESTMENT_INFO",
+          "group": {
+            "id": "POLITICALLY_EXPOSED_PERSON",
+            "titleAr": "معلومات الشخص ذو المنصب",
+            "titleEn": "Politically Exposed Person Information"
+          }
+        }
+      ],
+      "sectionTitles": [
+        {
+          "id": "PERSONAL_INFO",
+          "titleAr": "المعلومات الشخصية",
+          "titleEn": "Personal Information"
+        },
+        {
+          "id": "EMPLOYMENT_INFO",
+          "titleAr": "المعلومات الوظيفية",
+          "titleEn": "Employment Information"
+        },
+        {
+          "id": "INCOME_AND_WEALTH_INFO",
+          "titleAr": "الدخل والثروة",
+          "titleEn": "Income and Wealth Information"
+        },
+        {
+          "id": "INVESTMENT_INFO",
+          "titleAr": "المعلومات الاستثمارية",
+          "titleEn": "Investment Information"
+        }
+      ]
+    },
+    "terms": [
+      {
+        "termId": "FINRA",
+        "termTitleAr": "أقر بأنه لا تنطبق علي ولا على أحد من أفراد عائلتي المباشرة  أياً من النقاط التالية:\n• الانتماء أو العمل مع وسيط تاجر مسجل في الولايات المتحدة أو FINRA.\n• شغل لمنصب المدير التنفيذي  في شركة مساهمة عامة، أو مساهم بنسبة 10٪ أو أكثر.\n• شخصية سياسية بارزة، أو فرد من عائلة شخصية سياسية بارزة\n• إلا إذا تم الإفصاح عن أي من البنود المذكورة أعلاه بشكل واضح مسبقاً.",
+        "termTitleEn": "I affirm that none of the following points apply to me or to a member of my immediate family:\n• Being affiliated or working with a US registered broker-dealer or FINRA.\n• Being a senior executive at or a 10% or greater shareholder of a publicly traded company.\n• Being a senior political figure, or being a family member or relative of a senior political figure.\n• Unless any of the above has been clearly disclosed in the KYC form."
+      },
+      {
+        "termId": "W8_BEN",
+        "termTitleAr": "أقر بأنني لست مواطنا أمريكيا أو أجنبيا مقيما في الولايات المتحدة أو أي شخص أمريكي آخر لأغراض ضريبية في الولايات المتحدة، وأقوم بتقديم نموذج W8 BEN المعمول به مع هذا النموذج للتصديق على وضعي الأجنبي، والمطالبة بمزايا المعاهدة الضريبية، إن أمكن.",
+        "termTitleEn": "I certify that I am not a US citizen, US resident alien or other US person for US tax purposes, and I am submitting the applicable Form W8 BEN with this form to certify my foreign status and, if applicable, claim tax treaty benefits."
+      },
+      {
+        "termId": "DRAHIM_ALPACA_TERMS",
+        "termTitleAr": "أوافق على الشروط والأحكام الخاصة بألباكا (الوساطة المالية).",
+        "termTitleEn": "I agree to Alpaca's (brokerage) Terms & Conditions.",
+        "termUrlAr": "https://files.alpaca.markets/disclosures/library/AcctAppMarginAndCustAgmt.pdf",
+        "termUrlEn": "https://files.alpaca.markets/disclosures/library/AcctAppMarginAndCustAgmt.pdf"
+      }
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	</array>
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>urpay SIT</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleGetInfoString</key>
+	<string></string>
+	<key>CFBundleIconFile</key>
+	<string></string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleSignature</key>
+	<string>????</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.urpay.consumer</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>urpay</string>
+			</array>
+		</dict>
+		<dict>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>CFBundleURLName</key>
+			<string>com.urpay.consumer.sit</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>urpay</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>CodePushDeploymentKey</key>
+	<string>$(CODEPUSH_IOS_DEPLOYMENT_KEY)</string>
+	<key>CodePushServerURL</key>
+	<string>$(CODEPUSH_SERVER_URL)</string>
+	<key>DTXApplicationID</key>
+	<string>22b7c1d9-ac55-41f5-a837-4de946afc6d3</string>
+	<key>DTXBeaconURL</key>
+	<string>https://ffn236.dynatrace-managed.com:9999/mbeacon/d992db30-3ea1-44bc-9577-3a3a0be6f997</string>
+	<key>DTXFlavor</key>
+	<string>react_native</string>
+	<key>DTXLogLevel</key>
+	<string>ALL</string>
+	<key>DTXStartupLoadBalancing</key>
+	<true/>
+	<key>DTXUserOptIn</key>
+	<false/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>LSApplicationCategoryType</key>
+	<string></string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>comgooglemaps</string>
+		<string>comgooglemaps-x-callback</string>
+		<string>nafath</string>
+		<string>emkanapp</string>
+		<string>absher</string>
+	</array>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<false/>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSAppleMusicUsageDescription</key>
+	<string>Our app needs access to your Apple Music library to create playlists and add songs to your library</string>
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>App uses Bluetooth to find, connect and communicate with nearby devices. Please grant access</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>To enhance your app experience, we use Bluetooth to connect to peripheral devices</string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Urpay would like to access your calender</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Please allow the access in order to be able to scan QR code for merchants and individuals.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Please allow the access in order to show your contact names on wallet to wallet transfer and request money features, noting that we don’t store contact information.</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Please allow the access in order to use if for securely login to your account.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>We need access to step count to track your activity</string>
+	<key>NSHumanReadableCopyright</key>
+	<string></string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Turning on your location services allows us to show you the nearest merchants and protect you from fraudulent activities</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Turning on your location services allows us to show you the nearest merchants and protect you from fraudulent activities</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Turning on your location services allows us to show you the nearest merchants and protect you from fraudulent activities</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Need microphone access for VR Feature</string>
+	<key>NSMotionUsageDescription</key>
+	<string>Urpay needs access to motion data to display steps</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>We need your permission to save photos to your gallery</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Please allow the access in order to be able to upload your profile picture to your account.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>recognize speech</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	<key>NSSupportsLiveActivitiesFrequentUpdates</key>
+	<true/>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>ConfigurationIntent</string>
+	</array>
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Please allow us to track you to be able to provide you with best offers and latest partnerships </string>
+	<key>RCTNewArchEnabled</key>
+	<true/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>SF-Arabic.ttf</string>
+		<string>SF-Pro.ttf</string>
+		<string>Urpay-EN.ttf</string>
+		<string>UrpayAR.ttf</string>
+	</array>
+	<key>UIApplicationSupportsIndirectInputEvents</key>
+	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>remote-notification</string>
+	</array>
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>LaunchScreen</string>
+	<key>UIRequiredDeviceCapabilities</key>
+	<array>
+		<string>location-services</string>
+	</array>
+	<key>UIStatusBarStyle</key>
+	<string>UIStatusBarStyleLightContent</string>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+	</array>
+	<key>UIUserInterfaceStyle</key>
+	<string>Automatic</string>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<false/>
+	<key>branch_key</key>
+	<dict>
+		<key>live</key>
+		<string>key_live_mpYEMBxE7XvotSdxqRbZbkpgCtjvp8Bu</string>
+		<key>test</key>
+		<string>key_test_ibYvSBFr70CnxQousSd3ldepAAnqnZtK</string>
+	</dict>
+	<key>branch_universal_link_domains</key>
+	<array>
+		<string>invite.urpay.sa</string>
+		<string>urpaytest-alternate.app.link</string>
+	</array>
+</dict>
+</plist>

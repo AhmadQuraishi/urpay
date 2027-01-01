@@ -1,0 +1,8 @@
+export const NEW_ACCOUNT_DETAILS = 'NEW_ACCOUNT_DETAILS';
+export const SELECTED_ACCOUNT = 'SELECTED_ACCOUNT';
+export const TOPUP = 'TOPUP';
+export const AUTO_TOPUP = 'AUTO_TOPUP';
+export const RESET_DATA = 'RESET_DATA';
+export const MISSION_ICONS = 'MISSION_ICONS';
+export const ADD_MISION = 'ADD_MISION';
+export const MISSION_REWARD = 'MISSION_REWARD';

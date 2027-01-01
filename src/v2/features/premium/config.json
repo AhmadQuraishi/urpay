@@ -1,0 +1,89 @@
+{
+  "benefits": [
+    {
+      "header": "neoC&P.PremiumP.Section3",
+      "list": [
+        {
+          "imageUri": "premium#coins.png",
+          "icon": "Premium#Home",
+          "title": "neopCards.SignBenift.Title1",
+          "description": "neopCards.SignBenift.Des1"
+        },
+        {
+          "imageUri": "bank-card-phy.png",
+          "icon": "Premium#CardP",
+          "title": "neopCards.SignBenift.Title2",
+          "description": "neopCards.SignBenift.Des1"
+        },
+        {
+          "imageUri": "bank-card-digital.png",
+          "icon": "Premium#CardD",
+          "title": "neopCards.SignBenift.Title3",
+          "description": "neopCards.SignBenift.Des1"
+        },
+        {
+          "imageUri": "paint-brush.png",
+          "icon": "Premium#Theme",
+          "title": "neopCards.SignBenift.Title4",
+          "description": "neopCards.SignBenift.Des1"
+        }
+      ]
+    },
+    {
+      "header": "neoC&P.PremiumP.Section2",
+      "list": [
+        {
+          "imageUri": "global-news.png",
+          "icon": "Premium#World",
+          "title": "neopCards.SignBenift.Title1",
+          "description": "neopCards.SignBenift.Des1"
+        },
+        {
+          "imageUri": "phone-call.png",
+          "icon": "Premium#Call",
+          "title": "neopCards.SignBenift.Title1",
+          "description": "neopCards.SignBenift.Des1"
+        },
+        {
+          "imageUri": "sim-card.png",
+          "icon": "Premium#Sim",
+          "title": "neopCards.SignBenift.Title1",
+          "description": "neopCards.SignBenift.Des1"
+        },
+        {
+          "imageUri": "shopping-idea.png",
+          "icon": "Premium#Cashback",
+          "title": "neopCards.SignBenift.Title1",
+          "description": "neopCards.SignBenift.Des1"
+        }
+      ]
+    }
+  ],
+  "onboarding": [
+    {
+      "title": "neopPrem.Dash.Title1",
+      "description": "neopPrem.Dash.Des1",
+      "imageUri": "premium-onboarding-1"
+    },
+    {
+      "title": "neopPrem.Dash.Title2",
+      "description": "neopPrem.Dash.Des2",
+      "imageUri": "premium-onboarding-2"
+    },
+    {
+      "title": "neopPrem.Dash.Title3",
+      "description": "neopPrem.Dash.Des3",
+      "imageUri": "premium-onboarding-3"
+    },
+    {
+      "title": "neopPrem.Dash.Title4",
+      "description": "neopPrem.Dash.Des4",
+      "imageUri": "premium-onboarding-4"
+    },
+    {
+      "title": "neopPrem.Dash.Title5",
+      "description": "neopPrem.Dash.Des5",
+      "imageUri": "premium-onboarding-5"
+    }
+  ]
+}

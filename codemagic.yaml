@@ -1,0 +1,761 @@
+workflows:
+  Android_Production_Release:
+    name: Android Production Release
+    max_build_duration: 120
+    instance_type: mac_mini_m1
+    cache:
+      cache_paths:
+        - $FCI_BUILD_DIR/node_modules
+    environment:
+      vars:
+        #GCLOUD_SERVICE_ACCOUNT_CREDENTIALS: Encrypted(...) # <-- Put encrypted CONTENTS of your Gloud crendentials file here
+        PACKAGE_NAME: 'com.urpay.consumer' # <-- Put your package name here e.g. com.domain.myapp
+      node: 18.16.0
+      xcode: 15.2
+      groups:
+        - production
+        - PRODUCTION
+    triggering:
+      events:
+        - push
+        - tag
+        - pull_request
+      branch_patterns:
+        - pattern: sit_build
+          include: true
+          source: true
+    scripts:
+      - name: Install Phrase
+        script: |
+          brew install phrase-cli
+      - name: Pull Translations
+        script: phrase pull
+      - name: General Scripts
+        script: |
+          sed -i '' 's/transform-remove-console//g' babel.config.js
+      - name: Install npm dependencies
+        script: |
+          npm install --force
+      - name: Load Firebase Config
+        script: |
+          echo $ANDROID_FIREBASE_SECRET|base64 --decode > $FCI_BUILD_DIR/android/app/google-services.json
+      - name: Set Android SDK location
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$FCI_BUILD_DIR/android/local.properties"
+      # - name: Set Dynatrace Keys
+      #   script: |
+      #     sed -i '' 's/22b7c1d9-ac55-41f5-a837-4de946afc6d3/291f9094-e806-443c-aa96-681ab620ea8d/g' android/build.gradle
+      #     sed -i '' 's,https://ffn236.dynatrace-managed.com:9999/mbeacon/d992db30-3ea1-44bc-9577-3a3a0be6f997,https://ffn236.dynatrace-managed.com:9999/mbeacon/a0e3ad67-9eb6-4c65-91dd-007a1c1859cf,g' android/build.gradle
+      - name: chmod permissions
+        script: |
+          cd android && chmod +x ./gradlew
+      # - name: Fix android build issues
+      #   script: |
+      #     npx jetify
+      - name: Build Android bundle
+        script: |
+          npm run build:android:v2
+      - name: Build Android release
+        script: |
+          LATEST_GOOGLE_PLAY_BUILD_NUMBER=$(google-play get-latest-build-number --package-name 'com.urpay.consumer')
+          echo latest build is: $LATEST_GOOGLE_PLAY_BUILD_NUMBER
+          if [ -z LATEST_BUILD_NUMBER ]; then
+            # fallback in case no build number was found from google play. Alternatively, you can `exit 1` to fail the build
+            UPDATED_BUILD_NUMBER=$BUILD_NUMBER
+          else
+            UPDATED_BUILD_NUMBER=$(($LATEST_GOOGLE_PLAY_BUILD_NUMBER + 1))
+          fi
+          # provide build number and version through project properties
+          # ./gradlew bundleRelease -PversionCode=$UPDATED_BUILD_NUMBER -PversionName=1.0.$UPDATED_BUILD_NUMBER
+          cd android && ./gradlew bundleRelease -PversionCode=$UPDATED_BUILD_NUMBER
+      # - name: Sign App Build
+      #   script: |
+      #     echo $CM_KEYSTORE | base64 --decode > /tmp/keystore.keystore
+      #     jarsigner -keystore /tmp/keystore.keystore -storepass $CM_KEYSTORE_PASSWORD  $FCI_BUILD_DIR/android/app/build/outputs/bundle/release/app-release.aab $CM_KEY_ALIAS_USERNAME
+    artifacts:
+      - android/app/build/outputs/**/*.aab
+    publishing:
+      # scripts:
+      #   - name: Push To App Center
+      #     script: |
+      #       echo 'Installing App Center CLI tools'
+      #       npm install -g appcenter-cli
+      #       pwd
+      #       ls
+      #       cd android
+      #       pwd
+      #       echo "Find build artifacts"
+      #       apkPath="$FCI_BUILD_OUTPUT_DIR/app-release.aab"
+      #       echo "Found apk at $apkPath"
+      #       if [[ -z ${apkPath} ]]
+      #       then
+      #           echo "No apks were found, skip publishing to App Center"
+      #       else
+      #           echo "Publishing $apkPath to App Center"
+      #           appcenter distribute release \
+      #               --group Collaborators \
+      #               --file "${apkPath}" \
+      #               --release-notes 'App submission via Codemagic' \
+      #               --app malkhatib-ejda.com/URPay-Consumer-APP-Production-1 \
+      #               --token cb5871ea49ac41a280a2791a873b17b40f1b7155 \
+      #               --quiet
+      #       fi
+
+      # See the following link for details about email publishing - https://docs.codemagic.io/publishing-yaml/distribution/#email
+      email:
+        recipients:
+          - qtrad@ejada.com
+          - malkhatib@ejada.com
+        notify:
+          success: true # To not receive a notification when a build succeeds
+          failure:
+            true # To not receive a notification when a build fails
+            #      slack:
+            #        # See the following link about how to connect your Slack account - https://docs.codemagic.io/publishing-yaml/distribution/#slack
+            #        channel: '#channel-name'
+            #        notify_on_build_start: true   # To receive a notification when a build starts
+            #        notify:
+            #          success: true               # To receive a notification when a build succeeds
+          #          failure: false              # To not receive a notification when a build fails
+          #google_play:
+          # See the following link for information regarding publishing to Google Play - https://docs.codemagic.io/publishing-yaml/distribution/#google-play
+          # credentials: Encrypted(...) # <-- Put your encrypted google-services.json here
+          # track: alpha
+  Android_Beta_Release:
+    name: Android Beta Release
+    max_build_duration: 120
+    instance_type: mac_mini_m1
+    cache:
+      cache_paths:
+        - $FCI_BUILD_DIR/node_modules
+    environment:
+      vars:
+        #GCLOUD_SERVICE_ACCOUNT_CREDENTIALS: Encrypted(...) # <-- Put encrypted CONTENTS of your Gloud crendentials file here
+        PACKAGE_NAME: 'com.urpay.consumer.beta' # <-- Put your package name here e.g. com.domain.myapp
+      node: 18.16.0
+      xcode: 15.2
+      groups:
+        - BETA
+    triggering:
+      events:
+        - push
+        - tag
+        - pull_request
+      branch_patterns:
+        - pattern: sit_build
+          include: true
+          source: true
+    scripts:
+      - name: Install Phrase
+        script: |
+          brew install phrase-cli
+      - name: Pull Translations
+        script: phrase pull
+      - name: General Scripts
+        script: |
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.beta/g' android/app/src/main/res/values/strings.xml
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.beta/g' android/app/src/main/java/com/urpay/consumer/MainApplication.java
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.beta/g' android/app/src/main/java/com/urpay/consumer/MainActivity.java
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.beta/g' android/app/src/main/java/com/urpay/consumer/GibProviderImpl.java
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.beta/g' android/app/src/main/AndroidManifest.xml
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.beta/g' android/app/src/debug/java/com/dwp/ReactNativeFlipper.java
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.beta/g' android/app/build.gradle
+          sed -i '' s/com.urpay.consumer/com.urpay.consumer.beta/g android/app/BUCK
+          sed -i '' 's/transform-remove-console//g' babel.config.js
+          sed -i '' 's/'plugins'/\/\/plugins/g' babel.config.js
+          mkdir android/app/src/main/java/com/urpay/consumer/beta
+          mv -v android/app/src/main/java/com/urpay/consumer/MainActivity.java  android/app/src/main/java/com/urpay/consumer/beta
+          mv -v android/app/src/main/java/com/urpay/consumer/MainApplication.java  android/app/src/main/java/com/urpay/consumer/beta
+      - name: Change Application Showing Name
+        script: |
+          cd android/app/src/main/res/values
+          sed -i '' 's/urpay/urpayBeta/g' strings.xml
+      - name: Install npm dependencies
+        script: |
+          npm install --force
+      - name: Load Firebase Config
+        script: |
+          echo $ANDROID_FIREBASE_SECRET|base64 --decode > $FCI_BUILD_DIR/android/app/google-services.json
+      - name: Set Android SDK location
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$FCI_BUILD_DIR/android/local.properties"
+      - name: chmod permissions
+        script: |
+          cd android && chmod +x ./gradlew
+      # - name: Fix android build issues
+      #   script: |
+      #     npx jetify
+      - name: Build Android bundle
+        script: |
+          npm run build:android:v2
+      - name: Build Android release
+        script: |
+          LATEST_GOOGLE_PLAY_BUILD_NUMBER=$(google-play get-latest-build-number --package-name 'com.urpay.consumer.beta')
+          echo latest build number is: $LATEST_GOOGLE_PLAY_BUILD_NUMBER
+          if [ -z LATEST_BUILD_NUMBER ]; then
+            # fallback in case no build number was found from google play. Alternatively, you can `exit 1` to fail the build
+            UPDATED_BUILD_NUMBER=$BUILD_NUMBER
+          else
+            UPDATED_BUILD_NUMBER=$(($LATEST_GOOGLE_PLAY_BUILD_NUMBER + 1))
+          fi
+          # provide build number and version through project properties
+          # ./gradlew bundleRelease -PversionCode=$UPDATED_BUILD_NUMBER -PversionName=1.0.$UPDATED_BUILD_NUMBER
+          cd android && ./gradlew bundleRelease -PversionCode=$UPDATED_BUILD_NUMBER
+      - name: Sign App Build
+        script: |
+          echo $CM_KEYSTORE | base64 --decode > /tmp/keystore.keystore
+          jarsigner -keystore /tmp/keystore.keystore -storepass $CM_KEYSTORE_PASSWORD  $FCI_BUILD_DIR/android/app/build/outputs/bundle/release/app-release.aab $CM_KEY_ALIAS_USERNAME
+    artifacts:
+      - android/app/build/outputs/**/*.aab
+    publishing:
+      scripts:
+        - name: Distribute to Firebase with Release Notes
+          script: |
+            LATEST_COMMIT_MESSAGE=$(git log -1 --pretty=%s)
+            firebase appdistribution:distribute $FCI_BUILD_DIR/android/app/build/outputs/bundle/release/app-release.aab --app "1:575978084305:android:7f52a43b4534300af332f0" --token "1//03wBMG9ZJ8FHHCgYIARAAGAMSNwF-L9Ir6-0eh6SB8zgExQowbdgJx-Kqw46FIoGLrFVvE-JC_eQZa_i4haFt5VhoVBy98wGhYM0" --release-notes "$LATEST_COMMIT_MESSAGE" --groups backend-team,test-crew,frontend
+      #      scripts:
+      #        - name: Push To App Center
+      #          script: |
+      #            echo 'Installing App Center CLI tools'
+      #            npm install -g appcenter-cli
+      #            pwd
+      #            ls
+      #            cd android
+      #            pwd
+      #            echo "Find build artifacts"
+      #            apkPath="$FCI_BUILD_OUTPUT_DIR/app-release.apk"
+      #            echo "Found apk at $apkPath"
+      #
+      #            if [[ -z ${apkPath} ]]
+      #            then
+      #                echo "No apks were found, skip publishing to App Center"
+      #            else
+      #                echo "Publishing $apkPath to App Center"
+      #                appcenter distribute release \
+      #                    --group Collaborators \
+      #                    --file "${apkPath}" \
+      #                    --release-notes 'App submission via Codemagic' \
+      #                    --app malkhatib-ejda.com/URPay \
+      #                    --token cb5871ea49ac41a280a2791a873b17b40f1b7155 \
+      #                    --quiet
+      #            fi
+
+      # See the following link for details about email publishing - https://docs.codemagic.io/publishing-yaml/distribution/#email
+      email:
+        recipients:
+          - qtrad@ejada.com
+          - malkhatib@ejada.com
+        notify:
+          success: true # To not receive a notification when a build succeeds
+          failure:
+            true # To not receive a notification when a build fails
+            #      slack:
+            #        # See the following link about how to connect your Slack account - https://docs.codemagic.io/publishing-yaml/distribution/#slack
+            #        channel: '#channel-name'
+            #        notify_on_build_start: true   # To receive a notification when a build starts
+            #        notify:
+            #          success: true               # To receive a notification when a build succeeds
+            #          failure: false              # To not receive a notification when a build fails
+            #google_play:
+          # See the following link for information regarding publishing to Google Play - https://docs.codemagic.io/publishing-yaml/distribution/#google-play
+          # credentials: Encrypted(...) # <-- Put your encrypted google-services.json here
+          # track: alpha
+  Android_SIT_Release:
+    name: Android SIT Release
+    max_build_duration: 120
+    instance_type: mac_mini_m1
+    cache:
+      cache_paths:
+        - $FCI_BUILD_DIR/node_modules
+    environment:
+      vars:
+        #GCLOUD_SERVICE_ACCOUNT_CREDENTIALS: Encrypted(...) # <-- Put encrypted CONTENTS of your Gloud crendentials file here
+        PACKAGE_NAME: 'com.urpay.consumer.sit' # <-- Put your package name here e.g. com.domain.myapp
+      node: 18.16.0
+      xcode: 15.2
+      groups:
+        - sit
+        - SIT
+    triggering:
+      events:
+        - push
+        - tag
+        - pull_request
+      branch_patterns:
+        - pattern: sit_build
+          include: true
+          source: true
+    scripts:
+      - name: Build
+        script: |
+          echo $ANDROID_FIREBASE_SECRET|base64 --decode
+          echo $ANDROID_FIREBASE_SECRET|base64 --decode > $FCI_BUILD_DIR/android/app/google-services.json
+          echo $FCI_BUILD_DIR/android/app/google-services.json
+          LATEST_BUILD_VERSION=$(firebase-app-distribution get-latest-build-version --credentials "$FCI_BUILD_DIR/android/app/google-services.json" -p urpay-np101 -a 1:575978084305:android:2cdaf1b16132216ff332f0)
+          echo $LATEST_BUILD_VERSION
+      - name: Add Release Note
+        script: |
+          LATEST_COMMIT_MESSAGE=$(git log -1 --pretty=%s)
+          LATEST_COMMIT_HASH=$(git rev-parse HEAD)
+          echo "[{
+            \"language\": \"en-US\",
+            \"text\": \"$LATEST_COMMIT_MESSAGE\"
+          }]" > $FCI_BUILD_DIR/release-notes.json
+      - name: Install Phrase
+        script: |
+          brew install phrase-cli
+      - name: Pull Translations
+        script: phrase pull
+      - name: Change Application Name
+        script: |
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.sit/g' android/app/src/main/res/values/strings.xml
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.sit/g' android/app/src/main/java/com/urpay/consumer/MainApplication.java
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.sit/g' android/app/src/main/java/com/urpay/consumer/MainActivity.java
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.sit/g' android/app/src/main/AndroidManifest.xml
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.sit/g' android/app/src/debug/java/com/dwp/ReactNativeFlipper.java
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.sit/g' android/app/build.gradle
+          sed -i '' s/com.urpay.consumer/com.urpay.consumer.sit/g android/app/BUCK
+          sed -i '' 's/transform-remove-console//g' babel.config.js
+          sed -i '' 's/\/\*\*Config/\*\*Config/g' android/app/src/main/java/com/urpay/consumer/MainActivity.java
+          sed -i '' 's/\/\*\*Config/\*\*Config/g' android/app/src/main/java/com/urpay/consumer/EnvironmentCheckActivity.java
+          sed -i '' 's/\/\*\*Config/\*\*Config/g' android/app/build.gradle
+          sed -i '' 's/'plugins'/\/\/plugins/g' babel.config.js
+          mkdir android/app/src/main/java/com/urpay/consumer/sit
+          mv -v android/app/src/main/java/com/urpay/consumer/LanguageBroadcast.kt android/app/src/main/java/com/urpay/consumer/sit
+          mv -v android/app/src/main/java/com/urpay/consumer/MainActivity.java  android/app/src/main/java/com/urpay/consumer/sit
+          mv -v android/app/src/main/java/com/urpay/consumer/MainApplication.java  android/app/src/main/java/com/urpay/consumer/sit
+          mv -v android/app/src/main/java/com/urpay/consumer/Order.kt android/app/src/main/java/com/urpay/consumer/sit
+          mv -v android/app/src/main/java/com/urpay/consumer/OrdersWidget.kt android/app/src/main/java/com/urpay/consumer/sit
+          mv -v android/app/src/main/java/com/urpay/consumer/OrderView.kt android/app/src/main/java/com/urpay/consumer/sit
+          mv -v android/app/src/main/java/com/urpay/consumer/SharedStoragePackager.kt android/app/src/main/java/com/urpay/consumer/sit
+          mv -v android/app/src/main/java/com/urpay/consumer/WidgetModuleAndroid.kt android/app/src/main/java/com/urpay/consumer/sit
+      - name: Change Application Showing Name
+        script: |
+          cd android/app/src/main/res/values
+          sed -i '' 's/urpay/urpaySIT/g' strings.xml
+      - name: Install npm dependencies
+        script: |
+          npm install --force
+      - name: Load Firebase Config
+        script: |
+          echo $ANDROID_FIREBASE_SECRET|base64 --decode > $FCI_BUILD_DIR/android/app/google-services.json
+      #      - name: Get Google Play Certificate
+      #        script: |
+      #          echo $GCLOUD_SERVICE_ACCOUNT_CREDENTIALS|base64 --decode > $FCI_BUILD_DIR/android/app/google-play.json
+      - name: Set Android SDK location
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$FCI_BUILD_DIR/android/local.properties"
+      - name: chmod permissions
+        script: |
+          cd android && chmod +x ./gradlew
+      # - name: Fix android build issues
+      #   script: |
+      #     npx jetify
+      # - name: Build Android bundle
+      #   script: |
+      #     npm run build:android
+      - name: Build Android bundle
+        script: |
+          npm run build:android:v2
+      - name: Build Android release
+        script: |
+          LATEST_GOOGLE_PLAY_BUILD_NUMBER=$(google-play get-latest-build-number --package-name 'com.urpay.consumer.sit')
+          echo latest build number is: $LATEST_GOOGLE_PLAY_BUILD_NUMBER
+          if [ -z LATEST_BUILD_NUMBER ]; then
+            # fallback in case no build number was found from google play. Alternatively, you can `exit 1` to fail the build
+            UPDATED_BUILD_NUMBER=$BUILD_NUMBER
+          else
+            UPDATED_BUILD_NUMBER=$(($LATEST_GOOGLE_PLAY_BUILD_NUMBER + 1))
+          fi
+          # provide build number and version through project properties
+          # ./gradlew bundleRelease -PversionCode=$UPDATED_BUILD_NUMBER -PversionName=1.0.$UPDATED_BUILD_NUMBER
+          cd android && ./gradlew bundleRelease -PversionCode=$UPDATED_BUILD_NUMBER
+
+      - name: Sign App Build
+        script: |
+          echo $CM_KEYSTORE | base64 --decode > /tmp/keystore.keystore
+          jarsigner -keystore /tmp/keystore.keystore -storepass $CM_KEYSTORE_PASSWORD  $FCI_BUILD_DIR/android/app/build/outputs/bundle/release/app-release.aab $CM_KEY_ALIAS_USERNAME
+
+    artifacts:
+      - android/app/build/outputs/**/*.aab
+      # - android/app/build/outputs/**/*.apk
+    publishing:
+      scripts:
+        - name: Distribute to Firebase with Release Notes
+          script: |
+            LATEST_COMMIT_MESSAGE=$(git log -1 --pretty=%s)
+            firebase appdistribution:distribute $FCI_BUILD_DIR/android/app/build/outputs/bundle/release/app-release.aab --app "1:575978084305:android:7f52a43b4534300af332f0" --token "1//03wBMG9ZJ8FHHCgYIARAAGAMSNwF-L9Ir6-0eh6SB8zgExQowbdgJx-Kqw46FIoGLrFVvE-JC_eQZa_i4haFt5VhoVBy98wGhYM0" --release-notes "$LATEST_COMMIT_MESSAGE" --groups backend-team,test-crew,frontend
+      #      scripts:
+      #        - name: Push To App Center
+      #          script: |
+      #            echo 'Installing App Center CLI tools'
+      #            npm install -g appcenter-cli
+      #            pwd
+      #            ls
+      #            cd android
+      #            pwd
+      #            echo "Find build artifacts"
+      #            apkPath="$FCI_BUILD_OUTPUT_DIR/app-release.apk"
+      #            echo "Found apk at $apkPath"
+      #
+      #            if [[ -z ${apkPath} ]]
+      #            then
+      #                echo "No apks were found, skip publishing to App Center"
+      #            else
+      #                echo "Publishing $apkPath to App Center"
+      #                appcenter distribute release \
+      #                    --group Collaborators \
+      #                    --file "${apkPath}" \
+      #                    --release-notes 'App submission via Codemagic' \
+      #                    --app malkhatib-ejda.com/URPay \
+      #                    --token cb5871ea49ac41a280a2791a873b17b40f1b7155 \
+      #                    --quiet
+      #            fi
+
+      # See the following link for details about email publishing - https://docs.codemagic.io/publishing-yaml/distribution/#email
+      email:
+        recipients:
+          - qtrad@ejada.com
+          - malkhatib@ejada.com
+        notify:
+          success: true # To not receive a notification when a build succeeds
+          failure:
+            true # To not receive a notification when a build fails
+            #      slack:
+            #        # See the following link about how to connect your Slack account - https://docs.codemagic.io/publishing-yaml/distribution/#slack
+            #        channel: '#channel-name'
+            #        notify_on_build_start: true   # To receive a notification when a build starts
+            #        notify:
+            #          success: true               # To receive a notification when a build succeeds
+          #          failure: false              # To not receive a notification when a build fails
+          #google_play:
+          # See the following link for information regarding publishing to Google Play - https://docs.codemagic.io/publishing-yaml/distribution/#google-play
+          # credentials: Encrypted(...) # <-- Put your encrypted google-services.json here
+          # track: alpha
+  IOS_Production:
+    name: IOS Production
+    max_build_duration: 120
+    instance_type: mac_mini_m1
+    cache:
+      cache_paths:
+        - $HOME/Library/Caches/CocoaPods
+        - $FCI_BUILD_DIR/node_modules
+    environment:
+      vars:
+        # Env vars for automatic iOS code signing
+        # See the following link for more details - https://docs.codemagic.io/code-signing-yaml/signing-ios/
+        XCODE_WORKSPACE: 'DWP.xcworkspace' # <-- Put the name of your Xcode workspace here
+        XCODE_SCHEME: 'DWP' # <-- Put the name of your Xcode scheme here
+        BUNDLE_ID: 'com.urpay.consumer' # <-- Put your Bundle Id here e.g com.domain.myapp
+        APP_STORE_APP_ID: 1585778338 # <-- Put the app id number here. This is found in App Store Connect > App > General > App Information
+      ios_signing:
+        provisioning_profiles:
+          - 2024_10_03_provision
+        certificates:
+          - 2024_10_03_certificate
+      node: v18.16.0
+      xcode: 15.2
+      cocoapods: default
+      groups:
+        - production
+        - PRODUCTION
+    triggering:
+      events:
+        - push
+        - tag
+        - pull_request
+      branch_patterns:
+        - pattern: sit_build
+          include: true
+          source: true
+    scripts:
+      - name: Install Phrase
+        script: |
+          brew install phrase-cli
+      - name: Pull Translations
+        script: phrase pull
+      - name: Install iXGuard
+        script: |
+          installer -pkg iXGuard_4_10_2_stable.pkg -target CurrentUserHomeDirectory
+      - name: Change Bundle ID
+        script: |
+          cd ios/DWP.xcodeproj
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer/g' project.pbxproj
+      - name: Set Dynatrace Keys
+        script: |
+          sed -i '' 's/22b7c1d9-ac55-41f5-a837-4de946afc6d3/291f9094-e806-443c-aa96-681ab620ea8d/g' $FCI_BUILD_DIR/ios/DWP/Info.plist
+          sed -i '' 's,https://ffn236.dynatrace-managed.com:9999/mbeacon/d992db30-3ea1-44bc-9577-3a3a0be6f997,https://ffn236.dynatrace-managed.com:9999/mbeacon/a0e3ad67-9eb6-4c65-91dd-007a1c1859cf,g' $FCI_BUILD_DIR/ios/DWP/Info.plist
+      - name: Set Firebase Config
+        script: |
+          echo $IOS_FIREBASE_SECRET|base64 --decode > $FCI_BUILD_DIR/ios/GoogleService-Info.plist
+      - name: Install npm dependencies
+        script: |
+          npm install --force
+      - name: Install CocoaPods dependencies
+        script: |
+          cd ios && pod install --repo-update
+      - name: Build ios bundle
+        script: |
+          npm run build:ios
+      - name: Increment build number
+        script: |
+          #!/bin/sh
+          set -e
+          set -x
+          cd $FCI_BUILD_DIR/ios
+          agvtool new-version -all $(($(app-store-connect get-latest-testflight-build-number --pre-release-version="6.7.0" "$APP_STORE_APP_ID") + 1))
+      - name: Set up code signing settings on Xcode project
+        script: |
+          xcode-project use-profiles --project ios/*.xcodeproj
+      - name: Build ipa for distribution
+        script: |
+          xcode-project build-ipa --workspace "$FCI_BUILD_DIR/ios/$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME" --archive-xcargs "TOOLCHAINS="com.guardsquare.ixguard""
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.app
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      # See the following link for details about email publishing - https://docs.codemagic.io/publishing-yaml/distribution/#email
+      email:
+        recipients:
+          - qtrad@ejada.com
+          - malkhatib@ejada.com
+        notify:
+          success: true # To not receive a notification when a build succeeds
+          failure: true # To not receive a notification when a build fails
+      #          slack:
+      #            # See the following link about how to connect your Slack account - https://docs.codemagic.io/publishing-yaml/distribution/#slack
+      #            channel: '#channel-name'
+      #            notify_on_build_start: true   # To receive a notification when a build starts
+      #            notify:
+      #              success: true               # To not receive a notification when a build succeeds
+      #              failure: false              # To not receive a notification when a build fails
+  #      app_store_connect:
+  #        apple_id: $APPLE_ID
+  #        password: $APP_SPECIFIC_PASSWORD
+  IOS_Beta:
+    name: IOS Beta
+    max_build_duration: 120
+    instance_type: mac_mini_m1
+    # cache:
+    #   cache_paths:
+    #     - $HOME/Library/Caches/CocoaPods
+    #     - $FCI_BUILD_DIR/node_modules
+    integrations:
+      app_store_connect: Release Key
+    environment:
+      vars:
+        # Env vars for automatic iOS code signing
+        # See the following link for more details - https://docs.codemagic.io/code-signing-yaml/signing-ios/
+        # https://appstoreconnect.apple.com/access/api
+        XCODE_WORKSPACE: 'DWP.xcworkspace' # <-- Put the name of your Xcode workspace here
+        XCODE_SCHEME: 'DWP' # <-- Put the name of your Xcode scheme here
+        BUNDLE_ID: 'com.urpay.consumer.beta' # <-- Put your Bundle Id here e.g com.domain.myapp
+        APP_STORE_APP_ID: 1591191988 # <-- Put the app id number here. This is found in App Store Connect > App > General > App Information
+      ios_signing:
+        provisioning_profiles:
+          - SIT_PROV_2024/10/03
+        certificates:
+          - 2024_10_03_certificate
+      node: v18.16.0
+      xcode: 15.2
+      cocoapods: default
+      groups:
+        - sit
+        - BETA
+    triggering:
+      events:
+        - push
+        - tag
+        - pull_request
+      branch_patterns:
+        - pattern: sit_build
+          include: true
+          source: true
+    scripts:
+      - name: Add Release Note
+        script: |
+          LATEST_COMMIT_MESSAGE=$(git log -1 --pretty=%s)
+          LATEST_COMMIT_HASH=$(git rev-parse HEAD)
+          echo "[{
+            \"language\": \"en-US\",
+            \"text\": \"$LATEST_COMMIT_MESSAGE\",
+            \"whatsNew\": \"$LATEST_COMMIT_MESSAGE\"
+          }]" > $FCI_BUILD_DIR/release-notes.json
+      - name: Install Phrase
+        script: |
+          brew install phrase-cli
+      - name: Pull Translations
+        script: phrase pull
+      - name: Change Bundle ID
+        script: |
+          cd ios/DWP.xcodeproj
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.beta/g' project.pbxproj
+      - name: Change Application Showing Name
+        script: |
+          cd ios/DWP
+          sed -i '' 's/urpay/urpayBeta/g' info.plist
+          sed -i '' 's/<\/dict><\/plist>/<key>ITSAppUsesNonExemptEncryption<\/key><false\/><\/dict><\/plist>/g' Info.plist
+      - name: Set Firebase Config
+        script: |
+          echo $IOS_FIREBASE_SECRET|base64 --decode > $FCI_BUILD_DIR/ios/GoogleService-Info.plist
+      - name: Install npm dependencies
+        script: |
+          npm install --force
+      - name: Install CocoaPods dependencies
+        script: |
+          cd ios
+          rm -rf ~/Library/Caches/CocoaPods
+          rm -rf Pods/
+          pod deintegrate
+          pod install --repo-update
+      - name: Build ios bundle
+        script: |
+          npm run build:ios
+      - name: Increment build number
+        script: |
+          #!/bin/sh
+          set -e
+          set -x
+          cd $FCI_BUILD_DIR/ios
+          agvtool new-version -all $(($(app-store-connect get-latest-testflight-build-number --pre-release-version="6.7.0" "$APP_STORE_APP_ID") + 1))
+      - name: Set up code signing settings on Xcode project
+        script: |
+          xcode-project use-profiles --project ios/*.xcodeproj
+      - name: Build ipa for distribution
+        script: |
+          xcode-project build-ipa --workspace "$FCI_BUILD_DIR/ios/$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.app
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      email:
+        recipients:
+          - qtrad@ejada.com
+          - malkhatib@ejada.com
+        notify:
+          success: true # To not receive a notification when a build succeeds
+          failure: true # To not receive a notification when a build fails
+
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        beta_groups:
+          - Dev
+          - SIT Team
+  IOS_SIT_Release:
+    name: IOS SIT Release
+    max_build_duration: 120
+    instance_type: mac_mini_m1
+    # cache:
+    #   cache_paths:
+    #     - $HOME/Library/Caches/CocoaPods
+    #     - $FCI_BUILD_DIR/node_modules
+    integrations:
+      app_store_connect: Release Key
+    environment:
+      vars:
+        # Env vars for automatic iOS code signing
+        # See the following link for more details - https://docs.codemagic.io/code-signing-yaml/signing-ios/
+        # https://appstoreconnect.apple.com/access/api
+        XCODE_WORKSPACE: 'DWP.xcworkspace' # <-- Put the name of your Xcode workspace here
+        XCODE_SCHEME: 'DWP' # <-- Put the name of your Xcode scheme here
+        BUNDLE_ID: 'com.urpay.consumer.sit' # <-- Put your Bundle Id here e.g com.domain.myapp
+        APP_STORE_APP_ID: 1591439717 # <-- Put the app id number here. This is found in App Store Connect > App > General > App Information
+      ios_signing:
+        provisioning_profiles:
+          - SIT_PROV_2024/10/03
+        certificates:
+          - 2024_10_03_certificate
+      node: v18.16.0
+      xcode: 15.2
+      cocoapods: default
+      groups:
+        - sit
+        - SIT
+    triggering:
+      events:
+        - push
+        - tag
+        - pull_request
+      branch_patterns:
+        - pattern: sit_build
+          include: true
+          source: true
+    scripts:
+      - name: Add Release Note
+        script: |
+          LATEST_COMMIT_MESSAGE=$(git log -1 --pretty=%s)
+          LATEST_COMMIT_HASH=$(git rev-parse HEAD)
+          echo "[{
+            \"language\": \"en-US\",
+            \"text\": \"$LATEST_COMMIT_MESSAGE\",
+            \"whatsNew\": \"$LATEST_COMMIT_MESSAGE\"
+          }]" > $FCI_BUILD_DIR/release-notes.json
+      - name: Install Phrase
+        script: |
+          brew install phrase-cli
+      - name: Pull Translations
+        script: phrase pull
+      - name: Change Bundle ID
+        script: |
+          cd ios/DWP.xcodeproj
+          sed -i '' 's/com.urpay.consumer/com.urpay.consumer.sit/g' project.pbxproj
+      - name: Change Application Showing Name
+        script: |
+          cd ios/DWP
+          sed -i '' '8s/urpay/urpaySIT/g' info.plist
+          sed -i '' 's/<\/dict><\/plist>/<key>ITSAppUsesNonExemptEncryption<\/key><false\/><\/dict><\/plist>/g' Info.plist
+      - name: Set Firebase Config
+        script: |
+          echo $IOS_FIREBASE_SECRET|base64 --decode > $FCI_BUILD_DIR/ios/GoogleService-Info.plist
+      - name: Install npm dependencies
+        script: |
+          npm install --force
+      - name: Install CocoaPods dependencies
+        script: |
+          cd ios
+          rm -rf ~/Library/Caches/CocoaPods
+          rm -rf Pods/
+          pod deintegrate
+          pod install
+      - name: Build ios bundle
+        script: |
+          npm run build:ios
+      - name: Increment build number
+        script: |
+          #!/bin/sh
+          set -e
+          set -x
+          cd $FCI_BUILD_DIR/ios
+          agvtool new-version -all $(($(app-store-connect get-latest-testflight-build-number --pre-release-version="6.7.0" "$APP_STORE_APP_ID") + 1))
+      - name: Set up code signing settings on Xcode project
+        script: |
+          xcode-project use-profiles --project ios/*.xcodeproj
+      - name: Build ipa for distribution
+        script: |
+          xcode-project build-ipa --workspace "$FCI_BUILD_DIR/ios/$XCODE_WORKSPACE" --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.app
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      email:
+        recipients:
+          - qtrad@ejada.com
+          - malkhatib@ejada.com
+        notify:
+          success: true # To not receive a notification when a build succeeds
+          failure: true # To not receive a notification when a build fails
+
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        beta_groups:
+          - Dev
+          - SIT Team

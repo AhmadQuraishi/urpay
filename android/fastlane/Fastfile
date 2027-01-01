@@ -1,0 +1,229 @@
+# This file contains the fastlane.tools configuration
+# You can find the documentation at https://docs.fastlane.tools
+#
+# For a list of all available actions, check out
+#
+#     https://docs.fastlane.tools/actions
+#
+# For a list of all available plugins, check out
+#
+#     https://docs.fastlane.tools/plugins/available-plugins
+#
+
+# Uncomment the line if you want fastlane to automatically update itself
+# update_fastlane
+
+app_identifier="com.urpay.consumer"
+app_identifier_sit="com.urpay.consumer.sit"
+app_identifier_beta="com.urpay.consumer.beta"
+
+latest_release_app_production="1:575978084305:android:2cdaf1b16132216ff332f0"
+latest_release_app_sit="1:575978084305:android:7f52a43b4534300af332f0"
+latest_release_app_beta="1:575978084305:android:a7663472f537af45f332f0"
+
+apk_path_production="builds/app-release-unaligned-unsigned-protected.aab"
+apk_path_sit="app/build/outputs/bundle/release/app-release.aab"
+
+default_platform(:android)
+FIREBASE_TOKEN_SIT="1//09sWydDw3bcbeCgYIARAAGAkSNwF-L9IrVF4tSbPodif0lhTOnzbvubeR0LVycHYb5yHU07XWheyWIzVHrKwFSbu7HXQj9VP0rI0"
+platform :android do
+
+  def yarnPreBuild()
+    sh("cd .. && yarn preBuild")
+    return 
+   end
+
+  desc "generate android production build for distribution"
+  lane :production do
+    yarnPreBuild()
+    # android_change_package_name(package_name: app_identifier)
+    latest_release = firebase_app_distribution_get_latest_release(
+      app: latest_release_app_production,
+      firebase_cli_token: ENV["FIREBASE_TOKEN"]
+    )
+    next_build_version = latest_release[:buildVersion].to_i + 1
+    increment_version_code({
+        version_code: next_build_version,
+        gradle_file_path: "app/build.gradle"
+    })
+
+    version = get_version_name(
+      gradle_file_path:"app/build.gradle",
+      ext_constant_name:"versionName"
+    )
+
+    gradle(task: "clean")
+    # Libraries' codegen/jni dirs must exist before CMake autolinking configures.
+    gradle(task: "generateCodegenArtifactsFromSchema")
+    gradle(task: "bundle", build_type: "Release")
+
+    UI.header "Version #{version} (#{next_build_version}) | NOTE: #{ENV["CI_COMMIT_MESSAGE"]}"
+  end
+
+  desc "upload generated production build"
+  lane :uploadProduction do
+    firebase_app_distribution(
+      app: latest_release_app_production,
+      firebase_cli_token: ENV["FIREBASE_TOKEN"],
+      release_notes: ENV["CI_COMMIT_MESSAGE"],
+      groups: "frontend, test-crew, neoleap-business, ejada-testers, automation-test",
+      android_artifact_type: "AAB",
+      apk_path: apk_path_production,
+    )
+  end
+
+  desc "upload generated production build without Digital.ai protection"
+  lane :uploadProductionNoAi do
+    firebase_app_distribution(
+      app: latest_release_app_production,
+      firebase_cli_token: ENV["FIREBASE_TOKEN"],
+      release_notes: ENV["CI_COMMIT_MESSAGE"],
+      groups: "frontend, test-crew, neoleap-business, ejada-testers, automation-test",
+      android_artifact_type: "AAB",
+      apk_path: apk_path_sit,
+    )
+  end
+
+  desc "generate android SIT build for distribution"
+  lane :sit do
+    sh("bash customSitShell.bash")
+    yarnPreBuild()
+    # android_change_package_name(package_name: app_identifier_sit) # Disabled: package attr removed from AndroidManifest.xml
+    latest_release = firebase_app_distribution_get_latest_release(
+      app: latest_release_app_sit,
+      firebase_cli_token: FIREBASE_TOKEN_SIT
+    )
+    next_build_version = latest_release[:buildVersion].to_i + 1
+    increment_version_code({
+        version_code: next_build_version,
+        gradle_file_path: "app/build.gradle"
+    })
+
+    version = get_version_name(
+      gradle_file_path:"app/build.gradle",
+      ext_constant_name:"versionName"
+    )
+
+    gradle(task: "clean")
+    # Libraries' codegen/jni dirs must exist before CMake autolinking configures.
+    gradle(task: "generateCodegenArtifactsFromSchema")
+    gradle(task: "bundle", build_type: "Release")
+
+    UI.header "Version #{version} (#{next_build_version}) | NOTE: #{ENV["CI_COMMIT_MESSAGE"]}"
+  end
+
+  desc "upload generated SIT build"
+  lane :uploadSIT do
+    firebase_app_distribution(
+      app: latest_release_app_sit,
+      firebase_cli_token: ENV["FIREBASE_TOKEN"],
+      android_artifact_type: "AAB",
+      release_notes: ENV["CI_COMMIT_MESSAGE"],
+      groups: "frontend, test-crew, neoleap-business, ejada-testers, automation-test",
+      apk_path: apk_path_sit,
+    )
+  end
+
+  desc "sit enviroment"
+  lane :sitENV do
+    sh("bash customSitShell.bash")
+    # android_change_package_name(package_name: app_identifier_sit) # Disabled: package attr removed from AndroidManifest.xml
+  end
+
+  desc "generate android Local SIT build for distribution"
+  lane :localSit do
+    sh("bash customLocalSitShell.bash")
+    sh("bash customSitShell.bash")
+    yarnPreBuild()
+    # android_change_package_name(package_name: app_identifier_sit) # Disabled: package attr removed from AndroidManifest.xml
+    latest_release = firebase_app_distribution_get_latest_release(
+      app: latest_release_app_sit,
+      firebase_cli_token: FIREBASE_TOKEN_SIT
+    )
+    next_build_version = latest_release[:buildVersion].to_i + 1
+    increment_version_code({
+        version_code: next_build_version,
+        gradle_file_path: "app/build.gradle"
+    })
+
+    version = get_version_name(
+      gradle_file_path:"app/build.gradle",
+      ext_constant_name:"versionName"
+    )
+
+    gradle(task: "clean")
+    gradle(task: "generateCodegenArtifactsFromSchema")
+    gradle(task: "bundle", build_type: "Release")
+    changelog_commit = changelog_from_git_commits(
+      merge_commit_filtering: "exclude_merges",
+      between: ["origin/master", "HEAD"]
+    )
+    UI.header "Version #{version} (#{next_build_version}) | NOTE: #{changelog_commit}" 
+    
+
+    firebase_app_distribution(
+      app: latest_release_app_sit,
+      firebase_cli_token: FIREBASE_TOKEN_SIT,
+      android_artifact_type: "AAB",
+      release_notes: changelog_commit,
+      groups: "frontend, test-crew, neoleap-business, ejada-testers, automation-test",
+      apk_path: apk_path_sit,
+    )
+  
+end
+  desc "generate android beta build for distribution"
+  lane :beta do
+    sh("bash customBetaShell.bash")
+    yarnPreBuild()
+    # android_change_package_name(package_name: app_identifier_beta)
+    latest_release = firebase_app_distribution_get_latest_release(
+      app: latest_release_app_beta,
+      firebase_cli_token: ENV["FIREBASE_TOKEN"]
+    )
+    next_build_version = latest_release[:buildVersion].to_i + 1
+    increment_version_code({
+        version_code: next_build_version,
+        gradle_file_path: "app/build.gradle"
+    })
+
+    version = get_version_name(
+      gradle_file_path:"app/build.gradle",
+      ext_constant_name:"versionName"
+    )
+
+    gradle(task: "clean")
+    gradle(task: "generateCodegenArtifactsFromSchema")
+    gradle(task: "bundle", build_type: "Release")
+
+    UI.header "Version #{version} (#{next_build_version}) | NOTE: #{ENV["CI_COMMIT_MESSAGE"]}"
+  end
+
+  desc "upload generated Beta build"
+  lane :uploadBeta do
+    firebase_app_distribution(
+      app: latest_release_app_beta,
+      firebase_cli_token: ENV["FIREBASE_TOKEN"],
+      release_notes: ENV["CI_COMMIT_MESSAGE"],
+      groups: "frontend, test-crew, neoleap-business , ejada-testers, automation-test",
+      android_artifact_type: "AAB",
+      apk_path: apk_path_sit,
+    )
+  end
+
+  desc "generate APK android build"
+  lane :buildApk do
+    sh("pwd")
+    sh("ls")
+    sh("cd .. && cd app && java -jar 'bundletool.jar' build-apks --bundle=build/outputs/bundle/release/app-release.aab \
+      --output=build/outputs/bundle/release/app-release.apks \
+      --mode=universal \
+      --ks=urpaykeystore.keystore \
+      --ks-pass=pass:#{ENV["KEY_STORE_PASSWORD"]} \
+      --ks-key-alias=#{ENV["KEY_STORE_ALIAS"]} \
+      --key-pass=pass:#{ENV["KEY_STORE_PASSWORD"]}
+    ")
+    sh("pwd")
+    sh("ls")
+    sh("cd .. && cd app/build/outputs/bundle/release && unzip -p app-release.apks universal.apk > urpay_app.apk ")
+  end
+end

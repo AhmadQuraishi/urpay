@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 25.4.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
+	 viewBox="0 0 153.7 166.3" style="enable-background:new 0 0 153.7 166.3;" xml:space="preserve">
+<style type="text/css">
+	.st0{opacity:0.61;}
+	.st1{opacity:0.2;fill:#F8A910;}
+	.st2{opacity:0.39;fill:#F8A910;}
+	.st3{fill:#F8A910;}
+	.st4{fill:url(#SVGID_1_);}
+	.st5{fill:#F2F2F2;}
+	.st6{fill:#CCCCCC;}
+</style>
+<g class="st0">
+	<path class="st1" d="M1.7,157.3c0,4.6,28.5,7.7,71.4,7.7s77.8-3.7,77.8-8.3c0-4.6-34.8-8.3-77.8-8.3S1.7,152.7,1.7,157.3z"/>
+	<path class="st2" d="M25.3,157.6c0,3.9,19.5,6.5,48.8,6.5c29.4,0,53.2-3.2,53.2-7.1s-23.8-7.1-53.2-7.1
+		C44.8,149.9,25.3,153.7,25.3,157.6z"/>
+	<path class="st3" d="M47.6,157.3c0,2,11,3.4,27.5,3.4c16.5,0,29.9-1.6,29.9-3.7s-13.4-3.7-29.9-3.7S47.6,155.3,47.6,157.3z"/>
+</g>
+<g>
+	<g>
+		<linearGradient id="SVGID_1_" gradientUnits="userSpaceOnUse" x1="73.9758" y1="139.5803" x2="73.9758" y2="0.8133">
+			<stop  offset="0" style="stop-color:#F2F2F2"/>
+			<stop  offset="1" style="stop-color:#CCCCCC"/>
+		</linearGradient>
+		<path class="st4" d="M53.5,0.8c0,0,17.7,9.8,39.5,0.2l3.9,23.1L78.6,61.4L93,110.6l-31.9,29L51,21.2L53.5,0.8z"/>
+		<path class="st5" d="M93,0.8l17.9,5.4c0,0-13.3,49.1,15.5,53.8l0.5,69.8l-41.5,9.8l-18.2-17.2V70.6C67.2,70.6,94.7,38.4,93,0.8z"
+			/>
+		<g>
+			<path class="st5" d="M64,69.5l0.7-0.8c0-0.1,2.9-3.4,6.6-9.1C63.4,47,52.4,25,53.5,0.8L35.5,6.2c0,0,13.3,49.1-15.5,53.8
+				l-0.5,69.8l41.5,9.8l9.9-9.4l-6.9-6.6V69.5z"/>
+		</g>
+		<circle class="st6" cx="73.1" cy="81.4" r="2.7"/>
+		<circle class="st6" cx="73.1" cy="96.1" r="2.7"/>
+		<circle class="st6" cx="73.1" cy="111.6" r="2.7"/>
+	</g>
+	<g>
+		<path class="st6" d="M90.2,101.7h25l-1.8,0.5c-7.4,2-15.1,1.9-22.4-0.3L90.2,101.7z"/>
+		<path class="st6" d="M31.3,101.8h25l-1.8,0.5c-7.4,2-15.1,1.9-22.4-0.3L31.3,101.8z"/>
+	</g>
+</g>
+</svg>

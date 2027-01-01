@@ -1,0 +1,24 @@
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_270_67480)">
+<rect width="24" height="24" rx="12" fill="white"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-4 0V24H28V0H-4Z" fill="#F7FCFF"/>
+<mask id="mask0_270_67480" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="-4" y="0" width="32" height="24">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-4 0V24H28V0H-4Z" fill="white"/>
+</mask>
+<g mask="url(#mask0_270_67480)">
+<path d="M12 8.1748C14.1125 8.1748 15.8252 9.88751 15.8252 12C15.8252 14.1125 14.1125 15.8252 12 15.8252C9.88751 15.8252 8.1748 14.1125 8.1748 12C8.1748 9.88751 9.88751 8.1748 12 8.1748Z" stroke="#272727" stroke-width="0.35"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 11.1144 14.6162 10.3183 14.0059 9.76919C13.4744 9.291 12.7712 9 12 9C11.3512 9 10.7506 9.20594 10.2598 9.55601C9.49722 10.1 9 10.9919 9 12ZM14.65 12C14.65 13.4636 13.4636 14.65 12 14.65C10.5364 14.65 9.35 13.4636 9.35 12C9.35 11.1059 9.79275 10.3153 10.471 9.83536C10.903 9.52965 11.4305 9.35 12 9.35C12.7073 9.35 13.3499 9.62712 13.8251 10.0787C14.3332 10.5615 14.65 11.2438 14.65 12Z" fill="#272727"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-4 0V8H28V0H-4Z" fill="#F05234"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M-4 16V24H28V16H-4Z" fill="#3D58DB"/>
+<path d="M10.6167 10.0022L10.9013 10.4133C10.2414 10.8701 9.9427 11.4065 10.1866 12.3166C10.4281 13.2179 10.9947 13.6653 11.9377 13.6981L11.9204 14.1978C10.7583 14.1574 9.97334 13.6812 9.67473 12.5668C9.37847 11.4611 9.77493 10.5849 10.6167 10.0022Z" fill="#73BE4A"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M12 12.315L11.1183 12.9135L11.4151 11.8901L10.5734 11.2365L11.6385 11.2025L12 10.2L12.3615 11.2025L13.4266 11.2365L12.5849 11.8901L12.8817 12.9135L12 12.315Z" fill="#FBCD17"/>
+<path d="M13.1677 10.1759C13.1677 10.1759 14.2939 10.9556 13.8888 12.4674C13.4837 13.9792 11.9048 14.034 11.9048 14.034" stroke="#73BE4A" stroke-width="0.5"/>
+<path d="M10.5641 9.04373L11.0309 9.76195L10.5641 9.04373Z" fill="#F7FCFF"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_270_67480">
+<rect width="24" height="24" rx="12" fill="white"/>
+</clipPath>
+</defs>
+</svg>

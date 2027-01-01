@@ -1,0 +1,276 @@
+{
+    "forms": {
+        "description-only": {
+            "id": "description-only-form",
+            "title": "Help&Sup.Create.Section",
+            "sections": [
+                {
+                    "name": "details",
+                    "order": 1,
+                    "fields": [
+                        {
+                            "name": "description",
+                            "type": "textarea",
+                            "label": {
+                                "key": "Help.Description.Label"
+                            },
+                            "placeholder": "Help.Description.Placeholder",
+                            "numberOfLines": 5,
+                            "minHeight": 120,
+                            "maxLength": 500,
+                            "validation": [
+                                {
+                                    "type": "required",
+                                    "message": {
+                                        "key": "validation.required"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "submitAttributesMapping": {
+                "description": "issueDetails"
+            }
+        },
+        "date-error-description": {
+            "id": "date-error-description-form",
+            "title": "Help.Inactive.Section1",
+            "sections": [
+                {
+                    "name": "issueDetails",
+                    "order": 1,
+                    "fields": [
+                        {
+                            "name": "date",
+                            "type": "date",
+                            "label": {
+                                "key": "Help.Inactive.Label1"
+                            },
+                            "validation": [
+                                {
+                                    "type": "required",
+                                    "message": {
+                                        "key": "validation.required"
+                                    }
+                                },
+                                {
+                                    "type": "maxDate",
+                                    "value": "now",
+                                    "message": {
+                                        "key": "validation.maxDate.today"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "errorMessage",
+                            "type": "text",
+                            "label": {
+                                "key": "Help.Inactive.Label2"
+                            },
+                            "maxLength": 500,
+                            "validation": [
+                                {
+                                    "type": "required",
+                                    "message": {
+                                        "key": "validation.required"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "descriptionSection",
+                    "title": "Help.Inactive.Section2",
+                    "order": 2,
+                    "fields": [
+                        {
+                            "name": "description",
+                            "type": "textarea",
+                            "label": {
+                                "key": "Help.Description.Label"
+                            },
+                            "numberOfLines": 5,
+                            "minHeight": 120,
+                            "maxLength": 500,
+                            "validation": [
+                                {
+                                    "type": "required",
+                                    "message": {
+                                        "key": "validation.required"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "submitAttributesMapping": {
+                "errorMessage": "errorMessage",
+                "date": "issueDate",
+                "description": "issueDetails"
+            }
+        },
+        "card-issue": {
+            "id": "card-issue-form",
+            "title": "Help.CardIssue.Section",
+            "flow": {
+                "steps": [
+                    "card-selection",
+                    "create-ticket"
+                ]
+            },
+            "sections": [
+                {
+                    "name": "cardIssue",
+                    "order": 1,
+                    "fields": [
+                        {
+                            "name": "date",
+                            "type": "date",
+                            "label": {
+                                "key": "Help.CardIssue.Label"
+                            },
+                            "validation": [
+                                {
+                                    "type": "required",
+                                    "message": {
+                                        "key": "validation.required"
+                                    }
+                                },
+                                {
+                                    "type": "maxDate",
+                                    "value": "now",
+                                    "message": {
+                                        "key": "validation.maxDate.today"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "noteSection",
+                    "title": "Help.Note.Section",
+                    "order": 2,
+                    "fields": [
+                        {
+                            "name": "description",
+                            "type": "textarea",
+                            "numberOfLines": 5,
+                            "minHeight": 120,
+                            "maxLength": 500,
+                            "validation": [
+                                {
+                                    "type": "required",
+                                    "message": {
+                                        "key": "validation.required"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "submitAttributesMapping": {
+                "CardId": "$cardDetails.responseCardIdentifier.vPan",
+                "date": "issueDate",
+                "description": "issueDetails"
+            }
+        },
+        "suggestions": {
+            "id": "suggestions-form",
+            "sections": [
+                {
+                    "name": "suggestions",
+                    "order": 1,
+                    "fields": [
+                        {
+                            "name": "title",
+                            "type": "text",
+                            "placeholder": "title",
+                            "validation": [
+                                {
+                                    "type": "required",
+                                    "message": {
+                                        "key": "validation.required"
+                                    }
+                                },
+                                {
+                                    "type": "minLength",
+                                    "value": 3,
+                                    "message": {
+                                        "key": "validation.minLength"
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "description",
+                            "type": "textarea",
+                            "placeholder": "description",
+                            "numberOfLines": 5,
+                            "minHeight": 120,
+                            "validation": [
+                                {
+                                    "type": "required",
+                                    "message": {
+                                        "key": "validation.required"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "submitAttributesMapping": {
+                "title": "suggestionTitle",
+                "description": "suggestionDescription"
+            }
+        },
+        "local-transfer": {
+            "id": "local-transfer-form",
+            "title": "Help.LocalTransfer.Section",
+            "flow": {
+                "steps": [
+                    "transaction-selection",
+                    "create-ticket"
+                ]
+            },
+            "sections": [
+                {
+                    "name": "transferDetails",
+                    "order": 1,
+                    "fields": [
+                        {
+                            "name": "description",
+                            "type": "textarea",
+                            "label": {
+                                "key": "Help.Description.Label"
+                            },
+                            "numberOfLines": 5,
+                            "minHeight": 120,
+                            "maxLength": 500,
+                            "validation": [
+                                {
+                                    "type": "required",
+                                    "message": {
+                                        "key": "validation.required"
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                }
+            ],
+            "submitAttributesMapping": {
+                "transactionId": "$transactionData.id",
+                "transactionDate": "$transactionData.transactionDateAndTime",
+                "description": "issueDetails"
+            }
+        }
+    }
+}

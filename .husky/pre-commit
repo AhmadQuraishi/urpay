@@ -1,0 +1,8 @@
+# #!/bin/sh
+# . "$(dirname "$0")/_/husky.sh"
+
+# echo '🏗️👷 Styling project before committing'
+
+# npx lint-staged
+
+# echo '✅✅✅ DONE ✅✅'

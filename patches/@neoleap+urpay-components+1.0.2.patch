@@ -1,0 +1,18 @@
+diff --git a/node_modules/@neoleap/urpay-components/ios/UrpayComponents.h b/node_modules/@neoleap/urpay-components/ios/UrpayComponents.h
+new file mode 100644
+index 0000000..3196016
+--- /dev/null
++++ b/node_modules/@neoleap/urpay-components/ios/UrpayComponents.h
+@@ -0,0 +1,12 @@
++//
++//  UrpayComponents.h
++//  Umbrella header for UrpayComponents
++//
++
++#ifndef UrpayComponents_h
++#define UrpayComponents_h
++
++#import "CurrencyTextFieldManager.h"
++#import "CardScannerViewManager.h"
++
++#endif /* UrpayComponents_h */

@@ -1,0 +1,14 @@
+phrase:
+  access_token: 08d7035d3834fb91a44182018d9dda4fa69844006fe4e3f161a76fee18ca5b66
+  project_id: 2c28e5c9a19ce2444ad49570efdb86d1
+  #access token only for read
+  #  push:
+  #    sources:
+  #    - file: ./src/i18next/<locale_name>_phrase.json
+  #      params:
+  #        file_format: i18next
+  pull:
+    targets:
+      - file: ./src/i18next/<locale_name>.json
+        params:
+          file_format: i18next

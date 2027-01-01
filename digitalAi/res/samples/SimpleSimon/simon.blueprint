@@ -1,0 +1,19 @@
+{
+  "guardConfigurations": {
+    "config": {
+      "identifierRenaming": {
+        "enable": true,
+        "ignore": [
+          "startSimon",
+          "checkPassword"
+        ]
+      }
+    }
+  },
+  "targets": {
+    "target": {
+      "input": "simon.js",
+      "output": "simon.out.js"
+    }
+  }
+}

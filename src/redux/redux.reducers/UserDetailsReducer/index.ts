@@ -1,0 +1,11 @@
+export {default as UserAddress} from './userAddress.reducer';
+export {default as UserConsents} from './userConsents.reducer';
+export {default as UserDetails} from './userDetails.reducer';
+export {default as UserDigitalCartId} from './userDigitalCartId.reducer';
+export {default as UserLocation} from './userLocation.reducer';
+export {default as UserOccupation} from './userOccupation.reducer';
+export {default as UserTierDetails} from './userTierDetails.reducer';
+export {default as UserUpgradeConsumerRules} from './userUpgradeConsumerRules.reducer';
+export {default as UserWallets} from './userWallets.reducers';
+export {default as LoyaltyDetails} from './loyaltyDetails.reducer';
+export {default as LoginData} from './login.reducer';
